@@ -10,10 +10,10 @@ Group: `document\json`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Jansson | [Help](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L59009) | Parse, build and serialize JSON with reference-counted values. |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L60165) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| cJSON | [Help](../../docs/core_catalog/bindings/systems_cjson.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L57963) | JSON parsing and construction use an owned tree of cJSON nodes. |
-| jsmn | [Help](../../docs/core_catalog/bindings/systems_jsmn.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L60131) | A small allocation-free JSON tokenizer whose tokens are offsets into the caller's original text. |
+| Jansson | [Help](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L59013) | Parse, build and serialize JSON with reference-counted values. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L60169) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| cJSON | [Help](../../docs/core_catalog/bindings/systems_cjson.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L57967) | JSON parsing and construction use an owned tree of cJSON nodes. |
+| jsmn | [Help](../../docs/core_catalog/bindings/systems_jsmn.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L60135) | A small allocation-free JSON tokenizer whose tokens are offsets into the caller's original text. |
 
 <a id="adapter-examples"></a>
 ## Adapter examples in LMX
@@ -39,14 +39,14 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 | `value`, `input`, `text`, `len`, `buffer_length`, `require_null_terminated`, `return_parse_end`, `js` | JSON text and its length; return_parse_end receives the stopping position, and require_null_terminated requires string termination after JSON. Jsmn uses parser and a supplied tokens array of num_tokens entries. |
 | `flags`, `error`, `buffer`, `buflen`, `callback`, `data`, `path` | Parse/output mode, diagnostic error and a text buffer or callback. A Jansson callback receives user data; output/textp receives allocated text where specified. |
 
-- [`document\json\NCJparse`](../../docs/core_catalog/bindings/document.lm2#L60276)
+- [`document\json\NCJparse`](../../docs/core_catalog/bindings/document.lm2#L60280)
 
   Parse a string to NCjson
 
-  **Call shape:**
+  **Call shape [`NCJparse`](../../docs/core_catalog/bindings/document.lm2#L60280):**
 
   ```lm2
-  document\json\netcdf\NCJparse(text := input_text; flags := input_flags; jsonp := input_jsonp)
+  document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -55,14 +55,14 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c9bf49a1a6b15e60).
 
-- [`document\json\NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L60439)
+- [`document\json\NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L60443)
 
   Parse a counted string to NCjson
 
-  **Call shape:**
+  **Call shape [`NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L60443):**
 
   ```lm2
-  document\json\netcdf\NCJparsen(len := input_len; text := input_text; flags := input_flags; jsonp := input_jsonp)
+  document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -71,14 +71,14 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_528ac750b599817b).
 
-- [`document\json\Parse`](../../docs/core_catalog/bindings/document.lm2#L58182)
+- [`document\json\Parse`](../../docs/core_catalog/bindings/document.lm2#L58186)
 
   Supply a block of JSON, and this returns a cJSON object you can interrogate.
 
-  **Call shape:**
+  **Call shape [`cJSON_Parse`](../../docs/core_catalog/bindings/document.lm2#L58186):**
 
   ```lm2
-  document\json\cjson\Parse(value := input_value)
+  document\json\cjson\Parse(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -87,12 +87,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c222152e596a3f84).
 
-- [`document\json\ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L58470)
+- [`document\json\ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L58474)
 
-  **Call shape:**
+  **Call shape [`cJSON_ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L58474):**
 
   ```lm2
-  document\json\cjson\ParseWithLength(value := input_value; buffer_length := input_buffer_length)
+  document\json\cjson\ParseWithLength(input_value input_buffer_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,12 +101,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_38d234b288ea6b0c).
 
-- [`document\json\ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L58486)
+- [`document\json\ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L58490)
 
-  **Call shape:**
+  **Call shape [`cJSON_ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L58490):**
 
   ```lm2
-  document\json\cjson\ParseWithLengthOpts(value := input_value; buffer_length := input_buffer_length; return_parse_end := input_return_parse_end; require_null_terminated := input_require_null_terminated)
+  document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -115,14 +115,14 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_2f39b2e2b0a8865a).
 
-- [`document\json\ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L58458)
+- [`document\json\ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L58462)
 
   If you supply a ptr in return_parse_end and parsing fails, then return_parse_end will contain a pointer to the error so will match cJSON_GetErrorPtr().
 
-  **Call shape:**
+  **Call shape [`cJSON_ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L58462):**
 
   ```lm2
-  document\json\cjson\ParseWithOpts(value := input_value; return_parse_end := input_return_parse_end; require_null_terminated := input_require_null_terminated)
+  document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -131,14 +131,14 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_dd90774df991f74c).
 
-- [`document\json\jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L60148)
+- [`document\json\jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L60152)
 
   Run JSON parser. It parses a JSON data string into and array of tokens, each describing a single JSON object.
 
-  **Call shape:**
+  **Call shape [`jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L60152):**
 
   ```lm2
-  document\json\jsmn\jsmn_parse(parser := input_parser; js := input_js; len := input_len; tokens := input_tokens; num_tokens := input_num_tokens)
+  document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -147,12 +147,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_jsmn.md#method-capi_b68087f984a35ebb).
 
-- [`document\json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L59179)
+- [`document\json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L59183)
 
-  **Call shape:**
+  **Call shape [`json_load_callback`](../../docs/core_catalog/bindings/document.lm2#L59183):**
 
   ```lm2
-  document\json\jansson\load_callback(callback := input_callback; data := input_data; flags := input_flags; error := input_error)
+  document\json\jansson\load_callback(input_callback input_data input_flags input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -161,12 +161,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_acbecc7c12490e3c).
 
-- [`document\json\load_file`](../../docs/core_catalog/bindings/document.lm2#L59260)
+- [`document\json\load_file`](../../docs/core_catalog/bindings/document.lm2#L59264)
 
-  **Call shape:**
+  **Call shape [`json_load_file`](../../docs/core_catalog/bindings/document.lm2#L59264):**
 
   ```lm2
-  document\json\jansson\load_file(path := input_path; flags := input_flags; error := input_error)
+  document\json\jansson\load_file(input_path input_flags input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -175,12 +175,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_36896f715ddbdb93).
 
-- [`document\json\loadb`](../../docs/core_catalog/bindings/document.lm2#L59276)
+- [`document\json\loadb`](../../docs/core_catalog/bindings/document.lm2#L59280)
 
-  **Call shape:**
+  **Call shape [`json_loadb`](../../docs/core_catalog/bindings/document.lm2#L59280):**
 
   ```lm2
-  document\json\jansson\loadb(buffer := input_buffer; buflen := input_buflen; flags := input_flags; error := input_error)
+  document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -189,12 +189,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_5bf3eaac1de535e5).
 
-- [`document\json\loadf`](../../docs/core_catalog/bindings/document.lm2#L59426)
+- [`document\json\loadf`](../../docs/core_catalog/bindings/document.lm2#L59430)
 
-  **Call shape:**
+  **Call shape [`json_loadf`](../../docs/core_catalog/bindings/document.lm2#L59430):**
 
   ```lm2
-  document\json\jansson\loadf(input := input_input; flags := input_flags; error := input_error)
+  document\json\jansson\loadf(input_input input_flags input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -203,12 +203,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e3b35f6ca70aec5d).
 
-- [`document\json\loadfd`](../../docs/core_catalog/bindings/document.lm2#L59412)
+- [`document\json\loadfd`](../../docs/core_catalog/bindings/document.lm2#L59416)
 
-  **Call shape:**
+  **Call shape [`json_loadfd`](../../docs/core_catalog/bindings/document.lm2#L59416):**
 
   ```lm2
-  document\json\jansson\loadfd(input := input_input; flags := input_flags; error := input_error)
+  document\json\jansson\loadfd(input_input input_flags input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -217,12 +217,12 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_28c0cf96ce9ee470).
 
-- [`document\json\loads`](../../docs/core_catalog/bindings/document.lm2#L59247)
+- [`document\json\loads`](../../docs/core_catalog/bindings/document.lm2#L59251)
 
-  **Call shape:**
+  **Call shape [`json_loads`](../../docs/core_catalog/bindings/document.lm2#L59251):**
 
   ```lm2
-  document\json\jansson\loads(input := input_input; flags := input_flags; error := input_error)
+  document\json\jansson\loads(input_input input_flags input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -248,7 +248,7 @@ Examples:
         c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: num_tokens
         return: int
         run:
-            return: document\json\jsmn_parse(parser := parser; js := js; len := len; tokens := tokens; num_tokens := num_tokens)
+            return: document\json\jsmn_parse(parser js len tokens num_tokens)
 ```
 
 Native inputs of this example:
@@ -298,14 +298,14 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 | `name`, `key`, `string`, `key_len` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `number`, `boolean`, `raw` | A scalar, source text or value array used to create JSON. In NCJ, sort denotes the JSON node kind. |
 
-- [`document\json\cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L58012)
+- [`document\json\cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L58016)
 
   Sorts the members of the object into alphabetical order.
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L58016):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_SortObject(object := input_object)
+  document\json\cjson\cJSONUtils_SortObject(input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -314,12 +314,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_fefb9b455083d88c).
 
-- [`document\json\AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L58253)
+- [`document\json\AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L58257)
 
-  **Call shape:**
+  **Call shape [`cJSON_AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L58257):**
 
   ```lm2
-  document\json\cjson\AddArrayToObject(object := input_object; name := input_name)
+  document\json\cjson\AddArrayToObject(input_object input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -328,12 +328,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c928ad112b484a48).
 
-- [`document\json\AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L58225)
+- [`document\json\AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L58229)
 
-  **Call shape:**
+  **Call shape [`cJSON_AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L58229):**
 
   ```lm2
-  document\json\cjson\AddBoolToObject(object := input_object; name := input_name; boolean := input_boolean)
+  document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -342,7 +342,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_ae503c3f6aa00f53).
 
-- [`document\json\AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L58259)
+- [`document\json\AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L58263)
 
   **Upstream usage excerpt:**
 
@@ -364,16 +364,24 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L58263):**
+
+  ```lm2
+  document\json\cjson\AddFalseToObject(input_object input_name)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cJSON.h:272](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L272) · [test.c:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_619bfe8fef63a269).
 
-- [`document\json\AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L58628)
+- [`document\json\AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L58632)
 
-  **Call shape:**
+  **Call shape [`cJSON_AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L58632):**
 
   ```lm2
-  document\json\cjson\AddItemReferenceToObject(object := input_object; string := input_string; item := input_item)
+  document\json\cjson\AddItemReferenceToObject(input_object input_string input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -382,7 +390,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_ccb9c7b509eb5562).
 
-- [`document\json\AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L58635)
+- [`document\json\AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L58639)
 
   **Upstream usage excerpt:**
 
@@ -404,18 +412,26 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L58639):**
+
+  ```lm2
+  document\json\cjson\AddItemToObject(input_object input_string input_item)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cJSON.h:229](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L229) · [test.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_a7bba9352476a968).
 
-- [`document\json\AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L58645)
+- [`document\json\AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L58649)
 
   Use this when string is definitely const (i.e. a literal, or as good as), and will definitely survive the cJSON object. WARNING: When this function was used, make sure to always check that (item->type & cJSON_StringIsConst) is zero before writing to `item->string`
 
-  **Call shape:**
+  **Call shape [`cJSON_AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L58649):**
 
   ```lm2
-  document\json\cjson\AddItemToObjectCS(object := input_object; string := input_string; item := input_item)
+  document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -424,14 +440,14 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_8f0b8b8e2e420729).
 
-- [`document\json\AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L58267)
+- [`document\json\AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L58271)
 
   Helper functions for creating and adding items to an object at the same time. They return the added item or NULL on failure.
 
-  **Call shape:**
+  **Call shape [`cJSON_AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L58271):**
 
   ```lm2
-  document\json\cjson\AddNullToObject(object := input_object; name := input_name)
+  document\json\cjson\AddNullToObject(input_object input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -440,7 +456,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0b051d5f7a7d4b73).
 
-- [`document\json\AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L58293)
+- [`document\json\AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L58297)
 
   **Upstream usage excerpt:**
 
@@ -462,16 +478,24 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L58297):**
+
+  ```lm2
+  document\json\cjson\AddNumberToObject(input_object input_name input_number)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cJSON.h:274](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L274) · [test.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_baa5a20a052977bd).
 
-- [`document\json\AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L58273)
+- [`document\json\AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L58277)
 
-  **Call shape:**
+  **Call shape [`cJSON_AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L58277):**
 
   ```lm2
-  document\json\cjson\AddObjectToObject(object := input_object; name := input_name)
+  document\json\cjson\AddObjectToObject(input_object input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,12 +504,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_ad1fcafe6f903629).
 
-- [`document\json\AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L58340)
+- [`document\json\AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L58344)
 
-  **Call shape:**
+  **Call shape [`cJSON_AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L58344):**
 
   ```lm2
-  document\json\cjson\AddRawToObject(object := input_object; name := input_name; raw := input_raw)
+  document\json\cjson\AddRawToObject(input_object input_name input_raw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -494,7 +518,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_2b2aade8d745c3fa).
 
-- [`document\json\AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L58353)
+- [`document\json\AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L58357)
 
   **Upstream usage excerpt:**
 
@@ -516,16 +540,24 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L58357):**
+
+  ```lm2
+  document\json\cjson\AddStringToObject(input_object input_name input_string)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cJSON.h:275](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L275) · [test.c:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L171)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_123a39cfe586905a).
 
-- [`document\json\AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L58279)
+- [`document\json\AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L58283)
 
-  **Call shape:**
+  **Call shape [`cJSON_AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L58283):**
 
   ```lm2
-  document\json\cjson\AddTrueToObject(object := input_object; name := input_name)
+  document\json\cjson\AddTrueToObject(input_object input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -534,7 +566,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_96b4a336b95e6828).
 
-- [`document\json\CreateObject`](../../docs/core_catalog/bindings/document.lm2#L58781)
+- [`document\json\CreateObject`](../../docs/core_catalog/bindings/document.lm2#L58785)
 
   **Upstream usage excerpt:**
 
@@ -556,18 +588,26 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_CreateObject`](../../docs/core_catalog/bindings/document.lm2#L58785):**
+
+  ```lm2
+  document\json\cjson\CreateObject()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [cJSON.h:210](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L210) · [test.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_06f026ea9c0a7001).
 
-- [`document\json\CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L58043)
+- [`document\json\CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L58047)
 
   Create an object/array that only references it's elements so they will not be freed by cJSON_Delete
 
-  **Call shape:**
+  **Call shape [`cJSON_CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L58047):**
 
   ```lm2
-  document\json\cjson\CreateObjectReference(child := input_child)
+  document\json\cjson\CreateObjectReference(input_child)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -576,12 +616,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_4572a5afe012f72c).
 
-- [`document\json\DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58596)
+- [`document\json\DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58600)
 
-  **Call shape:**
+  **Call shape [`cJSON_DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58600):**
 
   ```lm2
-  document\json\cjson\DeleteItemFromObject(object := input_object; string := input_string)
+  document\json\cjson\DeleteItemFromObject(input_object input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -590,12 +630,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_6a81a6b560582431).
 
-- [`document\json\DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58580)
+- [`document\json\DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58584)
 
-  **Call shape:**
+  **Call shape [`cJSON_DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58584):**
 
   ```lm2
-  document\json\cjson\DetachItemFromObject(object := input_object; string := input_string)
+  document\json\cjson\DetachItemFromObject(input_object input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -604,12 +644,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_b7e2e074353e57a1).
 
-- [`document\json\IsObject`](../../docs/core_catalog/bindings/document.lm2#L58100)
+- [`document\json\IsObject`](../../docs/core_catalog/bindings/document.lm2#L58104)
 
-  **Call shape:**
+  **Call shape [`cJSON_IsObject`](../../docs/core_catalog/bindings/document.lm2#L58104):**
 
   ```lm2
-  document\json\cjson\IsObject(item := input_item)
+  document\json\cjson\IsObject(input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,12 +658,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_a563c3dcd6c9d40b).
 
-- [`document\json\ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L58658)
+- [`document\json\ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L58662)
 
-  **Call shape:**
+  **Call shape [`cJSON_ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L58662):**
 
   ```lm2
-  document\json\cjson\ReplaceItemInObject(object := input_object; string := input_string; newitem := input_newitem)
+  document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -632,11 +672,11 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_b287c1ebacdd63b8).
 
-- [`document\json\object`](../../docs/core_catalog/bindings/document.lm2#L59778)
+- [`document\json\object`](../../docs/core_catalog/bindings/document.lm2#L59782)
 
   construction, destruction, reference counting
 
-  **Call shape:**
+  **Call shape [`json_object`](../../docs/core_catalog/bindings/document.lm2#L59782):**
 
   ```lm2
   document\json\jansson\object()
@@ -648,12 +688,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_df3b87cba35b0d34).
 
-- [`document\json\object_set`](../../docs/core_catalog/bindings/document.lm2#L59532)
+- [`document\json\object_set`](../../docs/core_catalog/bindings/document.lm2#L59536)
 
-  **Call shape:**
+  **Call shape [`json_object_set`](../../docs/core_catalog/bindings/document.lm2#L59536):**
 
   ```lm2
-  document\json\jansson\object_set(object := input_object; key := input_key; value := input_value)
+  document\json\jansson\object_set(input_object input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -662,12 +702,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_6926838d71aa1297).
 
-- [`document\json\object_set_new`](../../docs/core_catalog/bindings/document.lm2#L59539)
+- [`document\json\object_set_new`](../../docs/core_catalog/bindings/document.lm2#L59543)
 
-  **Call shape:**
+  **Call shape [`json_object_set_new`](../../docs/core_catalog/bindings/document.lm2#L59543):**
 
   ```lm2
-  document\json\jansson\object_set_new(object := input_object; key := input_key; value := input_value)
+  document\json\jansson\object_set_new(input_object input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -676,12 +716,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a1600c98a4ec8a45).
 
-- [`document\json\object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59546)
+- [`document\json\object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59550)
 
-  **Call shape:**
+  **Call shape [`json_object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59550):**
 
   ```lm2
-  document\json\jansson\object_set_new_nocheck(object := input_object; key := input_key; value := input_value)
+  document\json\jansson\object_set_new_nocheck(input_object input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -690,12 +730,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_9fa00a26348d6396).
 
-- [`document\json\object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59553)
+- [`document\json\object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59557)
 
-  **Call shape:**
+  **Call shape [`json_object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59557):**
 
   ```lm2
-  document\json\jansson\object_set_nocheck(object := input_object; key := input_key; value := input_value)
+  document\json\jansson\object_set_nocheck(input_object input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -704,12 +744,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_db2cdf4417e59ae4).
 
-- [`document\json\object_setn`](../../docs/core_catalog/bindings/document.lm2#L59603)
+- [`document\json\object_setn`](../../docs/core_catalog/bindings/document.lm2#L59607)
 
-  **Call shape:**
+  **Call shape [`json_object_setn`](../../docs/core_catalog/bindings/document.lm2#L59607):**
 
   ```lm2
-  document\json\jansson\object_setn(object := input_object; key := input_key; key_len := input_key_len; value := input_value)
+  document\json\jansson\object_setn(input_object input_key input_key_len input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -718,12 +758,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_604d5b2e90993f06).
 
-- [`document\json\object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L59611)
+- [`document\json\object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L59615)
 
-  **Call shape:**
+  **Call shape [`json_object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L59615):**
 
   ```lm2
-  document\json\jansson\object_setn_new(object := input_object; key := input_key; key_len := input_key_len; value := input_value)
+  document\json\jansson\object_setn_new(input_object input_key input_key_len input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -732,12 +772,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_0832371603b01bc9).
 
-- [`document\json\object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59619)
+- [`document\json\object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59623)
 
-  **Call shape:**
+  **Call shape [`json_object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59623):**
 
   ```lm2
-  document\json\jansson\object_setn_new_nocheck(object := input_object; key := input_key; key_len := input_key_len; value := input_value)
+  document\json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,12 +786,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_7a445da625e4a061).
 
-- [`document\json\object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59627)
+- [`document\json\object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59631)
 
-  **Call shape:**
+  **Call shape [`json_object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59631):**
 
   ```lm2
-  document\json\jansson\object_setn_nocheck(object := input_object; key := input_key; key_len := input_key_len; value := input_value)
+  document\json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -760,12 +800,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_ed03800cc7758b22).
 
-- [`document\json\object_update`](../../docs/core_catalog/bindings/document.lm2#L59884)
+- [`document\json\object_update`](../../docs/core_catalog/bindings/document.lm2#L59888)
 
-  **Call shape:**
+  **Call shape [`json_object_update`](../../docs/core_catalog/bindings/document.lm2#L59888):**
 
   ```lm2
-  document\json\jansson\object_update(object := input_object; other := input_other)
+  document\json\jansson\object_update(input_object input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,12 +814,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_8cf319e82df3b81f).
 
-- [`document\json\object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L59890)
+- [`document\json\object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L59894)
 
-  **Call shape:**
+  **Call shape [`json_object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L59894):**
 
   ```lm2
-  document\json\jansson\object_update_existing(object := input_object; other := input_other)
+  document\json\jansson\object_update_existing(input_object input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -788,12 +828,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_96450ad155847e8d).
 
-- [`document\json\object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L59896)
+- [`document\json\object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L59900)
 
-  **Call shape:**
+  **Call shape [`json_object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L59900):**
 
   ```lm2
-  document\json\jansson\object_update_existing_new(object := input_object; other := input_other)
+  document\json\jansson\object_update_existing_new(input_object input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -802,12 +842,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_d53ae2f80899f516).
 
-- [`document\json\object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L59902)
+- [`document\json\object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L59906)
 
-  **Call shape:**
+  **Call shape [`json_object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L59906):**
 
   ```lm2
-  document\json\jansson\object_update_missing(object := input_object; other := input_other)
+  document\json\jansson\object_update_missing(input_object input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -816,12 +856,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_12b42e93aae5309c).
 
-- [`document\json\object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L59908)
+- [`document\json\object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L59912)
 
-  **Call shape:**
+  **Call shape [`json_object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L59912):**
 
   ```lm2
-  document\json\jansson\object_update_missing_new(object := input_object; other := input_other)
+  document\json\jansson\object_update_missing_new(input_object input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -830,12 +870,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_f9b786af0ae451a1).
 
-- [`document\json\object_update_new`](../../docs/core_catalog/bindings/document.lm2#L59914)
+- [`document\json\object_update_new`](../../docs/core_catalog/bindings/document.lm2#L59918)
 
-  **Call shape:**
+  **Call shape [`json_object_update_new`](../../docs/core_catalog/bindings/document.lm2#L59918):**
 
   ```lm2
-  document\json\jansson\object_update_new(object := input_object; other := input_other)
+  document\json\jansson\object_update_new(input_object input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -844,12 +884,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_246acb6a7ed3e814).
 
-- [`document\json\object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L59920)
+- [`document\json\object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L59924)
 
-  **Call shape:**
+  **Call shape [`json_object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L59924):**
 
   ```lm2
-  document\json\jansson\object_update_recursive(object := input_object; other := input_other)
+  document\json\jansson\object_update_recursive(input_object input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,14 +905,14 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 | `object`, `value` | The JSON value/container acted on by the method. Add/replace takes a new node, get accesses an existing one and detach removes it from its container. |
 | `iter`, `key`, `string`, `key_len` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 
-- [`document\json\GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58436)
+- [`document\json\GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58440)
 
   Get item "string" from object. Case insensitive.
 
-  **Call shape:**
+  **Call shape [`cJSON_GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58440):**
 
   ```lm2
-  document\json\cjson\GetObjectItem(object := input_object; string := input_string)
+  document\json\cjson\GetObjectItem(input_object input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -881,12 +921,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_4fc6f4796a64735d).
 
-- [`document\json\GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58442)
+- [`document\json\GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58446)
 
-  **Call shape:**
+  **Call shape [`cJSON_GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58446):**
 
   ```lm2
-  document\json\cjson\GetObjectItemCaseSensitive(object := input_object; string := input_string)
+  document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -895,12 +935,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_d0b754680b26cd14).
 
-- [`document\json\HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58378)
+- [`document\json\HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58382)
 
-  **Call shape:**
+  **Call shape [`cJSON_HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58382):**
 
   ```lm2
-  document\json\cjson\HasObjectItem(object := input_object; string := input_string)
+  document\json\cjson\HasObjectItem(input_object input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -909,12 +949,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0c8915191b68c279).
 
-- [`document\json\object_get`](../../docs/core_catalog/bindings/document.lm2#L59304)
+- [`document\json\object_get`](../../docs/core_catalog/bindings/document.lm2#L59308)
 
-  **Call shape:**
+  **Call shape [`json_object_get`](../../docs/core_catalog/bindings/document.lm2#L59308):**
 
   ```lm2
-  document\json\jansson\object_get(object := input_object; key := input_key)
+  document\json\jansson\object_get(input_object input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -923,12 +963,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_afffdcd3a11c9e43).
 
-- [`document\json\object_getn`](../../docs/core_catalog/bindings/document.lm2#L59331)
+- [`document\json\object_getn`](../../docs/core_catalog/bindings/document.lm2#L59335)
 
-  **Call shape:**
+  **Call shape [`json_object_getn`](../../docs/core_catalog/bindings/document.lm2#L59335):**
 
   ```lm2
-  document\json\jansson\object_getn(object := input_object; key := input_key; key_len := input_key_len)
+  document\json\jansson\object_getn(input_object input_key input_key_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -937,12 +977,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_1642e37251124437).
 
-- [`document\json\object_iter`](../../docs/core_catalog/bindings/document.lm2#L59938)
+- [`document\json\object_iter`](../../docs/core_catalog/bindings/document.lm2#L59942)
 
-  **Call shape:**
+  **Call shape [`json_object_iter`](../../docs/core_catalog/bindings/document.lm2#L59942):**
 
   ```lm2
-  document\json\jansson\object_iter(object := input_object)
+  document\json\jansson\object_iter(input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -951,12 +991,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e72b38bd02231c31).
 
-- [`document\json\object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L59501)
+- [`document\json\object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L59505)
 
-  **Call shape:**
+  **Call shape [`json_object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L59505):**
 
   ```lm2
-  document\json\jansson\object_iter_at(object := input_object; key := input_key)
+  document\json\jansson\object_iter_at(input_object input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -965,12 +1005,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a9f9ed56186d5497).
 
-- [`document\json\object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L59794)
+- [`document\json\object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L59798)
 
-  **Call shape:**
+  **Call shape [`json_object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L59798):**
 
   ```lm2
-  document\json\jansson\object_iter_key(iter := input_iter)
+  document\json\jansson\object_iter_key(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -979,12 +1019,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_16bd40e6dde5530b).
 
-- [`document\json\object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L59812)
+- [`document\json\object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L59816)
 
-  **Call shape:**
+  **Call shape [`json_object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L59816):**
 
   ```lm2
-  document\json\jansson\object_iter_key_len(iter := input_iter)
+  document\json\jansson\object_iter_key_len(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -993,12 +1033,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_194636187f291866).
 
-- [`document\json\object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L59651)
+- [`document\json\object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L59655)
 
-  **Call shape:**
+  **Call shape [`json_object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L59655):**
 
   ```lm2
-  document\json\jansson\object_iter_next(object := input_object; iter := input_iter)
+  document\json\jansson\object_iter_next(input_object input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1007,12 +1047,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_b18e5190b4f150a7).
 
-- [`document\json\object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L59665)
+- [`document\json\object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L59669)
 
-  **Call shape:**
+  **Call shape [`json_object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L59669):**
 
   ```lm2
-  document\json\jansson\object_iter_set(object := input_object; iter := input_iter; value := input_value)
+  document\json\jansson\object_iter_set(input_object input_iter input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1021,12 +1061,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_bc4ba060d23de549).
 
-- [`document\json\object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L59672)
+- [`document\json\object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L59676)
 
-  **Call shape:**
+  **Call shape [`json_object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L59676):**
 
   ```lm2
-  document\json\jansson\object_iter_set_new(object := input_object; iter := input_iter; value := input_value)
+  document\json\jansson\object_iter_set_new(input_object input_iter input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1035,12 +1075,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_1ad545e32d6ba13e).
 
-- [`document\json\object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L59803)
+- [`document\json\object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L59807)
 
-  **Call shape:**
+  **Call shape [`json_object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L59807):**
 
   ```lm2
-  document\json\jansson\object_iter_value(iter := input_iter)
+  document\json\jansson\object_iter_value(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1049,12 +1089,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a0e6b0b13694788d).
 
-- [`document\json\object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L59028)
+- [`document\json\object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L59032)
 
-  **Call shape:**
+  **Call shape [`json_object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L59032):**
 
   ```lm2
-  document\json\jansson\object_key_to_iter(key := input_key)
+  document\json\jansson\object_key_to_iter(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1063,12 +1103,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_df16e3d0369d958f).
 
-- [`document\json\object_size`](../../docs/core_catalog/bindings/document.lm2#L59090)
+- [`document\json\object_size`](../../docs/core_catalog/bindings/document.lm2#L59094)
 
-  **Call shape:**
+  **Call shape [`json_object_size`](../../docs/core_catalog/bindings/document.lm2#L59094):**
 
   ```lm2
-  document\json\jansson\object_size(object := input_object)
+  document\json\jansson\object_size(input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1084,14 +1124,14 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 | `object`, `newitem`, `target` | The JSON value/container acted on by the method. Add/replace takes a new node, get accesses an existing one and detach removes it from its container. |
 | `string`, `key`, `key_len` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 
-- [`document\json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L58146)
+- [`document\json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L58150)
 
   Given a root object and a target object, construct a pointer from one to the other.
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L58150):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_FindPointerFromObjectTo(object := input_object; target := input_target)
+  document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1100,12 +1140,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_49935e5612b8f5ae).
 
-- [`document\json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58017)
+- [`document\json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58021)
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58021):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_SortObjectCaseSensitive(object := input_object)
+  document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1114,12 +1154,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_9981830564d954f0).
 
-- [`document\json\DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58602)
+- [`document\json\DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58606)
 
-  **Call shape:**
+  **Call shape [`cJSON_DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58606):**
 
   ```lm2
-  document\json\cjson\DeleteItemFromObjectCaseSensitive(object := input_object; string := input_string)
+  document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1128,12 +1168,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0f9e66223f1bfa29).
 
-- [`document\json\DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58586)
+- [`document\json\DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58590)
 
-  **Call shape:**
+  **Call shape [`cJSON_DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58590):**
 
   ```lm2
-  document\json\cjson\DetachItemFromObjectCaseSensitive(object := input_object; string := input_string)
+  document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1142,12 +1182,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_a7e695f9f8d08be0).
 
-- [`document\json\ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58665)
+- [`document\json\ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58669)
 
-  **Call shape:**
+  **Call shape [`cJSON_ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58669):**
 
   ```lm2
-  document\json\cjson\ReplaceItemInObjectCaseSensitive(object := input_object; string := input_string; newitem := input_newitem)
+  document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1156,12 +1196,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_91544beecd21763f).
 
-- [`document\json\object_clear`](../../docs/core_catalog/bindings/document.lm2#L59929)
+- [`document\json\object_clear`](../../docs/core_catalog/bindings/document.lm2#L59933)
 
-  **Call shape:**
+  **Call shape [`json_object_clear`](../../docs/core_catalog/bindings/document.lm2#L59933):**
 
   ```lm2
-  document\json\jansson\object_clear(object := input_object)
+  document\json\jansson\object_clear(input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1170,12 +1210,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_200ba5602528a847).
 
-- [`document\json\object_del`](../../docs/core_catalog/bindings/document.lm2#L59490)
+- [`document\json\object_del`](../../docs/core_catalog/bindings/document.lm2#L59494)
 
-  **Call shape:**
+  **Call shape [`json_object_del`](../../docs/core_catalog/bindings/document.lm2#L59494):**
 
   ```lm2
-  document\json\jansson\object_del(object := input_object; key := input_key)
+  document\json\jansson\object_del(input_object input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1184,12 +1224,12 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_4da1123788a4be94).
 
-- [`document\json\object_deln`](../../docs/core_catalog/bindings/document.lm2#L59567)
+- [`document\json\object_deln`](../../docs/core_catalog/bindings/document.lm2#L59571)
 
-  **Call shape:**
+  **Call shape [`json_object_deln`](../../docs/core_catalog/bindings/document.lm2#L59571):**
 
   ```lm2
-  document\json\jansson\object_deln(object := input_object; key := input_key; key_len := input_key_len)
+  document\json\jansson\object_deln(input_object input_key input_key_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1198,14 +1238,14 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_d9b3ba101d370768).
 
-- [`document\json\object_seed`](../../docs/core_catalog/bindings/document.lm2#L59967)
+- [`document\json\object_seed`](../../docs/core_catalog/bindings/document.lm2#L59971)
 
   getters, setters, manipulation
 
-  **Call shape:**
+  **Call shape [`json_object_seed`](../../docs/core_catalog/bindings/document.lm2#L59971):**
 
   ```lm2
-  document\json\jansson\object_seed(seed := input_seed)
+  document\json\jansson\object_seed(input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1225,14 +1265,14 @@ An array stores ordered values. An index selects an element and size counts elem
 | `index`, `which`, `count`, `ind` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `numbers`, `strings` | A scalar, source text or value array used to create JSON. In NCJ, sort denotes the JSON node kind. |
 
-- [`document\json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L58241)
+- [`document\json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L58245)
 
   Utility for generating patch array entries.
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L58245):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_AddPatchToArray(array := input_array; operation := input_operation; path := input_path; value := input_value)
+  document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1241,14 +1281,14 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_a07c7d30624aa936).
 
-- [`document\json\AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L58809)
+- [`document\json\AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L58813)
 
   Append reference to item to the specified array/object. Use this when you want to add an existing cJSON to a new cJSON, but don't want to corrupt your existing cJSON.
 
-  **Call shape:**
+  **Call shape [`cJSON_AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L58813):**
 
   ```lm2
-  document\json\cjson\AddItemReferenceToArray(array := input_array; item := input_item)
+  document\json\cjson\AddItemReferenceToArray(input_array input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1257,7 +1297,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_b4e1b120b313bb47).
 
-- [`document\json\AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L58816)
+- [`document\json\AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L58820)
 
   Append item to the specified array/object.
 
@@ -1281,11 +1321,19 @@ An array stores ordered values. An index selects an element and size counts elem
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L58820):**
+
+  ```lm2
+  document\json\cjson\AddItemToArray(input_array input_item)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cJSON.h:227](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L227) · [cJSON.h:228](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_ef79228db58cf768).
 
-- [`document\json\CreateArray`](../../docs/core_catalog/bindings/document.lm2#L58765)
+- [`document\json\CreateArray`](../../docs/core_catalog/bindings/document.lm2#L58769)
 
   **Upstream usage excerpt:**
 
@@ -1307,16 +1355,24 @@ An array stores ordered values. An index selects an element and size counts elem
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_CreateArray`](../../docs/core_catalog/bindings/document.lm2#L58769):**
+
+  ```lm2
+  document\json\cjson\CreateArray()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [cJSON.h:209](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L209) · [test.c:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L194)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_ddc3525e2fb4c934).
 
-- [`document\json\CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L58037)
+- [`document\json\CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L58041)
 
-  **Call shape:**
+  **Call shape [`cJSON_CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L58041):**
 
   ```lm2
-  document\json\cjson\CreateArrayReference(child := input_child)
+  document\json\cjson\CreateArrayReference(input_child)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1325,12 +1381,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_12d7a6c318ff6b47).
 
-- [`document\json\CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L58510)
+- [`document\json\CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L58514)
 
-  **Call shape:**
+  **Call shape [`cJSON_CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L58514):**
 
   ```lm2
-  document\json\cjson\CreateDoubleArray(numbers := input_numbers; count := input_count)
+  document\json\cjson\CreateDoubleArray(input_numbers input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1339,12 +1395,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_6de62591e40aaef6).
 
-- [`document\json\CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L58522)
+- [`document\json\CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L58526)
 
-  **Call shape:**
+  **Call shape [`cJSON_CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L58526):**
 
   ```lm2
-  document\json\cjson\CreateFloatArray(numbers := input_numbers; count := input_count)
+  document\json\cjson\CreateFloatArray(input_numbers input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1353,7 +1409,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_73a73a8a11767810).
 
-- [`document\json\CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L58536)
+- [`document\json\CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L58540)
 
   These utilities create an Array of count items. The parameter count cannot be greater than the number of elements in the number array, otherwise array access will be out of bounds.
 
@@ -1377,11 +1433,19 @@ An array stores ordered values. An index selects an element and size counts elem
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L58540):**
+
+  ```lm2
+  document\json\cjson\CreateIntArray(input_numbers input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cJSON.h:220](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L220) · [cJSON.h:222](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_d868d9881e6c8bea).
 
-- [`document\json\CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L58498)
+- [`document\json\CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L58502)
 
   **Upstream usage excerpt:**
 
@@ -1403,16 +1467,24 @@ An array stores ordered values. An index selects an element and size counts elem
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L58502):**
+
+  ```lm2
+  document\json\cjson\CreateStringArray(input_strings input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cJSON.h:225](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L225) · [test.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_6a4825ad69241e2d).
 
-- [`document\json\DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58700)
+- [`document\json\DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58704)
 
-  **Call shape:**
+  **Call shape [`cJSON_DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58704):**
 
   ```lm2
-  document\json\cjson\DeleteItemFromArray(array := input_array; which := input_which)
+  document\json\cjson\DeleteItemFromArray(input_array input_which)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1421,12 +1493,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_5516e9f341108c34).
 
-- [`document\json\DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58690)
+- [`document\json\DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58694)
 
-  **Call shape:**
+  **Call shape [`cJSON_DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58694):**
 
   ```lm2
-  document\json\cjson\DetachItemFromArray(array := input_array; which := input_which)
+  document\json\cjson\DetachItemFromArray(input_array input_which)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1435,14 +1507,14 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_96fd59068a047c58).
 
-- [`document\json\DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58549)
+- [`document\json\DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58553)
 
   Remove/Detach items from Arrays/Objects.
 
-  **Call shape:**
+  **Call shape [`cJSON_DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58553):**
 
   ```lm2
-  document\json\cjson\DetachItemViaPointer(parent := input_parent; item := input_item)
+  document\json\cjson\DetachItemViaPointer(input_parent input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1451,14 +1523,14 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c0efa9342246610d).
 
-- [`document\json\GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L58391)
+- [`document\json\GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L58395)
 
   Retrieve item number "index" from array "array". Returns NULL if unsuccessful.
 
-  **Call shape:**
+  **Call shape [`cJSON_GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L58395):**
 
   ```lm2
-  document\json\cjson\GetArrayItem(array := input_array; index := input_index)
+  document\json\cjson\GetArrayItem(input_array input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1467,14 +1539,14 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_7ab11c51415909db).
 
-- [`document\json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L58028)
+- [`document\json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L58032)
 
   Returns the number of items in an array (or object).
 
-  **Call shape:**
+  **Call shape [`cJSON_GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L58032):**
 
   ```lm2
-  document\json\cjson\GetArraySize(array := input_array)
+  document\json\cjson\GetArraySize(input_array)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1483,14 +1555,14 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_7996a557560719f4).
 
-- [`document\json\InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58715)
+- [`document\json\InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58719)
 
   Update array items.
 
-  **Call shape:**
+  **Call shape [`cJSON_InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58719):**
 
   ```lm2
-  document\json\cjson\InsertItemInArray(array := input_array; which := input_which; newitem := input_newitem)
+  document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1499,12 +1571,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0f91941d3da3dfc9).
 
-- [`document\json\IsArray`](../../docs/core_catalog/bindings/document.lm2#L58069)
+- [`document\json\IsArray`](../../docs/core_catalog/bindings/document.lm2#L58073)
 
-  **Call shape:**
+  **Call shape [`cJSON_IsArray`](../../docs/core_catalog/bindings/document.lm2#L58073):**
 
   ```lm2
-  document\json\cjson\IsArray(item := input_item)
+  document\json\cjson\IsArray(input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1513,12 +1585,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_40f72071b318024b).
 
-- [`document\json\ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58722)
+- [`document\json\ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58726)
 
-  **Call shape:**
+  **Call shape [`cJSON_ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58726):**
 
   ```lm2
-  document\json\cjson\ReplaceItemInArray(array := input_array; which := input_which; newitem := input_newitem)
+  document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1527,12 +1599,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_e8fcbd1498ab55f2).
 
-- [`document\json\ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58326)
+- [`document\json\ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58330)
 
-  **Call shape:**
+  **Call shape [`cJSON_ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58330):**
 
   ```lm2
-  document\json\cjson\ReplaceItemViaPointer(parent := input_parent; item := input_item; replacement := input_replacement)
+  document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1541,11 +1613,11 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_e6ef052750e8a8e5).
 
-- [`document\json\array`](../../docs/core_catalog/bindings/document.lm2#L59762)
+- [`document\json\array`](../../docs/core_catalog/bindings/document.lm2#L59766)
 
   array **
 
-  **Call shape:**
+  **Call shape [`json_array`](../../docs/core_catalog/bindings/document.lm2#L59766):**
 
   ```lm2
   document\json\jansson\array()
@@ -1557,12 +1629,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_93fa6a62ecd0e15c).
 
-- [`document\json\array_append`](../../docs/core_catalog/bindings/document.lm2#L59844)
+- [`document\json\array_append`](../../docs/core_catalog/bindings/document.lm2#L59848)
 
-  **Call shape:**
+  **Call shape [`json_array_append`](../../docs/core_catalog/bindings/document.lm2#L59848):**
 
   ```lm2
-  document\json\jansson\array_append(array := input_array; value := input_value)
+  document\json\jansson\array_append(input_array input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1571,12 +1643,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_869cd83e6124370b).
 
-- [`document\json\array_append_new`](../../docs/core_catalog/bindings/document.lm2#L59850)
+- [`document\json\array_append_new`](../../docs/core_catalog/bindings/document.lm2#L59854)
 
-  **Call shape:**
+  **Call shape [`json_array_append_new`](../../docs/core_catalog/bindings/document.lm2#L59854):**
 
   ```lm2
-  document\json\jansson\array_append_new(array := input_array; value := input_value)
+  document\json\jansson\array_append_new(input_array input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1585,12 +1657,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_dcde2798940ca59e).
 
-- [`document\json\array_clear`](../../docs/core_catalog/bindings/document.lm2#L59833)
+- [`document\json\array_clear`](../../docs/core_catalog/bindings/document.lm2#L59837)
 
-  **Call shape:**
+  **Call shape [`json_array_clear`](../../docs/core_catalog/bindings/document.lm2#L59837):**
 
   ```lm2
-  document\json\jansson\array_clear(array := input_array)
+  document\json\jansson\array_clear(input_array)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1599,12 +1671,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_aaee72289201d4b0).
 
-- [`document\json\array_extend`](../../docs/core_catalog/bindings/document.lm2#L59824)
+- [`document\json\array_extend`](../../docs/core_catalog/bindings/document.lm2#L59828)
 
-  **Call shape:**
+  **Call shape [`json_array_extend`](../../docs/core_catalog/bindings/document.lm2#L59828):**
 
   ```lm2
-  document\json\jansson\array_extend(array := input_array; other := input_other)
+  document\json\jansson\array_extend(input_array input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1613,12 +1685,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_3929a38ea37369b5).
 
-- [`document\json\array_get`](../../docs/core_catalog/bindings/document.lm2#L59387)
+- [`document\json\array_get`](../../docs/core_catalog/bindings/document.lm2#L59391)
 
-  **Call shape:**
+  **Call shape [`json_array_get`](../../docs/core_catalog/bindings/document.lm2#L59391):**
 
   ```lm2
-  document\json\jansson\array_get(array := input_array; index := input_index)
+  document\json\jansson\array_get(input_array input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1627,12 +1699,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_0fdd7fd9f7c002e2).
 
-- [`document\json\array_insert`](../../docs/core_catalog/bindings/document.lm2#L59716)
+- [`document\json\array_insert`](../../docs/core_catalog/bindings/document.lm2#L59720)
 
-  **Call shape:**
+  **Call shape [`json_array_insert`](../../docs/core_catalog/bindings/document.lm2#L59720):**
 
   ```lm2
-  document\json\jansson\array_insert(array := input_array; ind := input_ind; value := input_value)
+  document\json\jansson\array_insert(input_array input_ind input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1641,12 +1713,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e746b9dd76031947).
 
-- [`document\json\array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L59736)
+- [`document\json\array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L59740)
 
-  **Call shape:**
+  **Call shape [`json_array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L59740):**
 
   ```lm2
-  document\json\jansson\array_insert_new(array := input_array; index := input_index; value := input_value)
+  document\json\jansson\array_insert_new(input_array input_index input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1655,12 +1727,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_91fadc09aa8bb619).
 
-- [`document\json\array_remove`](../../docs/core_catalog/bindings/document.lm2#L59702)
+- [`document\json\array_remove`](../../docs/core_catalog/bindings/document.lm2#L59706)
 
-  **Call shape:**
+  **Call shape [`json_array_remove`](../../docs/core_catalog/bindings/document.lm2#L59706):**
 
   ```lm2
-  document\json\jansson\array_remove(array := input_array; index := input_index)
+  document\json\jansson\array_remove(input_array input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1669,12 +1741,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_d40ab37dd578ba11).
 
-- [`document\json\array_set`](../../docs/core_catalog/bindings/document.lm2#L59723)
+- [`document\json\array_set`](../../docs/core_catalog/bindings/document.lm2#L59727)
 
-  **Call shape:**
+  **Call shape [`json_array_set`](../../docs/core_catalog/bindings/document.lm2#L59727):**
 
   ```lm2
-  document\json\jansson\array_set(array := input_array; ind := input_ind; value := input_value)
+  document\json\jansson\array_set(input_array input_ind input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1683,12 +1755,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_eb6cf46792a72f6e).
 
-- [`document\json\array_set_new`](../../docs/core_catalog/bindings/document.lm2#L59743)
+- [`document\json\array_set_new`](../../docs/core_catalog/bindings/document.lm2#L59747)
 
-  **Call shape:**
+  **Call shape [`json_array_set_new`](../../docs/core_catalog/bindings/document.lm2#L59747):**
 
   ```lm2
-  document\json\jansson\array_set_new(array := input_array; index := input_index; value := input_value)
+  document\json\jansson\array_set_new(input_array input_index input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1697,12 +1769,12 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_013046d98d4bfcf6).
 
-- [`document\json\array_size`](../../docs/core_catalog/bindings/document.lm2#L59062)
+- [`document\json\array_size`](../../docs/core_catalog/bindings/document.lm2#L59066)
 
-  **Call shape:**
+  **Call shape [`json_array_size`](../../docs/core_catalog/bindings/document.lm2#L59066):**
 
   ```lm2
-  document\json\jansson\array_size(array := input_array)
+  document\json\jansson\array_size(input_array)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1724,7 +1796,7 @@ Examples:
         c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d: array
         return: int
         run:
-            return: document\json\GetArraySize(array := array)
+            return: document\json\GetArraySize(array)
 ```
 
 Native inputs of this example:
@@ -1755,14 +1827,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 | `string`, `key` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `len`, `sort`, `integer`, `real`, `number`, `boolean`, `valuestring` | A scalar, source text or value array used to create JSON. In NCJ, sort denotes the JSON node kind. |
 
-- [`document\json\NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L60408)
+- [`document\json\NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L60412)
 
   Append an atomic value to an array or dict object.
 
-  **Call shape:**
+  **Call shape [`NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L60412):**
 
   ```lm2
-  document\json\netcdf\NCJaddstring(json := input_json; sort := input_sort; s := input_s)
+  document\json\netcdf\NCJaddstring(input_json input_sort input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1771,14 +1843,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e35390824b54e6ef).
 
-- [`document\json\NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L60422)
+- [`document\json\NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L60426)
 
   Append string value to an array or dict object.
 
-  **Call shape:**
+  **Call shape [`NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L60426):**
 
   ```lm2
-  document\json\netcdf\NCJappendstring(object := input_object; sort := input_sort; s := input_s)
+  document\json\netcdf\NCJappendstring(input_object input_sort input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1787,14 +1859,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7068552461a41a37).
 
-- [`document\json\NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L60364)
+- [`document\json\NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L60368)
 
   Insert key-value pair into a dict object. key and value will be copied
 
-  **Call shape:**
+  **Call shape [`NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L60368):**
 
   ```lm2
-  document\json\netcdf\NCJinsertstring(object := input_object; key := input_key; value := input_value)
+  document\json\netcdf\NCJinsertstring(input_object input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1803,14 +1875,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9e6b722a66fac293).
 
-- [`document\json\NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L60291)
+- [`document\json\NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L60295)
 
   Create new json object with given string content
 
-  **Call shape:**
+  **Call shape [`NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L60295):**
 
   ```lm2
-  document\json\netcdf\NCJnewstring(sort := input_sort; value := input_value; jsonp := input_jsonp)
+  document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1819,14 +1891,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4839f8bbb92435c6).
 
-- [`document\json\NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L60321)
+- [`document\json\NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L60325)
 
   Create new json object with given counted string content
 
-  **Call shape:**
+  **Call shape [`NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L60325):**
 
   ```lm2
-  document\json\netcdf\NCJnewstringn(sort := input_sort; len := input_len; value := input_value; jsonp := input_jsonp)
+  document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1835,12 +1907,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7f3f63a2957bff6d).
 
-- [`document\json\CreateBool`](../../docs/core_catalog/bindings/document.lm2#L57971)
+- [`document\json\CreateBool`](../../docs/core_catalog/bindings/document.lm2#L57975)
 
-  **Call shape:**
+  **Call shape [`cJSON_CreateBool`](../../docs/core_catalog/bindings/document.lm2#L57975):**
 
   ```lm2
-  document\json\cjson\CreateBool(boolean := input_boolean)
+  document\json\cjson\CreateBool(input_boolean)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1849,9 +1921,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0ec1f23e77ce61c8).
 
-- [`document\json\CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L58770)
+- [`document\json\CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L58774)
 
-  **Call shape:**
+  **Call shape [`cJSON_CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L58774):**
 
   ```lm2
   document\json\cjson\CreateFalse()
@@ -1863,11 +1935,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_8d882cbd2e36b344).
 
-- [`document\json\CreateNull`](../../docs/core_catalog/bindings/document.lm2#L58776)
+- [`document\json\CreateNull`](../../docs/core_catalog/bindings/document.lm2#L58780)
 
   These calls create a cJSON item of the appropriate type.
 
-  **Call shape:**
+  **Call shape [`cJSON_CreateNull`](../../docs/core_catalog/bindings/document.lm2#L58780):**
 
   ```lm2
   document\json\cjson\CreateNull()
@@ -1879,12 +1951,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_55eb6cb3082f6b16).
 
-- [`document\json\CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L58192)
+- [`document\json\CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L58196)
 
-  **Call shape:**
+  **Call shape [`cJSON_CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L58196):**
 
   ```lm2
-  document\json\cjson\CreateNumber(num := input_num)
+  document\json\cjson\CreateNumber(input_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1893,7 +1965,7 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_72fec9bea70cfa89).
 
-- [`document\json\CreateString`](../../docs/core_catalog/bindings/document.lm2#L58166)
+- [`document\json\CreateString`](../../docs/core_catalog/bindings/document.lm2#L58170)
 
   **Upstream usage excerpt:**
 
@@ -1915,18 +1987,26 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_CreateString`](../../docs/core_catalog/bindings/document.lm2#L58170):**
+
+  ```lm2
+  document\json\cjson\CreateString(input_string)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cJSON.h:206](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L206) · [test.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/cjson/test.c#L169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0896bc4d15671f96).
 
-- [`document\json\CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L58172)
+- [`document\json\CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L58176)
 
   Create a string where valuestring references a string so it will not be freed by cJSON_Delete
 
-  **Call shape:**
+  **Call shape [`cJSON_CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L58176):**
 
   ```lm2
-  document\json\cjson\CreateStringReference(string := input_string)
+  document\json\cjson\CreateStringReference(input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1935,9 +2015,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_572f2d4478e81705).
 
-- [`document\json\CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L58786)
+- [`document\json\CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L58790)
 
-  **Call shape:**
+  **Call shape [`cJSON_CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L58790):**
 
   ```lm2
   document\json\cjson\CreateTrue()
@@ -1949,12 +2029,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c22f956b8c477581).
 
-- [`document\json\GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L58124)
+- [`document\json\GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L58128)
 
-  **Call shape:**
+  **Call shape [`cJSON_GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L58128):**
 
   ```lm2
-  document\json\cjson\GetNumberValue(item := input_item)
+  document\json\cjson\GetNumberValue(input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1963,14 +2043,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_298964f847a81abd).
 
-- [`document\json\GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L58134)
+- [`document\json\GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L58138)
 
   Check item type and return its value
 
-  **Call shape:**
+  **Call shape [`cJSON_GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L58138):**
 
   ```lm2
-  document\json\cjson\GetStringValue(item := input_item)
+  document\json\cjson\GetStringValue(input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1979,12 +2059,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_262fa54ff6113e0d).
 
-- [`document\json\IsBool`](../../docs/core_catalog/bindings/document.lm2#L58074)
+- [`document\json\IsBool`](../../docs/core_catalog/bindings/document.lm2#L58078)
 
-  **Call shape:**
+  **Call shape [`cJSON_IsBool`](../../docs/core_catalog/bindings/document.lm2#L58078):**
 
   ```lm2
-  document\json\cjson\IsBool(item := input_item)
+  document\json\cjson\IsBool(input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1993,12 +2073,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_6a0ddea37a20d74e).
 
-- [`document\json\IsFalse`](../../docs/core_catalog/bindings/document.lm2#L58079)
+- [`document\json\IsFalse`](../../docs/core_catalog/bindings/document.lm2#L58083)
 
-  **Call shape:**
+  **Call shape [`cJSON_IsFalse`](../../docs/core_catalog/bindings/document.lm2#L58083):**
 
   ```lm2
-  document\json\cjson\IsFalse(item := input_item)
+  document\json\cjson\IsFalse(input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2007,14 +2087,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c571cb2e33aa3ded).
 
-- [`document\json\IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L58085)
+- [`document\json\IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L58089)
 
   These functions check the type of an item
 
-  **Call shape:**
+  **Call shape [`cJSON_IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L58089):**
 
   ```lm2
-  document\json\cjson\IsInvalid(item := input_item)
+  document\json\cjson\IsInvalid(input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2023,12 +2103,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_f6edb7b8f71c3b58).
 
-- [`document\json\IsNull`](../../docs/core_catalog/bindings/document.lm2#L58090)
+- [`document\json\IsNull`](../../docs/core_catalog/bindings/document.lm2#L58094)
 
-  **Call shape:**
+  **Call shape [`cJSON_IsNull`](../../docs/core_catalog/bindings/document.lm2#L58094):**
 
   ```lm2
-  document\json\cjson\IsNull(item := input_item)
+  document\json\cjson\IsNull(input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2037,12 +2117,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_947bbfc53ed53b1c).
 
-- [`document\json\IsNumber`](../../docs/core_catalog/bindings/document.lm2#L58095)
+- [`document\json\IsNumber`](../../docs/core_catalog/bindings/document.lm2#L58099)
 
-  **Call shape:**
+  **Call shape [`cJSON_IsNumber`](../../docs/core_catalog/bindings/document.lm2#L58099):**
 
   ```lm2
-  document\json\cjson\IsNumber(item := input_item)
+  document\json\cjson\IsNumber(input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2051,12 +2131,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_b9de74b4c3d2ce70).
 
-- [`document\json\IsRaw`](../../docs/core_catalog/bindings/document.lm2#L58105)
+- [`document\json\IsRaw`](../../docs/core_catalog/bindings/document.lm2#L58109)
 
-  **Call shape:**
+  **Call shape [`cJSON_IsRaw`](../../docs/core_catalog/bindings/document.lm2#L58109):**
 
   ```lm2
-  document\json\cjson\IsRaw(item := input_item)
+  document\json\cjson\IsRaw(input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2065,12 +2145,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_3c12740fda6d7661).
 
-- [`document\json\IsString`](../../docs/core_catalog/bindings/document.lm2#L58110)
+- [`document\json\IsString`](../../docs/core_catalog/bindings/document.lm2#L58114)
 
-  **Call shape:**
+  **Call shape [`cJSON_IsString`](../../docs/core_catalog/bindings/document.lm2#L58114):**
 
   ```lm2
-  document\json\cjson\IsString(item := input_item)
+  document\json\cjson\IsString(input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2079,12 +2159,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_cfea6d78c22a84c5).
 
-- [`document\json\IsTrue`](../../docs/core_catalog/bindings/document.lm2#L58115)
+- [`document\json\IsTrue`](../../docs/core_catalog/bindings/document.lm2#L58119)
 
-  **Call shape:**
+  **Call shape [`cJSON_IsTrue`](../../docs/core_catalog/bindings/document.lm2#L58119):**
 
   ```lm2
-  document\json\cjson\IsTrue(item := input_item)
+  document\json\cjson\IsTrue(input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2093,14 +2173,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_451fad2f91a06a8f).
 
-- [`document\json\SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L58678)
+- [`document\json\SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L58682)
 
   helper for the cJSON_SetNumberValue macro
 
-  **Call shape:**
+  **Call shape [`cJSON_SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L58682):**
 
   ```lm2
-  document\json\cjson\SetNumberHelper(object := input_object; number := input_number)
+  document\json\cjson\SetNumberHelper(input_object input_number)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2109,14 +2189,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_64fd9ff7160b37f2).
 
-- [`document\json\SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L58614)
+- [`document\json\SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L58618)
 
   Change the valuestring of a cJSON_String object, only takes effect when type of object is cJSON_String
 
-  **Call shape:**
+  **Call shape [`cJSON_SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L58618):**
 
   ```lm2
-  document\json\cjson\SetValuestring(object := input_object; valuestring := input_valuestring)
+  document\json\cjson\SetValuestring(input_object input_valuestring)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2125,9 +2205,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_e0fcbbfe16a474bd).
 
-- [`document\json\false`](../../docs/core_catalog/bindings/document.lm2#L59767)
+- [`document\json\false`](../../docs/core_catalog/bindings/document.lm2#L59771)
 
-  **Call shape:**
+  **Call shape [`json_false`](../../docs/core_catalog/bindings/document.lm2#L59771):**
 
   ```lm2
   document\json\jansson\false()
@@ -2139,14 +2219,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e8a81c1c0eb2c33b).
 
-- [`document\json\integer`](../../docs/core_catalog/bindings/document.lm2#L59018)
+- [`document\json\integer`](../../docs/core_catalog/bindings/document.lm2#L59022)
 
   integer **
 
-  **Call shape:**
+  **Call shape [`json_integer`](../../docs/core_catalog/bindings/document.lm2#L59022):**
 
   ```lm2
-  document\json\jansson\integer(value := input_value)
+  document\json\jansson\integer(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2155,12 +2235,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a7cffc64e44397ab).
 
-- [`document\json\integer_set`](../../docs/core_catalog/bindings/document.lm2#L59478)
+- [`document\json\integer_set`](../../docs/core_catalog/bindings/document.lm2#L59482)
 
-  **Call shape:**
+  **Call shape [`json_integer_set`](../../docs/core_catalog/bindings/document.lm2#L59482):**
 
   ```lm2
-  document\json\jansson\integer_set(integer := input_integer; value := input_value)
+  document\json\jansson\integer_set(input_integer input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2169,12 +2249,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_3f0516e89a24bbe6).
 
-- [`document\json\integer_value`](../../docs/core_catalog/bindings/document.lm2#L59071)
+- [`document\json\integer_value`](../../docs/core_catalog/bindings/document.lm2#L59075)
 
-  **Call shape:**
+  **Call shape [`json_integer_value`](../../docs/core_catalog/bindings/document.lm2#L59075):**
 
   ```lm2
-  document\json\jansson\integer_value(integer := input_integer)
+  document\json\jansson\integer_value(input_integer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2183,9 +2263,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a25c15bc972eb10a).
 
-- [`document\json\null`](../../docs/core_catalog/bindings/document.lm2#L59772)
+- [`document\json\null`](../../docs/core_catalog/bindings/document.lm2#L59776)
 
-  **Call shape:**
+  **Call shape [`json_null`](../../docs/core_catalog/bindings/document.lm2#L59776):**
 
   ```lm2
   document\json\jansson\null()
@@ -2197,14 +2277,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_d45d771b27ee3a11).
 
-- [`document\json\number_value`](../../docs/core_catalog/bindings/document.lm2#L59081)
+- [`document\json\number_value`](../../docs/core_catalog/bindings/document.lm2#L59085)
 
   number **
 
-  **Call shape:**
+  **Call shape [`json_number_value`](../../docs/core_catalog/bindings/document.lm2#L59085):**
 
   ```lm2
-  document\json\jansson\number_value(json := input_json)
+  document\json\jansson\number_value(input_json)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2213,14 +2293,14 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_d3554a9c0c990f82).
 
-- [`document\json\real`](../../docs/core_catalog/bindings/document.lm2#L59149)
+- [`document\json\real`](../../docs/core_catalog/bindings/document.lm2#L59153)
 
   real **
 
-  **Call shape:**
+  **Call shape [`json_real`](../../docs/core_catalog/bindings/document.lm2#L59153):**
 
   ```lm2
-  document\json\jansson\real(value := input_value)
+  document\json\jansson\real(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2229,12 +2309,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e4e86c2173006d3f).
 
-- [`document\json\real_set`](../../docs/core_catalog/bindings/document.lm2#L59639)
+- [`document\json\real_set`](../../docs/core_catalog/bindings/document.lm2#L59643)
 
-  **Call shape:**
+  **Call shape [`json_real_set`](../../docs/core_catalog/bindings/document.lm2#L59643):**
 
   ```lm2
-  document\json\jansson\real_set(real := input_real; value := input_value)
+  document\json\jansson\real_set(input_real input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2243,12 +2323,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_9c55e11a69a4709e).
 
-- [`document\json\real_value`](../../docs/core_catalog/bindings/document.lm2#L59099)
+- [`document\json\real_value`](../../docs/core_catalog/bindings/document.lm2#L59103)
 
-  **Call shape:**
+  **Call shape [`json_real_value`](../../docs/core_catalog/bindings/document.lm2#L59103):**
 
   ```lm2
-  document\json\jansson\real_value(real := input_real)
+  document\json\jansson\real_value(input_real)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2257,12 +2337,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_ddeb70d6e46238df).
 
-- [`document\json\string`](../../docs/core_catalog/bindings/document.lm2#L59037)
+- [`document\json\string`](../../docs/core_catalog/bindings/document.lm2#L59041)
 
-  **Call shape:**
+  **Call shape [`json_string`](../../docs/core_catalog/bindings/document.lm2#L59041):**
 
   ```lm2
-  document\json\jansson\string(value := input_value)
+  document\json\jansson\string(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2271,12 +2351,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a7e78d2668b00673).
 
-- [`document\json\string_length`](../../docs/core_catalog/bindings/document.lm2#L59117)
+- [`document\json\string_length`](../../docs/core_catalog/bindings/document.lm2#L59121)
 
-  **Call shape:**
+  **Call shape [`json_string_length`](../../docs/core_catalog/bindings/document.lm2#L59121):**
 
   ```lm2
-  document\json\jansson\string_length(string := input_string)
+  document\json\jansson\string_length(input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2285,12 +2365,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_096d9072c0f40e04).
 
-- [`document\json\string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59042)
+- [`document\json\string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59046)
 
-  **Call shape:**
+  **Call shape [`json_string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59046):**
 
   ```lm2
-  document\json\jansson\string_nocheck(value := input_value)
+  document\json\jansson\string_nocheck(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2299,12 +2379,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_8731e3f85109456f).
 
-- [`document\json\string_set`](../../docs/core_catalog/bindings/document.lm2#L59512)
+- [`document\json\string_set`](../../docs/core_catalog/bindings/document.lm2#L59516)
 
-  **Call shape:**
+  **Call shape [`json_string_set`](../../docs/core_catalog/bindings/document.lm2#L59516):**
 
   ```lm2
-  document\json\jansson\string_set(string := input_string; value := input_value)
+  document\json\jansson\string_set(input_string input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2313,12 +2393,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_674aba17385188a5).
 
-- [`document\json\string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59518)
+- [`document\json\string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59522)
 
-  **Call shape:**
+  **Call shape [`json_string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59522):**
 
   ```lm2
-  document\json\jansson\string_set_nocheck(string := input_string; value := input_value)
+  document\json\jansson\string_set_nocheck(input_string input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2327,12 +2407,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e93ebcd9c60f22c9).
 
-- [`document\json\string_setn`](../../docs/core_catalog/bindings/document.lm2#L59580)
+- [`document\json\string_setn`](../../docs/core_catalog/bindings/document.lm2#L59584)
 
-  **Call shape:**
+  **Call shape [`json_string_setn`](../../docs/core_catalog/bindings/document.lm2#L59584):**
 
   ```lm2
-  document\json\jansson\string_setn(string := input_string; value := input_value; len := input_len)
+  document\json\jansson\string_setn(input_string input_value input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2341,12 +2421,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_dfce0d50b6d9b57d).
 
-- [`document\json\string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59587)
+- [`document\json\string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59591)
 
-  **Call shape:**
+  **Call shape [`json_string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59591):**
 
   ```lm2
-  document\json\jansson\string_setn_nocheck(string := input_string; value := input_value; len := input_len)
+  document\json\jansson\string_setn_nocheck(input_string input_value input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2355,12 +2435,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_8d5ae43ddf530b53).
 
-- [`document\json\string_value`](../../docs/core_catalog/bindings/document.lm2#L59108)
+- [`document\json\string_value`](../../docs/core_catalog/bindings/document.lm2#L59112)
 
-  **Call shape:**
+  **Call shape [`json_string_value`](../../docs/core_catalog/bindings/document.lm2#L59112):**
 
   ```lm2
-  document\json\jansson\string_value(string := input_string)
+  document\json\jansson\string_value(input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2369,12 +2449,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_109b988686584608).
 
-- [`document\json\stringn`](../../docs/core_catalog/bindings/document.lm2#L59227)
+- [`document\json\stringn`](../../docs/core_catalog/bindings/document.lm2#L59231)
 
-  **Call shape:**
+  **Call shape [`json_stringn`](../../docs/core_catalog/bindings/document.lm2#L59231):**
 
   ```lm2
-  document\json\jansson\stringn(value := input_value; len := input_len)
+  document\json\jansson\stringn(input_value input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2383,12 +2463,12 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a64763c3bd53caa7).
 
-- [`document\json\stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59233)
+- [`document\json\stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59237)
 
-  **Call shape:**
+  **Call shape [`json_stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59237):**
 
   ```lm2
-  document\json\jansson\stringn_nocheck(value := input_value; len := input_len)
+  document\json\jansson\stringn_nocheck(input_value input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2397,11 +2477,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_0a007480efc1010f).
 
-- [`document\json\true`](../../docs/core_catalog/bindings/document.lm2#L59784)
+- [`document\json\true`](../../docs/core_catalog/bindings/document.lm2#L59788)
 
   simple values **
 
-  **Call shape:**
+  **Call shape [`json_true`](../../docs/core_catalog/bindings/document.lm2#L59788):**
 
   ```lm2
   document\json\jansson\true()
@@ -2424,14 +2504,14 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 | `key` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `flags`, `fmt`, `buffer`, `output`, `length`, `prebuffer`, `format`, `callback` | Parse/output mode, diagnostic error and a text buffer or callback. A Jansson callback receives user data; output/textp receives allocated text where specified. |
 
-- [`document\json\NCJdump`](../../docs/core_catalog/bindings/document.lm2#L60246)
+- [`document\json\NCJdump`](../../docs/core_catalog/bindings/document.lm2#L60250)
 
   dump NCjson* object to output file
 
-  **Call shape:**
+  **Call shape [`NCJdump`](../../docs/core_catalog/bindings/document.lm2#L60250):**
 
   ```lm2
-  document\json\netcdf\NCJdump(json := input_json; flags := input_flags; arg3 := input_arg3)
+  document\json\netcdf\NCJdump(input_json input_flags input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2440,14 +2520,14 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_73f88ac109857adb).
 
-- [`document\json\NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L60393)
+- [`document\json\NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L60397)
 
   Overwrite key-value pair in a dict object. Act like NCJinsert if key not found
 
-  **Call shape:**
+  **Call shape [`NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L60397):**
 
   ```lm2
-  document\json\netcdf\NCJoverwrite(object := input_object; key := input_key; value := input_value)
+  document\json\netcdf\NCJoverwrite(input_object input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2456,7 +2536,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e847800ca78f9c91).
 
-- [`document\json\Print`](../../docs/core_catalog/bindings/document.lm2#L58053)
+- [`document\json\Print`](../../docs/core_catalog/bindings/document.lm2#L58057)
 
   Render a cJSON entity to text for transfer/storage.
 
@@ -2480,18 +2560,26 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_Print`](../../docs/core_catalog/bindings/document.lm2#L58057):**
+
+  ```lm2
+  document\json\cjson\Print(input_item)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cJSON.h:161](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L161) · [cJSON.h:162](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_daa1ad85f1c3d335).
 
-- [`document\json\PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L58407)
+- [`document\json\PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L58411)
 
   Render a cJSON entity to text using a buffered strategy. prebuffer is a guess at the final size. guessing well reduces reallocation. fmt=0 gives unformatted, =1 gives formatted
 
-  **Call shape:**
+  **Call shape [`cJSON_PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L58411):**
 
   ```lm2
-  document\json\cjson\PrintBuffered(item := input_item; prebuffer := input_prebuffer; fmt := input_fmt)
+  document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2500,7 +2588,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_637eec934817bced).
 
-- [`document\json\PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L58740)
+- [`document\json\PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L58744)
 
   NOTE: cJSON is not always 100% accurate in estimating how much memory it will use, so to be safe allocate 5 bytes more than you actually need
 
@@ -2524,18 +2612,26 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L58744):**
+
+  ```lm2
+  document\json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cJSON.h:168](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L168) · [cJSON.h:169](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_f95daf60173b78e0).
 
-- [`document\json\PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L58059)
+- [`document\json\PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L58063)
 
   Render a cJSON entity to text for transfer/storage without any formatting.
 
-  **Call shape:**
+  **Call shape [`cJSON_PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L58063):**
 
   ```lm2
-  document\json\cjson\PrintUnformatted(item := input_item)
+  document\json\cjson\PrintUnformatted(input_item)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2544,12 +2640,12 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_7a063f6659c8e1d6).
 
-- [`document\json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L59292)
+- [`document\json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L59296)
 
-  **Call shape:**
+  **Call shape [`json_dump_callback`](../../docs/core_catalog/bindings/document.lm2#L59296):**
 
   ```lm2
-  document\json\jansson\dump_callback(json := input_json; callback := input_callback; data := input_data; flags := input_flags)
+  document\json\jansson\dump_callback(input_json input_callback input_data input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2558,12 +2654,12 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_af4b923613ae09d9).
 
-- [`document\json\dump_file`](../../docs/core_catalog/bindings/document.lm2#L59318)
+- [`document\json\dump_file`](../../docs/core_catalog/bindings/document.lm2#L59322)
 
-  **Call shape:**
+  **Call shape [`json_dump_file`](../../docs/core_catalog/bindings/document.lm2#L59322):**
 
   ```lm2
-  document\json\jansson\dump_file(json := input_json; path := input_path; flags := input_flags)
+  document\json\jansson\dump_file(input_json input_path input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2572,12 +2668,12 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_ef98f85adcfbd30b).
 
-- [`document\json\dumpb`](../../docs/core_catalog/bindings/document.lm2#L59375)
+- [`document\json\dumpb`](../../docs/core_catalog/bindings/document.lm2#L59379)
 
-  **Call shape:**
+  **Call shape [`json_dumpb`](../../docs/core_catalog/bindings/document.lm2#L59379):**
 
   ```lm2
-  document\json\jansson\dumpb(json := input_json; buffer := input_buffer; size := input_size; flags := input_flags)
+  document\json\jansson\dumpb(input_json input_buffer input_size input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2586,12 +2682,12 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_1a40d491e65c96a6).
 
-- [`document\json\dumpf`](../../docs/core_catalog/bindings/document.lm2#L59359)
+- [`document\json\dumpf`](../../docs/core_catalog/bindings/document.lm2#L59363)
 
-  **Call shape:**
+  **Call shape [`json_dumpf`](../../docs/core_catalog/bindings/document.lm2#L59363):**
 
   ```lm2
-  document\json\jansson\dumpf(json := input_json; output := input_output; flags := input_flags)
+  document\json\jansson\dumpf(input_json input_output input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2600,12 +2696,12 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_1fde950fe44ebfe5).
 
-- [`document\json\dumpfd`](../../docs/core_catalog/bindings/document.lm2#L59345)
+- [`document\json\dumpfd`](../../docs/core_catalog/bindings/document.lm2#L59349)
 
-  **Call shape:**
+  **Call shape [`json_dumpfd`](../../docs/core_catalog/bindings/document.lm2#L59349):**
 
   ```lm2
-  document\json\jansson\dumpfd(json := input_json; output := input_output; flags := input_flags)
+  document\json\jansson\dumpfd(input_json input_output input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2614,12 +2710,12 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_6edc1ef179b468ac).
 
-- [`document\json\dumps`](../../docs/core_catalog/bindings/document.lm2#L59398)
+- [`document\json\dumps`](../../docs/core_catalog/bindings/document.lm2#L59402)
 
-  **Call shape:**
+  **Call shape [`json_dumps`](../../docs/core_catalog/bindings/document.lm2#L59402):**
 
   ```lm2
-  document\json\jansson\dumps(json := input_json; flags := input_flags)
+  document\json\jansson\dumps(input_json input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2632,18 +2728,18 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   sprintf
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `json_sprintf`:** variadic arguments require a finite typed specialization
 
   Source: [jansson.h:340](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L340) · [jansson.h:342](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_f40f7612785b2f6b).
 
-- [`document\json\vsprintf`](../../docs/core_catalog/bindings/document.lm2#L59215)
+- [`document\json\vsprintf`](../../docs/core_catalog/bindings/document.lm2#L59219)
 
-  **Call shape:**
+  **Call shape [`json_vsprintf`](../../docs/core_catalog/bindings/document.lm2#L59219):**
 
   ```lm2
-  document\json\jansson\vsprintf(fmt := input_fmt; ap := input_ap)
+  document\json\jansson\vsprintf(input_fmt input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2652,14 +2748,14 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_7f75ac2d2c3ad6b4).
 
-- [`document\json\NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L60261)
+- [`document\json\NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L60265)
 
   Unparser to convert NCjson object to text in buffer
 
-  **Call shape:**
+  **Call shape [`NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L60265):**
 
   ```lm2
-  document\json\netcdf\NCJunparse(json := input_json; flags := input_flags; textp := input_textp)
+  document\json\netcdf\NCJunparse(input_json input_flags input_textp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2681,14 +2777,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 | `key`, `n` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `object`, `key`, `json`, `value`, `dict`, `clonep`, `valuep`, `outsort` | An NCJ value, dictionary key and locations for a node/copy/kind. Copying returns an independent representation through clonep. |
 
-- [`document\json\NCJappend`](../../docs/core_catalog/bindings/document.lm2#L60470)
+- [`document\json\NCJappend`](../../docs/core_catalog/bindings/document.lm2#L60474)
 
   Append value to an array or dict object.
 
-  **Call shape:**
+  **Call shape [`NCJappend`](../../docs/core_catalog/bindings/document.lm2#L60474):**
 
   ```lm2
-  document\json\netcdf\NCJappend(object := input_object; value := input_value)
+  document\json\netcdf\NCJappend(input_object input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2697,14 +2793,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_661e470e6a3e732d).
 
-- [`document\json\NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L60334)
+- [`document\json\NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L60338)
 
   Append int value to an array or dict object.
 
-  **Call shape:**
+  **Call shape [`NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L60338):**
 
   ```lm2
-  document\json\netcdf\NCJappendint(object := input_object; n := input_n)
+  document\json\netcdf\NCJappendint(input_object input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2713,14 +2809,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_da1d17e1f998d296).
 
-- [`document\json\NCJclone`](../../docs/core_catalog/bindings/document.lm2#L60219)
+- [`document\json\NCJclone`](../../docs/core_catalog/bindings/document.lm2#L60223)
 
   Deep clone a json object
 
-  **Call shape:**
+  **Call shape [`NCJclone`](../../docs/core_catalog/bindings/document.lm2#L60223):**
 
   ```lm2
-  document\json\netcdf\NCJclone(json := input_json; clonep := input_clonep)
+  document\json\netcdf\NCJclone(input_json input_clonep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2729,14 +2825,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_cbd23dda9812a0d9).
 
-- [`document\json\NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L60206)
+- [`document\json\NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L60210)
 
   Convert one json sort to value of another type; don't use union so we can know when to reclaim sval
 
-  **Call shape:**
+  **Call shape [`NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L60210):**
 
   ```lm2
-  document\json\netcdf\NCJcvt(value := input_value; outsort := input_outsort; output := input_output)
+  document\json\netcdf\NCJcvt(input_value input_outsort input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2745,14 +2841,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9c5f6c395dde1360).
 
-- [`document\json\NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L60191)
+- [`document\json\NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L60195)
 
   Get dict key value by name
 
-  **Call shape:**
+  **Call shape [`NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L60195):**
 
   ```lm2
-  document\json\netcdf\NCJdictget(dict := input_dict; key := input_key; valuep := input_valuep)
+  document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2761,14 +2857,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4c6c927347fc31d1).
 
-- [`document\json\NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L60176)
+- [`document\json\NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L60180)
 
   Functional version of NCJdictget
 
-  **Call shape:**
+  **Call shape [`NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L60180):**
 
   ```lm2
-  document\json\netcdf\NCJdictlookup(dict := input_dict; key := input_key)
+  document\json\netcdf\NCJdictlookup(input_dict input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2777,14 +2873,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fa8736fb2695f30a).
 
-- [`document\json\NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L60449)
+- [`document\json\NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L60453)
 
   Sort a dictionary by key
 
-  **Call shape:**
+  **Call shape [`NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L60453):**
 
   ```lm2
-  document\json\netcdf\NCJdictsort(jdict := input_jdict)
+  document\json\netcdf\NCJdictsort(input_jdict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2793,14 +2889,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_454e151352c9664b).
 
-- [`document\json\NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L60379)
+- [`document\json\NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L60383)
 
   Insert (string)key-(NCjson*)value pair into a dict object. key will be copied; jvalue will not
 
-  **Call shape:**
+  **Call shape [`NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L60383):**
 
   ```lm2
-  document\json\netcdf\NCJinsert(object := input_object; key := input_key; jvalue := input_jvalue)
+  document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2809,14 +2905,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c3fae8addd96309b).
 
-- [`document\json\NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L60349)
+- [`document\json\NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L60353)
 
   Insert key-value pair into a dict object. key and value will be copied
 
-  **Call shape:**
+  **Call shape [`NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L60353):**
 
   ```lm2
-  document\json\netcdf\NCJinsertint(object := input_object; key := input_key; n := input_n)
+  document\json\netcdf\NCJinsertint(input_object input_key input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2825,14 +2921,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_423059d24ca92e9a).
 
-- [`document\json\NCJnew`](../../docs/core_catalog/bindings/document.lm2#L60304)
+- [`document\json\NCJnew`](../../docs/core_catalog/bindings/document.lm2#L60308)
 
   Create a new JSON node of a given sort
 
-  **Call shape:**
+  **Call shape [`NCJnew`](../../docs/core_catalog/bindings/document.lm2#L60308):**
 
   ```lm2
-  document\json\netcdf\NCJnew(sort := input_sort; objectp := input_objectp)
+  document\json\netcdf\NCJnew(input_sort input_objectp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2841,14 +2937,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_226285a09c93e559).
 
-- [`document\json\NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L60458)
+- [`document\json\NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L60462)
 
   Reclaim a JSON tree
 
-  **Call shape:**
+  **Call shape [`NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L60462):**
 
   ```lm2
-  document\json\netcdf\NCJreclaim(json := input_json)
+  document\json\netcdf\NCJreclaim(input_json)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2857,14 +2953,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_09723d711859db97).
 
-- [`document\json\NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L60232)
+- [`document\json\NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L60236)
 
   convert NCjson* object to output string
 
-  **Call shape:**
+  **Call shape [`NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L60236):**
 
   ```lm2
-  document\json\netcdf\NCJtotext(json := input_json; flags := input_flags)
+  document\json\netcdf\NCJtotext(input_json input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2880,14 +2976,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 | `object`, `value`, `target`, `item` | The JSON value/container acted on by the method. Add/replace takes a new node, get accesses an existing one and detach removes it from its container. |
 | `from`, `to`, `patches`, `patch`, `a`, `b`, `value1`, `value2` | Source/destination documents, a JSON Patch or two values to compare. Recurse selects deep copying; case_sensitive controls cJSON key comparison. |
 
-- [`document\json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L58306)
+- [`document\json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L58310)
 
   Returns 0 for success.
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L58310):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_ApplyPatches(object := input_object; patches := input_patches)
+  document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2896,12 +2992,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_6f3e6a0190bcb582).
 
-- [`document\json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58312)
+- [`document\json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58316)
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58316):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(object := input_object; patches := input_patches)
+  document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2910,14 +3006,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0d65ca09e311aefb).
 
-- [`document\json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L57984)
+- [`document\json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L57988)
 
   NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their key
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L57988):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GenerateMergePatch(from := input_from; to := input_to)
+  document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2926,12 +3022,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_fb19933555533426).
 
-- [`document\json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L57990)
+- [`document\json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L57994)
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L57994):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(from := input_from; to := input_to)
+  document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2940,14 +3036,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_fdea25977f4a30bd).
 
-- [`document\json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L57997)
+- [`document\json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L58001)
 
   NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their key
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L58001):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GeneratePatches(from := input_from; to := input_to)
+  document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2956,12 +3052,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_da0dc2df211ea13d).
 
-- [`document\json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58003)
+- [`document\json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58007)
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58007):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(from := input_from; to := input_to)
+  document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2970,14 +3066,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c1342475a3494547).
 
-- [`document\json\cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L58562)
+- [`document\json\cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L58566)
 
   target will be modified by patch. return value is new ptr for target.
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L58566):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_MergePatch(target := input_target; patch := input_patch)
+  document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2986,12 +3082,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_3027d21dc7dec654).
 
-- [`document\json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58568)
+- [`document\json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58572)
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58572):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_MergePatchCaseSensitive(target := input_target; patch := input_patch)
+  document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3000,14 +3096,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_5e58eb7d4eeafcb5).
 
-- [`document\json\Compare`](../../docs/core_catalog/bindings/document.lm2#L58423)
+- [`document\json\Compare`](../../docs/core_catalog/bindings/document.lm2#L58427)
 
   Recursively compare two cJSON items for equality. If either a or b is NULL or invalid, they will be considered unequal. case_sensitive determines if object keys are treated case sensitive (1) or case insensitive (0)
 
-  **Call shape:**
+  **Call shape [`cJSON_Compare`](../../docs/core_catalog/bindings/document.lm2#L58427):**
 
   ```lm2
-  document\json\cjson\Compare(a := input_a; b := input_b; case_sensitive := input_case_sensitive)
+  document\json\cjson\Compare(input_a input_b input_case_sensitive)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3016,14 +3112,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_8f265bd96daedb57).
 
-- [`document\json\Duplicate`](../../docs/core_catalog/bindings/document.lm2#L58366)
+- [`document\json\Duplicate`](../../docs/core_catalog/bindings/document.lm2#L58370)
 
   Duplicate a cJSON item
 
-  **Call shape:**
+  **Call shape [`cJSON_Duplicate`](../../docs/core_catalog/bindings/document.lm2#L58370):**
 
   ```lm2
-  document\json\cjson\Duplicate(item := input_item; recurse := input_recurse)
+  document\json\cjson\Duplicate(input_item input_recurse)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3032,14 +3128,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_bc19b8166d03b36f).
 
-- [`document\json\copy`](../../docs/core_catalog/bindings/document.lm2#L59948)
+- [`document\json\copy`](../../docs/core_catalog/bindings/document.lm2#L59952)
 
   copying
 
-  **Call shape:**
+  **Call shape [`json_copy`](../../docs/core_catalog/bindings/document.lm2#L59952):**
 
   ```lm2
-  document\json\jansson\copy(value := input_value)
+  document\json\jansson\copy(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3048,12 +3144,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_7f90e103d223f411).
 
-- [`document\json\deep_copy`](../../docs/core_catalog/bindings/document.lm2#L59138)
+- [`document\json\deep_copy`](../../docs/core_catalog/bindings/document.lm2#L59142)
 
-  **Call shape:**
+  **Call shape [`json_deep_copy`](../../docs/core_catalog/bindings/document.lm2#L59142):**
 
   ```lm2
-  document\json\jansson\deep_copy(value := input_value)
+  document\json\jansson\deep_copy(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3062,14 +3158,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_8bffdc5ee66d3cd2).
 
-- [`document\json\equal`](../../docs/core_catalog/bindings/document.lm2#L59129)
+- [`document\json\equal`](../../docs/core_catalog/bindings/document.lm2#L59133)
 
   equality
 
-  **Call shape:**
+  **Call shape [`json_equal`](../../docs/core_catalog/bindings/document.lm2#L59133):**
 
   ```lm2
-  document\json\jansson\equal(value1 := input_value1; value2 := input_value2)
+  document\json\jansson\equal(input_value1 input_value2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3085,14 +3181,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 | `json`, `object`, `item` | The JSON value/container acted on by the method. Add/replace takes a new node, get accesses an existing one and detach removes it from its container. |
 | `fmt`, `malloc_fn`, `free_fn`, `error`, `flags`, `realloc_fn`, `pointer`, `hooks` | Compatible allocators and allocated memory, a pack/unpack format or a version triple to compare. |
 
-- [`document\json\cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L58205)
+- [`document\json\cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L58209)
 
   Implement RFC6901 (https://tools.ietf.org/html/rfc6901) JSON Pointer spec.
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L58209):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GetPointer(object := input_object; pointer := input_pointer)
+  document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3101,12 +3197,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_1489abc5688aab5d).
 
-- [`document\json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58211)
+- [`document\json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58215)
 
-  **Call shape:**
+  **Call shape [`cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58215):**
 
   ```lm2
-  document\json\cjson\cJSONUtils_GetPointerCaseSensitive(object := input_object; pointer := input_pointer)
+  document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3115,14 +3211,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_1081368bfd397ef5).
 
-- [`document\json\CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L58157)
+- [`document\json\CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L58161)
 
   raw json
 
-  **Call shape:**
+  **Call shape [`cJSON_CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L58161):**
 
   ```lm2
-  document\json\cjson\CreateRaw(raw := input_raw)
+  document\json\cjson\CreateRaw(input_raw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3131,7 +3227,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_15c90a02fae96779).
 
-- [`document\json\Delete`](../../docs/core_catalog/bindings/document.lm2#L58825)
+- [`document\json\Delete`](../../docs/core_catalog/bindings/document.lm2#L58829)
 
   Delete a cJSON entity and all subentities.
 
@@ -3155,15 +3251,23 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_Delete`](../../docs/core_catalog/bindings/document.lm2#L58829):**
+
+  ```lm2
+  document\json\cjson\Delete(input_item)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cJSON.h:170](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L170) · [cJSON.h:171](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L171)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c285911607d0ab37).
 
-- [`document\json\GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L58751)
+- [`document\json\GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L58755)
 
   For analysing failed parses. This returns a pointer to the parse error. You'll probably need to look a few chars back to make sense of it. Defined when cJSON_Parse() returns 0. 0 when cJSON_Parse() succeeds.
 
-  **Call shape:**
+  **Call shape [`cJSON_GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L58755):**
 
   ```lm2
   document\json\cjson\GetErrorPtr()
@@ -3175,14 +3279,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_34d6625128c4b72a).
 
-- [`document\json\InitHooks`](../../docs/core_catalog/bindings/document.lm2#L58835)
+- [`document\json\InitHooks`](../../docs/core_catalog/bindings/document.lm2#L58839)
 
   Supply malloc, realloc and free functions to cJSON
 
-  **Call shape:**
+  **Call shape [`cJSON_InitHooks`](../../docs/core_catalog/bindings/document.lm2#L58839):**
 
   ```lm2
-  document\json\cjson\InitHooks(hooks := input_hooks)
+  document\json\cjson\InitHooks(input_hooks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3191,14 +3295,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_df737a5add77b3f8).
 
-- [`document\json\Minify`](../../docs/core_catalog/bindings/document.lm2#L58847)
+- [`document\json\Minify`](../../docs/core_catalog/bindings/document.lm2#L58851)
 
   Minify a strings, remove blank characters(such as ' ', '\t', '\r', '\n') from strings. The input pointer json cannot point to a read-only address area, such as a string constant, but should point to a readable and writable address area.
 
-  **Call shape:**
+  **Call shape [`cJSON_Minify`](../../docs/core_catalog/bindings/document.lm2#L58851):**
 
   ```lm2
-  document\json\cjson\Minify(json := input_json)
+  document\json\cjson\Minify(input_json)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3207,7 +3311,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_b9b4174e0abfe58c).
 
-- [`document\json\Version`](../../docs/core_catalog/bindings/document.lm2#L58757)
+- [`document\json\Version`](../../docs/core_catalog/bindings/document.lm2#L58761)
 
   returns the version of cJSON as a string
 
@@ -3230,16 +3334,24 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`cJSON_Version`](../../docs/core_catalog/bindings/document.lm2#L58761):**
+
+  ```lm2
+  document\json\cjson\Version()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [cJSON.h:146](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L146) · [cJSON.h:147](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_f06f233d0a8ebb48).
 
-- [`document\json\free`](../../docs/core_catalog/bindings/document.lm2#L58795)
+- [`document\json\free`](../../docs/core_catalog/bindings/document.lm2#L58799)
 
-  **Call shape:**
+  **Call shape [`cJSON_free`](../../docs/core_catalog/bindings/document.lm2#L58799):**
 
   ```lm2
-  document\json\cjson\free(object := input_object)
+  document\json\cjson\free(input_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3248,14 +3360,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_82f823ad5301e890).
 
-- [`document\json\malloc`](../../docs/core_catalog/bindings/document.lm2#L58858)
+- [`document\json\malloc`](../../docs/core_catalog/bindings/document.lm2#L58862)
 
   malloc/free objects using the malloc/free functions that have been set with cJSON_InitHooks
 
-  **Call shape:**
+  **Call shape [`cJSON_malloc`](../../docs/core_catalog/bindings/document.lm2#L58862):**
 
   ```lm2
-  document\json\cjson\malloc(size := input_size)
+  document\json\cjson\malloc(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3264,25 +3376,33 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_a969b97d074e0f05).
 
-- [`document\json\jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L59163)
+- [`document\json\jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L59167)
 
   **LMX example:**
 
   ```lm2
-  document\json\jansson\jansson_version_cmp(2; 15; 1)
+  document\json\jansson\jansson_version_cmp(2 15 1)
   ```
 
   Source-grounded example from the component help. Expected result: 0. Execution: NOT_RUN.
+
+  **Call shape [`jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L59167):**
+
+  ```lm2
+  document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [jansson.h:419](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L419)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_49f65f3906c14e7d).
 
-- [`document\json\jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L59753)
+- [`document\json\jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L59757)
 
   runtime version checking
 
-  **Call shape:**
+  **Call shape [`jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L59757):**
 
   ```lm2
   document\json\jansson\jansson_version_str()
@@ -3294,14 +3414,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_6219d15ac036be8f).
 
-- [`document\json\jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L60158)
+- [`document\json\jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L60162)
 
   Create JSON parser over an array of tokens
 
-  **Call shape:**
+  **Call shape [`jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L60162):**
 
   ```lm2
-  document\json\jsmn\jsmn_init(parser := input_parser)
+  document\json\jsmn\jsmn_init(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3310,12 +3430,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_jsmn.md#method-capi_9ce7ca0b18ad1db1).
 
-- [`document\json\decref`](../../docs/core_catalog/bindings/document.lm2#L59867)
+- [`document\json\decref`](../../docs/core_catalog/bindings/document.lm2#L59871)
 
-  **Call shape:**
+  **Call shape [`json_decref`](../../docs/core_catalog/bindings/document.lm2#L59871):**
 
   ```lm2
-  document\json\jansson\decref(json := input_json)
+  document\json\jansson\decref(input_json)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3324,12 +3444,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_708542bb97f5a051).
 
-- [`document\json\decrefp`](../../docs/core_catalog/bindings/document.lm2#L59957)
+- [`document\json\decrefp`](../../docs/core_catalog/bindings/document.lm2#L59961)
 
-  **Call shape:**
+  **Call shape [`json_decrefp`](../../docs/core_catalog/bindings/document.lm2#L59961):**
 
   ```lm2
-  document\json\jansson\decrefp(json := input_json)
+  document\json\jansson\decrefp(input_json)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3338,14 +3458,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_3d295399b7bf484e).
 
-- [`document\json\delete`](../../docs/core_catalog/bindings/document.lm2#L59873)
+- [`document\json\delete`](../../docs/core_catalog/bindings/document.lm2#L59877)
 
   do not call json_delete directly
 
-  **Call shape:**
+  **Call shape [`json_delete`](../../docs/core_catalog/bindings/document.lm2#L59877):**
 
   ```lm2
-  document\json\jansson\delete(json := input_json)
+  document\json\jansson\delete(input_json)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3354,12 +3474,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_67f111ced3c6be18).
 
-- [`document\json\error_code`](../../docs/core_catalog/bindings/document.lm2#L59052)
+- [`document\json\error_code`](../../docs/core_catalog/bindings/document.lm2#L59056)
 
-  **Call shape:**
+  **Call shape [`json_error_code`](../../docs/core_catalog/bindings/document.lm2#L59056):**
 
   ```lm2
-  document\json\jansson\error_code(e := input_e)
+  document\json\jansson\error_code(input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3368,12 +3488,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_3e7862ae784863ec).
 
-- [`document\json\get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59453)
+- [`document\json\get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59457)
 
-  **Call shape:**
+  **Call shape [`json_get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59457):**
 
   ```lm2
-  document\json\jansson\get_alloc_funcs(malloc_fn := input_malloc_fn; free_fn := input_free_fn)
+  document\json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3382,12 +3502,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_50943e125e697b05).
 
-- [`document\json\get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59466)
+- [`document\json\get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59470)
 
-  **Call shape:**
+  **Call shape [`json_get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59470):**
 
   ```lm2
-  document\json\jansson\get_alloc_funcs2(malloc_fn := input_malloc_fn; realloc_fn := input_realloc_fn; free_fn := input_free_fn)
+  document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3396,12 +3516,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_26df8d67bd5428e0).
 
-- [`document\json\incref`](../../docs/core_catalog/bindings/document.lm2#L59859)
+- [`document\json\incref`](../../docs/core_catalog/bindings/document.lm2#L59863)
 
-  **Call shape:**
+  **Call shape [`json_incref`](../../docs/core_catalog/bindings/document.lm2#L59863):**
 
   ```lm2
-  document\json\jansson\incref(json := input_json)
+  document\json\jansson\incref(input_json)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3414,7 +3534,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   pack, unpack
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `json_pack`:** variadic arguments require a finite typed specialization
 
   Source: [jansson.h:324](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L324) · [jansson.h:326](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L326)
 
@@ -3422,18 +3542,18 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
 - [`document\json\pack_ex`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_71617a4fd8e6cc18)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `json_pack_ex`:** variadic arguments require a finite typed specialization
 
   Source: [jansson.h:327](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_71617a4fd8e6cc18).
 
-- [`document\json\set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59190)
+- [`document\json\set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59194)
 
-  **Call shape:**
+  **Call shape [`json_set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59194):**
 
   ```lm2
-  document\json\jansson\set_alloc_funcs(malloc_fn := input_malloc_fn; free_fn := input_free_fn)
+  document\json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3442,12 +3562,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e4c39e7be7f1d60f).
 
-- [`document\json\set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59203)
+- [`document\json\set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59207)
 
-  **Call shape:**
+  **Call shape [`json_set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59207):**
 
   ```lm2
-  document\json\jansson\set_alloc_funcs2(malloc_fn := input_malloc_fn; realloc_fn := input_realloc_fn; free_fn := input_free_fn)
+  document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3458,7 +3578,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
 - [`document\json\unpack`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_17c5e2a3a6a0f997)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `json_unpack`:** variadic arguments require a finite typed specialization
 
   Source: [jansson.h:335](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L335)
 
@@ -3466,18 +3586,18 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
 - [`document\json\unpack_ex`](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_9a3840dc1fb199cd)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `json_unpack_ex`:** variadic arguments require a finite typed specialization
 
   Source: [jansson.h:336](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L336)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_9a3840dc1fb199cd).
 
-- [`document\json\vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59442)
+- [`document\json\vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59446)
 
-  **Call shape:**
+  **Call shape [`json_vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59446):**
 
   ```lm2
-  document\json\jansson\vpack_ex(error := input_error; flags := input_flags; fmt := input_fmt; ap := input_ap)
+  document\json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3486,12 +3606,12 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_f55b97655a34bc95).
 
-- [`document\json\vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59690)
+- [`document\json\vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59694)
 
-  **Call shape:**
+  **Call shape [`json_vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59694):**
 
   ```lm2
-  document\json\jansson\vunpack_ex(root := input_root; error := input_error; flags := input_flags; fmt := input_fmt; ap := input_ap)
+  document\json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3513,7 +3633,7 @@ Examples:
         int: micro 1
         return: int
         run:
-            return: document\json\jansson_version_cmp(major := major; minor := minor; micro := micro)
+            return: document\json\jansson_version_cmp(major minor micro)
 ```
 
 With these initialized values, the call in CODE is:
@@ -3532,5 +3652,5 @@ The source checks cover these cases:
 
 | Arguments | Result |
 | --- | --- |
-| `major := 2; minor := 15; micro := 1` | `0` |
-| `major := 2; minor := 15; micro := 0` | `1` |
+| `2 15 1` | `0` |
+| `2 15 0` | `1` |

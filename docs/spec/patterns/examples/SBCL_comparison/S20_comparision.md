@@ -44,8 +44,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 215 | 326 | 16 |
-| LMX — функциональный | 197 | 297 | 15 |
+| LMX — процедурный | 214 | 325 | 16 |
+| LMX — функциональный | 196 | 296 | 15 |
 | Common Lisp / SBCL | 169 | 215 | 6 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -69,11 +69,11 @@ Example:
     return: @
     run:
         @: counter (int: calls 0)
-        int: saved Producer\produce(counter; value)
+        int: saved Producer\produce(counter value)
         return: (saved + saved; counter\calls)
 ```
 
-[Полный исходник](source/lmx/procedural/S20.lm3). 215 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S20.lm3). 214 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -94,10 +94,10 @@ Example:
     return: @
     run:
         @: counter (int: calls 0)
-        return: (Producer\produce(counter; value) * 2; counter\calls)
+        return: (Producer\produce(counter value) * 2; counter\calls)
 ```
 
-[Полный исходник](source/lmx/S20.lm3). 197 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S20.lm3). 196 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

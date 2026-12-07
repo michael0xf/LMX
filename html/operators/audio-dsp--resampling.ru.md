@@ -32,10 +32,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Запустите object DDS как дециматор.
 
-  **Форма вызова:**
+  **Форма вызова [`dds_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L13326):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_decim_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\dds_cccf_decim_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -48,10 +48,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку (выборки) при работе в качестве дециматора
 
-  **Форма вызова:**
+  **Форма вызова [`dds_cccf_get_delay_decim`](../../docs/core_catalog/bindings/audio.lm2#L4953):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_get_delay_decim(_q := input__q)
+  audio\dsp\liquid_dsp\dds_cccf_get_delay_decim(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -64,10 +64,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку (выборки) при работе в качестве интерполятора
 
-  **Форма вызова:**
+  **Форма вызова [`dds_cccf_get_delay_interp`](../../docs/core_catalog/bindings/audio.lm2#L4985):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_get_delay_interp(_q := input__q)
+  audio\dsp\liquid_dsp\dds_cccf_get_delay_interp(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -80,10 +80,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Запустите object DDS в качестве интерполятора.
 
-  **Форма вызова:**
+  **Форма вызова [`dds_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L13298):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_interp_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\dds_cccf_interp_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -104,10 +104,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполнить эквалайзер как дециматор
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L13851):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_decim_execute(_q := input__q; _x := input__x; _y := input__y; _k := input__k)
+  audio\dsp\liquid_dsp\eqlms_cccf_decim_execute(input__q input__x input__y input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -120,10 +120,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполнить эквалайзер как дециматор
 
-  **Форма вызова:**
+  **Форма вызова [`eqlms_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L14022):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_decim_execute(_q := input__q; _x := input__x; _y := input__y; _k := input__k)
+  audio\dsp\liquid_dsp\eqlms_rrrf_decim_execute(input__q input__x input__y input__k)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -147,10 +147,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8333):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,10 +163,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте многоэтапный полуполосный передискретизатор как дециматор или интерполятор.
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L22920):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_create(_type := input__type; _num_stages := input__num_stages; _fc := input__fc; _f0 := input__f0; _as := input__as)
+  audio\dsp\liquid_dsp\msresamp2_cccf_create(input__type input__num_stages input__fc input__f0 input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,10 +179,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить многоступенчатый полуполосный ресемплер, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8359):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +195,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполнить многоэтапный ресемплер, M = 2^num_stages LIQUID_RESAMP_INTERP: вход: 1, выход: M LIQUID_RESAMP_DECIM: вход: M, выход: 1
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19120):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\msresamp2_cccf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,10 +211,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить групповую задержку (количество выходных выборок)
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L8343):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_cccf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -227,10 +227,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить количество этапов полуполосной передискретизации в object
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L8387):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_get_num_stages(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_cccf_get_num_stages(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,10 +243,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите многоступенчатую частоту полуполосной передискретизации
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L8349):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_cccf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -259,10 +259,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить type повторной выборки (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_cccf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L8365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_get_type(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_cccf_get_type(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,10 +275,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Распечатать внутренние данные object msresamp на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L8371):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -291,10 +291,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутреннее состояние object msresamp
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8377):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -307,10 +307,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8398):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -323,10 +323,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте многоэтапный полуполосный передискретизатор как дециматор или интерполятор.
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L22938):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_create(_type := input__type; _num_stages := input__num_stages; _fc := input__fc; _f0 := input__f0; _as := input__as)
+  audio\dsp\liquid_dsp\msresamp2_crcf_create(input__type input__num_stages input__fc input__f0 input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -339,10 +339,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить многоступенчатый полуполосный ресемплер, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8424):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -355,10 +355,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполнить многоэтапный ресемплер, M = 2^num_stages LIQUID_RESAMP_INTERP: вход: 1, выход: M LIQUID_RESAMP_DECIM: вход: M, выход: 1
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19136):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\msresamp2_crcf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -371,10 +371,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить групповую задержку (количество выходных выборок)
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L8408):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_crcf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -387,10 +387,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить количество этапов полуполосной передискретизации в object
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_crcf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L8452):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_get_num_stages(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_crcf_get_num_stages(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -403,10 +403,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите многоступенчатую частоту полуполосной передискретизации
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L8414):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_crcf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,10 +419,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить type повторной выборки (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L8430):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_get_type(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_crcf_get_type(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -435,10 +435,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Распечатать внутренние данные object msresamp на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8436):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -451,10 +451,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутреннее состояние object msresamp
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8442):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -467,10 +467,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8463):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -483,10 +483,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте многоэтапный полуполосный передискретизатор как дециматор или интерполятор.
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L22956):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_create(_type := input__type; _num_stages := input__num_stages; _fc := input__fc; _f0 := input__f0; _as := input__as)
+  audio\dsp\liquid_dsp\msresamp2_rrrf_create(input__type input__num_stages input__fc input__f0 input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -499,10 +499,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить многоступенчатый полуполосный ресемплер, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8489):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -515,10 +515,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполнить многоэтапный ресемплер, M = 2^num_stages LIQUID_RESAMP_INTERP: вход: 1, выход: M LIQUID_RESAMP_DECIM: вход: M, выход: 1
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19152):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\msresamp2_rrrf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -531,10 +531,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить групповую задержку (количество выходных выборок)
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L8473):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_rrrf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,10 +547,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить количество этапов полуполосной передискретизации в object
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_rrrf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L8517):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_get_num_stages(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_rrrf_get_num_stages(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -563,10 +563,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите многоступенчатую частоту полуполосной передискретизации
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L8479):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_rrrf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -579,10 +579,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить type повторной выборки (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_rrrf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L8495):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_get_type(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_rrrf_get_type(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -595,10 +595,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Распечатать внутренние данные object msresamp на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L8501):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -611,10 +611,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутреннее состояние object msresamp
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8507):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp2_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -627,10 +627,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8528):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -643,10 +643,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте многоэтапный произвольный передискретизатор
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L11617):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_create(_r := input__r; _as := input__as)
+  audio\dsp\liquid_dsp\msresamp_cccf_create(input__r input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -659,10 +659,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить многоступенчатый произвольный ресемплер
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8554):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -675,10 +675,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните многоэтапный ресэмплер на одном или нескольких входных сэмплах. Количество выходных выборок зависит от частоты передискретизации и количества входных выборок. В общем, хорошей практикой является выделение как минимум \( \lceil{ 1 + 2 r n_x \rceil} \) выборок в выходном array во избежание переполнения.
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19173):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_execute(_q := input__q; _x := input__x; _nx := input__nx; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\msresamp_cccf_execute(input__q input__x input__nx input__y input__ny)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -691,10 +691,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку фильтра (выходные образцы)
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L8538):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_cccf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -707,10 +707,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите количество выходных выборок с учетом текущего состояния и размера input buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L19186):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_get_num_output(_q := input__q; _num_input := input__num_input)
+  audio\dsp\liquid_dsp\msresamp_cccf_get_num_output(input__q input__num_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -723,10 +723,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   получить общую частоту дискретизации
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L8544):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_cccf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -739,10 +739,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Распечатать внутренние данные object msresamp на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L8560):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -755,10 +755,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутреннее состояние object msresamp
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8566):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -771,10 +771,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8577):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -787,10 +787,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте многоэтапный произвольный передискретизатор
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L11629):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_create(_r := input__r; _as := input__as)
+  audio\dsp\liquid_dsp\msresamp_crcf_create(input__r input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -803,10 +803,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить многоступенчатый произвольный ресемплер
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8603):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -819,10 +819,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните многоэтапный ресэмплер на одном или нескольких входных сэмплах. Количество выходных выборок зависит от частоты передискретизации и количества входных выборок. В общем, хорошей практикой является выделение как минимум \( \lceil{ 1 + 2 r n_x \rceil} \) выборок в выходном array во избежание переполнения.
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19207):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_execute(_q := input__q; _x := input__x; _nx := input__nx; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\msresamp_crcf_execute(input__q input__x input__nx input__y input__ny)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -835,10 +835,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку фильтра (выходные образцы)
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L8587):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_crcf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -851,10 +851,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите количество выходных выборок с учетом текущего состояния и размера input buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L19220):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_get_num_output(_q := input__q; _num_input := input__num_input)
+  audio\dsp\liquid_dsp\msresamp_crcf_get_num_output(input__q input__num_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -867,10 +867,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   получить общую частоту дискретизации
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L8593):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_crcf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -883,10 +883,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Распечатать внутренние данные object msresamp на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8609):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -899,10 +899,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутреннее состояние object msresamp
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8615):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -915,10 +915,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8626):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -931,10 +931,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте многоэтапный произвольный передискретизатор
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L11641):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_create(_r := input__r; _as := input__as)
+  audio\dsp\liquid_dsp\msresamp_rrrf_create(input__r input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -947,10 +947,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить многоступенчатый произвольный ресемплер
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8652):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -963,10 +963,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните многоэтапный ресэмплер на одном или нескольких входных сэмплах. Количество выходных выборок зависит от частоты передискретизации и количества входных выборок. В общем, хорошей практикой является выделение как минимум \( \lceil{ 1 + 2 r n_x \rceil} \) выборок в выходном array во избежание переполнения.
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19241):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_execute(_q := input__q; _x := input__x; _nx := input__nx; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\msresamp_rrrf_execute(input__q input__x input__nx input__y input__ny)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -979,10 +979,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку фильтра (выходные образцы)
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L8636):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_rrrf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -995,10 +995,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите количество выходных выборок с учетом текущего состояния и размера input buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L19254):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_get_num_output(_q := input__q; _num_input := input__num_input)
+  audio\dsp\liquid_dsp\msresamp_rrrf_get_num_output(input__q input__num_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1011,10 +1011,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   получить общую частоту дискретизации
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L8642):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_rrrf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1027,10 +1027,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Распечатать внутренние данные object msresamp на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L8658):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1043,10 +1043,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутреннее состояние object msresamp
 
-  **Форма вызова:**
+  **Форма вызова [`msresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8664):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\msresamp_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1067,10 +1067,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните интерполяцию полиномом Лагранжа на dataset без вычисления коэффициентов в качестве промежуточного шага.
 
-  **Форма вызова:**
+  **Форма вызова [`poly_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L25471):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_interp_lagrange(_x := input__x; _y := input__y; _n := input__n; _x0 := input__x0)
+  audio\dsp\liquid_dsp\poly_interp_lagrange(input__x input__y input__n input__x0)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1083,10 +1083,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните интерполяцию полиномом Лагранжа на dataset без вычисления коэффициентов в качестве промежуточного шага.
 
-  **Форма вызова:**
+  **Форма вызова [`polyc_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L23770):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_interp_lagrange(_x := input__x; _y := input__y; _n := input__n; _x0 := input__x0)
+  audio\dsp\liquid_dsp\polyc_interp_lagrange(input__x input__y input__n input__x0)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1099,10 +1099,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните интерполяцию полиномом Лагранжа на dataset без вычисления коэффициентов в качестве промежуточного шага.
 
-  **Форма вызова:**
+  **Форма вызова [`polycf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L24531):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_interp_lagrange(_x := input__x; _y := input__y; _n := input__n; _x0 := input__x0)
+  audio\dsp\liquid_dsp\polycf_interp_lagrange(input__x input__y input__n input__x0)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1115,10 +1115,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните интерполяцию полиномом Лагранжа на dataset без вычисления коэффициентов в качестве промежуточного шага.
 
-  **Форма вызова:**
+  **Форма вызова [`polyf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L26163):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_interp_lagrange(_x := input__x; _y := input__y; _n := input__n; _x0 := input__x0)
+  audio\dsp\liquid_dsp\polyf_interp_lagrange(input__x input__y input__n input__x0)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1141,10 +1141,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните ресэмплер как набор фильтров полуполосного анализа на паре последовательных входных выборок во временной области. Прореженные выходные данные эквивалентных фильтров нижних и верхних частот сохраняются в \(y_0\) и \(y_1\) соответственно.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L20387):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_analyzer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\resamp2_cccf_analyzer_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1157,10 +1157,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9603):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1173,10 +1173,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте полуполосный ресэмплер из проектного прототипа.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L27563):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_create(_m := input__m; _f0 := input__f0; _as := input__as)
+  audio\dsp\liquid_dsp\resamp2_cccf_create(input__m input__f0 input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1189,10 +1189,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните передискретизатор как полуполосный дециматор на паре последовательных входных выборок во временной области.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L20395):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_decim_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\resamp2_cccf_decim_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1205,10 +1205,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить ресэмплер, освободив всю внутренне выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9613):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1221,10 +1221,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку фильтра передискретизации (полудлина м)
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L9635):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_cccf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1237,10 +1237,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L20371):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\resamp2_cccf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1253,10 +1253,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните ресэмплер как полуполосный интерполятор на одной входной выборке.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L20358):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_interp_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\resamp2_cccf_interp_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1269,10 +1269,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   вывести внутренние данные object передискретизации на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9619):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1285,10 +1285,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Воссоздать полуполосный ресэмплер с новыми свойствами.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L20422):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_recreate(_q := input__q; _m := input__m; _f0 := input__f0; _as := input__as)
+  audio\dsp\liquid_dsp\resamp2_cccf_recreate(input__q input__m input__f0 input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1301,10 +1301,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутренний buffer
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9625):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1317,10 +1317,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L20325):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\resamp2_cccf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1333,10 +1333,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните ресэмплер как набор фильтров полуполосного синтеза на паре входных выборок. Входные выборки нижних и верхних частот представлены \(x_0\) и \(x_1\) соответственно. Последовательные выходные выборки во временной области хранятся в \(y_0\) и \(y_1\).
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L20405):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_synthesizer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\resamp2_cccf_synthesizer_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1349,10 +1349,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните ресэмплер как набор фильтров полуполосного анализа на паре последовательных входных выборок во временной области. Прореженные выходные данные эквивалентных фильтров нижних и верхних частот сохраняются в \(y_0\) и \(y_1\) соответственно.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L20484):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_analyzer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\resamp2_crcf_analyzer_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1365,10 +1365,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9646):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1381,10 +1381,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте полуполосный ресэмплер из проектного прототипа.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27577):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_create(_m := input__m; _f0 := input__f0; _as := input__as)
+  audio\dsp\liquid_dsp\resamp2_crcf_create(input__m input__f0 input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1397,10 +1397,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните передискретизатор как полуполосный дециматор на паре последовательных входных выборок во временной области.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L20492):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_decim_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\resamp2_crcf_decim_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1413,10 +1413,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить ресэмплер, освободив всю внутренне выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9656):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1429,10 +1429,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку фильтра передискретизации (полудлина м)
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L9678):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_crcf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1445,10 +1445,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L20515):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\resamp2_crcf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1461,10 +1461,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните ресэмплер как полуполосный интерполятор на одной входной выборке.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L20455):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_interp_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\resamp2_crcf_interp_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1477,10 +1477,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   вывести внутренние данные object передискретизации на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9662):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1493,10 +1493,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Воссоздать полуполосный ресэмплер с новыми свойствами.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L20532):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_recreate(_q := input__q; _m := input__m; _f0 := input__f0; _as := input__as)
+  audio\dsp\liquid_dsp\resamp2_crcf_recreate(input__q input__m input__f0 input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1509,10 +1509,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутренний buffer
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9668):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1525,10 +1525,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L20468):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\resamp2_crcf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1541,10 +1541,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните ресэмплер как набор фильтров полуполосного синтеза на паре входных выборок. Входные выборки нижних и верхних частот представлены \(x_0\) и \(x_1\) соответственно. Последовательные выходные выборки во временной области хранятся в \(y_0\) и \(y_1\).
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L20502):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_synthesizer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\resamp2_crcf_synthesizer_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1557,10 +1557,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните ресэмплер как набор фильтров полуполосного анализа на паре последовательных входных выборок во временной области. Прореженные выходные данные эквивалентных фильтров нижних и верхних частот сохраняются в \(y_0\) и \(y_1\) соответственно.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L20607):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_analyzer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\resamp2_rrrf_analyzer_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1573,10 +1573,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9689):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1589,10 +1589,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте полуполосный ресэмплер из проектного прототипа.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L27591):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_create(_m := input__m; _f0 := input__f0; _as := input__as)
+  audio\dsp\liquid_dsp\resamp2_rrrf_create(input__m input__f0 input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1605,10 +1605,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните передискретизатор как полуполосный дециматор на паре последовательных входных выборок во временной области.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L20615):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_decim_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\resamp2_rrrf_decim_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1621,10 +1621,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить ресэмплер, освободив всю внутренне выделенную memory.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9699):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1637,10 +1637,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку фильтра передискретизации (полудлина м)
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L9721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_rrrf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1653,10 +1653,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L20591):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\resamp2_rrrf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1669,10 +1669,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните ресэмплер как полуполосный интерполятор на одной входной выборке.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L20560):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_interp_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\resamp2_rrrf_interp_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1685,10 +1685,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   вывести внутренние данные object передискретизации на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9705):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1701,10 +1701,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Воссоздать полуполосный ресэмплер с новыми свойствами.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L20642):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_recreate(_q := input__q; _m := input__m; _f0 := input__f0; _as := input__as)
+  audio\dsp\liquid_dsp\resamp2_rrrf_recreate(input__q input__m input__f0 input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1717,10 +1717,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутренний buffer
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9711):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\resamp2_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1733,10 +1733,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L20545):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\resamp2_rrrf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1749,10 +1749,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните ресэмплер как набор фильтров полуполосного синтеза на паре входных выборок. Входные выборки нижних и верхних частот представлены \(x_0\) и \(x_1\) соответственно. Последовательные выходные выборки во временной области хранятся в \(y_0\) и \(y_1\).
 
-  **Форма вызова:**
+  **Форма вызова [`resamp2_rrrf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L20625):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_synthesizer_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\resamp2_rrrf_synthesizer_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1778,10 +1778,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   настроить скорость произвольного ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L20698):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_adjust_rate(_q := input__q; _gamma := input__gamma)
+  audio\dsp\liquid_dsp\resamp_cccf_adjust_rate(input__q input__gamma)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1794,10 +1794,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Отрегулируйте фазу синхронизации передискретизации
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L20686):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_adjust_timing_phase(_q := input__q; _delta := input__delta)
+  audio\dsp\liquid_dsp\resamp_cccf_adjust_timing_phase(input__q input__delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1810,10 +1810,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9732):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1826,10 +1826,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте произвольный object передискретизации из прототипа фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L22831):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_create(_rate := input__rate; _m := input__m; _fc := input__fc; _as := input__as; _npfb := input__npfb)
+  audio\dsp\liquid_dsp\resamp_cccf_create(input__rate input__m input__fc input__as input__npfb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1842,10 +1842,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте произвольный object передискретизации с заданной входной частотой передискретизации и parameter по умолчанию. Это упрощенный method, обеспечивающий базовый ресэмплер базовым набором parameter, позволяющий абстрагироваться от некоторых сложностей, связанных с разработкой банка фильтров. parameter по умолчанию: m = 7 (полудлина фильтра), fc = min(0.49,_rate/2) (частота среза фильтра), as = 60 dB ( затухание в полосе задерживания фильтра) и npfb = 64 (количество фильтров в банке).
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L11654):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_create_default(_rate := input__rate)
+  audio\dsp\liquid_dsp\resamp_cccf_create_default(input__rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1858,10 +1858,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить произвольный object ресэмплера, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9752):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1874,10 +1874,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните произвольный ресэмплер на одной входной выборке и сохраните полученные выборки в выходном array. Количество выходных выборок зависит от частоты передискретизации, но не может превышать \( \lceil{ r \rceil} \) выборок.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L20673):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_execute(_q := input__q; _x := input__x; _y := input__y; _num_written := input__num_written)
+  audio\dsp\liquid_dsp\resamp_cccf_execute(input__q input__x input__y input__num_written)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1890,10 +1890,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните произвольный ресэмплер на блоке входных выборок и сохраните полученные выборки в выходном array. Количество выходных выборок зависит от частоты передискретизации и количества входных выборок, но не может превышать \( \lceil{ r n_x \rceil} \) выборок.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L20756):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_execute_block(_q := input__q; _x := input__x; _nx := input__nx; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\resamp_cccf_execute_block(input__q input__x input__nx input__y input__ny)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1906,10 +1906,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку передискретизации (полудлина фильтра \(m\))
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L9774):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_cccf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1922,10 +1922,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите количество выходных выборок с учетом текущего состояния и размера input buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L20769):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_get_num_output(_q := input__q; _num_input := input__num_input)
+  audio\dsp\liquid_dsp\resamp_cccf_get_num_output(input__q input__num_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1938,10 +1938,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить скорость произвольного ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L9742):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_cccf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1954,10 +1954,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L20735):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\resamp_cccf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1970,10 +1970,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Распечатать внутренние данные object resamp на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9758):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1986,10 +1986,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутренние параметры object повторной настройки
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9764):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2002,10 +2002,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Установить скорость произвольного ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L20710):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\resamp_cccf_set_rate(input__q input__rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2018,10 +2018,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Установите выходное масштабирование для ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L20655):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\resamp_cccf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2034,10 +2034,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Установить фазу синхронизации передискретизации
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_cccf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L20722):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_set_timing_phase(_q := input__q; _tau := input__tau)
+  audio\dsp\liquid_dsp\resamp_cccf_set_timing_phase(input__q input__tau)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2050,10 +2050,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   настроить скорость произвольного ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L20812):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_adjust_rate(_q := input__q; _gamma := input__gamma)
+  audio\dsp\liquid_dsp\resamp_crcf_adjust_rate(input__q input__gamma)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2066,10 +2066,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Отрегулируйте фазу синхронизации передискретизации
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L20800):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_adjust_timing_phase(_q := input__q; _delta := input__delta)
+  audio\dsp\liquid_dsp\resamp_crcf_adjust_timing_phase(input__q input__delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2082,10 +2082,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9785):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2098,10 +2098,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте произвольный object передискретизации из прототипа фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L22849):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_create(_rate := input__rate; _m := input__m; _fc := input__fc; _as := input__as; _npfb := input__npfb)
+  audio\dsp\liquid_dsp\resamp_crcf_create(input__rate input__m input__fc input__as input__npfb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2114,10 +2114,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте произвольный object передискретизации с заданной входной частотой передискретизации и parameter по умолчанию. Это упрощенный method, обеспечивающий базовый ресэмплер базовым набором parameter, позволяющий абстрагироваться от некоторых сложностей, связанных с разработкой банка фильтров. parameter по умолчанию: m = 7 (полудлина фильтра), fc = min(0.49,_rate/2) (частота среза фильтра), as = 60 dB ( затухание в полосе задерживания фильтра) и npfb = 64 (количество фильтров в банке).
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L11667):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_create_default(_rate := input__rate)
+  audio\dsp\liquid_dsp\resamp_crcf_create_default(input__rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2130,10 +2130,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить произвольный object ресэмплера, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9805):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2146,10 +2146,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните произвольный ресэмплер на одной входной выборке и сохраните полученные выборки в выходном array. Количество выходных выборок зависит от частоты передискретизации, но не может превышать \( \lceil{ r \rceil} \) выборок.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L20787):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_execute(_q := input__q; _x := input__x; _y := input__y; _num_written := input__num_written)
+  audio\dsp\liquid_dsp\resamp_crcf_execute(input__q input__x input__y input__num_written)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2162,10 +2162,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните произвольный ресэмплер на блоке входных выборок и сохраните полученные выборки в выходном array. Количество выходных выборок зависит от частоты передискретизации и количества входных выборок, но не может превышать \( \lceil{ r n_x \rceil} \) выборок.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L20869):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_execute_block(_q := input__q; _x := input__x; _nx := input__nx; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\resamp_crcf_execute_block(input__q input__x input__nx input__y input__ny)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2178,10 +2178,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку передискретизации (полудлина фильтра \(m\))
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L9827):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_crcf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2194,10 +2194,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите количество выходных выборок с учетом текущего состояния и размера input buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L20895):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_get_num_output(_q := input__q; _num_input := input__num_input)
+  audio\dsp\liquid_dsp\resamp_crcf_get_num_output(input__q input__num_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2210,10 +2210,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить скорость произвольного ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L9795):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_crcf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2226,10 +2226,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L20882):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\resamp_crcf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2242,10 +2242,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Распечатать внутренние данные object resamp на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9811):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2258,10 +2258,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутренние параметры object повторной настройки
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9817):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2274,10 +2274,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Установить скорость произвольного ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L20824):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\resamp_crcf_set_rate(input__q input__rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2290,10 +2290,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Установите выходное масштабирование для ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L20836):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\resamp_crcf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2306,10 +2306,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Установить фазу синхронизации передискретизации
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_crcf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L20848):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_set_timing_phase(_q := input__q; _tau := input__tau)
+  audio\dsp\liquid_dsp\resamp_crcf_set_timing_phase(input__q input__tau)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2322,10 +2322,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   настроить скорость произвольного ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L20920):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_adjust_rate(_q := input__q; _gamma := input__gamma)
+  audio\dsp\liquid_dsp\resamp_rrrf_adjust_rate(input__q input__gamma)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2338,10 +2338,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Отрегулируйте фазу синхронизации передискретизации
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L20908):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_adjust_timing_phase(_q := input__q; _delta := input__delta)
+  audio\dsp\liquid_dsp\resamp_rrrf_adjust_timing_phase(input__q input__delta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2354,10 +2354,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9838):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2370,10 +2370,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте произвольный object передискретизации из прототипа фильтра.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L22867):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_create(_rate := input__rate; _m := input__m; _fc := input__fc; _as := input__as; _npfb := input__npfb)
+  audio\dsp\liquid_dsp\resamp_rrrf_create(input__rate input__m input__fc input__as input__npfb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2386,10 +2386,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте произвольный object передискретизации с заданной входной частотой передискретизации и parameter по умолчанию. Это упрощенный method, обеспечивающий базовый ресэмплер базовым набором parameter, позволяющий абстрагироваться от некоторых сложностей, связанных с разработкой банка фильтров. parameter по умолчанию: m = 7 (полудлина фильтра), fc = min(0.49,_rate/2) (частота среза фильтра), as = 60 dB ( затухание в полосе задерживания фильтра) и npfb = 64 (количество фильтров в банке).
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L11680):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_create_default(_rate := input__rate)
+  audio\dsp\liquid_dsp\resamp_rrrf_create_default(input__rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2402,10 +2402,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить произвольный object ресэмплера, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9858):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2418,10 +2418,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните произвольный ресэмплер на одной входной выборке и сохраните полученные выборки в выходном array. Количество выходных выборок зависит от частоты передискретизации, но не может превышать \( \lceil{ r \rceil} \) выборок.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L20974):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_execute(_q := input__q; _x := input__x; _y := input__y; _num_written := input__num_written)
+  audio\dsp\liquid_dsp\resamp_rrrf_execute(input__q input__x input__y input__num_written)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2434,10 +2434,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните произвольный ресэмплер на блоке входных выборок и сохраните полученные выборки в выходном array. Количество выходных выборок зависит от частоты передискретизации и количества входных выборок, но не может превышать \( \lceil{ r n_x \rceil} \) выборок.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L21008):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_execute_block(_q := input__q; _x := input__x; _nx := input__nx; _y := input__y; _ny := input__ny)
+  audio\dsp\liquid_dsp\resamp_rrrf_execute_block(input__q input__x input__nx input__y input__ny)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2450,10 +2450,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку передискретизации (полудлина фильтра \(m\))
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L9880):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_rrrf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2466,10 +2466,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите количество выходных выборок с учетом текущего состояния и размера input buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L21021):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_get_num_output(_q := input__q; _num_input := input__num_input)
+  audio\dsp\liquid_dsp\resamp_rrrf_get_num_output(input__q input__num_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2482,10 +2482,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить скорость произвольного ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L9848):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_rrrf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2498,10 +2498,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите выходное масштабирование для ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L20987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\resamp_rrrf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2514,10 +2514,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Распечатать внутренние данные object resamp на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9864):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2530,10 +2530,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутренние параметры object повторной настройки
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9870):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\resamp_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2546,10 +2546,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Установить скорость произвольного ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L20932):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_set_rate(_q := input__q; _rate := input__rate)
+  audio\dsp\liquid_dsp\resamp_rrrf_set_rate(input__q input__rate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2562,10 +2562,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Установите выходное масштабирование для ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L20944):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\resamp_rrrf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2578,10 +2578,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Установить фазу синхронизации передискретизации
 
-  **Форма вызова:**
+  **Форма вызова [`resamp_rrrf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L20956):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_set_timing_phase(_q := input__q; _tau := input__tau)
+  audio\dsp\liquid_dsp\resamp_rrrf_set_timing_phase(input__q input__tau)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2607,10 +2607,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9891):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_cccf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2623,10 +2623,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте object передискретизации с рациональной скоростью из внешних коэффициентов, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание, что для сохранения коэффициентов входного фильтра наибольший общий делитель (НОД) не удаляется внутри из interp и decim при вызове этого method.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L29426):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_create(_interp := input__interp; _decim := input__decim; _m := input__m; _h := input__h)
+  audio\dsp\liquid_dsp\rresamp_cccf_create(input__interp input__decim input__m input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2639,10 +2639,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте рациональный object повторной выборки с заданной частотой повторной выборки, равной точно interp/decim, с parameter по умолчанию. Это упрощенный method, обеспечивающий базовый ресэмплер базовым набором parameter, позволяющий абстрагироваться от некоторых сложностей, связанных с разработкой банка фильтров. parameter по умолчанию: m = 12 (полудлина фильтра), bw = 0.5 (полоса пропускания фильтра) и as = 60 dB ( затухание в полосе задерживания фильтра).
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30074):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_create_default(_interp := input__interp; _decim := input__decim)
+  audio\dsp\liquid_dsp\rresamp_cccf_create_default(input__interp input__decim)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2655,10 +2655,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте object повторной выборки с рациональной скоростью из прототипа фильтра, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание: поскольку коэффициенты фильтра здесь вычисляются внутри, наибольший общий делитель (НОД) из _interp и _decim удаляется внутри для повышения скорости. ресэмплер настроен как интерполятор, рекомендуется значение 0.5 (критическая фильтрация) или меньше. Когда ресэмплер настроен как дециматор, критическая полоса пропускания равна 0.5*_interp/_decim. Если _bw < 0, object будет использовать соответствующую критическую полосу пропускания (интерполяцию или прореживание), 0 < _bw <= 0.5.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L29367):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_create_kaiser(_interp := input__interp; _decim := input__decim; _m := input__m; _bw := input__bw; _as := input__as)
+  audio\dsp\liquid_dsp\rresamp_cccf_create_kaiser(input__interp input__decim input__m input__bw input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2671,10 +2671,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте object повторной выборки с рациональной скоростью из прототипа фильтра, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание: поскольку коэффициенты фильтра здесь вычисляются внутри, наибольший общий делитель (НОД) из _interp и _decim удаляется внутри для повышения скорости.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23411):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_create_prototype(_type := input__type; _interp := input__interp; _decim := input__decim; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\rresamp_cccf_create_prototype(input__type input__interp input__decim input__m input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2687,10 +2687,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить object ресэмплера, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9911):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_cccf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2703,10 +2703,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните передискретизацию с рациональной скоростью на блоке входных выборок и сохраните полученные выборки в выходном array. Обратите внимание, что размер входного и output buffer соответствует значениям скоростей интерполяции и прореживания (\(P\) и \(Q\) соответственно), переданных при создании object, даже если они имеют общий делитель. Внутри рациональный ресэмплер уменьшает \(P\) и \(Q\) на их наибольший общий знаменатель, чтобы сократить обработку; однако иногда удобно создать object на основе ожидаемых размеров выходного/входного блока. Это ожидание сохраняется. Таким образом, если object создается со скоростью интерполяции \(P=80\) и скоростью прореживания \(Q=72\), object внутренне установит \(P=10\) и \(Q=9\) (с g.c.d 8); однако при вызове "execute" ресэмплер по-прежнему будет ожидать input buffer 72 и output buffer 80.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L21078):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\rresamp_cccf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2719,10 +2719,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполнить на блоке образцов
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L21095):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\rresamp_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2735,10 +2735,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите исходный коэффициент интерполяции при создании object, прежде чем удалять наибольший общий делитель.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L9933):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_P(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_cccf_get_P(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2751,10 +2751,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите исходный коэффициент децимации \(Q\), когда object был создан до удаления наибольшего общего делителя.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L9939):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_Q(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_cccf_get_Q(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2767,10 +2767,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите длину блока (например, наибольший общий делитель) между исходными значениями скорости интерполяции \(P\) и скорости прореживания \(Q\).
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L9946):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_block_len(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_cccf_get_block_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2783,10 +2783,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите внутренний коэффициент децимации передискретизатора \(Q\) после удаления наибольшего общего делителя.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L9952):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_decim(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_cccf_get_decim(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2799,10 +2799,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку передискретизации (полудлина фильтра \(m\))
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L9958):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_cccf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2815,10 +2815,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите внутренний коэффициент интерполяции передискретизатора \(P\) после удаления наибольшего общего делителя.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L9964):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_interp(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_cccf_get_interp(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2831,10 +2831,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить скорость повторной выборки, \(r = P/Q\) = interp/decim
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L9901):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_cccf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2847,10 +2847,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L21060):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\rresamp_cccf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2863,10 +2863,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Распечатать внутренние данные object передискретизации на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9917):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_print(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_cccf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2879,10 +2879,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутренние параметры object ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9923):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_cccf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2895,10 +2895,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Установить выходное масштабирование для фильтра, по умолчанию: \( 2 w \sqrt{P/Q} \)
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L21034):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\rresamp_cccf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2911,10 +2911,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Запишите входные выборки \(Q\) (после удаления наибольшего общего делителя) в buffer, но не вычисляйте выходные данные. Это эффективно обновляет внутреннее состояние ресэмплера.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L21048):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_write(_q := input__q; _buf := input__buf)
+  audio\dsp\liquid_dsp\rresamp_cccf_write(input__q input__buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2927,10 +2927,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_crcf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2943,10 +2943,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте object передискретизации с рациональной скоростью из внешних коэффициентов, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание, что для сохранения коэффициентов входного фильтра наибольший общий делитель (НОД) не удаляется внутри из interp и decim при вызове этого method.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29461):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_create(_interp := input__interp; _decim := input__decim; _m := input__m; _h := input__h)
+  audio\dsp\liquid_dsp\rresamp_crcf_create(input__interp input__decim input__m input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2959,10 +2959,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте рациональный object повторной выборки с заданной частотой повторной выборки, равной точно interp/decim, с parameter по умолчанию. Это упрощенный method, обеспечивающий базовый ресэмплер базовым набором parameter, позволяющий абстрагироваться от некоторых сложностей, связанных с разработкой банка фильтров. parameter по умолчанию: m = 12 (полудлина фильтра), bw = 0.5 (полоса пропускания фильтра) и as = 60 dB ( затухание в полосе задерживания фильтра).
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30089):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_create_default(_interp := input__interp; _decim := input__decim)
+  audio\dsp\liquid_dsp\rresamp_crcf_create_default(input__interp input__decim)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2975,10 +2975,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте object повторной выборки с рациональной скоростью из прототипа фильтра, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание: поскольку коэффициенты фильтра здесь вычисляются внутри, наибольший общий делитель (НОД) из _interp и _decim удаляется внутри для повышения скорости. ресэмплер настроен как интерполятор, рекомендуется значение 0.5 (критическая фильтрация) или меньше. Когда ресэмплер настроен как дециматор, критическая полоса пропускания равна 0.5*_interp/_decim. Если _bw < 0, object будет использовать соответствующую критическую полосу пропускания (интерполяцию или прореживание), 0 < _bw <= 0.5.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L29387):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_create_kaiser(_interp := input__interp; _decim := input__decim; _m := input__m; _bw := input__bw; _as := input__as)
+  audio\dsp\liquid_dsp\rresamp_crcf_create_kaiser(input__interp input__decim input__m input__bw input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2991,10 +2991,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте object повторной выборки с рациональной скоростью из прототипа фильтра, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание: поскольку коэффициенты фильтра здесь вычисляются внутри, наибольший общий делитель (НОД) из _interp и _decim удаляется внутри для повышения скорости.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23431):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_create_prototype(_type := input__type; _interp := input__interp; _decim := input__decim; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\rresamp_crcf_create_prototype(input__type input__interp input__decim input__m input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3007,10 +3007,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить object ресэмплера, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9995):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_crcf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3023,10 +3023,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните передискретизацию с рациональной скоростью на блоке входных выборок и сохраните полученные выборки в выходном array. Обратите внимание, что размер входного и output buffer соответствует значениям скоростей интерполяции и прореживания (\(P\) и \(Q\) соответственно), переданных при создании object, даже если они имеют общий делитель. Внутри рациональный ресэмплер уменьшает \(P\) и \(Q\) на их наибольший общий знаменатель, чтобы сократить обработку; однако иногда удобно создать object на основе ожидаемых размеров выходного/входного блока. Это ожидание сохраняется. Таким образом, если object создается со скоростью интерполяции \(P=80\) и скоростью прореживания \(Q=72\), object внутренне установит \(P=10\) и \(Q=9\) (с g.c.d 8); однако при вызове "execute" ресэмплер по-прежнему будет ожидать input buffer 72 и output buffer 80.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L21140):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\rresamp_crcf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3039,10 +3039,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполнить на блоке образцов
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L21157):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\rresamp_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3055,10 +3055,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите исходный коэффициент интерполяции при создании object, прежде чем удалять наибольший общий делитель.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L10017):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_P(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_crcf_get_P(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3071,10 +3071,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите исходный коэффициент децимации \(Q\), когда object был создан до удаления наибольшего общего делителя.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L10023):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_Q(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_crcf_get_Q(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3087,10 +3087,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите длину блока (например, наибольший общий делитель) между исходными значениями скорости интерполяции \(P\) и скорости прореживания \(Q\).
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L10030):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_block_len(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_crcf_get_block_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3103,10 +3103,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите внутренний коэффициент децимации передискретизатора \(Q\) после удаления наибольшего общего делителя.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L10036):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_decim(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_crcf_get_decim(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3119,10 +3119,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку передискретизации (полудлина фильтра \(m\))
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10042):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_crcf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3135,10 +3135,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите внутренний коэффициент интерполяции передискретизатора \(P\) после удаления наибольшего общего делителя.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L10048):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_interp(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_crcf_get_interp(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3151,10 +3151,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить скорость повторной выборки, \(r = P/Q\) = interp/decim
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L9985):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_crcf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3167,10 +3167,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L21170):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\rresamp_crcf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3183,10 +3183,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Распечатать внутренние данные object передискретизации на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10001):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_crcf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3199,10 +3199,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутренние параметры object ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10007):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_crcf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3215,10 +3215,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Установить выходное масштабирование для фильтра, по умолчанию: \( 2 w \sqrt{P/Q} \)
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L21108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\rresamp_crcf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3231,10 +3231,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Запишите входные выборки \(Q\) (после удаления наибольшего общего делителя) в buffer, но не вычисляйте выходные данные. Это эффективно обновляет внутреннее состояние ресэмплера.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L21122):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_write(_q := input__q; _buf := input__buf)
+  audio\dsp\liquid_dsp\rresamp_crcf_write(input__q input__buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3247,10 +3247,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_rrrf_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3263,10 +3263,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте object передискретизации с рациональной скоростью из внешних коэффициентов, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание, что для сохранения коэффициентов входного фильтра наибольший общий делитель (НОД) не удаляется внутри из interp и decim при вызове этого method.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L29479):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_create(_interp := input__interp; _decim := input__decim; _m := input__m; _h := input__h)
+  audio\dsp\liquid_dsp\rresamp_rrrf_create(input__interp input__decim input__m input__h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3279,10 +3279,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте рациональный object повторной выборки с заданной частотой повторной выборки, равной точно interp/decim, с parameter по умолчанию. Это упрощенный method, обеспечивающий базовый ресэмплер базовым набором parameter, позволяющий абстрагироваться от некоторых сложностей, связанных с разработкой банка фильтров. parameter по умолчанию: m = 12 (полудлина фильтра), bw = 0.5 (полоса пропускания фильтра) и as = 60 dB ( затухание в полосе задерживания фильтра).
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30104):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_create_default(_interp := input__interp; _decim := input__decim)
+  audio\dsp\liquid_dsp\rresamp_rrrf_create_default(input__interp input__decim)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3295,10 +3295,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте object повторной выборки с рациональной скоростью из прототипа фильтра, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание: поскольку коэффициенты фильтра здесь вычисляются внутри, наибольший общий делитель (НОД) из _interp и _decim удаляется внутри для повышения скорости. ресэмплер настроен как интерполятор, рекомендуется значение 0.5 (критическая фильтрация) или меньше. Когда ресэмплер настроен как дециматор, критическая полоса пропускания равна 0.5*_interp/_decim. Если _bw < 0, object будет использовать соответствующую критическую полосу пропускания (интерполяцию или прореживание), 0 < _bw <= 0.5.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L29407):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_create_kaiser(_interp := input__interp; _decim := input__decim; _m := input__m; _bw := input__bw; _as := input__as)
+  audio\dsp\liquid_dsp\rresamp_rrrf_create_kaiser(input__interp input__decim input__m input__bw input__as)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3311,10 +3311,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Создайте object повторной выборки с рациональной скоростью из прототипа фильтра, чтобы выполнить повторную выборку с точной скоростью \(P/Q\) = interp/decim. Обратите внимание: поскольку коэффициенты фильтра здесь вычисляются внутри, наибольший общий делитель (НОД) из _interp и _decim удаляется внутри для повышения скорости.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L23451):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_create_prototype(_type := input__type; _interp := input__interp; _decim := input__decim; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\rresamp_rrrf_create_prototype(input__type input__interp input__decim input__m input__beta)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3327,10 +3327,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Уничтожить object ресэмплера, освободив всю внутреннюю memory.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10079):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_rrrf_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3343,10 +3343,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполните передискретизацию с рациональной скоростью на блоке входных выборок и сохраните полученные выборки в выходном array. Обратите внимание, что размер входного и output buffer соответствует значениям скоростей интерполяции и прореживания (\(P\) и \(Q\) соответственно), переданных при создании object, даже если они имеют общий делитель. Внутри рациональный ресэмплер уменьшает \(P\) и \(Q\) на их наибольший общий знаменатель, чтобы сократить обработку; однако иногда удобно создать object на основе ожидаемых размеров выходного/входного блока. Это ожидание сохраняется. Таким образом, если object создается со скоростью интерполяции \(P=80\) и скоростью прореживания \(Q=72\), object внутренне установит \(P=10\) и \(Q=9\) (с g.c.d 8); однако при вызове "execute" ресэмплер по-прежнему будет ожидать input buffer 72 и output buffer 80.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L21227):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_execute(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\rresamp_rrrf_execute(input__q input__x input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3359,10 +3359,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Выполнить на блоке образцов
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L21244):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_execute_block(_q := input__q; _x := input__x; _n := input__n; _y := input__y)
+  audio\dsp\liquid_dsp\rresamp_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3375,10 +3375,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите исходный коэффициент интерполяции при создании object, прежде чем удалять наибольший общий делитель.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L10101):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_P(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_rrrf_get_P(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3391,10 +3391,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите исходный коэффициент децимации \(Q\), когда object был создан до удаления наибольшего общего делителя.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L10107):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_Q(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_rrrf_get_Q(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3407,10 +3407,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите длину блока (например, наибольший общий делитель) между исходными значениями скорости интерполяции \(P\) и скорости прореживания \(Q\).
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L10114):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_block_len(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_rrrf_get_block_len(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3423,10 +3423,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите внутренний коэффициент децимации передискретизатора \(Q\) после удаления наибольшего общего делителя.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L10120):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_decim(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_rrrf_get_decim(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3439,10 +3439,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить задержку передискретизации (полудлина фильтра \(m\))
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L10126):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_rrrf_get_delay(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3455,10 +3455,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите внутренний коэффициент интерполяции передискретизатора \(P\) после удаления наибольшего общего делителя.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L10132):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_interp(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_rrrf_get_interp(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3471,10 +3471,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получить скорость повторной выборки, \(r = P/Q\) = interp/decim
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L10069):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_rate(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_rrrf_get_rate(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3487,10 +3487,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Получите выходное масштабирование для фильтра
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L21209):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\rresamp_rrrf_get_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3503,10 +3503,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Распечатать внутренние данные object передискретизации на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L10085):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_print(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_rrrf_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3519,10 +3519,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Сбросить внутренние параметры object ресемплера
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10091):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\rresamp_rrrf_reset(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3535,10 +3535,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Установить выходное масштабирование для фильтра, по умолчанию: \( 2 w \sqrt{P/Q} \)
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L21183):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_set_scale(_q := input__q; _scale := input__scale)
+  audio\dsp\liquid_dsp\rresamp_rrrf_set_scale(input__q input__scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3551,10 +3551,10 @@ Resampling меняет частоту дискретизации. Интерп�
 
   Запишите входные выборки \(Q\) (после удаления наибольшего общего делителя) в buffer, но не вычисляйте выходные данные. Это эффективно обновляет внутреннее состояние ресэмплера.
 
-  **Форма вызова:**
+  **Форма вызова [`rresamp_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L21197):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_write(_q := input__q; _buf := input__buf)
+  audio\dsp\liquid_dsp\rresamp_rrrf_write(input__q input__buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

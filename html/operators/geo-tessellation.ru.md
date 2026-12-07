@@ -31,10 +31,10 @@
 
   tessAddContour() — добавляет контур для мозаики. type координат vertex предполагается TESSreal. parameter: tess — pointer на object тесселятора. размер - количество координат на vertex. Должен быть 2 или 3. pointer - pointer на первую координату первой vertex array. stride — определяет offset в byte между последовательными vertex. count - количество vertex в контуре.
 
-  **Форма вызова:**
+  **Форма вызова [`tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L4663):**
 
   ```lm2
-  geo\tessellation\libtess2\tessAddContour(tess := input_tess; size := input_size; pointer := input_pointer; stride := input_stride; count := input_count)
+  geo\tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -47,10 +47,10 @@
 
   tessDeleteTess() — удаляет тесселятор. parameter: tess - pointer на удаляемый object тесселятора.
 
-  **Форма вызова:**
+  **Форма вызова [`tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L4780):**
 
   ```lm2
-  geo\tessellation\libtess2\tessDeleteTess(tess := input_tess)
+  geo\tessellation\libtess2\tessDeleteTess(input_tess)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -63,10 +63,10 @@
 
   tessGetElementCount() — возвращает количество элементов в мозаичном выводе.
 
-  **Форма вызова:**
+  **Форма вызова [`tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L4765):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetElementCount(tess := input_tess)
+  geo\tessellation\libtess2\tessGetElementCount(input_tess)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -79,10 +79,10 @@
 
   tessGetElements() — возвращает pointer на первый элемент.
 
-  **Форма вызова:**
+  **Форма вызова [`tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L4737):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetElements(tess := input_tess)
+  geo\tessellation\libtess2\tessGetElements(input_tess)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,10 +95,10 @@
 
   Верните статус успеха или неудачи. Если tessTesselate дает сбой (или произойдет сбой, например, после передачи неверных данных в tessAddContour), это может более конкретно указать причину. Его также можно проверить после tessAddContour, чтобы узнать, нужно ли выходить из системы досрочно.
 
-  **Форма вызова:**
+  **Форма вызова [`tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L4727):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetStatus(tess := input_tess)
+  geo\tessellation\libtess2\tessGetStatus(input_tess)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -111,10 +111,10 @@
 
   tessGetVertexCount() — возвращает количество vertex в мозаичном выводе.
 
-  **Форма вызова:**
+  **Форма вызова [`tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L4771):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetVertexCount(tess := input_tess)
+  geo\tessellation\libtess2\tessGetVertexCount(input_tess)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,10 +127,10 @@
 
   tessGetVertexIndices() — возвращает pointer на index первой vertex. index vertex можно использовать для сопоставления сгенерированных vertex с исходными vertex. Каждая точка, добавленная с помощью tessAddContour(), получит новый index, начинающийся с 0. Новым vertex, сгенерированным на пересечениях отрезков, присваивается значение TESS_UNDEF.
 
-  **Форма вызова:**
+  **Форма вызова [`tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L4745):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetVertexIndices(tess := input_tess)
+  geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -143,10 +143,10 @@
 
   tessGetVertices() — Возвращает pointer на первую координату первой vertex.
 
-  **Форма вызова:**
+  **Форма вызова [`tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L4755):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetVertices(tess := input_tess)
+  geo\tessellation\libtess2\tessGetVertices(input_tess)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -161,10 +161,10 @@
 
   **Результат:** новый object тесселятора.
 
-  **Форма вызова:**
+  **Форма вызова [`tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L4714):**
 
   ```lm2
-  geo\tessellation\libtess2\tessNewTess(alloc := input_alloc)
+  geo\tessellation\libtess2\tessNewTess(input_alloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -177,10 +177,10 @@
 
   tessSetOption() — переключает дополнительные parameter тесселяции. parameter: option — одно из значений TessOption — 1, если включено, 0, если отключено.
 
-  **Форма вызова:**
+  **Форма вызова [`tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L4678):**
 
   ```lm2
-  geo\tessellation\libtess2\tessSetOption(tess := input_tess; option := input_option; value := input_value)
+  geo\tessellation\libtess2\tessSetOption(input_tess input_option input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +195,10 @@
 
   **Результат:** 1 в случае успеха, 0 в случае неудачи (tessGetStatus можно использовать после, чтобы получить более конкретный статус ошибки)
 
-  **Форма вызова:**
+  **Форма вызова [`tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L4702):**
 
   ```lm2
-  geo\tessellation\libtess2\tessTesselate(tess := input_tess; windingRule := input_windingRule; elementType := input_elementType; polySize := input_polySize; vertexSize := input_vertexSize; normal := input_normal)
+  geo\tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -220,7 +220,7 @@ Examples:
         @c.TESStesselator: tess
         return: int
         run:
-            return: geo\tessellation\tessGetElementCount(tess := tess)
+            return: geo\tessellation\tessGetElementCount(tess)
 ```
 
 Нативные входы этого примера:

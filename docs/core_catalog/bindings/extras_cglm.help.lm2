@@ -43,7 +43,7 @@ C99Help_extras_cglm:
             float: t 0.5
             return: float
             run:
-                return: math\linear\glmc_ease_quad_in(t := t)
+                return: math\linear\glmc_ease_quad_in(t)
     ---
     Tests:
         []char: file "extras_cglm.help.lm2"
@@ -56,15 +56,15 @@ C99Help_extras_cglm:
             return: int
             check:
                 float: input00_00 0.0
-                float: actual00 C99Help_extras_cglm\Examples\usage\run(t := input00_00)
+                float: actual00 C99Help_extras_cglm\Examples\usage\run(input00_00)
                 if: actual00 != (0.0)
                     return: 0
                 float: input01_00 0.5
-                float: actual01 C99Help_extras_cglm\Examples\usage\run(t := input01_00)
+                float: actual01 C99Help_extras_cglm\Examples\usage\run(input01_00)
                 if: actual01 != (0.25)
                     return: 0
                 float: input02_00 1.0
-                float: actual02 C99Help_extras_cglm\Examples\usage\run(t := input02_00)
+                float: actual02 C99Help_extras_cglm\Examples\usage\run(input02_00)
                 if: actual02 != (1.0)
                     return: 0
                 return: 1

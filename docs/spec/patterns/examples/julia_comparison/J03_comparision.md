@@ -35,7 +35,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 490 | 751 | 21 |
+| LMX процедурный | 485 | 746 | 21 |
 | LMX функциональный | 98 | 137 | 6 |
 | Julia | <span style="color:#176233"><u>66</u></span> | 81 | 4 |
 
@@ -50,24 +50,24 @@ Example:
     run:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@FxValueSame\test\throws) copy(@sys\resize\throws)
         @: info FxSeqInfo\get(xs)
-        @: out FxSeqAllocate\make(info\arrayType; length(xs))
+        @: out FxSeqAllocate\make(info\arrayType, length(xs))
         int: used 0
         int: i length(xs)
         while: i > 0
             i -= 1
-            @: item FxSeqRead\read(xs; i)
+            @: item FxSeqRead\read(xs i)
             int: j 0
-            while: j < used && FxValueSame\test(FxSeqRead\read(out; j); item; 0) = 0
+            while: j < used && FxValueSame\test(FxSeqRead\read(out j), item, 0) = 0
                 j += 1
             if: j = used
-                FxSeqStore\write(out; used; item)
+                FxSeqStore\write(out used item)
                 used += 1
         ---
-        sys\resize(out; used)
+        sys\resize(out used)
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J03.lm3). 490 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J03.lm3). 485 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 

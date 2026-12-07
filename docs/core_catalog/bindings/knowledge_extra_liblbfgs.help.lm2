@@ -74,7 +74,7 @@ C99Help_knowledge_extra_liblbfgs:
             @c.lbfgs_parameter_t: param
             return: int
             run:
-                return: math\optimize\lbfgs(n := n; x := x; ptr_fx := ptr_fx; proc_evaluate := proc_evaluate; proc_progress := proc_progress; instance := instance; param := param)
+                return: math\optimize\lbfgs(n x ptr_fx proc_evaluate proc_progress instance param)
     ---
     Tests:
         []char: file "knowledge_extra_liblbfgs.help.lm2"
@@ -108,10 +108,10 @@ C99Help_knowledge_extra_liblbfgs:
                 c.lbfgs_progress_t: input00_04 proc_progress
                 @: input00_05 instance
                 @c.lbfgs_parameter_t: input00_06 param
-                int: actual00 C99Help_knowledge_extra_liblbfgs\Examples\usage\run(n := input00_00; x := input00_01; ptr_fx := input00_02; proc_evaluate := input00_03; proc_progress := input00_04; instance := input00_05; param := input00_06)
+                int: actual00 C99Help_knowledge_extra_liblbfgs\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06)
                 if: actual00 != (2)
                     return: 0
-                double: observed0Objective savedObjective(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; input5 := input00_05; input6 := input00_06; nativeResult := actual00)
+                double: observed0Objective savedObjective(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 actual00)
                 if: observed0Objective != (0.0)
                     return: 0
                 return: 1

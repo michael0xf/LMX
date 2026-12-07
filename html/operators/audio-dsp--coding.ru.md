@@ -34,10 +34,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   полезные function
 
-  **Форма вызова:**
+  **Форма вызова [`count_bit_errors`](../../docs/core_catalog/bindings/audio.lm2#L30692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\count_bit_errors(_s1 := input__s1; _s2 := input__s2)
+  audio\dsp\liquid_dsp\count_bit_errors(input__s1 input__s2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -50,10 +50,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   подсчитывает количество разных bit между двумя array символов
 
-  **Форма вызова:**
+  **Форма вызова [`count_bit_errors_array`](../../docs/core_catalog/bindings/audio.lm2#L18341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\count_bit_errors_array(_msg0 := input__msg0; _msg1 := input__msg1; _n := input__n)
+  audio\dsp\liquid_dsp\count_bit_errors_array(input__msg0 input__msg1 input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,10 +66,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   преобразует символ, закодированный серым, в двоично-десятичный (BCD)
 
-  **Форма вызова:**
+  **Форма вызова [`gray_decode`](../../docs/core_catalog/bindings/audio.lm2#L30823):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gray_decode(symbol_in := input_symbol_in)
+  audio\dsp\liquid_dsp\gray_decode(input_symbol_in)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -82,10 +82,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   преобразует двоично-десятичный код (BCD) в серый, гарантируя, что последовательные значения отличаются ровно на один bit
 
-  **Форма вызова:**
+  **Форма вызова [`gray_encode`](../../docs/core_catalog/bindings/audio.lm2#L30829):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gray_encode(symbol_in := input_symbol_in)
+  audio\dsp\liquid_dsp\gray_encode(input_symbol_in)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,10 +98,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Подсчет ведущих нулей в integer
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_count_leading_zeros`](../../docs/core_catalog/bindings/audio.lm2#L30737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_leading_zeros(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_leading_zeros(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -114,10 +114,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Подсчитайте количество единиц в integer (собственная длина)
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_count_ones`](../../docs/core_catalog/bindings/audio.lm2#L30743):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_ones(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -130,10 +130,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Подсчитать количество единиц в integer (собственная длина) по модулю 2
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_count_ones_mod2`](../../docs/core_catalog/bindings/audio.lm2#L30749):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_mod2(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_ones_mod2(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -146,10 +146,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Подсчитайте количество единиц в 16-битном integer по модулю 2.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_count_ones_mod2_uint16`](../../docs/core_catalog/bindings/audio.lm2#L11227):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint16(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint16(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -162,10 +162,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Подсчитайте количество единиц в 32-битном integer по модулю 2.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_count_ones_mod2_uint32`](../../docs/core_catalog/bindings/audio.lm2#L11256):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint32(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint32(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -178,10 +178,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Подсчитайте количество единиц в 16-битном integer.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_count_ones_uint16`](../../docs/core_catalog/bindings/audio.lm2#L11233):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_uint16(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_ones_uint16(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -194,10 +194,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Подсчитайте количество единиц в 32-битном integer.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_count_ones_uint32`](../../docs/core_catalog/bindings/audio.lm2#L11262):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_uint32(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_ones_uint32(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -210,10 +210,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Окно Хэмминга
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_hamming`](../../docs/core_catalog/bindings/audio.lm2#L30052):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_hamming(_i := input__i; _wlen := input__wlen)
+  audio\dsp\liquid_dsp\liquid_hamming(input__i input__wlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -226,10 +226,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   array кругового сдвига влево на _b bit
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_lbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18592):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lbcircshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_lbcircshift(input__src input__n input__b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -242,10 +242,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   сдвиг array влево на _b bit, заполнение нулями
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_lbshift`](../../docs/core_catalog/bindings/audio.lm2#L18600):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lbshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_lbshift(input__src input__n input__b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -258,10 +258,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   array кругового сдвига влево на _b byte
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_lcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18608):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lcircshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_lcircshift(input__src input__n input__b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -274,10 +274,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   сдвиг array влево на _b byte, заполнение нулями
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_lshift`](../../docs/core_catalog/bindings/audio.lm2#L18616):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_lshift(input__src input__n input__b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -290,10 +290,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Самый старший битовый index
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_msb_index`](../../docs/core_catalog/bindings/audio.lm2#L30755):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_msb_index(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_msb_index(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -306,10 +306,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   упаковать двоичный array с символом(ами)
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_pack_array`](../../docs/core_catalog/bindings/audio.lm2#L18552):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_pack_array(_src := input__src; _n := input__n; _k := input__k; _b := input__b; _sym_in := input__sym_in)
+  audio\dsp\liquid_dsp\liquid_pack_array(input__src input__n input__k input__b input__sym_in)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -322,10 +322,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   упаковывать однобитовые символы в byte (8-битовые символы)
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_pack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L18416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_pack_bytes(_sym_in := input__sym_in; _sym_in_len := input__sym_in_len; _sym_out := input__sym_out; _sym_out_len := input__sym_out_len; _num_written := input__num_written)
+  audio\dsp\liquid_dsp\liquid_pack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -338,10 +338,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   упаковать мягкие bit в символ
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_pack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L18441):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_pack_soft_bits(_soft_bits := input__soft_bits; _bps := input__bps; _sym_out := input__sym_out)
+  audio\dsp\liquid_dsp\liquid_pack_soft_bits(input__soft_bits input__bps input__sym_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -354,10 +354,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   array кругового сдвига вправо на _b bit
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_rbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18624):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rbcircshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_rbcircshift(input__src input__n input__b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -370,10 +370,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   сдвиг array вправо на _b bit, заполнение нулями
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_rbshift`](../../docs/core_catalog/bindings/audio.lm2#L18632):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rbshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_rbshift(input__src input__n input__b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -386,10 +386,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   array кругового сдвига вправо на _b byte
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_rcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18640):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rcircshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_rcircshift(input__src input__n input__b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -402,10 +402,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   переупаковать byte с произвольными размерами символов
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_repack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L18533):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_repack_bytes(_sym_in := input__sym_in; _sym_in_bps := input__sym_in_bps; _sym_in_len := input__sym_in_len; _sym_out := input__sym_out; _sym_out_bps := input__sym_out_bps; _sym_out_len := input__sym_out_len; _num_written := input__num_written)
+  audio\dsp\liquid_dsp\liquid_repack_bytes(input__sym_in input__sym_in_bps input__sym_in_len input__sym_out input__sym_out_bps input__sym_out_len input__num_written)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -418,10 +418,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   обратный byte, слово и т. д.
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_reverse_byte`](../../docs/core_catalog/bindings/audio.lm2#L8007):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_byte(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_reverse_byte(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -434,10 +434,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   обратное integer с bit данных 16
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_reverse_uint16`](../../docs/core_catalog/bindings/audio.lm2#L30767):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_uint16(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_reverse_uint16(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -450,10 +450,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   обратное integer с bit данных 24
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_reverse_uint24`](../../docs/core_catalog/bindings/audio.lm2#L30773):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_uint24(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_reverse_uint24(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -466,10 +466,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   обратное integer с bit данных 32
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_reverse_uint32`](../../docs/core_catalog/bindings/audio.lm2#L30779):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_uint32(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_reverse_uint32(input__x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -482,10 +482,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   сдвиг array вправо на _b byte, заполнение нулями
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_rshift`](../../docs/core_catalog/bindings/audio.lm2#L18648):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_rshift(input__src input__n input__b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -498,10 +498,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   распечатать битовую строку в array char
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_sprintf_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L25361):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_sprintf_bitstring(_str := input__str; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_sprintf_bitstring(input__str input__x input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -514,10 +514,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   распаковать символы из двоичного array
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_unpack_array`](../../docs/core_catalog/bindings/audio.lm2#L18491):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unpack_array(_src := input__src; _n := input__n; _k := input__k; _b := input__b; _sym_out := input__sym_out)
+  audio\dsp\liquid_dsp\liquid_unpack_array(input__src input__n input__k input__b input__sym_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -530,10 +530,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   распаковать 8-битовые символы (полные byte) в однобитовые символы
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_unpack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L18426):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unpack_bytes(_sym_in := input__sym_in; _sym_in_len := input__sym_in_len; _sym_out := input__sym_out; _sym_out_len := input__sym_out_len; _num_written := input__num_written)
+  audio\dsp\liquid_dsp\liquid_unpack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -546,10 +546,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   распаковать мягкие bit в символ
 
-  **Форма вызова:**
+  **Форма вызова [`liquid_unpack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L28549):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unpack_soft_bits(_sym_in := input__sym_in; _bps := input__bps; _soft_bits := input__soft_bits)
+  audio\dsp\liquid_dsp\liquid_unpack_soft_bits(input__sym_in input__bps input__soft_bits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -571,10 +571,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   сгенерировать ключ обнаружения ошибок и добавить в конец сообщения
 
-  **Форма вызова:**
+  **Форма вызова [`crc_append_key`](../../docs/core_catalog/bindings/audio.lm2#L13175):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_append_key(_scheme := input__scheme; _msg := input__msg; _n := input__n)
+  audio\dsp\liquid_dsp\crc_append_key(input__scheme input__msg input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -587,10 +587,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   проверить сообщение с ключом, добавленным в конец array
 
-  **Форма вызова:**
+  **Форма вызова [`crc_check_key`](../../docs/core_catalog/bindings/audio.lm2#L13183):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_check_key(_scheme := input__scheme; _msg := input__msg; _n := input__n)
+  audio\dsp\liquid_dsp\crc_check_key(input__scheme input__msg input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -603,10 +603,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   генерировать ключ обнаружения ошибок
 
-  **Форма вызова:**
+  **Форма вызова [`crc_generate_key`](../../docs/core_catalog/bindings/audio.lm2#L13197):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_generate_key(_scheme := input__scheme; _msg := input__msg; _n := input__n)
+  audio\dsp\liquid_dsp\crc_generate_key(input__scheme input__msg input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -619,10 +619,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   получить длину CRC (byte)
 
-  **Форма вызова:**
+  **Форма вызова [`crc_get_length`](../../docs/core_catalog/bindings/audio.lm2#L4909):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_get_length(_scheme := input__scheme)
+  audio\dsp\liquid_dsp\crc_get_length(input__scheme)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -635,10 +635,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   получить размер ключа (byte)
 
-  **Форма вызова:**
+  **Форма вызова [`crc_sizeof_key`](../../docs/core_catalog/bindings/audio.lm2#L4915):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_sizeof_key(_scheme := input__scheme)
+  audio\dsp\liquid_dsp\crc_sizeof_key(input__scheme)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -651,10 +651,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   проверить сообщение, используя ключ обнаружения ошибок
 
-  **Форма вызова:**
+  **Форма вызова [`crc_validate_message`](../../docs/core_catalog/bindings/audio.lm2#L13214):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_validate_message(_scheme := input__scheme; _msg := input__msg; _n := input__n; _key := input__key)
+  audio\dsp\liquid_dsp\crc_validate_message(input__scheme input__msg input__n input__key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -677,10 +677,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`fec_copy`](../../docs/core_catalog/bindings/audio.lm2#L5632):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_copy(_q := input__q)
+  audio\dsp\liquid_dsp\fec_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -693,10 +693,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Создать object fec определенной схемы
 
-  **Форма вызова:**
+  **Форма вызова [`fec_create`](../../docs/core_catalog/bindings/audio.lm2#L14465):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_create(_scheme := input__scheme; _opts := input__opts)
+  audio\dsp\liquid_dsp\fec_create(input__scheme input__opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -709,10 +709,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Декодируйте блок данных, используя схему fec
 
-  **Форма вызова:**
+  **Форма вызова [`fec_decode`](../../docs/core_catalog/bindings/audio.lm2#L14511):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_decode(_q := input__q; _dec_msg_len := input__dec_msg_len; _msg_enc := input__msg_enc; _msg_dec := input__msg_dec)
+  audio\dsp\liquid_dsp\fec_decode(input__q input__dec_msg_len input__msg_enc input__msg_dec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -725,10 +725,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Декодирование блока данных с использованием схемы fec (мягкое решение)
 
-  **Форма вызова:**
+  **Форма вызова [`fec_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L14520):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_decode_soft(_q := input__q; _dec_msg_len := input__dec_msg_len; _msg_enc := input__msg_enc; _msg_dec := input__msg_dec)
+  audio\dsp\liquid_dsp\fec_decode_soft(input__q input__dec_msg_len input__msg_enc input__msg_dec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -741,10 +741,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Уничтожить object fec, освободив всю внутреннюю memory
 
-  **Форма вызова:**
+  **Форма вызова [`fec_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5642):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fec_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -757,10 +757,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Закодируйте блок данных, используя схему fec
 
-  **Форма вызова:**
+  **Форма вызова [`fec_encode`](../../docs/core_catalog/bindings/audio.lm2#L14495):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_encode(_q := input__q; _dec_msg_len := input__dec_msg_len; _msg_dec := input__msg_dec; _msg_enc := input__msg_enc)
+  audio\dsp\liquid_dsp\fec_encode(input__q input__dec_msg_len input__msg_dec input__msg_enc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -773,10 +773,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Возвращает длину закодированного сообщения, используя определенную схему исправления ошибок (объектно-независимый method).
 
-  **Форма вызова:**
+  **Форма вызова [`fec_get_enc_msg_length`](../../docs/core_catalog/bindings/audio.lm2#L14478):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_get_enc_msg_length(_scheme := input__scheme; _msg_len := input__msg_len)
+  audio\dsp\liquid_dsp\fec_get_enc_msg_length(input__scheme input__msg_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -789,10 +789,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Получить теоретическую скорость конкретной схемы прямого исправления ошибок (объектно-независимый method).
 
-  **Форма вызова:**
+  **Форма вызова [`fec_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L5659):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_get_rate(_scheme := input__scheme)
+  audio\dsp\liquid_dsp\fec_get_rate(input__scheme)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -805,10 +805,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Распечатать внутренние данные object fec на стандартный вывод
 
-  **Форма вызова:**
+  **Форма вызова [`fec_print`](../../docs/core_catalog/bindings/audio.lm2#L5648):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_print(_q := input__q)
+  audio\dsp\liquid_dsp\fec_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -821,10 +821,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Воссоздать object fec с новой схемой, соответствующим образом обрабатывая распределение и перераспределение внутренней memory.
 
-  **Форма вызова:**
+  **Форма вызова [`fec_recreate`](../../docs/core_catalog/bindings/audio.lm2#L14452):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_recreate(_q := input__q; _scheme := input__scheme; _opts := input__opts)
+  audio\dsp\liquid_dsp\fec_recreate(input__q input__scheme input__opts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -835,15 +835,15 @@ CRC добавляет проверку целостности, FEC — избы
 
 - [`audio\dsp\hamming`](../../docs/core_catalog/bindings/audio.lm2#L30018)
 
-  **Форма вызова:**
+  **Форма вызова [`hamming`](../../docs/core_catalog/bindings/audio.lm2#L30018):**
 
   ```lm2
-  audio\dsp\liquid_dsp\hamming(_i := input__i; _wlen := input__wlen)
+  audio\dsp\liquid_dsp\hamming(input__i input__wlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [liquid.h:7977](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7977)
+  Источник: [liquid.h:7977](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7977) · [windows.c:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/windows.c#L377)
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3add4e1d7047eb2c).
 
@@ -860,10 +860,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова:**
+  **Форма вызова [`interleaver_copy`](../../docs/core_catalog/bindings/audio.lm2#L7721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_copy(_q := input__q)
+  audio\dsp\liquid_dsp\interleaver_copy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -876,10 +876,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Создайте перемежитель для заданного количества входных byte.
 
-  **Форма вызова:**
+  **Форма вызова [`interleaver_create`](../../docs/core_catalog/bindings/audio.lm2#L30403):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_create(_n := input__n)
+  audio\dsp\liquid_dsp\interleaver_create(input__n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -892,10 +892,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Выполнить обратный перемежитель (декодер)
 
-  **Форма вызова:**
+  **Форма вызова [`interleaver_decode`](../../docs/core_catalog/bindings/audio.lm2#L17898):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_decode(_q := input__q; _msg_enc := input__msg_enc; _msg_dec := input__msg_dec)
+  audio\dsp\liquid_dsp\interleaver_decode(input__q input__msg_enc input__msg_dec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -908,10 +908,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Выполнить обратный перемежитель (декодер) для мягких bit.
 
-  **Форма вызова:**
+  **Форма вызова [`interleaver_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17906):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_decode_soft(_q := input__q; _msg_enc := input__msg_enc; _msg_dec := input__msg_dec)
+  audio\dsp\liquid_dsp\interleaver_decode_soft(input__q input__msg_enc input__msg_dec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -924,10 +924,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Уничтожить object перемежителя
 
-  **Форма вызова:**
+  **Форма вызова [`interleaver_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7731):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\interleaver_destroy(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -940,10 +940,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Выполнить прямой перемежитель (кодер)
 
-  **Форма вызова:**
+  **Форма вызова [`interleaver_encode`](../../docs/core_catalog/bindings/audio.lm2#L17876):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_encode(_q := input__q; _msg_dec := input__msg_dec; _msg_enc := input__msg_enc)
+  audio\dsp\liquid_dsp\interleaver_encode(input__q input__msg_dec input__msg_enc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -956,10 +956,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Выполнить прямой перемежитель (кодер) для мягких bit.
 
-  **Форма вызова:**
+  **Форма вызова [`interleaver_encode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17884):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_encode_soft(_q := input__q; _msg_dec := input__msg_dec; _msg_enc := input__msg_enc)
+  audio\dsp\liquid_dsp\interleaver_encode_soft(input__q input__msg_dec input__msg_enc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -972,10 +972,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Распечатать внутренние данные object перемежителя
 
-  **Форма вызова:**
+  **Форма вызова [`interleaver_print`](../../docs/core_catalog/bindings/audio.lm2#L7737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_print(_q := input__q)
+  audio\dsp\liquid_dsp\interleaver_print(input__q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -988,10 +988,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Установить глубину (количество внутренних итераций)
 
-  **Форма вызова:**
+  **Форма вызова [`interleaver_set_depth`](../../docs/core_catalog/bindings/audio.lm2#L17919):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_set_depth(_q := input__q; _depth := input__depth)
+  audio\dsp\liquid_dsp\interleaver_set_depth(input__q input__depth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1009,10 +1009,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   Скремблер данных: отбеливание последовательности данных
 
-  **Форма вызова:**
+  **Форма вызова [`scramble_data`](../../docs/core_catalog/bindings/audio.lm2#L18365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\scramble_data(_x := input__x; _len := input__len)
+  audio\dsp\liquid_dsp\scramble_data(input__x input__len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1023,10 +1023,10 @@ CRC добавляет проверку целостности, FEC — избы
 
 - [`audio\dsp\unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L18371)
 
-  **Форма вызова:**
+  **Форма вызова [`unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L18371):**
 
   ```lm2
-  audio\dsp\liquid_dsp\unscramble_data(_x := input__x; _len := input__len)
+  audio\dsp\liquid_dsp\unscramble_data(input__x input__len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1039,10 +1039,10 @@ CRC добавляет проверку целостности, FEC — избы
 
   расшифровать программные bit _n : исходная длина сообщения (в byte)
 
-  **Форма вызова:**
+  **Форма вызова [`unscramble_data_soft`](../../docs/core_catalog/bindings/audio.lm2#L18378):**
 
   ```lm2
-  audio\dsp\liquid_dsp\unscramble_data_soft(_x := input__x; _len := input__len)
+  audio\dsp\liquid_dsp\unscramble_data_soft(input__x input__len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

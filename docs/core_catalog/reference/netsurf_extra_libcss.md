@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/netsurf_extra_libcss.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\css](../bindings/document.lm2#L22559).
+Адаптеры: [document\css](../bindings/document.lm2#L22563).
 
 Версия: `0.9.2`.
 Записей: **215**; кандидатов вызова: **162**; scalar prototypes: **0**.

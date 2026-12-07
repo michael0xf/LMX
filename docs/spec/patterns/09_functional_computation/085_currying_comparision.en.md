@@ -24,14 +24,14 @@ CapturePrototype:
         int: second
         return: int
         apply:
-            return: node\binary(node\saved; second)
+            return: node\binary(node\saved second)
 
 Curry:
     @: binary
     int: first
     return: @
     capture:
-        @: instance (merge(@CapturePrototype; ()))
+        @: instance (merge(@CapturePrototype, ()))
         @: owner parent(@instance\inputs)
         owner\saved := first
         owner\binary := binary
@@ -47,13 +47,13 @@ Addition:
 Demo:
     return: int
     run:
-        @: add5 Curry\capture(@Addition\apply; 5)
-        @: add100 Curry\capture(@Addition\apply; 100)
+        @: add5 Curry\capture(@Addition\apply, 5)
+        @: add100 Curry\capture(@Addition\apply, 100)
         int: saved 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
-[Full source](examples/lmx/procedural/085_currying.lm3). 502 non-whitespace characters; 31 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/procedural/085_currying.lm3). 501 non-whitespace characters; 31 non-empty lines. All declarations and Throws are included.
 
 ## LMX — functional
 
@@ -115,7 +115,7 @@ The client uses an existing language/library facility. The adjacent standalone i
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 502 | 31 |
+| LMX — procedural | 501 | 31 |
 | LMX — functional | 207 | 13 |
 | Haskell | <span style="color:#176233"><u>131</u></span> | 6 |
 | Scala | 169 | 8 |

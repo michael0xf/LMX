@@ -4,14 +4,16 @@ Pinned source version: `header v0.9; pinned commit`. License: MIT (TinySoundFont
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_5afbbd2e0744d75a"></a>
 ## `tml_free`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tml_message *` | Parameter of the source C declaration. |
+| `f` | `@c.tml_message` | — |
 
 ```c
 TMLDEF void tml_free ( tml_message * f )
@@ -21,10 +23,10 @@ Free all the memory of the linked message list (can also call free() manually)
 
 **Native result:** `TMLDEF void`.
 
-**Call shape:**
+**Call shape [`tml_free`](../audio.lm2#L584):**
 
 ```lm2
-audio\TinySoundFont\tml_free(f := input_f)
+audio\TinySoundFont\tml_free(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,14 +39,14 @@ Source: [tml.h:140](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `first_message` | `tml_message *` | Parameter of the source C declaration. |
-| `used_channels` | `int *` | Will be set to how many channels play notes |
-| `used_programs` | `int *` | Will be set to how many different programs are used |
-| `total_notes` | `int *` | Will be set to the total number of note on messages |
-| `time_first_note` | `unsigned int *` | Will be set to the time of the first note on message |
-| `time_length` | `unsigned int *` | Will be set to the total time in milliseconds |
+| `first_message` | `@c.tml_message` | — |
+| `used_channels` | `@int` | Will be set to how many channels play notes |
+| `used_programs` | `@int` | Will be set to how many different programs are used |
+| `total_notes` | `@int` | Will be set to the total number of note on messages |
+| `time_first_note` | `c.lmx_media_TinySoundFont_unsigned_int_ec4353e6cf` | Will be set to the time of the first note on message |
+| `time_length` | `c.lmx_media_TinySoundFont_unsigned_int_ec4353e6cf` | Will be set to the total time in milliseconds |
 
 ```c
 TMLDEF int tml_get_info ( tml_message * first_message , int * used_channels , int * used_programs , int * total_notes , unsigned int * time_first_note , unsigned int * time_length )
@@ -54,10 +56,10 @@ Get infos about this loaded MIDI file, returns the note count NULL can be passed
 
 **Native result:** `TMLDEF int`.
 
-**Call shape:**
+**Call shape [`tml_get_info`](../audio.lm2#L164):**
 
 ```lm2
-audio\TinySoundFont\tml_get_info(first_message := input_first_message; used_channels := input_used_channels; used_programs := input_used_programs; total_notes := input_total_notes; time_first_note := input_time_first_note; time_length := input_time_length)
+audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_used_programs input_total_notes input_time_first_note input_time_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,9 +72,9 @@ Source: [tml.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `set_tempo_message` | `tml_message *` | Parameter of the source C declaration. |
+| `set_tempo_message` | `@c.tml_message` | — |
 
 ```c
 TMLDEF int tml_get_tempo_value ( tml_message * set_tempo_message )
@@ -82,10 +84,10 @@ Read the tempo (microseconds per quarter note) value from a message with the typ
 
 **Native result:** `TMLDEF int`.
 
-**Call shape:**
+**Call shape [`tml_get_tempo_value`](../audio.lm2#L594):**
 
 ```lm2
-audio\TinySoundFont\tml_get_tempo_value(set_tempo_message := input_set_tempo_message)
+audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,9 +100,9 @@ Source: [tml.h:137](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `struct tml_stream *` | Parameter of the source C declaration. |
+| `stream` | `c.lmx_media_TinySoundFont_struct_tml_stream_28ccfc756f` | — |
 
 ```c
 TMLDEF tml_message * tml_load ( struct tml_stream * stream )
@@ -110,10 +112,10 @@ Generic Midi loading method using the stream structure above
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Call shape:**
+**Call shape [`tml_load`](../audio.lm2#L55):**
 
 ```lm2
-audio\TinySoundFont\tml_load(stream := input_stream)
+audio\TinySoundFont\tml_load(input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,9 +128,9 @@ Source: [tml.h:153](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_TinySoundFont_readonly_char_2f58266bc3` | — |
 
 ```c
 TMLDEF tml_message * tml_load_filename ( const char * filename )
@@ -138,10 +140,10 @@ Directly load a MIDI file from a .mid file path
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Call shape:**
+**Call shape [`tml_load_filename`](../audio.lm2#L23):**
 
 ```lm2
-audio\TinySoundFont\tml_load_filename(filename := input_filename)
+audio\TinySoundFont\tml_load_filename(input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,10 +156,10 @@ Source: [tml.h:120](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const void *` | Parameter of the source C declaration. |
-| `size` | `int` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f` | — |
+| `size` | `int` | — |
 
 ```c
 TMLDEF tml_message * tml_load_memory ( const void * buffer , int size )
@@ -167,10 +169,10 @@ Load a MIDI file from a block of memory
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Call shape:**
+**Call shape [`tml_load_memory`](../audio.lm2#L130):**
 
 ```lm2
-audio\TinySoundFont\tml_load_memory(buffer := input_buffer; size := input_size)
+audio\TinySoundFont\tml_load_memory(input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,9 +185,9 @@ Source: [tml.h:124](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `struct tsf_stream *` | Parameter of the source C declaration. |
+| `stream` | `c.lmx_media_TinySoundFont_struct_tsf_stream_618f15c657` | — |
 
 ```c
 TMLDEF tml_message * tml_load_tsf_stream ( struct tsf_stream * stream )
@@ -193,10 +195,10 @@ TMLDEF tml_message * tml_load_tsf_stream ( struct tsf_stream * stream )
 
 **Native result:** `TMLDEF tml_message *`.
 
-**Call shape:**
+**Call shape [`tml_load_tsf_stream`](../audio.lm2#L65):**
 
 ```lm2
-audio\TinySoundFont\tml_load_tsf_stream(stream := input_stream)
+audio\TinySoundFont\tml_load_tsf_stream(input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,9 +213,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
 
 ```c
 TSFDEF int tsf_active_voice_count ( tsf * f )
@@ -223,10 +225,10 @@ Returns the number of active voices
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_active_voice_count`](../audio.lm2#L605):**
 
 ```lm2
-audio\TinySoundFont\tsf_active_voice_count(f := input_f)
+audio\TinySoundFont\tsf_active_voice_count(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -239,11 +241,11 @@ Source: [tsf.h:186](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `const tsf *` | Parameter of the source C declaration. |
-| `bank` | `int` | Parameter of the source C declaration. |
-| `preset_number` | `int` | Parameter of the source C declaration. |
+| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `bank` | `int` | — |
+| `preset_number` | `int` | — |
 
 ```c
 TSFDEF const char * tsf_bank_get_presetname ( const tsf * f , int bank , int preset_number )
@@ -253,10 +255,10 @@ Returns the name of a preset by bank and preset number
 
 **Native result:** `TSFDEF const char *`.
 
-**Call shape:**
+**Call shape [`tsf_bank_get_presetname`](../audio.lm2#L117):**
 
 ```lm2
-audio\TinySoundFont\tsf_bank_get_presetname(f := input_f; bank := input_bank; preset_number := input_preset_number)
+audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_number)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -269,12 +271,12 @@ Source: [tsf.h:113](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `bank` | `int` | Parameter of the source C declaration. |
-| `preset_number` | `int` | Parameter of the source C declaration. |
-| `key` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `bank` | `int` | — |
+| `preset_number` | `int` | — |
+| `key` | `int` | — |
 
 ```c
 TSFDEF int tsf_bank_note_off ( tsf * f , int bank , int preset_number , int key )
@@ -282,10 +284,10 @@ TSFDEF int tsf_bank_note_off ( tsf * f , int bank , int preset_number , int key 
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_bank_note_off`](../audio.lm2#L490):**
 
 ```lm2
-audio\TinySoundFont\tsf_bank_note_off(f := input_f; bank := input_bank; preset_number := input_preset_number; key := input_key)
+audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -300,13 +302,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `bank` | `int` | Parameter of the source C declaration. |
-| `preset_number` | `int` | Parameter of the source C declaration. |
-| `key` | `int` | Parameter of the source C declaration. |
-| `vel` | `float` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `bank` | `int` | — |
+| `preset_number` | `int` | — |
+| `key` | `int` | — |
+| `vel` | `float` | — |
 
 ```c
 TSFDEF int tsf_bank_note_on ( tsf * f , int bank , int preset_number , int key , float vel )
@@ -314,10 +316,10 @@ TSFDEF int tsf_bank_note_on ( tsf * f , int bank , int preset_number , int key ,
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_bank_note_on`](../audio.lm2#L538):**
 
 ```lm2
-audio\TinySoundFont\tsf_bank_note_on(f := input_f; bank := input_bank; preset_number := input_preset_number; key := input_key; vel := input_vel)
+audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number input_key input_vel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -332,10 +334,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF float tsf_channel_get_pan ( tsf * f , int channel )
@@ -343,10 +345,10 @@ TSFDEF float tsf_channel_get_pan ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Call shape:**
+**Call shape [`tsf_channel_get_pan`](../audio.lm2#L206):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_pan(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,10 +363,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF float tsf_channel_get_pitchrange ( tsf * f , int channel )
@@ -372,10 +374,10 @@ TSFDEF float tsf_channel_get_pitchrange ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Call shape:**
+**Call shape [`tsf_channel_get_pitchrange`](../audio.lm2#L212):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_pitchrange(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -390,10 +392,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_get_pitchwheel ( tsf * f , int channel )
@@ -401,10 +403,10 @@ TSFDEF int tsf_channel_get_pitchwheel ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_get_pitchwheel`](../audio.lm2#L235):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_pitchwheel(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -419,10 +421,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_get_preset_bank ( tsf * f , int channel )
@@ -430,10 +432,10 @@ TSFDEF int tsf_channel_get_preset_bank ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_get_preset_bank`](../audio.lm2#L241):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_preset_bank(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +450,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_get_preset_index ( tsf * f , int channel )
@@ -461,10 +463,10 @@ Get current values set on the channels
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_get_preset_index`](../audio.lm2#L248):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_preset_index(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -477,10 +479,10 @@ Source: [tsf.h:237](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_get_preset_number ( tsf * f , int channel )
@@ -488,10 +490,10 @@ TSFDEF int tsf_channel_get_preset_number ( tsf * f , int channel )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_get_preset_number`](../audio.lm2#L254):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_preset_number(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,10 +508,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF float tsf_channel_get_tuning ( tsf * f , int channel )
@@ -517,10 +519,10 @@ TSFDEF float tsf_channel_get_tuning ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Call shape:**
+**Call shape [`tsf_channel_get_tuning`](../audio.lm2#L218):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_tuning(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,10 +537,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF float tsf_channel_get_volume ( tsf * f , int channel )
@@ -546,10 +548,10 @@ TSFDEF float tsf_channel_get_volume ( tsf * f , int channel )
 
 **Native result:** `TSFDEF float`.
 
-**Call shape:**
+**Call shape [`tsf_channel_get_volume`](../audio.lm2#L224):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_get_volume(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -564,12 +566,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `controller` | `int` | Parameter of the source C declaration. |
-| `control_value` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `controller` | `int` | — |
+| `control_value` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_midi_control ( tsf * f , int channel , int controller , int control_value )
@@ -577,10 +579,10 @@ TSFDEF int tsf_channel_midi_control ( tsf * f , int channel , int controller , i
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_midi_control`](../audio.lm2#L520):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_midi_control(f := input_f; channel := input_channel; controller := input_controller; control_value := input_control_value)
+audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_controller input_control_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -595,11 +597,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `key` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `key` | `int` | — |
 
 ```c
 TSFDEF void tsf_channel_note_off ( tsf * f , int channel , int key )
@@ -607,10 +609,10 @@ TSFDEF void tsf_channel_note_off ( tsf * f , int channel , int key )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape:**
+**Call shape [`tsf_channel_note_off`](../audio.lm2#L378):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_note_off(f := input_f; channel := input_channel; key := input_key)
+audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -625,10 +627,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF void tsf_channel_note_off_all ( tsf * f , int channel )
@@ -636,10 +638,10 @@ TSFDEF void tsf_channel_note_off_all ( tsf * f , int channel )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape:**
+**Call shape [`tsf_channel_note_off_all`](../audio.lm2#L265):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_note_off_all(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -654,9 +656,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
 | `channel` | `int` | channel number |
 | `key` | `int` | note value between 0 and 127 (60 being middle C) |
 | `vel` | `float` | velocity as a float between 0.0 (equal to note off) and 1.0 (full) |
@@ -669,10 +671,10 @@ Start or stop playing notes on a channel (needs channel preset to be set) (tsf_c
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_note_on`](../audio.lm2#L456):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_note_on(f := input_f; channel := input_channel; key := input_key; vel := input_vel)
+audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_vel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -685,11 +687,11 @@ Source: [tsf.h:223](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `bank` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `bank` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_set_bank ( tsf * f , int channel , int bank )
@@ -697,10 +699,10 @@ TSFDEF int tsf_channel_set_bank ( tsf * f , int channel , int bank )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_set_bank`](../audio.lm2#L352):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_bank(f := input_f; channel := input_channel; bank := input_bank)
+audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -715,12 +717,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `bank` | `int` | Parameter of the source C declaration. |
-| `preset_number` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `bank` | `int` | — |
+| `preset_number` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_set_bank_preset ( tsf * f , int channel , int bank , int preset_number )
@@ -728,10 +730,10 @@ TSFDEF int tsf_channel_set_bank_preset ( tsf * f , int channel , int bank , int 
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_set_bank_preset`](../audio.lm2#L505):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_bank_preset(f := input_f; channel := input_channel; bank := input_bank; preset_number := input_preset_number)
+audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank input_preset_number)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,11 +748,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `pan` | `float` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `pan` | `float` | — |
 
 ```c
 TSFDEF int tsf_channel_set_pan ( tsf * f , int channel , float pan )
@@ -758,10 +760,10 @@ TSFDEF int tsf_channel_set_pan ( tsf * f , int channel , float pan )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_set_pan`](../audio.lm2#L299):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_pan(f := input_f; channel := input_channel; pan := input_pan)
+audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -776,11 +778,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `pitch_range` | `float` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `pitch_range` | `float` | — |
 
 ```c
 TSFDEF int tsf_channel_set_pitchrange ( tsf * f , int channel , float pitch_range )
@@ -788,10 +790,10 @@ TSFDEF int tsf_channel_set_pitchrange ( tsf * f , int channel , float pitch_rang
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_set_pitchrange`](../audio.lm2#L312):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_pitchrange(f := input_f; channel := input_channel; pitch_range := input_pitch_range)
+audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch_range)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -806,11 +808,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `pitch_wheel` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `pitch_wheel` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_set_pitchwheel ( tsf * f , int channel , int pitch_wheel )
@@ -818,10 +820,10 @@ TSFDEF int tsf_channel_set_pitchwheel ( tsf * f , int channel , int pitch_wheel 
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_set_pitchwheel`](../audio.lm2#L391):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_pitchwheel(f := input_f; channel := input_channel; pitch_wheel := input_pitch_wheel)
+audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch_wheel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -836,9 +838,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
 | `channel` | `int` | channel number |
 | `preset_index` | `int` | preset index >= 0 and < tsf_get_presetcount() |
 
@@ -850,10 +852,10 @@ Higher level channel based functions, set up channel parameters preset_number: p
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_set_presetindex`](../audio.lm2#L408):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_presetindex(f := input_f; channel := input_channel; preset_index := input_preset_index)
+audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -866,12 +868,12 @@ Source: [tsf.h:198](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `preset_number` | `int` | Parameter of the source C declaration. |
-| `CPP_DEFAULT0` | `int flag_mididrums` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `preset_number` | `int` | — |
+| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_int_flag_mididrums_d967a8c1f2` | — |
 
 ```c
 TSFDEF int tsf_channel_set_presetnumber ( tsf * f , int channel , int preset_number , int flag_mididrums CPP_DEFAULT0 )
@@ -879,10 +881,10 @@ TSFDEF int tsf_channel_set_presetnumber ( tsf * f , int channel , int preset_num
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_set_presetnumber`](../audio.lm2#L438):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_presetnumber(f := input_f; channel := input_channel; preset_number := input_preset_number; CPP_DEFAULT0 := input_CPP_DEFAULT0)
+audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_preset_number input_CPP_DEFAULT0)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -897,11 +899,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `flag_sustain` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `flag_sustain` | `int` | — |
 
 ```c
 TSFDEF int tsf_channel_set_sustain ( tsf * f , int channel , int flag_sustain )
@@ -909,10 +911,10 @@ TSFDEF int tsf_channel_set_sustain ( tsf * f , int channel , int flag_sustain )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_set_sustain`](../audio.lm2#L365):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_sustain(f := input_f; channel := input_channel; flag_sustain := input_flag_sustain)
+audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sustain)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -927,11 +929,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `tuning` | `float` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `tuning` | `float` | — |
 
 ```c
 TSFDEF int tsf_channel_set_tuning ( tsf * f , int channel , float tuning )
@@ -939,10 +941,10 @@ TSFDEF int tsf_channel_set_tuning ( tsf * f , int channel , float tuning )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_set_tuning`](../audio.lm2#L325):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_tuning(f := input_f; channel := input_channel; tuning := input_tuning)
+audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -957,11 +959,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
-| `volume` | `float` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
+| `volume` | `float` | — |
 
 ```c
 TSFDEF int tsf_channel_set_volume ( tsf * f , int channel , float volume )
@@ -969,10 +971,10 @@ TSFDEF int tsf_channel_set_volume ( tsf * f , int channel , float volume )
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_channel_set_volume`](../audio.lm2#L338):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_set_volume(f := input_f; channel := input_channel; volume := input_volume)
+audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -987,10 +989,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `channel` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `channel` | `int` | — |
 
 ```c
 TSFDEF void tsf_channel_sounds_off_all ( tsf * f , int channel )
@@ -998,10 +1000,10 @@ TSFDEF void tsf_channel_sounds_off_all ( tsf * f , int channel )
 
 **Native result:** `TSFDEF void`.
 
-**Call shape:**
+**Call shape [`tsf_channel_sounds_off_all`](../audio.lm2#L271):**
 
 ```lm2
-audio\TinySoundFont\tsf_channel_sounds_off_all(f := input_f; channel := input_channel)
+audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1016,9 +1018,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
 
 ```c
 TSFDEF void tsf_close ( tsf * f )
@@ -1028,10 +1030,10 @@ Free the memory related to this tsf instance
 
 **Native result:** `TSFDEF void`.
 
-**Call shape:**
+**Call shape [`tsf_close`](../audio.lm2#L627):**
 
 ```lm2
-audio\TinySoundFont\tsf_close(f := input_f)
+audio\TinySoundFont\tsf_close(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1044,9 +1046,9 @@ Source: [tsf.h:98](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
 
 ```c
 TSFDEF tsf * tsf_copy ( tsf * f )
@@ -1056,10 +1058,10 @@ Copy a tsf instance from an existing one, use tsf_close to close it as well. All
 
 **Native result:** `TSFDEF tsf *`.
 
-**Call shape:**
+**Call shape [`tsf_copy`](../audio.lm2#L617):**
 
 ```lm2
-audio\TinySoundFont\tsf_copy(f := input_f)
+audio\TinySoundFont\tsf_copy(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1072,9 +1074,9 @@ Source: [tsf.h:92](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `const tsf *` | Parameter of the source C declaration. |
+| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
 
 ```c
 TSFDEF int tsf_get_presetcount ( const tsf * f )
@@ -1084,10 +1086,10 @@ Returns the number of presets in the loaded SoundFont
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_get_presetcount`](../audio.lm2#L44):**
 
 ```lm2
-audio\TinySoundFont\tsf_get_presetcount(f := input_f)
+audio\TinySoundFont\tsf_get_presetcount(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1100,11 +1102,11 @@ Source: [tsf.h:107](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `const tsf *` | Parameter of the source C declaration. |
-| `bank` | `int` | Parameter of the source C declaration. |
-| `preset_number` | `int` | Parameter of the source C declaration. |
+| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `bank` | `int` | — |
+| `preset_number` | `int` | — |
 
 ```c
 TSFDEF int tsf_get_presetindex ( const tsf * f , int bank , int preset_number )
@@ -1114,10 +1116,10 @@ Returns the preset index from a bank and preset number, or -1 if it does not exi
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_get_presetindex`](../audio.lm2#L103):**
 
 ```lm2
-audio\TinySoundFont\tsf_get_presetindex(f := input_f; bank := input_bank; preset_number := input_preset_number)
+audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1130,10 +1132,10 @@ Source: [tsf.h:104](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `const tsf *` | Parameter of the source C declaration. |
-| `preset_index` | `int` | Parameter of the source C declaration. |
+| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `preset_index` | `int` | — |
 
 ```c
 TSFDEF const char * tsf_get_presetname ( const tsf * f , int preset_index )
@@ -1143,10 +1145,10 @@ Returns the name of a preset index >= 0 and < tsf_get_presetcount()
 
 **Native result:** `TSFDEF const char *`.
 
-**Call shape:**
+**Call shape [`tsf_get_presetname`](../audio.lm2#L88):**
 
 ```lm2
-audio\TinySoundFont\tsf_get_presetname(f := input_f; preset_index := input_preset_index)
+audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1159,9 +1161,9 @@ Source: [tsf.h:110](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `struct tsf_stream *` | Parameter of the source C declaration. |
+| `stream` | `c.lmx_media_TinySoundFont_struct_tsf_stream_618f15c657` | — |
 
 ```c
 TSFDEF tsf * tsf_load ( struct tsf_stream * stream )
@@ -1171,10 +1173,10 @@ Generic SoundFont loading method using the stream structure above
 
 **Native result:** `TSFDEF tsf *`.
 
-**Call shape:**
+**Call shape [`tsf_load`](../audio.lm2#L75):**
 
 ```lm2
-audio\TinySoundFont\tsf_load(stream := input_stream)
+audio\TinySoundFont\tsf_load(input_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1187,9 +1189,9 @@ Source: [tsf.h:89](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_TinySoundFont_readonly_char_2f58266bc3` | — |
 
 ```c
 TSFDEF tsf * tsf_load_filename ( const char * filename )
@@ -1199,10 +1201,10 @@ Directly load a SoundFont from a .sf2 file path
 
 **Native result:** `TSFDEF tsf *`.
 
-**Call shape:**
+**Call shape [`tsf_load_filename`](../audio.lm2#L33):**
 
 ```lm2
-audio\TinySoundFont\tsf_load_filename(filename := input_filename)
+audio\TinySoundFont\tsf_load_filename(input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1215,10 +1217,10 @@ Source: [tsf.h:69](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const void *` | Parameter of the source C declaration. |
-| `size` | `int` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f` | — |
+| `size` | `int` | — |
 
 ```c
 TSFDEF tsf * tsf_load_memory ( const void * buffer , int size )
@@ -1228,10 +1230,10 @@ Load a SoundFont from a block of memory
 
 **Native result:** `TSFDEF tsf *`.
 
-**Call shape:**
+**Call shape [`tsf_load_memory`](../audio.lm2#L142):**
 
 ```lm2
-audio\TinySoundFont\tsf_load_memory(buffer := input_buffer; size := input_size)
+audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1244,11 +1246,11 @@ Source: [tsf.h:73](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `preset_index` | `int` | Parameter of the source C declaration. |
-| `key` | `int` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `preset_index` | `int` | — |
+| `key` | `int` | — |
 
 ```c
 TSFDEF void tsf_note_off ( tsf * f , int preset_index , int key )
@@ -1258,10 +1260,10 @@ Stop playing a note (bank_note_off returns 0 if preset does not exist, otherwise
 
 **Native result:** `TSFDEF void`.
 
-**Call shape:**
+**Call shape [`tsf_note_off`](../audio.lm2#L422):**
 
 ```lm2
-audio\TinySoundFont\tsf_note_off(f := input_f; preset_index := input_preset_index; key := input_key)
+audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1274,9 +1276,9 @@ Source: [tsf.h:178](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
 
 ```c
 TSFDEF void tsf_note_off_all ( tsf * f )
@@ -1286,10 +1288,10 @@ Stop playing all notes (end with sustain and release)
 
 **Native result:** `TSFDEF void`.
 
-**Call shape:**
+**Call shape [`tsf_note_off_all`](../audio.lm2#L633):**
 
 ```lm2
-audio\TinySoundFont\tsf_note_off_all(f := input_f)
+audio\TinySoundFont\tsf_note_off_all(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1302,9 +1304,9 @@ Source: [tsf.h:183](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
 | `preset_index` | `int` | preset index >= 0 and < tsf_get_presetcount() |
 | `key` | `int` | note value between 0 and 127 (60 being middle C) |
 | `vel` | `float` | velocity as a float between 0.0 (equal to note off) and 1.0 (full) |
@@ -1317,10 +1319,10 @@ Start playing a note bank: instrument bank number (alternative to preset_index) 
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_note_on`](../audio.lm2#L474):**
 
 ```lm2
-audio\TinySoundFont\tsf_note_on(f := input_f; preset_index := input_preset_index; key := input_key; vel := input_vel)
+audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1333,12 +1335,12 @@ Source: [tsf.h:167](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `buffer` | `float *` | Parameter of the source C declaration. |
-| `samples` | `int` | Parameter of the source C declaration. |
-| `CPP_DEFAULT0` | `int flag_mixing` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
+| `buffer` | `@float` | — |
+| `samples` | `int` | — |
+| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_int_flag_mixing_f8d8997570` | — |
 
 ```c
 TSFDEF void tsf_render_float ( tsf * f , float * buffer , int samples , int flag_mixing CPP_DEFAULT0 )
@@ -1346,10 +1348,10 @@ TSFDEF void tsf_render_float ( tsf * f , float * buffer , int samples , int flag
 
 **Native result:** `TSFDEF void`.
 
-**Call shape:**
+**Call shape [`tsf_render_float`](../audio.lm2#L573):**
 
 ```lm2
-audio\TinySoundFont\tsf_render_float(f := input_f; buffer := input_buffer; samples := input_samples; CPP_DEFAULT0 := input_CPP_DEFAULT0)
+audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CPP_DEFAULT0)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1364,12 +1366,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `buffer` | `short *` | target buffer of size samples * output_channels * sizeof(type) |
+| `f` | `@c.tsf` | — |
+| `buffer` | `@c.short` | target buffer of size samples * output_channels * sizeof(type) |
 | `samples` | `int` | number of samples to render |
-| `CPP_DEFAULT0` | `int flag_mixing` | Parameter of the source C declaration. |
+| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_int_flag_mixing_f8d8997570` | — |
 
 ```c
 TSFDEF void tsf_render_short ( tsf * f , short * buffer , int samples , int flag_mixing CPP_DEFAULT0 )
@@ -1379,10 +1381,10 @@ Render output samples into a buffer You can either render as signed 16-bit value
 
 **Native result:** `TSFDEF void`.
 
-**Call shape:**
+**Call shape [`tsf_render_short`](../audio.lm2#L557):**
 
 ```lm2
-audio\TinySoundFont\tsf_render_short(f := input_f; buffer := input_buffer; samples := input_samples; CPP_DEFAULT0 := input_CPP_DEFAULT0)
+audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CPP_DEFAULT0)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1395,9 +1397,9 @@ Source: [tsf.h:189](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
 
 ```c
 TSFDEF void tsf_reset ( tsf * f )
@@ -1407,10 +1409,10 @@ Stop all playing notes immediately and reset all channel parameters
 
 **Native result:** `TSFDEF void`.
 
-**Call shape:**
+**Call shape [`tsf_reset`](../audio.lm2#L639):**
 
 ```lm2
-audio\TinySoundFont\tsf_reset(f := input_f)
+audio\TinySoundFont\tsf_reset(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1423,9 +1425,9 @@ Source: [tsf.h:101](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
 | `max_voices` | `int` | maximum number to pre-allocate and set the limit to |
 
 ```c
@@ -1436,10 +1438,10 @@ Set the maximum number of voices to play simultaneously Depending on the soundfo
 
 **Native result:** `TSFDEF int`.
 
-**Call shape:**
+**Call shape [`tsf_set_max_voices`](../audio.lm2#L285):**
 
 ```lm2
-audio\TinySoundFont\tsf_set_max_voices(f := input_f; max_voices := input_max_voices)
+audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1452,12 +1454,12 @@ Source: [tsf.h:160](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
-| `outputmode` | `enum TSFOutputMode` | if mono or stereo and how stereo channel data is ordered |
+| `f` | `@c.tsf` | — |
+| `outputmode` | `c.lmx_media_TinySoundFont_enum_TSFOutputMode_cac129003d` | if mono or stereo and how stereo channel data is ordered |
 | `samplerate` | `int` | the number of samples per second (output frequency) |
-| `CPP_DEFAULT0` | `float global_gain_db` | Parameter of the source C declaration. |
+| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_float_global_gain_db_6f0d0ad842` | — |
 
 ```c
 TSFDEF void tsf_set_output ( tsf * f , enum TSFOutputMode outputmode , int samplerate , float global_gain_db CPP_DEFAULT0 )
@@ -1491,10 +1493,10 @@ global_gain_db: volume gain in decibels (>0 means higher, <0 means lower)
 
 **Native result:** `TSFDEF void`.
 
-**Call shape:**
+**Call shape [`tsf_set_output`](../audio.lm2#L181):**
 
 ```lm2
-audio\TinySoundFont\tsf_set_output(f := input_f; outputmode := input_outputmode; samplerate := input_samplerate; CPP_DEFAULT0 := input_CPP_DEFAULT0)
+audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1507,9 +1509,9 @@ Source: [tsf.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `tsf *` | Parameter of the source C declaration. |
+| `f` | `@c.tsf` | — |
 | `global_gain` | `float` | the desired volume where 1.0 is 100% |
 
 ```c
@@ -1520,10 +1522,10 @@ Set the global gain as a volume factor
 
 **Native result:** `TSFDEF void`.
 
-**Call shape:**
+**Call shape [`tsf_set_volume`](../audio.lm2#L194):**
 
 ```lm2
-audio\TinySoundFont\tsf_set_volume(f := input_f; global_gain := input_global_gain)
+audio\TinySoundFont\tsf_set_volume(input_f input_global_gain)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -4,18 +4,20 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_26d5e7736706b048"></a>
 ## `lodepng_add_itext`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `langtag` | `const char *` | Параметр исходного C-объявления. |
-| `transkey` | `const char *` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGInfo` | — |
+| `key` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `langtag` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `transkey` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `str` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
 
 ```c
 unsigned lodepng_add_itext ( LodePNGInfo * info , const char * key , const char * langtag , const char * transkey , const char * str )
@@ -25,10 +27,10 @@ unsigned lodepng_add_itext ( LodePNGInfo * info , const char * key , const char 
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_add_itext`](../image.lm2#L64229):**
 
 ```lm2
-image\lodepng\lodepng_add_itext(info := input_info; key := input_key; langtag := input_langtag; transkey := input_transkey; str := input_str)
+image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transkey input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -41,11 +43,11 @@ image\lodepng\lodepng_add_itext(info := input_info; key := input_key; langtag :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `str` | `const char *` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGInfo` | — |
+| `key` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `str` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
 
 ```c
 unsigned lodepng_add_text ( LodePNGInfo * info , const char * key , const char * str )
@@ -55,10 +57,10 @@ unsigned lodepng_add_text ( LodePNGInfo * info , const char * key , const char *
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_add_text`](../image.lm2#L64244):**
 
 ```lm2
-image\lodepng\lodepng_add_text(info := input_info; key := input_key; str := input_str)
+image\lodepng\lodepng_add_text(input_info input_key input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -71,9 +73,9 @@ image\lodepng\lodepng_add_text(info := input_info; key := input_key; str := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_can_have_alpha ( const LodePNGColorMode * info )
@@ -83,10 +85,10 @@ unsigned lodepng_can_have_alpha ( const LodePNGColorMode * info )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_can_have_alpha`](../image.lm2#L63525):**
 
 ```lm2
-image\lodepng\lodepng_can_have_alpha(info := input_info)
+image\lodepng\lodepng_can_have_alpha(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -99,9 +101,9 @@ image\lodepng\lodepng_can_have_alpha(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned char lodepng_chunk_ancillary ( const unsigned char * chunk )
@@ -111,10 +113,10 @@ unsigned char lodepng_chunk_ancillary ( const unsigned char * chunk )
 
 **Native result:** `unsigned char`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_ancillary`](../image.lm2#L63594):**
 
 ```lm2
-image\lodepng\lodepng_chunk_ancillary(chunk := input_chunk)
+image\lodepng\lodepng_chunk_ancillary(input_chunk)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,11 +129,11 @@ image\lodepng\lodepng_chunk_ancillary(chunk := input_chunk)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `outsize` | `size_t *` | Параметр исходного C-объявления. |
-| `chunk` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned lodepng_chunk_append ( unsigned char * * out , size_t * outsize , const unsigned char * chunk )
@@ -141,10 +143,10 @@ unsigned lodepng_chunk_append ( unsigned char * * out , size_t * outsize , const
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_append`](../image.lm2#L63938):**
 
 ```lm2
-image\lodepng\lodepng_chunk_append(out := input_out; outsize := input_outsize; chunk := input_chunk)
+image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,9 +159,9 @@ image\lodepng\lodepng_chunk_append(out := input_out; outsize := input_outsize; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned lodepng_chunk_check_crc ( const unsigned char * chunk )
@@ -169,10 +171,10 @@ unsigned lodepng_chunk_check_crc ( const unsigned char * chunk )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_check_crc`](../image.lm2#L63616):**
 
 ```lm2
-image\lodepng\lodepng_chunk_check_crc(chunk := input_chunk)
+image\lodepng\lodepng_chunk_check_crc(input_chunk)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -185,13 +187,13 @@ image\lodepng\lodepng_chunk_check_crc(chunk := input_chunk)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `outsize` | `size_t *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
-| `type` | `const char *` | Параметр исходного C-объявления. |
-| `data` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `length` | `size_t` | — |
+| `type` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `data` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned lodepng_chunk_create ( unsigned char * * out , size_t * outsize , size_t length , const char * type , const unsigned char * data )
@@ -201,10 +203,10 @@ unsigned lodepng_chunk_create ( unsigned char * * out , size_t * outsize , size_
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_create`](../image.lm2#L64019):**
 
 ```lm2
-image\lodepng\lodepng_chunk_create(out := input_out; outsize := input_outsize; length := input_length; type := input_type; data := input_data)
+image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_type input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -217,9 +219,9 @@ image\lodepng\lodepng_chunk_create(out := input_out; outsize := input_outsize; l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `unsigned char *` | Параметр исходного C-объявления. |
+| `chunk` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
 
 ```c
 unsigned char * lodepng_chunk_data ( unsigned char * chunk )
@@ -229,10 +231,10 @@ unsigned char * lodepng_chunk_data ( unsigned char * chunk )
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_data`](../image.lm2#L63649):**
 
 ```lm2
-image\lodepng\lodepng_chunk_data(chunk := input_chunk)
+image\lodepng\lodepng_chunk_data(input_chunk)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -245,9 +247,9 @@ image\lodepng\lodepng_chunk_data(chunk := input_chunk)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 const unsigned char * lodepng_chunk_data_const ( const unsigned char * chunk )
@@ -255,10 +257,10 @@ const unsigned char * lodepng_chunk_data_const ( const unsigned char * chunk )
 
 **Native result:** `const unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_data_const`](../image.lm2#L63584):**
 
 ```lm2
-image\lodepng\lodepng_chunk_data_const(chunk := input_chunk)
+image\lodepng\lodepng_chunk_data_const(input_chunk)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -273,11 +275,11 @@ image\lodepng\lodepng_chunk_data_const(chunk := input_chunk)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `unsigned char *` | Параметр исходного C-объявления. |
-| `end` | `unsigned char *` | Параметр исходного C-объявления. |
-| `type` | `const char [ 5 ]` | Параметр исходного C-объявления. |
+| `chunk` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
+| `end` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
+| `type` | `c.lmx_graphics_lodepng_readonly_char_5_a00c0eb4df` | — |
 
 ```c
 unsigned char * lodepng_chunk_find ( unsigned char * chunk , unsigned char * end , const char type [ 5 ] )
@@ -287,10 +289,10 @@ unsigned char * lodepng_chunk_find ( unsigned char * chunk , unsigned char * end
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_find`](../image.lm2#L63803):**
 
 ```lm2
-image\lodepng\lodepng_chunk_find(chunk := input_chunk; end := input_end; type := input_type)
+image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -303,11 +305,11 @@ image\lodepng\lodepng_chunk_find(chunk := input_chunk; end := input_end; type :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `end` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `type` | `const char [ 5 ]` | Параметр исходного C-объявления. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `end` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `type` | `c.lmx_graphics_lodepng_readonly_char_5_a00c0eb4df` | — |
 
 ```c
 const unsigned char * lodepng_chunk_find_const ( const unsigned char * chunk , const unsigned char * end , const char type [ 5 ] )
@@ -315,10 +317,10 @@ const unsigned char * lodepng_chunk_find_const ( const unsigned char * chunk , c
 
 **Native result:** `const unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_find_const`](../image.lm2#L63758):**
 
 ```lm2
-image\lodepng\lodepng_chunk_find_const(chunk := input_chunk; end := input_end; type := input_type)
+image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -333,9 +335,9 @@ image\lodepng\lodepng_chunk_find_const(chunk := input_chunk; end := input_end; t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `unsigned char *` | Параметр исходного C-объявления. |
+| `chunk` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
 
 ```c
 void lodepng_chunk_generate_crc ( unsigned char * chunk )
@@ -345,10 +347,10 @@ void lodepng_chunk_generate_crc ( unsigned char * chunk )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_generate_crc`](../image.lm2#L63658):**
 
 ```lm2
-image\lodepng\lodepng_chunk_generate_crc(chunk := input_chunk)
+image\lodepng\lodepng_chunk_generate_crc(input_chunk)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -361,9 +363,9 @@ image\lodepng\lodepng_chunk_generate_crc(chunk := input_chunk)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned lodepng_chunk_length ( const unsigned char * chunk )
@@ -373,10 +375,10 @@ unsigned lodepng_chunk_length ( const unsigned char * chunk )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_length`](../image.lm2#L63623):**
 
 ```lm2
-image\lodepng\lodepng_chunk_length(chunk := input_chunk)
+image\lodepng\lodepng_chunk_length(input_chunk)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,10 +391,10 @@ image\lodepng\lodepng_chunk_length(chunk := input_chunk)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `unsigned char *` | Параметр исходного C-объявления. |
-| `end` | `unsigned char *` | Параметр исходного C-объявления. |
+| `chunk` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
+| `end` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
 
 ```c
 unsigned char * lodepng_chunk_next ( unsigned char * chunk , unsigned char * end )
@@ -402,10 +404,10 @@ unsigned char * lodepng_chunk_next ( unsigned char * chunk , unsigned char * end
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_next`](../image.lm2#L63639):**
 
 ```lm2
-image\lodepng\lodepng_chunk_next(chunk := input_chunk; end := input_end)
+image\lodepng\lodepng_chunk_next(input_chunk input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -418,10 +420,10 @@ image\lodepng\lodepng_chunk_next(chunk := input_chunk; end := input_end)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `end` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `end` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 const unsigned char * lodepng_chunk_next_const ( const unsigned char * chunk , const unsigned char * end )
@@ -429,10 +431,10 @@ const unsigned char * lodepng_chunk_next_const ( const unsigned char * chunk , c
 
 **Native result:** `const unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_next_const`](../image.lm2#L63575):**
 
 ```lm2
-image\lodepng\lodepng_chunk_next_const(chunk := input_chunk; end := input_end)
+image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -447,9 +449,9 @@ image\lodepng\lodepng_chunk_next_const(chunk := input_chunk; end := input_end)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned char lodepng_chunk_private ( const unsigned char * chunk )
@@ -459,10 +461,10 @@ unsigned char lodepng_chunk_private ( const unsigned char * chunk )
 
 **Native result:** `unsigned char`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_private`](../image.lm2#L63600):**
 
 ```lm2
-image\lodepng\lodepng_chunk_private(chunk := input_chunk)
+image\lodepng\lodepng_chunk_private(input_chunk)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -475,9 +477,9 @@ image\lodepng\lodepng_chunk_private(chunk := input_chunk)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 unsigned char lodepng_chunk_safetocopy ( const unsigned char * chunk )
@@ -487,10 +489,10 @@ unsigned char lodepng_chunk_safetocopy ( const unsigned char * chunk )
 
 **Native result:** `unsigned char`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_safetocopy`](../image.lm2#L63606):**
 
 ```lm2
-image\lodepng\lodepng_chunk_safetocopy(chunk := input_chunk)
+image\lodepng\lodepng_chunk_safetocopy(input_chunk)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -503,10 +505,10 @@ image\lodepng\lodepng_chunk_safetocopy(chunk := input_chunk)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `char [ 5 ]` | Параметр исходного C-объявления. |
-| `chunk` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `type` | `c.lmx_graphics_lodepng_char_5_772ae93192` | — |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
 
 ```c
 void lodepng_chunk_type ( char type [ 5 ] , const unsigned char * chunk )
@@ -516,10 +518,10 @@ void lodepng_chunk_type ( char type [ 5 ] , const unsigned char * chunk )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_type`](../image.lm2#L63683):**
 
 ```lm2
-image\lodepng\lodepng_chunk_type(type := input_type; chunk := input_chunk)
+image\lodepng\lodepng_chunk_type(input_type input_chunk)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -532,10 +534,10 @@ image\lodepng\lodepng_chunk_type(type := input_type; chunk := input_chunk)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chunk` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `type` | `const char *` | Параметр исходного C-объявления. |
+| `chunk` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `type` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
 
 ```c
 unsigned char lodepng_chunk_type_equals ( const unsigned char * chunk , const char * type )
@@ -545,10 +547,10 @@ unsigned char lodepng_chunk_type_equals ( const unsigned char * chunk , const ch
 
 **Native result:** `unsigned char`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_chunk_type_equals`](../image.lm2#L63744):**
 
 ```lm2
-image\lodepng\lodepng_chunk_type_equals(chunk := input_chunk; type := input_type)
+image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -561,9 +563,9 @@ image\lodepng\lodepng_chunk_type_equals(chunk := input_chunk; type := input_type
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGInfo` | — |
 
 ```c
 void lodepng_clear_exif ( LodePNGInfo * info )
@@ -573,10 +575,10 @@ void lodepng_clear_exif ( LodePNGInfo * info )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_clear_exif`](../image.lm2#L64436):**
 
 ```lm2
-image\lodepng\lodepng_clear_exif(info := input_info)
+image\lodepng\lodepng_clear_exif(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -589,9 +591,9 @@ image\lodepng\lodepng_clear_exif(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGInfo` | — |
 
 ```c
 void lodepng_clear_icc ( LodePNGInfo * info )
@@ -601,10 +603,10 @@ void lodepng_clear_icc ( LodePNGInfo * info )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_clear_icc`](../image.lm2#L64442):**
 
 ```lm2
-image\lodepng\lodepng_clear_icc(info := input_info)
+image\lodepng\lodepng_clear_icc(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -617,9 +619,9 @@ image\lodepng\lodepng_clear_icc(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGInfo` | — |
 
 ```c
 void lodepng_clear_itext ( LodePNGInfo * info )
@@ -629,10 +631,10 @@ void lodepng_clear_itext ( LodePNGInfo * info )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_clear_itext`](../image.lm2#L64448):**
 
 ```lm2
-image\lodepng\lodepng_clear_itext(info := input_info)
+image\lodepng\lodepng_clear_itext(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -645,9 +647,9 @@ image\lodepng\lodepng_clear_itext(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGInfo` | — |
 
 ```c
 void lodepng_clear_text ( LodePNGInfo * info )
@@ -657,10 +659,10 @@ void lodepng_clear_text ( LodePNGInfo * info )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_clear_text`](../image.lm2#L64454):**
 
 ```lm2
-image\lodepng\lodepng_clear_text(info := input_info)
+image\lodepng\lodepng_clear_text(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -673,9 +675,9 @@ image\lodepng\lodepng_clear_text(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGColorMode *` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGColorMode` | — |
 
 ```c
 void lodepng_color_mode_cleanup ( LodePNGColorMode * info )
@@ -683,10 +685,10 @@ void lodepng_color_mode_cleanup ( LodePNGColorMode * info )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_color_mode_cleanup`](../image.lm2#L64370):**
 
 ```lm2
-image\lodepng\lodepng_color_mode_cleanup(info := input_info)
+image\lodepng\lodepng_color_mode_cleanup(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -701,10 +703,10 @@ image\lodepng\lodepng_color_mode_cleanup(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `LodePNGColorMode *` | Параметр исходного C-объявления. |
-| `source` | `const LodePNGColorMode *` | Параметр исходного C-объявления. |
+| `dest` | `@c.LodePNGColorMode` | — |
+| `source` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_color_mode_copy ( LodePNGColorMode * dest , const LodePNGColorMode * source )
@@ -714,10 +716,10 @@ return value — это error code (0 означает отсутствие ош
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_color_mode_copy`](../image.lm2#L64158):**
 
 ```lm2
-image\lodepng\lodepng_color_mode_copy(dest := input_dest; source := input_source)
+image\lodepng\lodepng_color_mode_copy(input_dest input_source)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -730,9 +732,9 @@ image\lodepng\lodepng_color_mode_copy(dest := input_dest; source := input_source
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGColorMode *` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGColorMode` | — |
 
 ```c
 void lodepng_color_mode_init ( LodePNGColorMode * info )
@@ -742,10 +744,10 @@ function инициализации, очистки и копирования д
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_color_mode_init`](../image.lm2#L64376):**
 
 ```lm2
-image\lodepng\lodepng_color_mode_init(info := input_info)
+image\lodepng\lodepng_color_mode_init(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -758,10 +760,10 @@ image\lodepng\lodepng_color_mode_init(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `colortype` | `LodePNGColorType` | Параметр исходного C-объявления. |
-| `bitdepth` | `unsigned` | Параметр исходного C-объявления. |
+| `colortype` | `c.LodePNGColorType` | — |
+| `bitdepth` | `unsigned` | — |
 
 ```c
 LodePNGColorMode lodepng_color_mode_make ( LodePNGColorType colortype , unsigned bitdepth )
@@ -771,10 +773,10 @@ LodePNGColorMode lodepng_color_mode_make ( LodePNGColorType colortype , unsigned
 
 **Native result:** `LodePNGColorMode`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_color_mode_make`](../image.lm2#L63671):**
 
 ```lm2
-image\lodepng\lodepng_color_mode_make(colortype := input_colortype; bitdepth := input_bitdepth)
+image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -787,9 +789,9 @@ image\lodepng\lodepng_color_mode_make(colortype := input_colortype; bitdepth := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stats` | `LodePNGColorStats *` | Параметр исходного C-объявления. |
+| `stats` | `@c.LodePNGColorStats` | — |
 
 ```c
 void lodepng_color_stats_init ( LodePNGColorStats * stats )
@@ -797,10 +799,10 @@ void lodepng_color_stats_init ( LodePNGColorStats * stats )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_color_stats_init`](../image.lm2#L64390):**
 
 ```lm2
-image\lodepng\lodepng_color_stats_init(stats := input_stats)
+image\lodepng\lodepng_color_stats_init(input_stats)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -815,9 +817,9 @@ image\lodepng\lodepng_color_stats_init(stats := input_stats)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `settings` | `LodePNGCompressSettings *` | Параметр исходного C-объявления. |
+| `settings` | `@c.LodePNGCompressSettings` | — |
 
 ```c
 void lodepng_compress_settings_init ( LodePNGCompressSettings * settings )
@@ -825,10 +827,10 @@ void lodepng_compress_settings_init ( LodePNGCompressSettings * settings )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_compress_settings_init`](../image.lm2#L64399):**
 
 ```lm2
-image\lodepng\lodepng_compress_settings_init(settings := input_settings)
+image\lodepng\lodepng_compress_settings_init(input_settings)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -843,13 +845,13 @@ image\lodepng\lodepng_compress_settings_init(settings := input_settings)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stats` | `LodePNGColorStats *` | Параметр исходного C-объявления. |
-| `image` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `w` | `unsigned` | Параметр исходного C-объявления. |
-| `h` | `unsigned` | Параметр исходного C-объявления. |
-| `mode_in` | `const LodePNGColorMode *` | Параметр исходного C-объявления. |
+| `stats` | `@c.LodePNGColorStats` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
+| `mode_in` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_compute_color_stats ( LodePNGColorStats * stats , const unsigned char * image , unsigned w , unsigned h , const LodePNGColorMode * mode_in )
@@ -859,10 +861,10 @@ unsigned lodepng_compute_color_stats ( LodePNGColorStats * stats , const unsigne
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_compute_color_stats`](../image.lm2#L64197):**
 
 ```lm2
-image\lodepng\lodepng_compute_color_stats(stats := input_stats; image := input_image; w := input_w; h := input_h; mode_in := input_mode_in)
+image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -875,14 +877,14 @@ image\lodepng\lodepng_compute_color_stats(stats := input_stats; image := input_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char *` | Параметр исходного C-объявления. |
-| `in` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `mode_out` | `const LodePNGColorMode *` | Параметр исходного C-объявления. |
-| `mode_in` | `const LodePNGColorMode *` | Параметр исходного C-объявления. |
-| `w` | `unsigned` | Параметр исходного C-объявления. |
-| `h` | `unsigned` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_035f9b3f15` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `mode_out` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `mode_in` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
 
 ```c
 unsigned lodepng_convert ( unsigned char * out , const unsigned char * in , const LodePNGColorMode * mode_out , const LodePNGColorMode * mode_in , unsigned w , unsigned h )
@@ -892,10 +894,10 @@ unsigned lodepng_convert ( unsigned char * out , const unsigned char * in , cons
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_convert`](../image.lm2#L63827):**
 
 ```lm2
-image\lodepng\lodepng_convert(out := input_out; in := input_in; mode_out := input_mode_out; mode_in := input_mode_in; w := input_w; h := input_h)
+image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -908,10 +910,10 @@ image\lodepng\lodepng_convert(out := input_out; in := input_in; mode_out := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `len` | `size_t` | — |
 
 ```c
 unsigned lodepng_crc32 ( const unsigned char * buf , size_t len )
@@ -921,10 +923,10 @@ unsigned lodepng_crc32 ( const unsigned char * buf , size_t len )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_crc32`](../image.lm2#L63788):**
 
 ```lm2
-image\lodepng\lodepng_crc32(buf := input_buf; len := input_len)
+image\lodepng\lodepng_crc32(input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -937,14 +939,14 @@ image\lodepng\lodepng_crc32(buf := input_buf; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `w` | `unsigned *` | Параметр исходного C-объявления. |
-| `h` | `unsigned *` | Параметр исходного C-объявления. |
-| `state` | `LodePNGState *` | Параметр исходного C-объявления. |
-| `in` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `insize` | `size_t` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `state` | `@c.LodePNGState` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
 
 ```c
 unsigned lodepng_decode ( unsigned char * * out , unsigned * w , unsigned * h , LodePNGState * state , const unsigned char * in , size_t insize )
@@ -974,10 +976,10 @@ free(png);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_decode`](../image.lm2#L64097):**
 
 ```lm2
-image\lodepng\lodepng_decode(out := input_out; w := input_w; h := input_h; state := input_state; in := input_in; insize := input_insize)
+image\lodepng\lodepng_decode(input_out input_w input_h input_state input_in input_insize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -990,13 +992,13 @@ image\lodepng\lodepng_decode(out := input_out; w := input_w; h := input_h; state
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `w` | `unsigned *` | Параметр исходного C-объявления. |
-| `h` | `unsigned *` | Параметр исходного C-объявления. |
-| `in` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `insize` | `size_t` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
 
 ```c
 unsigned lodepng_decode24 ( unsigned char * * out , unsigned * w , unsigned * h , const unsigned char * in , size_t insize )
@@ -1006,10 +1008,10 @@ unsigned lodepng_decode24 ( unsigned char * * out , unsigned * w , unsigned * h 
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_decode24`](../image.lm2#L64065):**
 
 ```lm2
-image\lodepng\lodepng_decode24(out := input_out; w := input_w; h := input_h; in := input_in; insize := input_insize)
+image\lodepng\lodepng_decode24(input_out input_w input_h input_in input_insize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1022,12 +1024,12 @@ image\lodepng\lodepng_decode24(out := input_out; w := input_w; h := input_h; in 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `w` | `unsigned *` | Параметр исходного C-объявления. |
-| `h` | `unsigned *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
 
 ```c
 unsigned lodepng_decode24_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename )
@@ -1039,10 +1041,10 @@ unsigned lodepng_decode24_file ( unsigned char * * out , unsigned * w , unsigned
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_decode24_file`](../image.lm2#L64136):**
 
 ```lm2
-image\lodepng\lodepng_decode24_file(out := input_out; w := input_w; h := input_h; filename := input_filename)
+image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1055,13 +1057,13 @@ image\lodepng\lodepng_decode24_file(out := input_out; w := input_w; h := input_h
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `w` | `unsigned *` | Параметр исходного C-объявления. |
-| `h` | `unsigned *` | Параметр исходного C-объявления. |
-| `in` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `insize` | `size_t` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
 
 ```c
 unsigned lodepng_decode32 ( unsigned char * * out , unsigned * w , unsigned * h , const unsigned char * in , size_t insize )
@@ -1091,10 +1093,10 @@ free(image);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_decode32`](../image.lm2#L64075):**
 
 ```lm2
-image\lodepng\lodepng_decode32(out := input_out; w := input_w; h := input_h; in := input_in; insize := input_insize)
+image\lodepng\lodepng_decode32(input_out input_w input_h input_in input_insize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1107,12 +1109,12 @@ image\lodepng\lodepng_decode32(out := input_out; w := input_w; h := input_h; in 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `w` | `unsigned *` | Параметр исходного C-объявления. |
-| `h` | `unsigned *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
 
 ```c
 unsigned lodepng_decode32_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename )
@@ -1144,10 +1146,10 @@ void decodeOneStep(const char* filename) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_decode32_file`](../image.lm2#L64145):**
 
 ```lm2
-image\lodepng\lodepng_decode32_file(out := input_out; w := input_w; h := input_h; filename := input_filename)
+image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1160,14 +1162,14 @@ image\lodepng\lodepng_decode32_file(out := input_out; w := input_w; h := input_h
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `w` | `unsigned *` | Параметр исходного C-объявления. |
-| `h` | `unsigned *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `colortype` | `LodePNGColorType` | Параметр исходного C-объявления. |
-| `bitdepth` | `unsigned` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `colortype` | `c.LodePNGColorType` | — |
+| `bitdepth` | `unsigned` | — |
 
 ```c
 unsigned lodepng_decode_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename , LodePNGColorType colortype , unsigned bitdepth )
@@ -1179,10 +1181,10 @@ unsigned lodepng_decode_file ( unsigned char * * out , unsigned * w , unsigned *
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_decode_file`](../image.lm2#L64119):**
 
 ```lm2
-image\lodepng\lodepng_decode_file(out := input_out; w := input_w; h := input_h; filename := input_filename; colortype := input_colortype; bitdepth := input_bitdepth)
+image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1195,14 +1197,14 @@ image\lodepng\lodepng_decode_file(out := input_out; w := input_w; h := input_h; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Выходной parameter. pointer на buffer, который будет содержать необработанные данные пикселей. |
-| `w` | `unsigned *` | Выходной parameter. pointer ширины пиксельных данных. |
-| `h` | `unsigned *` | Выходной parameter. pointer высоты пиксельных данных. |
-| `in` | `const unsigned char *` | buffer memory с файлом PNG. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | Выходной parameter. pointer на buffer, который будет содержать необработанные данные пикселей. |
+| `w` | `@unsigned` | Выходной parameter. pointer ширины пиксельных данных. |
+| `h` | `@unsigned` | Выходной parameter. pointer высоты пиксельных данных. |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | buffer memory с файлом PNG. |
 | `insize` | `size_t` | размер входного buffer. |
-| `colortype` | `LodePNGColorType` | желаемый type цвета для выходного необработанного изображения. См. объяснение цветовых type PNG. |
+| `colortype` | `c.LodePNGColorType` | желаемый type цвета для выходного необработанного изображения. См. объяснение цветовых type PNG. |
 | `bitdepth` | `unsigned` | желаемую разрядность выходного необработанного изображения. См. объяснение цветовых type PNG. |
 
 ```c
@@ -1213,10 +1215,10 @@ unsigned lodepng_decode_memory ( unsigned char * * out , unsigned * w , unsigned
 
 **Результат:** error code LodePNG (0 означает отсутствие ошибки).
 
-**Форма вызова:**
+**Форма вызова [`lodepng_decode_memory`](../image.lm2#L64046):**
 
 ```lm2
-image\lodepng\lodepng_decode_memory(out := input_out; w := input_w; h := input_h; in := input_in; insize := input_insize; colortype := input_colortype; bitdepth := input_bitdepth)
+image\lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1229,9 +1231,9 @@ image\lodepng\lodepng_decode_memory(out := input_out; w := input_w; h := input_h
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `settings` | `LodePNGDecoderSettings *` | Параметр исходного C-объявления. |
+| `settings` | `@c.LodePNGDecoderSettings` | — |
 
 ```c
 void lodepng_decoder_settings_init ( LodePNGDecoderSettings * settings )
@@ -1239,10 +1241,10 @@ void lodepng_decoder_settings_init ( LodePNGDecoderSettings * settings )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_decoder_settings_init`](../image.lm2#L64408):**
 
 ```lm2
-image\lodepng\lodepng_decoder_settings_init(settings := input_settings)
+image\lodepng\lodepng_decoder_settings_init(input_settings)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1257,9 +1259,9 @@ image\lodepng\lodepng_decoder_settings_init(settings := input_settings)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `settings` | `LodePNGDecompressSettings *` | Параметр исходного C-объявления. |
+| `settings` | `@c.LodePNGDecompressSettings` | — |
 
 ```c
 void lodepng_decompress_settings_init ( LodePNGDecompressSettings * settings )
@@ -1267,10 +1269,10 @@ void lodepng_decompress_settings_init ( LodePNGDecompressSettings * settings )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_decompress_settings_init`](../image.lm2#L64417):**
 
 ```lm2
-image\lodepng\lodepng_decompress_settings_init(settings := input_settings)
+image\lodepng\lodepng_decompress_settings_init(input_settings)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1285,13 +1287,13 @@ image\lodepng\lodepng_decompress_settings_init(settings := input_settings)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `outsize` | `size_t *` | Параметр исходного C-объявления. |
-| `in` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `insize` | `size_t` | Параметр исходного C-объявления. |
-| `settings` | `const LodePNGCompressSettings *` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
+| `settings` | `c.lmx_graphics_lodepng_readonly_LodePNGCompressSettings_f6880d3949` | — |
 
 ```c
 unsigned lodepng_deflate ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGCompressSettings * settings )
@@ -1301,10 +1303,10 @@ unsigned lodepng_deflate ( unsigned char * * out , size_t * outsize , const unsi
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_deflate`](../image.lm2#L63957):**
 
 ```lm2
-image\lodepng\lodepng_deflate(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize input_settings)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1317,14 +1319,14 @@ image\lodepng\lodepng_deflate(out := input_out; outsize := input_outsize; in := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `outsize` | `size_t *` | Параметр исходного C-объявления. |
-| `image` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `w` | `unsigned` | Параметр исходного C-объявления. |
-| `h` | `unsigned` | Параметр исходного C-объявления. |
-| `state` | `LodePNGState *` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
+| `state` | `@c.LodePNGState` | — |
 
 ```c
 unsigned lodepng_encode ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h , LodePNGState * state )
@@ -1354,10 +1356,10 @@ free(png);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_encode`](../image.lm2#L63848):**
 
 ```lm2
-image\lodepng\lodepng_encode(out := input_out; outsize := input_outsize; image := input_image; w := input_w; h := input_h; state := input_state)
+image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1370,13 +1372,13 @@ image\lodepng\lodepng_encode(out := input_out; outsize := input_outsize; image :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `outsize` | `size_t *` | Параметр исходного C-объявления. |
-| `image` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `w` | `unsigned` | Параметр исходного C-объявления. |
-| `h` | `unsigned` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
 
 ```c
 unsigned lodepng_encode24 ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h )
@@ -1386,10 +1388,10 @@ unsigned lodepng_encode24 ( unsigned char * * out , size_t * outsize , const uns
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_encode24`](../image.lm2#L63988):**
 
 ```lm2
-image\lodepng\lodepng_encode24(out := input_out; outsize := input_outsize; image := input_image; w := input_w; h := input_h)
+image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1402,12 +1404,12 @@ image\lodepng\lodepng_encode24(out := input_out; outsize := input_outsize; image
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `image` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `w` | `unsigned` | Параметр исходного C-объявления. |
-| `h` | `unsigned` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
 
 ```c
 unsigned lodepng_encode24_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h )
@@ -1419,10 +1421,10 @@ unsigned lodepng_encode24_file ( const char * filename , const unsigned char * i
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_encode24_file`](../image.lm2#L63722):**
 
 ```lm2
-image\lodepng\lodepng_encode24_file(filename := input_filename; image := input_image; w := input_w; h := input_h)
+image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1435,13 +1437,13 @@ image\lodepng\lodepng_encode24_file(filename := input_filename; image := input_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `outsize` | `size_t *` | Параметр исходного C-объявления. |
-| `image` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `w` | `unsigned` | Параметр исходного C-объявления. |
-| `h` | `unsigned` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
 
 ```c
 unsigned lodepng_encode32 ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h )
@@ -1471,10 +1473,10 @@ void encodeTwoSteps(const char* filename, const unsigned char* image, unsigned w
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_encode32`](../image.lm2#L63998):**
 
 ```lm2
-image\lodepng\lodepng_encode32(out := input_out; outsize := input_outsize; image := input_image; w := input_w; h := input_h)
+image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1487,12 +1489,12 @@ image\lodepng\lodepng_encode32(out := input_out; outsize := input_outsize; image
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `image` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `w` | `unsigned` | Параметр исходного C-объявления. |
-| `h` | `unsigned` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
 
 ```c
 unsigned lodepng_encode32_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h )
@@ -1524,10 +1526,10 @@ Example 2
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_encode32_file`](../image.lm2#L63731):**
 
 ```lm2
-image\lodepng\lodepng_encode32_file(filename := input_filename; image := input_image; w := input_w; h := input_h)
+image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1540,14 +1542,14 @@ image\lodepng\lodepng_encode32_file(filename := input_filename; image := input_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `image` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `w` | `unsigned` | Параметр исходного C-объявления. |
-| `h` | `unsigned` | Параметр исходного C-объявления. |
-| `colortype` | `LodePNGColorType` | Параметр исходного C-объявления. |
-| `bitdepth` | `unsigned` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
+| `colortype` | `c.LodePNGColorType` | — |
+| `bitdepth` | `unsigned` | — |
 
 ```c
 unsigned lodepng_encode_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h , LodePNGColorType colortype , unsigned bitdepth )
@@ -1561,10 +1563,10 @@ unsigned lodepng_encode_file ( const char * filename , const unsigned char * ima
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_encode_file`](../image.lm2#L63705):**
 
 ```lm2
-image\lodepng\lodepng_encode_file(filename := input_filename; image := input_image; w := input_w; h := input_h; colortype := input_colortype; bitdepth := input_bitdepth)
+image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1577,14 +1579,14 @@ image\lodepng\lodepng_encode_file(filename := input_filename; image := input_ima
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Выходной parameter. pointer на buffer, который будет содержать данные изображения PNG. |
-| `outsize` | `size_t *` | Выходной parameter. pointer на размер выходного buffer в byte. |
-| `image` | `const unsigned char *` | Необработанные данные пикселей для кодирования. Размер этого buffer должен быть |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | Выходной parameter. pointer на buffer, который будет содержать данные изображения PNG. |
+| `outsize` | `@size_t` | Выходной parameter. pointer на размер выходного buffer в byte. |
+| `image` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | Необработанные данные пикселей для кодирования. Размер этого buffer должен быть |
 | `w` | `unsigned` | ширина необработанных пиксельных данных в пикселях. |
 | `h` | `unsigned` | высота необработанных данных пикселей в пикселях. |
-| `colortype` | `LodePNGColorType` | type цвета исходного входного изображения. См. объяснение цветовых type PNG. |
+| `colortype` | `c.LodePNGColorType` | type цвета исходного входного изображения. См. объяснение цветовых type PNG. |
 | `bitdepth` | `unsigned` | разрядность исходного входного изображения. См. объяснение цветовых type PNG. |
 
 ```c
@@ -1595,10 +1597,10 @@ unsigned lodepng_encode_memory ( unsigned char * * out , size_t * outsize , cons
 
 **Результат:** error code LodePNG (0 означает отсутствие ошибки).
 
-**Форма вызова:**
+**Форма вызова [`lodepng_encode_memory`](../image.lm2#L63905):**
 
 ```lm2
-image\lodepng\lodepng_encode_memory(out := input_out; outsize := input_outsize; image := input_image; w := input_w; h := input_h; colortype := input_colortype; bitdepth := input_bitdepth)
+image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w input_h input_colortype input_bitdepth)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1611,9 +1613,9 @@ image\lodepng\lodepng_encode_memory(out := input_out; outsize := input_outsize; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `settings` | `LodePNGEncoderSettings *` | Параметр исходного C-объявления. |
+| `settings` | `@c.LodePNGEncoderSettings` | — |
 
 ```c
 void lodepng_encoder_settings_init ( LodePNGEncoderSettings * settings )
@@ -1621,10 +1623,10 @@ void lodepng_encoder_settings_init ( LodePNGEncoderSettings * settings )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_encoder_settings_init`](../image.lm2#L64426):**
 
 ```lm2
-image\lodepng\lodepng_encoder_settings_init(settings := input_settings)
+image\lodepng\lodepng_encoder_settings_init(input_settings)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1639,9 +1641,9 @@ image\lodepng\lodepng_encoder_settings_init(settings := input_settings)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `unsigned` | Параметр исходного C-объявления. |
+| `code` | `unsigned` | — |
 
 ```c
 const char * lodepng_error_text ( unsigned code )
@@ -1671,10 +1673,10 @@ const char * lodepng_error_text ( unsigned code )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_error_text`](../image.lm2#L64493):**
 
 ```lm2
-image\lodepng\lodepng_error_text(code := input_code)
+image\lodepng\lodepng_error_text(input_code)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1687,9 +1689,9 @@ image\lodepng\lodepng_error_text(code := input_code)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_get_bpp ( const LodePNGColorMode * info )
@@ -1699,10 +1701,10 @@ unsigned lodepng_get_bpp ( const LodePNGColorMode * info )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_get_bpp`](../image.lm2#L63531):**
 
 ```lm2
-image\lodepng\lodepng_get_bpp(info := input_info)
+image\lodepng\lodepng_get_bpp(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1715,9 +1717,9 @@ image\lodepng\lodepng_get_bpp(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_get_channels ( const LodePNGColorMode * info )
@@ -1727,10 +1729,10 @@ unsigned lodepng_get_channels ( const LodePNGColorMode * info )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_get_channels`](../image.lm2#L63538):**
 
 ```lm2
-image\lodepng\lodepng_get_channels(info := input_info)
+image\lodepng\lodepng_get_channels(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1743,11 +1745,11 @@ image\lodepng\lodepng_get_channels(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `w` | `unsigned` | Параметр исходного C-объявления. |
-| `h` | `unsigned` | Параметр исходного C-объявления. |
-| `color` | `const LodePNGColorMode *` | Параметр исходного C-объявления. |
+| `w` | `unsigned` | — |
+| `h` | `unsigned` | — |
+| `color` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 size_t lodepng_get_raw_size ( unsigned w , unsigned h , const LodePNGColorMode * color )
@@ -1757,10 +1759,10 @@ size_t lodepng_get_raw_size ( unsigned w , unsigned h , const LodePNGColorMode *
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_get_raw_size`](../image.lm2#L64361):**
 
 ```lm2
-image\lodepng\lodepng_get_raw_size(w := input_w; h := input_h; color := input_color)
+image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1773,9 +1775,9 @@ image\lodepng\lodepng_get_raw_size(w := input_w; h := input_h; color := input_co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_has_palette_alpha ( const LodePNGColorMode * info )
@@ -1785,10 +1787,10 @@ unsigned lodepng_has_palette_alpha ( const LodePNGColorMode * info )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_has_palette_alpha`](../image.lm2#L63545):**
 
 ```lm2
-image\lodepng\lodepng_has_palette_alpha(info := input_info)
+image\lodepng\lodepng_has_palette_alpha(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1801,12 +1803,12 @@ image\lodepng\lodepng_has_palette_alpha(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lengths` | `unsigned *` | Параметр исходного C-объявления. |
-| `frequencies` | `const unsigned *` | Параметр исходного C-объявления. |
-| `numcodes` | `size_t` | Параметр исходного C-объявления. |
-| `maxbitlen` | `unsigned` | Параметр исходного C-объявления. |
+| `lengths` | `@unsigned` | — |
+| `frequencies` | `c.lmx_graphics_lodepng_readonly_unsigned_ebbc2ecefa` | — |
+| `numcodes` | `size_t` | — |
+| `maxbitlen` | `unsigned` | — |
 
 ```c
 unsigned lodepng_huffman_code_lengths ( unsigned * lengths , const unsigned * frequencies , size_t numcodes , unsigned maxbitlen )
@@ -1816,10 +1818,10 @@ unsigned lodepng_huffman_code_lengths ( unsigned * lengths , const unsigned * fr
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_huffman_code_lengths`](../image.lm2#L64326):**
 
 ```lm2
-image\lodepng\lodepng_huffman_code_lengths(lengths := input_lengths; frequencies := input_frequencies; numcodes := input_numcodes; maxbitlen := input_maxbitlen)
+image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input_numcodes input_maxbitlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1832,13 +1834,13 @@ image\lodepng\lodepng_huffman_code_lengths(lengths := input_lengths; frequencies
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `outsize` | `size_t *` | Параметр исходного C-объявления. |
-| `in` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `insize` | `size_t` | Параметр исходного C-объявления. |
-| `settings` | `const LodePNGDecompressSettings *` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
+| `settings` | `c.lmx_graphics_lodepng_readonly_LodePNGDecompressSettings_732d886774` | — |
 
 ```c
 unsigned lodepng_inflate ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGDecompressSettings * settings )
@@ -1848,10 +1850,10 @@ unsigned lodepng_inflate ( unsigned char * * out , size_t * outsize , const unsi
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_inflate`](../image.lm2#L63867):**
 
 ```lm2
-image\lodepng\lodepng_inflate(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+image\lodepng\lodepng_inflate(input_out input_outsize input_in input_insize input_settings)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1864,9 +1866,9 @@ image\lodepng\lodepng_inflate(out := input_out; outsize := input_outsize; in := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGInfo` | — |
 
 ```c
 void lodepng_info_cleanup ( LodePNGInfo * info )
@@ -1876,10 +1878,10 @@ void lodepng_info_cleanup ( LodePNGInfo * info )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_info_cleanup`](../image.lm2#L64460):**
 
 ```lm2
-image\lodepng\lodepng_info_cleanup(info := input_info)
+image\lodepng\lodepng_info_cleanup(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1892,10 +1894,10 @@ image\lodepng\lodepng_info_cleanup(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `LodePNGInfo *` | Параметр исходного C-объявления. |
-| `source` | `const LodePNGInfo *` | Параметр исходного C-объявления. |
+| `dest` | `@c.LodePNGInfo` | — |
+| `source` | `c.lmx_graphics_lodepng_readonly_LodePNGInfo_fe27752eca` | — |
 
 ```c
 unsigned lodepng_info_copy ( LodePNGInfo * dest , const LodePNGInfo * source )
@@ -1905,10 +1907,10 @@ return value — это error code (0 означает отсутствие ош
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_info_copy`](../image.lm2#L64210):**
 
 ```lm2
-image\lodepng\lodepng_info_copy(dest := input_dest; source := input_source)
+image\lodepng\lodepng_info_copy(input_dest input_source)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1921,9 +1923,9 @@ image\lodepng\lodepng_info_copy(dest := input_dest; source := input_source)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGInfo` | — |
 
 ```c
 void lodepng_info_init ( LodePNGInfo * info )
@@ -1933,10 +1935,10 @@ function инициализации, очистки и копирования д
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_info_init`](../image.lm2#L64466):**
 
 ```lm2
-image\lodepng\lodepng_info_init(info := input_info)
+image\lodepng\lodepng_info_init(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1949,13 +1951,13 @@ image\lodepng\lodepng_info_init(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `w` | `unsigned *` | Параметр исходного C-объявления. |
-| `h` | `unsigned *` | Параметр исходного C-объявления. |
-| `state` | `LodePNGState *` | Параметр исходного C-объявления. |
-| `in` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `insize` | `size_t` | Параметр исходного C-объявления. |
+| `w` | `@unsigned` | — |
+| `h` | `@unsigned` | — |
+| `state` | `@c.LodePNGState` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
 
 ```c
 unsigned lodepng_inspect ( unsigned * w , unsigned * h , LodePNGState * state , const unsigned char * in , size_t insize )
@@ -1965,10 +1967,10 @@ unsigned lodepng_inspect ( unsigned * w , unsigned * h , LodePNGState * state , 
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_inspect`](../image.lm2#L64346):**
 
 ```lm2
-image\lodepng\lodepng_inspect(w := input_w; h := input_h; state := input_state; in := input_in; insize := input_insize)
+image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1981,12 +1983,12 @@ image\lodepng\lodepng_inspect(w := input_w; h := input_h; state := input_state; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `LodePNGState *` | Параметр исходного C-объявления. |
-| `pos` | `size_t` | Параметр исходного C-объявления. |
-| `in` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `insize` | `size_t` | Параметр исходного C-объявления. |
+| `state` | `@c.LodePNGState` | — |
+| `pos` | `size_t` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
 
 ```c
 unsigned lodepng_inspect_chunk ( LodePNGState * state , size_t pos , const unsigned char * in , size_t insize )
@@ -1996,10 +1998,10 @@ unsigned lodepng_inspect_chunk ( LodePNGState * state , size_t pos , const unsig
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_inspect_chunk`](../image.lm2#L64308):**
 
 ```lm2
-image\lodepng\lodepng_inspect_chunk(state := input_state; pos := input_pos; in := input_in; insize := input_insize)
+image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2012,9 +2014,9 @@ image\lodepng\lodepng_inspect_chunk(state := input_state; pos := input_pos; in :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_is_alpha_type ( const LodePNGColorMode * info )
@@ -2024,10 +2026,10 @@ unsigned lodepng_is_alpha_type ( const LodePNGColorMode * info )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_is_alpha_type`](../image.lm2#L63551):**
 
 ```lm2
-image\lodepng\lodepng_is_alpha_type(info := input_info)
+image\lodepng\lodepng_is_alpha_type(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2040,9 +2042,9 @@ image\lodepng\lodepng_is_alpha_type(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_is_greyscale_type ( const LodePNGColorMode * info )
@@ -2052,10 +2054,10 @@ unsigned lodepng_is_greyscale_type ( const LodePNGColorMode * info )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_is_greyscale_type`](../image.lm2#L63557):**
 
 ```lm2
-image\lodepng\lodepng_is_greyscale_type(info := input_info)
+image\lodepng\lodepng_is_greyscale_type(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2068,9 +2070,9 @@ image\lodepng\lodepng_is_greyscale_type(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const LodePNGColorMode *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3` | — |
 
 ```c
 unsigned lodepng_is_palette_type ( const LodePNGColorMode * info )
@@ -2080,10 +2082,10 @@ unsigned lodepng_is_palette_type ( const LodePNGColorMode * info )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_is_palette_type`](../image.lm2#L63563):**
 
 ```lm2
-image\lodepng\lodepng_is_palette_type(info := input_info)
+image\lodepng\lodepng_is_palette_type(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2096,11 +2098,11 @@ image\lodepng\lodepng_is_palette_type(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | выходной parameter, содержит pointer на загруженный buffer. |
-| `outsize` | `size_t *` | выходной parameter, размер выделенного выходного buffer |
-| `filename` | `const char *` | путь к файлу для загрузки |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | выходной parameter, содержит pointer на загруженный buffer. |
+| `outsize` | `@size_t` | выходной parameter, размер выделенного выходного buffer |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | путь к файлу для загрузки |
 
 ```c
 unsigned lodepng_load_file ( unsigned char * * out , size_t * outsize , const char * filename )
@@ -2132,10 +2134,10 @@ free(png);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_load_file`](../image.lm2#L63922):**
 
 ```lm2
-image\lodepng\lodepng_load_file(out := input_out; outsize := input_outsize; filename := input_filename)
+image\lodepng\lodepng_load_file(input_out input_outsize input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2148,13 +2150,13 @@ image\lodepng\lodepng_load_file(out := input_out; outsize := input_outsize; file
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGColorMode *` | Параметр исходного C-объявления. |
-| `r` | `unsigned char` | Параметр исходного C-объявления. |
-| `g` | `unsigned char` | Параметр исходного C-объявления. |
-| `b` | `unsigned char` | Параметр исходного C-объявления. |
-| `a` | `unsigned char` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGColorMode` | — |
+| `r` | `c.lmx_graphics_lodepng_unsigned_char_66ffcc8ab7` | — |
+| `g` | `c.lmx_graphics_lodepng_unsigned_char_66ffcc8ab7` | — |
+| `b` | `c.lmx_graphics_lodepng_unsigned_char_66ffcc8ab7` | — |
+| `a` | `c.lmx_graphics_lodepng_unsigned_char_66ffcc8ab7` | — |
 
 ```c
 unsigned lodepng_palette_add ( LodePNGColorMode * info , unsigned char r , unsigned char g , unsigned char b , unsigned char a )
@@ -2164,10 +2166,10 @@ unsigned lodepng_palette_add ( LodePNGColorMode * info , unsigned char r , unsig
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_palette_add`](../image.lm2#L64177):**
 
 ```lm2
-image\lodepng\lodepng_palette_add(info := input_info; r := input_r; g := input_g; b := input_b; a := input_a)
+image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2180,9 +2182,9 @@ image\lodepng\lodepng_palette_add(info := input_info; r := input_r; g := input_g
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGColorMode *` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGColorMode` | — |
 
 ```c
 void lodepng_palette_clear ( LodePNGColorMode * info )
@@ -2190,10 +2192,10 @@ void lodepng_palette_clear ( LodePNGColorMode * info )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_palette_clear`](../image.lm2#L64381):**
 
 ```lm2
-image\lodepng\lodepng_palette_clear(info := input_info)
+image\lodepng\lodepng_palette_clear(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2208,11 +2210,11 @@ image\lodepng\lodepng_palette_clear(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const unsigned char *` | buffer для записи |
+| `buffer` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | buffer для записи |
 | `buffersize` | `size_t` | размер buffer для записи |
-| `filename` | `const char *` | путь к файлу для сохранения |
+| `filename` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | путь к файлу для сохранения |
 
 ```c
 unsigned lodepng_save_file ( const unsigned char * buffer , size_t buffersize , const char * filename )
@@ -2244,10 +2246,10 @@ void encodeTwoSteps(const char* filename, const unsigned char* image, unsigned w
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_save_file`](../image.lm2#L63775):**
 
 ```lm2
-image\lodepng\lodepng_save_file(buffer := input_buffer; buffersize := input_buffersize; filename := input_filename)
+image\lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2260,11 +2262,11 @@ image\lodepng\lodepng_save_file(buffer := input_buffer; buffersize := input_buff
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Параметр исходного C-объявления. |
-| `exif` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `exif_size` | `unsigned` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGInfo` | — |
+| `exif` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `exif_size` | `unsigned` | — |
 
 ```c
 unsigned lodepng_set_exif ( LodePNGInfo * info , const unsigned char * exif , unsigned exif_size )
@@ -2274,10 +2276,10 @@ unsigned lodepng_set_exif ( LodePNGInfo * info , const unsigned char * exif , un
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_set_exif`](../image.lm2#L64276):**
 
 ```lm2
-image\lodepng\lodepng_set_exif(info := input_info; exif := input_exif; exif_size := input_exif_size)
+image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2290,12 +2292,12 @@ image\lodepng\lodepng_set_exif(info := input_info; exif := input_exif; exif_size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `LodePNGInfo *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `profile` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `profile_size` | `unsigned` | Параметр исходного C-объявления. |
+| `info` | `@c.LodePNGInfo` | — |
+| `name` | `c.lmx_graphics_lodepng_readonly_char_8eb788a9f7` | — |
+| `profile` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `profile_size` | `unsigned` | — |
 
 ```c
 unsigned lodepng_set_icc ( LodePNGInfo * info , const char * name , const unsigned char * profile , unsigned profile_size )
@@ -2305,10 +2307,10 @@ unsigned lodepng_set_icc ( LodePNGInfo * info , const char * name , const unsign
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_set_icc`](../image.lm2#L64261):**
 
 ```lm2
-image\lodepng\lodepng_set_icc(info := input_info; name := input_name; profile := input_profile; profile_size := input_profile_size)
+image\lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2321,9 +2323,9 @@ image\lodepng\lodepng_set_icc(info := input_info; name := input_name; profile :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `LodePNGState *` | Параметр исходного C-объявления. |
+| `state` | `@c.LodePNGState` | — |
 
 ```c
 void lodepng_state_cleanup ( LodePNGState * state )
@@ -2353,10 +2355,10 @@ int main(int argc, char *argv[]) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_state_cleanup`](../image.lm2#L64476):**
 
 ```lm2
-image\lodepng\lodepng_state_cleanup(state := input_state)
+image\lodepng\lodepng_state_cleanup(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2369,10 +2371,10 @@ image\lodepng\lodepng_state_cleanup(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `LodePNGState *` | Параметр исходного C-объявления. |
-| `source` | `const LodePNGState *` | Параметр исходного C-объявления. |
+| `dest` | `@c.LodePNGState` | — |
+| `source` | `c.lmx_graphics_lodepng_readonly_LodePNGState_d5d6807cbc` | — |
 
 ```c
 unsigned lodepng_state_copy ( LodePNGState * dest , const LodePNGState * source )
@@ -2382,10 +2384,10 @@ return value — это error code (0 означает отсутствие ош
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_state_copy`](../image.lm2#L64289):**
 
 ```lm2
-image\lodepng\lodepng_state_copy(dest := input_dest; source := input_source)
+image\lodepng\lodepng_state_copy(input_dest input_source)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2398,9 +2400,9 @@ image\lodepng\lodepng_state_copy(dest := input_dest; source := input_source)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `LodePNGState *` | Параметр исходного C-объявления. |
+| `state` | `@c.LodePNGState` | — |
 
 ```c
 void lodepng_state_init ( LodePNGState * state )
@@ -2430,10 +2432,10 @@ free(png);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: zlib. Пример не запускался (NOT_RUN). Условия запуска: Имена входного и выходного файлов задаются аргументами.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_state_init`](../image.lm2#L64482):**
 
 ```lm2
-image\lodepng\lodepng_state_init(state := input_state)
+image\lodepng\lodepng_state_init(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2446,13 +2448,13 @@ image\lodepng\lodepng_state_init(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `outsize` | `size_t *` | Параметр исходного C-объявления. |
-| `in` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `insize` | `size_t` | Параметр исходного C-объявления. |
-| `settings` | `const LodePNGCompressSettings *` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
+| `settings` | `c.lmx_graphics_lodepng_readonly_LodePNGCompressSettings_f6880d3949` | — |
 
 ```c
 unsigned lodepng_zlib_compress ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGCompressSettings * settings )
@@ -2462,10 +2464,10 @@ unsigned lodepng_zlib_compress ( unsigned char * * out , size_t * outsize , cons
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_zlib_compress`](../image.lm2#L63969):**
 
 ```lm2
-image\lodepng\lodepng_zlib_compress(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insize input_settings)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2478,13 +2480,13 @@ image\lodepng\lodepng_zlib_compress(out := input_out; outsize := input_outsize; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `outsize` | `size_t *` | Параметр исходного C-объявления. |
-| `in` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `insize` | `size_t` | Параметр исходного C-объявления. |
-| `settings` | `const LodePNGDecompressSettings *` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_graphics_lodepng_unsigned_char_9c5bb96832` | — |
+| `outsize` | `@size_t` | — |
+| `in` | `c.lmx_graphics_lodepng_readonly_unsigned_char_8d5b205c1e` | — |
+| `insize` | `size_t` | — |
+| `settings` | `c.lmx_graphics_lodepng_readonly_LodePNGDecompressSettings_732d886774` | — |
 
 ```c
 unsigned lodepng_zlib_decompress ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGDecompressSettings * settings )
@@ -2494,10 +2496,10 @@ unsigned lodepng_zlib_decompress ( unsigned char * * out , size_t * outsize , co
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`lodepng_zlib_decompress`](../image.lm2#L63879):**
 
 ```lm2
-image\lodepng\lodepng_zlib_decompress(out := input_out; outsize := input_outsize; in := input_in; insize := input_insize; settings := input_settings)
+image\lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_insize input_settings)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

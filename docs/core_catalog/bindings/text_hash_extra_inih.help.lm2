@@ -54,7 +54,7 @@ C99Help_text_hash_extra_inih:
             @: user
             return: int
             run:
-                return: document\config\ini_parse_string(string := string; handler := handler; user := user)
+                return: document\config\ini_parse_string(string handler user)
     ---
     Tests:
         []char: file "text_hash_extra_inih.help.lm2"
@@ -72,7 +72,7 @@ C99Help_text_hash_extra_inih:
                 c.lmx_text_hash_extra_inih_readonly_char_e6799d0278: input00_00 string
                 c.ini_handler: input00_01 handler
                 @: input00_02 user
-                int: actual00 C99Help_text_hash_extra_inih\Examples\usage\run(string := input00_00; handler := input00_01; user := input00_02)
+                int: actual00 C99Help_text_hash_extra_inih\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (2)
                     return: 0
                 return: 1

@@ -32,17 +32,17 @@ remain those of the selected callable.
 A binary operator binds one left and one right occurrence. In `(a b) op (c d)`, each side remains a separate group that the method consumes according to its contract. An array `S` retains its boundary inside an expression: `1 + 2 + S + 4` groups as `1 + 2 + (contents of S) + 4`. With `S1: 3` and `S2: 5`, `1 + 2 + S1 S2 + 4` contains two Expressions and produces the LMX group `(6 9)`. Every group is itself LMX: both a structure and an array. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. Grouping does not execute undemanded arguments or replay effects; the consumer determines whether to read a value, a place or an unevaluated form. The target method's DATA is established before argument binding. [Common algorithm](../../EXPRESSION_GROUPING.md).
 
 `index` is the sequence search receiver. It returns the existing Maybe.
-It is distinct from Regex `find(source; pattern)`, whose result is a Match;
+It is distinct from Regex `find(source pattern)`, whose result is a Match;
 no spelling collision or new overloaded dispatcher is needed. Sequence
 queries likewise do not introduce a separate `contains` alias.
 
-`replaceRange(target; begin; end; values)` changes a sequence and returns
-that target. Regex `replace(source; pattern; replacement)` keeps its own name
+`replaceRange(target begin end values)` changes a sequence and returns
+that target. Regex `replace(source pattern replacement)` keeps its own name
 and returns its new text result. Both are ordinary receivers with their own
 input names, complete requirements, result, and declared exits; existing
 declaration selection and argument preparation apply.
 
-The new `splice(target; begin; end; values)` performs the same sequence
+The new `splice(target begin end values)` performs the same sequence
 replacement but returns a new container holding the removed values. It is a
 distinct result contract, not an alias of the target-returning `replaceRange`.
 The former target-returning spelling `splice` is migration history only.
@@ -61,8 +61,8 @@ No compatibility alias or implicit version selection is supplied.
 | [src/sequences_mutation.lmx](src/sequences_mutation.lmx) | One replacement algorithm, removed-value splice, and append/insert/deleteAt entries |
 | [examples/sequence_examples.lmx](examples/sequence_examples.lmx) | Prepared assertions and named-failure probes |
 
-The internal names `FxSlice\slice(values; start; count)`,
-`FxAppend\append(first; second)`, and string `FxConcat\concat(first; second)`
+The internal names `FxSlice\slice(values start count)`,
+`FxAppend\append(first second)`, and string `FxConcat\concat(first second)`
 retain their existing contracts. Public `slice` takes an exclusive **end**,
 public `append` mutates, and public `concat` takes **one sequence of parts**.
 They are not aliases for those older helpers.
@@ -74,20 +74,20 @@ library. The sequence API additions have these 14 callable forms:
 
 | Public receiver | Implementation | Main result |
 | --- | --- | --- |
-| `range(start; stop; step := 1)` | `FxSeqRange\range` | Dense `[]int`, exclusive stop |
-| `slice(source; begin; end)` | `FxSeqSlice\slice` | New container of the source's element-storage profile |
+| `range(start, stop, step := 1)` | `FxSeqRange\range` | Dense `[]int`, exclusive stop |
+| `slice(source begin end)` | `FxSeqSlice\slice` | New container of the source's element-storage profile |
 | `reverse(source)` | `FxSeqReverse\reverse` | Same profile, reverse physical order |
 | `concat(parts)` | `FxSeqConcat\concat` | Dense T only when every part is dense with the same complete T; otherwise `[]@` |
-| `compress(source; mask)` | `FxSeqCompress\compress` | Same profile; zero excludes, nonzero int includes |
-| `any(items; accepts)` | `FxSeqAny\any` | int 0/1, stops at first true |
-| `all(items; accepts)` | `FxSeqAll\all` | int 0/1, stops at first false |
-| `index(items; accepts)` | `FxSeqIndex\index` | `some(index record)` or `none()` |
-| `count(items; accepts)` | `FxSeqCount\count` | Number of nonzero predicate results |
-| `replaceRange(target; begin; end; values)` | `FxSeqReplaceRange\replaceRange` | The same target reference after mutation |
-| `splice(target; begin; end; values)` | `FxSeqSplice\splice` | New container of the removed values, preserving their source storage profile |
-| `append(target; values)` | `FxSeqAppend\append` | The same target |
-| `insert(target; position; values)` | `FxSeqInsert\insert` | The same target |
-| `deleteAt(target; begin; end)` | `FxSeqDeleteAt\deleteAt` | The same target |
+| `compress(source mask)` | `FxSeqCompress\compress` | Same profile; zero excludes, nonzero int includes |
+| `any(items accepts)` | `FxSeqAny\any` | int 0/1, stops at first true |
+| `all(items accepts)` | `FxSeqAll\all` | int 0/1, stops at first false |
+| `index(items accepts)` | `FxSeqIndex\index` | `some(index record)` or `none()` |
+| `count(items accepts)` | `FxSeqCount\count` | Number of nonzero predicate results |
+| `replaceRange(target begin end values)` | `FxSeqReplaceRange\replaceRange` | The same target reference after mutation |
+| `splice(target begin end values)` | `FxSeqSplice\splice` | New container of the removed values, preserving their source storage profile |
+| `append(target values)` | `FxSeqAppend\append` | The same target |
+| `insert(target position values)` | `FxSeqInsert\insert` | The same target |
+| `deleteAt(target begin end)` | `FxSeqDeleteAt\deleteAt` | The same target |
 
 Existing exports requiring new universal bodies are:
 
@@ -146,7 +146,7 @@ The metadata neither materializes a sequence nor reads absent uninit payload.
 The linear result profile does not infer or copy external multidimensional
 shape descriptions merely from length.
 
-### `FxKernel\arrayRead(source; index)`
+### `FxKernel\arrayRead(source index)`
 
 Check an L3 physical index and obtain exactly one ready typed value. For an
 ordinary `[]@`, return its stored value reference directly. For dense T, read
@@ -165,7 +165,7 @@ This boundary declares `ReceiverIndex`, `FxKernelFailure`, and `FxTypeToken`.
 Ordinary source-kind/uninit admission and system failures retain their ordinary
 channels. Reading a graph element never executes its saved form.
 
-### `FxKernel\arrayAdmit(target; value)`
+### `FxKernel\arrayAdmit(target value)`
 
 Prepare one value for the **actual** target's complete element requirement.
 For `[]@`, return the direct supplied reference; do not require the former
@@ -178,7 +178,7 @@ On incompatible inserted values, declare `SequenceElement`. Preserve ordinary
 system/implicit failures. The returned value remains valid through the
 subsequent commit. Full admission is not postponed to target writes.
 
-### `FxKernel\arrayWrite(target; index; value)`
+### `FxKernel\arrayWrite(target index value)`
 
 Store one already prepared value using the target's actual layout. The caller
 has obtained the value from the same complete source profile or from
@@ -196,7 +196,7 @@ range-replacement engine or an unchecked reinterpretation API.
 
 ## 5. Allocation, types, and overflow
 
-`FxSeqAllocate\make(arrayType; count)` resolves the complete linear TypeRef
+`FxSeqAllocate\make(arrayType count)` resolves the complete linear TypeRef
 as a declaration head, constructs its empty value with `(arrayType: [])`,
 checks `maxLength`, and uses existing `sys\resize`. This existing helper is
 restricted to a linear requirement without a fixed length. A nonempty fixed
@@ -294,9 +294,9 @@ first write.
 
 ### Splice: return the removed values
 
-`splice(target; begin; end; values)` requires the same four inputs and uses
+`splice(target begin end values)` requires the same four inputs and uses
 the same zero-based half-open interval. It first calls
-`FxSeqSlice\slice(target; begin; end)` and retains that new container. Only
+`FxSeqSlice\slice(target begin end)` and retains that new container. Only
 then does it call `FxSeqReplaceRange\replaceRange`; after successful replacement it
 returns the retained container. There is one mutation algorithm, so splice
 does not independently reimplement admission, capacity, tail movement, or

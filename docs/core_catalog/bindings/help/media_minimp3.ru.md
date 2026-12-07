@@ -4,18 +4,20 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_78e4e0e0ed659329"></a>
 ## `mp3dec_decode_frame`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_t *` | состояние декодера, инициализируемое с помощью mp3dec_init |
-| `mp3` | `const uint8_t *` | buffer сжатых данных MPEG |
+| `dec` | `@c.mp3dec_t` | состояние декодера, инициализируемое с помощью mp3dec_init |
+| `mp3` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | buffer сжатых данных MPEG |
 | `mp3_bytes` | `int` | количество byte, доступных в mp3 |
-| `pcm` | `mp3d_sample_t *` | output buffer для образцов PCM или NULL для проверки только заголовка |
-| `info` | `mp3dec_frame_info_t *` | получает метаданные frame; info->frame_bytes всегда установлено на количество использованных (или пропускаемых) byte, даже если возвращается 0. |
+| `pcm` | `@c.mp3d_sample_t` | output buffer для образцов PCM или NULL для проверки только заголовка |
+| `info` | `@c.mp3dec_frame_info_t` | получает метаданные frame; info->frame_bytes всегда установлено на количество использованных (или пропускаемых) byte, даже если возвращается 0. |
 
 ```c
 int mp3dec_decode_frame ( mp3dec_t * dec , const uint8_t * mp3 , int mp3_bytes , mp3d_sample_t * pcm , mp3dec_frame_info_t * info )
@@ -25,10 +27,10 @@ int mp3dec_decode_frame ( mp3dec_t * dec , const uint8_t * mp3 , int mp3_bytes ,
 
 **Результат:** количество выборок PCM на канал или 0 при ошибке/EOF
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_decode_frame`](../audio.lm2#L50149):**
 
 ```lm2
-audio\minimp3\mp3dec_decode_frame(dec := input_dec; mp3 := input_mp3; mp3_bytes := input_mp3_bytes; pcm := input_pcm; info := input_info)
+audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -41,9 +43,9 @@ audio\minimp3\mp3dec_decode_frame(dec := input_dec; mp3 := input_mp3; mp3_bytes 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `const char *` | Параметр исходного C-объявления. |
+| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
 
 ```c
 int mp3dec_detect ( const char * file_name )
@@ -53,10 +55,10 @@ stdio-версии обнаружения файлов, загрузки, ите
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_detect`](../audio.lm2#L49875):**
 
 ```lm2
-audio\minimp3\mp3dec_detect(file_name := input_file_name)
+audio\minimp3\mp3dec_detect(input_file_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,10 +71,10 @@ audio\minimp3\mp3dec_detect(file_name := input_file_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `buf_size` | `size_t` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `buf_size` | `size_t` | — |
 
 ```c
 int mp3dec_detect_buf ( const uint8_t * buf , size_t buf_size )
@@ -82,10 +84,10 @@ int mp3dec_detect_buf ( const uint8_t * buf , size_t buf_size )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_detect_buf`](../audio.lm2#L49925):**
 
 ```lm2
-audio\minimp3\mp3dec_detect_buf(buf := input_buf; buf_size := input_buf_size)
+audio\minimp3\mp3dec_detect_buf(input_buf input_buf_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,11 +100,11 @@ audio\minimp3\mp3dec_detect_buf(buf := input_buf; buf_size := input_buf_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `io` | `mp3dec_io_t *` | Параметр исходного C-объявления. |
-| `buf` | `uint8_t *` | Параметр исходного C-объявления. |
-| `buf_size` | `size_t` | Параметр исходного C-объявления. |
+| `io` | `@c.mp3dec_io_t` | — |
+| `buf` | `@c.uint8_t` | — |
+| `buf_size` | `size_t` | — |
 
 ```c
 int mp3dec_detect_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size )
@@ -110,10 +112,10 @@ int mp3dec_detect_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_detect_cb`](../audio.lm2#L50071):**
 
 ```lm2
-audio\minimp3\mp3dec_detect_cb(io := input_io; buf := input_buf; buf_size := input_buf_size)
+audio\minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,9 +130,9 @@ audio\minimp3\mp3dec_detect_cb(io := input_io; buf := input_buf; buf_size := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `const wchar_t *` | Параметр исходного C-объявления. |
+| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
 
 ```c
 int mp3dec_detect_w ( const wchar_t * file_name )
@@ -138,10 +140,10 @@ int mp3dec_detect_w ( const wchar_t * file_name )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_detect_w`](../audio.lm2#L49885):**
 
 ```lm2
-audio\minimp3\mp3dec_detect_w(file_name := input_file_name)
+audio\minimp3\mp3dec_detect_w(input_file_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -156,9 +158,9 @@ audio\minimp3\mp3dec_detect_w(file_name := input_file_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Параметр исходного C-объявления. |
+| `dec` | `@c.mp3dec_ex_t` | — |
 
 ```c
 void mp3dec_ex_close ( mp3dec_ex_t * dec )
@@ -166,10 +168,10 @@ void mp3dec_ex_close ( mp3dec_ex_t * dec )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_ex_close`](../audio.lm2#L50198):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_close(dec := input_dec)
+audio\minimp3\mp3dec_ex_close(input_dec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -184,11 +186,11 @@ audio\minimp3\mp3dec_ex_close(dec := input_dec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Параметр исходного C-объявления. |
-| `file_name` | `const char *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
+| `flags` | `int` | — |
 
 ```c
 int mp3dec_ex_open ( mp3dec_ex_t * dec , const char * file_name , int flags )
@@ -196,10 +198,10 @@ int mp3dec_ex_open ( mp3dec_ex_t * dec , const char * file_name , int flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_ex_open`](../audio.lm2#L49970):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_open(dec := input_dec; file_name := input_file_name; flags := input_flags)
+audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -214,12 +216,12 @@ audio\minimp3\mp3dec_ex_open(dec := input_dec; file_name := input_file_name; fla
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Параметр исходного C-объявления. |
-| `buf` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `buf_size` | `size_t` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `buf_size` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 int mp3dec_ex_open_buf ( mp3dec_ex_t * dec , const uint8_t * buf , size_t buf_size , int flags )
@@ -229,10 +231,10 @@ int mp3dec_ex_open_buf ( mp3dec_ex_t * dec , const uint8_t * buf , size_t buf_si
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_ex_open_buf`](../audio.lm2#L49987):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_open_buf(dec := input_dec; buf := input_buf; buf_size := input_buf_size; flags := input_flags)
+audio\minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -245,11 +247,11 @@ audio\minimp3\mp3dec_ex_open_buf(dec := input_dec; buf := input_buf; buf_size :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Параметр исходного C-объявления. |
-| `io` | `mp3dec_io_t *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `io` | `@c.mp3dec_io_t` | — |
+| `flags` | `int` | — |
 
 ```c
 int mp3dec_ex_open_cb ( mp3dec_ex_t * dec , mp3dec_io_t * io , int flags )
@@ -257,10 +259,10 @@ int mp3dec_ex_open_cb ( mp3dec_ex_t * dec , mp3dec_io_t * io , int flags )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_ex_open_cb`](../audio.lm2#L50041):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_open_cb(dec := input_dec; io := input_io; flags := input_flags)
+audio\minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,11 +277,11 @@ audio\minimp3\mp3dec_ex_open_cb(dec := input_dec; io := input_io; flags := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Параметр исходного C-объявления. |
-| `file_name` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
+| `flags` | `int` | — |
 
 ```c
 int mp3dec_ex_open_w ( mp3dec_ex_t * dec , const wchar_t * file_name , int flags )
@@ -287,10 +289,10 @@ int mp3dec_ex_open_w ( mp3dec_ex_t * dec , const wchar_t * file_name , int flags
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_ex_open_w`](../audio.lm2#L50001):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_open_w(dec := input_dec; file_name := input_file_name; flags := input_flags)
+audio\minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -305,11 +307,11 @@ audio\minimp3\mp3dec_ex_open_w(dec := input_dec; file_name := input_file_name; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Параметр исходного C-объявления. |
-| `buf` | `mp3d_sample_t *` | Параметр исходного C-объявления. |
-| `samples` | `size_t` | Параметр исходного C-объявления. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `buf` | `@c.mp3d_sample_t` | — |
+| `samples` | `size_t` | — |
 
 ```c
 size_t mp3dec_ex_read ( mp3dec_ex_t * dec , mp3d_sample_t * buf , size_t samples )
@@ -317,10 +319,10 @@ size_t mp3dec_ex_read ( mp3dec_ex_t * dec , mp3d_sample_t * buf , size_t samples
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_ex_read`](../audio.lm2#L50027):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_read(dec := input_dec; buf := input_buf; samples := input_samples)
+audio\minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -335,12 +337,12 @@ audio\minimp3\mp3dec_ex_read(dec := input_dec; buf := input_buf; samples := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Параметр исходного C-объявления. |
-| `buf` | `mp3d_sample_t * *` | Параметр исходного C-объявления. |
-| `frame_info` | `mp3dec_frame_info_t *` | Параметр исходного C-объявления. |
-| `max_samples` | `size_t` | Параметр исходного C-объявления. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `buf` | `@@c.mp3d_sample_t` | — |
+| `frame_info` | `@c.mp3dec_frame_info_t` | — |
+| `max_samples` | `size_t` | — |
 
 ```c
 size_t mp3dec_ex_read_frame ( mp3dec_ex_t * dec , mp3d_sample_t * * buf , mp3dec_frame_info_t * frame_info , size_t max_samples )
@@ -348,10 +350,10 @@ size_t mp3dec_ex_read_frame ( mp3dec_ex_t * dec , mp3d_sample_t * * buf , mp3dec
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_ex_read_frame`](../audio.lm2#L50057):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_read_frame(dec := input_dec; buf := input_buf; frame_info := input_frame_info; max_samples := input_max_samples)
+audio\minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_max_samples)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -366,10 +368,10 @@ audio\minimp3\mp3dec_ex_read_frame(dec := input_dec; buf := input_buf; frame_inf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Параметр исходного C-объявления. |
-| `position` | `uint64_t` | Параметр исходного C-объявления. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `position` | `c.uint64_t` | — |
 
 ```c
 int mp3dec_ex_seek ( mp3dec_ex_t * dec , uint64_t position )
@@ -377,10 +379,10 @@ int mp3dec_ex_seek ( mp3dec_ex_t * dec , uint64_t position )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_ex_seek`](../audio.lm2#L50013):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_seek(dec := input_dec; position := input_position)
+audio\minimp3\mp3dec_ex_seek(input_dec input_position)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -395,11 +397,11 @@ audio\minimp3\mp3dec_ex_seek(dec := input_dec; position := input_position)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `const float *` | Параметр исходного C-объявления. |
-| `out` | `int16_t *` | Параметр исходного C-объявления. |
-| `num_samples` | `int` | Параметр исходного C-объявления. |
+| `in` | `c.lmx_media_minimp3_readonly_float_437e0ff7a9` | — |
+| `out` | `@c.int16_t` | — |
+| `num_samples` | `int` | — |
 
 ```c
 void mp3dec_f32_to_s16 ( const float * in , int16_t * out , int num_samples )
@@ -407,10 +409,10 @@ void mp3dec_f32_to_s16 ( const float * in , int16_t * out , int num_samples )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_f32_to_s16`](../audio.lm2#L49912):**
 
 ```lm2
-audio\minimp3\mp3dec_f32_to_s16(in := input_in; out := input_out; num_samples := input_num_samples)
+audio\minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -425,9 +427,9 @@ audio\minimp3\mp3dec_f32_to_s16(in := input_in; out := input_out; num_samples :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_t *` | Параметр исходного C-объявления. |
+| `dec` | `@c.mp3dec_t` | — |
 
 ```c
 void mp3dec_init ( mp3dec_t * dec )
@@ -435,10 +437,10 @@ void mp3dec_init ( mp3dec_t * dec )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_init`](../audio.lm2#L50207):**
 
 ```lm2
-audio\minimp3\mp3dec_init(dec := input_dec)
+audio\minimp3\mp3dec_init(input_dec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -453,11 +455,11 @@ audio\minimp3\mp3dec_init(dec := input_dec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `const char *` | Параметр исходного C-объявления. |
-| `callback` | `MP3D_ITERATE_CB` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
+| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_iterate ( const char * file_name , MP3D_ITERATE_CB callback , void * user_data )
@@ -465,10 +467,10 @@ int mp3dec_iterate ( const char * file_name , MP3D_ITERATE_CB callback , void * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_iterate`](../audio.lm2#L49899):**
 
 ```lm2
-audio\minimp3\mp3dec_iterate(file_name := input_file_name; callback := input_callback; user_data := input_user_data)
+audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -483,12 +485,12 @@ audio\minimp3\mp3dec_iterate(file_name := input_file_name; callback := input_cal
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `buf_size` | `size_t` | Параметр исходного C-объявления. |
-| `callback` | `MP3D_ITERATE_CB` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `buf_size` | `size_t` | — |
+| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_iterate_buf ( const uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB callback , void * user_data )
@@ -498,10 +500,10 @@ int mp3dec_iterate_buf ( const uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_iterate_buf`](../audio.lm2#L49942):**
 
 ```lm2
-audio\minimp3\mp3dec_iterate_buf(buf := input_buf; buf_size := input_buf_size; callback := input_callback; user_data := input_user_data)
+audio\minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -514,13 +516,13 @@ audio\minimp3\mp3dec_iterate_buf(buf := input_buf; buf_size := input_buf_size; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `io` | `mp3dec_io_t *` | Параметр исходного C-объявления. |
-| `buf` | `uint8_t *` | Параметр исходного C-объявления. |
-| `buf_size` | `size_t` | Параметр исходного C-объявления. |
-| `callback` | `MP3D_ITERATE_CB` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `io` | `@c.mp3dec_io_t` | — |
+| `buf` | `@c.uint8_t` | — |
+| `buf_size` | `size_t` | — |
+| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_iterate_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB callback , void * user_data )
@@ -528,10 +530,10 @@ int mp3dec_iterate_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size , MP3
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_iterate_cb`](../audio.lm2#L50089):**
 
 ```lm2
-audio\minimp3\mp3dec_iterate_cb(io := input_io; buf := input_buf; buf_size := input_buf_size; callback := input_callback; user_data := input_user_data)
+audio\minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -546,11 +548,11 @@ audio\minimp3\mp3dec_iterate_cb(io := input_io; buf := input_buf; buf_size := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `callback` | `MP3D_ITERATE_CB` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
+| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_iterate_w ( const wchar_t * file_name , MP3D_ITERATE_CB callback , void * user_data )
@@ -558,10 +560,10 @@ int mp3dec_iterate_w ( const wchar_t * file_name , MP3D_ITERATE_CB callback , vo
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_iterate_w`](../audio.lm2#L49956):**
 
 ```lm2
-audio\minimp3\mp3dec_iterate_w(file_name := input_file_name; callback := input_callback; user_data := input_user_data)
+audio\minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -576,13 +578,13 @@ audio\minimp3\mp3dec_iterate_w(file_name := input_file_name; callback := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_t *` | Параметр исходного C-объявления. |
-| `file_name` | `const char *` | Параметр исходного C-объявления. |
-| `info` | `mp3dec_file_info_t *` | Параметр исходного C-объявления. |
-| `progress_cb` | `MP3D_PROGRESS_CB` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `dec` | `@c.mp3dec_t` | — |
+| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
+| `info` | `@c.mp3dec_file_info_t` | — |
+| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_load ( mp3dec_t * dec , const char * file_name , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
@@ -590,10 +592,10 @@ int mp3dec_load ( mp3dec_t * dec , const char * file_name , mp3dec_file_info_t *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_load`](../audio.lm2#L50107):**
 
 ```lm2
-audio\minimp3\mp3dec_load(dec := input_dec; file_name := input_file_name; info := input_info; progress_cb := input_progress_cb; user_data := input_user_data)
+audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -608,14 +610,14 @@ audio\minimp3\mp3dec_load(dec := input_dec; file_name := input_file_name; info :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_t *` | Параметр исходного C-объявления. |
-| `buf` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `buf_size` | `size_t` | Параметр исходного C-объявления. |
-| `info` | `mp3dec_file_info_t *` | Параметр исходного C-объявления. |
-| `progress_cb` | `MP3D_PROGRESS_CB` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `dec` | `@c.mp3dec_t` | — |
+| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `buf_size` | `size_t` | — |
+| `info` | `@c.mp3dec_file_info_t` | — |
+| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_load_buf ( mp3dec_t * dec , const uint8_t * buf , size_t buf_size , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
@@ -625,10 +627,10 @@ int mp3dec_load_buf ( mp3dec_t * dec , const uint8_t * buf , size_t buf_size , m
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_load_buf`](../audio.lm2#L50128):**
 
 ```lm2
-audio\minimp3\mp3dec_load_buf(dec := input_dec; buf := input_buf; buf_size := input_buf_size; info := input_info; progress_cb := input_progress_cb; user_data := input_user_data)
+audio\minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info input_progress_cb input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -641,15 +643,15 @@ audio\minimp3\mp3dec_load_buf(dec := input_dec; buf := input_buf; buf_size := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_t *` | Параметр исходного C-объявления. |
-| `io` | `mp3dec_io_t *` | Параметр исходного C-объявления. |
-| `buf` | `uint8_t *` | Параметр исходного C-объявления. |
-| `buf_size` | `size_t` | Параметр исходного C-объявления. |
-| `info` | `mp3dec_file_info_t *` | Параметр исходного C-объявления. |
-| `progress_cb` | `MP3D_PROGRESS_CB` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `dec` | `@c.mp3dec_t` | — |
+| `io` | `@c.mp3dec_io_t` | — |
+| `buf` | `@c.uint8_t` | — |
+| `buf_size` | `size_t` | — |
+| `info` | `@c.mp3dec_file_info_t` | — |
+| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_load_cb ( mp3dec_t * dec , mp3dec_io_t * io , uint8_t * buf , size_t buf_size , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
@@ -657,10 +659,10 @@ int mp3dec_load_cb ( mp3dec_t * dec , mp3dec_io_t * io , uint8_t * buf , size_t 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_load_cb`](../audio.lm2#L50189):**
 
 ```lm2
-audio\minimp3\mp3dec_load_cb(dec := input_dec; io := input_io; buf := input_buf; buf_size := input_buf_size; info := input_info; progress_cb := input_progress_cb; user_data := input_user_data)
+audio\minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_info input_progress_cb input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -675,13 +677,13 @@ audio\minimp3\mp3dec_load_cb(dec := input_dec; io := input_io; buf := input_buf;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `mp3dec_t *` | Параметр исходного C-объявления. |
-| `file_name` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `info` | `mp3dec_file_info_t *` | Параметр исходного C-объявления. |
-| `progress_cb` | `MP3D_PROGRESS_CB` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `dec` | `@c.mp3dec_t` | — |
+| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
+| `info` | `@c.mp3dec_file_info_t` | — |
+| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_load_w ( mp3dec_t * dec , const wchar_t * file_name , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
@@ -689,10 +691,10 @@ int mp3dec_load_w ( mp3dec_t * dec , const wchar_t * file_name , mp3dec_file_inf
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`mp3dec_load_w`](../audio.lm2#L50167):**
 
 ```lm2
-audio\minimp3\mp3dec_load_w(dec := input_dec; file_name := input_file_name; info := input_info; progress_cb := input_progress_cb; user_data := input_user_data)
+audio\minimp3\mp3dec_load_w(input_dec input_file_name input_info input_progress_cb input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

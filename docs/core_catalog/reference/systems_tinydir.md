@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/systems_tinydir.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\path](../bindings/os.lm2#L5258).
+Адаптеры: [os\path](../bindings/os.lm2#L5260).
 
 Версия: `1.2.6`.
 Записей: **14**; кандидатов вызова: **8**; scalar prototypes: **0**.

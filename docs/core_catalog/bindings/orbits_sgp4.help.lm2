@@ -40,7 +40,7 @@ C99Help_orbits_sgp4:
             double: jdut1 2451545.0
             return: double
             run:
-                return: orbit\gstime(jdut1 := jdut1)
+                return: orbit\gstime(jdut1)
     ---
     Tests:
         []char: file "orbits_sgp4.help.lm2"
@@ -53,7 +53,7 @@ C99Help_orbits_sgp4:
             return: int
             check:
                 double: input00_00 2451545.0
-                double: actual00 C99Help_orbits_sgp4\Examples\usage\run(jdut1 := input00_00)
+                double: actual00 C99Help_orbits_sgp4\Examples\usage\run(input00_00)
                 if: actual00 < (4.894961212823059) - (0.000000000001)
                     return: 0
                 if: (actual00 <= (4.894961212823059) + (0.000000000001)) = 0

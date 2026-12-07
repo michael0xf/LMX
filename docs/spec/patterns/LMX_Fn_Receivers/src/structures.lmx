@@ -8,7 +8,7 @@ RxSelect:
     return: @
     select:
         throws: copy(@FxThrows\sequence)
-        return: FxSeqSelect\select(source; indices)
+        return: FxSeqSelect\select(source indices)
 
 RxOmit:
     @: source
@@ -16,7 +16,7 @@ RxOmit:
     return: @
     omit:
         throws: copy(@FxThrows\sequence)
-        return: FxSeqOmit\omit(source; indices)
+        return: FxSeqOmit\omit(source indices)
 
 RxReorder:
     @: source
@@ -24,7 +24,7 @@ RxReorder:
     return: @
     reorder:
         throws: copy(@FxThrows\reorder)
-        return: FxSeqReorder\reorder(source; permutation)
+        return: FxSeqReorder\reorder(source permutation)
 
 RxProject:
     @: source
@@ -32,7 +32,7 @@ RxProject:
     return: @
     project:
         throws: copy(@FxThrows\sequence)
-        return: FxSeqProject\project(source; indices)
+        return: FxSeqProject\project(source indices)
 
 # defaults(source; fallback): composition whose fallback defines the model.
 # A compatible source field wins, including 0 and uninit:T. This does not fill
@@ -42,7 +42,7 @@ RxDefaults:
     @: fallback
     return: @
     defaults:
-        return: (merge(fallback; source))
+        return: (merge(fallback source))
 
 # derive(base; extension): обычная композиция с моделью base.
 # Совпавшие поля заменяются в слотах модели; новые добавляются в конце.
@@ -53,7 +53,7 @@ RxDerive:
     @: extension
     return: @
     derive:
-        return: (merge(base; extension))
+        return: (merge(base extension))
 
 # Формат поверхностного diff: снимки массивов ссылок, не глубокие снимки значений.
 # oldSize/newSize и before/after нужны для проверки базы и восстановления длины.
@@ -82,13 +82,13 @@ RxDiff:
         @: replacements (copy(()))
         int: oldSize length(before)
         int: newSize length(after)
-        sys\resize(old; oldSize)
+        sys\resize(old oldSize)
         int: i 0
         while: i < oldSize
             old[i] := before[i]
             i += 1
-        sys\resize(positions; newSize)
-        sys\resize(replacements; newSize)
+        sys\resize(positions newSize)
+        sys\resize(replacements newSize)
         int: changed 0
         i := 0
         while: i < newSize
@@ -104,8 +104,8 @@ RxDiff:
                 replacements[changed] := after[i]
                 changed += 1
             i += 1
-        sys\resize(positions; changed)
-        sys\resize(replacements; changed)
+        sys\resize(positions changed)
+        sys\resize(replacements changed)
         patch\oldSize := oldSize
         patch\newSize := newSize
         patch\before := old
@@ -167,7 +167,7 @@ RxPatch:
                 throw: ReceiverPatchFormat()
             i += 1
         @: out (copy(()))
-        sys\resize(out; newSize)
+        sys\resize(out newSize)
         i := 0
         while: i < oldSize && i < newSize
             out[i] := source[i]
@@ -196,8 +196,8 @@ RxComposeData:
         @: data parent(code)
         if: data = 0
             throw: ReceiverParent()
-        int: bodyIndex sys\indexof(code; data)
-        @: composed (merge(data; overlay))
+        int: bodyIndex sys\indexof(code data)
+        @: composed (merge(data overlay))
         return: composed[bodyIndex]
 
 # bindFields(code; values): форма composeData для подготовленных default-полей.
@@ -211,6 +211,6 @@ RxBindFields:
     return: @
     bindFields:
         throws: ReceiverParent
-        return: RxComposeData\composeData(operation; bindings)
+        return: RxComposeData\composeData(operation bindings)
 
 # Общий rename находится в reflection_bridges.lmx и использует таблицу имён.

@@ -37,10 +37,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **Result:** true if device is valid and paused, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L51459):**
 
   ```lm2
-  audio\sdl\AudioDevicePaused(devid := input_devid)
+  audio\sdl\AudioDevicePaused(input_devid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -55,10 +55,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **Result:** true if device is valid and paused, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L52060):**
 
   ```lm2
-  audio\sdl\AudioStreamDevicePaused(stream := input_stream)
+  audio\sdl\AudioStreamDevicePaused(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -74,10 +74,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L51681):**
 
   ```lm2
-  audio\sdl\BindAudioStream(devid := input_devid; stream := input_stream)
+  audio\sdl\BindAudioStream(input_devid input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -93,10 +93,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L51600):**
 
   ```lm2
-  audio\sdl\BindAudioStreams(devid := input_devid; streams := input_streams; num_streams := input_num_streams)
+  audio\sdl\BindAudioStreams(input_devid input_streams input_num_streams)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -112,10 +112,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52067):**
 
   ```lm2
-  audio\sdl\ClearAudioStream(stream := input_stream)
+  audio\sdl\ClearAudioStream(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -128,10 +128,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Close a previously-opened audio device.
 
-  **Call shape:**
+  **Call shape [`SDL_CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L51518):**
 
   ```lm2
-  audio\sdl\CloseAudioDevice(devid := input_devid)
+  audio\sdl\CloseAudioDevice(input_devid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -147,10 +147,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** a new audio stream on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L51556):**
 
   ```lm2
-  audio\sdl\CreateAudioStream(src_spec := input_src_spec; dst_spec := input_dst_spec)
+  audio\sdl\CreateAudioStream(input_src_spec input_dst_spec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,10 +163,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Free an audio stream.
 
-  **Call shape:**
+  **Call shape [`SDL_DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52149):**
 
   ```lm2
-  audio\sdl\DestroyAudioStream(stream := input_stream)
+  audio\sdl\DestroyAudioStream(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -182,10 +182,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52075):**
 
   ```lm2
-  audio\sdl\FlushAudioStream(stream := input_stream)
+  audio\sdl\FlushAudioStream(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -202,10 +202,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   the current output spec's channels, or NULL if default. This
   should be freed with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51696):**
 
   ```lm2
-  audio\sdl\GetAudioDeviceChannelMap(devid := input_devid; count := input_count)
+  audio\sdl\GetAudioDeviceChannelMap(input_devid input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -221,10 +221,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L51667):**
 
   ```lm2
-  audio\sdl\GetAudioDeviceFormat(devid := input_devid; spec := input_spec; sample_frames := input_sample_frames)
+  audio\sdl\GetAudioDeviceFormat(input_devid input_spec input_sample_frames)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,10 +240,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** the gain of the device or -1.0f on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L51509):**
 
   ```lm2
-  audio\sdl\GetAudioDeviceGain(devid := input_devid)
+  audio\sdl\GetAudioDeviceGain(input_devid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -259,10 +259,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** the name of the audio device, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L51498):**
 
   ```lm2
-  audio\sdl\GetAudioDeviceName(devid := input_devid)
+  audio\sdl\GetAudioDeviceName(input_devid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -278,10 +278,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** the number of converted/resampled bytes available or -1 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L52133):**
 
   ```lm2
-  audio\sdl\GetAudioStreamAvailable(stream := input_stream)
+  audio\sdl\GetAudioStreamAvailable(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -297,10 +297,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** the number of bytes read from the stream or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L51920):**
 
   ```lm2
-  audio\sdl\GetAudioStreamData(stream := input_stream; buf := input_buf; len := input_len)
+  audio\sdl\GetAudioStreamData(input_stream input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -315,10 +315,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **Result:** the bound audio device, or 0 if not bound or invalid.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L52038):**
 
   ```lm2
-  audio\sdl\GetAudioStreamDevice(stream := input_stream)
+  audio\sdl\GetAudioStreamDevice(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -334,10 +334,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L51936):**
 
   ```lm2
-  audio\sdl\GetAudioStreamFormat(stream := input_stream; src_spec := input_src_spec; dst_spec := input_dst_spec)
+  audio\sdl\GetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -353,10 +353,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** the frequency ratio of the stream or 0.0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L52114):**
 
   ```lm2
-  audio\sdl\GetAudioStreamFrequencyRatio(stream := input_stream)
+  audio\sdl\GetAudioStreamFrequencyRatio(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,10 +372,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** the gain of the stream or -1.0f on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L52121):**
 
   ```lm2
-  audio\sdl\GetAudioStreamGain(stream := input_stream)
+  audio\sdl\GetAudioStreamGain(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -392,10 +392,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   the current output spec's channels, or NULL if default. This
   should be freed with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51951):**
 
   ```lm2
-  audio\sdl\GetAudioStreamInputChannelMap(stream := input_stream; count := input_count)
+  audio\sdl\GetAudioStreamInputChannelMap(input_stream input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -412,10 +412,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   the current output spec's channels, or NULL if default. This
   should be freed with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51960):**
 
   ```lm2
-  audio\sdl\GetAudioStreamOutputChannelMap(stream := input_stream; count := input_count)
+  audio\sdl\GetAudioStreamOutputChannelMap(input_stream input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -431,10 +431,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L52049):**
 
   ```lm2
-  audio\sdl\GetAudioStreamProperties(stream := input_stream)
+  audio\sdl\GetAudioStreamProperties(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,10 +450,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** the number of bytes queued or -1 on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L52140):**
 
   ```lm2
-  audio\sdl\GetAudioStreamQueued(stream := input_stream)
+  audio\sdl\GetAudioStreamQueued(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -469,10 +469,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52082):**
 
   ```lm2
-  audio\sdl\LockAudioStream(stream := input_stream)
+  audio\sdl\LockAudioStream(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -488,10 +488,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** the device ID on success or 0 on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L51637):**
 
   ```lm2
-  audio\sdl\OpenAudioDevice(devid := input_devid; spec := input_spec)
+  audio\sdl\OpenAudioDevice(input_devid input_spec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -509,10 +509,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   call SDL_DestroyAudioStream to free resources and close the
   device.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L51622):**
 
   ```lm2
-  audio\sdl\OpenAudioDeviceStream(devid := input_devid; spec := input_spec; callback := input_callback; userdata := input_userdata)
+  audio\sdl\OpenAudioDeviceStream(input_devid input_spec input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -528,10 +528,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L51480):**
 
   ```lm2
-  audio\sdl\PauseAudioDevice(devid := input_devid)
+  audio\sdl\PauseAudioDevice(input_devid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -547,10 +547,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L52089):**
 
   ```lm2
-  audio\sdl\PauseAudioStreamDevice(stream := input_stream)
+  audio\sdl\PauseAudioStreamDevice(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -566,10 +566,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L51856):**
 
   ```lm2
-  audio\sdl\PutAudioStreamData(stream := input_stream; buf := input_buf; len := input_len)
+  audio\sdl\PutAudioStreamData(input_stream input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -585,10 +585,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L51877):**
 
   ```lm2
-  audio\sdl\PutAudioStreamDataNoCopy(stream := input_stream; buf := input_buf; len := input_len; callback := input_callback; userdata := input_userdata)
+  audio\sdl\PutAudioStreamDataNoCopy(input_stream input_buf input_len input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -604,10 +604,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L51840):**
 
   ```lm2
-  audio\sdl\PutAudioStreamPlanarData(stream := input_stream; channel_buffers := input_channel_buffers; num_channels := input_num_channels; num_samples := input_num_samples)
+  audio\sdl\PutAudioStreamPlanarData(input_stream input_channel_buffers input_num_channels input_num_samples)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -623,10 +623,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L51487):**
 
   ```lm2
-  audio\sdl\ResumeAudioDevice(devid := input_devid)
+  audio\sdl\ResumeAudioDevice(input_devid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -642,10 +642,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L52096):**
 
   ```lm2
-  audio\sdl\ResumeAudioStreamDevice(stream := input_stream)
+  audio\sdl\ResumeAudioStreamDevice(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -661,10 +661,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L51651):**
 
   ```lm2
-  audio\sdl\SetAudioDeviceGain(devid := input_devid; gain := input_gain)
+  audio\sdl\SetAudioDeviceGain(input_devid input_gain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -680,10 +680,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L51797):**
 
   ```lm2
-  audio\sdl\SetAudioStreamFormat(stream := input_stream; src_spec := input_src_spec; dst_spec := input_dst_spec)
+  audio\sdl\SetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -699,10 +699,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L51904):**
 
   ```lm2
-  audio\sdl\SetAudioStreamFrequencyRatio(stream := input_stream; ratio := input_ratio)
+  audio\sdl\SetAudioStreamFrequencyRatio(input_stream input_ratio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -718,10 +718,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L51891):**
 
   ```lm2
-  audio\sdl\SetAudioStreamGain(stream := input_stream; gain := input_gain)
+  audio\sdl\SetAudioStreamGain(input_stream input_gain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -737,10 +737,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information. This only fails if `stream` is NULL.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L51771):**
 
   ```lm2
-  audio\sdl\SetAudioStreamGetCallback(stream := input_stream; callback := input_callback; userdata := input_userdata)
+  audio\sdl\SetAudioStreamGetCallback(input_stream input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -756,10 +756,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51813):**
 
   ```lm2
-  audio\sdl\SetAudioStreamInputChannelMap(stream := input_stream; chmap := input_chmap; count := input_count)
+  audio\sdl\SetAudioStreamInputChannelMap(input_stream input_chmap input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -775,10 +775,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L51822):**
 
   ```lm2
-  audio\sdl\SetAudioStreamOutputChannelMap(stream := input_stream; chmap := input_chmap; count := input_count)
+  audio\sdl\SetAudioStreamOutputChannelMap(input_stream input_chmap input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -794,10 +794,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information. This only fails if `stream` is NULL.
 
-  **Call shape:**
+  **Call shape [`SDL_SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L51781):**
 
   ```lm2
-  audio\sdl\SetAudioStreamPutCallback(stream := input_stream; callback := input_callback; userdata := input_userdata)
+  audio\sdl\SetAudioStreamPutCallback(input_stream input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -810,10 +810,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Unbind a single audio stream from its audio device.
 
-  **Call shape:**
+  **Call shape [`SDL_UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52155):**
 
   ```lm2
-  audio\sdl\UnbindAudioStream(stream := input_stream)
+  audio\sdl\UnbindAudioStream(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -826,10 +826,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Unbind a list of audio streams from their audio devices.
 
-  **Call shape:**
+  **Call shape [`SDL_UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L51708):**
 
   ```lm2
-  audio\sdl\UnbindAudioStreams(streams := input_streams; num_streams := input_num_streams)
+  audio\sdl\UnbindAudioStreams(input_streams input_num_streams)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -845,10 +845,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L52103):**
 
   ```lm2
-  audio\sdl\UnlockAudioStream(stream := input_stream)
+  audio\sdl\UnlockAudioStream(input_stream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -881,6 +881,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Устройство ввода; программа пишет WAV по указанному имени.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L38215):**
+
+  ```lm2
+  audio\miniaudio\ma_device_config_init(input_deviceType)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:8555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8555) · [miniaudio.h:8619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8619)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_43db07900b25f719).
@@ -889,10 +897,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Retrieves a pointer to the context that owns the given device.
 
-  **Call shape:**
+  **Call shape [`ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L47478):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_context(pDevice := input_pDevice)
+  audio\miniaudio\ma_device_get_context(input_pDevice)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -905,10 +913,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Retrieves information about the device.
 
-  **Call shape:**
+  **Call shape [`ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L42793):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_info(pDevice := input_pDevice; type := input_type; pDeviceInfo := input_pDeviceInfo)
+  audio\miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -921,10 +929,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Helper function for retrieving the log object associated with the context that owns this device.
 
-  **Call shape:**
+  **Call shape [`ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L47488):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_log(pDevice := input_pDevice)
+  audio\miniaudio\ma_device_get_log(input_pDevice)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -937,10 +945,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Retrieves the master volume factor for the device.
 
-  **Call shape:**
+  **Call shape [`ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L42915):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_master_volume(pDevice := input_pDevice; pVolume := input_pVolume)
+  audio\miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -953,10 +961,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Retrieves the master gain in decibels.
 
-  **Call shape:**
+  **Call shape [`ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L42903):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_master_volume_db(pDevice := input_pDevice; pGainDB := input_pGainDB)
+  audio\miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -969,10 +977,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Retrieves the name of the device.
 
-  **Call shape:**
+  **Call shape [`ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L42812):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_name(pDevice := input_pDevice; type := input_type; pName := input_pName; nameCap := input_nameCap; pLengthNotIncludingNullTerminator := input_pLengthNotIncludingNullTerminator)
+  audio\miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -985,10 +993,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Retrieves the state of the device.
 
-  **Call shape:**
+  **Call shape [`ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L37316):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_state(pDevice := input_pDevice)
+  audio\miniaudio\ma_device_get_state(input_pDevice)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1001,10 +1009,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Called from the data callback of asynchronous backends to allow miniaudio to process the data and fire the miniaudio data callback.
 
-  **Call shape:**
+  **Call shape [`ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L42890):**
 
   ```lm2
-  audio\miniaudio\ma_device_handle_backend_data_callback(pDevice := input_pDevice; pOutput := input_pOutput; pInput := input_pInput; frameCount := input_frameCount)
+  audio\miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1015,10 +1023,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
 - [`audio\ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L37328)
 
-  **Call shape:**
+  **Call shape [`ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L37328):**
 
   ```lm2
-  audio\miniaudio\ma_device_id_equal(pA := input_pA; pB := input_pB)
+  audio\miniaudio\ma_device_id_equal(input_pA input_pB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1051,6 +1059,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Устройство ввода; программа пишет WAV по указанному имени.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L42258):**
+
+  ```lm2
+  audio\miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:8622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8622) · [miniaudio.h:8952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_7acfdb504083d35f).
@@ -1059,10 +1075,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Initializes a device without a context, with extra parameters for controlling the configuration of the internal self-managed context.
 
-  **Call shape:**
+  **Call shape [`ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L38585):**
 
   ```lm2
-  audio\miniaudio\ma_device_init_ex(backends := input_backends; backendCount := input_backendCount; pContextConfig := input_pContextConfig; pConfig := input_pConfig; pDevice := input_pDevice)
+  audio\miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1075,10 +1091,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Determines whether or not the device is started.
 
-  **Call shape:**
+  **Call shape [`ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L37306):**
 
   ```lm2
-  audio\miniaudio\ma_device_is_started(pDevice := input_pDevice)
+  audio\miniaudio\ma_device_is_started(input_pDevice)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1089,7 +1105,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
 - [`audio\ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47204)
 
-  **Call shape:**
+  **Call shape [`ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47204):**
 
   ```lm2
   audio\miniaudio\ma_device_job_thread_config_init()
@@ -1103,10 +1119,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
 - [`audio\ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L39078)
 
-  **Call shape:**
+  **Call shape [`ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L39078):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_init(pConfig := input_pConfig; pAllocationCallbacks := input_pAllocationCallbacks; pJobThread := input_pJobThread)
+  audio\miniaudio\ma_device_job_thread_init(input_pConfig input_pAllocationCallbacks input_pJobThread)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1117,10 +1133,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
 - [`audio\ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L42872)
 
-  **Call shape:**
+  **Call shape [`ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L42872):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_next(pJobThread := input_pJobThread; pJob := input_pJob)
+  audio\miniaudio\ma_device_job_thread_next(input_pJobThread input_pJob)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1131,10 +1147,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
 - [`audio\ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L42860)
 
-  **Call shape:**
+  **Call shape [`ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L42860):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_post(pJobThread := input_pJobThread; pJob := input_pJob)
+  audio\miniaudio\ma_device_job_thread_post(input_pJobThread input_pJob)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1145,10 +1161,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
 - [`audio\ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42848)
 
-  **Call shape:**
+  **Call shape [`ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L42848):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_uninit(pJobThread := input_pJobThread; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_device_job_thread_uninit(input_pJobThread input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1161,10 +1177,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Performs post backend initialization routines for setting up internal data conversion.
 
-  **Call shape:**
+  **Call shape [`ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L42778):**
 
   ```lm2
-  audio\miniaudio\ma_device_post_init(pDevice := input_pDevice; deviceType := input_deviceType; pPlaybackDescriptor := input_pPlaybackDescriptor; pCaptureDescriptor := input_pCaptureDescriptor)
+  audio\miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1177,10 +1193,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Sets the master volume factor for the device.
 
-  **Call shape:**
+  **Call shape [`ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L42837):**
 
   ```lm2
-  audio\miniaudio\ma_device_set_master_volume(pDevice := input_pDevice; volume := input_volume)
+  audio\miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1193,10 +1209,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Sets the master volume for the device as gain in decibels.
 
-  **Call shape:**
+  **Call shape [`ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L42825):**
 
   ```lm2
-  audio\miniaudio\ma_device_set_master_volume_db(pDevice := input_pDevice; gainDB := input_gainDB)
+  audio\miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1229,6 +1245,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Устройство ввода; программа пишет WAV по указанному имени.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L47462):**
+
+  ```lm2
+  audio\miniaudio\ma_device_start(input_pDevice)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:9147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9147) · [miniaudio.h:9188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_8d18e05cf0140d11).
@@ -1237,10 +1261,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Stops the device. For playback devices this stops playback. For capture devices it stops recording.
 
-  **Call shape:**
+  **Call shape [`ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L47468):**
 
   ```lm2
-  audio\miniaudio\ma_device_stop(pDevice := input_pDevice)
+  audio\miniaudio\ma_device_stop(input_pDevice)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1273,6 +1297,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Устройство ввода; программа пишет WAV по указанному имени.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47497):**
+
+  ```lm2
+  audio\miniaudio\ma_device_uninit(input_pDevice)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:9012](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9012) · [miniaudio.h:9044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9044)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_907875b9302d820b).
@@ -1294,10 +1326,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** the name of the audio driver at the requested index, or NULL if an
   invalid index was specified.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L51568):**
 
   ```lm2
-  audio\sdl\GetAudioDriver(index := input_index)
+  audio\sdl\GetAudioDriver(input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1314,10 +1346,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   SDL_GetError() for more information. This should be freed with
   SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L52168):**
 
   ```lm2
-  audio\sdl\GetAudioPlaybackDevices(count := input_count)
+  audio\sdl\GetAudioPlaybackDevices(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1334,10 +1366,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L52176):**
 
   ```lm2
-  audio\sdl\GetAudioRecordingDevices(count := input_count)
+  audio\sdl\GetAudioRecordingDevices(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1353,7 +1385,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   **Result:** the name of the current audio driver or NULL if no driver has been
   initialized.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L52016):**
 
   ```lm2
   audio\sdl\GetCurrentAudioDriver()
@@ -1371,7 +1403,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **Result:** the number of built-in audio drivers.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L52026):**
 
   ```lm2
   audio\sdl\GetNumAudioDrivers()
@@ -1389,10 +1421,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **Result:** true if devid is a physical device, false if it is logical.
 
-  **Call shape:**
+  **Call shape [`SDL_IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L51466):**
 
   ```lm2
-  audio\sdl\IsAudioDevicePhysical(devid := input_devid)
+  audio\sdl\IsAudioDevicePhysical(input_devid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1407,10 +1439,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **Result:** true if devid is a playback device, false if it is recording.
 
-  **Call shape:**
+  **Call shape [`SDL_IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L51473):**
 
   ```lm2
-  audio\sdl\IsAudioDevicePlayback(devid := input_devid)
+  audio\sdl\IsAudioDevicePlayback(input_devid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1423,7 +1455,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Initializes a `ma_context_config` object.
 
-  **Call shape:**
+  **Call shape [`ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L47172):**
 
   ```lm2
   audio\miniaudio\ma_context_config_init()
@@ -1439,10 +1471,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Enumerates over every device (both playback and capture).
 
-  **Call shape:**
+  **Call shape [`ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L42290):**
 
   ```lm2
-  audio\miniaudio\ma_context_enumerate_devices(pContext := input_pContext; callback := input_callback; pUserData := input_pUserData)
+  audio\miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1455,10 +1487,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Retrieves information about a device of the given type, with the specified ID and share mode.
 
-  **Call shape:**
+  **Call shape [`ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L42275):**
 
   ```lm2
-  audio\miniaudio\ma_context_get_device_info(pContext := input_pContext; deviceType := input_deviceType; pDeviceID := input_pDeviceID; pDeviceInfo := input_pDeviceInfo)
+  audio\miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1491,6 +1523,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Доступные системные аудиобэкенды.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L42309):**
+
+  ```lm2
+  audio\miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:8440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8440) · [miniaudio.h:8493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8493)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ec1384de8c3142ef).
@@ -1499,10 +1539,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Retrieves a pointer to the log object associated with this context.
 
-  **Call shape:**
+  **Call shape [`ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L47380):**
 
   ```lm2
-  audio\miniaudio\ma_context_get_log(pContext := input_pContext)
+  audio\miniaudio\ma_context_get_log(input_pContext)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1535,6 +1575,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Доступные системные аудиобэкенды.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L38602):**
+
+  ```lm2
+  audio\miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:8110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8110) · [miniaudio.h:8320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5da0b77154ebe0fa).
@@ -1543,10 +1591,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Determines if the given context supports loopback mode.
 
-  **Call shape:**
+  **Call shape [`ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L47360):**
 
   ```lm2
-  audio\miniaudio\ma_context_is_loopback_supported(pContext := input_pContext)
+  audio\miniaudio\ma_context_is_loopback_supported(input_pContext)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1559,7 +1607,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Retrieves the size of the ma_context object.
 
-  **Call shape:**
+  **Call shape [`ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L47271):**
 
   ```lm2
   audio\miniaudio\ma_context_sizeof()
@@ -1593,6 +1641,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Unlicense OR MIT-0. Execution: NOT_RUN. Source prerequisites: Доступные системные аудиобэкенды.; Интерактивный запуск; аудиоустройства при отборе не открывались.
 
+  **Call shape [`ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47370):**
+
+  ```lm2
+  audio\miniaudio\ma_context_uninit(input_pContext)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [miniaudio.h:8322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8322) · [miniaudio.h:8345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8345)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_91de30e826d10485).
@@ -1601,10 +1657,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Retrieves the backend enum from the given name.
 
-  **Call shape:**
+  **Call shape [`ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L38423):**
 
   ```lm2
-  audio\miniaudio\ma_get_backend_from_name(pBackendName := input_pBackendName; pBackend := input_pBackend)
+  audio\miniaudio\ma_get_backend_from_name(input_pBackendName input_pBackend)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1617,10 +1673,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Retrieves a friendly name for a backend.
 
-  **Call shape:**
+  **Call shape [`ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L38177):**
 
   ```lm2
-  audio\miniaudio\ma_get_backend_name(backend := input_backend)
+  audio\miniaudio\ma_get_backend_name(input_backend)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1633,10 +1689,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Retrieves compile-time enabled backends.
 
-  **Call shape:**
+  **Call shape [`ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L42071):**
 
   ```lm2
-  audio\miniaudio\ma_get_enabled_backends(pBackends := input_pBackends; backendCap := input_backendCap; pBackendCount := input_pBackendCount)
+  audio\miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1649,10 +1705,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Determines whether or not the given backend is available by the compilation environment.
 
-  **Call shape:**
+  **Call shape [`ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L38187):**
 
   ```lm2
-  audio\miniaudio\ma_is_backend_enabled(backend := input_backend)
+  audio\miniaudio\ma_is_backend_enabled(input_backend)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1665,10 +1721,10 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Determines whether or not loopback mode is support by a backend.
 
-  **Call shape:**
+  **Call shape [`ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L38193):**
 
   ```lm2
-  audio\miniaudio\ma_is_loopback_supported(backend := input_backend)
+  audio\miniaudio\ma_is_loopback_supported(input_backend)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

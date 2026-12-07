@@ -37,10 +37,10 @@
 
   Вместо этого используйте QCBOREncode_AddTB64TextToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11286):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64TextToMap(pCtx := input_pCtx; szLabel := input_szLabel; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddB64TextToMap(input_pCtx input_szLabel input_B64Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -53,10 +53,10 @@
 
   Вместо этого используйте QCBOREncode_AddTB64TextToMapN().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10669):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64TextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddB64TextToMapN(input_pCtx input_nLabel input_B64Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,10 +69,10 @@
 
   Вместо этого используйте QCBOREncode_AddTB64URLTextToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11294):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64URLTextToMap(pCtx := input_pCtx; szLabel := input_szLabel; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddB64URLTextToMap(input_pCtx input_szLabel input_B64Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -85,10 +85,10 @@
 
   Вместо этого используйте QCBOREncode_AddTB64URLTextToMapN().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10677):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64URLTextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddB64URLTextToMapN(input_pCtx input_nLabel input_B64Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,10 +101,10 @@
 
   Вместо этого используйте QCBOREncode_AddTBigFloatBigNumToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11527):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(pCtx := input_pCtx; szLabel := input_szLabel; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -117,10 +117,10 @@
 
   Вместо этого используйте QCBOREncode_AddTBigFloatBigNumToMapN().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10823):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -133,10 +133,10 @@
 
   Вместо этого используйте QCBOREncode_AddTBigFloatToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11579):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatToMap(pCtx := input_pCtx; szLabel := input_szLabel; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddBigFloatToMap(input_pCtx input_szLabel input_nMantissa input_nBase2Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -149,10 +149,10 @@
 
   Вместо этого используйте QCBOREncode_AddTBigFloatToMapN().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L10919):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatToMapN(pCtx := input_pCtx; nLabel := input_nLabel; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddBigFloatToMapN(input_pCtx input_nLabel input_nMantissa input_nBase2Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -165,10 +165,10 @@
 
   Вместо этого используйте QCBOREncode_AddTBinaryUUIDToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11328):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(pCtx := input_pCtx; szLabel := input_szLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(input_pCtx input_szLabel input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -181,10 +181,10 @@
 
   Вместо этого используйте QCBOREncode_AddTBinaryUUIDToMapN().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L10711):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(input_pCtx input_nLabel input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -197,10 +197,10 @@
 
   Вместо этого используйте QCBOREncode_AddBoolToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11940):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBoolToMap(pCtx := input_pCtx; szLabel := input_szLabel; b := input_b)
+  document\binary\qcbor\QCBOREncode_AddBoolToMap(input_pCtx input_szLabel input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,10 +211,10 @@
 
 - [`document\binary\QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L10836)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L10836):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBoolToMapN(pCtx := input_pCtx; nLabel := input_nLabel; b := input_b)
+  document\binary\qcbor\QCBOREncode_AddBoolToMapN(input_pCtx input_nLabel input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -225,10 +225,10 @@
 
 - [`document\binary\QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11947)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11947):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBoolToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; b := input_b)
+  document\binary\qcbor\QCBOREncode_AddBoolToMapSZ(input_pCtx input_szLabel input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,10 +239,10 @@
 
 - [`document\binary\QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11335)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11335):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(pCtx := input_pCtx; szLabel := input_szLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(input_pCtx input_szLabel input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -253,10 +253,10 @@
 
 - [`document\binary\QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L10718)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L10718):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(input_pCtx input_nLabel input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -269,10 +269,10 @@
 
   Вместо этого используйте QCBOREncode_AddBytesToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11343):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesToMap(pCtx := input_pCtx; szLabel := input_szLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytesToMap(input_pCtx input_szLabel input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -283,10 +283,10 @@
 
 - [`document\binary\QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L10725)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L10725):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytesToMapN(input_pCtx input_nLabel input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -297,10 +297,10 @@
 
 - [`document\binary\QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11350)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11350):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytesToMapSZ(input_pCtx input_szLabel input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -313,10 +313,10 @@
 
   Вместо этого используйте QCBOREncode_AddTDateEpochToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11593):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateEpochToMap(pCtx := input_pCtx; szLabel := input_szLabel; nDate := input_nDate)
+  document\binary\qcbor\QCBOREncode_AddDateEpochToMap(input_pCtx input_szLabel input_nDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -329,10 +329,10 @@
 
   Вместо этого используйте QCBOREncode_AddTDateEpochToMapN().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L10850):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateEpochToMapN(pCtx := input_pCtx; nLabel := input_nLabel; nDate := input_nDate)
+  document\binary\qcbor\QCBOREncode_AddDateEpochToMapN(input_pCtx input_nLabel input_nDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -345,10 +345,10 @@
 
   Вместо этого используйте QCBOREncode_AddTDateStringToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11751):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateStringToMap(pCtx := input_pCtx; szLabel := input_szLabel; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddDateStringToMap(input_pCtx input_szLabel input_szDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -361,10 +361,10 @@
 
   Вместо этого используйте QCBOREncode_AddTDateStringToMapN.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L10933):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateStringToMapN(pCtx := input_pCtx; nLabel := input_nLabel; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddDateStringToMapN(input_pCtx input_nLabel input_szDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -377,10 +377,10 @@
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionBigNumToMapN().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10806):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -393,10 +393,10 @@
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionBigNumToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11510):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -409,10 +409,10 @@
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11564):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionToMap(pCtx := input_pCtx; szLabel := input_szLabel; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionToMap(input_pCtx input_szLabel input_nMantissa input_nBase10Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -425,10 +425,10 @@
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionToMapN().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L10904):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(pCtx := input_pCtx; nLabel := input_nLabel; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(input_pCtx input_nLabel input_nMantissa input_nBase10Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -441,10 +441,10 @@
 
   Вместо этого используйте QCBOREncode_AddDoubleNoPreferredToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11961):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(pCtx := input_pCtx; szLabel := input_szLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(input_pCtx input_szLabel input_dNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -455,10 +455,10 @@
 
 - [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11194)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11194):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(pCtx := input_pCtx; nLabel := input_nLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(input_pCtx input_nLabel input_dNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -469,10 +469,10 @@
 
 - [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11968)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11968):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(input_pCtx input_szLabel input_dNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -485,10 +485,10 @@
 
   Вместо этого используйте QCBOREncode_AddDoubleToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11976):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleToMap(pCtx := input_pCtx; szLabel := input_szLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleToMap(input_pCtx input_szLabel input_dNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -499,10 +499,10 @@
 
 - [`document\binary\QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L11201)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L11201):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleToMapN(pCtx := input_pCtx; nLabel := input_nLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleToMapN(input_pCtx input_nLabel input_dNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -513,10 +513,10 @@
 
 - [`document\binary\QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11983)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11983):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleToMapSZ(input_pCtx input_szLabel input_dNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -529,10 +529,10 @@
 
   Вместо этого используйте QCBOREncode_AddEncodedToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11363):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddEncodedToMap(pCtx := input_pCtx; szLabel := input_szLabel; Encoded := input_Encoded)
+  document\binary\qcbor\QCBOREncode_AddEncodedToMap(input_pCtx input_szLabel input_Encoded)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -543,10 +543,10 @@
 
 - [`document\binary\QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L10737)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L10737):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddEncodedToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Encoded := input_Encoded)
+  document\binary\qcbor\QCBOREncode_AddEncodedToMapN(input_pCtx input_nLabel input_Encoded)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -557,10 +557,10 @@
 
 - [`document\binary\QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11370)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11370):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddEncodedToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; Encoded := input_Encoded)
+  document\binary\qcbor\QCBOREncode_AddEncodedToMapSZ(input_pCtx input_szLabel input_Encoded)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -573,10 +573,10 @@
 
   Вместо этого используйте QCBOREncode_AddFloatNoPreferredToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11997):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(pCtx := input_pCtx; szLabel := input_szLabel; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(input_pCtx input_szLabel input_fNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -587,10 +587,10 @@
 
 - [`document\binary\QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11226)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L11226):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(pCtx := input_pCtx; nLabel := input_nLabel; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(input_pCtx input_nLabel input_fNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -601,10 +601,10 @@
 
 - [`document\binary\QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12004)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12004):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(input_pCtx input_szLabel input_fNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -617,10 +617,10 @@
 
   Вместо этого используйте QCBOREncode_AddFloatToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L12012):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatToMap(pCtx := input_pCtx; szLabel := input_szLabel; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloatToMap(input_pCtx input_szLabel input_fNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -631,10 +631,10 @@
 
 - [`document\binary\QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11214)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11214):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatToMapN(pCtx := input_pCtx; nLabel := input_nLabel; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddFloatToMapN(input_pCtx input_nLabel input_dNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -645,10 +645,10 @@
 
 - [`document\binary\QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12019)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12019):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloatToMapSZ(input_pCtx input_szLabel input_fNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -661,10 +661,10 @@
 
   Вместо этого используйте QCBOREncode_AddInt64ToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11606):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddInt64ToMap(pCtx := input_pCtx; szLabel := input_szLabel; nNum := input_nNum)
+  document\binary\qcbor\QCBOREncode_AddInt64ToMap(input_pCtx input_szLabel input_nNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -675,10 +675,10 @@
 
 - [`document\binary\QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10862)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10862):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddInt64ToMapN(pCtx := input_pCtx; nLabel := input_nLabel; nNum := input_nNum)
+  document\binary\qcbor\QCBOREncode_AddInt64ToMapN(input_pCtx input_nLabel input_nNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -689,10 +689,10 @@
 
 - [`document\binary\QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11613)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11613):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddInt64ToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; nNum := input_nNum)
+  document\binary\qcbor\QCBOREncode_AddInt64ToMapSZ(input_pCtx input_szLabel input_nNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -705,10 +705,10 @@
 
   Вместо этого используйте QCBOREncode_AddTMIMEDataToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11383):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddMIMEDataToMap(pCtx := input_pCtx; szLabel := input_szLabel; MIMEData := input_MIMEData)
+  document\binary\qcbor\QCBOREncode_AddMIMEDataToMap(input_pCtx input_szLabel input_MIMEData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -721,10 +721,10 @@
 
   Вместо этого используйте QCBOREncode_AddTMIMEDataToMapN().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L10750):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddMIMEDataToMapN(pCtx := input_pCtx; nLabel := input_nLabel; MIMEData := input_MIMEData)
+  document\binary\qcbor\QCBOREncode_AddMIMEDataToMapN(input_pCtx input_nLabel input_MIMEData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -737,10 +737,10 @@
 
   Вместо этого используйте QCBOREncode_AddNULLToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11831):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNULLToMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_AddNULLToMap(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -751,10 +751,10 @@
 
 - [`document\binary\QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L10592)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L10592):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNULLToMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_AddNULLToMapN(input_pCtx input_nLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -765,10 +765,10 @@
 
 - [`document\binary\QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11837)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11837):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNULLToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_AddNULLToMapSZ(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -781,10 +781,10 @@
 
   Вместо этого используйте QCBOREncode_AddTNegativeBignumToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11307):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNegativeBignumToMap(pCtx := input_pCtx; szLabel := input_szLabel; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddNegativeBignumToMap(input_pCtx input_szLabel input_BigNumber)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -797,10 +797,10 @@
 
   Вместо этого используйте QCBOREncode_AddTNegativeBignumToMapN().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10690):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(input_pCtx input_nLabel input_BigNumber)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -813,10 +813,10 @@
 
   QCBOREncode_AddTPositiveBignumToMapSZ() вместо этого
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11315):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddPositiveBignumToMap(pCtx := input_pCtx; szLabel := input_szLabel; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddPositiveBignumToMap(input_pCtx input_szLabel input_BigNumber)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -829,10 +829,10 @@
 
   Вместо этого используйте QCBOREncode_AddTPositiveBignumToMapN().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10698):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(input_pCtx input_nLabel input_BigNumber)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -845,10 +845,10 @@
 
   Вместо этого используйте QCBOREncode_AddTRegexToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11396):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddRegexToMap(pCtx := input_pCtx; szLabel := input_szLabel; Regex := input_Regex)
+  document\binary\qcbor\QCBOREncode_AddRegexToMap(input_pCtx input_szLabel input_Regex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -861,10 +861,10 @@
 
   Вместо этого используйте QCBOREncode_AddTRegexToMapN().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L10763):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddRegexToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Regex := input_Regex)
+  document\binary\qcbor\QCBOREncode_AddRegexToMapN(input_pCtx input_nLabel input_Regex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -877,10 +877,10 @@
 
   Вместо этого используйте QCBOREncode_AddSZStringToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11764):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSZStringToMap(pCtx := input_pCtx; szLabel := input_szLabel; szString := input_szString)
+  document\binary\qcbor\QCBOREncode_AddSZStringToMap(input_pCtx input_szLabel input_szString)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -891,10 +891,10 @@
 
 - [`document\binary\QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L10945)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L10945):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSZStringToMapN(pCtx := input_pCtx; nLabel := input_nLabel; szString := input_szString)
+  document\binary\qcbor\QCBOREncode_AddSZStringToMapN(input_pCtx input_nLabel input_szString)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -905,10 +905,10 @@
 
 - [`document\binary\QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11771)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11771):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSZStringToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; szString := input_szString)
+  document\binary\qcbor\QCBOREncode_AddSZStringToMapSZ(input_pCtx input_szLabel input_szString)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -921,10 +921,10 @@
 
   Вместо этого используйте QCBOREncode_AddSimpleToMapSZ.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11541):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSimpleToMap(pCtx := input_pCtx; szLabel := input_szLabel; uSimple := input_uSimple)
+  document\binary\qcbor\QCBOREncode_AddSimpleToMap(input_pCtx input_szLabel input_uSimple)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -935,10 +935,10 @@
 
 - [`document\binary\QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12058)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12058):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSimpleToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uSimple := input_uSimple)
+  document\binary\qcbor\QCBOREncode_AddSimpleToMapN(input_pCtx input_nLabel input_uSimple)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -949,10 +949,10 @@
 
 - [`document\binary\QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11548)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11548):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSimpleToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uSimple := input_uSimple)
+  document\binary\qcbor\QCBOREncode_AddSimpleToMapSZ(input_pCtx input_szLabel input_uSimple)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -963,10 +963,10 @@
 
 - [`document\binary\QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10973)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10973):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64TextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddTB64TextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -977,10 +977,10 @@
 
 - [`document\binary\QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11651)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11651):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -991,10 +991,10 @@
 
 - [`document\binary\QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10981)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10981):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1005,10 +1005,10 @@
 
 - [`document\binary\QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11659)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11659):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1019,10 +1019,10 @@
 
 - [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11096)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11096):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1033,10 +1033,10 @@
 
 - [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11808)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11808):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1047,10 +1047,10 @@
 
 - [`document\binary\QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11158)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L11158):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddTBigFloatToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1061,10 +1061,10 @@
 
 - [`document\binary\QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11272)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11272):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1075,10 +1075,10 @@
 
 - [`document\binary\QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L11017)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L11017):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(input_pCtx input_nLabel input_uTagRequirement input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1089,10 +1089,10 @@
 
 - [`document\binary\QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11695)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11695):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1103,10 +1103,10 @@
 
 - [`document\binary\QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11111)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11111):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateEpochToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; nDate := input_nDate)
+  document\binary\qcbor\QCBOREncode_AddTDateEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1117,10 +1117,10 @@
 
 - [`document\binary\QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11478)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11478):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; nDate := input_nDate)
+  document\binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1131,10 +1131,10 @@
 
 - [`document\binary\QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11173)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11173):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateStringToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddTDateStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1145,10 +1145,10 @@
 
 - [`document\binary\QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11628)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11628):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1159,10 +1159,10 @@
 
 - [`document\binary\QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11125)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L11125):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; nDays := input_nDays)
+  document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDays)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1173,10 +1173,10 @@
 
 - [`document\binary\QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11492)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11492):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; nDays := input_nDays)
+  document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDays)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1187,10 +1187,10 @@
 
 - [`document\binary\QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11181)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L11181):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysStringToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddTDaysStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1201,10 +1201,10 @@
 
 - [`document\binary\QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11636)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11636):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1215,10 +1215,10 @@
 
 - [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11078)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11078):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1229,10 +1229,10 @@
 
 - [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11790)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11790):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1243,10 +1243,10 @@
 
 - [`document\binary\QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L11142)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L11142):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1257,10 +1257,10 @@
 
 - [`document\binary\QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11256)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11256):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1271,10 +1271,10 @@
 
 - [`document\binary\QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L11031)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L11031):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; MIMEData := input_MIMEData)
+  document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(input_pCtx input_nLabel input_uTagRequirement input_MIMEData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1285,10 +1285,10 @@
 
 - [`document\binary\QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11709)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11709):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; MIMEData := input_MIMEData)
+  document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MIMEData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1299,10 +1299,10 @@
 
 - [`document\binary\QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10995)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L10995):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1313,10 +1313,10 @@
 
 - [`document\binary\QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11673)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11673):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1327,10 +1327,10 @@
 
 - [`document\binary\QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11003)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L11003):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1341,10 +1341,10 @@
 
 - [`document\binary\QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11681)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11681):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1355,10 +1355,10 @@
 
 - [`document\binary\QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L11045)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L11045):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTRegexToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; Regex := input_Regex)
+  document\binary\qcbor\QCBOREncode_AddTRegexToMapN(input_pCtx input_nLabel input_uTagRequirement input_Regex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1369,10 +1369,10 @@
 
 - [`document\binary\QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11723)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11723):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTRegexToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; Regex := input_Regex)
+  document\binary\qcbor\QCBOREncode_AddTRegexToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Regex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1383,10 +1383,10 @@
 
 - [`document\binary\QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L11059)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L11059):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTURIToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uTagRequirement := input_uTagRequirement; URI := input_URI)
+  document\binary\qcbor\QCBOREncode_AddTURIToMapN(input_pCtx input_nLabel input_uTagRequirement input_URI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1397,10 +1397,10 @@
 
 - [`document\binary\QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11737)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11737):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTURIToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uTagRequirement := input_uTagRequirement; URI := input_URI)
+  document\binary\qcbor\QCBOREncode_AddTURIToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_URI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1413,10 +1413,10 @@
 
   Вместо этого используйте QCBOREncode_AddTextToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11409):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTextToMap(pCtx := input_pCtx; szLabel := input_szLabel; Text := input_Text)
+  document\binary\qcbor\QCBOREncode_AddTextToMap(input_pCtx input_szLabel input_Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1427,10 +1427,10 @@
 
 - [`document\binary\QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10775)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L10775):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTextToMapN(pCtx := input_pCtx; nLabel := input_nLabel; Text := input_Text)
+  document\binary\qcbor\QCBOREncode_AddTextToMapN(input_pCtx input_nLabel input_Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1441,10 +1441,10 @@
 
 - [`document\binary\QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11416)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11416):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTextToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; Text := input_Text)
+  document\binary\qcbor\QCBOREncode_AddTextToMapSZ(input_pCtx input_szLabel input_Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1457,10 +1457,10 @@
 
   Вместо этого используйте QCBOREncode_AddUInt64ToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11443):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUInt64ToMap(pCtx := input_pCtx; szLabel := input_szLabel; uNum := input_uNum)
+  document\binary\qcbor\QCBOREncode_AddUInt64ToMap(input_pCtx input_szLabel input_uNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1471,10 +1471,10 @@
 
 - [`document\binary\QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10958)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L10958):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUInt64ToMapN(pCtx := input_pCtx; nLabel := input_nLabel; uNum := input_uNum)
+  document\binary\qcbor\QCBOREncode_AddUInt64ToMapN(input_pCtx input_nLabel input_uNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1485,10 +1485,10 @@
 
 - [`document\binary\QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11450)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11450):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; uNum := input_uNum)
+  document\binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(input_pCtx input_szLabel input_uNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1501,10 +1501,10 @@
 
   Вместо этого используйте QCBOREncode_AddTURIToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11429):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddURIToMap(pCtx := input_pCtx; szLabel := input_szLabel; URI := input_URI)
+  document\binary\qcbor\QCBOREncode_AddURIToMap(input_pCtx input_szLabel input_URI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1517,10 +1517,10 @@
 
   Вместо этого используйте QCBOREncode_AddTURIToMapN().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L10788):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddURIToMapN(pCtx := input_pCtx; nLabel := input_nLabel; URI := input_URI)
+  document\binary\qcbor\QCBOREncode_AddURIToMapN(input_pCtx input_nLabel input_URI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1533,10 +1533,10 @@
 
   Вместо этого используйте QCBOREncode_AddUndefToMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11844):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUndefToMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_AddUndefToMap(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1547,10 +1547,10 @@
 
 - [`document\binary\QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L10598)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L10598):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUndefToMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_AddUndefToMapN(input_pCtx input_nLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1561,10 +1561,10 @@
 
 - [`document\binary\QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11850)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11850):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUndefToMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_AddUndefToMapSZ(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1577,10 +1577,10 @@
 
   Вместо этого используйте QCBOREncode_BstrWrapInMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11857):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_BstrWrapInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_BstrWrapInMap(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1591,10 +1591,10 @@
 
 - [`document\binary\QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10604)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10604):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_BstrWrapInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_BstrWrapInMapN(input_pCtx input_nLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1605,10 +1605,10 @@
 
 - [`document\binary\QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11863)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11863):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_BstrWrapInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_BstrWrapInMapSZ(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1621,10 +1621,10 @@
 
   Закройте открытый array.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L13330):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseArray(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1637,10 +1637,10 @@
 
   Закройте открытый array неопределенной длины.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13337):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1651,10 +1651,10 @@
 
 - [`document\binary\QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L12606)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L12606):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseBstrWrap(pCtx := input_pCtx; pWrappedCBOR := input_pWrappedCBOR)
+  document\binary\qcbor\QCBOREncode_CloseBstrWrap(input_pCtx input_pWrappedCBOR)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1667,10 +1667,10 @@
 
   Закройте обертку bstr.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L10570):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseBstrWrap2(pCtx := input_pCtx; bIncludeCBORHead := input_bIncludeCBORHead; pWrappedCBOR := input_pWrappedCBOR)
+  document\binary\qcbor\QCBOREncode_CloseBstrWrap2(input_pCtx input_bIncludeCBORHead input_pWrappedCBOR)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1683,10 +1683,10 @@
 
   Закройте string byte, записанную непосредственно в закодированный вывод.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L12636):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseBytes(pCtx := input_pCtx; uAmount := input_uAmount)
+  document\binary\qcbor\QCBOREncode_CloseBytes(input_pCtx input_uAmount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1699,10 +1699,10 @@
 
   Закройте открытую карту.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L13346):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseMap(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1715,10 +1715,10 @@
 
   Закройте открытую карту неопределенной длины.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13353):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1731,10 +1731,10 @@
 
   Указывает, что следующие добавленные элементы находятся в array.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L13360):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArray(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1747,10 +1747,10 @@
 
   Вместо этого используйте QCBOREncode_OpenArrayInMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11870):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenArrayInMap(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1761,10 +1761,10 @@
 
 - [`document\binary\QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L10610)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L10610):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_OpenArrayInMapN(input_pCtx input_nLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1775,10 +1775,10 @@
 
 - [`document\binary\QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11876)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11876):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenArrayInMapSZ(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1791,10 +1791,10 @@
 
   Указывает, что следующие добавленные элементы находятся в array неопределенной длины.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13368):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1807,10 +1807,10 @@
 
   Вместо этого используйте QCBOREncode_OpenArrayIndefiniteLengthInMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11883):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1821,10 +1821,10 @@
 
 - [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10616)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10616):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(input_pCtx input_nLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1835,10 +1835,10 @@
 
 - [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11889)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11889):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1851,10 +1851,10 @@
 
   Настройте запись значения байтовой string непосредственно в закодированный вывод.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12568):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenBytes(pCtx := input_pCtx; pPlace := input_pPlace)
+  document\binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1865,10 +1865,10 @@
 
 - [`document\binary\QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L11239)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L11239):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenBytesInMapN(pCtx := input_pCtx; nLabel := input_nLabel; pPlace := input_pPlace)
+  document\binary\qcbor\QCBOREncode_OpenBytesInMapN(input_pCtx input_nLabel input_pPlace)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1879,10 +1879,10 @@
 
 - [`document\binary\QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11463)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11463):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenBytesInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel; pPlace := input_pPlace)
+  document\binary\qcbor\QCBOREncode_OpenBytesInMapSZ(input_pCtx input_szLabel input_pPlace)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1895,10 +1895,10 @@
 
   Указывает, что следующие добавленные элементы находятся на карте.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L13379):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMap(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1911,10 +1911,10 @@
 
   Вместо этого используйте QCBOREncode_OpenMapInMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11896):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenMapInMap(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1925,10 +1925,10 @@
 
 - [`document\binary\QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10622)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L10622):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_OpenMapInMapN(input_pCtx input_nLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1939,10 +1939,10 @@
 
 - [`document\binary\QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11902)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11902):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenMapInMapSZ(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1955,10 +1955,10 @@
 
   Указывает, что следующие добавленные элементы находятся на карте неопределенной длины.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13387):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1971,10 +1971,10 @@
 
   Вместо этого используйте QCBOREncode_OpenMapIndefiniteLengthInMapSZ().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11909):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1985,10 +1985,10 @@
 
 - [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10628)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L10628):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(pCtx := input_pCtx; nLabel := input_nLabel)
+  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(input_pCtx input_nLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1999,10 +1999,10 @@
 
 - [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11915)
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11915):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(pCtx := input_pCtx; szLabel := input_szLabel)
+  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2015,10 +2015,10 @@
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12186):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_CloseMapOrArray(pCtx := input_pCtx; uMajorType := input_uMajorType)
+  document\binary\qcbor\QCBOREncode_Private_CloseMapOrArray(input_pCtx input_uMajorType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2031,10 +2031,10 @@
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12193):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(pCtx := input_pCtx; uMajorType := input_uMajorType)
+  document\binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2047,10 +2047,10 @@
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L12200):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_OpenMapOrArray(pCtx := input_pCtx; uMajorType := input_uMajorType)
+  document\binary\qcbor\QCBOREncode_Private_OpenMapOrArray(input_pCtx input_uMajorType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2063,10 +2063,10 @@
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L12207):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(pCtx := input_pCtx; uMajorType := input_uMajorType)
+  document\binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2079,10 +2079,10 @@
 
   Закрывает контейнер CBOR (array or map), предоставленный `containerEncoder`, и обновляет stream CBOR, предоставленный `encoder.`. Оба parameter должны быть такими же, как были переданы в cbor_encoder_create_array() или cbor_encoder_create_map().
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15084):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_close_container(parentEncoder := input_parentEncoder; containerEncoder := input_containerEncoder)
+  document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2093,10 +2093,10 @@
 
 - [`document\binary\cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15090)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15090):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_close_container_checked(parentEncoder := input_parentEncoder; containerEncoder := input_containerEncoder)
+  document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2109,10 +2109,10 @@
 
   Записывает array на серверную часть.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1401):**
 
   ```lm2
-  document\binary\cmp\cmp_write_array(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_array(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2123,10 +2123,10 @@
 
 - [`document\binary\cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1359)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1359):**
 
   ```lm2
-  document\binary\cmp\cmp_write_array16(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_array16(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2137,10 +2137,10 @@
 
 - [`document\binary\cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1407)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1407):**
 
   ```lm2
-  document\binary\cmp\cmp_write_array32(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_array32(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2163,10 +2163,10 @@
 
   Вместо этого используйте QCBOREncode_AddTBigFloat().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L10888):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloat(pCtx := input_pCtx; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddBigFloat(input_pCtx input_nMantissa input_nBase2Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2179,10 +2179,10 @@
 
   Вместо этого используйте QCBOREncode_AddTBigFloatBigNum().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L10531):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatBigNum(pCtx := input_pCtx; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddBigFloatBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2195,10 +2195,10 @@
 
   Добавьте стандартное boolean значение.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L10544):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBool(pCtx := input_pCtx; b := input_b)
+  document\binary\qcbor\QCBOREncode_AddBool(input_pCtx input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2211,10 +2211,10 @@
 
   Вместо этого используйте QCBOREncode_AddTDecimalFraction().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L10875):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFraction(pCtx := input_pCtx; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddDecimalFraction(input_pCtx input_nMantissa input_nBase10Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2227,10 +2227,10 @@
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionBigNum().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L10516):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(pCtx := input_pCtx; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2243,10 +2243,10 @@
 
   Добавьте число с плавающей запятой точностью double к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12512):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDouble(pCtx := input_pCtx; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDouble(input_pCtx input_dNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2259,10 +2259,10 @@
 
   Добавьте число с плавающей запятой точностью double без предпочтительной кодировки.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12521):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferred(pCtx := input_pCtx; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferred(input_pCtx input_dNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2275,10 +2275,10 @@
 
   Добавьте число single precision с плавающей запятой к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12536):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloat(pCtx := input_pCtx; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloat(input_pCtx input_fNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2291,10 +2291,10 @@
 
   Добавьте число с плавающей запятой single precision без предпочтительной кодировки.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12545):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatNoPreferred(pCtx := input_pCtx; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_AddFloatNoPreferred(input_pCtx input_fNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2307,10 +2307,10 @@
 
   Добавьте битовое integer 64 со знаком в закодированный вывод.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L10655):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddInt64(pCtx := input_pCtx; nNum := input_nNum)
+  document\binary\qcbor\QCBOREncode_AddInt64(input_pCtx input_nNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2323,10 +2323,10 @@
 
   Вместо этого используйте QCBOREncode_AddTNegativeBignum().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L10386):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNegativeBignum(pCtx := input_pCtx; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddNegativeBignum(input_pCtx input_BigNumber)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2339,10 +2339,10 @@
 
   Вместо этого используйте QCBOREncode_AddTPositiveBignum().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L10393):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddPositiveBignum(pCtx := input_pCtx; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddPositiveBignum(input_pCtx input_BigNumber)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2355,10 +2355,10 @@
 
   Добавьте большое число с плавающей запятой к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12453):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloat(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement input_nMantissa input_nBase2Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2371,10 +2371,10 @@
 
   Добавьте в закодированный вывод большое число с плавающей запятой и большой мантиссой.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L12370):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase2Exponent := input_nBase2Exponent)
+  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2387,10 +2387,10 @@
 
   Добавьте десятичную дробь к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12432):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFraction(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; nMantissa := input_nMantissa; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequirement input_nMantissa input_nBase10Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2403,10 +2403,10 @@
 
   Добавьте десятичную дробь с большой мантиссой к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L12350):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; Mantissa := input_Mantissa; bIsNegative := input_bIsNegative; nBase10Exponent := input_nBase10Exponent)
+  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2419,10 +2419,10 @@
 
   Добавьте отрицательное большое число к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L12259):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTNegativeBignum(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequirement input_BigNumber)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2435,10 +2435,10 @@
 
   Добавьте положительное большое число к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L12267):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTPositiveBignum(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; BigNumber := input_BigNumber)
+  document\binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequirement input_BigNumber)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2451,10 +2451,10 @@
 
   Добавьте unsigned 64-битное integer к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L12136):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUInt64(pCtx := input_pCtx; uNum := input_uNum)
+  document\binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2467,10 +2467,10 @@
 
   Полуприватная function для добавления double с предпочтительной кодировкой. См. qcbor_encode.c.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L12032):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(pMe := input_pMe; dNum := input_dNum)
+  document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2483,10 +2483,10 @@
 
   Полуприватная function для добавления float с предпочтительной кодировкой. См. qcbor_encode.c.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L12045):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(pMe := input_pMe; fNum := input_fNum)
+  document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2499,10 +2499,10 @@
 
   Добавьте `double` к `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13010):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendDouble(pUOutBuf := input_pUOutBuf; d := input_d)
+  document\binary\qcbor\UsefulOutBuf_AppendDouble(input_pUOutBuf input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2515,10 +2515,10 @@
 
   Добавьте `float` к `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13039):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendFloat(pUOutBuf := input_pUOutBuf; f := input_f)
+  document\binary\qcbor\UsefulOutBuf_AppendFloat(input_pUOutBuf input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2531,10 +2531,10 @@
 
   Добавьте integer к `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L12893):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendUint16(pUOutBuf := input_pUOutBuf; uInteger16 := input_uInteger16)
+  document\binary\qcbor\UsefulOutBuf_AppendUint16(input_pUOutBuf input_uInteger16)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2547,10 +2547,10 @@
 
   Добавьте integer к `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L12923):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendUint32(pUOutBuf := input_pUOutBuf; uInteger32 := input_uInteger32)
+  document\binary\qcbor\UsefulOutBuf_AppendUint32(input_pUOutBuf input_uInteger32)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2563,10 +2563,10 @@
 
   Добавьте integer к `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L12953):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendUint64(pUOutBuf := input_pUOutBuf; uInteger64 := input_uInteger64)
+  document\binary\qcbor\UsefulOutBuf_AppendUint64(input_pUOutBuf input_uInteger64)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2579,10 +2579,10 @@
 
   Вставьте `double` в `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13026):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertDouble(pUOutBuf := input_pUOutBuf; d := input_d; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertDouble(input_pUOutBuf input_d input_uPos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2595,10 +2595,10 @@
 
   Вставьте `float` в `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13055):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertFloat(pUOutBuf := input_pUOutBuf; f := input_f; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertFloat(input_pUOutBuf input_f input_uPos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2611,10 +2611,10 @@
 
   Вставьте битовое integer 16 в `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L12909):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertUint16(pUOutBuf := input_pUOutBuf; uInteger16 := input_uInteger16; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertUint16(input_pUOutBuf input_uInteger16 input_uPos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2627,10 +2627,10 @@
 
   Вставьте битовое integer 32 в `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L12939):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertUint32(pUOutBuf := input_pUOutBuf; uInteger32 := input_uInteger32; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertUint32(input_pUOutBuf input_uInteger32 input_uPos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2643,10 +2643,10 @@
 
   Вставьте битовое integer 64 в `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L12969):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertUint64(pUOutBuf := input_pUOutBuf; uInteger64 := input_uInteger64; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertUint64(input_pUOutBuf input_uInteger64 input_uPos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2657,10 +2657,10 @@
 
 - [`document\binary\cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15056)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15056):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_boolean(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2671,10 +2671,10 @@
 
 - [`document\binary\cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15214)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15214):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_double(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_double(input_encoder input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2685,10 +2685,10 @@
 
 - [`document\binary\cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15226)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15226):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_float(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_float(input_encoder input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2699,10 +2699,10 @@
 
 - [`document\binary\cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15232)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15232):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_float_as_half_float(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2715,10 +2715,10 @@
 
   Добавляет значение с плавающей запятой type `fpType`, на которое указывает значение \a, к stream CBOR, предоставленному `encoder.`. Значение `fpType` должно быть одним из CborHalfFloatType, CborFloatType или CborDoubleType, в противном случае поведение этой function не определено.
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15044):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_floating_point(encoder := input_encoder; fpType := input_fpType; value := input_value)
+  document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2729,10 +2729,10 @@
 
 - [`document\binary\cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15163)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15163):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_half_float(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2745,10 +2745,10 @@
 
   Добавляет подписанное битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15069):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_int(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2761,10 +2761,10 @@
 
   Добавляет отрицательное integer 64, абсолютное значение которого равно \a absolute_value, к stream CBOR, предоставленному `encoder.`.
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15177):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_negative_int(encoder := input_encoder; absolute_value := input_absolute_value)
+  document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2777,10 +2777,10 @@
 
   Добавляет unsigned битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15189):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_uint(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2793,10 +2793,10 @@
 
   Записывает boolean значение в серверную часть
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L908):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bool(ctx := input_ctx; b := input_b)
+  document\binary\cmp\cmp_write_bool(input_ctx input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2809,10 +2809,10 @@
 
   Записывает значение с плавающей запятой (одинарной точности или точности double) на серверную часть.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L1566):**
 
   ```lm2
-  document\binary\cmp\cmp_write_decimal(ctx := input_ctx; d := input_d)
+  document\binary\cmp\cmp_write_decimal(input_ctx input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2823,10 +2823,10 @@
 
 - [`document\binary\cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L1572)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L1572):**
 
   ```lm2
-  document\binary\cmp\cmp_write_double(ctx := input_ctx; d := input_d)
+  document\binary\cmp\cmp_write_double(input_ctx input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2848,10 +2848,10 @@
 
   Вместо этого используйте QCBOREncode_AddTB64Text().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L10368):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64Text(pCtx := input_pCtx; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddB64Text(input_pCtx input_B64Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2864,10 +2864,10 @@
 
   Вместо этого используйте QCBOREncode_AddTB64URLText().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L10375):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64URLText(pCtx := input_pCtx; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddB64URLText(input_pCtx input_B64Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2880,10 +2880,10 @@
 
   Вместо этого используйте QCBOREncode_AddTBinaryUUID().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L10404):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBinaryUUID(pCtx := input_pCtx; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBinaryUUID(input_pCtx input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2896,10 +2896,10 @@
 
   Добавьте string byte в закодированный вывод.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L10413):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytes(pCtx := input_pCtx; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytes(input_pCtx input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2912,10 +2912,10 @@
 
   Полуприватный method, позволяющий добавить только type и длину байтовой string.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L10428):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesLenOnly(pCtx := input_pCtx; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddBytesLenOnly(input_pCtx input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2928,10 +2928,10 @@
 
   Вместо этого используйте QCBOREncode_AddTDateEpoch().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L10582):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateEpoch(pCtx := input_pCtx; nDate := input_nDate)
+  document\binary\qcbor\QCBOREncode_AddDateEpoch(input_pCtx input_nDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2944,10 +2944,10 @@
 
   Вместо этого используйте QCBOREncode_AddTDateString().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11820):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateString(pCtx := input_pCtx; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddDateString(input_pCtx input_szDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2960,10 +2960,10 @@
 
   Вместо этого используйте QCBOREncode_AddTMIMEData().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L10455):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddMIMEData(pCtx := input_pCtx; MIMEData := input_MIMEData)
+  document\binary\qcbor\QCBOREncode_AddMIMEData(input_pCtx input_MIMEData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2976,10 +2976,10 @@
 
   Добавьте NULL к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L13283):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNULL(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_AddNULL(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2992,10 +2992,10 @@
 
   Добавьте текстовую string UTF-8  к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11926):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSZString(pCtx := input_pCtx; szString := input_szString)
+  document\binary\qcbor\QCBOREncode_AddSZString(input_pCtx input_szString)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3008,10 +3008,10 @@
 
   Добавьте простое значение.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L12123):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSimple(pCtx := input_pCtx; uNum := input_uNum)
+  document\binary\qcbor\QCBOREncode_AddSimple(input_pCtx input_uNum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3024,10 +3024,10 @@
 
   Добавьте текст в кодировке Base64 в закодированный вывод.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L12236):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64Text(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement input_B64Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3040,10 +3040,10 @@
 
   Добавьте данные в кодировке base64url в закодированный вывод.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L12246):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64URLText(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; B64Text := input_B64Text)
+  document\binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequirement input_B64Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3056,10 +3056,10 @@
 
   Добавьте двоичный код UUID к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L12282):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBinaryUUID(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequirement input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3072,10 +3072,10 @@
 
   Добавьте дату на основе эпохи.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12394):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateEpoch(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; nDate := input_nDate)
+  document\binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement input_nDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3088,10 +3088,10 @@
 
   Добавьте string RFC 3339 date.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L12473):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateString(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequirement input_szDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3104,10 +3104,10 @@
 
   Добавьте дату отсчета дней на основе эпохи.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L12411):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysEpoch(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; nDays := input_nDays)
+  document\binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement input_nDays)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3120,10 +3120,10 @@
 
   Добавьте string только с датой.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L12487):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysString(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; szDate := input_szDate)
+  document\binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequirement input_szDate)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3136,10 +3136,10 @@
 
   MIME закодированные данные на закодированный вывод.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L12297):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTMIMEData(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; MIMEData := input_MIMEData)
+  document\binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement input_MIMEData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3152,10 +3152,10 @@
 
   Добавьте текст URI к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L12328):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTURI(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; URI := input_URI)
+  document\binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input_URI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3168,10 +3168,10 @@
 
   Добавьте номер тега.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L12154):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTag(pCtx := input_pCtx; uTag := input_uTag)
+  document\binary\qcbor\QCBOREncode_AddTag(input_pCtx input_uTag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3184,10 +3184,10 @@
 
   Добавьте текстовую string UTF-8  к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L10489):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddText(pCtx := input_pCtx; Text := input_Text)
+  document\binary\qcbor\QCBOREncode_AddText(input_pCtx input_Text)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3200,10 +3200,10 @@
 
   Вместо этого используйте QCBOREncode_AddTURI().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L10500):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddURI(pCtx := input_pCtx; URI := input_URI)
+  document\binary\qcbor\QCBOREncode_AddURI(input_pCtx input_URI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3216,10 +3216,10 @@
 
   Укажите начало закодированного CBOR, которое нужно обернуть в bstr.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13311):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_BstrWrap(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_BstrWrap(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3232,10 +3232,10 @@
 
   Отменить перенос string byte.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13320):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CancelBstrWrap(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3252,10 +3252,10 @@
 
   Как описано в QCBOREncode_Init(), `Storage.ptr` , для расчета выходного размера можно указать `NULL`. Это возвращает 1, если это правда, и 0, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L13250):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_IsBufferNULL(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_IsBufferNULL(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3270,10 +3270,10 @@
 
   **Результат:** pointer и длина подстроки.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L12072):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_SubString(pCtx := input_pCtx; uStart := input_uStart)
+  document\binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3286,10 +3286,10 @@
 
   Добавить byte к `UsefulOutBuf`
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L12982):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendByte(pUOutBuf := input_pUOutBuf; byte := input_byte)
+  document\binary\qcbor\UsefulOutBuf_AppendByte(input_pUOutBuf input_byte)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3302,10 +3302,10 @@
 
   Добавьте string, завершающуюся NULL, к `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L12816):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendString(pUOutBuf := input_pUOutBuf; szString := input_szString)
+  document\binary\qcbor\UsefulOutBuf_AppendString(input_pUOutBuf input_szString)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3318,10 +3318,10 @@
 
   Вставьте byte в `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L12997):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertByte(pUOutBuf := input_pUOutBuf; byte := input_byte; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertByte(input_pUOutBuf input_byte input_uPos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3334,10 +3334,10 @@
 
   Вставьте string, завершающуюся NULL, в UsefulOutBuf.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L12830):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertString(pUOutBuf := input_pUOutBuf; szString := input_szString; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertString(input_pUOutBuf input_szString input_uPos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3352,10 +3352,10 @@
 
   **Результат:** длина закодированной string
 
-  **Форма вызова:**
+  **Форма вызова [`apr_base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L589):**
 
   ```lm2
-  document\binary\apr_util\base64_encode_binary(coded_dst := input_coded_dst; plain_src := input_plain_src; len_plain_src := input_len_plain_src)
+  document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src input_len_plain_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3370,10 +3370,10 @@
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` равен NULL, или APR_ENOSPC, если `dest` равен NULL и исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для декодирования, или APR_EINCOMPLETE, если исходная длина (на основе `slen` или APR_ENCODE_STRING) недействительна. для кодировки base16 или APR_BADCH, если присутствует символ, отличный от base16, и APR_ENCODE_RELAXED не указан.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L65):**
 
   ```lm2
-  document\binary\apr\decode_base16_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\decode_base16_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3388,10 +3388,10 @@
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` равен NULL, или APR_ENOSPC, если `dest` равен NULL и исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для декодирования, или APR_EINCOMPLETE, если исходная длина (на основе `slen` или APR_ENCODE_STRING) недействительна. для кодировки base32 или APR_BADCH, если присутствует символ, отличный от base32, и APR_ENCODE_RELAXED не указан.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L85):**
 
   ```lm2
-  document\binary\apr\decode_base32_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\decode_base32_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3406,10 +3406,10 @@
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` равен NULL, или APR_ENOSPC, если `dest` равен NULL и исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для декодирования, или APR_EINCOMPLETE, если исходная длина (на основе `slen` или APR_ENCODE_STRING) недействительна. для кодировки base64 или APR_BADCH, если присутствует символ, отличный от base64, и APR_ENCODE_RELAXED не указан.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L105):**
 
   ```lm2
-  document\binary\apr\decode_base64_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\decode_base64_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3424,10 +3424,10 @@
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` отрицательный, или APR_NOTFOUND, если `dest` не NULL, а `src` равен NULL, или APR_ENOSPC, если `dest` — это NULL, а длина источника (на основе `slen` или APR_ENCODE_STRING) слишком велика для кодирования.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L441):**
 
   ```lm2
-  document\binary\apr\encode_base16_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\encode_base16_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3442,10 +3442,10 @@
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` отрицательный, или APR_NOTFOUND, если `dest` не NULL, а `src` равен NULL, или APR_ENOSPC, если `dest` — это NULL, а длина источника (на основе `slen` или APR_ENCODE_STRING) слишком велика для кодирования.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L457):**
 
   ```lm2
-  document\binary\apr\encode_base32_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\encode_base32_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3460,10 +3460,10 @@
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` отрицательный, или APR_NOTFOUND, если `dest` не NULL, а `src` равен NULL, или APR_ENOSPC, если `dest` — это NULL, а длина источника (на основе `slen` или APR_ENCODE_STRING) слишком велика для кодирования.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L474):**
 
   ```lm2
-  document\binary\apr\encode_base64_binary(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\encode_base64_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3478,10 +3478,10 @@
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или декодирование невозможно (см. ошибки apr_decode_base16_binary).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L221):**
 
   ```lm2
-  document\binary\apr\pdecode_base16_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pdecode_base16_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3496,10 +3496,10 @@
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или декодирование невозможно (см. ошибки apr_decode_base32_binary).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L235):**
 
   ```lm2
-  document\binary\apr\pdecode_base32_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pdecode_base32_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3514,10 +3514,10 @@
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или декодирование невозможно (см. ошибки apr_decode_base64_binary).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L249):**
 
   ```lm2
-  document\binary\apr\pdecode_base64_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pdecode_base64_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3532,10 +3532,10 @@
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или кодирование невозможно (см. ошибки apr_encode_base16_binary).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L271):**
 
   ```lm2
-  document\binary\apr\pencode_base16_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pencode_base16_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3550,10 +3550,10 @@
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или кодирование невозможно (см. ошибки apr_encode_base32_binary).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L284):**
 
   ```lm2
-  document\binary\apr\pencode_base32_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pencode_base32_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3568,10 +3568,10 @@
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или кодирование невозможно (см. ошибки apr_encode_base64_binary).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L298):**
 
   ```lm2
-  document\binary\apr\pencode_base64_binary(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pencode_base64_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3584,10 +3584,10 @@
 
   Добавляет string byte `string` длиной `length` к stream CBOR, предоставленному `encoder.` CBOR . string byte представляют собой произвольные необработанные данные.
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15151):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_byte_string(encoder := input_encoder; string := input_string; length := input_length)
+  document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3598,10 +3598,10 @@
 
 - [`document\binary\cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L15351)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L15351):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_null(encoder := input_encoder)
+  document\binary\tinycbor\cbor_encode_null(input_encoder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3614,10 +3614,10 @@
 
   Добавляет значение CBOR Simple Type `value` к stream CBOR, предоставленному кодировщиком.
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15202):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_simple_value(encoder := input_encoder; value := input_value)
+  document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3630,10 +3630,10 @@
 
   Добавляет тег CBOR `tag` к stream CBOR, предоставленному `encoder.`.
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15027):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_tag(encoder := input_encoder; tag := input_tag)
+  document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3646,10 +3646,10 @@
 
   Добавляет текстовую string `string` длины `length` к stream CBOR, предоставленному `encoder.` CBOR , требуется, чтобы `string` был действительным UTF-8, , но TinyCBOR не выполняет проверку правильности.
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15118):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_text_string(encoder := input_encoder; string := input_string; length := input_length)
+  document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3660,10 +3660,10 @@
 
 - [`document\binary\cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15102)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15102):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_text_stringz(encoder := input_encoder; string := input_string)
+  document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3674,10 +3674,10 @@
 
 - [`document\binary\cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L15356)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L15356):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_undefined(encoder := input_encoder)
+  document\binary\tinycbor\cbor_encode_undefined(input_encoder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3688,10 +3688,10 @@
 
 - [`document\binary\cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L14443)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L14443):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder := input_encoder)
+  document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3702,10 +3702,10 @@
 
 - [`document\binary\cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L15404)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L15404):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_finish_string_iteration(value := input_value)
+  document\binary\tinycbor\cbor_value_finish_string_iteration(input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3718,10 +3718,10 @@
 
   Записывает двоичные данные на серверную часть
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L1315):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_bin(input_ctx input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3732,10 +3732,10 @@
 
 - [`document\binary\cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L1300)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L1300):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin16(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3746,10 +3746,10 @@
 
 - [`document\binary\cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1365)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1365):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin16_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3760,10 +3760,10 @@
 
 - [`document\binary\cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L1322)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L1322):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin32(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3774,10 +3774,10 @@
 
 - [`document\binary\cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1413)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1413):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin32_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3788,10 +3788,10 @@
 
 - [`document\binary\cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L1336)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L1336):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin8(ctx := input_ctx; data := input_data; size := input_size)
+  document\binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3802,10 +3802,10 @@
 
 - [`document\binary\cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L1529)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L1529):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin8_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3818,10 +3818,10 @@
 
   Записывает маркер двоичных данных на серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1421):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin_marker(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_bin_marker(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3834,10 +3834,10 @@
 
   Записывает расширенный type в бэкэнд
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1127):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  document\binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3848,10 +3848,10 @@
 
 - [`document\binary\cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1087)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1087):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext16(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  document\binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3862,10 +3862,10 @@
 
 - [`document\binary\cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1071)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1071):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext16_marker(ctx := input_ctx; type := input_type; size := input_size)
+  document\binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3876,10 +3876,10 @@
 
 - [`document\binary\cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1135)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1135):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext32(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  document\binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3890,10 +3890,10 @@
 
 - [`document\binary\cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1101)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1101):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext32_marker(ctx := input_ctx; type := input_type; size := input_size)
+  document\binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3904,10 +3904,10 @@
 
 - [`document\binary\cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1165)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1165):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext8(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+  document\binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3918,10 +3918,10 @@
 
 - [`document\binary\cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1149)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1149):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext8_marker(ctx := input_ctx; type := input_type; size := input_size)
+  document\binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3934,10 +3934,10 @@
 
   Записывает маркер расширенного type в серверную часть. Это полезно, если вы хотите записывать данные type порциями, а не по одному.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1110):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext_marker(ctx := input_ctx; type := input_type; size := input_size)
+  document\binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3948,10 +3948,10 @@
 
 - [`document\binary\cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1029)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1029):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext1(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3962,10 +3962,10 @@
 
 - [`document\binary\cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1036)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1036):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext16(ctx := input_ctx; type := input_type; data := input_data)
+  document\binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3989,10 +3989,10 @@
 
   Добавьте несколько уже закодированных byte CBOR.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L10444):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddEncoded(pCtx := input_pCtx; Encoded := input_Encoded)
+  document\binary\qcbor\QCBOREncode_AddEncoded(input_pCtx input_Encoded)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4005,10 +4005,10 @@
 
   Вместо этого используйте QCBOREncode_AddTRegex().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L10466):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddRegex(pCtx := input_pCtx; Regex := input_Regex)
+  document\binary\qcbor\QCBOREncode_AddRegex(input_pCtx input_Regex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4021,10 +4021,10 @@
 
   Добавьте регулярное выражение, совместимое с Perl.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L12312):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTRegex(pCtx := input_pCtx; uTagRequirement := input_uTagRequirement; Regex := input_Regex)
+  document\binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement input_Regex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4037,10 +4037,10 @@
 
   Добавьте "undef" к закодированному выводу.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L13292):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUndef(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_AddUndef(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4055,10 +4055,10 @@
 
   **Результат:** pointer и длина закодированной головки или
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8156):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_EncodeHead(Buffer := input_Buffer; uMajorType := input_uMajorType; uMinLen := input_uMinLen; uNumber := input_uNumber)
+  document\binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input_uMinLen input_uNumber)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4099,10 +4099,10 @@
 
   Третий type связан с ограничениями в этой реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L12596):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Finish(pCtx := input_pCtx; pEncodedCBOR := input_pEncodedCBOR)
+  document\binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4119,10 +4119,10 @@
 
   Эта function аналогична QCBOREncode_Finish(), но возвращает только размер закодированного вывода.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L12621):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_FinishGetSize(pCtx := input_pCtx; uEncodedLen := input_uEncodedLen)
+  document\binary\qcbor\QCBOREncode_FinishGetSize(input_pCtx input_uEncodedLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4139,10 +4139,10 @@
 
   Обычно ошибки кодирования необходимо обрабатывать только в конце кодирования, когда вызывается QCBOREncode_Finish(). Это можно вызвать, чтобы получить результат ошибки до завершения, если возникнет необходимость остановить кодирование перед вызовом QCBOREncode_Finish().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L13226):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_GetErrorState(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_GetErrorState(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4155,10 +4155,10 @@
 
   Инициализируйте кодировщик.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L10356):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Init(pCtx := input_pCtx; Storage := input_Storage)
+  document\binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4171,10 +4171,10 @@
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L12221):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddBuffer(pCtx := input_pCtx; uMajorType := input_uMajorType; Bytes := input_Bytes)
+  document\binary\qcbor\QCBOREncode_Private_AddBuffer(input_pCtx input_uMajorType input_Bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4187,10 +4187,10 @@
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L12174):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddExpMantissa(pCtx := input_pCtx; uTag := input_uTag; BigNumMantissa := input_BigNumMantissa; bBigNumIsNegative := input_bBigNumIsNegative; nMantissa := input_nMantissa; nExponent := input_nExponent)
+  document\binary\qcbor\QCBOREncode_Private_AddExpMantissa(input_pCtx input_uTag input_BigNumMantissa input_bBigNumIsNegative input_nMantissa input_nExponent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4203,10 +4203,10 @@
 
   Полуприватный method для добавления простых элементов и чисел с плавающей запятой.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L12106):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddType7(pMe := input_pMe; uMinLen := input_uMinLen; uArgument := input_uArgument)
+  document\binary\qcbor\QCBOREncode_Private_AddType7(input_pMe input_uMinLen input_uArgument)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4219,10 +4219,10 @@
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12089):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(pMe := input_pMe; uMajorType := input_uMajorType; uArgument := input_uArgument; uMinLen := input_uMinLen)
+  document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorType input_uArgument input_uMinLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4239,10 +4239,10 @@
 
   Это не дает никакой информации о том, сколько было закодировано или о состоянии ошибки. Он просто возвращает точный `UsefulOutBuf`, указанный в QCBOREncode_Init().
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L13238):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_RetrieveOutputStorage(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_RetrieveOutputStorage(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4268,10 +4268,10 @@
   предупреждение: все array и карты определенной длины, открытые до первого вызова QCBOREncode_Tell(), не должны закрываться до тех пор, пока подстрока не будет получена и обработана. Аналогично, каждый array или карта определенной длины, открытый после первого вызова QCBOREncode_Tell(), должен быть закрыт до того, как будет получена подстрока.
   и обработано.  То же самое относится и к открытым байтовым string. Эти ошибки не обнаруживаются. Это происходит потому, что QCBOR возвращается и вставляет длины array и карт определенной длины, когда они закрыты. Эта вставка сделает offset неправильными.
 
-  **Форма вызова:**
+  **Форма вызова [`QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13272):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Tell(pCtx := input_pCtx)
+  document\binary\qcbor\QCBOREncode_Tell(input_pCtx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4284,10 +4284,10 @@
 
   Добавьте byte в `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L12879):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendData(pUOutBuf := input_pUOutBuf; pBytes := input_pBytes; uLen := input_uLen)
+  document\binary\qcbor\UsefulOutBuf_AppendData(input_pUOutBuf input_pBytes input_uLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4300,10 +4300,10 @@
 
   Добавьте `UsefulBuf` в `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12790):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendUsefulBuf(pUOutBuf := input_pUOutBuf; NewData := input_NewData)
+  document\binary\qcbor\UsefulOutBuf_AppendUsefulBuf(input_pUOutBuf input_NewData)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4318,10 +4318,10 @@
 
   **Результат:** 1, если выходное положение находится в начале, 0, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L13568):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AtStart(pUOutBuf := input_pUOutBuf)
+  document\binary\qcbor\UsefulOutBuf_AtStart(input_pUOutBuf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4334,10 +4334,10 @@
 
   Вставьте buffer данных в `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L12864):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertData(pUOutBuf := input_pUOutBuf; pBytes := input_pBytes; uLen := input_uLen; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_uLen input_uPos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4350,10 +4350,10 @@
 
   Вставляет byte в `UsefulOutBuf`.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12804):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(pUOutBuf := input_pUOutBuf; NewData := input_NewData; uPos := input_uPos)
+  document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData input_uPos)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4368,10 +4368,10 @@
 
   **Результат:** длина закодированной string
 
-  **Форма вызова:**
+  **Форма вызова [`apr_base64_encode`](../../docs/core_catalog/bindings/document.lm2#L573):**
 
   ```lm2
-  document\binary\apr_util\base64_encode(coded_dst := input_coded_dst; plain_src := input_plain_src; len_plain_src := input_len_plain_src)
+  document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len_plain_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4386,10 +4386,10 @@
 
   **Результат:** длина string после ее кодирования, включая завершающий \0
 
-  **Форма вызова:**
+  **Форма вызова [`apr_base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L529):**
 
   ```lm2
-  document\binary\apr_util\base64_encode_len(len := input_len)
+  document\binary\apr_util\base64_encode_len(input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4404,10 +4404,10 @@
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` равен NULL, или APR_ENOSPC, если `dest` равен NULL и исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для декодирования, или APR_EINCOMPLETE, если исходная длина (на основе `slen` или APR_ENCODE_STRING) недействительна. для кодировки base16 или APR_BADCH, если присутствует символ, отличный от base16, и APR_ENCODE_RELAXED не указан.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_decode_base16`](../../docs/core_catalog/bindings/document.lm2#L326):**
 
   ```lm2
-  document\binary\apr\decode_base16(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\decode_base16(input_dest input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4422,10 +4422,10 @@
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` равен NULL, или APR_ENOSPC, если `dest` равен NULL и исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для декодирования, или APR_EINCOMPLETE, если исходная длина (на основе `slen` или APR_ENCODE_STRING) недействительна. для кодировки base32 или APR_BADCH, если присутствует символ, отличный от base32, и APR_ENCODE_RELAXED не указан.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_decode_base32`](../../docs/core_catalog/bindings/document.lm2#L345):**
 
   ```lm2
-  document\binary\apr\decode_base32(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\decode_base32(input_dest input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4440,10 +4440,10 @@
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` равен NULL, или APR_ENOSPC, если `dest` равен NULL и исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для декодирования, или APR_EINCOMPLETE, если исходная длина (на основе `slen` или APR_ENCODE_STRING) недействительна. для кодировки base64 или APR_BADCH, если присутствует символ, отличный от base64, и APR_ENCODE_RELAXED не указан.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_decode_base64`](../../docs/core_catalog/bindings/document.lm2#L364):**
 
   ```lm2
-  document\binary\apr\decode_base64(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\decode_base64(input_dest input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4458,10 +4458,10 @@
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` не NULL, или APR_ENOSPC, если `dest` — это NULL, а исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для кодирования.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_encode_base16`](../../docs/core_catalog/bindings/document.lm2#L381):**
 
   ```lm2
-  document\binary\apr\encode_base16(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\encode_base16(input_dest input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4476,10 +4476,10 @@
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` не NULL, или APR_ENOSPC, если `dest` — это NULL, а исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для кодирования.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_encode_base32`](../../docs/core_catalog/bindings/document.lm2#L398):**
 
   ```lm2
-  document\binary\apr\encode_base32(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\encode_base32(input_dest input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4494,10 +4494,10 @@
 
   **Результат:** APR_SUCCESS или APR_EINVAL, если `slen` не APR_ENCODE_STRING и отрицательный, или APR_NOTFOUND, если `dest` не NULL и `src` не NULL, или APR_ENOSPC, если `dest` — это NULL, а исходная длина (на основе `slen` или APR_ENCODE_STRING) слишком велика для кодирования.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_encode_base64`](../../docs/core_catalog/bindings/document.lm2#L416):**
 
   ```lm2
-  document\binary\apr\encode_base64(dest := input_dest; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\encode_base64(input_dest input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4512,10 +4512,10 @@
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или декодирование невозможно (см. ошибки apr_decode_base16).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L128):**
 
   ```lm2
-  document\binary\apr\pdecode_base16(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pdecode_base16(input_p input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4530,10 +4530,10 @@
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или декодирование невозможно (см. ошибки apr_decode_base32).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L142):**
 
   ```lm2
-  document\binary\apr\pdecode_base32(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pdecode_base32(input_p input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4548,10 +4548,10 @@
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или декодирование невозможно (см. ошибки apr_decode_base64_binary).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L156):**
 
   ```lm2
-  document\binary\apr\pdecode_base64(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pdecode_base64(input_p input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4566,10 +4566,10 @@
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или кодирование невозможно (см. ошибки apr_encode_base16).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L170):**
 
   ```lm2
-  document\binary\apr\pencode_base16(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pencode_base16(input_p input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4584,10 +4584,10 @@
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или кодирование невозможно (см. ошибки apr_encode_base32).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L184):**
 
   ```lm2
-  document\binary\apr\pencode_base32(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pencode_base32(input_p input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4602,10 +4602,10 @@
 
   **Результат:** Завершающаяся string NUL, выделенная из пула в случае успеха, или NULL, если src равен NULL, выделение не удалось или кодирование невозможно (см. ошибки apr_encode_base64).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L199):**
 
   ```lm2
-  document\binary\apr\pencode_base64(p := input_p; src := input_src; slen := input_slen; flags := input_flags; len := input_len)
+  document\binary\apr\pencode_base64(input_p input_src input_slen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4618,10 +4618,10 @@
 
   Помещает данные длиной `length` из `raw` в buffer кодирования \a encoder. Эту function можно использовать, если вы сохранили данные в кодировке CBOR и хотите поместить их в текущий buffer кодирования. Помните, что вы несете ответственность за достоверность данных в `raw` и за то, чтобы достоверность результирующего stream после этой операции оставалась действительной.
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15136):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_raw(encoder := input_encoder; raw := input_raw; length := input_length)
+  document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4634,10 +4634,10 @@
 
   Создает array CBOR в stream CBOR, предоставленном `parentEncoder`, и инициализирует `arrayEncoder`, чтобы элементы можно было добавлять в array с помощью function CborEncoder. array необходимо завершить вызовом cbor_encoder_close_container() или cbor_encoder_close_container_checked() с теми же parameter `encoder` и `arrayEncoder`.
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15250):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_create_array(parentEncoder := input_parentEncoder; arrayEncoder := input_arrayEncoder; length := input_length)
+  document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4650,10 +4650,10 @@
 
   Создает карту CBOR в stream CBOR, предоставленном `parentEncoder`, и инициализирует `mapEncoder`, чтобы элементы можно было добавлять на карту с помощью function CborEncoder. Сопоставление должно быть завершено путем вызова cbor_encoder_close_container() или cbor_encoder_close_container_checked() с теми же parameter `encoder` и `mapEncoder`.
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15267):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_create_map(parentEncoder := input_parentEncoder; mapEncoder := input_mapEncoder; length := input_length)
+  document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4664,10 +4664,10 @@
 
 - [`document\binary\cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L14620)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L14620):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_get_buffer_size(encoder := input_encoder; buffer := input_buffer)
+  document\binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4680,10 +4680,10 @@
 
   Инициализирует structure CborEncoder `encoder`, указывая ее на buffer \a buffer размера `size.`. field `flags` в настоящее время не используется и должно быть равно нулю.
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15284):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_init(encoder := input_encoder; buffer := input_buffer; size := input_size; flags := input_flags)
+  document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4694,10 +4694,10 @@
 
 - [`document\binary\cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15014)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15014):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_init_writer(encoder := input_encoder; writer := input_writer; arg3 := input_arg3)
+  document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4710,10 +4710,10 @@
 
   Записывает false на серверную часть
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2192):**
 
   ```lm2
-  document\binary\cmp\cmp_write_false(ctx := input_ctx)
+  document\binary\cmp\cmp_write_false(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4724,10 +4724,10 @@
 
 - [`document\binary\cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L1535)
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L1535):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixarray(ctx := input_ctx; size := input_size)
+  document\binary\cmp\cmp_write_fixarray(input_ctx input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4749,7 +4749,7 @@ Examples:
         int: len
         return: int
         run:
-            return: document\binary\base64_encode_len(len := len)
+            return: document\binary\base64_encode_len(len)
 ```
 
 Нативные входы этого примера:
@@ -4782,7 +4782,7 @@ Examples:
         c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f: buffer
         return: size_t
         run:
-            return: document\binary\cbor_encoder_get_buffer_size(encoder := encoder; buffer := buffer)
+            return: document\binary\cbor_encoder_get_buffer_size(encoder buffer)
 ```
 
 Нативные входы этого примера:

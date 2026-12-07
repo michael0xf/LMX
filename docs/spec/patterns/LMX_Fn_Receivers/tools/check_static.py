@@ -125,11 +125,11 @@ def main():
         if row['name'] != '->' and not re.fullmatch(r'[a-z][A-Za-z0-9]*', row['name']):
             errors.append('public function is neither lowerCamelCase nor the canonical -> symbol: ' + row['name'])
     expected_entries = {
-        'replaceRange': ('FxSeqReplaceRange\\replaceRange', 'replaceRange(target; begin; end; values)'),
-        'splice': ('FxSeqSplice\\splice', 'splice(target; begin; end; values)'),
-        'replace': ('RxReplace\\replace', 'replace(source; pattern; replacement)'),
-        'hasPrefix': ('RxHasPrefix\\hasPrefix', 'hasPrefix(source; pattern)'),
-        'hasSuffix': ('RxHasSuffix\\hasSuffix', 'hasSuffix(source; pattern)'),
+        'replaceRange': ('FxSeqReplaceRange\\replaceRange', 'replaceRange(target begin end values)'),
+        'splice': ('FxSeqSplice\\splice', 'splice(target begin end values)'),
+        'replace': ('RxReplace\\replace', 'replace(source pattern replacement)'),
+        'hasPrefix': ('RxHasPrefix\\hasPrefix', 'hasPrefix(source pattern)'),
+        'hasSuffix': ('RxHasSuffix\\hasSuffix', 'hasSuffix(source pattern)'),
     }
     for name, (api, signature) in expected_entries.items():
         matches = [x for x in catalog if x['name'] == name]

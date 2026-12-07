@@ -4,14 +4,16 @@ Pinned source version: `0.2.37`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_11a525c6caed3e82"></a>
 ## `xlsxioread_close`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxioreader` | read handle for .xlsx object |
+| `handle` | `c.xlsxioreader` | read handle for .xlsx object |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_close ( xlsxioreader handle )
@@ -23,10 +25,10 @@ close .xlsx file
 
 sa: xlsxioread_open()
 
-**Call shape:**
+**Call shape [`xlsxioread_close`](../document.lm2#L95013):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_close(handle := input_handle)
+document\sheet\xlsxio\xlsxioread_close(input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,9 +41,9 @@ Source: [xlsxio_read.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `XLSXIOCHAR *` | memory to be freed |
+| `data` | `@c.XLSXIOCHAR` | memory to be freed |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_free ( XLSXIOCHAR * data )
@@ -54,10 +56,10 @@ free memory allocated by the library
 sa: xlsxioread_sheet_next_cell()
 sa: xlsxioread_sheet_next_cell_string()
 
-**Call shape:**
+**Call shape [`xlsxioread_free`](../document.lm2#L95373):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_free(data := input_data)
+document\sheet\xlsxio\xlsxioread_free(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,11 +72,11 @@ Source: [xlsxio_read.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pmajor` | `int *` | pointer to integer that will receive major version number |
-| `pminor` | `int *` | pointer to integer that will receive minor version number |
-| `pmicro` | `int *` | pointer to integer that will receive micro version number |
+| `pmajor` | `@int` | pointer to integer that will receive major version number |
+| `pminor` | `@int` | pointer to integer that will receive minor version number |
+| `pmicro` | `@int` | pointer to integer that will receive micro version number |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_get_version ( int * pmajor , int * pminor , int * pmicro )
@@ -86,10 +88,10 @@ get xlsxio_write version
 
 sa: xlsxiowrite_get_version_string()
 
-**Call shape:**
+**Call shape [`xlsxioread_get_version`](../document.lm2#L95388):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_get_version(pmajor := input_pmajor; pminor := input_pminor; pmicro := input_pmicro)
+document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -114,7 +116,7 @@ get xlsxio_write version string
 
 sa: xlsxiowrite_get_version()
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `xlsxioread_get_version_string`:** C99 f() does not establish the argument contract
 
 Source: [xlsxio_read.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L88) · [xlsxio_read.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L92)
 
@@ -124,11 +126,11 @@ Source: [xlsxio_read.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxioreader` | read handle for .xlsx object |
-| `callback` | `xlsxioread_list_sheets_callback_fn` | callback function called for each worksheet |
-| `callbackdata` | `void *` | custom data as passed to quickmail_add_body_custom/quickmail_add_attachment_custom |
+| `handle` | `c.xlsxioreader` | read handle for .xlsx object |
+| `callback` | `c.xlsxioread_list_sheets_callback_fn` | callback function called for each worksheet |
+| `callbackdata` | `@` | custom data as passed to quickmail_add_body_custom/quickmail_add_attachment_custom |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_list_sheets ( xlsxioreader handle , xlsxioread_list_sheets_callback_fn callback , void * callbackdata )
@@ -142,10 +144,10 @@ list all worksheets
 
 sa: xlsxioread_list_sheets_callback_fn
 
-**Call shape:**
+**Call shape [`xlsxioread_list_sheets`](../document.lm2#L95192):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_list_sheets(handle := input_handle; callback := input_callback; callbackdata := input_callbackdata)
+document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -158,9 +160,9 @@ Source: [xlsxio_read.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | path of .xlsx file to open |
+| `filename` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | path of .xlsx file to open |
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open ( const char * filename )
@@ -172,10 +174,10 @@ open .xlsx file
 
 sa: xlsxioread_close()
 
-**Call shape:**
+**Call shape [`xlsxioread_open`](../document.lm2#L95002):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_open(filename := input_filename)
+document\sheet\xlsxio\xlsxioread_open(input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -188,7 +190,7 @@ Source: [xlsxio_read.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `filehandle` | `int` | file handle of .xlsx file opened with read access in binary mode |
 
@@ -202,10 +204,10 @@ open .xlsx file
 
 sa: xlsxioread_close()
 
-**Call shape:**
+**Call shape [`xlsxioread_open_filehandle`](../document.lm2#L95139):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_open_filehandle(filehandle := input_filehandle)
+document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,10 +220,10 @@ Source: [xlsxio_read.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | memory buffer containing .xlsx file (data must remain valid as long as any xlsxioread_ functions are called) |
-| `datalen` | `uint64_t` | size of memory buffer containing .xlsx file |
+| `data` | `@` | memory buffer containing .xlsx file (data must remain valid as long as any xlsxioread_ functions are called) |
+| `datalen` | `c.uint64_t` | size of memory buffer containing .xlsx file |
 | `freedata` | `int` | if non-zero data will be freed by xlsxioread_close() |
 
 ```c
@@ -234,10 +236,10 @@ open .xlsx from memory buffer
 
 sa: xlsxioread_close()
 
-**Call shape:**
+**Call shape [`xlsxioread_open_memory`](../document.lm2#L95362):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_open_memory(data := input_data; datalen := input_datalen; freedata := input_freedata)
+document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,14 +252,14 @@ Source: [xlsxio_read.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxioreader` | read handle for .xlsx object |
-| `sheetname` | `const XLSXIOCHAR *` | worksheet name (NULL for first sheet) |
-| `flags` | `unsigned int` | XLSXIOREAD_SKIP_ flag(s) to determine how data is processed |
-| `cell_callback` | `xlsxioread_process_cell_callback_fn` | callback function called for each cell |
-| `row_callback` | `xlsxioread_process_row_callback_fn` | callback function called after each row |
-| `callbackdata` | `void *` | callback data passed to xlsxioread_process |
+| `handle` | `c.xlsxioreader` | read handle for .xlsx object |
+| `sheetname` | `c.lmx_xlsxio_xlsxio_readonly_XLSXIOCHAR_5c804486cf` | worksheet name (NULL for first sheet) |
+| `flags` | `unsigned` | XLSXIOREAD_SKIP_ flag(s) to determine how data is processed |
+| `cell_callback` | `c.xlsxioread_process_cell_callback_fn` | callback function called for each cell |
+| `row_callback` | `c.xlsxioread_process_row_callback_fn` | callback function called after each row |
+| `callbackdata` | `@` | callback data passed to xlsxioread_process |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_process ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags , xlsxioread_process_cell_callback_fn cell_callback , xlsxioread_process_row_callback_fn row_callback , void * callbackdata )
@@ -270,10 +272,10 @@ process all rows and columns of a worksheet in an .xlsx file
 sa: xlsxioread_process_row_callback_fn
 sa: xlsxioread_process_cell_callback_fn
 
-**Call shape:**
+**Call shape [`xlsxioread_process`](../document.lm2#L95177):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_process(handle := input_handle; sheetname := input_sheetname; flags := input_flags; cell_callback := input_cell_callback; row_callback := input_row_callback; callbackdata := input_callbackdata)
+document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -286,9 +288,9 @@ Source: [xlsxio_read.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_sheet_close ( xlsxioreadersheet sheethandle )
@@ -300,10 +302,10 @@ close worksheet
 
 sa: xlsxioread_sheet_open()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheet_close`](../document.lm2#L95083):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_close(sheethandle := input_sheethandle)
+document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -316,9 +318,9 @@ Source: [xlsxio_read.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
 
 ```c
 DLL_EXPORT_XLSXIO unsigned int xlsxioread_sheet_flags ( xlsxioreadersheet sheethandle )
@@ -330,10 +332,10 @@ get flags used to open worksheet
 
 sa: xlsxioread_sheet_open()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheet_flags`](../document.lm2#L95073):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_flags(sheethandle := input_sheethandle)
+document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -346,9 +348,9 @@ Source: [xlsxio_read.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
 
 ```c
 DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_column_index ( xlsxioreadersheet sheethandle )
@@ -360,10 +362,10 @@ get index of last column read from current row in worksheet (returns 0 if no col
 
 sa: xlsxioread_sheet_open()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheet_last_column_index`](../document.lm2#L95057):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_last_column_index(sheethandle := input_sheethandle)
+document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -376,9 +378,9 @@ Source: [xlsxio_read.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
 
 ```c
 DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_row_index ( xlsxioreadersheet sheethandle )
@@ -390,10 +392,10 @@ get index of last row read from worksheet (returns 0 if no row was read yet)
 
 sa: xlsxioread_sheet_open()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheet_last_row_index`](../document.lm2#L95063):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_last_row_index(sheethandle := input_sheethandle)
+document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -406,9 +408,9 @@ Source: [xlsxio_read.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
 
 ```c
 DLL_EXPORT_XLSXIO XLSXIOCHAR * xlsxioread_sheet_next_cell ( xlsxioreadersheet sheethandle )
@@ -421,10 +423,10 @@ get next cell from worksheet
 sa: xlsxioread_sheet_open()
 sa: xlsxioread_free()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheet_next_cell`](../document.lm2#L95036):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell(sheethandle := input_sheethandle)
+document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -437,10 +439,10 @@ Source: [xlsxio_read.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
-| `pvalue` | `time_t *` | pointer where date and time data will be stored if data is available |
+| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
+| `pvalue` | `@c.time_t` | pointer where date and time data will be stored if data is available |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_datetime ( xlsxioreadersheet sheethandle , time_t * pvalue )
@@ -453,10 +455,10 @@ get next cell from worksheet as date and time data
 sa: xlsxioread_sheet_open()
 sa: xlsxioread_sheet_next_cell()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheet_next_cell_datetime`](../document.lm2#L95220):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(sheethandle := input_sheethandle; pvalue := input_pvalue)
+document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -469,10 +471,10 @@ Source: [xlsxio_read.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
-| `pvalue` | `double *` | pointer where floating point value will be stored if data is available |
+| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
+| `pvalue` | `@double` | pointer where floating point value will be stored if data is available |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_float ( xlsxioreadersheet sheethandle , double * pvalue )
@@ -485,10 +487,10 @@ get next cell from worksheet as a floating point value
 sa: xlsxioread_sheet_open()
 sa: xlsxioread_sheet_next_cell()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheet_next_cell_float`](../document.lm2#L95234):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(sheethandle := input_sheethandle; pvalue := input_pvalue)
+document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -501,10 +503,10 @@ Source: [xlsxio_read.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
-| `pvalue` | `int64_t *` | pointer where integer will be stored if data is available |
+| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
+| `pvalue` | `@c.int64_t` | pointer where integer will be stored if data is available |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_int ( xlsxioreadersheet sheethandle , int64_t * pvalue )
@@ -517,10 +519,10 @@ get next cell from worksheet as an integer
 sa: xlsxioread_sheet_open()
 sa: xlsxioread_sheet_next_cell()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheet_next_cell_int`](../document.lm2#L95206):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheethandle := input_sheethandle; pvalue := input_pvalue)
+document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -533,10 +535,10 @@ Source: [xlsxio_read.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
-| `pvalue` | `XLSXIOCHAR * *` | pointer where string will be stored if data is available (caller must free the result using xlsxioread_free()) |
+| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
+| `pvalue` | `@@c.XLSXIOCHAR` | pointer where string will be stored if data is available (caller must free the result using xlsxioread_free()) |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_string ( xlsxioreadersheet sheethandle , XLSXIOCHAR * * pvalue )
@@ -550,10 +552,10 @@ sa: xlsxioread_sheet_open()
 sa: xlsxioread_sheet_next_cell()
 sa: xlsxioread_free()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheet_next_cell_string`](../document.lm2#L95249):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(sheethandle := input_sheethandle; pvalue := input_pvalue)
+document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -566,9 +568,9 @@ Source: [xlsxio_read.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_row ( xlsxioreadersheet sheethandle )
@@ -580,10 +582,10 @@ get next row from worksheet (to be called before each row)
 
 sa: xlsxioread_sheet_open()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheet_next_row`](../document.lm2#L95047):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_row(sheethandle := input_sheethandle)
+document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -596,11 +598,11 @@ Source: [xlsxio_read.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxioreader` | read handle for .xlsx object |
-| `sheetname` | `const XLSXIOCHAR *` | worksheet name (NULL for first sheet) |
-| `flags` | `unsigned int` | XLSXIOREAD_SKIP_ flag(s) to determine how data is processed |
+| `handle` | `c.xlsxioreader` | read handle for .xlsx object |
+| `sheetname` | `c.lmx_xlsxio_xlsxio_readonly_XLSXIOCHAR_5c804486cf` | worksheet name (NULL for first sheet) |
+| `flags` | `unsigned` | XLSXIOREAD_SKIP_ flag(s) to determine how data is processed |
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreadersheet xlsxioread_sheet_open ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags )
@@ -613,10 +615,10 @@ open worksheet
 sa: xlsxioread_sheet_close()
 sa: xlsxioread_open()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheet_open`](../document.lm2#L95155):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_open(handle := input_handle; sheetname := input_sheetname; flags := input_flags)
+document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -629,9 +631,9 @@ Source: [xlsxio_read.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheetlisthandle` | `xlsxioreadersheetlist` | read handle for worksheet object |
+| `sheetlisthandle` | `c.xlsxioreadersheetlist` | read handle for worksheet object |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_sheetlist_close ( xlsxioreadersheetlist sheetlisthandle )
@@ -643,10 +645,10 @@ close worksheet
 
 sa: xlsxioread_sheetlist_open()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheetlist_close`](../document.lm2#L95105):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheetlist_close(sheetlisthandle := input_sheetlisthandle)
+document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -659,9 +661,9 @@ Source: [xlsxio_read.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sheetlisthandle` | `xlsxioreadersheetlist` | read handle for worksheet object |
+| `sheetlisthandle` | `c.xlsxioreadersheetlist` | read handle for worksheet object |
 
 ```c
 DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_sheetlist_next ( xlsxioreadersheetlist sheetlisthandle )
@@ -673,10 +675,10 @@ get next worksheet name
 
 sa: xlsxioread_sheetlist_open()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheetlist_next`](../document.lm2#L95095):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle := input_sheetlisthandle)
+document\sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -689,9 +691,9 @@ Source: [xlsxio_read.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxioreader` | read handle for .xlsx object |
+| `handle` | `c.xlsxioreader` | read handle for .xlsx object |
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreadersheetlist xlsxioread_sheetlist_open ( xlsxioreader handle )
@@ -704,10 +706,10 @@ open list of worksheet names
 sa: xlsxioread_sheetlist_close()
 sa: xlsxioread_open()
 
-**Call shape:**
+**Call shape [`xlsxioread_sheetlist_open`](../document.lm2#L95023):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheetlist_open(handle := input_handle)
+document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -720,10 +722,10 @@ Source: [xlsxio_read.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxiowriter` | write handle for .xlsx object |
-| `value` | `time_t` | date and time value |
+| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
+| `value` | `c.time_t` | date and time value |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_datetime ( xlsxiowriter handle , time_t value )
@@ -735,10 +737,10 @@ add a cell with date and time data
 
 sa: xlsxiowrite_next_row()
 
-**Call shape:**
+**Call shape [`xlsxiowrite_add_cell_datetime`](../document.lm2#L95305):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(handle := input_handle; value := input_value)
+document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -751,9 +753,9 @@ Source: [xlsxio_write.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxiowriter` | write handle for .xlsx object |
+| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
 | `value` | `double` | floating point value |
 
 ```c
@@ -766,10 +768,10 @@ add a cell with floating point data
 
 sa: xlsxiowrite_next_row()
 
-**Call shape:**
+**Call shape [`xlsxiowrite_add_cell_float`](../document.lm2#L95318):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_cell_float(handle := input_handle; value := input_value)
+document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -782,10 +784,10 @@ Source: [xlsxio_write.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxiowriter` | write handle for .xlsx object |
-| `value` | `int64_t` | integer value |
+| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
+| `value` | `c.int64_t` | integer value |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_int ( xlsxiowriter handle , int64_t value )
@@ -797,10 +799,10 @@ add a cell with integer data
 
 sa: xlsxiowrite_next_row()
 
-**Call shape:**
+**Call shape [`xlsxiowrite_add_cell_int`](../document.lm2#L95262):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_cell_int(handle := input_handle; value := input_value)
+document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -813,10 +815,10 @@ Source: [xlsxio_write.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxiowriter` | write handle for .xlsx object |
-| `value` | `const char *` | string value |
+| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
+| `value` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | string value |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_string ( xlsxiowriter handle , const char * value )
@@ -828,10 +830,10 @@ add a cell with string data
 
 sa: xlsxiowrite_next_row()
 
-**Call shape:**
+**Call shape [`xlsxiowrite_add_cell_string`](../document.lm2#L95275):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_cell_string(handle := input_handle; value := input_value)
+document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -844,10 +846,10 @@ Source: [xlsxio_write.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxiowriter` | write handle for .xlsx object |
-| `name` | `const char *` | column name |
+| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
+| `name` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | column name |
 | `width` | `int` | column width (in characters) Only one row of column names is supported or none. Call for each column, and finish column row by calling xlsxiowrite_next_row(). Must be called before any xlsxiowrite_next_row() or the xlsxiowrite_add_cell_ functions. |
 
 ```c
@@ -861,10 +863,10 @@ add a column cell
 sa: xlsxiowrite_next_row()
 sa: xlsxiowrite_set_detection_rows()
 
-**Call shape:**
+**Call shape [`xlsxiowrite_add_column`](../document.lm2#L95292):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_column(handle := input_handle; name := input_name; width := input_width)
+document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,9 +879,9 @@ Source: [xlsxio_write.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxiowriter` | write handle for .xlsx object |
+| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxiowrite_close ( xlsxiowriter handle )
@@ -891,10 +893,10 @@ close .xlsx file
 
 sa: xlsxiowrite_open()
 
-**Call shape:**
+**Call shape [`xlsxiowrite_close`](../document.lm2#L95117):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_close(handle := input_handle)
+document\sheet\xlsxio\xlsxiowrite_close(input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -907,11 +909,11 @@ Source: [xlsxio_write.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pmajor` | `int *` | pointer to integer that will receive major version number |
-| `pminor` | `int *` | pointer to integer that will receive minor version number |
-| `pmicro` | `int *` | pointer to integer that will receive micro version number |
+| `pmajor` | `@int` | pointer to integer that will receive major version number |
+| `pminor` | `@int` | pointer to integer that will receive minor version number |
+| `pmicro` | `@int` | pointer to integer that will receive micro version number |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_get_version ( int * pmajor , int * pminor , int * pmicro )
@@ -925,10 +927,10 @@ get xlsxio_write version
 
 sa: xlsxiowrite_get_version_string()
 
-**Call shape:**
+**Call shape [`xlsxiowrite_get_version`](../document.lm2#L95396):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_get_version(pmajor := input_pmajor; pminor := input_pminor; pmicro := input_pmicro)
+document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -953,7 +955,7 @@ get xlsxio_write version string
 
 sa: xlsxiowrite_get_version()
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `xlsxiowrite_get_version_string`:** C99 f() does not establish the argument contract
 
 Source: [xlsxio_write.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L73) · [xlsxio_write.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L77)
 
@@ -963,9 +965,9 @@ Source: [xlsxio_write.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxiowriter` | write handle for .xlsx object |
+| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_next_row ( xlsxiowriter handle )
@@ -987,10 +989,10 @@ Excel Timestamp = (Unix Timestamp / 86400) + 24107
 
 sa: xlsxiowrite_add_cell_string()
 
-**Call shape:**
+**Call shape [`xlsxiowrite_next_row`](../document.lm2#L95127):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_next_row(handle := input_handle)
+document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1003,10 +1005,10 @@ Source: [xlsxio_write.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | path of .xlsx file to open |
-| `sheetname` | `const char *` | name of worksheet |
+| `filename` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | path of .xlsx file to open |
+| `sheetname` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | name of worksheet |
 
 ```c
 DLL_EXPORT_XLSXIO xlsxiowriter xlsxiowrite_open ( const char * filename , const char * sheetname )
@@ -1018,10 +1020,10 @@ create and open .xlsx file
 
 sa: xlsxiowrite_close()
 
-**Call shape:**
+**Call shape [`xlsxiowrite_open`](../document.lm2#L94991):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_open(filename := input_filename; sheetname := input_sheetname)
+document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1034,9 +1036,9 @@ Source: [xlsxio_write.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxiowriter` | write handle for .xlsx object |
+| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
 | `rows` | `size_t` | number of rows to buffer in memory, zero for none Must be called before the first call to xlsxiowrite_next_row() |
 
 ```c
@@ -1050,10 +1052,10 @@ specify how many initial rows will be buffered in memory to determine column wid
 sa: xlsxiowrite_add_column()
 sa: xlsxiowrite_next_row()
 
-**Call shape:**
+**Call shape [`xlsxiowrite_set_detection_rows`](../document.lm2#L95345):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_set_detection_rows(handle := input_handle; rows := input_rows)
+document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1066,9 +1068,9 @@ Source: [xlsxio_write.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `xlsxiowriter` | write handle for .xlsx object |
+| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
 | `height` | `size_t` | row height (in text lines), zero for unspecified Must be called before the first call to any xlsxiowrite_add_ function of the current row |
 
 ```c
@@ -1081,10 +1083,10 @@ specify the row height to use for the current and next rows
 
 sa: xlsxiowrite_next_row()
 
-**Call shape:**
+**Call shape [`xlsxiowrite_set_row_height`](../document.lm2#L95332):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_set_row_height(handle := input_handle; height := input_height)
+document\sheet\xlsxio\xlsxiowrite_set_row_height(input_handle input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

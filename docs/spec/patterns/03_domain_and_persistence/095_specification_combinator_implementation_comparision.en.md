@@ -35,7 +35,7 @@ FxAllOfEngine:
         int: i 0
         while: i < length(activeState\predicates)
             @: predicate \activeState\predicates[i]
-            @: flag FxApplyPlaces\apply(predicate; activeFrame)
+            @: flag FxApplyPlaces\apply(predicate activeFrame)
             if: FxSeqPredicate\truth(flag) = 0
                 return: (0 FxRecordOperands\record)
             i += 1
@@ -56,7 +56,7 @@ FxAllOf:
                 throw: FxArity()
             @: first \values[0]
             @: info FxKernel\signature(first)
-            selected := FxSignatures\make(info\inputTypes; integerType)
+            selected := FxSignatures\make(info\inputTypes integerType)
             policy := FxFullPolicy\make(first)
         else:
             policy := FxOwnPolicy\make(selected)
@@ -79,11 +79,11 @@ FxAllOf:
                 if: \info\inputTypes[position] != \shape\inputTypes[position]
                     throw: FxTypeToken()
                 position += 1
-            failures := FxFailures\union(failures; info\throws)
+            failures := FxFailures\union(failures info\throws)
             i += 1
         @: state (@: predicates 0)
         state\predicates := values
-        return: FxWrap\make(selected; @FxAllOfEngine\run; state; failures; policy)
+        return: FxWrap\make(selected, @FxAllOfEngine\run, state, failures, policy)
 ```
 
 The exact current definition of FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf is extracted from the shared core. Clients use its canonical name and explicit domain arguments; there is no second algorithm in a local module. Shared dependencies are listed and counted once in the [registry](../COMMON_OPERATION_DEPENDENCIES.md). The modified LMX source has not been executed.
@@ -136,7 +136,7 @@ LMX explicitly constructs a retained graph and selects its owner; Python closure
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 1561 | 64 |
+| LMX | 1558 | 64 |
 | Python | 83 | 4 |
 | C# | 176 | 8 |
 

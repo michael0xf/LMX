@@ -24,14 +24,14 @@ CapturePrototype:
         int: second
         return: int
         apply:
-            return: node\binary(node\saved; second)
+            return: node\binary(node\saved second)
 
 Curry:
     @: binary
     int: first
     return: @
     capture:
-        @: instance (merge(@CapturePrototype; ()))
+        @: instance (merge(@CapturePrototype, ()))
         @: owner parent(@instance\inputs)
         owner\saved := first
         owner\binary := binary
@@ -47,13 +47,13 @@ Addition:
 Demo:
     return: int
     run:
-        @: add5 Curry\capture(@Addition\apply; 5)
-        @: add100 Curry\capture(@Addition\apply; 100)
+        @: add5 Curry\capture(@Addition\apply, 5)
+        @: add100 Curry\capture(@Addition\apply, 100)
         int: saved 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
-[Полный исходник](examples/lmx/procedural/085_currying.lm3). 502 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/procedural/085_currying.lm3). 501 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -115,7 +115,7 @@ object CurryingExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 502 | 31 |
+| LMX — процедурный | 501 | 31 |
 | LMX — функциональный | 207 | 13 |
 | Haskell | <span style="color:#176233"><u>131</u></span> | 6 |
 | Scala | 169 | 8 |

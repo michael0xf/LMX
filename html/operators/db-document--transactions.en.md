@@ -28,10 +28,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_abort_transaction`](../../docs/core_catalog/bindings/db.lm2#L6492)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_abort_transaction`](../../docs/core_catalog/bindings/db.lm2#L6492):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_abort_transaction(session := input_session; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_session_abort_transaction(input_session input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -42,10 +42,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_advance_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L6433)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_advance_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L6433):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_advance_cluster_time(session := input_session; cluster_time := input_cluster_time)
+  db\document\mongo_c_driver\mongoc_client_session_advance_cluster_time(input_session input_cluster_time)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -56,10 +56,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_advance_operation_time`](../../docs/core_catalog/bindings/db.lm2#L6480)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_advance_operation_time`](../../docs/core_catalog/bindings/db.lm2#L6480):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_advance_operation_time(session := input_session; timestamp := input_timestamp; increment := input_increment)
+  db\document\mongo_c_driver\mongoc_client_session_advance_operation_time(input_session input_timestamp input_increment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,10 +70,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_append`](../../docs/core_catalog/bindings/db.lm2#L3537)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_append`](../../docs/core_catalog/bindings/db.lm2#L3537):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_append(client_session := input_client_session; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_session_append(input_client_session input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -84,10 +84,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_commit_transaction`](../../docs/core_catalog/bindings/db.lm2#L6506)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_commit_transaction`](../../docs/core_catalog/bindings/db.lm2#L6506):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_commit_transaction(session := input_session; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_session_commit_transaction(input_session input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,10 +98,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_destroy`](../../docs/core_catalog/bindings/db.lm2#L9963)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_destroy`](../../docs/core_catalog/bindings/db.lm2#L9963):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_destroy(session := input_session)
+  db\document\mongo_c_driver\mongoc_client_session_destroy(input_session)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -112,10 +112,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_get_client`](../../docs/core_catalog/bindings/db.lm2#L1968)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_get_client`](../../docs/core_catalog/bindings/db.lm2#L1968):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_client(session := input_session)
+  db\document\mongo_c_driver\mongoc_client_session_get_client(input_session)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,10 +126,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_get_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L1927)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_get_cluster_time`](../../docs/core_catalog/bindings/db.lm2#L1927):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_cluster_time(session := input_session)
+  db\document\mongo_c_driver\mongoc_client_session_get_cluster_time(input_session)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -140,10 +140,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_get_dirty`](../../docs/core_catalog/bindings/db.lm2#L9955)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_get_dirty`](../../docs/core_catalog/bindings/db.lm2#L9955):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_dirty(session := input_session)
+  db\document\mongo_c_driver\mongoc_client_session_get_dirty(input_session)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,10 +154,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_get_lsid`](../../docs/core_catalog/bindings/db.lm2#L1932)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_get_lsid`](../../docs/core_catalog/bindings/db.lm2#L1932):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_lsid(session := input_session)
+  db\document\mongo_c_driver\mongoc_client_session_get_lsid(input_session)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -168,10 +168,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_get_operation_time`](../../docs/core_catalog/bindings/db.lm2#L3566)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_get_operation_time`](../../docs/core_catalog/bindings/db.lm2#L3566):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_operation_time(session := input_session; timestamp := input_timestamp; increment := input_increment)
+  db\document\mongo_c_driver\mongoc_client_session_get_operation_time(input_session input_timestamp input_increment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -182,10 +182,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_get_opts`](../../docs/core_catalog/bindings/db.lm2#L1941)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_get_opts`](../../docs/core_catalog/bindings/db.lm2#L1941):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_opts(session := input_session)
+  db\document\mongo_c_driver\mongoc_client_session_get_opts(input_session)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -196,10 +196,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L1959)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L1959):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_server_id(session := input_session)
+  db\document\mongo_c_driver\mongoc_client_session_get_server_id(input_session)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -210,10 +210,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L3553)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L3553):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_get_snapshot_time(session := input_session; timestamp := input_timestamp; increment := input_increment; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_session_get_snapshot_time(input_session input_timestamp input_increment input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -224,10 +224,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_in_transaction`](../../docs/core_catalog/bindings/db.lm2#L1918)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_in_transaction`](../../docs/core_catalog/bindings/db.lm2#L1918):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_in_transaction(session := input_session)
+  db\document\mongo_c_driver\mongoc_client_session_in_transaction(input_session)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -238,10 +238,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_start_transaction`](../../docs/core_catalog/bindings/db.lm2#L6447)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_start_transaction`](../../docs/core_catalog/bindings/db.lm2#L6447):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_start_transaction(session := input_session; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_session_start_transaction(input_session input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -252,10 +252,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_client_session_with_transaction`](../../docs/core_catalog/bindings/db.lm2#L6467)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_session_with_transaction`](../../docs/core_catalog/bindings/db.lm2#L6467):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_session_with_transaction(session := input_session; cb := input_cb; opts := input_opts; ctx := input_ctx; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_session_with_transaction(input_session input_cb input_opts input_ctx input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,10 +275,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_client_start_session`](../../docs/core_catalog/bindings/db.lm2#L6825):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_start_session(client := input_client; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_start_session(input_client input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -297,10 +297,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_session_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L2503)
 
-  **Call shape:**
+  **Call shape [`mongoc_session_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L2503):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_clone(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_session_opts_clone(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -311,10 +311,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_session_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10323)
 
-  **Call shape:**
+  **Call shape [`mongoc_session_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10323):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_destroy(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_session_opts_destroy(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -325,10 +325,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_session_opts_get_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L2480)
 
-  **Call shape:**
+  **Call shape [`mongoc_session_opts_get_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L2480):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_causal_consistency(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_session_opts_get_causal_consistency(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -339,10 +339,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_session_opts_get_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L2494)
 
-  **Call shape:**
+  **Call shape [`mongoc_session_opts_get_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L2494):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_default_transaction_opts(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_session_opts_get_default_transaction_opts(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -353,10 +353,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_session_opts_get_snapshot`](../../docs/core_catalog/bindings/db.lm2#L2485)
 
-  **Call shape:**
+  **Call shape [`mongoc_session_opts_get_snapshot`](../../docs/core_catalog/bindings/db.lm2#L2485):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_session_opts_get_snapshot(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -367,10 +367,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_session_opts_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L3672)
 
-  **Call shape:**
+  **Call shape [`mongoc_session_opts_get_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L3672):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_snapshot_time(opts := input_opts; timestamp := input_timestamp; increment := input_increment)
+  db\document\mongo_c_driver\mongoc_session_opts_get_snapshot_time(input_opts input_timestamp input_increment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -381,10 +381,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_session_opts_get_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L1977)
 
-  **Call shape:**
+  **Call shape [`mongoc_session_opts_get_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L1977):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_get_transaction_opts(session := input_session)
+  db\document\mongo_c_driver\mongoc_session_opts_get_transaction_opts(input_session)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -395,7 +395,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_session_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9502)
 
-  **Call shape:**
+  **Call shape [`mongoc_session_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9502):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_session_opts_new()
@@ -409,10 +409,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_session_opts_set_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L8474)
 
-  **Call shape:**
+  **Call shape [`mongoc_session_opts_set_causal_consistency`](../../docs/core_catalog/bindings/db.lm2#L8474):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_set_causal_consistency(opts := input_opts; causal_consistency := input_causal_consistency)
+  db\document\mongo_c_driver\mongoc_session_opts_set_causal_consistency(input_opts input_causal_consistency)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -423,10 +423,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_session_opts_set_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L8495)
 
-  **Call shape:**
+  **Call shape [`mongoc_session_opts_set_default_transaction_opts`](../../docs/core_catalog/bindings/db.lm2#L8495):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_set_default_transaction_opts(opts := input_opts; txn_opts := input_txn_opts)
+  db\document\mongo_c_driver\mongoc_session_opts_set_default_transaction_opts(input_opts input_txn_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -437,10 +437,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_session_opts_set_snapshot`](../../docs/core_catalog/bindings/db.lm2#L8484)
 
-  **Call shape:**
+  **Call shape [`mongoc_session_opts_set_snapshot`](../../docs/core_catalog/bindings/db.lm2#L8484):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_set_snapshot(opts := input_opts; snapshot := input_snapshot)
+  db\document\mongo_c_driver\mongoc_session_opts_set_snapshot(input_opts input_snapshot)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -451,10 +451,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_session_opts_set_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L8508)
 
-  **Call shape:**
+  **Call shape [`mongoc_session_opts_set_snapshot_time`](../../docs/core_catalog/bindings/db.lm2#L8508):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_session_opts_set_snapshot_time(opts := input_opts; timestamp := input_timestamp; increment := input_increment)
+  db\document\mongo_c_driver\mongoc_session_opts_set_snapshot_time(input_opts input_timestamp input_increment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -465,10 +465,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_transaction_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L2622)
 
-  **Call shape:**
+  **Call shape [`mongoc_transaction_opts_clone`](../../docs/core_catalog/bindings/db.lm2#L2622):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_clone(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_transaction_opts_clone(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -479,10 +479,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_transaction_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10524)
 
-  **Call shape:**
+  **Call shape [`mongoc_transaction_opts_destroy`](../../docs/core_catalog/bindings/db.lm2#L10524):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_destroy(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_transaction_opts_destroy(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -493,10 +493,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_transaction_opts_get_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L10516)
 
-  **Call shape:**
+  **Call shape [`mongoc_transaction_opts_get_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L10516):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_get_max_commit_time_ms(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_transaction_opts_get_max_commit_time_ms(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -507,10 +507,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_transaction_opts_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L2595)
 
-  **Call shape:**
+  **Call shape [`mongoc_transaction_opts_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L2595):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_get_read_concern(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_transaction_opts_get_read_concern(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -521,10 +521,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_transaction_opts_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L2604)
 
-  **Call shape:**
+  **Call shape [`mongoc_transaction_opts_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L2604):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_get_read_prefs(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_transaction_opts_get_read_prefs(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,10 +535,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_transaction_opts_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L2613)
 
-  **Call shape:**
+  **Call shape [`mongoc_transaction_opts_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L2613):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_get_write_concern(opts := input_opts)
+  db\document\mongo_c_driver\mongoc_transaction_opts_get_write_concern(input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -549,7 +549,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_transaction_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9518)
 
-  **Call shape:**
+  **Call shape [`mongoc_transaction_opts_new`](../../docs/core_catalog/bindings/db.lm2#L9518):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_transaction_opts_new()
@@ -563,10 +563,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_transaction_opts_set_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L8897)
 
-  **Call shape:**
+  **Call shape [`mongoc_transaction_opts_set_max_commit_time_ms`](../../docs/core_catalog/bindings/db.lm2#L8897):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_set_max_commit_time_ms(opts := input_opts; max_commit_time_ms := input_max_commit_time_ms)
+  db\document\mongo_c_driver\mongoc_transaction_opts_set_max_commit_time_ms(input_opts input_max_commit_time_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -577,10 +577,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_transaction_opts_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L8919)
 
-  **Call shape:**
+  **Call shape [`mongoc_transaction_opts_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L8919):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_set_read_concern(opts := input_opts; read_concern := input_read_concern)
+  db\document\mongo_c_driver\mongoc_transaction_opts_set_read_concern(input_opts input_read_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -591,10 +591,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_transaction_opts_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L8930)
 
-  **Call shape:**
+  **Call shape [`mongoc_transaction_opts_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L8930):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_set_read_prefs(opts := input_opts; read_prefs := input_read_prefs)
+  db\document\mongo_c_driver\mongoc_transaction_opts_set_read_prefs(input_opts input_read_prefs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -605,10 +605,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_transaction_opts_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L8908)
 
-  **Call shape:**
+  **Call shape [`mongoc_transaction_opts_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L8908):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_transaction_opts_set_write_concern(opts := input_opts; write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_transaction_opts_set_write_concern(input_opts input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -636,10 +636,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_client_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L1999):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_read_concern(client := input_client)
+  db\document\mongo_c_driver\mongoc_client_get_read_concern(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -659,10 +659,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_client_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L6557):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_read_concern(client := input_client; read_concern := input_read_concern)
+  db\document\mongo_c_driver\mongoc_client_set_read_concern(input_client input_read_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,10 +682,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_database_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L2136):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_read_concern(database := input_database)
+  db\document\mongo_c_driver\mongoc_database_get_read_concern(input_database)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -705,10 +705,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_database_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7767):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_set_read_concern(database := input_database; read_concern := input_read_concern)
+  db\document\mongo_c_driver\mongoc_database_set_read_concern(input_database input_read_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -721,10 +721,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   mongoc_read_concern_append:
 
-  **Call shape:**
+  **Call shape [`mongoc_read_concern_append`](../../docs/core_catalog/bindings/db.lm2#L8399):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_append(read_concern := input_read_concern; doc := input_doc)
+  db\document\mongo_c_driver\mongoc_read_concern_append(input_read_concern input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -735,10 +735,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L2305)
 
-  **Call shape:**
+  **Call shape [`mongoc_read_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L2305):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_copy(read_concern := input_read_concern)
+  db\document\mongo_c_driver\mongoc_read_concern_copy(input_read_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -751,10 +751,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   mongoc_read_concern_destroy:
 
-  **Call shape:**
+  **Call shape [`mongoc_read_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L10285):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_destroy(read_concern := input_read_concern)
+  db\document\mongo_c_driver\mongoc_read_concern_destroy(input_read_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -765,10 +765,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_concern_get_level`](../../docs/core_catalog/bindings/db.lm2#L2296)
 
-  **Call shape:**
+  **Call shape [`mongoc_read_concern_get_level`](../../docs/core_catalog/bindings/db.lm2#L2296):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_get_level(read_concern := input_read_concern)
+  db\document\mongo_c_driver\mongoc_read_concern_get_level(input_read_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -781,10 +781,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   mongoc_read_concern_is_default:
 
-  **Call shape:**
+  **Call shape [`mongoc_read_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L2287):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_is_default(read_concern := input_read_concern)
+  db\document\mongo_c_driver\mongoc_read_concern_is_default(input_read_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -800,7 +800,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Result:** A newly allocated mongoc_read_concern_t. This should be freed
   with mongoc_read_concern_destroy().
 
-  **Call shape:**
+  **Call shape [`mongoc_read_concern_new`](../../docs/core_catalog/bindings/db.lm2#L9494):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_read_concern_new()
@@ -816,10 +816,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   mongoc_read_concern_set_level:
 
-  **Call shape:**
+  **Call shape [`mongoc_read_concern_set_level`](../../docs/core_catalog/bindings/db.lm2#L8386):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_concern_set_level(read_concern := input_read_concern; level := input_level)
+  db\document\mongo_c_driver\mongoc_read_concern_set_level(input_read_concern input_level)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -830,10 +830,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_uri_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L2728)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L2728):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_read_concern(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_read_concern(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -844,10 +844,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_uri_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9112)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9112):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_read_concern(uri := input_uri; rc := input_rc)
+  db\document\mongo_c_driver\mongoc_uri_set_read_concern(input_uri input_rc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,10 +875,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_client_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L2034):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_write_concern(client := input_client)
+  db\document\mongo_c_driver\mongoc_client_get_write_concern(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,10 +898,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_client_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L6582):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_write_concern(client := input_client; write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_client_set_write_concern(input_client input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -921,10 +921,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_database_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L2157):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_write_concern(database := input_database)
+  db\document\mongo_c_driver\mongoc_database_get_write_concern(input_database)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -944,10 +944,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_database_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7618):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_set_write_concern(database := input_database; write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_database_set_write_concern(input_database input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -958,10 +958,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_uri_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L2746)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L2746):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_write_concern(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_write_concern(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -972,10 +972,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_uri_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9101)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9101):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_write_concern(uri := input_uri; wc := input_wc)
+  db\document\mongo_c_driver\mongoc_uri_set_write_concern(input_uri input_wc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -988,10 +988,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   mongoc_write_concern_append:
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_append`](../../docs/core_catalog/bindings/db.lm2#L9195):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_append(write_concern := input_write_concern; doc := input_doc)
+  db\document\mongo_c_driver\mongoc_write_concern_append(input_write_concern input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1002,10 +1002,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_write_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L2856)
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_copy`](../../docs/core_catalog/bindings/db.lm2#L2856):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_copy(write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_write_concern_copy(input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1018,10 +1018,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   mongoc_write_concern_destroy:
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_destroy`](../../docs/core_catalog/bindings/db.lm2#L10544):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_destroy(write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_write_concern_destroy(input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1032,10 +1032,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_write_concern_get_journal`](../../docs/core_catalog/bindings/db.lm2#L2783)
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_get_journal`](../../docs/core_catalog/bindings/db.lm2#L2783):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_journal(write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_write_concern_get_journal(input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1046,10 +1046,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_write_concern_get_w`](../../docs/core_catalog/bindings/db.lm2#L2824)
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_get_w`](../../docs/core_catalog/bindings/db.lm2#L2824):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_w(write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_write_concern_get_w(input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1060,10 +1060,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_write_concern_get_wmajority`](../../docs/core_catalog/bindings/db.lm2#L2788)
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_get_wmajority`](../../docs/core_catalog/bindings/db.lm2#L2788):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_wmajority(write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_write_concern_get_wmajority(input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1074,10 +1074,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_write_concern_get_wtag`](../../docs/core_catalog/bindings/db.lm2#L2847)
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_get_wtag`](../../docs/core_catalog/bindings/db.lm2#L2847):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_wtag(write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_write_concern_get_wtag(input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1088,10 +1088,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_write_concern_get_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L2829)
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_get_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L2829):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_wtimeout(write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_write_concern_get_wtimeout(input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1102,10 +1102,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_write_concern_get_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L2838)
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_get_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L2838):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_get_wtimeout_int64(write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_write_concern_get_wtimeout_int64(input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1120,10 +1120,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   **Result:** true if a getlasterror command should be sent.
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_is_acknowledged`](../../docs/core_catalog/bindings/db.lm2#L2795):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_is_acknowledged(write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_write_concern_is_acknowledged(input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1136,10 +1136,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   mongoc_write_concern_is_default:
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_is_default`](../../docs/core_catalog/bindings/db.lm2#L2802):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_is_default(write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_write_concern_is_default(input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1154,10 +1154,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   **Result:** true if the write concern is valid; otherwise false.
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_is_valid`](../../docs/core_catalog/bindings/db.lm2#L2810):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_is_valid(write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_write_concern_is_valid(input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1168,10 +1168,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_write_concern_journal_is_set`](../../docs/core_catalog/bindings/db.lm2#L2815)
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_journal_is_set`](../../docs/core_catalog/bindings/db.lm2#L2815):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_journal_is_set(write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_write_concern_journal_is_set(input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1187,7 +1187,7 @@ A session connects commands and transactions. Read concern specifies requirement
   **Result:** A newly allocated mongoc_write_concern_t. This should be freed
   with mongoc_write_concern_destroy().
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_new`](../../docs/core_catalog/bindings/db.lm2#L9528):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_write_concern_new()
@@ -1203,10 +1203,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   mongoc_write_concern_set_journal:
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_set_journal`](../../docs/core_catalog/bindings/db.lm2#L9125):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_journal(write_concern := input_write_concern; journal := input_journal)
+  db\document\mongo_c_driver\mongoc_write_concern_set_journal(input_write_concern input_journal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1219,10 +1219,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   mongoc_write_concern_set_w:
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_set_w`](../../docs/core_catalog/bindings/db.lm2#L9139):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_w(write_concern := input_write_concern; w := input_w)
+  db\document\mongo_c_driver\mongoc_write_concern_set_w(input_write_concern input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1235,10 +1235,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   mongoc_write_concern_set_wmajority:
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_set_wmajority`](../../docs/core_catalog/bindings/db.lm2#L9153):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_wmajority(write_concern := input_write_concern; wtimeout_msec := input_wtimeout_msec)
+  db\document\mongo_c_driver\mongoc_write_concern_set_wmajority(input_write_concern input_wtimeout_msec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1249,10 +1249,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_write_concern_set_wtag`](../../docs/core_catalog/bindings/db.lm2#L9181)
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_set_wtag`](../../docs/core_catalog/bindings/db.lm2#L9181):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_wtag(write_concern := input_write_concern; tag := input_tag)
+  db\document\mongo_c_driver\mongoc_write_concern_set_wtag(input_write_concern input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1263,10 +1263,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_write_concern_set_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L9159)
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_set_wtimeout`](../../docs/core_catalog/bindings/db.lm2#L9159):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout(write_concern := input_write_concern; wtimeout_msec := input_wtimeout_msec)
+  db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout(input_write_concern input_wtimeout_msec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1277,10 +1277,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_write_concern_set_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L9170)
 
-  **Call shape:**
+  **Call shape [`mongoc_write_concern_set_wtimeout_int64`](../../docs/core_catalog/bindings/db.lm2#L9170):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout_int64(write_concern := input_write_concern; wtimeout_msec := input_wtimeout_msec)
+  db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout_int64(input_write_concern input_wtimeout_msec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1308,10 +1308,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_client_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L2010):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_read_prefs(client := input_client)
+  db\document\mongo_c_driver\mongoc_client_get_read_prefs(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1331,10 +1331,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_client_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L6742):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_read_prefs(client := input_client; read_prefs := input_read_prefs)
+  db\document\mongo_c_driver\mongoc_client_set_read_prefs(input_client input_read_prefs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1345,10 +1345,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_database_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L2145)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L2145):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_read_prefs(database := input_database)
+  db\document\mongo_c_driver\mongoc_database_get_read_prefs(input_database)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1368,10 +1368,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_database_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L7713):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_set_read_prefs(database := input_database; read_prefs := input_read_prefs)
+  db\document\mongo_c_driver\mongoc_database_set_read_prefs(input_database input_read_prefs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1382,10 +1382,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_prefs_add_tag`](../../docs/core_catalog/bindings/db.lm2#L8421)
 
-  **Call shape:**
+  **Call shape [`mongoc_read_prefs_add_tag`](../../docs/core_catalog/bindings/db.lm2#L8421):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_add_tag(read_prefs := input_read_prefs; tag := input_tag)
+  db\document\mongo_c_driver\mongoc_read_prefs_add_tag(input_read_prefs input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1396,10 +1396,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_prefs_copy`](../../docs/core_catalog/bindings/db.lm2#L2351)
 
-  **Call shape:**
+  **Call shape [`mongoc_read_prefs_copy`](../../docs/core_catalog/bindings/db.lm2#L2351):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_copy(read_prefs := input_read_prefs)
+  db\document\mongo_c_driver\mongoc_read_prefs_copy(input_read_prefs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1410,10 +1410,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_prefs_destroy`](../../docs/core_catalog/bindings/db.lm2#L10294)
 
-  **Call shape:**
+  **Call shape [`mongoc_read_prefs_destroy`](../../docs/core_catalog/bindings/db.lm2#L10294):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_destroy(read_prefs := input_read_prefs)
+  db\document\mongo_c_driver\mongoc_read_prefs_destroy(input_read_prefs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1424,7 +1424,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_prefs_get_hedge`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3cabf8d54f87447c)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `mongoc_read_prefs_get_hedge`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [mongoc-read-prefs.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-read-prefs.h#L81)
 
@@ -1432,10 +1432,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_prefs_get_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L2324)
 
-  **Call shape:**
+  **Call shape [`mongoc_read_prefs_get_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L2324):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_get_max_staleness_seconds(read_prefs := input_read_prefs)
+  db\document\mongo_c_driver\mongoc_read_prefs_get_max_staleness_seconds(input_read_prefs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1446,10 +1446,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_prefs_get_mode`](../../docs/core_catalog/bindings/db.lm2#L2342)
 
-  **Call shape:**
+  **Call shape [`mongoc_read_prefs_get_mode`](../../docs/core_catalog/bindings/db.lm2#L2342):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_get_mode(read_prefs := input_read_prefs)
+  db\document\mongo_c_driver\mongoc_read_prefs_get_mode(input_read_prefs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1460,10 +1460,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_prefs_get_tags`](../../docs/core_catalog/bindings/db.lm2#L2333)
 
-  **Call shape:**
+  **Call shape [`mongoc_read_prefs_get_tags`](../../docs/core_catalog/bindings/db.lm2#L2333):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_get_tags(read_prefs := input_read_prefs)
+  db\document\mongo_c_driver\mongoc_read_prefs_get_tags(input_read_prefs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1474,10 +1474,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_prefs_is_valid`](../../docs/core_catalog/bindings/db.lm2#L2315)
 
-  **Call shape:**
+  **Call shape [`mongoc_read_prefs_is_valid`](../../docs/core_catalog/bindings/db.lm2#L2315):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_is_valid(read_prefs := input_read_prefs)
+  db\document\mongo_c_driver\mongoc_read_prefs_is_valid(input_read_prefs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1488,10 +1488,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_prefs_new`](../../docs/core_catalog/bindings/db.lm2#L2942)
 
-  **Call shape:**
+  **Call shape [`mongoc_read_prefs_new`](../../docs/core_catalog/bindings/db.lm2#L2942):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_new(read_mode := input_read_mode)
+  db\document\mongo_c_driver\mongoc_read_prefs_new(input_read_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1502,7 +1502,7 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_prefs_set_hedge`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8529bcffcb548468)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `mongoc_read_prefs_set_hedge`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [mongoc-read-prefs.h:84](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-read-prefs.h#L84)
 
@@ -1510,10 +1510,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_prefs_set_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L8410)
 
-  **Call shape:**
+  **Call shape [`mongoc_read_prefs_set_max_staleness_seconds`](../../docs/core_catalog/bindings/db.lm2#L8410):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_set_max_staleness_seconds(read_prefs := input_read_prefs; max_staleness_seconds := input_max_staleness_seconds)
+  db\document\mongo_c_driver\mongoc_read_prefs_set_max_staleness_seconds(input_read_prefs input_max_staleness_seconds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1524,10 +1524,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_prefs_set_mode`](../../docs/core_catalog/bindings/db.lm2#L8442)
 
-  **Call shape:**
+  **Call shape [`mongoc_read_prefs_set_mode`](../../docs/core_catalog/bindings/db.lm2#L8442):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_set_mode(read_prefs := input_read_prefs; mode := input_mode)
+  db\document\mongo_c_driver\mongoc_read_prefs_set_mode(input_read_prefs input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1538,10 +1538,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_read_prefs_set_tags`](../../docs/core_catalog/bindings/db.lm2#L8431)
 
-  **Call shape:**
+  **Call shape [`mongoc_read_prefs_set_tags`](../../docs/core_catalog/bindings/db.lm2#L8431):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_read_prefs_set_tags(read_prefs := input_read_prefs; tags := input_tags)
+  db\document\mongo_c_driver\mongoc_read_prefs_set_tags(input_read_prefs input_tags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1552,10 +1552,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_uri_get_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L2737)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L2737):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_read_prefs_t(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_read_prefs_t(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1566,10 +1566,10 @@ A session connects commands and transactions. Read concern specifies requirement
 
 - [`db\document\mongoc_uri_set_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L9090)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_read_prefs_t`](../../docs/core_catalog/bindings/db.lm2#L9090):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_read_prefs_t(uri := input_uri; prefs := input_prefs)
+  db\document\mongo_c_driver\mongoc_uri_set_read_prefs_t(input_uri input_prefs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

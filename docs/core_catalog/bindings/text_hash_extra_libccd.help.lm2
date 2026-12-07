@@ -54,7 +54,7 @@ C99Help_text_hash_extra_libccd:
             c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d: ccd
             return: int
             run:
-                return: geo\collision\ccdGJKIntersect(obj1 := obj1; obj2 := obj2; ccd := ccd)
+                return: geo\collision\ccdGJKIntersect(obj1 obj2 ccd)
     ---
     Tests:
         []char: file "text_hash_extra_libccd.help.lm2"
@@ -72,7 +72,7 @@ C99Help_text_hash_extra_libccd:
                 c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7: input00_00 obj1
                 c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7: input00_01 obj2
                 c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d: input00_02 ccd
-                int: actual00 C99Help_text_hash_extra_libccd\Examples\usage\run(obj1 := input00_00; obj2 := input00_01; ccd := input00_02)
+                int: actual00 C99Help_text_hash_extra_libccd\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)
                     return: 0
                 return: 1

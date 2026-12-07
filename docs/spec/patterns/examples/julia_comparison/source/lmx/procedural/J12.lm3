@@ -19,7 +19,7 @@ Example:
                     group\key := (key record)
                     @: items ()
                     group\items := items
-                    FxSeqPush\append(out; group)
-                FxSeqPush\append(out[j]\items; (xs[i] record))
+                    FxSeqPush\append(out group)
+                FxSeqPush\append(out[j]\items, (xs[i] record))
             i += 1
         return: out

@@ -26,7 +26,7 @@ some of zero remains present zero; some of null remains present null. none does 
 
 Parity: an explicit loop and a functional trampoline for finite nonnegative n.
 
-For nonnegative n, compute parity. An unfinished step returns more(partial(otherStep; (n−1))) without invoking the other step. trampoline invokes one retained thunk at a time until done.
+For nonnegative n, compute parity. An unfinished step returns more(partial(otherStep, (n−1))) without invoking the other step. trampoline invokes one retained thunk at a time until done.
 
 0 yields true, 1 false and 100001 false; LMX returns 1, 0, 0. Every step returns control to the driver; no nested even/odd call chain accumulates.
 
@@ -64,7 +64,7 @@ Declare addition and create independent prefixes 5 and 100 through staged curry 
 
 ### [099. General partial-application implementation](099_integer_partial_application_implementation_comparision.md)
 
-General partial(F;prefix): an arbitrary heterogeneous signature, 0≤k≤N, exact residual contract and original return.
+General partial(F prefix): an arbitrary heterogeneous signature, 0≤k≤N, exact residual contract and original return.
 
 Implement arbitrary typed prefix binding with no int-only values or fixed binary arity. Capture k of N inputs in order and return an ordinary callable for N-k inputs without calling the target. Haskell Args/Callable and Scala Tuple/Callable encode input vectors explicitly; LMX reflects existing callable DATA and preserves its richer defaults/binding contract.
 

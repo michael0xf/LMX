@@ -38,10 +38,10 @@
 
   **Результат:** NULL, если не найден, или pointer на существующую запись.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L10609):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_find_named_data(list := input_list; oid := input_oid; len := input_len)
+  crypto\mbedtls\mbedtls_asn1_find_named_data(input_list input_oid input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -54,10 +54,10 @@
 
   Бесплатная запись mbedtls_asn1_named_data
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L20927):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_free_named_data(entry := input_entry)
+  crypto\mbedtls\mbedtls_asn1_free_named_data(input_entry)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -70,10 +70,10 @@
 
   Освободите все записи в списке mbedtls_asn1_named_data.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L21904):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_free_named_data_list(head := input_head)
+  crypto\mbedtls\mbedtls_asn1_free_named_data_list(input_head)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -86,10 +86,10 @@
 
   Освободите все мелкие записи в списке mbedtls_asn1_named_data, но не освобождайте внутренние целевые pointer.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L20937):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_free_named_data_list_shallow(name := input_name)
+  crypto\mbedtls\mbedtls_asn1_free_named_data_list_shallow(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -104,10 +104,10 @@
 
   **Результат:** 0 в случае успеха или конкретный error code ASN.1  или MPI.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12433):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_alg(p := input_p; end := input_end; alg := input_alg; params := input_params)
+  crypto\mbedtls\mbedtls_asn1_get_alg(input_p input_end input_alg input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,10 +122,10 @@
 
   **Результат:** 0 в случае успеха или конкретный error code ASN.1  или MPI.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L12794):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_alg_null(p := input_p; end := input_end; alg := input_alg)
+  crypto\mbedtls\mbedtls_asn1_get_alg_null(input_p input_end input_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -142,10 +142,10 @@
   #MBEDTLS_ERR_ASN1_LENGTH_MISMATCH, если входные данные содержат дополнительные данные после действительного BIT STRING.
   An ASN.1 , error code, если входные данные не начинаются с действительного ASN.1 BIT STRING.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12728):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_bitstring(p := input_p; end := input_end; bs := input_bs)
+  crypto\mbedtls\mbedtls_asn1_get_bitstring(input_p input_end input_bs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -162,10 +162,10 @@
   #MBEDTLS_ERR_ASN1_INVALID_DATA, если ввод начинается с действительного BIT STRING  с ненулевым количеством неиспользуемых bit.
   error code ASN.1 , если ввод не начинается с действительного ASN.1 BIT STRING..
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L12487):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_bitstring_null(p := input_p; end := input_end; len := input_len)
+  crypto\mbedtls\mbedtls_asn1_get_bitstring_null(input_p input_end input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -181,10 +181,10 @@
   **Результат:** 0 в случае успеха.
   error code ASN.1 , если ввод не начинается с действительного ASN.1 BOOLEAN..
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L12674):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_bool(p := input_p; end := input_end; val := input_val)
+  crypto\mbedtls\mbedtls_asn1_get_bool(input_p input_end input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -201,10 +201,10 @@
   error code ASN.1 , если ввод не начинается с допустимого ASN.1 ENUMERATED.
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH, если проанализированное значение не помещается в `int.`.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L12685):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_enum(p := input_p; end := input_end; val := input_val)
+  crypto\mbedtls\mbedtls_asn1_get_enum(input_p input_end input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -221,10 +221,10 @@
   error code ASN.1 , если ввод не начинается с допустимого ASN.1 INTEGER.
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH, если проанализированное значение не помещается в `int.`.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L12696):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_int(p := input_p; end := input_end; val := input_val)
+  crypto\mbedtls\mbedtls_asn1_get_int(input_p input_end input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -241,10 +241,10 @@
   #MBEDTLS_ERR_ASN1_OUT_OF_DATA, если элемент ASN.1 element заканчивается за пределами `end.`.
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH, если длина не поддается анализу.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L12499):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_len(p := input_p; end := input_end; len := input_len)
+  crypto\mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -261,10 +261,10 @@
   error code ASN.1 , если ввод не начинается с допустимого ASN.1 INTEGER.
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH, если анализируемое значение не помещается в `int.`. error code MPI, если анализируемое значение слишком велико.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L12452):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_mpi(p := input_p; end := input_end; X := input_X)
+  crypto\mbedtls\mbedtls_asn1_get_mpi(input_p input_end input_X)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -283,10 +283,10 @@
   #MBEDTLS_ERR_ASN1_ALLOC_FAILED, если не удалось выделить memory.
   error code ASN.1 , если ввод не начинается с действительного ASN.1 SEQUENCE..
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L12328):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_sequence_of(p := input_p; end := input_end; cur := input_cur; tag := input_tag)
+  crypto\mbedtls\mbedtls_asn1_get_sequence_of(input_p input_end input_cur input_tag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -304,10 +304,10 @@
   #MBEDTLS_ERR_ASN1_OUT_OF_DATA, если ASN.1 element заканчивается за пределами `end.`
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH, если длина не поддается анализу.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L12412):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_get_tag(p := input_p; end := input_end; len := input_len; tag := input_tag)
+  crypto\mbedtls\mbedtls_asn1_get_tag(input_p input_end input_len input_tag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -320,10 +320,10 @@
 
   Освободите представление связанного списка, выделенного в heap, для последовательности ASN.1 , включая первый элемент.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L20948):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_sequence_free(seq := input_seq)
+  crypto\mbedtls\mbedtls_asn1_sequence_free(input_seq)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -339,10 +339,10 @@
   **Результат:** pointer на новую/существующую запись об успехе.
   `NULL`, если произошла ошибка memory allocation.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L20534):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_store_named_data(list := input_list; oid := input_oid; oid_len := input_oid_len; val := input_val; val_len := input_val_len)
+  crypto\mbedtls\mbedtls_asn1_store_named_data(input_list input_oid input_oid_len input_val input_val_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -362,10 +362,10 @@
   error code ASN.1 , если ввод не начинается с действительного ненулевого error code ASN.1 SEQUENCE.
   A, перенаправленного из callback.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L12369):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_traverse_sequence_of(p := input_p; end := input_end; tag_must_mask := input_tag_must_mask; tag_must_val := input_tag_must_val; tag_may_mask := input_tag_may_mask; tag_may_val := input_tag_may_val; cb := input_cb; ctx := input_ctx)
+  crypto\mbedtls\mbedtls_asn1_traverse_sequence_of(input_p input_end input_tag_must_mask input_tag_must_val input_tag_may_mask input_tag_may_val input_cb input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -395,10 +395,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L12389):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier(p := input_p; start := input_start; oid := input_oid; oid_len := input_oid_len; par_len := input_par_len)
+  crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier(input_p input_start input_oid input_oid_len input_par_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -414,10 +414,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12538):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(p := input_p; start := input_start; oid := input_oid; oid_len := input_oid_len; par_len := input_par_len; has_par := input_has_par)
+  crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(input_p input_start input_oid input_oid_len input_par_len input_has_par)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -433,10 +433,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12263):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_bitstring(p := input_p; start := input_start; buf := input_buf; bits := input_bits)
+  crypto\mbedtls\mbedtls_asn1_write_bitstring(input_p input_start input_buf input_bits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -452,10 +452,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L12612):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_bool(p := input_p; start := input_start; boolean := input_boolean)
+  crypto\mbedtls\mbedtls_asn1_write_bool(input_p input_start input_boolean)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -471,10 +471,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L12627):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_enum(p := input_p; start := input_start; val := input_val)
+  crypto\mbedtls\mbedtls_asn1_write_enum(input_p input_start input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -490,10 +490,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L12574):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_ia5_string(p := input_p; start := input_start; text := input_text; text_len := input_text_len)
+  crypto\mbedtls\mbedtls_asn1_write_ia5_string(input_p input_start input_text input_text_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -509,10 +509,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L12636):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_int(p := input_p; start := input_start; val := input_val)
+  crypto\mbedtls\mbedtls_asn1_write_int(input_p input_start input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -528,10 +528,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L12515):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_len(p := input_p; start := input_start; len := input_len)
+  crypto\mbedtls\mbedtls_asn1_write_len(input_p input_start input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,10 +547,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L12468):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_mpi(p := input_p; start := input_start; X := input_X)
+  crypto\mbedtls\mbedtls_asn1_write_mpi(input_p input_start input_X)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -566,10 +566,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12273):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_named_bitstring(p := input_p; start := input_start; buf := input_buf; bits := input_bits)
+  crypto\mbedtls\mbedtls_asn1_write_named_bitstring(input_p input_start input_buf input_bits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -585,10 +585,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L12710):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_null(p := input_p; start := input_start)
+  crypto\mbedtls\mbedtls_asn1_write_null(input_p input_start)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -604,10 +604,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L12290):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_octet_string(p := input_p; start := input_start; buf := input_buf; size := input_size)
+  crypto\mbedtls\mbedtls_asn1_write_octet_string(input_p input_start input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,10 +623,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L12556):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_oid(p := input_p; start := input_start; oid := input_oid; oid_len := input_oid_len)
+  crypto\mbedtls\mbedtls_asn1_write_oid(input_p input_start input_oid input_oid_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -642,10 +642,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L12585):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_printable_string(p := input_p; start := input_start; text := input_text; text_len := input_text_len)
+  crypto\mbedtls\mbedtls_asn1_write_printable_string(input_p input_start input_text input_text_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -661,10 +661,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L12300):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_raw_buffer(p := input_p; start := input_start; buf := input_buf; size := input_size)
+  crypto\mbedtls\mbedtls_asn1_write_raw_buffer(input_p input_start input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -680,10 +680,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L12760):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_tag(p := input_p; start := input_start; tag := input_tag)
+  crypto\mbedtls\mbedtls_asn1_write_tag(input_p input_start input_tag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -699,10 +699,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L12657):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_tagged_string(p := input_p; start := input_start; tag := input_tag; text := input_text; text_len := input_text_len)
+  crypto\mbedtls\mbedtls_asn1_write_tagged_string(input_p input_start input_tag input_text input_text_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -718,10 +718,10 @@
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L12596):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_asn1_write_utf8_string(p := input_p; start := input_start; text := input_text; text_len := input_text_len)
+  crypto\mbedtls\mbedtls_asn1_write_utf8_string(input_p input_start input_text input_text_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -751,10 +751,10 @@
 
   **Результат:** 0 в случае успеха, MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL или MBEDTLS_ERR_BASE64_INVALID_CHARACTER, если входные данные неверны. *olen всегда обновляется, чтобы отразить объем данных, которые были (или были бы) записаны.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L12232):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_base64_decode(dst := input_dst; dlen := input_dlen; olen := input_olen; src := input_src; slen := input_slen)
+  crypto\mbedtls\mbedtls_base64_decode(input_dst input_dlen input_olen input_src input_slen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -771,10 +771,10 @@
   *olen всегда обновляется, чтобы отразить объем данных, которые были (или были бы) записаны.
   Если эту длину невозможно представить, данные в buffer не записываются, и для *olen устанавливается максимальная длина, которую можно представить как size_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L12245):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_base64_encode(dst := input_dst; dlen := input_dlen; olen := input_olen; src := input_src; slen := input_slen)
+  crypto\mbedtls\mbedtls_base64_encode(input_dst input_dlen input_olen input_src input_slen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -789,10 +789,10 @@
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10119):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_base64_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_base64_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -809,10 +809,10 @@
   #MBEDTLS_ERR_ASN1_INVALID_DATA, если `oid_str` не представляет собой действительный OID.
   #MBEDTLS_ERR_ASN1_ALLOC_FAILED, если function не удалось выделить oid->buf
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L14379):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_from_numeric_string(oid := input_oid; oid_str := input_oid_str; size := input_size)
+  crypto\mbedtls\mbedtls_oid_from_numeric_string(input_oid input_oid_str input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -827,10 +827,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L10412):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_attr_short_name(oid := input_oid; short_name := input_short_name)
+  crypto\mbedtls\mbedtls_oid_get_attr_short_name(input_oid input_short_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -845,10 +845,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L10383):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_certificate_policies(oid := input_oid; desc := input_desc)
+  crypto\mbedtls\mbedtls_oid_get_certificate_policies(input_oid input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -863,10 +863,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L10529):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_ec_grp(oid := input_oid; grp_id := input_grp_id)
+  crypto\mbedtls\mbedtls_oid_get_ec_grp(input_oid input_grp_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -881,10 +881,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L10538):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_ec_grp_algid(oid := input_oid; grp_id := input_grp_id)
+  crypto\mbedtls\mbedtls_oid_get_ec_grp_algid(input_oid input_grp_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -899,10 +899,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10552):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_md_alg(oid := input_oid; md_alg := input_md_alg)
+  crypto\mbedtls\mbedtls_oid_get_md_alg(input_oid input_md_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -917,10 +917,10 @@
 
   **Результат:** Длина записываемой string (исключая финальный NULL) или MBEDTLS_ERR_OID_BUF_TOO_SMALL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L20510):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_numeric_string(buf := input_buf; size := input_size; oid := input_oid)
+  crypto\mbedtls\mbedtls_oid_get_numeric_string(input_buf input_size input_oid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -935,10 +935,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L12852):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp(grp_id := input_grp_id; oid := input_oid; olen := input_olen)
+  crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp(input_grp_id input_oid input_olen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -953,10 +953,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L12861):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp_algid(grp_id := input_grp_id; oid := input_oid; olen := input_olen)
+  crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp_algid(input_grp_id input_oid input_olen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -971,10 +971,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L12955):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_md(md_alg := input_md_alg; oid := input_oid; olen := input_olen)
+  crypto\mbedtls\mbedtls_oid_get_oid_by_md(input_md_alg input_oid input_olen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -989,10 +989,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12997):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_pk_alg(pk_alg := input_pk_alg; oid := input_oid; olen := input_olen)
+  crypto\mbedtls\mbedtls_oid_get_oid_by_pk_alg(input_pk_alg input_oid input_olen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1007,10 +1007,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L13043):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_oid_by_sig_alg(pk_alg := input_pk_alg; md_alg := input_md_alg; oid := input_oid; olen := input_olen)
+  crypto\mbedtls\mbedtls_oid_get_oid_by_sig_alg(input_pk_alg input_md_alg input_oid input_olen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1025,10 +1025,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10579):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_pk_alg(oid := input_oid; pk_alg := input_pk_alg)
+  crypto\mbedtls\mbedtls_oid_get_pk_alg(input_oid input_pk_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1043,10 +1043,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10515):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_sig_alg(oid := input_oid; md_alg := input_md_alg; pk_alg := input_pk_alg)
+  crypto\mbedtls\mbedtls_oid_get_sig_alg(input_oid input_md_alg input_pk_alg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1061,10 +1061,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L10399):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_sig_alg_desc(oid := input_oid; desc := input_desc)
+  crypto\mbedtls\mbedtls_oid_get_sig_alg_desc(input_oid input_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1079,10 +1079,10 @@
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L10593):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_x509_ext_type(oid := input_oid; ext_type := input_ext_type)
+  crypto\mbedtls\mbedtls_oid_get_x509_ext_type(input_oid input_ext_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1095,10 +1095,10 @@
 
   PEM освобождение контекстной memory
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L21473):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_pem_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1113,10 +1113,10 @@
 
   **Результат:** pointer на декодированные двоичные данные.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17984):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_get_buffer(ctx := input_ctx; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_pem_get_buffer(input_ctx input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1129,10 +1129,10 @@
 
   PEM Настройка context
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L21479):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_pem_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1147,10 +1147,10 @@
 
   **Результат:** 0 в случае успеха или конкретный error code PEM.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17969):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_read_buffer(ctx := input_ctx; header := input_header; footer := input_footer; data := input_data; pwd := input_pwd; pwdlen := input_pwdlen; use_len := input_use_len)
+  crypto\mbedtls\mbedtls_pem_read_buffer(input_ctx input_header input_footer input_data input_pwd input_pwdlen input_use_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1166,10 +1166,10 @@
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL, если размер `buf` недостаточно велик для хранения buffer PEM. В этом случае `*olen` содержит требуемый минимальный размер `buf.`. Другой error code PEM или BASE64 при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L10369):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pem_write_buffer(header := input_header; footer := input_footer; der_data := input_der_data; der_len := input_der_len; buf := input_buf; buf_len := input_buf_len; olen := input_olen)
+  crypto\mbedtls\mbedtls_pem_write_buffer(input_header input_footer input_der_data input_der_len input_buf input_buf_len input_olen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1180,10 +1180,10 @@
 
 - [`crypto\base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L4737)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L4737):**
 
   ```lm2
-  crypto\libsodium\base642bin(bin := input_bin; bin_maxlen := input_bin_maxlen; b64 := input_b64; b64_len := input_b64_len; ignore := input_ignore; bin_len := input_bin_len; b64_end := input_b64_end; variant := input_variant)
+  crypto\libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len input_ignore input_bin_len input_b64_end input_variant)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1194,10 +1194,10 @@
 
 - [`crypto\base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2409)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2409):**
 
   ```lm2
-  crypto\libsodium\base64_encoded_len(bin_len := input_bin_len; variant := input_variant)
+  crypto\libsodium\base64_encoded_len(input_bin_len input_variant)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1208,10 +1208,10 @@
 
 - [`crypto\bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2201)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2201):**
 
   ```lm2
-  crypto\libsodium\bin2base64(b64 := input_b64; b64_maxlen := input_b64_maxlen; bin := input_bin; bin_len := input_bin_len; variant := input_variant)
+  crypto\libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len input_variant)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1224,10 +1224,10 @@
 
   Получено из исходного кода CodesInChaos.
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2218):**
 
   ```lm2
-  crypto\libsodium\bin2hex(hex := input_hex; hex_maxlen := input_hex_maxlen; bin := input_bin; bin_len := input_bin_len)
+  crypto\libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1238,10 +1238,10 @@
 
 - [`crypto\bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L5954)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L5954):**
 
   ```lm2
-  crypto\libsodium\bin2ip(ip := input_ip; ip_maxlen := input_ip_maxlen; bin := input_bin)
+  crypto\libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1252,10 +1252,10 @@
 
 - [`crypto\hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L4641)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L4641):**
 
   ```lm2
-  crypto\libsodium\hex2bin(bin := input_bin; bin_maxlen := input_bin_maxlen; hex := input_hex; hex_len := input_hex_len; ignore := input_ignore; bin_len := input_bin_len; hex_end := input_hex_end)
+  crypto\libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len input_ignore input_bin_len input_hex_end)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1266,10 +1266,10 @@
 
 - [`crypto\ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L2573)
 
-  **Форма вызова:**
+  **Форма вызова [`sodium_ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L2573):**
 
   ```lm2
-  crypto\libsodium\ip2bin(bin := input_bin; ip := input_ip; ip_len_ := input_ip_len_)
+  crypto\libsodium\ip2bin(input_bin input_ip input_ip_len_)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

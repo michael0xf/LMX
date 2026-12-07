@@ -6,11 +6,11 @@ FxSort:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize
         @: info FxSeqInfo\get(items)
         int: count length(items)
-        @: current FxSeqSlice\slice(items; 0; count)
+        @: current FxSeqSlice\slice(items 0 count)
         if: count < 2
             return: current
         @: heldCompare compare
-        @: scratch FxSeqAllocate\make(info\arrayType; count)
+        @: scratch FxSeqAllocate\make(info\arrayType count)
         int: width 1
         while: width < count
             int: start 0
@@ -30,20 +30,20 @@ FxSort:
                         takeLeft := 1
                     else:
                         if: left < middle
-                            @: a FxSeqRead\read(current; left)
-                            @: b FxSeqRead\read(current; right)
-                            @: answer FxApply\apply(heldCompare; FxTwo\make(a; b))
+                            @: a FxSeqRead\read(current left)
+                            @: b FxSeqRead\read(current right)
+                            @: answer FxApply\apply(heldCompare, FxTwo\make(a b))
                             int: order FxSeqInteger\read(answer)
                             takeLeft := order <= 0
                     ---
                     @: selected 0
                     if: takeLeft != 0
-                        selected := FxSeqRead\read(current; left)
+                        selected := FxSeqRead\read(current left)
                         left += 1
                     else:
-                        selected := FxSeqRead\read(current; right)
+                        selected := FxSeqRead\read(current right)
                         right += 1
-                    FxSeqStore\write(scratch; at; selected)
+                    FxSeqStore\write(scratch at selected)
                     at += 1
                 start := end
             @: previous current
@@ -66,25 +66,25 @@ FxUnique:
         @: heldItems items
         @: info FxSeqInfo\get(heldItems)
         int: count length(heldItems)
-        @: result FxSeqAllocate\make(info\arrayType; count)
+        @: result FxSeqAllocate\make(info\arrayType count)
         @: heldSame 0
         if: count > 1
             heldSame := same
         int: used 0
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(heldItems; i)
+            @: item FxSeqRead\read(heldItems i)
             int: duplicate 0
             int: j 0
             while: j < used
-                @: previous FxSeqRead\read(result; j)
-                if: FxValueSame\test(previous; item; heldSame) != 0
+                @: previous FxSeqRead\read(result j)
+                if: FxValueSame\test(previous item heldSame) != 0
                     duplicate := 1
                     break
                 j += 1
             if: duplicate = 0
-                FxSeqStore\write(result; used; item)
+                FxSeqStore\write(result used item)
                 used += 1
             i += 1
-        sys\resize(result; used)
+        sys\resize(result used)
         return: result

@@ -49,7 +49,7 @@ C99Help_knowledge_extra_libxls:
             c.WORD: def
             return: c.DWORD
             run:
-                return: document\sheet\xls_getColor(color := color; def := def)
+                return: document\sheet\xls_getColor(color def)
     ---
     Tests:
         []char: file "knowledge_extra_libxls.help.lm2"
@@ -65,7 +65,7 @@ C99Help_knowledge_extra_libxls:
             check:
                 c.lmx_knowledge_extra_libxls_readonly_WORD_c32c966980: input00_00 color
                 c.WORD: input00_01 def
-                c.DWORD: actual00 C99Help_knowledge_extra_libxls\Examples\usage\run(color := input00_00; def := input00_01)
+                c.DWORD: actual00 C99Help_knowledge_extra_libxls\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (0)
                     return: 0
                 return: 1

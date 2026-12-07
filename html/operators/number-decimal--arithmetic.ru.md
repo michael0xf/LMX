@@ -31,10 +31,10 @@
 
   Вычислительный (результат — decDouble)
 
-  **Форма вызова:**
+  **Форма вызова [`decDoubleAbs`](../../docs/core_catalog/bindings/number.lm2#L4604):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleAbs(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -45,10 +45,10 @@
 
 - [`number\decimal\decDoubleAdd`](../../docs/core_catalog/bindings/number.lm2#L4412)
 
-  **Форма вызова:**
+  **Форма вызова [`decDoubleAdd`](../../docs/core_catalog/bindings/number.lm2#L4412):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -59,141 +59,141 @@
 
 - [`number\decimal\decDoubleDivide`](../../docs/core_catalog/bindings/number.lm2#L4445)
 
-  **Форма вызова:**
+  **Форма вызова [`decDoubleDivide`](../../docs/core_catalog/bindings/number.lm2#L4445):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleDivide(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decDouble.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L86)
+  Источник: [decDouble.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L86) · [decBasic.c:1955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1955)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_0f4ddd7d78ce7947).
 
 - [`number\decimal\decDoubleDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L4453)
 
-  **Форма вызова:**
+  **Форма вызова [`decDoubleDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L4453):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleDivideInteger(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decDouble.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L87)
+  Источник: [decDouble.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L87) · [decBasic.c:1972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1972)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_5db588c0dbc6f3d9).
 
 - [`number\decimal\decDoubleFMA`](../../docs/core_catalog/bindings/number.lm2#L4396)
 
-  **Форма вызова:**
+  **Форма вызова [`decDoubleFMA`](../../docs/core_catalog/bindings/number.lm2#L4396):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFMA(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decDouble.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L88)
+  Источник: [decDouble.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L88) · [decBasic.c:1988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_12b474623e05e9f9).
 
 - [`number\decimal\decDoubleInvert`](../../docs/core_catalog/bindings/number.lm2#L4611)
 
-  **Форма вызова:**
+  **Форма вызова [`decDoubleInvert`](../../docs/core_catalog/bindings/number.lm2#L4611):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleInvert(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decDouble.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L89)
+  Источник: [decDouble.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L89) · [decBasic.c:2331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2331)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_89b6ac35ada267f0).
 
 - [`number\decimal\decDoubleMultiply`](../../docs/core_catalog/bindings/number.lm2#L4493)
 
-  **Форма вызова:**
+  **Форма вызова [`decDoubleMultiply`](../../docs/core_catalog/bindings/number.lm2#L4493):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleMultiply(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decDouble.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L96)
+  Источник: [decDouble.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L96) · [decBasic.c:2652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2652)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_6a4ee95e031186d8).
 
 - [`number\decimal\decDoublePlus`](../../docs/core_catalog/bindings/number.lm2#L4646)
 
-  **Форма вызова:**
+  **Форма вызова [`decDoublePlus`](../../docs/core_catalog/bindings/number.lm2#L4646):**
 
   ```lm2
-  number\decimal\decnumber\decDoublePlus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decDouble.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L101)
+  Источник: [decDouble.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L101) · [decBasic.c:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2868)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_738b98cc0c1c4be7).
 
 - [`number\decimal\decDoubleRemainder`](../../docs/core_catalog/bindings/number.lm2#L4525)
 
-  **Форма вызова:**
+  **Форма вызова [`decDoubleRemainder`](../../docs/core_catalog/bindings/number.lm2#L4525):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleRemainder(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decDouble.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L104)
+  Источник: [decDouble.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L104) · [decBasic.c:3219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3219)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_378253727df59869).
 
 - [`number\decimal\decDoubleRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L4533)
 
-  **Форма вызова:**
+  **Форма вызова [`decDoubleRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L4533):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleRemainderNear(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decDouble.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L105)
+  Источник: [decDouble.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L105) · [decBasic.c:3235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3235)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_e086ad74fbd2ba29).
 
 - [`number\decimal\decDoubleSubtract`](../../docs/core_catalog/bindings/number.lm2#L4565)
 
-  **Форма вызова:**
+  **Форма вызова [`decDoubleSubtract`](../../docs/core_catalog/bindings/number.lm2#L4565):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleSubtract(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decDouble.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L109)
+  Источник: [decDouble.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L109) · [decBasic.c:3450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3450)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_f2a555bf957fcad1).
 
 - [`number\decimal\decDoubleZero`](../../docs/core_catalog/bindings/number.lm2#L5928)
 
-  **Форма вызова:**
+  **Форма вызова [`decDoubleZero`](../../docs/core_catalog/bindings/number.lm2#L5928):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleZero(arg1 := input_arg1)
+  number\decimal\decnumber\decDoubleZero(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decDouble.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L80)
+  Источник: [decDouble.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L80) · [decCommon.c:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1755)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_c75196c69b78055a).
 
@@ -212,10 +212,10 @@
 
   operator и элементарные function
 
-  **Форма вызова:**
+  **Форма вызова [`decNumberAbs`](../../docs/core_catalog/bindings/number.lm2#L4829):**
 
   ```lm2
-  number\decimal\decnumber\decNumberAbs(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -228,10 +228,10 @@
 
   Это просто вызывает процедуру, общую с Subtract.
 
-  **Форма вызова:**
+  **Форма вызова [`decNumberAdd`](../../docs/core_catalog/bindings/number.lm2#L4966):**
 
   ```lm2
-  number\decimal\decnumber\decNumberAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -242,127 +242,127 @@
 
 - [`number\decimal\decNumberDivide`](../../docs/core_catalog/bindings/number.lm2#L5014)
 
-  **Форма вызова:**
+  **Форма вызова [`decNumberDivide`](../../docs/core_catalog/bindings/number.lm2#L5014):**
 
   ```lm2
-  number\decimal\decnumber\decNumberDivide(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decNumber.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L117)
+  Источник: [decNumber.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L117) · [decNumber.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_0f48797d23663d75).
 
 - [`number\decimal\decNumberDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L5022)
 
-  **Форма вызова:**
+  **Форма вызова [`decNumberDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L5022):**
 
   ```lm2
-  number\decimal\decnumber\decNumberDivideInteger(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decNumber.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L118)
+  Источник: [decNumber.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L118) · [decNumber.c:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L996)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_52429a8c0d43bf1f).
 
 - [`number\decimal\decNumberFMA`](../../docs/core_catalog/bindings/number.lm2#L4814)
 
-  **Форма вызова:**
+  **Форма вызова [`decNumberFMA`](../../docs/core_catalog/bindings/number.lm2#L4814):**
 
   ```lm2
-  number\decimal\decnumber\decNumberFMA(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  number\decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decNumber.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L120)
+  Источник: [decNumber.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L120) · [decNumber.c:1081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_a640bd3db377046c).
 
 - [`number\decimal\decNumberInvert`](../../docs/core_catalog/bindings/number.lm2#L4843)
 
-  **Форма вызова:**
+  **Форма вызова [`decNumberInvert`](../../docs/core_catalog/bindings/number.lm2#L4843):**
 
   ```lm2
-  number\decimal\decnumber\decNumberInvert(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decNumber.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L121)
+  Источник: [decNumber.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L121) · [decNumber.c:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_6326a713faa602d5).
 
 - [`number\decimal\decNumberMultiply`](../../docs/core_catalog/bindings/number.lm2#L5062)
 
-  **Форма вызова:**
+  **Форма вызова [`decNumberMultiply`](../../docs/core_catalog/bindings/number.lm2#L5062):**
 
   ```lm2
-  number\decimal\decnumber\decNumberMultiply(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decNumber.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L130)
+  Источник: [decNumber.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L130) · [decNumber.c:1893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1893)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_3a8588dcde5585a0).
 
 - [`number\decimal\decNumberPlus`](../../docs/core_catalog/bindings/number.lm2#L4900)
 
-  **Форма вызова:**
+  **Форма вызова [`decNumberPlus`](../../docs/core_catalog/bindings/number.lm2#L4900):**
 
   ```lm2
-  number\decimal\decnumber\decNumberPlus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decNumber.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L133)
+  Источник: [decNumber.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L133) · [decNumber.c:1859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1859)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_9f7849a6b5e5aafa).
 
 - [`number\decimal\decNumberRemainder`](../../docs/core_catalog/bindings/number.lm2#L5102)
 
-  **Форма вызова:**
+  **Форма вызова [`decNumberRemainder`](../../docs/core_catalog/bindings/number.lm2#L5102):**
 
   ```lm2
-  number\decimal\decnumber\decNumberRemainder(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decNumber.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L137)
+  Источник: [decNumber.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L137) · [decNumber.c:2384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2384)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_3a84f88b7919600b).
 
 - [`number\decimal\decNumberRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L5110)
 
-  **Форма вызова:**
+  **Форма вызова [`decNumberRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L5110):**
 
   ```lm2
-  number\decimal\decnumber\decNumberRemainderNear(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decNumber.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L138)
+  Источник: [decNumber.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L138) · [decNumber.c:2407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_e94fca15ee372726).
 
 - [`number\decimal\decNumberSubtract`](../../docs/core_catalog/bindings/number.lm2#L5150)
 
-  **Форма вызова:**
+  **Форма вызова [`decNumberSubtract`](../../docs/core_catalog/bindings/number.lm2#L5150):**
 
   ```lm2
-  number\decimal\decnumber\decNumberSubtract(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decNumber.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L145)
+  Источник: [decNumber.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L145) · [decNumber.c:3136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_174a33509817b343).
 
@@ -370,10 +370,10 @@
 
   Memset не используется, поскольку в некоторых средах он работает намного медленнее.
 
-  **Форма вызова:**
+  **Форма вызова [`decNumberZero`](../../docs/core_catalog/bindings/number.lm2#L5944):**
 
   ```lm2
-  number\decimal\decnumber\decNumberZero(arg1 := input_arg1)
+  number\decimal\decnumber\decNumberZero(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -384,10 +384,10 @@
 
 - [`number\decimal\abs`](../../docs/core_catalog/bindings/number.lm2#L8892)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_abs`](../../docs/core_catalog/bindings/number.lm2#L8892):**
 
   ```lm2
-  number\decimal\mpdecimal\abs(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\abs(input_result input_a input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -398,10 +398,10 @@
 
 - [`number\decimal\abs_uint`](../../docs/core_catalog/bindings/number.lm2#L6955)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_abs_uint`](../../docs/core_catalog/bindings/number.lm2#L6955):**
 
   ```lm2
-  number\decimal\mpdecimal\abs_uint(a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\abs_uint(input_a input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -412,10 +412,10 @@
 
 - [`number\decimal\add`](../../docs/core_catalog/bindings/number.lm2#L7724)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_add`](../../docs/core_catalog/bindings/number.lm2#L7724):**
 
   ```lm2
-  number\decimal\mpdecimal\add(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\add(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,10 +426,10 @@
 
 - [`number\decimal\add_i32`](../../docs/core_catalog/bindings/number.lm2#L7567)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_add_i32`](../../docs/core_catalog/bindings/number.lm2#L7567):**
 
   ```lm2
-  number\decimal\mpdecimal\add_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\add_i32(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -440,10 +440,10 @@
 
 - [`number\decimal\add_i64`](../../docs/core_catalog/bindings/number.lm2#L7433)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_add_i64`](../../docs/core_catalog/bindings/number.lm2#L7433):**
 
   ```lm2
-  number\decimal\mpdecimal\add_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\add_i64(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -454,10 +454,10 @@
 
 - [`number\decimal\add_ssize`](../../docs/core_catalog/bindings/number.lm2#L8439)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_add_ssize`](../../docs/core_catalog/bindings/number.lm2#L8439):**
 
   ```lm2
-  number\decimal\mpdecimal\add_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\add_ssize(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,10 +468,10 @@
 
 - [`number\decimal\add_u32`](../../docs/core_catalog/bindings/number.lm2#L8803)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_add_u32`](../../docs/core_catalog/bindings/number.lm2#L8803):**
 
   ```lm2
-  number\decimal\mpdecimal\add_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\add_u32(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -482,10 +482,10 @@
 
 - [`number\decimal\add_u64`](../../docs/core_catalog/bindings/number.lm2#L8842)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_add_u64`](../../docs/core_catalog/bindings/number.lm2#L8842):**
 
   ```lm2
-  number\decimal\mpdecimal\add_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\add_u64(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -496,10 +496,10 @@
 
 - [`number\decimal\add_uint`](../../docs/core_catalog/bindings/number.lm2#L8400)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_add_uint`](../../docs/core_catalog/bindings/number.lm2#L8400):**
 
   ```lm2
-  number\decimal\mpdecimal\add_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\add_uint(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -510,10 +510,10 @@
 
 - [`number\decimal\addstatus_raise`](../../docs/core_catalog/bindings/number.lm2#L7164)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_addstatus_raise`](../../docs/core_catalog/bindings/number.lm2#L7164):**
 
   ```lm2
-  number\decimal\mpdecimal\addstatus_raise(ctx := input_ctx; flags := input_flags)
+  number\decimal\mpdecimal\addstatus_raise(input_ctx input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -526,10 +526,10 @@
 
   1, если десятичное число положительное, -1, если десятичное число отрицательное.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_arith_sign`](../../docs/core_catalog/bindings/number.lm2#L6518):**
 
   ```lm2
-  number\decimal\mpdecimal\arith_sign(dec := input_dec)
+  number\decimal\mpdecimal\arith_sign(input_dec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -540,10 +540,10 @@
 
 - [`number\decimal\div`](../../docs/core_catalog/bindings/number.lm2#L7649)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_div`](../../docs/core_catalog/bindings/number.lm2#L7649):**
 
   ```lm2
-  number\decimal\mpdecimal\div(q := input_q; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\div(input_q input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -554,10 +554,10 @@
 
 - [`number\decimal\div_i32`](../../docs/core_catalog/bindings/number.lm2#L7575)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_div_i32`](../../docs/core_catalog/bindings/number.lm2#L7575):**
 
   ```lm2
-  number\decimal\mpdecimal\div_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\div_i32(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -568,10 +568,10 @@
 
 - [`number\decimal\div_i64`](../../docs/core_catalog/bindings/number.lm2#L7441)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_div_i64`](../../docs/core_catalog/bindings/number.lm2#L7441):**
 
   ```lm2
-  number\decimal\mpdecimal\div_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\div_i64(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -582,10 +582,10 @@
 
 - [`number\decimal\div_ssize`](../../docs/core_catalog/bindings/number.lm2#L8447)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_div_ssize`](../../docs/core_catalog/bindings/number.lm2#L8447):**
 
   ```lm2
-  number\decimal\mpdecimal\div_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\div_ssize(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -596,10 +596,10 @@
 
 - [`number\decimal\div_u32`](../../docs/core_catalog/bindings/number.lm2#L8811)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_div_u32`](../../docs/core_catalog/bindings/number.lm2#L8811):**
 
   ```lm2
-  number\decimal\mpdecimal\div_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\div_u32(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -610,10 +610,10 @@
 
 - [`number\decimal\div_u64`](../../docs/core_catalog/bindings/number.lm2#L8850)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_div_u64`](../../docs/core_catalog/bindings/number.lm2#L8850):**
 
   ```lm2
-  number\decimal\mpdecimal\div_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\div_u64(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -624,10 +624,10 @@
 
 - [`number\decimal\div_uint`](../../docs/core_catalog/bindings/number.lm2#L8408)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_div_uint`](../../docs/core_catalog/bindings/number.lm2#L8408):**
 
   ```lm2
-  number\decimal\mpdecimal\div_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\div_uint(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -638,10 +638,10 @@
 
 - [`number\decimal\divint`](../../docs/core_catalog/bindings/number.lm2#L7657)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_divint`](../../docs/core_catalog/bindings/number.lm2#L7657):**
 
   ```lm2
-  number\decimal\mpdecimal\divint(q := input_q; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\divint(input_q input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -652,10 +652,10 @@
 
 - [`number\decimal\divmod`](../../docs/core_catalog/bindings/number.lm2#L9542)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_divmod`](../../docs/core_catalog/bindings/number.lm2#L9542):**
 
   ```lm2
-  number\decimal\mpdecimal\divmod(q := input_q; r := input_r; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\divmod(input_q input_r input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -666,10 +666,10 @@
 
 - [`number\decimal\fma`](../../docs/core_catalog/bindings/number.lm2#L7875)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_fma`](../../docs/core_catalog/bindings/number.lm2#L7875):**
 
   ```lm2
-  number\decimal\mpdecimal\fma(result := input_result; a := input_a; b := input_b; c := input_c; ctx := input_ctx)
+  number\decimal\mpdecimal\fma(input_result input_a input_b input_c input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -680,10 +680,10 @@
 
 - [`number\decimal\invert`](../../docs/core_catalog/bindings/number.lm2#L8948)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_invert`](../../docs/core_catalog/bindings/number.lm2#L8948):**
 
   ```lm2
-  number\decimal\mpdecimal\invert(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\invert(input_result input_a input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -694,10 +694,10 @@
 
 - [`number\decimal\mul`](../../docs/core_catalog/bindings/number.lm2#L7780)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_mul`](../../docs/core_catalog/bindings/number.lm2#L7780):**
 
   ```lm2
-  number\decimal\mpdecimal\mul(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\mul(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -708,10 +708,10 @@
 
 - [`number\decimal\mul_i32`](../../docs/core_catalog/bindings/number.lm2#L7583)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_mul_i32`](../../docs/core_catalog/bindings/number.lm2#L7583):**
 
   ```lm2
-  number\decimal\mpdecimal\mul_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\mul_i32(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -722,10 +722,10 @@
 
 - [`number\decimal\mul_i64`](../../docs/core_catalog/bindings/number.lm2#L7449)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_mul_i64`](../../docs/core_catalog/bindings/number.lm2#L7449):**
 
   ```lm2
-  number\decimal\mpdecimal\mul_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\mul_i64(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -736,10 +736,10 @@
 
 - [`number\decimal\mul_ssize`](../../docs/core_catalog/bindings/number.lm2#L8455)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_mul_ssize`](../../docs/core_catalog/bindings/number.lm2#L8455):**
 
   ```lm2
-  number\decimal\mpdecimal\mul_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\mul_ssize(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -750,10 +750,10 @@
 
 - [`number\decimal\mul_u32`](../../docs/core_catalog/bindings/number.lm2#L8819)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_mul_u32`](../../docs/core_catalog/bindings/number.lm2#L8819):**
 
   ```lm2
-  number\decimal\mpdecimal\mul_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\mul_u32(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -764,10 +764,10 @@
 
 - [`number\decimal\mul_u64`](../../docs/core_catalog/bindings/number.lm2#L8858)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_mul_u64`](../../docs/core_catalog/bindings/number.lm2#L8858):**
 
   ```lm2
-  number\decimal\mpdecimal\mul_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\mul_u64(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -778,10 +778,10 @@
 
 - [`number\decimal\mul_uint`](../../docs/core_catalog/bindings/number.lm2#L8416)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_mul_uint`](../../docs/core_catalog/bindings/number.lm2#L8416):**
 
   ```lm2
-  number\decimal\mpdecimal\mul_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\mul_uint(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -792,10 +792,10 @@
 
 - [`number\decimal\plus`](../../docs/core_catalog/bindings/number.lm2#L9004)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_plus`](../../docs/core_catalog/bindings/number.lm2#L9004):**
 
   ```lm2
-  number\decimal\mpdecimal\plus(result := input_result; a := input_a; ctx := input_ctx)
+  number\decimal\mpdecimal\plus(input_result input_a input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -808,10 +808,10 @@
 
   Абсолютное значение А. Если a отрицательно, результат такой же, как и результат операции минус. В противном случае результат является результатом операции плюс.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qabs`](../../docs/core_catalog/bindings/number.lm2#L8240):**
 
   ```lm2
-  number\decimal\mpdecimal\qabs(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qabs(input_result input_a input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -824,10 +824,10 @@
 
   То же, что и выше, но получает абсолютное значение, т. е. знак игнорируется.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qabs_uint`](../../docs/core_catalog/bindings/number.lm2#L7032):**
 
   ```lm2
-  number\decimal\mpdecimal\qabs_uint(dec := input_dec; status := input_status)
+  number\decimal\mpdecimal\qabs_uint(input_dec input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -840,10 +840,10 @@
 
   Добавьте а и б.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qadd`](../../docs/core_catalog/bindings/number.lm2#L8047):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qadd(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -856,10 +856,10 @@
 
   Добавьте десятичную дробь и int32_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qadd_i32`](../../docs/core_catalog/bindings/number.lm2#L7475):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qadd_i32(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -872,10 +872,10 @@
 
   Добавьте десятичную дробь и int64_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qadd_i64`](../../docs/core_catalog/bindings/number.lm2#L7522):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qadd_i64(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -888,10 +888,10 @@
 
   Добавьте десятичную дробь и mpd_ssize_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qadd_ssize`](../../docs/core_catalog/bindings/number.lm2#L8568):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qadd_ssize(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -904,10 +904,10 @@
 
   Добавьте десятичную дробь и uint32_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qadd_u32`](../../docs/core_catalog/bindings/number.lm2#L8759):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qadd_u32(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -920,10 +920,10 @@
 
   Добавьте десятичную дробь и uint64_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qadd_u64`](../../docs/core_catalog/bindings/number.lm2#L8711):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qadd_u64(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -936,10 +936,10 @@
 
   Добавьте десятичную дробь и mpd_uint_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qadd_uint`](../../docs/core_catalog/bindings/number.lm2#L8663):**
 
   ```lm2
-  number\decimal\mpdecimal\qadd_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qadd_uint(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -952,10 +952,10 @@
 
   Разделить а на б.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qdiv`](../../docs/core_catalog/bindings/number.lm2#L7967):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv(q := input_q; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qdiv(input_q input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -968,10 +968,10 @@
 
   Разделите десятичную дробь на int32_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qdiv_i32`](../../docs/core_catalog/bindings/number.lm2#L7485):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qdiv_i32(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -984,10 +984,10 @@
 
   Разделите десятичную дробь на int64_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qdiv_i64`](../../docs/core_catalog/bindings/number.lm2#L7532):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qdiv_i64(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1000,10 +1000,10 @@
 
   Разделите десятичную дробь на mpd_ssize_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qdiv_ssize`](../../docs/core_catalog/bindings/number.lm2#L8578):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qdiv_ssize(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1016,10 +1016,10 @@
 
   Разделите десятичную дробь на uint32_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qdiv_u32`](../../docs/core_catalog/bindings/number.lm2#L8769):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qdiv_u32(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1032,10 +1032,10 @@
 
   Разделите десятичную дробь на uint64_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qdiv_u64`](../../docs/core_catalog/bindings/number.lm2#L8721):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qdiv_u64(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1048,10 +1048,10 @@
 
   Разделите десятичную дробь на mpd_uint_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qdiv_uint`](../../docs/core_catalog/bindings/number.lm2#L8673):**
 
   ```lm2
-  number\decimal\mpdecimal\qdiv_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qdiv_uint(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1062,10 +1062,10 @@
 
 - [`number\decimal\qdivint`](../../docs/core_catalog/bindings/number.lm2#L7976)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qdivint`](../../docs/core_catalog/bindings/number.lm2#L7976):**
 
   ```lm2
-  number\decimal\mpdecimal\qdivint(q := input_q; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qdivint(input_q input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1078,10 +1078,10 @@
 
   integer деление с остатком.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qdivmod`](../../docs/core_catalog/bindings/number.lm2#L9525):**
 
   ```lm2
-  number\decimal\mpdecimal\qdivmod(q := input_q; r := input_r; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qdivmod(input_q input_r input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1094,10 +1094,10 @@
 
   Слитное умножение-сложение: (a * b) + c, с одним окончательным округлением.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qfma`](../../docs/core_catalog/bindings/number.lm2#L7911):**
 
   ```lm2
-  number\decimal\mpdecimal\qfma(result := input_result; a := input_a; b := input_b; c := input_c; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qfma(input_result input_a input_b input_c input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1110,10 +1110,10 @@
 
   Умножьте а и б.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qmul`](../../docs/core_catalog/bindings/number.lm2#L8109):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qmul(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1124,10 +1124,10 @@
 
 - [`number\decimal\qmul_i32`](../../docs/core_catalog/bindings/number.lm2#L7494)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qmul_i32`](../../docs/core_catalog/bindings/number.lm2#L7494):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qmul_i32(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1140,10 +1140,10 @@
 
   Умножьте десятичную дробь на int64_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qmul_i64`](../../docs/core_catalog/bindings/number.lm2#L7542):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qmul_i64(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1156,10 +1156,10 @@
 
   Умножьте десятичную дробь на mpd_ssize_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qmul_ssize`](../../docs/core_catalog/bindings/number.lm2#L8588):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qmul_ssize(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1170,10 +1170,10 @@
 
 - [`number\decimal\qmul_u32`](../../docs/core_catalog/bindings/number.lm2#L8778)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qmul_u32`](../../docs/core_catalog/bindings/number.lm2#L8778):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qmul_u32(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1186,10 +1186,10 @@
 
   Умножьте десятичную дробь на uint64_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qmul_u64`](../../docs/core_catalog/bindings/number.lm2#L8731):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qmul_u64(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1202,10 +1202,10 @@
 
   Умножьте десятичную дробь на mpd_uint_t.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qmul_uint`](../../docs/core_catalog/bindings/number.lm2#L8683):**
 
   ```lm2
-  number\decimal\mpdecimal\qmul_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qmul_uint(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1218,10 +1218,10 @@
 
   Как operator плюс.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qplus`](../../docs/core_catalog/bindings/number.lm2#L8345):**
 
   ```lm2
-  number\decimal\mpdecimal\qplus(result := input_result; a := input_a; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qplus(input_result input_a input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1232,10 +1232,10 @@
 
 - [`number\decimal\qrem`](../../docs/core_catalog/bindings/number.lm2#L7992)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qrem`](../../docs/core_catalog/bindings/number.lm2#L7992):**
 
   ```lm2
-  number\decimal\mpdecimal\qrem(r := input_r; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qrem(input_r input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1246,10 +1246,10 @@
 
 - [`number\decimal\qrem_near`](../../docs/core_catalog/bindings/number.lm2#L8001)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qrem_near`](../../docs/core_catalog/bindings/number.lm2#L8001):**
 
   ```lm2
-  number\decimal\mpdecimal\qrem_near(r := input_r; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qrem_near(input_r input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1262,10 +1262,10 @@
 
   Вычтите б из а.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qsub`](../../docs/core_catalog/bindings/number.lm2#L8180):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qsub(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1278,10 +1278,10 @@
 
   Вычтите int32_t из десятичной дроби.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qsub_i32`](../../docs/core_catalog/bindings/number.lm2#L7504):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qsub_i32(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1294,10 +1294,10 @@
 
   Вычтите int64_t из десятичной дроби.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qsub_i64`](../../docs/core_catalog/bindings/number.lm2#L7552):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qsub_i64(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1310,10 +1310,10 @@
 
   Вычтите mpd_ssize_t из десятичной дроби.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qsub_ssize`](../../docs/core_catalog/bindings/number.lm2#L8598):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qsub_ssize(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1326,10 +1326,10 @@
 
   Вычтите uint32_t из десятичной дроби.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qsub_u32`](../../docs/core_catalog/bindings/number.lm2#L8788):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qsub_u32(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1342,10 +1342,10 @@
 
   Вычтите uint64_t из десятичной дроби.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qsub_u64`](../../docs/core_catalog/bindings/number.lm2#L8741):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qsub_u64(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1358,10 +1358,10 @@
 
   Вычтите mpd_uint_t из десятичной дроби.
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_qsub_uint`](../../docs/core_catalog/bindings/number.lm2#L8693):**
 
   ```lm2
-  number\decimal\mpdecimal\qsub_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx; status := input_status)
+  number\decimal\mpdecimal\qsub_uint(input_result input_a input_b input_ctx input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1372,10 +1372,10 @@
 
 - [`number\decimal\rem`](../../docs/core_catalog/bindings/number.lm2#L7671)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_rem`](../../docs/core_catalog/bindings/number.lm2#L7671):**
 
   ```lm2
-  number\decimal\mpdecimal\rem(r := input_r; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\rem(input_r input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1386,10 +1386,10 @@
 
 - [`number\decimal\rem_near`](../../docs/core_catalog/bindings/number.lm2#L7679)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_rem_near`](../../docs/core_catalog/bindings/number.lm2#L7679):**
 
   ```lm2
-  number\decimal\mpdecimal\rem_near(r := input_r; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\rem_near(input_r input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1400,10 +1400,10 @@
 
 - [`number\decimal\sub`](../../docs/core_catalog/bindings/number.lm2#L7836)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_sub`](../../docs/core_catalog/bindings/number.lm2#L7836):**
 
   ```lm2
-  number\decimal\mpdecimal\sub(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\sub(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1414,10 +1414,10 @@
 
 - [`number\decimal\sub_i32`](../../docs/core_catalog/bindings/number.lm2#L7591)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_sub_i32`](../../docs/core_catalog/bindings/number.lm2#L7591):**
 
   ```lm2
-  number\decimal\mpdecimal\sub_i32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\sub_i32(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1428,10 +1428,10 @@
 
 - [`number\decimal\sub_i64`](../../docs/core_catalog/bindings/number.lm2#L7457)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_sub_i64`](../../docs/core_catalog/bindings/number.lm2#L7457):**
 
   ```lm2
-  number\decimal\mpdecimal\sub_i64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\sub_i64(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1442,10 +1442,10 @@
 
 - [`number\decimal\sub_ssize`](../../docs/core_catalog/bindings/number.lm2#L8463)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_sub_ssize`](../../docs/core_catalog/bindings/number.lm2#L8463):**
 
   ```lm2
-  number\decimal\mpdecimal\sub_ssize(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\sub_ssize(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1456,10 +1456,10 @@
 
 - [`number\decimal\sub_u32`](../../docs/core_catalog/bindings/number.lm2#L8827)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_sub_u32`](../../docs/core_catalog/bindings/number.lm2#L8827):**
 
   ```lm2
-  number\decimal\mpdecimal\sub_u32(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\sub_u32(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1470,10 +1470,10 @@
 
 - [`number\decimal\sub_u64`](../../docs/core_catalog/bindings/number.lm2#L8866)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_sub_u64`](../../docs/core_catalog/bindings/number.lm2#L8866):**
 
   ```lm2
-  number\decimal\mpdecimal\sub_u64(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\sub_u64(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1484,10 +1484,10 @@
 
 - [`number\decimal\sub_uint`](../../docs/core_catalog/bindings/number.lm2#L8424)
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_sub_uint`](../../docs/core_catalog/bindings/number.lm2#L8424):**
 
   ```lm2
-  number\decimal\mpdecimal\sub_uint(result := input_result; a := input_a; b := input_b; ctx := input_ctx)
+  number\decimal\mpdecimal\sub_uint(input_result input_a input_b input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1500,10 +1500,10 @@
 
   Заполните пункт назначения нулями
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_uint_zero`](../../docs/core_catalog/bindings/number.lm2#L9554):**
 
   ```lm2
-  number\decimal\mpdecimal\uint_zero(dest := input_dest; len := input_len)
+  number\decimal\mpdecimal\uint_zero(input_dest input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1516,10 +1516,10 @@
 
   установить коэффициент равным нулю или всем девяткам
 
-  **Форма вызова:**
+  **Форма вызова [`mpd_zerocoeff`](../../docs/core_catalog/bindings/number.lm2#L9880):**
 
   ```lm2
-  number\decimal\mpdecimal\zerocoeff(result := input_result)
+  number\decimal\mpdecimal\zerocoeff(input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1540,10 +1540,10 @@
 
   Вычислительный (результат — decQuad)
 
-  **Форма вызова:**
+  **Форма вызова [`decQuadAbs`](../../docs/core_catalog/bindings/number.lm2#L5533):**
 
   ```lm2
-  number\decimal\decnumber\decQuadAbs(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1554,10 +1554,10 @@
 
 - [`number\decimal\decQuadAdd`](../../docs/core_catalog/bindings/number.lm2#L5295)
 
-  **Форма вызова:**
+  **Форма вызова [`decQuadAdd`](../../docs/core_catalog/bindings/number.lm2#L5295):**
 
   ```lm2
-  number\decimal\decnumber\decQuadAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1568,141 +1568,141 @@
 
 - [`number\decimal\decQuadDivide`](../../docs/core_catalog/bindings/number.lm2#L5328)
 
-  **Форма вызова:**
+  **Форма вызова [`decQuadDivide`](../../docs/core_catalog/bindings/number.lm2#L5328):**
 
   ```lm2
-  number\decimal\decnumber\decQuadDivide(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decQuad.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L108)
+  Источник: [decQuad.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L108) · [decBasic.c:1955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1955)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_16bd22f7721edda2).
 
 - [`number\decimal\decQuadDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L5336)
 
-  **Форма вызова:**
+  **Форма вызова [`decQuadDivideInteger`](../../docs/core_catalog/bindings/number.lm2#L5336):**
 
   ```lm2
-  number\decimal\decnumber\decQuadDivideInteger(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decQuad.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L109)
+  Источник: [decQuad.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L109) · [decBasic.c:1972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1972)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_dd0e1c78b59106cb).
 
 - [`number\decimal\decQuadFMA`](../../docs/core_catalog/bindings/number.lm2#L5518)
 
-  **Форма вызова:**
+  **Форма вызова [`decQuadFMA`](../../docs/core_catalog/bindings/number.lm2#L5518):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFMA(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decQuad.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L110)
+  Источник: [decQuad.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L110) · [decBasic.c:1988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_c15c8f260089248b).
 
 - [`number\decimal\decQuadInvert`](../../docs/core_catalog/bindings/number.lm2#L5540)
 
-  **Форма вызова:**
+  **Форма вызова [`decQuadInvert`](../../docs/core_catalog/bindings/number.lm2#L5540):**
 
   ```lm2
-  number\decimal\decnumber\decQuadInvert(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decQuad.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L111)
+  Источник: [decQuad.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L111) · [decBasic.c:2331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2331)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_a57cd15b133a59f5).
 
 - [`number\decimal\decQuadMultiply`](../../docs/core_catalog/bindings/number.lm2#L5376)
 
-  **Форма вызова:**
+  **Форма вызова [`decQuadMultiply`](../../docs/core_catalog/bindings/number.lm2#L5376):**
 
   ```lm2
-  number\decimal\decnumber\decQuadMultiply(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decQuad.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L118)
+  Источник: [decQuad.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L118) · [decBasic.c:2652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2652)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_ff474e1d2976eccc).
 
 - [`number\decimal\decQuadPlus`](../../docs/core_catalog/bindings/number.lm2#L5575)
 
-  **Форма вызова:**
+  **Форма вызова [`decQuadPlus`](../../docs/core_catalog/bindings/number.lm2#L5575):**
 
   ```lm2
-  number\decimal\decnumber\decQuadPlus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decQuad.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L123)
+  Источник: [decQuad.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L123) · [decBasic.c:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2868)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_11128a84c094657f).
 
 - [`number\decimal\decQuadRemainder`](../../docs/core_catalog/bindings/number.lm2#L5408)
 
-  **Форма вызова:**
+  **Форма вызова [`decQuadRemainder`](../../docs/core_catalog/bindings/number.lm2#L5408):**
 
   ```lm2
-  number\decimal\decnumber\decQuadRemainder(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decQuad.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L126)
+  Источник: [decQuad.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L126) · [decBasic.c:3219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3219)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_41aed78c9356a4bf).
 
 - [`number\decimal\decQuadRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L5416)
 
-  **Форма вызова:**
+  **Форма вызова [`decQuadRemainderNear`](../../docs/core_catalog/bindings/number.lm2#L5416):**
 
   ```lm2
-  number\decimal\decnumber\decQuadRemainderNear(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decQuad.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L127)
+  Источник: [decQuad.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L127) · [decBasic.c:3235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3235)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_38902307f5ef3adf).
 
 - [`number\decimal\decQuadSubtract`](../../docs/core_catalog/bindings/number.lm2#L5448)
 
-  **Форма вызова:**
+  **Форма вызова [`decQuadSubtract`](../../docs/core_catalog/bindings/number.lm2#L5448):**
 
   ```lm2
-  number\decimal\decnumber\decQuadSubtract(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decQuad.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L131)
+  Источник: [decQuad.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L131) · [decBasic.c:3450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3450)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_8ce9940bce1ae040).
 
 - [`number\decimal\decQuadZero`](../../docs/core_catalog/bindings/number.lm2#L5954)
 
-  **Форма вызова:**
+  **Форма вызова [`decQuadZero`](../../docs/core_catalog/bindings/number.lm2#L5954):**
 
   ```lm2
-  number\decimal\decnumber\decQuadZero(arg1 := input_arg1)
+  number\decimal\decnumber\decQuadZero(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decQuad.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L102)
+  Источник: [decQuad.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L102) · [decCommon.c:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1755)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_eff61ca56b0e4818).
 
@@ -1713,15 +1713,15 @@
 
 - [`number\decimal\decSingleZero`](../../docs/core_catalog/bindings/number.lm2#L5964)
 
-  **Форма вызова:**
+  **Форма вызова [`decSingleZero`](../../docs/core_catalog/bindings/number.lm2#L5964):**
 
   ```lm2
-  number\decimal\decnumber\decSingleZero(arg1 := input_arg1)
+  number\decimal\decnumber\decSingleZero(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [decSingle.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L72)
+  Источник: [decSingle.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L72) · [decCommon.c:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1755)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_db5a651b988da88e).
 

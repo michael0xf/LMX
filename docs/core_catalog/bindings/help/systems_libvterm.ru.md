@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_f1bdb717b32b3dfe"></a>
 ## `vterm_build`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `builder` | `const struct VTermBuilder *` | Параметр исходного C-объявления. |
+| `builder` | `c.lmx_systems_libvterm_readonly_struct_VTermBuilder_a300f84264` | — |
 
 ```c
 VTerm * vterm_build ( const struct VTermBuilder * builder )
@@ -21,10 +23,10 @@ VTerm * vterm_build ( const struct VTermBuilder * builder )
 
 **Native result:** `VTerm *`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_build`](../ui.lm2#L10775):**
 
 ```lm2
-ui\terminal\libvterm\vterm_build(builder := input_builder)
+ui\terminal\libvterm\vterm_build(input_builder)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,10 +39,10 @@ ui\terminal\libvterm\vterm_build(builder := input_builder)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `major` | `int` | Параметр исходного C-объявления. |
-| `minor` | `int` | Параметр исходного C-объявления. |
+| `major` | `int` | — |
+| `minor` | `int` | — |
 
 ```c
 void vterm_check_version ( int major , int minor )
@@ -48,10 +50,10 @@ void vterm_check_version ( int major , int minor )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_check_version`](../ui.lm2#L10786):**
 
 ```lm2
-ui\terminal\libvterm\vterm_check_version(major := input_major; minor := input_minor)
+ui\terminal\libvterm\vterm_check_version(input_major input_minor)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,10 +68,10 @@ ui\terminal\libvterm\vterm_check_version(major := input_major; minor := input_mi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `VTermColor *` | Параметр исходного C-объявления. |
-| `idx` | `uint8_t` | Параметр исходного C-объявления. |
+| `col` | `@c.VTermColor` | — |
+| `idx` | `c.uint8_t` | — |
 
 ```c
 static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )
@@ -79,10 +81,10 @@ static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_color_indexed`](../ui.lm2#L11051):**
 
 ```lm2
-ui\terminal\libvterm\vterm_color_indexed(col := input_col; idx := input_idx)
+ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,10 +97,10 @@ ui\terminal\libvterm\vterm_color_indexed(col := input_col; idx := input_idx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const VTermColor *` | Параметр исходного C-объявления. |
-| `b` | `const VTermColor *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `b` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
 
 ```c
 int vterm_color_is_equal ( const VTermColor * a , const VTermColor * b )
@@ -108,10 +110,10 @@ int vterm_color_is_equal ( const VTermColor * a , const VTermColor * b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_color_is_equal`](../ui.lm2#L10733):**
 
 ```lm2
-ui\terminal\libvterm\vterm_color_is_equal(a := input_a; b := input_b)
+ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,12 +126,12 @@ ui\terminal\libvterm\vterm_color_is_equal(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `VTermColor *` | Параметр исходного C-объявления. |
-| `red` | `uint8_t` | Параметр исходного C-объявления. |
-| `green` | `uint8_t` | Параметр исходного C-объявления. |
-| `blue` | `uint8_t` | Параметр исходного C-объявления. |
+| `col` | `@c.VTermColor` | — |
+| `red` | `c.uint8_t` | — |
+| `green` | `c.uint8_t` | — |
+| `blue` | `c.uint8_t` | — |
 
 ```c
 static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t green , uint8_t blue )
@@ -139,10 +141,10 @@ static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t gr
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_color_rgb`](../ui.lm2#L11067):**
 
 ```lm2
-ui\terminal\libvterm\vterm_color_rgb(col := input_col; red := input_red; green := input_green; blue := input_blue)
+ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -155,12 +157,12 @@ ui\terminal\libvterm\vterm_color_rgb(col := input_col; red := input_red; green :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `VTermRect` | Параметр исходного C-объявления. |
-| `src` | `VTermRect` | Параметр исходного C-объявления. |
-| `copycell` | `void ( * ) ( VTermPos dest , VTermPos src , void * user )` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `dest` | `c.VTermRect` | — |
+| `src` | `c.VTermRect` | — |
+| `copycell` | `c.lmx_systems_libvterm_void_VTermPos_dest_VTermPos_src_void_user_7ad30b8e87` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_copy_cells ( VTermRect dest , VTermRect src , void ( * copycell ) ( VTermPos dest , VTermPos src , void * user ) , void * user )
@@ -168,10 +170,10 @@ void vterm_copy_cells ( VTermRect dest , VTermRect src , void ( * copycell ) ( V
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_copy_cells`](../ui.lm2#L10826):**
 
 ```lm2
-ui\terminal\libvterm\vterm_copy_cells(dest := input_dest; src := input_src; copycell := input_copycell; user := input_user)
+ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -186,9 +188,9 @@ ui\terminal\libvterm\vterm_copy_cells(dest := input_dest; src := input_src; copy
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
 
 ```c
 void vterm_free ( VTerm * vt )
@@ -212,10 +214,10 @@ void vterm_free ( VTerm * vt )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-**Форма вызова:**
+**Форма вызова [`vterm_free`](../ui.lm2#L11466):**
 
 ```lm2
-ui\terminal\libvterm\vterm_free(vt := input_vt)
+ui\terminal\libvterm\vterm_free(input_vt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -230,9 +232,9 @@ ui\terminal\libvterm\vterm_free(vt := input_vt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `VTermAttr` | Параметр исходного C-объявления. |
+| `attr` | `c.VTermAttr` | — |
 
 ```c
 VTermValueType vterm_get_attr_type ( VTermAttr attr )
@@ -240,10 +242,10 @@ VTermValueType vterm_get_attr_type ( VTermAttr attr )
 
 **Native result:** `VTermValueType`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_get_attr_type`](../ui.lm2#L10697):**
 
 ```lm2
-ui\terminal\libvterm\vterm_get_attr_type(attr := input_attr)
+ui\terminal\libvterm\vterm_get_attr_type(input_attr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -258,9 +260,9 @@ ui\terminal\libvterm\vterm_get_attr_type(attr := input_attr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prop` | `VTermProp` | Параметр исходного C-объявления. |
+| `prop` | `c.VTermProp` | — |
 
 ```c
 VTermValueType vterm_get_prop_type ( VTermProp prop )
@@ -268,10 +270,10 @@ VTermValueType vterm_get_prop_type ( VTermProp prop )
 
 **Native result:** `VTermValueType`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_get_prop_type`](../ui.lm2#L10720):**
 
 ```lm2
-ui\terminal\libvterm\vterm_get_prop_type(prop := input_prop)
+ui\terminal\libvterm\vterm_get_prop_type(input_prop)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -286,11 +288,11 @@ ui\terminal\libvterm\vterm_get_prop_type(prop := input_prop)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `const VTerm *` | Параметр исходного C-объявления. |
-| `rowsp` | `int *` | Параметр исходного C-объявления. |
-| `colsp` | `int *` | Параметр исходного C-объявления. |
+| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
+| `rowsp` | `@int` | — |
+| `colsp` | `@int` | — |
 
 ```c
 void vterm_get_size ( const VTerm * vt , int * rowsp , int * colsp )
@@ -298,10 +300,10 @@ void vterm_get_size ( const VTerm * vt , int * rowsp , int * colsp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_get_size`](../ui.lm2#L11022):**
 
 ```lm2
-ui\terminal\libvterm\vterm_get_size(vt := input_vt; rowsp := input_rowsp; colsp := input_colsp)
+ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -316,9 +318,9 @@ ui\terminal\libvterm\vterm_get_size(vt := input_vt; rowsp := input_rowsp; colsp 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `const VTerm *` | Параметр исходного C-объявления. |
+| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
 
 ```c
 int vterm_get_utf8 ( const VTerm * vt )
@@ -326,10 +328,10 @@ int vterm_get_utf8 ( const VTerm * vt )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_get_utf8`](../ui.lm2#L10743):**
 
 ```lm2
-ui\terminal\libvterm\vterm_get_utf8(vt := input_vt)
+ui\terminal\libvterm\vterm_get_utf8(input_vt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -344,11 +346,11 @@ ui\terminal\libvterm\vterm_get_utf8(vt := input_vt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
-| `bytes` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
+| `bytes` | `c.lmx_systems_libvterm_readonly_char_397309c12c` | — |
+| `len` | `size_t` | — |
 
 ```c
 size_t vterm_input_write ( VTerm * vt , const char * bytes , size_t len )
@@ -376,10 +378,10 @@ vterm_free(vt);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-**Форма вызова:**
+**Форма вызова [`vterm_input_write`](../ui.lm2#L11335):**
 
 ```lm2
-ui\terminal\libvterm\vterm_input_write(vt := input_vt; bytes := input_bytes; len := input_len)
+ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -394,9 +396,9 @@ ui\terminal\libvterm\vterm_input_write(vt := input_vt; bytes := input_bytes; len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
 
 ```c
 void vterm_keyboard_end_paste ( VTerm * vt )
@@ -404,10 +406,10 @@ void vterm_keyboard_end_paste ( VTerm * vt )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_keyboard_end_paste`](../ui.lm2#L11471):**
 
 ```lm2
-ui\terminal\libvterm\vterm_keyboard_end_paste(vt := input_vt)
+ui\terminal\libvterm\vterm_keyboard_end_paste(input_vt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,11 +424,11 @@ ui\terminal\libvterm\vterm_keyboard_end_paste(vt := input_vt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
-| `key` | `VTermKey` | Параметр исходного C-объявления. |
-| `mod` | `VTermModifier` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
+| `key` | `c.VTermKey` | — |
+| `mod` | `c.VTermModifier` | — |
 
 ```c
 void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )
@@ -434,10 +436,10 @@ void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_keyboard_key`](../ui.lm2#L11295):**
 
 ```lm2
-ui\terminal\libvterm\vterm_keyboard_key(vt := input_vt; key := input_key; mod := input_mod)
+ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -452,9 +454,9 @@ ui\terminal\libvterm\vterm_keyboard_key(vt := input_vt; key := input_key; mod :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
 
 ```c
 void vterm_keyboard_start_paste ( VTerm * vt )
@@ -462,10 +464,10 @@ void vterm_keyboard_start_paste ( VTerm * vt )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_keyboard_start_paste`](../ui.lm2#L11476):**
 
 ```lm2
-ui\terminal\libvterm\vterm_keyboard_start_paste(vt := input_vt)
+ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,11 +482,11 @@ ui\terminal\libvterm\vterm_keyboard_start_paste(vt := input_vt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
-| `c` | `uint32_t` | Параметр исходного C-объявления. |
-| `mod` | `VTermModifier` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
+| `c` | `c.uint32_t` | — |
+| `mod` | `c.VTermModifier` | — |
 
 ```c
 void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )
@@ -492,10 +494,10 @@ void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_keyboard_unichar`](../ui.lm2#L11348):**
 
 ```lm2
-ui\terminal\libvterm\vterm_keyboard_unichar(vt := input_vt; c := input_c; mod := input_mod)
+ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -510,12 +512,12 @@ ui\terminal\libvterm\vterm_keyboard_unichar(vt := input_vt; c := input_c; mod :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
-| `button` | `int` | Параметр исходного C-объявления. |
-| `pressed` | `bool` | Параметр исходного C-объявления. |
-| `mod` | `VTermModifier` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
+| `button` | `int` | — |
+| `pressed` | `c.bool` | — |
+| `mod` | `c.VTermModifier` | — |
 
 ```c
 void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier mod )
@@ -523,10 +525,10 @@ void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_mouse_button`](../ui.lm2#L11374):**
 
 ```lm2
-ui\terminal\libvterm\vterm_mouse_button(vt := input_vt; button := input_button; pressed := input_pressed; mod := input_mod)
+ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -541,12 +543,12 @@ ui\terminal\libvterm\vterm_mouse_button(vt := input_vt; button := input_button; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
-| `row` | `int` | Параметр исходного C-объявления. |
-| `col` | `int` | Параметр исходного C-объявления. |
-| `mod` | `VTermModifier` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
+| `row` | `int` | — |
+| `col` | `int` | — |
+| `mod` | `c.VTermModifier` | — |
 
 ```c
 void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )
@@ -554,10 +556,10 @@ void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_mouse_move`](../ui.lm2#L11402):**
 
 ```lm2
-ui\terminal\libvterm\vterm_mouse_move(vt := input_vt; row := input_row; col := input_col; mod := input_mod)
+ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -572,10 +574,10 @@ ui\terminal\libvterm\vterm_mouse_move(vt := input_vt; row := input_row; col := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rows` | `int` | Параметр исходного C-объявления. |
-| `cols` | `int` | Параметр исходного C-объявления. |
+| `rows` | `int` | — |
+| `cols` | `int` | — |
 
 ```c
 VTerm * vterm_new ( int rows , int cols )
@@ -605,10 +607,10 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-**Форма вызова:**
+**Форма вызова [`vterm_new`](../ui.lm2#L10798):**
 
 ```lm2
-ui\terminal\libvterm\vterm_new(rows := input_rows; cols := input_cols)
+ui\terminal\libvterm\vterm_new(input_rows input_cols)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -621,12 +623,12 @@ ui\terminal\libvterm\vterm_new(rows := input_rows; cols := input_cols)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rows` | `int` | Параметр исходного C-объявления. |
-| `cols` | `int` | Параметр исходного C-объявления. |
-| `funcs` | `VTermAllocatorFunctions *` | Параметр исходного C-объявления. |
-| `allocdata` | `void *` | Параметр исходного C-объявления. |
+| `rows` | `int` | — |
+| `cols` | `int` | — |
+| `funcs` | `@c.VTermAllocatorFunctions` | — |
+| `allocdata` | `@` | — |
 
 ```c
 VTerm * vterm_new_with_allocator ( int rows , int cols , VTermAllocatorFunctions * funcs , void * allocdata )
@@ -636,10 +638,10 @@ VTerm * vterm_new_with_allocator ( int rows , int cols , VTermAllocatorFunctions
 
 **Native result:** `VTerm *`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_new_with_allocator`](../ui.lm2#L11039):**
 
 ```lm2
-ui\terminal\libvterm\vterm_new_with_allocator(rows := input_rows; cols := input_cols; funcs := input_funcs; allocdata := input_allocdata)
+ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -652,9 +654,9 @@ ui\terminal\libvterm\vterm_new_with_allocator(rows := input_rows; cols := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
 
 ```c
 VTermScreen * vterm_obtain_screen ( VTerm * vt )
@@ -662,10 +664,10 @@ VTermScreen * vterm_obtain_screen ( VTerm * vt )
 
 **Native result:** `VTermScreen *`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_obtain_screen`](../ui.lm2#L11449):**
 
 ```lm2
-ui\terminal\libvterm\vterm_obtain_screen(vt := input_vt)
+ui\terminal\libvterm\vterm_obtain_screen(input_vt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -680,9 +682,9 @@ ui\terminal\libvterm\vterm_obtain_screen(vt := input_vt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
 
 ```c
 VTermState * vterm_obtain_state ( VTerm * vt )
@@ -690,10 +692,10 @@ VTermState * vterm_obtain_state ( VTerm * vt )
 
 **Native result:** `VTermState *`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_obtain_state`](../ui.lm2#L11458):**
 
 ```lm2
-ui\terminal\libvterm\vterm_obtain_state(vt := input_vt)
+ui\terminal\libvterm\vterm_obtain_state(input_vt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -708,9 +710,9 @@ ui\terminal\libvterm\vterm_obtain_state(vt := input_vt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `const VTerm *` | Параметр исходного C-объявления. |
+| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
 
 ```c
 size_t vterm_output_get_buffer_current ( const VTerm * vt )
@@ -718,10 +720,10 @@ size_t vterm_output_get_buffer_current ( const VTerm * vt )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_output_get_buffer_current`](../ui.lm2#L10752):**
 
 ```lm2
-ui\terminal\libvterm\vterm_output_get_buffer_current(vt := input_vt)
+ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -736,9 +738,9 @@ ui\terminal\libvterm\vterm_output_get_buffer_current(vt := input_vt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `const VTerm *` | Параметр исходного C-объявления. |
+| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
 
 ```c
 size_t vterm_output_get_buffer_remaining ( const VTerm * vt )
@@ -746,10 +748,10 @@ size_t vterm_output_get_buffer_remaining ( const VTerm * vt )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_output_get_buffer_remaining`](../ui.lm2#L10757):**
 
 ```lm2
-ui\terminal\libvterm\vterm_output_get_buffer_remaining(vt := input_vt)
+ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -764,9 +766,9 @@ ui\terminal\libvterm\vterm_output_get_buffer_remaining(vt := input_vt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `const VTerm *` | Параметр исходного C-объявления. |
+| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
 
 ```c
 size_t vterm_output_get_buffer_size ( const VTerm * vt )
@@ -776,10 +778,10 @@ size_t vterm_output_get_buffer_size ( const VTerm * vt )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_output_get_buffer_size`](../ui.lm2#L10764):**
 
 ```lm2
-ui\terminal\libvterm\vterm_output_get_buffer_size(vt := input_vt)
+ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -792,11 +794,11 @@ ui\terminal\libvterm\vterm_output_get_buffer_size(vt := input_vt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
+| `buffer` | `@char` | — |
+| `len` | `size_t` | — |
 
 ```c
 size_t vterm_output_read ( VTerm * vt , char * buffer , size_t len )
@@ -806,10 +808,10 @@ size_t vterm_output_read ( VTerm * vt , char * buffer , size_t len )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_output_read`](../ui.lm2#L11430):**
 
 ```lm2
-ui\terminal\libvterm\vterm_output_read(vt := input_vt; buffer := input_buffer; len := input_len)
+ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -822,11 +824,11 @@ ui\terminal\libvterm\vterm_output_read(vt := input_vt; buffer := input_buffer; l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
-| `func` | `VTermOutputCallback *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
+| `func` | `@c.VTermOutputCallback` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_output_set_callback ( VTerm * vt , VTermOutputCallback * func , void * user )
@@ -834,10 +836,10 @@ void vterm_output_set_callback ( VTerm * vt , VTermOutputCallback * func , void 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_output_set_callback`](../ui.lm2#L11415):**
 
 ```lm2
-ui\terminal\libvterm\vterm_output_set_callback(vt := input_vt; func := input_func; user := input_user)
+ui\terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -852,9 +854,9 @@ ui\terminal\libvterm\vterm_output_set_callback(vt := input_vt; func := input_fun
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
 
 ```c
 void * vterm_parser_get_cbdata ( VTerm * vt )
@@ -862,10 +864,10 @@ void * vterm_parser_get_cbdata ( VTerm * vt )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_parser_get_cbdata`](../ui.lm2#L11440):**
 
 ```lm2
-ui\terminal\libvterm\vterm_parser_get_cbdata(vt := input_vt)
+ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -880,11 +882,11 @@ ui\terminal\libvterm\vterm_parser_get_cbdata(vt := input_vt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
-| `callbacks` | `const VTermParserCallbacks *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
+| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermParserCallbacks_2bd0a4d1b5` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_parser_set_callbacks ( VTerm * vt , const VTermParserCallbacks * callbacks , void * user )
@@ -912,10 +914,10 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-**Форма вызова:**
+**Форма вызова [`vterm_parser_set_callbacks`](../ui.lm2#L11321):**
 
 ```lm2
-ui\terminal\libvterm\vterm_parser_set_callbacks(vt := input_vt; callbacks := input_callbacks; user := input_user)
+ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -930,10 +932,10 @@ ui\terminal\libvterm\vterm_parser_set_callbacks(vt := input_vt; callbacks := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
-| `emit` | `bool` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
+| `emit` | `c.bool` | — |
 
 ```c
 void vterm_parser_set_emit_nul ( VTerm * vt , bool emit )
@@ -963,10 +965,10 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-**Форма вызова:**
+**Форма вызова [`vterm_parser_set_emit_nul`](../ui.lm2#L11308):**
 
 ```lm2
-ui\terminal\libvterm\vterm_parser_set_emit_nul(vt := input_vt; emit := input_emit)
+ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -979,10 +981,10 @@ ui\terminal\libvterm\vterm_parser_set_emit_nul(vt := input_vt; emit := input_emi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `VTermPos` | Параметр исходного C-объявления. |
-| `b` | `VTermPos` | Параметр исходного C-объявления. |
+| `a` | `c.VTermPos` | — |
+| `b` | `c.VTermPos` | — |
 
 ```c
 static inline int vterm_pos_cmp ( VTermPos a , VTermPos b )
@@ -992,10 +994,10 @@ static inline int vterm_pos_cmp ( VTermPos a , VTermPos b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_pos_cmp`](../ui.lm2#L10710):**
 
 ```lm2
-ui\terminal\libvterm\vterm_pos_cmp(a := input_a; b := input_b)
+ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1008,10 +1010,10 @@ ui\terminal\libvterm\vterm_pos_cmp(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `VTermRect` | Параметр исходного C-объявления. |
-| `p` | `VTermPos` | Параметр исходного C-объявления. |
+| `r` | `c.VTermRect` | — |
+| `p` | `c.VTermPos` | — |
 
 ```c
 static inline int vterm_rect_contains ( VTermRect r , VTermPos p )
@@ -1021,10 +1023,10 @@ true, если прямоугольник содержит точку
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_rect_contains`](../ui.lm2#L10811):**
 
 ```lm2
-ui\terminal\libvterm\vterm_rect_contains(r := input_r; p := input_p)
+ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1037,11 +1039,11 @@ ui\terminal\libvterm\vterm_rect_contains(r := input_r; p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rect` | `VTermRect *` | Параметр исходного C-объявления. |
-| `row_delta` | `int` | Параметр исходного C-объявления. |
-| `col_delta` | `int` | Параметр исходного C-объявления. |
+| `rect` | `@c.VTermRect` | — |
+| `row_delta` | `int` | — |
+| `col_delta` | `int` | — |
 
 ```c
 static inline void vterm_rect_move ( VTermRect * rect , int row_delta , int col_delta )
@@ -1051,10 +1053,10 @@ static inline void vterm_rect_move ( VTermRect * rect , int row_delta , int col_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_rect_move`](../ui.lm2#L11081):**
 
 ```lm2
-ui\terminal\libvterm\vterm_rect_move(rect := input_rect; row_delta := input_row_delta; col_delta := input_col_delta)
+ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1067,10 +1069,10 @@ ui\terminal\libvterm\vterm_rect_move(rect := input_rect; row_delta := input_row_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `const VTermScreen *` | Параметр исходного C-объявления. |
-| `col` | `VTermColor *` | Параметр исходного C-объявления. |
+| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `col` | `@c.VTermColor` | — |
 
 ```c
 void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor * col )
@@ -1080,10 +1082,10 @@ void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_convert_color_to_rgb`](../ui.lm2#L10884):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(screen := input_screen; col := input_col)
+ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1096,10 +1098,10 @@ ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(screen := input_screen; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `VTermScreen *` | Параметр исходного C-объявления. |
-| `altscreen` | `int` | Параметр исходного C-объявления. |
+| `screen` | `@c.VTermScreen` | — |
+| `altscreen` | `int` | — |
 
 ```c
 void vterm_screen_enable_altscreen ( VTermScreen * screen , int altscreen )
@@ -1109,10 +1111,10 @@ void vterm_screen_enable_altscreen ( VTermScreen * screen , int altscreen )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_enable_altscreen`](../ui.lm2#L11155):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_enable_altscreen(screen := input_screen; altscreen := input_altscreen)
+ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1125,10 +1127,10 @@ ui\terminal\libvterm\vterm_screen_enable_altscreen(screen := input_screen; altsc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `VTermScreen *` | Параметр исходного C-объявления. |
-| `reflow` | `bool` | Параметр исходного C-объявления. |
+| `screen` | `@c.VTermScreen` | — |
+| `reflow` | `c.bool` | — |
 
 ```c
 void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )
@@ -1136,10 +1138,10 @@ void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_enable_reflow`](../ui.lm2#L11103):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_enable_reflow(screen := input_screen; reflow := input_reflow)
+ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1154,9 +1156,9 @@ ui\terminal\libvterm\vterm_screen_enable_reflow(screen := input_screen; reflow :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `VTermScreen *` | Параметр исходного C-объявления. |
+| `screen` | `@c.VTermScreen` | — |
 
 ```c
 void vterm_screen_flush_damage ( VTermScreen * screen )
@@ -1164,10 +1166,10 @@ void vterm_screen_flush_damage ( VTermScreen * screen )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_flush_damage`](../ui.lm2#L11499):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_flush_damage(screen := input_screen)
+ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1182,12 +1184,12 @@ ui\terminal\libvterm\vterm_screen_flush_damage(screen := input_screen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `const VTermScreen *` | Параметр исходного C-объявления. |
-| `extent` | `VTermRect *` | Параметр исходного C-объявления. |
-| `pos` | `VTermPos` | Параметр исходного C-объявления. |
-| `attrs` | `VTermAttrMask` | Параметр исходного C-объявления. |
+| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `extent` | `@c.VTermRect` | — |
+| `pos` | `c.VTermPos` | — |
+| `attrs` | `c.VTermAttrMask` | — |
 
 ```c
 int vterm_screen_get_attrs_extent ( const VTermScreen * screen , VTermRect * extent , VTermPos pos , VTermAttrMask attrs )
@@ -1195,10 +1197,10 @@ int vterm_screen_get_attrs_extent ( const VTermScreen * screen , VTermRect * ext
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_get_attrs_extent`](../ui.lm2#L10900):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_get_attrs_extent(screen := input_screen; extent := input_extent; pos := input_pos; attrs := input_attrs)
+ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1213,9 +1215,9 @@ ui\terminal\libvterm\vterm_screen_get_attrs_extent(screen := input_screen; exten
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `VTermScreen *` | Параметр исходного C-объявления. |
+| `screen` | `@c.VTermScreen` | — |
 
 ```c
 void * vterm_screen_get_cbdata ( VTermScreen * screen )
@@ -1223,10 +1225,10 @@ void * vterm_screen_get_cbdata ( VTermScreen * screen )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_get_cbdata`](../ui.lm2#L11486):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_get_cbdata(screen := input_screen)
+ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1241,11 +1243,11 @@ ui\terminal\libvterm\vterm_screen_get_cbdata(screen := input_screen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `const VTermScreen *` | Параметр исходного C-объявления. |
-| `pos` | `VTermPos` | Параметр исходного C-объявления. |
-| `cell` | `VTermScreenCell *` | Параметр исходного C-объявления. |
+| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `pos` | `c.VTermPos` | — |
+| `cell` | `@c.VTermScreenCell` | — |
 
 ```c
 int vterm_screen_get_cell ( const VTermScreen * screen , VTermPos pos , VTermScreenCell * cell )
@@ -1255,10 +1257,10 @@ int vterm_screen_get_cell ( const VTermScreen * screen , VTermPos pos , VTermScr
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_get_cell`](../ui.lm2#L10872):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_get_cell(screen := input_screen; pos := input_pos; cell := input_cell)
+ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1271,12 +1273,12 @@ ui\terminal\libvterm\vterm_screen_get_cell(screen := input_screen; pos := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `const VTermScreen *` | Параметр исходного C-объявления. |
-| `chars` | `uint32_t *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `rect` | `const VTermRect` | Параметр исходного C-объявления. |
+| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `chars` | `@c.uint32_t` | — |
+| `len` | `size_t` | — |
+| `rect` | `c.lmx_systems_libvterm_readonly_VTermRect_8b72588425` | — |
 
 ```c
 size_t vterm_screen_get_chars ( const VTermScreen * screen , uint32_t * chars , size_t len , const VTermRect rect )
@@ -1286,10 +1288,10 @@ size_t vterm_screen_get_chars ( const VTermScreen * screen , uint32_t * chars , 
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_get_chars`](../ui.lm2#L10917):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_get_chars(screen := input_screen; chars := input_chars; len := input_len; rect := input_rect)
+ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1302,12 +1304,12 @@ ui\terminal\libvterm\vterm_screen_get_chars(screen := input_screen; chars := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `const VTermScreen *` | Параметр исходного C-объявления. |
-| `str` | `char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `rect` | `const VTermRect` | Параметр исходного C-объявления. |
+| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `str` | `@char` | — |
+| `len` | `size_t` | — |
+| `rect` | `c.lmx_systems_libvterm_readonly_VTermRect_8b72588425` | — |
 
 ```c
 size_t vterm_screen_get_text ( const VTermScreen * screen , char * str , size_t len , const VTermRect rect )
@@ -1315,10 +1317,10 @@ size_t vterm_screen_get_text ( const VTermScreen * screen , char * str , size_t 
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_get_text`](../ui.lm2#L10933):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_get_text(screen := input_screen; str := input_str; len := input_len; rect := input_rect)
+ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1333,9 +1335,9 @@ ui\terminal\libvterm\vterm_screen_get_text(screen := input_screen; str := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `VTermScreen *` | Параметр исходного C-объявления. |
+| `screen` | `@c.VTermScreen` | — |
 
 ```c
 void * vterm_screen_get_unrecognised_fbdata ( VTermScreen * screen )
@@ -1343,10 +1345,10 @@ void * vterm_screen_get_unrecognised_fbdata ( VTermScreen * screen )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_get_unrecognised_fbdata`](../ui.lm2#L11491):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(screen := input_screen)
+ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1361,10 +1363,10 @@ ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(screen := input_screen
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `const VTermScreen *` | Параметр исходного C-объявления. |
-| `pos` | `VTermPos` | Параметр исходного C-объявления. |
+| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `pos` | `c.VTermPos` | — |
 
 ```c
 int vterm_screen_is_eol ( const VTermScreen * screen , VTermPos pos )
@@ -1372,10 +1374,10 @@ int vterm_screen_is_eol ( const VTermScreen * screen , VTermPos pos )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_is_eol`](../ui.lm2#L10857):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_is_eol(screen := input_screen; pos := input_pos)
+ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1390,10 +1392,10 @@ ui\terminal\libvterm\vterm_screen_is_eol(screen := input_screen; pos := input_po
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `VTermScreen *` | Параметр исходного C-объявления. |
-| `hard` | `int` | Параметр исходного C-объявления. |
+| `screen` | `@c.VTermScreen` | — |
+| `hard` | `int` | — |
 
 ```c
 void vterm_screen_reset ( VTermScreen * screen , int hard )
@@ -1401,10 +1403,10 @@ void vterm_screen_reset ( VTermScreen * screen , int hard )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_reset`](../ui.lm2#L11165):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_reset(screen := input_screen; hard := input_hard)
+ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1419,11 +1421,11 @@ ui\terminal\libvterm\vterm_screen_reset(screen := input_screen; hard := input_ha
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `VTermScreen *` | Параметр исходного C-объявления. |
-| `callbacks` | `const VTermScreenCallbacks *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `screen` | `@c.VTermScreen` | — |
+| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermScreenCallbacks_3ac22c13c6` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_screen_set_callbacks ( VTermScreen * screen , const VTermScreenCallbacks * callbacks , void * user )
@@ -1431,10 +1433,10 @@ void vterm_screen_set_callbacks ( VTermScreen * screen , const VTermScreenCallba
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_set_callbacks`](../ui.lm2#L11130):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_set_callbacks(screen := input_screen; callbacks := input_callbacks; user := input_user)
+ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1449,10 +1451,10 @@ ui\terminal\libvterm\vterm_screen_set_callbacks(screen := input_screen; callback
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `VTermScreen *` | Параметр исходного C-объявления. |
-| `size` | `VTermDamageSize` | Параметр исходного C-объявления. |
+| `screen` | `@c.VTermScreen` | — |
+| `size` | `c.VTermDamageSize` | — |
 
 ```c
 void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size )
@@ -1460,10 +1462,10 @@ void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_set_damage_merge`](../ui.lm2#L11092):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_set_damage_merge(screen := input_screen; size := input_size)
+ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1478,11 +1480,11 @@ ui\terminal\libvterm\vterm_screen_set_damage_merge(screen := input_screen; size 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `VTermScreen *` | Параметр исходного C-объявления. |
-| `default_fg` | `const VTermColor *` | Параметр исходного C-объявления. |
-| `default_bg` | `const VTermColor *` | Параметр исходного C-объявления. |
+| `screen` | `@c.VTermScreen` | — |
+| `default_fg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `default_bg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
 
 ```c
 void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor * default_fg , const VTermColor * default_bg )
@@ -1492,10 +1494,10 @@ void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor *
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_set_default_colors`](../ui.lm2#L11117):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_set_default_colors(screen := input_screen; default_fg := input_default_fg; default_bg := input_default_bg)
+ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1508,11 +1510,11 @@ ui\terminal\libvterm\vterm_screen_set_default_colors(screen := input_screen; def
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `VTermScreen *` | Параметр исходного C-объявления. |
-| `fallbacks` | `const VTermStateFallbacks *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `screen` | `@c.VTermScreen` | — |
+| `fallbacks` | `c.lmx_systems_libvterm_readonly_VTermStateFallbacks_cd2049faaa` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_screen_set_unrecognised_fallbacks ( VTermScreen * screen , const VTermStateFallbacks * fallbacks , void * user )
@@ -1520,10 +1522,10 @@ void vterm_screen_set_unrecognised_fallbacks ( VTermScreen * screen , const VTer
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_screen_set_unrecognised_fallbacks`](../ui.lm2#L11143):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(screen := input_screen; fallbacks := input_fallbacks; user := input_user)
+ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1538,14 +1540,14 @@ ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(screen := input_scr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rect` | `VTermRect` | Параметр исходного C-объявления. |
-| `downward` | `int` | Параметр исходного C-объявления. |
-| `rightward` | `int` | Параметр исходного C-объявления. |
-| `moverect` | `int ( * ) ( VTermRect src , VTermRect dest , void * user )` | Параметр исходного C-объявления. |
-| `eraserect` | `int ( * ) ( VTermRect rect , int selective , void * user )` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `rect` | `c.VTermRect` | — |
+| `downward` | `int` | — |
+| `rightward` | `int` | — |
+| `moverect` | `c.lmx_systems_libvterm_int_VTermRect_src_VTermRect_dest_void_user_c0d333cc58` | — |
+| `eraserect` | `c.lmx_systems_libvterm_int_VTermRect_rect_int_selective_void_user_fa025860b8` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_scroll_rect ( VTermRect rect , int downward , int rightward , int ( * moverect ) ( VTermRect src , VTermRect dest , void * user ) , int ( * eraserect ) ( VTermRect rect , int selective , void * user ) , void * user )
@@ -1553,10 +1555,10 @@ void vterm_scroll_rect ( VTermRect rect , int downward , int rightward , int ( *
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_scroll_rect`](../ui.lm2#L10845):**
 
 ```lm2
-ui\terminal\libvterm\vterm_scroll_rect(rect := input_rect; downward := input_downward; rightward := input_rightward; moverect := input_moverect; eraserect := input_eraserect; user := input_user)
+ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1571,11 +1573,11 @@ ui\terminal\libvterm\vterm_scroll_rect(rect := input_rect; downward := input_dow
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
-| `rows` | `int` | Параметр исходного C-объявления. |
-| `cols` | `int` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
+| `rows` | `int` | — |
+| `cols` | `int` | — |
 
 ```c
 void vterm_set_size ( VTerm * vt , int rows , int cols )
@@ -1583,10 +1585,10 @@ void vterm_set_size ( VTerm * vt , int rows , int cols )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_set_size`](../ui.lm2#L11387):**
 
 ```lm2
-ui\terminal\libvterm\vterm_set_size(vt := input_vt; rows := input_rows; cols := input_cols)
+ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1601,10 +1603,10 @@ ui\terminal\libvterm\vterm_set_size(vt := input_vt; rows := input_rows; cols := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `VTerm *` | Параметр исходного C-объявления. |
-| `is_utf8` | `int` | Параметр исходного C-объявления. |
+| `vt` | `@c.VTerm` | — |
+| `is_utf8` | `int` | — |
 
 ```c
 void vterm_set_utf8 ( VTerm * vt , int is_utf8 )
@@ -1632,10 +1634,10 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-**Форма вызова:**
+**Форма вызова [`vterm_set_utf8`](../ui.lm2#L11359):**
 
 ```lm2
-ui\terminal\libvterm\vterm_set_utf8(vt := input_vt; is_utf8 := input_is_utf8)
+ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1650,10 +1652,10 @@ ui\terminal\libvterm\vterm_set_utf8(vt := input_vt; is_utf8 := input_is_utf8)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `const VTermState *` | — это instance VTermState, из которого следует извлечь цветовую палитру. |
-| `col` | `VTermColor *` | — это pointer на instance VTermColor, который необходимо преобразовать в цвет RGB. |
+| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — это instance VTermState, из которого следует извлечь цветовую палитру. |
+| `col` | `@c.VTermColor` | — это pointer на instance VTermColor, который необходимо преобразовать в цвет RGB. |
 
 ```c
 void vterm_state_convert_color_to_rgb ( const VTermState * state , VTermColor * col )
@@ -1663,10 +1665,10 @@ void vterm_state_convert_color_to_rgb ( const VTermState * state , VTermColor * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_convert_color_to_rgb`](../ui.lm2#L10998):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_convert_color_to_rgb(state := input_state; col := input_col)
+ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1679,9 +1681,9 @@ ui\terminal\libvterm\vterm_state_convert_color_to_rgb(state := input_state; col 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `VTermState *` | Параметр исходного C-объявления. |
+| `state` | `@c.VTermState` | — |
 
 ```c
 void vterm_state_focus_in ( VTermState * state )
@@ -1689,10 +1691,10 @@ void vterm_state_focus_in ( VTermState * state )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_focus_in`](../ui.lm2#L11522):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_focus_in(state := input_state)
+ui\terminal\libvterm\vterm_state_focus_in(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1707,9 +1709,9 @@ ui\terminal\libvterm\vterm_state_focus_in(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `VTermState *` | Параметр исходного C-объявления. |
+| `state` | `@c.VTermState` | — |
 
 ```c
 void vterm_state_focus_out ( VTermState * state )
@@ -1717,10 +1719,10 @@ void vterm_state_focus_out ( VTermState * state )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_focus_out`](../ui.lm2#L11527):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_focus_out(state := input_state)
+ui\terminal\libvterm\vterm_state_focus_out(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1735,9 +1737,9 @@ ui\terminal\libvterm\vterm_state_focus_out(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `VTermState *` | Параметр исходного C-объявления. |
+| `state` | `@c.VTermState` | — |
 
 ```c
 void * vterm_state_get_cbdata ( VTermState * state )
@@ -1745,10 +1747,10 @@ void * vterm_state_get_cbdata ( VTermState * state )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_get_cbdata`](../ui.lm2#L11509):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_cbdata(state := input_state)
+ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1763,10 +1765,10 @@ ui\terminal\libvterm\vterm_state_get_cbdata(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `const VTermState *` | Параметр исходного C-объявления. |
-| `cursorpos` | `VTermPos *` | Параметр исходного C-объявления. |
+| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `cursorpos` | `@c.VTermPos` | — |
 
 ```c
 void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos )
@@ -1774,10 +1776,10 @@ void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_get_cursorpos`](../ui.lm2#L11009):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_cursorpos(state := input_state; cursorpos := input_cursorpos)
+ui\terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1792,11 +1794,11 @@ ui\terminal\libvterm\vterm_state_get_cursorpos(state := input_state; cursorpos :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `const VTermState *` | Параметр исходного C-объявления. |
-| `default_fg` | `VTermColor *` | Параметр исходного C-объявления. |
-| `default_bg` | `VTermColor *` | Параметр исходного C-объявления. |
+| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `default_fg` | `@c.VTermColor` | — |
+| `default_bg` | `@c.VTermColor` | — |
 
 ```c
 void vterm_state_get_default_colors ( const VTermState * state , VTermColor * default_fg , VTermColor * default_bg )
@@ -1804,10 +1806,10 @@ void vterm_state_get_default_colors ( const VTermState * state , VTermColor * de
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_get_default_colors`](../ui.lm2#L10985):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_default_colors(state := input_state; default_fg := input_default_fg; default_bg := input_default_bg)
+ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1822,10 +1824,10 @@ ui\terminal\libvterm\vterm_state_get_default_colors(state := input_state; defaul
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `const VTermState *` | Параметр исходного C-объявления. |
-| `row` | `int` | Параметр исходного C-объявления. |
+| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `row` | `int` | — |
 
 ```c
 const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int row )
@@ -1833,10 +1835,10 @@ const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int 
 
 **Native result:** `const VTermLineInfo *`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_get_lineinfo`](../ui.lm2#L10959):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_lineinfo(state := input_state; row := input_row)
+ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1851,11 +1853,11 @@ ui\terminal\libvterm\vterm_state_get_lineinfo(state := input_state; row := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `const VTermState *` | Параметр исходного C-объявления. |
-| `index` | `int` | Параметр исходного C-объявления. |
-| `col` | `VTermColor *` | Параметр исходного C-объявления. |
+| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `index` | `int` | — |
+| `col` | `@c.VTermColor` | — |
 
 ```c
 void vterm_state_get_palette_color ( const VTermState * state , int index , VTermColor * col )
@@ -1863,10 +1865,10 @@ void vterm_state_get_palette_color ( const VTermState * state , int index , VTer
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_get_palette_color`](../ui.lm2#L10972):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_palette_color(state := input_state; index := input_index; col := input_col)
+ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1881,11 +1883,11 @@ ui\terminal\libvterm\vterm_state_get_palette_color(state := input_state; index :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `const VTermState *` | Параметр исходного C-объявления. |
-| `attr` | `VTermAttr` | Параметр исходного C-объявления. |
-| `val` | `VTermValue *` | Параметр исходного C-объявления. |
+| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `attr` | `c.VTermAttr` | — |
+| `val` | `@c.VTermValue` | — |
 
 ```c
 int vterm_state_get_penattr ( const VTermState * state , VTermAttr attr , VTermValue * val )
@@ -1893,10 +1895,10 @@ int vterm_state_get_penattr ( const VTermState * state , VTermAttr attr , VTermV
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_get_penattr`](../ui.lm2#L10947):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_penattr(state := input_state; attr := input_attr; val := input_val)
+ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1911,9 +1913,9 @@ ui\terminal\libvterm\vterm_state_get_penattr(state := input_state; attr := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `VTermState *` | Параметр исходного C-объявления. |
+| `state` | `@c.VTermState` | — |
 
 ```c
 void * vterm_state_get_unrecognised_fbdata ( VTermState * state )
@@ -1921,10 +1923,10 @@ void * vterm_state_get_unrecognised_fbdata ( VTermState * state )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_get_unrecognised_fbdata`](../ui.lm2#L11514):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(state := input_state)
+ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1939,10 +1941,10 @@ ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(state := input_state)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `VTermState *` | Параметр исходного C-объявления. |
-| `hard` | `int` | Параметр исходного C-объявления. |
+| `state` | `@c.VTermState` | — |
+| `hard` | `int` | — |
 
 ```c
 void vterm_state_reset ( VTermState * state , int hard )
@@ -1950,10 +1952,10 @@ void vterm_state_reset ( VTermState * state , int hard )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_reset`](../ui.lm2#L11269):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_reset(state := input_state; hard := input_hard)
+ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1968,11 +1970,11 @@ ui\terminal\libvterm\vterm_state_reset(state := input_state; hard := input_hard)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `VTermState *` | Параметр исходного C-объявления. |
-| `mask` | `VTermSelectionMask` | Параметр исходного C-объявления. |
-| `frag` | `VTermStringFragment` | Параметр исходного C-объявления. |
+| `state` | `@c.VTermState` | — |
+| `mask` | `c.VTermSelectionMask` | — |
+| `frag` | `c.VTermStringFragment` | — |
 
 ```c
 void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask , VTermStringFragment frag )
@@ -1980,10 +1982,10 @@ void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_send_selection`](../ui.lm2#L11192):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_send_selection(state := input_state; mask := input_mask; frag := input_frag)
+ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1998,10 +2000,10 @@ ui\terminal\libvterm\vterm_state_send_selection(state := input_state; mask := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `VTermState *` | Параметр исходного C-объявления. |
-| `bold_is_highbright` | `int` | Параметр исходного C-объявления. |
+| `state` | `@c.VTermState` | — |
+| `bold_is_highbright` | `int` | — |
 
 ```c
 void vterm_state_set_bold_highbright ( VTermState * state , int bold_is_highbright )
@@ -2009,10 +2011,10 @@ void vterm_state_set_bold_highbright ( VTermState * state , int bold_is_highbrig
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_set_bold_highbright`](../ui.lm2#L11259):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_bold_highbright(state := input_state; bold_is_highbright := input_bold_is_highbright)
+ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2027,11 +2029,11 @@ ui\terminal\libvterm\vterm_state_set_bold_highbright(state := input_state; bold_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `VTermState *` | Параметр исходного C-объявления. |
-| `callbacks` | `const VTermStateCallbacks *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `state` | `@c.VTermState` | — |
+| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermStateCallbacks_e8732e562f` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_state_set_callbacks ( VTermState * state , const VTermStateCallbacks * callbacks , void * user )
@@ -2039,10 +2041,10 @@ void vterm_state_set_callbacks ( VTermState * state , const VTermStateCallbacks 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_set_callbacks`](../ui.lm2#L11235):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_callbacks(state := input_state; callbacks := input_callbacks; user := input_user)
+ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2057,11 +2059,11 @@ ui\terminal\libvterm\vterm_state_set_callbacks(state := input_state; callbacks :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `VTermState *` | Параметр исходного C-объявления. |
-| `default_fg` | `const VTermColor *` | Параметр исходного C-объявления. |
-| `default_bg` | `const VTermColor *` | Параметр исходного C-объявления. |
+| `state` | `@c.VTermState` | — |
+| `default_fg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `default_bg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
 
 ```c
 void vterm_state_set_default_colors ( VTermState * state , const VTermColor * default_fg , const VTermColor * default_bg )
@@ -2069,10 +2071,10 @@ void vterm_state_set_default_colors ( VTermState * state , const VTermColor * de
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_set_default_colors`](../ui.lm2#L11205):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_default_colors(state := input_state; default_fg := input_default_fg; default_bg := input_default_bg)
+ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2087,11 +2089,11 @@ ui\terminal\libvterm\vterm_state_set_default_colors(state := input_state; defaul
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `VTermState *` | Параметр исходного C-объявления. |
-| `index` | `int` | Параметр исходного C-объявления. |
-| `col` | `const VTermColor *` | Параметр исходного C-объявления. |
+| `state` | `@c.VTermState` | — |
+| `index` | `int` | — |
+| `col` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
 
 ```c
 void vterm_state_set_palette_color ( VTermState * state , int index , const VTermColor * col )
@@ -2099,10 +2101,10 @@ void vterm_state_set_palette_color ( VTermState * state , int index , const VTer
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_set_palette_color`](../ui.lm2#L11282):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_palette_color(state := input_state; index := input_index; col := input_col)
+ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2117,13 +2119,13 @@ ui\terminal\libvterm\vterm_state_set_palette_color(state := input_state; index :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `VTermState *` | Параметр исходного C-объявления. |
-| `callbacks` | `const VTermSelectionCallbacks *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t` | Параметр исходного C-объявления. |
+| `state` | `@c.VTermState` | — |
+| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermSelectionCallbacks_210dcf155b` | — |
+| `user` | `@` | — |
+| `buffer` | `@char` | — |
+| `buflen` | `size_t` | — |
 
 ```c
 void vterm_state_set_selection_callbacks ( VTermState * state , const VTermSelectionCallbacks * callbacks , void * user , char * buffer , size_t buflen )
@@ -2131,10 +2133,10 @@ void vterm_state_set_selection_callbacks ( VTermState * state , const VTermSelec
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_set_selection_callbacks`](../ui.lm2#L11222):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_selection_callbacks(state := input_state; callbacks := input_callbacks; user := input_user; buffer := input_buffer; buflen := input_buflen)
+ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2149,11 +2151,11 @@ ui\terminal\libvterm\vterm_state_set_selection_callbacks(state := input_state; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `VTermState *` | Параметр исходного C-объявления. |
-| `prop` | `VTermProp` | Параметр исходного C-объявления. |
-| `val` | `VTermValue *` | Параметр исходного C-объявления. |
+| `state` | `@c.VTermState` | — |
+| `prop` | `c.VTermProp` | — |
+| `val` | `@c.VTermValue` | — |
 
 ```c
 int vterm_state_set_termprop ( VTermState * state , VTermProp prop , VTermValue * val )
@@ -2161,10 +2163,10 @@ int vterm_state_set_termprop ( VTermState * state , VTermProp prop , VTermValue 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_set_termprop`](../ui.lm2#L11179):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_termprop(state := input_state; prop := input_prop; val := input_val)
+ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2179,11 +2181,11 @@ ui\terminal\libvterm\vterm_state_set_termprop(state := input_state; prop := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `VTermState *` | Параметр исходного C-объявления. |
-| `fallbacks` | `const VTermStateFallbacks *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `state` | `@c.VTermState` | — |
+| `fallbacks` | `c.lmx_systems_libvterm_readonly_VTermStateFallbacks_cd2049faaa` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_state_set_unrecognised_fallbacks ( VTermState * state , const VTermStateFallbacks * fallbacks , void * user )
@@ -2191,10 +2193,10 @@ void vterm_state_set_unrecognised_fallbacks ( VTermState * state , const VTermSt
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`vterm_state_set_unrecognised_fallbacks`](../ui.lm2#L11248):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(state := input_state; fallbacks := input_fallbacks; user := input_user)
+ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

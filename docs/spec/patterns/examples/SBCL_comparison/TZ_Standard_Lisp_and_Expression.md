@@ -25,9 +25,9 @@ parser modes, типов операнда или дополнительных VM
 [границы групп](../../../LMX_semantics.en.md#operand-right-only-opening),
 [единая композиция](../../../LMX_semantics.en.md#composition).
 
-1. `signatureData(inputs; void; labels)` по существующему договору **не создаёт
+1. `signatureData(inputs void labels)` по существующему договору **не создаёт
    return declaration**. Поэтому обычный поток входов содержит ровно left/right;
-   отдельный `signatureData((); R; ())` добавляет один return:R, либо ничего для
+   отдельный `signatureData((), R, ())` добавляет один return:R, либо ничего для
    procedure. Проверить это на фактическом графе.
 2. `FxOwnPolicy` хранит `source:=contract`; provider `callable` должен сохранить
    обычные DATA declarations, разрешение dynamic и required и две готовые константы. Проверить

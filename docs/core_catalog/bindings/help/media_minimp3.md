@@ -4,18 +4,20 @@ Pinned source version: `48e3a085f0e1a99446b34614e1e7f17f09dc2e82`. License: CC0-
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_78e4e0e0ed659329"></a>
 ## `mp3dec_decode_frame`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_t *` | decoder state, initialized with mp3dec_init |
-| `mp3` | `const uint8_t *` | buffer of compressed MPEG data |
+| `dec` | `@c.mp3dec_t` | decoder state, initialized with mp3dec_init |
+| `mp3` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | buffer of compressed MPEG data |
 | `mp3_bytes` | `int` | number of bytes available in mp3 |
-| `pcm` | `mp3d_sample_t *` | output buffer for PCM samples, or NULL to only inspect the header |
-| `info` | `mp3dec_frame_info_t *` | receives frame metadata; info->frame_bytes is always set to the number of consumed (or skippable) bytes, even when 0 is returned |
+| `pcm` | `@c.mp3d_sample_t` | output buffer for PCM samples, or NULL to only inspect the header |
+| `info` | `@c.mp3dec_frame_info_t` | receives frame metadata; info->frame_bytes is always set to the number of consumed (or skippable) bytes, even when 0 is returned |
 
 ```c
 int mp3dec_decode_frame ( mp3dec_t * dec , const uint8_t * mp3 , int mp3_bytes , mp3d_sample_t * pcm , mp3dec_frame_info_t * info )
@@ -25,10 +27,10 @@ Decodes one MPEG frame, first locating the next frame and skipping any leading g
 
 **Result:** number of PCM samples per channel, or 0 on error/EOF
 
-**Call shape:**
+**Call shape [`mp3dec_decode_frame`](../audio.lm2#L50149):**
 
 ```lm2
-audio\minimp3\mp3dec_decode_frame(dec := input_dec; mp3 := input_mp3; mp3_bytes := input_mp3_bytes; pcm := input_pcm; info := input_info)
+audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -41,9 +43,9 @@ Source: [minimp3.h:1791](https://github.com/lieff/minimp3/blob/48e3a085f0e1a9944
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const char *` | Parameter of the source C declaration. |
+| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
 
 ```c
 int mp3dec_detect ( const char * file_name )
@@ -53,10 +55,10 @@ stdio versions of file detect, load, iterate and stream
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_detect`](../audio.lm2#L49875):**
 
 ```lm2
-audio\minimp3\mp3dec_detect(file_name := input_file_name)
+audio\minimp3\mp3dec_detect(input_file_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,10 +71,10 @@ Source: [minimp3_ex.h:128](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const uint8_t *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
+| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `buf_size` | `size_t` | — |
 
 ```c
 int mp3dec_detect_buf ( const uint8_t * buf , size_t buf_size )
@@ -82,10 +84,10 @@ detect mp3/mpa format
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_detect_buf`](../audio.lm2#L49925):**
 
 ```lm2
-audio\minimp3\mp3dec_detect_buf(buf := input_buf; buf_size := input_buf_size)
+audio\minimp3\mp3dec_detect_buf(input_buf input_buf_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,11 +100,11 @@ Source: [minimp3_ex.h:111](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `io` | `mp3dec_io_t *` | Parameter of the source C declaration. |
-| `buf` | `uint8_t *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
+| `io` | `@c.mp3dec_io_t` | — |
+| `buf` | `@c.uint8_t` | — |
+| `buf_size` | `size_t` | — |
 
 ```c
 int mp3dec_detect_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size )
@@ -110,10 +112,10 @@ int mp3dec_detect_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_detect_cb`](../audio.lm2#L50071):**
 
 ```lm2
-audio\minimp3\mp3dec_detect_cb(io := input_io; buf := input_buf; buf_size := input_buf_size)
+audio\minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -128,9 +130,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const wchar_t *` | Parameter of the source C declaration. |
+| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
 
 ```c
 int mp3dec_detect_w ( const wchar_t * file_name )
@@ -138,10 +140,10 @@ int mp3dec_detect_w ( const wchar_t * file_name )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_detect_w`](../audio.lm2#L49885):**
 
 ```lm2
-audio\minimp3\mp3dec_detect_w(file_name := input_file_name)
+audio\minimp3\mp3dec_detect_w(input_file_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -156,9 +158,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Parameter of the source C declaration. |
+| `dec` | `@c.mp3dec_ex_t` | — |
 
 ```c
 void mp3dec_ex_close ( mp3dec_ex_t * dec )
@@ -166,10 +168,10 @@ void mp3dec_ex_close ( mp3dec_ex_t * dec )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mp3dec_ex_close`](../audio.lm2#L50198):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_close(dec := input_dec)
+audio\minimp3\mp3dec_ex_close(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,11 +186,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Parameter of the source C declaration. |
-| `file_name` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
+| `flags` | `int` | — |
 
 ```c
 int mp3dec_ex_open ( mp3dec_ex_t * dec , const char * file_name , int flags )
@@ -196,10 +198,10 @@ int mp3dec_ex_open ( mp3dec_ex_t * dec , const char * file_name , int flags )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_ex_open`](../audio.lm2#L49970):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_open(dec := input_dec; file_name := input_file_name; flags := input_flags)
+audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,12 +216,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Parameter of the source C declaration. |
-| `buf` | `const uint8_t *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `buf_size` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 int mp3dec_ex_open_buf ( mp3dec_ex_t * dec , const uint8_t * buf , size_t buf_size , int flags )
@@ -229,10 +231,10 @@ streaming decoder with seeking capability
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_ex_open_buf`](../audio.lm2#L49987):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_open_buf(dec := input_dec; buf := input_buf; buf_size := input_buf_size; flags := input_flags)
+audio\minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,11 +247,11 @@ Source: [minimp3_ex.h:120](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Parameter of the source C declaration. |
-| `io` | `mp3dec_io_t *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `io` | `@c.mp3dec_io_t` | — |
+| `flags` | `int` | — |
 
 ```c
 int mp3dec_ex_open_cb ( mp3dec_ex_t * dec , mp3dec_io_t * io , int flags )
@@ -257,10 +259,10 @@ int mp3dec_ex_open_cb ( mp3dec_ex_t * dec , mp3dec_io_t * io , int flags )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_ex_open_cb`](../audio.lm2#L50041):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_open_cb(dec := input_dec; io := input_io; flags := input_flags)
+audio\minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,11 +277,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Parameter of the source C declaration. |
-| `file_name` | `const wchar_t *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
+| `flags` | `int` | — |
 
 ```c
 int mp3dec_ex_open_w ( mp3dec_ex_t * dec , const wchar_t * file_name , int flags )
@@ -287,10 +289,10 @@ int mp3dec_ex_open_w ( mp3dec_ex_t * dec , const wchar_t * file_name , int flags
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_ex_open_w`](../audio.lm2#L50001):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_open_w(dec := input_dec; file_name := input_file_name; flags := input_flags)
+audio\minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -305,11 +307,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Parameter of the source C declaration. |
-| `buf` | `mp3d_sample_t *` | Parameter of the source C declaration. |
-| `samples` | `size_t` | Parameter of the source C declaration. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `buf` | `@c.mp3d_sample_t` | — |
+| `samples` | `size_t` | — |
 
 ```c
 size_t mp3dec_ex_read ( mp3dec_ex_t * dec , mp3d_sample_t * buf , size_t samples )
@@ -317,10 +319,10 @@ size_t mp3dec_ex_read ( mp3dec_ex_t * dec , mp3d_sample_t * buf , size_t samples
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`mp3dec_ex_read`](../audio.lm2#L50027):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_read(dec := input_dec; buf := input_buf; samples := input_samples)
+audio\minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -335,12 +337,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Parameter of the source C declaration. |
-| `buf` | `mp3d_sample_t * *` | Parameter of the source C declaration. |
-| `frame_info` | `mp3dec_frame_info_t *` | Parameter of the source C declaration. |
-| `max_samples` | `size_t` | Parameter of the source C declaration. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `buf` | `@@c.mp3d_sample_t` | — |
+| `frame_info` | `@c.mp3dec_frame_info_t` | — |
+| `max_samples` | `size_t` | — |
 
 ```c
 size_t mp3dec_ex_read_frame ( mp3dec_ex_t * dec , mp3d_sample_t * * buf , mp3dec_frame_info_t * frame_info , size_t max_samples )
@@ -348,10 +350,10 @@ size_t mp3dec_ex_read_frame ( mp3dec_ex_t * dec , mp3d_sample_t * * buf , mp3dec
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`mp3dec_ex_read_frame`](../audio.lm2#L50057):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_read_frame(dec := input_dec; buf := input_buf; frame_info := input_frame_info; max_samples := input_max_samples)
+audio\minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_max_samples)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,10 +368,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_ex_t *` | Parameter of the source C declaration. |
-| `position` | `uint64_t` | Parameter of the source C declaration. |
+| `dec` | `@c.mp3dec_ex_t` | — |
+| `position` | `c.uint64_t` | — |
 
 ```c
 int mp3dec_ex_seek ( mp3dec_ex_t * dec , uint64_t position )
@@ -377,10 +379,10 @@ int mp3dec_ex_seek ( mp3dec_ex_t * dec , uint64_t position )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_ex_seek`](../audio.lm2#L50013):**
 
 ```lm2
-audio\minimp3\mp3dec_ex_seek(dec := input_dec; position := input_position)
+audio\minimp3\mp3dec_ex_seek(input_dec input_position)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -395,11 +397,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `const float *` | Parameter of the source C declaration. |
-| `out` | `int16_t *` | Parameter of the source C declaration. |
-| `num_samples` | `int` | Parameter of the source C declaration. |
+| `in` | `c.lmx_media_minimp3_readonly_float_437e0ff7a9` | — |
+| `out` | `@c.int16_t` | — |
+| `num_samples` | `int` | — |
 
 ```c
 void mp3dec_f32_to_s16 ( const float * in , int16_t * out , int num_samples )
@@ -407,10 +409,10 @@ void mp3dec_f32_to_s16 ( const float * in , int16_t * out , int num_samples )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mp3dec_f32_to_s16`](../audio.lm2#L49912):**
 
 ```lm2
-audio\minimp3\mp3dec_f32_to_s16(in := input_in; out := input_out; num_samples := input_num_samples)
+audio\minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -425,9 +427,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_t *` | Parameter of the source C declaration. |
+| `dec` | `@c.mp3dec_t` | — |
 
 ```c
 void mp3dec_init ( mp3dec_t * dec )
@@ -435,10 +437,10 @@ void mp3dec_init ( mp3dec_t * dec )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mp3dec_init`](../audio.lm2#L50207):**
 
 ```lm2
-audio\minimp3\mp3dec_init(dec := input_dec)
+audio\minimp3\mp3dec_init(input_dec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -453,11 +455,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const char *` | Parameter of the source C declaration. |
-| `callback` | `MP3D_ITERATE_CB` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
+| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_iterate ( const char * file_name , MP3D_ITERATE_CB callback , void * user_data )
@@ -465,10 +467,10 @@ int mp3dec_iterate ( const char * file_name , MP3D_ITERATE_CB callback , void * 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_iterate`](../audio.lm2#L49899):**
 
 ```lm2
-audio\minimp3\mp3dec_iterate(file_name := input_file_name; callback := input_callback; user_data := input_user_data)
+audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -483,12 +485,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const uint8_t *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `callback` | `MP3D_ITERATE_CB` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `buf_size` | `size_t` | — |
+| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_iterate_buf ( const uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB callback , void * user_data )
@@ -498,10 +500,10 @@ iterate through frames
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_iterate_buf`](../audio.lm2#L49942):**
 
 ```lm2
-audio\minimp3\mp3dec_iterate_buf(buf := input_buf; buf_size := input_buf_size; callback := input_callback; user_data := input_user_data)
+audio\minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -514,13 +516,13 @@ Source: [minimp3_ex.h:117](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `io` | `mp3dec_io_t *` | Parameter of the source C declaration. |
-| `buf` | `uint8_t *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `callback` | `MP3D_ITERATE_CB` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `io` | `@c.mp3dec_io_t` | — |
+| `buf` | `@c.uint8_t` | — |
+| `buf_size` | `size_t` | — |
+| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_iterate_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB callback , void * user_data )
@@ -528,10 +530,10 @@ int mp3dec_iterate_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size , MP3
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_iterate_cb`](../audio.lm2#L50089):**
 
 ```lm2
-audio\minimp3\mp3dec_iterate_cb(io := input_io; buf := input_buf; buf_size := input_buf_size; callback := input_callback; user_data := input_user_data)
+audio\minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -546,11 +548,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const wchar_t *` | Parameter of the source C declaration. |
-| `callback` | `MP3D_ITERATE_CB` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
+| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_iterate_w ( const wchar_t * file_name , MP3D_ITERATE_CB callback , void * user_data )
@@ -558,10 +560,10 @@ int mp3dec_iterate_w ( const wchar_t * file_name , MP3D_ITERATE_CB callback , vo
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_iterate_w`](../audio.lm2#L49956):**
 
 ```lm2
-audio\minimp3\mp3dec_iterate_w(file_name := input_file_name; callback := input_callback; user_data := input_user_data)
+audio\minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -576,13 +578,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_t *` | Parameter of the source C declaration. |
-| `file_name` | `const char *` | Parameter of the source C declaration. |
-| `info` | `mp3dec_file_info_t *` | Parameter of the source C declaration. |
-| `progress_cb` | `MP3D_PROGRESS_CB` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `dec` | `@c.mp3dec_t` | — |
+| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
+| `info` | `@c.mp3dec_file_info_t` | — |
+| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_load ( mp3dec_t * dec , const char * file_name , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
@@ -590,10 +592,10 @@ int mp3dec_load ( mp3dec_t * dec , const char * file_name , mp3dec_file_info_t *
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_load`](../audio.lm2#L50107):**
 
 ```lm2
-audio\minimp3\mp3dec_load(dec := input_dec; file_name := input_file_name; info := input_info; progress_cb := input_progress_cb; user_data := input_user_data)
+audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -608,14 +610,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_t *` | Parameter of the source C declaration. |
-| `buf` | `const uint8_t *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `info` | `mp3dec_file_info_t *` | Parameter of the source C declaration. |
-| `progress_cb` | `MP3D_PROGRESS_CB` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `dec` | `@c.mp3dec_t` | — |
+| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `buf_size` | `size_t` | — |
+| `info` | `@c.mp3dec_file_info_t` | — |
+| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_load_buf ( mp3dec_t * dec , const uint8_t * buf , size_t buf_size , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
@@ -625,10 +627,10 @@ decode whole buffer block
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_load_buf`](../audio.lm2#L50128):**
 
 ```lm2
-audio\minimp3\mp3dec_load_buf(dec := input_dec; buf := input_buf; buf_size := input_buf_size; info := input_info; progress_cb := input_progress_cb; user_data := input_user_data)
+audio\minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info input_progress_cb input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -641,15 +643,15 @@ Source: [minimp3_ex.h:114](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_t *` | Parameter of the source C declaration. |
-| `io` | `mp3dec_io_t *` | Parameter of the source C declaration. |
-| `buf` | `uint8_t *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `info` | `mp3dec_file_info_t *` | Parameter of the source C declaration. |
-| `progress_cb` | `MP3D_PROGRESS_CB` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `dec` | `@c.mp3dec_t` | — |
+| `io` | `@c.mp3dec_io_t` | — |
+| `buf` | `@c.uint8_t` | — |
+| `buf_size` | `size_t` | — |
+| `info` | `@c.mp3dec_file_info_t` | — |
+| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_load_cb ( mp3dec_t * dec , mp3dec_io_t * io , uint8_t * buf , size_t buf_size , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
@@ -657,10 +659,10 @@ int mp3dec_load_cb ( mp3dec_t * dec , mp3dec_io_t * io , uint8_t * buf , size_t 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_load_cb`](../audio.lm2#L50189):**
 
 ```lm2
-audio\minimp3\mp3dec_load_cb(dec := input_dec; io := input_io; buf := input_buf; buf_size := input_buf_size; info := input_info; progress_cb := input_progress_cb; user_data := input_user_data)
+audio\minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_info input_progress_cb input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -675,13 +677,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `mp3dec_t *` | Parameter of the source C declaration. |
-| `file_name` | `const wchar_t *` | Parameter of the source C declaration. |
-| `info` | `mp3dec_file_info_t *` | Parameter of the source C declaration. |
-| `progress_cb` | `MP3D_PROGRESS_CB` | Parameter of the source C declaration. |
-| `user_data` | `void *` | Parameter of the source C declaration. |
+| `dec` | `@c.mp3dec_t` | — |
+| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
+| `info` | `@c.mp3dec_file_info_t` | — |
+| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `user_data` | `@` | — |
 
 ```c
 int mp3dec_load_w ( mp3dec_t * dec , const wchar_t * file_name , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
@@ -689,10 +691,10 @@ int mp3dec_load_w ( mp3dec_t * dec , const wchar_t * file_name , mp3dec_file_inf
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mp3dec_load_w`](../audio.lm2#L50167):**
 
 ```lm2
-audio\minimp3\mp3dec_load_w(dec := input_dec; file_name := input_file_name; info := input_info; progress_cb := input_progress_cb; user_data := input_user_data)
+audio\minimp3\mp3dec_load_w(input_dec input_file_name input_info input_progress_cb input_user_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

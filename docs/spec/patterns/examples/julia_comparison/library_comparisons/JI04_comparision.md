@@ -19,11 +19,11 @@ FxSort:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize
         @: info FxSeqInfo\get(items)
         int: count length(items)
-        @: current FxSeqSlice\slice(items; 0; count)
+        @: current FxSeqSlice\slice(items 0 count)
         if: count < 2
             return: current
         @: heldCompare compare
-        @: scratch FxSeqAllocate\make(info\arrayType; count)
+        @: scratch FxSeqAllocate\make(info\arrayType count)
         int: width 1
         while: width < count
             int: start 0
@@ -43,20 +43,20 @@ FxSort:
                         takeLeft := 1
                     else:
                         if: left < middle
-                            @: a FxSeqRead\read(current; left)
-                            @: b FxSeqRead\read(current; right)
-                            @: answer FxApply\apply(heldCompare; FxTwo\make(a; b))
+                            @: a FxSeqRead\read(current left)
+                            @: b FxSeqRead\read(current right)
+                            @: answer FxApply\apply(heldCompare, FxTwo\make(a b))
                             int: order FxSeqInteger\read(answer)
                             takeLeft := order <= 0
                     ---
                     @: selected 0
                     if: takeLeft != 0
-                        selected := FxSeqRead\read(current; left)
+                        selected := FxSeqRead\read(current left)
                         left += 1
                     else:
-                        selected := FxSeqRead\read(current; right)
+                        selected := FxSeqRead\read(current right)
                         right += 1
-                    FxSeqStore\write(scratch; at; selected)
+                    FxSeqStore\write(scratch at selected)
                     at += 1
                 start := end
             @: previous current
@@ -79,27 +79,27 @@ FxUnique:
         @: heldItems items
         @: info FxSeqInfo\get(heldItems)
         int: count length(heldItems)
-        @: result FxSeqAllocate\make(info\arrayType; count)
+        @: result FxSeqAllocate\make(info\arrayType count)
         @: heldSame 0
         if: count > 1
             heldSame := same
         int: used 0
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(heldItems; i)
+            @: item FxSeqRead\read(heldItems i)
             int: duplicate 0
             int: j 0
             while: j < used
-                @: previous FxSeqRead\read(result; j)
-                if: FxValueSame\test(previous; item; heldSame) != 0
+                @: previous FxSeqRead\read(result j)
+                if: FxValueSame\test(previous item heldSame) != 0
                     duplicate := 1
                     break
                 j += 1
             if: duplicate = 0
-                FxSeqStore\write(result; used; item)
+                FxSeqStore\write(result used item)
                 used += 1
             i += 1
-        sys\resize(result; used)
+        sys\resize(result used)
         return: result
 
 FxGroup:
@@ -116,7 +116,7 @@ FxGroupBy:
         @: sourceItems items
         FxSeqInfo\get(sourceItems)
         int: count length(sourceItems)
-        @: result FxSeqAllocate\make([]@; 0)
+        @: result FxSeqAllocate\make([]@, 0)
         if: count = 0
             return: result
         @: projectKey keyOf
@@ -125,13 +125,13 @@ FxGroupBy:
             equalKey := sameKey
         int: i 0
         while: i < count
-            @: item FxSeqRead\read(sourceItems; i)
-            @: key FxProjectValue\get(item; projectKey)
+            @: item FxSeqRead\read(sourceItems i)
+            @: key FxProjectValue\get(item projectKey)
             @: group 0
             int: j 0
             while: j < length(result)
                 @FxGroup: candidate result[j]
-                int: flag FxValueSame\test(candidate\key; key; equalKey)
+                int: flag FxValueSame\test(candidate\key key equalKey)
                 if: flag != 0
                     group := candidate
                     break
@@ -140,9 +140,9 @@ FxGroupBy:
                 @: freshGroup (@: key 0; @: items 0)
                 group := freshGroup
                 group\key := key
-                group\items := FxSeqAllocate\make([]@; 0)
-                FxSeqPush\append(result; group)
-            FxSeqPush\append(group\items; item)
+                group\items := FxSeqAllocate\make([]@, 0)
+                FxSeqPush\append(result group)
+            FxSeqPush\append(group\items item)
             i += 1
         return: result
 ```
@@ -243,7 +243,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 2369 | 4428 | 131 |
+| LMX | 2345 | 4404 | 131 |
 | Julia | <span style="color:#176233"><u>1614</u></span> | 2610 | 86 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

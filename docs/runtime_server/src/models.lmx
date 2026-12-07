@@ -53,7 +53,7 @@ LmxServerReceiptMake:
     @: payload
     return: @LmxServerReceipt
     make:
-        @: result (merge(@LmxServerReceipt; ()))
+        @: result (merge(@LmxServerReceipt, ()))
         result\ok := ok
         result\payload := payload
         return: result
@@ -63,7 +63,7 @@ LmxServerDecide:
     @: observation
     return: @LmxServerDecision
     make:
-        @: result (merge(@LmxServerDecision; ()))
+        @: result (merge(@LmxServerDecision, ()))
         result\finished := finished
         result\observation := observation
         return: result
@@ -74,8 +74,8 @@ LmxServerExchangeMake:
     @: previous
     return: @LmxServerExchange
     make:
-        @: result (merge(@LmxServerExchange; ()))
-        sys\resize(result\kind; length(kind))
+        @: result (merge(@LmxServerExchange, ()))
+        sys\resize(result\kind, length(kind))
         result\kind := kind
         result\payload := payload
         result\previous := previous

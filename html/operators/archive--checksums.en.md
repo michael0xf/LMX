@@ -31,7 +31,7 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
 - [`archive\CPU_IsSupported_CRC32`](../../docs/core_catalog/bindings/archive.lm2#L5194)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_CRC32`](../../docs/core_catalog/bindings/archive.lm2#L5194):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_CRC32()
@@ -47,7 +47,7 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   extern UInt64 g_Crc64Table[];
 
-  **Call shape:**
+  **Call shape [`Crc64GenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L5279):**
 
   ```lm2
   archive\lzma_sdk\Crc64GenerateTable()
@@ -63,10 +63,10 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   #define CRC64_UPDATE_BYTE(crc, b) (g_Crc64Table[((crc) ^ (b)) & 0xFF] ^ ((crc) >> 8))
 
-  **Call shape:**
+  **Call shape [`Crc64Update`](../../docs/core_catalog/bindings/archive.lm2#L3472):**
 
   ```lm2
-  archive\lzma_sdk\Crc64Update(crc := input_crc; data := input_data; size := input_size)
+  archive\lzma_sdk\Crc64Update(input_crc input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -77,10 +77,10 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
 - [`archive\CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L3634)
 
-  **Call shape:**
+  **Call shape [`CrcCalc`](../../docs/core_catalog/bindings/archive.lm2#L3634):**
 
   ```lm2
-  archive\lzma_sdk\CrcCalc(data := input_data; size := input_size)
+  archive\lzma_sdk\CrcCalc(input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -93,7 +93,7 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   Call CrcGenerateTable one time before other CRC functions
 
-  **Call shape:**
+  **Call shape [`CrcGenerateTable`](../../docs/core_catalog/bindings/archive.lm2#L5296):**
 
   ```lm2
   archive\lzma_sdk\CrcGenerateTable()
@@ -107,10 +107,10 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
 - [`archive\CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L3431)
 
-  **Call shape:**
+  **Call shape [`CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L3431):**
 
   ```lm2
-  archive\lzma_sdk\CrcUpdate(crc := input_crc; data := input_data; size := input_size)
+  archive\lzma_sdk\CrcUpdate(input_crc input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,10 +121,10 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
 - [`archive\crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L10502)
 
-  **Call shape:**
+  **Call shape [`crc32_combine`](../../docs/core_catalog/bindings/archive.lm2#L10502):**
 
   ```lm2
-  archive\zlib\crc32_combine(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -135,10 +135,10 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
 - [`archive\crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L10481)
 
-  **Call shape:**
+  **Call shape [`crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L10481):**
 
   ```lm2
-  archive\zlib\crc32_combine64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,10 +149,10 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
 - [`archive\crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L10050)
 
-  **Call shape:**
+  **Call shape [`crc32_combine_gen`](../../docs/core_catalog/bindings/archive.lm2#L10050):**
 
   ```lm2
-  archive\zlib\crc32_combine_gen(arg1 := input_arg1)
+  archive\zlib\crc32_combine_gen(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,10 +163,10 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
 - [`archive\crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L10040)
 
-  **Call shape:**
+  **Call shape [`crc32_combine_gen64`](../../docs/core_catalog/bindings/archive.lm2#L10040):**
 
   ```lm2
-  archive\zlib\crc32_combine_gen64(arg1 := input_arg1)
+  archive\zlib\crc32_combine_gen64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,10 +179,10 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   ZEXTERN uLong ZEXPORT crc32_combine_gen(z_off_t len2);
 
-  **Call shape:**
+  **Call shape [`crc32_combine_op`](../../docs/core_catalog/bindings/archive.lm2#L10017):**
 
   ```lm2
-  archive\zlib\crc32_combine_op(crc1 := input_crc1; crc2 := input_crc2; op := input_op)
+  archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,10 +195,10 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   Update a running CRC-32 with the bytes buf[0..len-1] and return the updated CRC-32. A CRC-32 value is in the range of a 32-bit unsigned integer. If buf is Z_NULL, this function returns the required initial value for the crc. Pre- and post-conditioning (one's complement) is performed within this function so it shouldn't be done by the application.
 
-  **Call shape:**
+  **Call shape [`crc32_z`](../../docs/core_catalog/bindings/archive.lm2#L10460):**
 
   ```lm2
-  archive\zlib\crc32_z(crc := input_crc; buf := input_buf; len := input_len)
+  archive\zlib\crc32_z(input_crc input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,7 +211,7 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   ========================================================================= This function can be used by asm versions of crc32(), and to force the generation of the CRC tables in a threaded application.
 
-  **Call shape:**
+  **Call shape [`get_crc_table`](../../docs/core_catalog/bindings/archive.lm2#L11106):**
 
   ```lm2
   archive\zlib\get_crc_table()
@@ -225,10 +225,10 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
 - [`archive\crc32`](../../docs/core_catalog/bindings/archive.lm2#L7359)
 
-  **Call shape:**
+  **Call shape [`crc32`](../../docs/core_catalog/bindings/archive.lm2#L7359):**
 
   ```lm2
-  archive\miniz\crc32(crc := input_crc; ptr := input_ptr; buf_len := input_buf_len)
+  archive\miniz\crc32(input_crc input_ptr input_buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -241,10 +241,10 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   mz_crc32() returns the initial CRC-32 value to use when called with ptr==NULL.
 
-  **Call shape:**
+  **Call shape [`mz_crc32`](../../docs/core_catalog/bindings/archive.lm2#L7367):**
 
   ```lm2
-  archive\miniz\mz_crc32(crc := input_crc; ptr := input_ptr; buf_len := input_buf_len)
+  archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -255,10 +255,10 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
 - [`archive\z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L6072)
 
-  **Call shape:**
+  **Call shape [`z7_GetFunc_CrcUpdate`](../../docs/core_catalog/bindings/archive.lm2#L6072):**
 
   ```lm2
-  archive\lzma_sdk\z7_GetFunc_CrcUpdate(algo := input_algo)
+  archive\lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,6 +293,14 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
+  **Call shape [`zip_entry_crc32`](../../docs/core_catalog/bindings/archive.lm2#L300):**
+
+  ```lm2
+  archive\kuba_zip\zip_entry_crc32(input_zip)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zip.h:362](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L362) · [zip.h:369](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L369)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_kuba_zip.md#method-capi_f38e3feb24123668).
@@ -301,10 +309,10 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   ZEXTERN uLong ZEXPORT adler32_combine(uLong adler1, uLong adler2, z_off_t len2);
 
-  **Call shape:**
+  **Call shape [`crc32`](../../docs/core_catalog/bindings/archive.lm2#L10426):**
 
   ```lm2
-  archive\zlib\crc32(crc := input_crc; buf := input_buf; len := input_len)
+  archive\zlib\crc32(input_crc input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -327,7 +335,7 @@ Examples:
         size_t: size
         return: c.lmx_archives_lzma_sdk_UInt32_Z7_FASTCALL_57be016707
         run:
-            return: archive\CrcCalc(data := data; size := size)
+            return: archive\CrcCalc(data size)
 ```
 
 Native inputs of this example:
@@ -363,7 +371,7 @@ Examples:
         size_t: buf_len
         return: c.mz_ulong
         run:
-            return: archive\mz_crc32(crc := crc; ptr := ptr; buf_len := buf_len)
+            return: archive\mz_crc32(crc ptr buf_len)
 ```
 
 Native inputs of this example:
@@ -394,10 +402,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\adler32_combine`](../../docs/core_catalog/bindings/archive.lm2#L10495)
 
-  **Call shape:**
+  **Call shape [`adler32_combine`](../../docs/core_catalog/bindings/archive.lm2#L10495):**
 
   ```lm2
-  archive\zlib\adler32_combine(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -408,10 +416,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L10474)
 
-  **Call shape:**
+  **Call shape [`adler32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L10474):**
 
   ```lm2
-  archive\zlib\adler32_combine64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -424,10 +432,10 @@ Test execution status: `NOT_RUN`.
 
   Update a running Adler-32 checksum with the bytes buf[0..len-1] and return the updated checksum. An Adler-32 value is in the range of a 32-bit unsigned integer. If buf is Z_NULL, this function returns the required initial value for the checksum.
 
-  **Call shape:**
+  **Call shape [`adler32_z`](../../docs/core_catalog/bindings/archive.lm2#L10443):**
 
   ```lm2
-  archive\zlib\adler32_z(adler := input_adler; buf := input_buf; len := input_len)
+  archive\zlib\adler32_z(input_adler input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -438,10 +446,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\adler32`](../../docs/core_catalog/bindings/archive.lm2#L7338)
 
-  **Call shape:**
+  **Call shape [`adler32`](../../docs/core_catalog/bindings/archive.lm2#L7338):**
 
   ```lm2
-  archive\miniz\adler32(adler := input_adler; ptr := input_ptr; buf_len := input_buf_len)
+  archive\miniz\adler32(input_adler input_ptr input_buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -454,10 +462,10 @@ Test execution status: `NOT_RUN`.
 
   mz_adler32() returns the initial adler-32 value to use when called with ptr==NULL.
 
-  **Call shape:**
+  **Call shape [`mz_adler32`](../../docs/core_catalog/bindings/archive.lm2#L7346):**
 
   ```lm2
-  archive\miniz\mz_adler32(adler := input_adler; ptr := input_ptr; buf_len := input_buf_len)
+  archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -468,10 +476,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L8528)
 
-  **Call shape:**
+  **Call shape [`tdefl_get_adler32`](../../docs/core_catalog/bindings/archive.lm2#L8528):**
 
   ```lm2
-  archive\miniz\tdefl_get_adler32(d := input_d)
+  archive\miniz\tdefl_get_adler32(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -484,10 +492,10 @@ Test execution status: `NOT_RUN`.
 
   These functions are not related to compression but are exported anyway because they might be useful in applications using the compression library.
 
-  **Call shape:**
+  **Call shape [`adler32`](../../docs/core_catalog/bindings/archive.lm2#L10412):**
 
   ```lm2
-  archive\zlib\adler32(adler := input_adler; buf := input_buf; len := input_len)
+  archive\zlib\adler32(input_adler input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -507,10 +515,10 @@ Test execution status: `NOT_RUN`.
 
   Calculate the 32-bit hash of sequence "length" bytes stored at memory address "input". The memory between input & input+length must be valid (allocated and read-accessible). "seed" can be used to alter the result predictably. Speed on Core 2 Duo @ 3 GHz (single thread, SMHasher benchmark) : 5.4 GB/s
 
-  **Call shape:**
+  **Call shape [`XXH32`](../../docs/core_catalog/bindings/archive.lm2#L1279):**
 
   ```lm2
-  archive\lz4\XXH32(input := input_input; length := input_length; seed := input_seed)
+  archive\lz4\XXH32(input_input input_length input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -523,10 +531,10 @@ Test execution status: `NOT_RUN`.
 
   Default XXH result types are basic unsigned 32 and 64 bits. The canonical representation follows human-readable write convention, aka big-endian (large digits first). These functions allow transformation of hash result into and from its canonical format. This way, hash values can be written into a file or buffer, remaining comparable across different systems.
 
-  **Call shape:**
+  **Call shape [`XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2067):**
 
   ```lm2
-  archive\lz4\XXH32_canonicalFromHash(dst := input_dst; hash := input_hash)
+  archive\lz4\XXH32_canonicalFromHash(input_dst input_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -537,10 +545,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2078)
 
-  **Call shape:**
+  **Call shape [`XXH32_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2078):**
 
   ```lm2
-  archive\lz4\XXH32_copyState(dst_state := input_dst_state; src_state := input_src_state)
+  archive\lz4\XXH32_copyState(input_dst_state input_src_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -553,7 +561,7 @@ Test execution status: `NOT_RUN`.
 
   ====== Hash streaming ======
 
-  **Call shape:**
+  **Call shape [`XXH32_createState`](../../docs/core_catalog/bindings/archive.lm2#L2372):**
 
   ```lm2
   archive\lz4\XXH32_createState()
@@ -567,10 +575,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L922)
 
-  **Call shape:**
+  **Call shape [`XXH32_digest`](../../docs/core_catalog/bindings/archive.lm2#L922):**
 
   ```lm2
-  archive\lz4\XXH32_digest(statePtr := input_statePtr)
+  archive\lz4\XXH32_digest(input_statePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -581,10 +589,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2518)
 
-  **Call shape:**
+  **Call shape [`XXH32_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2518):**
 
   ```lm2
-  archive\lz4\XXH32_freeState(statePtr := input_statePtr)
+  archive\lz4\XXH32_freeState(input_statePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -595,10 +603,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L912)
 
-  **Call shape:**
+  **Call shape [`XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L912):**
 
   ```lm2
-  archive\lz4\XXH32_hashFromCanonical(src := input_src)
+  archive\lz4\XXH32_hashFromCanonical(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -609,10 +617,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L2104)
 
-  **Call shape:**
+  **Call shape [`XXH32_reset`](../../docs/core_catalog/bindings/archive.lm2#L2104):**
 
   ```lm2
-  archive\lz4\XXH32_reset(statePtr := input_statePtr; seed := input_seed)
+  archive\lz4\XXH32_reset(input_statePtr input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -623,10 +631,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L2092)
 
-  **Call shape:**
+  **Call shape [`XXH32_update`](../../docs/core_catalog/bindings/archive.lm2#L2092):**
 
   ```lm2
-  archive\lz4\XXH32_update(statePtr := input_statePtr; input := input_input; length := input_length)
+  archive\lz4\XXH32_update(input_statePtr input_input input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -639,10 +647,10 @@ Test execution status: `NOT_RUN`.
 
   Calculate the 64-bit hash of sequence of length "len" stored at memory address "input". "seed" can be used to alter the result predictably. This function runs faster on 64-bit systems, but slower on 32-bit systems (see benchmark).
 
-  **Call shape:**
+  **Call shape [`XXH64`](../../docs/core_catalog/bindings/archive.lm2#L1262):**
 
   ```lm2
-  archive\lz4\XXH64(input := input_input; length := input_length; seed := input_seed)
+  archive\lz4\XXH64(input_input input_length input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -655,10 +663,10 @@ Test execution status: `NOT_RUN`.
 
   ====== Canonical representation ======
 
-  **Call shape:**
+  **Call shape [`XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/archive.lm2#L2116):**
 
   ```lm2
-  archive\lz4\XXH64_canonicalFromHash(dst := input_dst; hash := input_hash)
+  archive\lz4\XXH64_canonicalFromHash(input_dst input_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -669,10 +677,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2127)
 
-  **Call shape:**
+  **Call shape [`XXH64_copyState`](../../docs/core_catalog/bindings/archive.lm2#L2127):**
 
   ```lm2
-  archive\lz4\XXH64_copyState(dst_state := input_dst_state; src_state := input_src_state)
+  archive\lz4\XXH64_copyState(input_dst_state input_src_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -685,7 +693,7 @@ Test execution status: `NOT_RUN`.
 
   ====== Hash Streaming ======
 
-  **Call shape:**
+  **Call shape [`XXH64_createState`](../../docs/core_catalog/bindings/archive.lm2#L2381):**
 
   ```lm2
   archive\lz4\XXH64_createState()
@@ -699,10 +707,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L942)
 
-  **Call shape:**
+  **Call shape [`XXH64_digest`](../../docs/core_catalog/bindings/archive.lm2#L942):**
 
   ```lm2
-  archive\lz4\XXH64_digest(statePtr := input_statePtr)
+  archive\lz4\XXH64_digest(input_statePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -713,10 +721,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2528)
 
-  **Call shape:**
+  **Call shape [`XXH64_freeState`](../../docs/core_catalog/bindings/archive.lm2#L2528):**
 
   ```lm2
-  archive\lz4\XXH64_freeState(statePtr := input_statePtr)
+  archive\lz4\XXH64_freeState(input_statePtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -727,10 +735,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L932)
 
-  **Call shape:**
+  **Call shape [`XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/archive.lm2#L932):**
 
   ```lm2
-  archive\lz4\XXH64_hashFromCanonical(src := input_src)
+  archive\lz4\XXH64_hashFromCanonical(input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -741,10 +749,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L2153)
 
-  **Call shape:**
+  **Call shape [`XXH64_reset`](../../docs/core_catalog/bindings/archive.lm2#L2153):**
 
   ```lm2
-  archive\lz4\XXH64_reset(statePtr := input_statePtr; seed := input_seed)
+  archive\lz4\XXH64_reset(input_statePtr input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -755,10 +763,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L2141)
 
-  **Call shape:**
+  **Call shape [`XXH64_update`](../../docs/core_catalog/bindings/archive.lm2#L2141):**
 
   ```lm2
-  archive\lz4\XXH64_update(statePtr := input_statePtr; input := input_input; length := input_length)
+  archive\lz4\XXH64_update(input_statePtr input_input input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -771,7 +779,7 @@ Test execution status: `NOT_RUN`.
 
   ************************************ Version *************************************
 
-  **Call shape:**
+  **Call shape [`XXH_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2404):**
 
   ```lm2
   archive\lz4\XXH_versionNumber()
@@ -792,7 +800,7 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\CPU_IsSupported_SHA`](../../docs/core_catalog/bindings/archive.lm2#L5214)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_SHA`](../../docs/core_catalog/bindings/archive.lm2#L5214):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SHA()
@@ -808,7 +816,7 @@ Test execution status: `NOT_RUN`.
 
   BoolInt CPU_IsSupported_SHA3(void) { return z7_sysctlbyname_Get_BoolInt("hw.optional.armv8_2_sha3"); }
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_SHA1`](../../docs/core_catalog/bindings/archive.lm2#L5220):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SHA1()
@@ -822,7 +830,7 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L5225)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_SHA2`](../../docs/core_catalog/bindings/archive.lm2#L5225):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SHA2()
@@ -836,7 +844,7 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L5230)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_SHA512`](../../docs/core_catalog/bindings/archive.lm2#L5230):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SHA512()
@@ -852,7 +860,7 @@ Test execution status: `NOT_RUN`.
 
   call Sha256Prepare() once at program start. It prepares all supported implementations, and detects the fastest implementation.
 
-  **Call shape:**
+  **Call shape [`Sha256Prepare`](../../docs/core_catalog/bindings/archive.lm2#L5315):**
 
   ```lm2
   archive\lzma_sdk\Sha256Prepare()
@@ -866,10 +874,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L4572)
 
-  **Call shape:**
+  **Call shape [`Sha256_Final`](../../docs/core_catalog/bindings/archive.lm2#L4572):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_Final(p := input_p; digest := input_digest)
+  archive\lzma_sdk\Sha256_Final(input_p input_digest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -880,10 +888,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L5882)
 
-  **Call shape:**
+  **Call shape [`Sha256_Init`](../../docs/core_catalog/bindings/archive.lm2#L5882):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_Init(p := input_p)
+  archive\lzma_sdk\Sha256_Init(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -894,10 +902,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L5887)
 
-  **Call shape:**
+  **Call shape [`Sha256_InitState`](../../docs/core_catalog/bindings/archive.lm2#L5887):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_InitState(p := input_p)
+  archive\lzma_sdk\Sha256_InitState(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,10 +921,10 @@ Test execution status: `NOT_RUN`.
   **Result:** 0 - (algo) value is not supported, and func_UpdateBlocks was not changed
   1 - func_UpdateBlocks was set according (algo) value.
 
-  **Call shape:**
+  **Call shape [`Sha256_SetFunction`](../../docs/core_catalog/bindings/archive.lm2#L4587):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_SetFunction(p := input_p; algo := input_algo)
+  archive\lzma_sdk\Sha256_SetFunction(input_p input_algo)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -927,10 +935,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L4561)
 
-  **Call shape:**
+  **Call shape [`Sha256_Update`](../../docs/core_catalog/bindings/archive.lm2#L4561):**
 
   ```lm2
-  archive\lzma_sdk\Sha256_Update(p := input_p; data := input_data; size := input_size)
+  archive\lzma_sdk\Sha256_Update(input_p input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

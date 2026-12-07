@@ -3,7 +3,7 @@
 []char: source "ab"
 []char: invalid "\xC0\xAF"
 @: view utf8Text(source := source)
-int: before matches(view; "ab")
+int: before matches(view "ab")
 source[0] := invalid[0]
 source[1] := invalid[1]
-matches(view; "ab")
+matches(view "ab")

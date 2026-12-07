@@ -46,7 +46,7 @@ FxTrampoline:
         throws: copy(@FxThrows\call)
         @: empty (copy(()))
         while: current\done = 0
-            @: record FxApply\apply(current\next; empty)
+            @: record FxApply\apply(current\next empty)
             current := \record
         return: current\value
 ```
@@ -103,7 +103,7 @@ A standalone, complete implementation of the API declared below for comparison w
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — shared implementation | 560 | 33 |
+| LMX — shared implementation | 559 | 33 |
 | Haskell | <span style="color:#176233"><u>198</u></span> | 9 |
 | Scala | 303 | 13 |
 

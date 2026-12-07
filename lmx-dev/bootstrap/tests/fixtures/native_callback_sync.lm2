@@ -16,7 +16,7 @@ probe:
         shared := 37
         int: result 0
         @Child: target @child\run
-        @c.LmxCallback: packet sys\c\callback(target; @result)
+        @c.LmxCallback: packet sys\c\callback(target, @result)
         Seen\status := c.lmx_callback_call(packet)
         c.lmx_callback_release(packet)
         Seen\child := result

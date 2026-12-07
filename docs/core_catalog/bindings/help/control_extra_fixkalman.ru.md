@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_8740c90190cacdde"></a>
 ## `kalman_correct`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] Исправляемая structure фильтра Калмана. |
-| `kfm` | `kalman16_observation_t *` | Параметр исходного C-объявления. |
+| `kf` | `@c.kalman16_t` | [in] Исправляемая structure фильтра Калмана. |
+| `kfm` | `@c.kalman16_observation_t` | — |
 
 ```c
 HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm )
@@ -22,10 +24,10 @@ HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm
 
 **Native result:** `HOT NONNULL void`.
 
-**Форма вызова:**
+**Форма вызова [`kalman_correct`](../math.lm2#L1570):**
 
 ```lm2
-math\filter\fixkalman\kalman_correct(kf := input_kf; kfm := input_kfm)
+math\filter\fixkalman\kalman_correct(input_kf input_kfm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,10 +40,10 @@ math\filter\fixkalman\kalman_correct(kf := input_kf; kfm := input_kfm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] Исправляемая structure фильтра Калмана. |
-| `kfm` | `kalman16_observation_t *` | Параметр исходного C-объявления. |
+| `kf` | `@c.kalman16_uc_t` | [in] Исправляемая structure фильтра Калмана. |
+| `kfm` | `@c.kalman16_observation_t` | — |
 
 ```c
 HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16_observation_t * kfm )
@@ -51,10 +53,10 @@ HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16
 
 **Native result:** `HOT NONNULL STATIC_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`kalman_correct_uc`](../math.lm2#L1611):**
 
 ```lm2
-math\filter\fixkalman\kalman_correct_uc(kf := input_kf; kfm := input_kfm)
+math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,10 +69,10 @@ math\filter\fixkalman\kalman_correct_uc(kf := input_kf; kfm := input_kfm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `register kalman16_uc_t * const` | [in] structure фильтра Калмана для прогнозирования. |
-| `deltaT` | `register fix16_t` | [in] Разница во времени (секунды) |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] structure фильтра Калмана для прогнозирования. |
+| `deltaT` | `c.fix16_t` | [in] Разница во времени (секунды) |
 
 ```c
 HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )
@@ -85,10 +87,10 @@ HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , regi
 см.: kalman_predict_uc
 см.: kalman_predict_P_tuned_uc
 
-**Форма вызова:**
+**Форма вызова [`kalman_cpredict_P_uc`](../math.lm2#L1510):**
 
 ```lm2
-math\filter\fixkalman\kalman_cpredict_P_uc(kf := input_kf; deltaT := input_deltaT)
+math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,10 +103,10 @@ math\filter\fixkalman\kalman_cpredict_P_uc(kf := input_kf; deltaT := input_delta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] structure фильтра Калмана для прогнозирования. |
-| `deltaT` | `register fix16_t` | [in] Разница во времени (секунды)  Этот вызов предполагает, что входная ковариация и переменные уже установлены в structure фильтра. |
+| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана для прогнозирования. |
+| `deltaT` | `c.fix16_t` | [in] Разница во времени (секунды)  Этот вызов предполагает, что входная ковариация и переменные уже установлены в structure фильтра. |
 
 ```c
 NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , register fix16_t deltaT )
@@ -117,10 +119,10 @@ NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , regi
 см.: kalman_predict_x
 см.: kalman_predict_P
 
-**Форма вызова:**
+**Форма вызова [`kalman_cpredict_uc`](../math.lm2#L1584):**
 
 ```lm2
-math\filter\fixkalman\kalman_cpredict_uc(kf := input_kf; deltaT := input_deltaT)
+math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -133,10 +135,10 @@ math\filter\fixkalman\kalman_cpredict_uc(kf := input_kf; deltaT := input_deltaT)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `register kalman16_uc_t * const` | [in] structure фильтра Калмана для прогнозирования. |
-| `deltaT` | `register fix16_t` | [in] Разница во времени (секунды) |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] structure фильтра Калмана для прогнозирования. |
+| `deltaT` | `c.fix16_t` | [in] Разница во времени (секунды) |
 
 ```c
 HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )
@@ -151,10 +153,10 @@ HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , regi
 см.: kalman_predict_uc
 см.: kalman_predict_tuned_uc
 
-**Форма вызова:**
+**Форма вызова [`kalman_cpredict_x_uc`](../math.lm2#L1517):**
 
 ```lm2
-math\filter\fixkalman\kalman_cpredict_x_uc(kf := input_kf; deltaT := input_deltaT)
+math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -167,11 +169,11 @@ math\filter\fixkalman\kalman_cpredict_x_uc(kf := input_kf; deltaT := input_delta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_t * const` | [in] structure фильтра Калмана для инициализации. |
-| `num_states` | `uint_fast8_t` | [in] Количество переменных состояния |
-| `num_inputs` | `uint_fast8_t` | [in] Количество входных переменных |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] structure фильтра Калмана для инициализации. |
+| `num_states` | `c.uint_fast8_t` | [in] Количество переменных состояния |
+| `num_inputs` | `c.uint_fast8_t` | [in] Количество входных переменных |
 
 ```c
 COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_t num_states , uint_fast8_t num_inputs )
@@ -181,10 +183,10 @@ COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_
 
 **Native result:** `COLD NONNULL void`.
 
-**Форма вызова:**
+**Форма вызова [`kalman_filter_initialize`](../math.lm2#L1497):**
 
 ```lm2
-math\filter\fixkalman\kalman_filter_initialize(kf := input_kf; num_states := input_num_states; num_inputs := input_num_inputs)
+math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -197,10 +199,10 @@ math\filter\fixkalman\kalman_filter_initialize(kf := input_kf; num_states := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_uc_t * const` | [in] structure фильтра Калмана для инициализации. |
-| `num_states` | `uint_fast8_t` | [in] Количество переменных состояния |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] structure фильтра Калмана для инициализации. |
+| `num_states` | `c.uint_fast8_t` | [in] Количество переменных состояния |
 
 ```c
 COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_fast8_t num_states )
@@ -210,10 +212,10 @@ COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_
 
 **Native result:** `COLD NONNULL void`.
 
-**Форма вызова:**
+**Форма вызова [`kalman_filter_initialize_uc`](../math.lm2#L1542):**
 
 ```lm2
-math\filter\fixkalman\kalman_filter_initialize_uc(kf := input_kf; num_states := input_num_states)
+math\filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -226,9 +228,9 @@ math\filter\fixkalman\kalman_filter_initialize_uc(kf := input_kf; num_states := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] structure фильтра Калмана |
+| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_covariance ( kalman16_t * kf )
@@ -238,10 +240,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 
 **Результат:** Входная ковариационная матрица.
 
-**Форма вызова:**
+**Форма вызова [`kalman_get_input_covariance`](../math.lm2#L1663):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_input_covariance(kf := input_kf)
+math\filter\fixkalman\kalman_get_input_covariance(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -254,9 +256,9 @@ math\filter\fixkalman\kalman_get_input_covariance(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] structure фильтра Калмана |
+| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_transition ( kalman16_t * kf )
@@ -266,10 +268,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 
 **Результат:** Входная матрица перехода B.
 
-**Форма вызова:**
+**Форма вызова [`kalman_get_input_transition`](../math.lm2#L1670):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_input_transition(kf := input_kf)
+math\filter\fixkalman\kalman_get_input_transition(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -282,9 +284,9 @@ math\filter\fixkalman\kalman_get_input_transition(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] structure фильтра Калмана |
+| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_vector ( kalman16_t * kf )
@@ -294,10 +296,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 
 **Результат:** Входной вектор u.
 
-**Форма вызова:**
+**Форма вызова [`kalman_get_input_vector`](../math.lm2#L1677):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_input_vector(kf := input_kf)
+math\filter\fixkalman\kalman_get_input_vector(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -310,9 +312,9 @@ math\filter\fixkalman\kalman_get_input_vector(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kfm` | `kalman16_observation_t *` | [in] Измерительная structure фильтра Калмана. |
+| `kfm` | `@c.kalman16_observation_t` | [in] Измерительная structure фильтра Калмана. |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_process_noise ( kalman16_observation_t * kfm )
@@ -322,10 +324,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_obs
 
 **Результат:** Матрица шума процесса R.
 
-**Форма вызова:**
+**Форма вызова [`kalman_get_observation_process_noise`](../math.lm2#L1623):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_observation_process_noise(kfm := input_kfm)
+math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -338,9 +340,9 @@ math\filter\fixkalman\kalman_get_observation_process_noise(kfm := input_kfm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kfm` | `kalman16_observation_t *` | [in] Измерительная structure фильтра Калмана. |
+| `kfm` | `@c.kalman16_observation_t` | [in] Измерительная structure фильтра Калмана. |
 
 ```c
 RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_transformation ( kalman16_observation_t * kfm )
@@ -350,10 +352,10 @@ RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observat
 
 **Результат:** Матрица преобразования измерений H.
 
-**Форма вызова:**
+**Форма вызова [`kalman_get_observation_transformation`](../math.lm2#L1641):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_observation_transformation(kfm := input_kfm)
+math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -366,9 +368,9 @@ math\filter\fixkalman\kalman_get_observation_transformation(kfm := input_kfm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kfm` | `kalman16_observation_t *` | [in] Измерительная structure фильтра Калмана. |
+| `kfm` | `@c.kalman16_observation_t` | [in] Измерительная structure фильтра Калмана. |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_vector ( kalman16_observation_t * kfm )
@@ -378,10 +380,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_obs
 
 **Результат:** Вектор измерения z.
 
-**Форма вызова:**
+**Форма вызова [`kalman_get_observation_vector`](../math.lm2#L1630):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_observation_vector(kfm := input_kfm)
+math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -394,9 +396,9 @@ math\filter\fixkalman\kalman_get_observation_vector(kfm := input_kfm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] structure фильтра Калмана |
+| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition ( kalman16_t * kf )
@@ -406,10 +408,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Результат:** Матрица перехода состояний А.
 
-**Форма вызова:**
+**Форма вызова [`kalman_get_state_transition`](../math.lm2#L1684):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_transition(kf := input_kf)
+math\filter\fixkalman\kalman_get_state_transition(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,9 +424,9 @@ math\filter\fixkalman\kalman_get_state_transition(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] structure фильтра Калмана |
+| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition_uc ( kalman16_uc_t * kf )
@@ -434,10 +436,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Результат:** Матрица перехода состояний А.
 
-**Форма вызова:**
+**Форма вызова [`kalman_get_state_transition_uc`](../math.lm2#L1714):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_transition_uc(kf := input_kf)
+math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -450,9 +452,9 @@ math\filter\fixkalman\kalman_get_state_transition_uc(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] structure фильтра Калмана |
+| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector ( kalman16_t * kf )
@@ -462,10 +464,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Результат:** Вектор состояния x.
 
-**Форма вызова:**
+**Форма вызова [`kalman_get_state_vector`](../math.lm2#L1691):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_vector(kf := input_kf)
+math\filter\fixkalman\kalman_get_state_vector(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -478,9 +480,9 @@ math\filter\fixkalman\kalman_get_state_vector(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] structure фильтра Калмана |
+| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector_uc ( kalman16_uc_t * kf )
@@ -490,10 +492,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 
 **Результат:** Вектор состояния x.
 
-**Форма вызова:**
+**Форма вызова [`kalman_get_state_vector_uc`](../math.lm2#L1721):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_vector_uc(kf := input_kf)
+math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -506,9 +508,9 @@ math\filter\fixkalman\kalman_get_state_vector_uc(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] structure фильтра Калмана |
+| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance ( kalman16_t * kf )
@@ -518,10 +520,10 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 
 **Результат:** Ковариационная матрица системы.
 
-**Форма вызова:**
+**Форма вызова [`kalman_get_system_covariance`](../math.lm2#L1702):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_system_covariance(kf := input_kf)
+math\filter\fixkalman\kalman_get_system_covariance(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -534,9 +536,9 @@ math\filter\fixkalman\kalman_get_system_covariance(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] structure фильтра Калмана |
+| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance_uc ( kalman16_uc_t * kf )
@@ -546,10 +548,10 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 
 **Результат:** Ковариационная матрица системы.
 
-**Форма вызова:**
+**Форма вызова [`kalman_get_system_covariance_uc`](../math.lm2#L1732):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_system_covariance_uc(kf := input_kf)
+math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -562,9 +564,9 @@ math\filter\fixkalman\kalman_get_system_covariance_uc(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] structure фильтра Калмана |
+| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_process_noise_uc ( kalman16_uc_t * kf )
@@ -574,10 +576,10 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 
 **Результат:** Вектор шума процесса.
 
-**Форма вызова:**
+**Форма вызова [`kalman_get_system_process_noise_uc`](../math.lm2#L1739):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_system_process_noise_uc(kf := input_kf)
+math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -590,11 +592,11 @@ math\filter\fixkalman\kalman_get_system_process_noise_uc(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kfm` | `kalman16_observation_t * const` | [in] structure измерения фильтра Калмана для инициализации |
-| `num_states` | `uint_fast8_t` | [in] Количество состояний |
-| `num_observations` | `uint_fast8_t` | [in] Количество наблюдений |
+| `kfm` | `c.lmx_control_extra_fixkalman_kalman16_observation_t_const_f4857787b4` | [in] structure измерения фильтра Калмана для инициализации |
+| `num_states` | `c.uint_fast8_t` | [in] Количество состояний |
+| `num_observations` | `c.uint_fast8_t` | [in] Количество наблюдений |
 
 ```c
 COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * const kfm , uint_fast8_t num_states , uint_fast8_t num_observations )
@@ -604,10 +606,10 @@ COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * 
 
 **Native result:** `COLD LEAF NONNULL void`.
 
-**Форма вызова:**
+**Форма вызова [`kalman_observation_initialize`](../math.lm2#L1469):**
 
 ```lm2
-math\filter\fixkalman\kalman_observation_initialize(kfm := input_kfm; num_states := input_num_states; num_observations := input_num_observations)
+math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -620,9 +622,9 @@ math\filter\fixkalman\kalman_observation_initialize(kfm := input_kfm; num_states
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] structure фильтра Калмана для прогнозирования. |
+| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана для прогнозирования. |
 
 ```c
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )
@@ -635,10 +637,10 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )
 см.: kalman_predict_x
 см.: kalman_predict_P
 
-**Форма вызова:**
+**Форма вызова [`kalman_predict`](../math.lm2#L1652):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict(kf := input_kf)
+math\filter\fixkalman\kalman_predict(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -651,9 +653,9 @@ math\filter\fixkalman\kalman_predict(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `register kalman16_t * const` | [in] structure фильтра Калмана для прогнозирования. |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] structure фильтра Калмана для прогнозирования. |
 
 ```c
 HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )
@@ -666,10 +668,10 @@ HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )
 см.: kalman_predict
 см.: kalman_predict_P_tuned
 
-**Форма вызова:**
+**Форма вызова [`kalman_predict_P`](../math.lm2#L1431):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P(kf := input_kf)
+math\filter\fixkalman\kalman_predict_P(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -682,10 +684,10 @@ math\filter\fixkalman\kalman_predict_P(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `register kalman16_t * const` | [in] structure фильтра Калмана для прогнозирования. |
-| `lambda` | `fix16_t` | Параметр исходного C-объявления. |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] structure фильтра Калмана для прогнозирования. |
+| `lambda` | `c.fix16_t` | — |
 
 ```c
 HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16_t lambda )
@@ -698,10 +700,10 @@ HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16
 см.: kalman_predict_tuned
 см.: kalman_predict_P
 
-**Форма вызова:**
+**Форма вызова [`kalman_predict_P_tuned`](../math.lm2#L1482):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P_tuned(kf := input_kf; lambda := input_lambda)
+math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -714,10 +716,10 @@ math\filter\fixkalman\kalman_predict_P_tuned(kf := input_kf; lambda := input_lam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `register kalman16_uc_t * const` | [in] structure фильтра Калмана для прогнозирования. |
-| `lambda` | `fix16_t` | Параметр исходного C-объявления. |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] structure фильтра Калмана для прогнозирования. |
+| `lambda` | `c.fix16_t` | — |
 
 ```c
 HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf , fix16_t lambda )
@@ -730,10 +732,10 @@ HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf ,
 см.: kalman_predict_tuned_uc
 см.: kalman_predict_P_uc
 
-**Форма вызова:**
+**Форма вызова [`kalman_predict_P_tuned_uc`](../math.lm2#L1529):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P_tuned_uc(kf := input_kf; lambda := input_lambda)
+math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -746,9 +748,9 @@ math\filter\fixkalman\kalman_predict_P_tuned_uc(kf := input_kf; lambda := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `register kalman16_uc_t * const` | [in] structure фильтра Калмана для прогнозирования. |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] structure фильтра Калмана для прогнозирования. |
 
 ```c
 HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )
@@ -761,10 +763,10 @@ HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )
 см.: kalman_predict_uc
 см.: kalman_predict_P_tuned_uc
 
-**Форма вызова:**
+**Форма вызова [`kalman_predict_P_uc`](../math.lm2#L1448):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P_uc(kf := input_kf)
+math\filter\fixkalman\kalman_predict_P_uc(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -777,10 +779,10 @@ math\filter\fixkalman\kalman_predict_P_uc(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] structure фильтра Калмана для прогнозирования. |
-| `lambda` | `fix16_t` | [in] Лямбда-фактор (`0` < {`lambda`} <= `1`) для принудительного снижения достоверности прогноза. Меньшие значения означают большую неопределенность.  Этот вызов предполагает, что входная ковариация и переменные уже установлены в structure фильтра. |
+| `kf` | `@c.kalman16_t` | [in] structure фильтра Калмана для прогнозирования. |
+| `lambda` | `c.fix16_t` | [in] Лямбда-фактор (`0` < {`lambda`} <= `1`) для принудительного снижения достоверности прогноза. Меньшие значения означают большую неопределенность.  Этот вызов предполагает, что входная ковариация и переменные уже установлены в structure фильтра. |
 
 ```c
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , fix16_t lambda )
@@ -793,10 +795,10 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , f
 см.: kalman_predict_x
 см.: kalman_predict_P_tuned
 
-**Форма вызова:**
+**Форма вызова [`kalman_predict_tuned`](../math.lm2#L1557):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_tuned(kf := input_kf; lambda := input_lambda)
+math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -809,10 +811,10 @@ math\filter\fixkalman\kalman_predict_tuned(kf := input_kf; lambda := input_lambd
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] structure фильтра Калмана для прогнозирования. |
-| `lambda` | `fix16_t` | [in] Лямбда-фактор (`0` < {`lambda`} <= `1`) для принудительного снижения достоверности прогноза. Меньшие значения означают большую неопределенность.  Этот вызов предполагает, что входная ковариация и переменные уже установлены в structure фильтра. |
+| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана для прогнозирования. |
+| `lambda` | `c.fix16_t` | [in] Лямбда-фактор (`0` < {`lambda`} <= `1`) для принудительного снижения достоверности прогноза. Меньшие значения означают большую неопределенность.  Этот вызов предполагает, что входная ковариация и переменные уже установлены в structure фильтра. |
 
 ```c
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * kf , fix16_t lambda )
@@ -825,10 +827,10 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * 
 см.: kalman_predict_x
 см.: kalman_predict_P_tuned
 
-**Форма вызова:**
+**Форма вызова [`kalman_predict_tuned_uc`](../math.lm2#L1598):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_tuned_uc(kf := input_kf; lambda := input_lambda)
+math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -841,9 +843,9 @@ math\filter\fixkalman\kalman_predict_tuned_uc(kf := input_kf; lambda := input_la
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] structure фильтра Калмана для прогнозирования. |
+| `kf` | `@c.kalman16_uc_t` | [in] structure фильтра Калмана для прогнозирования. |
 
 ```c
 NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )
@@ -856,10 +858,10 @@ NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )
 см.: kalman_predict_x
 см.: kalman_predict_P
 
-**Форма вызова:**
+**Форма вызова [`kalman_predict_uc`](../math.lm2#L1749):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_uc(kf := input_kf)
+math\filter\fixkalman\kalman_predict_uc(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -872,9 +874,9 @@ math\filter\fixkalman\kalman_predict_uc(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `register kalman16_t * const` | [in] structure фильтра Калмана для прогнозирования. |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] structure фильтра Калмана для прогнозирования. |
 
 ```c
 HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )
@@ -887,10 +889,10 @@ HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )
 см.: kalman_predict
 см.: kalman_predict_tuned
 
-**Форма вызова:**
+**Форма вызова [`kalman_predict_x`](../math.lm2#L1437):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_x(kf := input_kf)
+math\filter\fixkalman\kalman_predict_x(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -903,9 +905,9 @@ math\filter\fixkalman\kalman_predict_x(kf := input_kf)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kf` | `register kalman16_uc_t * const` | [in] structure фильтра Калмана для прогнозирования. |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] structure фильтра Калмана для прогнозирования. |
 
 ```c
 HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )
@@ -918,10 +920,10 @@ HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )
 см.: kalman_predict_uc
 см.: kalman_predict_tuned_uc
 
-**Форма вызова:**
+**Форма вызова [`kalman_predict_x_uc`](../math.lm2#L1454):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_x_uc(kf := input_kf)
+math\filter\fixkalman\kalman_predict_x_uc(input_kf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

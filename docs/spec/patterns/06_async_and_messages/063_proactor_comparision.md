@@ -20,7 +20,7 @@ ProactorMessage:
     @: completionTarget
     @: sink
     begin:
-        io\submitRead(3; 7; completionTarget)
+        io\submitRead(3 7 completionTarget)
     completed:
         if: token = 7
             sink\write(bytes)
@@ -75,7 +75,7 @@ LMX использует отдельные исполняемые Message с с
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 140 | 11 |
+| LMX | 138 | 11 |
 | Go | 214 | 8 |
 | Erlang | 106 | 3 |
 

@@ -4,24 +4,26 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_c8ba4b084c05d9cb"></a>
 ## `olivec_barycentric`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x1` | `int` | Параметр исходного C-объявления. |
-| `y1` | `int` | Параметр исходного C-объявления. |
-| `x2` | `int` | Параметр исходного C-объявления. |
-| `y2` | `int` | Параметр исходного C-объявления. |
-| `x3` | `int` | Параметр исходного C-объявления. |
-| `y3` | `int` | Параметр исходного C-объявления. |
-| `xp` | `int` | Параметр исходного C-объявления. |
-| `yp` | `int` | Параметр исходного C-объявления. |
-| `u1` | `int *` | Параметр исходного C-объявления. |
-| `u2` | `int *` | Параметр исходного C-объявления. |
-| `det` | `int *` | Параметр исходного C-объявления. |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
+| `x2` | `int` | — |
+| `y2` | `int` | — |
+| `x3` | `int` | — |
+| `y3` | `int` | — |
+| `xp` | `int` | — |
+| `yp` | `int` | — |
+| `u1` | `@int` | — |
+| `u2` | `@int` | — |
+| `det` | `@int` | — |
 
 ```c
 static inline bool olivec_barycentric ( int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , int xp , int yp , int * u1 , int * u2 , int * det )
@@ -31,10 +33,10 @@ static inline bool olivec_barycentric ( int x1 , int y1 , int x2 , int y2 , int 
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_barycentric`](../image.lm2#L65216):**
 
 ```lm2
-image\olive\olivec_barycentric(x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; xp := input_xp; yp := input_yp; u1 := input_u1; u2 := input_u2; det := input_det)
+image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_xp input_yp input_u1 input_u2 input_det)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -47,10 +49,10 @@ image\olive\olivec_barycentric(x1 := input_x1; y1 := input_y1; x2 := input_x2; y
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c1` | `uint32_t *` | Параметр исходного C-объявления. |
-| `c2` | `uint32_t` | Параметр исходного C-объявления. |
+| `c1` | `@c.uint32_t` | — |
+| `c2` | `c.uint32_t` | — |
 
 ```c
 static inline void olivec_blend_color ( uint32_t * c1 , uint32_t c2 )
@@ -79,10 +81,10 @@ TODO: пользовательские format пикселей. Возможно
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова:**
+**Форма вызова [`olivec_blend_color`](../image.lm2#L65252):**
 
 ```lm2
-image\olive\olivec_blend_color(c1 := input_c1; c2 := input_c2)
+image\olive\olivec_blend_color(input_c1 input_c2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,12 +97,12 @@ image\olive\olivec_blend_color(c1 := input_c1; c2 := input_c2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pixels` | `uint32_t *` | Параметр исходного C-объявления. |
-| `width` | `size_t` | Параметр исходного C-объявления. |
-| `height` | `size_t` | Параметр исходного C-объявления. |
-| `stride` | `size_t` | Параметр исходного C-объявления. |
+| `pixels` | `@c.uint32_t` | — |
+| `width` | `size_t` | — |
+| `height` | `size_t` | — |
+| `stride` | `size_t` | — |
 
 ```c
 static inline Olivec_Canvas olivec_canvas ( uint32_t * pixels , size_t width , size_t height , size_t stride )
@@ -128,10 +130,10 @@ Olivec_Canvas vc_render(float dt)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова:**
+**Форма вызова [`olivec_canvas`](../image.lm2#L65268):**
 
 ```lm2
-image\olive\olivec_canvas(pixels := input_pixels; width := input_width; height := input_height; stride := input_stride)
+image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -146,13 +148,13 @@ image\olive\olivec_canvas(pixels := input_pixels; width := input_width; height :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `cx` | `int` | Параметр исходного C-объявления. |
-| `cy` | `int` | Параметр исходного C-объявления. |
-| `r` | `int` | Параметр исходного C-объявления. |
-| `color` | `uint32_t` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `cx` | `int` | — |
+| `cy` | `int` | — |
+| `r` | `int` | — |
+| `color` | `c.uint32_t` | — |
 
 ```c
 static inline void olivec_circle ( Olivec_Canvas oc , int cx , int cy , int r , uint32_t color )
@@ -180,10 +182,10 @@ olivec_text(oc, "aboba", ABOBA_PADDING, HEIGHT - ABOBA_PADDING - olivec_default_
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова:**
+**Форма вызова [`olivec_circle`](../image.lm2#L64892):**
 
 ```lm2
-image\olive\olivec_circle(oc := input_oc; cx := input_cx; cy := input_cy; r := input_r; color := input_color)
+image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -198,14 +200,14 @@ image\olive\olivec_circle(oc := input_oc; cx := input_cx; cy := input_cy; r := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `cx` | `int` | Параметр исходного C-объявления. |
-| `cy` | `int` | Параметр исходного C-объявления. |
-| `rx` | `int` | Параметр исходного C-объявления. |
-| `ry` | `int` | Параметр исходного C-объявления. |
-| `color` | `uint32_t` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `cx` | `int` | — |
+| `cy` | `int` | — |
+| `rx` | `int` | — |
+| `ry` | `int` | — |
+| `color` | `c.uint32_t` | — |
 
 ```c
 static inline void olivec_ellipse ( Olivec_Canvas oc , int cx , int cy , int rx , int ry , uint32_t color )
@@ -213,10 +215,10 @@ static inline void olivec_ellipse ( Olivec_Canvas oc , int cx , int cy , int rx 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_ellipse`](../image.lm2#L64987):**
 
 ```lm2
-image\olive\olivec_ellipse(oc := input_oc; cx := input_cx; cy := input_cy; rx := input_rx; ry := input_ry; color := input_color)
+image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_color)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -231,10 +233,10 @@ image\olive\olivec_ellipse(oc := input_oc; cx := input_cx; cy := input_cy; rx :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `color` | `uint32_t` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `color` | `c.uint32_t` | — |
 
 ```c
 static inline void olivec_fill ( Olivec_Canvas oc , uint32_t color )
@@ -262,10 +264,10 @@ static inline void olivec_fill ( Olivec_Canvas oc , uint32_t color )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова:**
+**Форма вызова [`olivec_fill`](../image.lm2#L64861):**
 
 ```lm2
-image\olive\olivec_fill(oc := input_oc; color := input_color)
+image\olive\olivec_fill(input_oc input_color)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -280,15 +282,15 @@ image\olive\olivec_fill(oc := input_oc; color := input_color)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `thiccness` | `size_t` | Параметр исходного C-объявления. |
-| `color` | `uint32_t` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `thiccness` | `size_t` | — |
+| `color` | `c.uint32_t` | — |
 
 ```c
 static inline void olivec_frame ( Olivec_Canvas oc , int x , int y , int w , int h , size_t thiccness , uint32_t color )
@@ -296,10 +298,10 @@ static inline void olivec_frame ( Olivec_Canvas oc , int x , int y , int w , int
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_frame`](../image.lm2#L65185):**
 
 ```lm2
-image\olive\olivec_frame(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; thiccness := input_thiccness; color := input_color)
+image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccness input_color)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -314,11 +316,11 @@ image\olive\olivec_frame(oc := input_oc; x := input_x; y := input_y; w := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 static inline bool olivec_in_bounds ( Olivec_Canvas oc , int x , int y )
@@ -326,10 +328,10 @@ static inline bool olivec_in_bounds ( Olivec_Canvas oc , int x , int y )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_in_bounds`](../image.lm2#L64875):**
 
 ```lm2
-image\olive\olivec_in_bounds(oc := input_oc; x := input_x; y := input_y)
+image\olive\olivec_in_bounds(input_oc input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -344,14 +346,14 @@ image\olive\olivec_in_bounds(oc := input_oc; x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `x1` | `int` | Параметр исходного C-объявления. |
-| `y1` | `int` | Параметр исходного C-объявления. |
-| `x2` | `int` | Параметр исходного C-объявления. |
-| `y2` | `int` | Параметр исходного C-объявления. |
-| `color` | `uint32_t` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
+| `x2` | `int` | — |
+| `y2` | `int` | — |
+| `color` | `c.uint32_t` | — |
 
 ```c
 static inline void olivec_line ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , uint32_t color )
@@ -363,10 +365,10 @@ TODO: AA для линии
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_line`](../image.lm2#L65006):**
 
 ```lm2
-image\olive\olivec_line(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; color := input_color)
+image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -379,15 +381,15 @@ image\olive\olivec_line(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `canvas_width` | `size_t` | Параметр исходного C-объявления. |
-| `canvas_height` | `size_t` | Параметр исходного C-объявления. |
-| `nr` | `Olivec_Normalized_Rect *` | Параметр исходного C-объявления. |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `canvas_width` | `size_t` | — |
+| `canvas_height` | `size_t` | — |
+| `nr` | `@c.Olivec_Normalized_Rect` | — |
 
 ```c
 static inline bool olivec_normalize_rect ( int x , int y , int w , int h , size_t canvas_width , size_t canvas_height , Olivec_Normalized_Rect * nr )
@@ -399,10 +401,10 @@ Olivec_Normalized_Rect номер = {0}; if (olivec_normalize_rect(x, y, w, h, W
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_normalize_rect`](../image.lm2#L65240):**
 
 ```lm2
-image\olive\olivec_normalize_rect(x := input_x; y := input_y; w := input_w; h := input_h; canvas_width := input_canvas_width; canvas_height := input_canvas_height; nr := input_nr)
+image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -415,20 +417,20 @@ image\olive\olivec_normalize_rect(x := input_x; y := input_y; w := input_w; h :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `width` | `size_t` | Параметр исходного C-объявления. |
-| `height` | `size_t` | Параметр исходного C-объявления. |
-| `x1` | `int` | Параметр исходного C-объявления. |
-| `y1` | `int` | Параметр исходного C-объявления. |
-| `x2` | `int` | Параметр исходного C-объявления. |
-| `y2` | `int` | Параметр исходного C-объявления. |
-| `x3` | `int` | Параметр исходного C-объявления. |
-| `y3` | `int` | Параметр исходного C-объявления. |
-| `lx` | `int *` | Параметр исходного C-объявления. |
-| `hx` | `int *` | Параметр исходного C-объявления. |
-| `ly` | `int *` | Параметр исходного C-объявления. |
-| `hy` | `int *` | Параметр исходного C-объявления. |
+| `width` | `size_t` | — |
+| `height` | `size_t` | — |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
+| `x2` | `int` | — |
+| `y2` | `int` | — |
+| `x3` | `int` | — |
+| `y3` | `int` | — |
+| `lx` | `@int` | — |
+| `hx` | `@int` | — |
+| `ly` | `@int` | — |
+| `hy` | `@int` | — |
 
 ```c
 static inline bool olivec_normalize_triangle ( size_t width , size_t height , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , int * lx , int * hx , int * ly , int * hy )
@@ -436,10 +438,10 @@ static inline bool olivec_normalize_triangle ( size_t width , size_t height , in
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_normalize_triangle`](../image.lm2#L65300):**
 
 ```lm2
-image\olive\olivec_normalize_triangle(width := input_width; height := input_height; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; lx := input_lx; hx := input_hx; ly := input_ly; hy := input_hy)
+image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_lx input_hx input_ly input_hy)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -454,13 +456,13 @@ image\olive\olivec_normalize_triangle(width := input_width; height := input_heig
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sprite` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `nx` | `int` | Параметр исходного C-объявления. |
-| `ny` | `int` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
+| `sprite` | `c.Olivec_Canvas` | — |
+| `nx` | `int` | — |
+| `ny` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 static inline uint32_t olivec_pixel_bilinear ( Olivec_Canvas sprite , int nx , int ny , int w , int h )
@@ -470,10 +472,10 @@ TODO: olivec_pixel_bilinear  не проверяет выход за преде�
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_pixel_bilinear`](../image.lm2#L64929):**
 
 ```lm2
-image\olive\olivec_pixel_bilinear(sprite := input_sprite; nx := input_nx; ny := input_ny; w := input_w; h := input_h)
+image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -486,14 +488,14 @@ image\olive\olivec_pixel_bilinear(sprite := input_sprite; nx := input_nx; ny := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `color` | `uint32_t` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `color` | `c.uint32_t` | — |
 
 ```c
 static inline void olivec_rect ( Olivec_Canvas oc , int x , int y , int w , int h , uint32_t color )
@@ -501,10 +503,10 @@ static inline void olivec_rect ( Olivec_Canvas oc , int x , int y , int w , int 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_rect`](../image.lm2#L65024):**
 
 ```lm2
-image\olive\olivec_rect(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; color := input_color)
+image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -519,14 +521,14 @@ image\olive\olivec_rect(oc := input_oc; x := input_x; y := input_y; w := input_w
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `sprite` | `Olivec_Canvas` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `sprite` | `c.Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_sprite_blend ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
@@ -534,10 +536,10 @@ static inline void olivec_sprite_blend ( Olivec_Canvas oc , int x , int y , int 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_sprite_blend`](../image.lm2#L64948):**
 
 ```lm2
-image\olive\olivec_sprite_blend(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; sprite := input_sprite)
+image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_sprite)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -552,14 +554,14 @@ image\olive\olivec_sprite_blend(oc := input_oc; x := input_x; y := input_y; w :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `sprite` | `Olivec_Canvas` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `sprite` | `c.Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_sprite_copy ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
@@ -567,10 +569,10 @@ static inline void olivec_sprite_copy ( Olivec_Canvas oc , int x , int y , int w
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_sprite_copy`](../image.lm2#L64958):**
 
 ```lm2
-image\olive\olivec_sprite_copy(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; sprite := input_sprite)
+image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sprite)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -585,14 +587,14 @@ image\olive\olivec_sprite_copy(oc := input_oc; x := input_x; y := input_y; w := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `sprite` | `Olivec_Canvas` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `sprite` | `c.Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_sprite_copy_bilinear ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
@@ -600,10 +602,10 @@ static inline void olivec_sprite_copy_bilinear ( Olivec_Canvas oc , int x , int 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_sprite_copy_bilinear`](../image.lm2#L64968):**
 
 ```lm2
-image\olive\olivec_sprite_copy_bilinear(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; sprite := input_sprite)
+image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h input_sprite)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -618,13 +620,13 @@ image\olive\olivec_sprite_copy_bilinear(oc := input_oc; x := input_x; y := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 static inline Olivec_Canvas olivec_subcanvas ( Olivec_Canvas oc , int x , int y , int w , int h )
@@ -652,10 +654,10 @@ for (size_t y = 0; y < vc_term_scaled_down_height; ++y) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`olivec_subcanvas`](../image.lm2#L64910):**
 
 ```lm2
-image\olive\olivec_subcanvas(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h)
+image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -670,15 +672,15 @@ image\olive\olivec_subcanvas(oc := input_oc; x := input_x; y := input_y; w := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `text` | `const char *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `font` | `Olivec_Font` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `color` | `uint32_t` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `text` | `c.lmx_graphics_olive_readonly_char_e0838c7647` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `font` | `c.Olivec_Font` | — |
+| `size` | `size_t` | — |
+| `color` | `c.uint32_t` | — |
 
 ```c
 static inline void olivec_text ( Olivec_Canvas oc , const char * text , int x , int y , Olivec_Font font , size_t size , uint32_t color )
@@ -702,10 +704,10 @@ static inline void olivec_text ( Olivec_Canvas oc , const char * text , int x , 
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова:**
+**Форма вызова [`olivec_text`](../image.lm2#L64850):**
 
 ```lm2
-image\olive\olivec_text(oc := input_oc; text := input_text; x := input_x; y := input_y; font := input_font; size := input_size; color := input_color)
+image\olive\olivec_text(input_oc input_text input_x input_y input_font input_size input_color)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -720,16 +722,16 @@ image\olive\olivec_text(oc := input_oc; text := input_text; x := input_x; y := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `x1` | `int` | Параметр исходного C-объявления. |
-| `y1` | `int` | Параметр исходного C-объявления. |
-| `x2` | `int` | Параметр исходного C-объявления. |
-| `y2` | `int` | Параметр исходного C-объявления. |
-| `x3` | `int` | Параметр исходного C-объявления. |
-| `y3` | `int` | Параметр исходного C-объявления. |
-| `color` | `uint32_t` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
+| `x2` | `int` | — |
+| `y2` | `int` | — |
+| `x3` | `int` | — |
+| `y3` | `int` | — |
+| `color` | `c.uint32_t` | — |
 
 ```c
 static inline void olivec_triangle ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t color )
@@ -739,10 +741,10 @@ TODO: AA для треугольника
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_triangle`](../image.lm2#L65048):**
 
 ```lm2
-image\olive\olivec_triangle(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; color := input_color)
+image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_color)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -755,18 +757,18 @@ image\olive\olivec_triangle(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `x1` | `int` | Параметр исходного C-объявления. |
-| `y1` | `int` | Параметр исходного C-объявления. |
-| `x2` | `int` | Параметр исходного C-объявления. |
-| `y2` | `int` | Параметр исходного C-объявления. |
-| `x3` | `int` | Параметр исходного C-объявления. |
-| `y3` | `int` | Параметр исходного C-объявления. |
-| `c1` | `uint32_t` | Параметр исходного C-объявления. |
-| `c2` | `uint32_t` | Параметр исходного C-объявления. |
-| `c3` | `uint32_t` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
+| `x2` | `int` | — |
+| `y2` | `int` | — |
+| `x3` | `int` | — |
+| `y3` | `int` | — |
+| `c1` | `c.uint32_t` | — |
+| `c2` | `c.uint32_t` | — |
+| `c3` | `c.uint32_t` | — |
 
 ```c
 static inline void olivec_triangle3c ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t c1 , uint32_t c2 , uint32_t c3 )
@@ -794,10 +796,10 @@ static inline void olivec_triangle3c ( Olivec_Canvas oc , int x1 , int y1 , int 
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова:**
+**Форма вызова [`olivec_triangle3c`](../image.lm2#L65075):**
 
 ```lm2
-image\olive\olivec_triangle3c(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; c1 := input_c1; c2 := input_c2; c3 := input_c3)
+image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_c1 input_c2 input_c3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -812,25 +814,25 @@ image\olive\olivec_triangle3c(oc := input_oc; x1 := input_x1; y1 := input_y1; x2
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `x1` | `int` | Параметр исходного C-объявления. |
-| `y1` | `int` | Параметр исходного C-объявления. |
-| `x2` | `int` | Параметр исходного C-объявления. |
-| `y2` | `int` | Параметр исходного C-объявления. |
-| `x3` | `int` | Параметр исходного C-объявления. |
-| `y3` | `int` | Параметр исходного C-объявления. |
-| `tx1` | `float` | Параметр исходного C-объявления. |
-| `ty1` | `float` | Параметр исходного C-объявления. |
-| `tx2` | `float` | Параметр исходного C-объявления. |
-| `ty2` | `float` | Параметр исходного C-объявления. |
-| `tx3` | `float` | Параметр исходного C-объявления. |
-| `ty3` | `float` | Параметр исходного C-объявления. |
-| `z1` | `float` | Параметр исходного C-объявления. |
-| `z2` | `float` | Параметр исходного C-объявления. |
-| `z3` | `float` | Параметр исходного C-объявления. |
-| `texture` | `Olivec_Canvas` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
+| `x2` | `int` | — |
+| `y2` | `int` | — |
+| `x3` | `int` | — |
+| `y3` | `int` | — |
+| `tx1` | `float` | — |
+| `ty1` | `float` | — |
+| `tx2` | `float` | — |
+| `ty2` | `float` | — |
+| `tx3` | `float` | — |
+| `ty3` | `float` | — |
+| `z1` | `float` | — |
+| `z2` | `float` | — |
+| `z3` | `float` | — |
+| `texture` | `c.Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_triangle3uv ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float tx1 , float ty1 , float tx2 , float ty2 , float tx3 , float ty3 , float z1 , float z2 , float z3 , Olivec_Canvas texture )
@@ -838,10 +840,10 @@ static inline void olivec_triangle3uv ( Olivec_Canvas oc , int x1 , int y1 , int
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_triangle3uv`](../image.lm2#L65143):**
 
 ```lm2
-image\olive\olivec_triangle3uv(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; tx1 := input_tx1; ty1 := input_ty1; tx2 := input_tx2; ty2 := input_ty2; tx3 := input_tx3; ty3 := input_ty3; z1 := input_z1; z2 := input_z2; z3 := input_z3; texture := input_texture)
+image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -856,25 +858,25 @@ image\olive\olivec_triangle3uv(oc := input_oc; x1 := input_x1; y1 := input_y1; x
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `x1` | `int` | Параметр исходного C-объявления. |
-| `y1` | `int` | Параметр исходного C-объявления. |
-| `x2` | `int` | Параметр исходного C-объявления. |
-| `y2` | `int` | Параметр исходного C-объявления. |
-| `x3` | `int` | Параметр исходного C-объявления. |
-| `y3` | `int` | Параметр исходного C-объявления. |
-| `tx1` | `float` | Параметр исходного C-объявления. |
-| `ty1` | `float` | Параметр исходного C-объявления. |
-| `tx2` | `float` | Параметр исходного C-объявления. |
-| `ty2` | `float` | Параметр исходного C-объявления. |
-| `tx3` | `float` | Параметр исходного C-объявления. |
-| `ty3` | `float` | Параметр исходного C-объявления. |
-| `z1` | `float` | Параметр исходного C-объявления. |
-| `z2` | `float` | Параметр исходного C-объявления. |
-| `z3` | `float` | Параметр исходного C-объявления. |
-| `texture` | `Olivec_Canvas` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
+| `x2` | `int` | — |
+| `y2` | `int` | — |
+| `x3` | `int` | — |
+| `y3` | `int` | — |
+| `tx1` | `float` | — |
+| `ty1` | `float` | — |
+| `tx2` | `float` | — |
+| `ty2` | `float` | — |
+| `tx3` | `float` | — |
+| `ty3` | `float` | — |
+| `z1` | `float` | — |
+| `z2` | `float` | — |
+| `z3` | `float` | — |
+| `texture` | `c.Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_triangle3uv_bilinear ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float tx1 , float ty1 , float tx2 , float ty2 , float tx3 , float ty3 , float z1 , float z2 , float z3 , Olivec_Canvas texture )
@@ -882,10 +884,10 @@ static inline void olivec_triangle3uv_bilinear ( Olivec_Canvas oc , int x1 , int
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`olivec_triangle3uv_bilinear`](../image.lm2#L65164):**
 
 ```lm2
-image\olive\olivec_triangle3uv_bilinear(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; tx1 := input_tx1; ty1 := input_ty1; tx2 := input_tx2; ty2 := input_ty2; tx3 := input_tx3; ty3 := input_ty3; z1 := input_z1; z2 := input_z2; z3 := input_z3; texture := input_texture)
+image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -900,18 +902,18 @@ image\olive\olivec_triangle3uv_bilinear(oc := input_oc; x1 := input_x1; y1 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `Olivec_Canvas` | Параметр исходного C-объявления. |
-| `x1` | `int` | Параметр исходного C-объявления. |
-| `y1` | `int` | Параметр исходного C-объявления. |
-| `x2` | `int` | Параметр исходного C-объявления. |
-| `y2` | `int` | Параметр исходного C-объявления. |
-| `x3` | `int` | Параметр исходного C-объявления. |
-| `y3` | `int` | Параметр исходного C-объявления. |
-| `z1` | `float` | Параметр исходного C-объявления. |
-| `z2` | `float` | Параметр исходного C-объявления. |
-| `z3` | `float` | Параметр исходного C-объявления. |
+| `oc` | `c.Olivec_Canvas` | — |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
+| `x2` | `int` | — |
+| `y2` | `int` | — |
+| `x3` | `int` | — |
+| `y3` | `int` | — |
+| `z1` | `float` | — |
+| `z2` | `float` | — |
+| `z3` | `float` | — |
 
 ```c
 static inline void olivec_triangle3z ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float z1 , float z2 , float z3 )
@@ -939,10 +941,10 @@ olivec_fill(zb2, 0);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова:**
+**Форма вызова [`olivec_triangle3z`](../image.lm2#L65102):**
 
 ```lm2
-image\olive\olivec_triangle3z(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; z1 := input_z1; z2 := input_z2; z3 := input_z3)
+image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_z1 input_z2 input_z3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

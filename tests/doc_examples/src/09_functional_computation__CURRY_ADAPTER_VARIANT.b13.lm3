@@ -1,0 +1,31 @@
+FxLambdaStages:
+    @: operation
+    @: info
+    @: prefix
+    return: @
+    build:
+        throws: copy(@FxThrows\adapter)
+        @: inputs info\inputTypes
+        int: n length(inputs)
+        int: k length(prefix)
+        if: k > n
+            throw: FxArity()
+        int: count 0
+        if: k < n
+            count := 1
+        @: ownInputs FxSlice\slice(inputs k count)
+        @: ownResult info\resultType
+        @: engine @FxForwardEngine\run
+        @: failures info\throws
+        if: k + 1 < n
+            ownResult := FxKernel\normalizeType(token := FxTypeTokens\reference[0])
+            engine := @FxLambdaMiddleEngine\run
+            failures := FxFailures\union(failures, FxStageFailures\names())
+        @: contract FxSignatures\make(ownInputs ownResult)
+        @: state (@: target 0; @: info 0; @: prefix 0; @: stageBuilder 0)
+        state\target := operation
+        state\info := info
+        state\prefix := prefix
+        state\stageBuilder := @FxLambdaStages\build
+        @: policy FxSourcePolicy\make(operation, FxIndices\make(k count), FxIndices\make(0 k), prefix, FxIndices\make(k + count, n - k - count))
+        return: FxWrap\make(contract engine state failures policy)

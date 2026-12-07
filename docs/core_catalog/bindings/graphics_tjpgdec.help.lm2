@@ -61,7 +61,7 @@ C99Help_graphics_tjpgdec:
             @: dev
             return: c.JRESULT
             run:
-                return: image\jd_prepare(jd := jd; infunc := infunc; pool := pool; sz_pool := sz_pool; dev := dev)
+                return: image\jd_prepare(jd infunc pool sz_pool dev)
     ---
     Tests:
         []char: file "graphics_tjpgdec.help.lm2"
@@ -83,7 +83,7 @@ C99Help_graphics_tjpgdec:
                 @: input00_02 pool
                 size_t: input00_03 sz_pool
                 @: input00_04 dev
-                c.JRESULT: actual00 C99Help_graphics_tjpgdec\Examples\usage\run(jd := input00_00; infunc := input00_01; pool := input00_02; sz_pool := input00_03; dev := input00_04)
+                c.JRESULT: actual00 C99Help_graphics_tjpgdec\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: actual00 != (2)
                     return: 0
                 return: 1

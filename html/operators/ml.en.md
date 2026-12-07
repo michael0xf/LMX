@@ -32,7 +32,7 @@ GenannLinearExample:
     return: double
     run:
         @C99Signatures_genann_genann\Facades\genann_act_linear: linear ml\genann_act_linear
-        return: linear(ann := ann; a := a)
+        return: linear(ann := ann, a := a)
 ```
 
 Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the selected Genann native declarations. The external caller supplies `ann` and `a` to this example DATA; the example forwards them to the adapter's separate DATA. Execution status: `NOT_RUN`.
@@ -75,10 +75,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   (deprecated) change format from CHW to HWC the shape of the data, input data, output data
 
-  **Call shape:**
+  **Call shape [`chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L5276):**
 
   ```lm2
-  ml\nnom\chw2hwc_q7(shape := input_shape; p_in := input_p_in; p_out := input_p_out)
+  ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -91,10 +91,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   Returns a new copy of ann.
 
-  **Call shape:**
+  **Call shape [`genann_copy`](../../docs/core_catalog/bindings/ml.lm2#L226):**
 
   ```lm2
-  ml\genann\genann_copy(ann := input_ann)
+  ml\genann\genann_copy(input_ann)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -107,10 +107,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   Creates and returns a new ann.
 
-  **Call shape:**
+  **Call shape [`genann_init`](../../docs/core_catalog/bindings/ml.lm2#L252):**
 
   ```lm2
-  ml\genann\genann_init(inputs := input_inputs; hidden_layers := input_hidden_layers; hidden := input_hidden; outputs := input_outputs)
+  ml\genann\genann_init(input_inputs input_hidden_layers input_hidden input_outputs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -123,10 +123,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   deprecated.
 
-  **Call shape:**
+  **Call shape [`hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L5284):**
 
   ```lm2
-  ml\nnom\hwc2chw_q7(shape := input_shape; p_in := input_p_in; p_out := input_p_out)
+  ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -137,10 +137,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1204)
 
-  **Call shape:**
+  **Call shape [`kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1204):**
 
   ```lm2
-  ml\kann\kann_clone(a := input_a; batch_size := input_batch_size)
+  ml\kann\kann_clone(input_a input_batch_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -153,10 +153,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   Copy internal values back to a node
 
-  **Call shape:**
+  **Call shape [`kann_copy_mt`](../../docs/core_catalog/bindings/ml.lm2#L1244):**
 
   ```lm2
-  ml\kann\kann_copy_mt(a := input_a; mbs := input_mbs; i := input_i)
+  ml\kann\kann_copy_mt(input_a input_mbs input_i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -171,10 +171,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   **Result:** number of matching feed nodes
 
-  **Call shape:**
+  **Call shape [`kann_feed_bind`](../../docs/core_catalog/bindings/ml.lm2#L1123):**
 
   ```lm2
-  ml\kann\kann_feed_bind(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label; x := input_x)
+  ml\kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -189,7 +189,7 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   **Result:** network on success, or NULL otherwise
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `kann_new`:** variadic arguments require a finite typed specialization
 
   Source: [kann.h:69](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L69) · [kann.h:82](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L82)
 
@@ -197,10 +197,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\kann_new_bias`](../../docs/core_catalog/bindings/ml.lm2#L475)
 
-  **Call shape:**
+  **Call shape [`kann_new_bias`](../../docs/core_catalog/bindings/ml.lm2#L475):**
 
   ```lm2
-  ml\kann\kann_new_bias(n := input_n)
+  ml\kann\kann_new_bias(input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -213,7 +213,7 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   flag can be KAD_CONST or KAD_VAR
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `kann_new_leaf`:** variadic arguments require a finite typed specialization
 
   Source: [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218) · [kann.h:218](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L218)
 
@@ -221,7 +221,7 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\kann_new_leaf2`](../../docs/core_catalog/bindings/help/kann_kann.md#method-capi_bd684aa8ac206336)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `kann_new_leaf2`:** variadic arguments require a finite typed specialization
 
   Source: [kann.h:225](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L225)
 
@@ -229,10 +229,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\kann_new_scalar`](../../docs/core_catalog/bindings/ml.lm2#L535)
 
-  **Call shape:**
+  **Call shape [`kann_new_scalar`](../../docs/core_catalog/bindings/ml.lm2#L535):**
 
   ```lm2
-  ml\kann\kann_new_scalar(flag := input_flag; x := input_x)
+  ml\kann\kann_new_scalar(input_flag input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,10 +243,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L466)
 
-  **Call shape:**
+  **Call shape [`kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L466):**
 
   ```lm2
-  ml\kann\kann_new_weight(n_row := input_n_row; n_col := input_n_col)
+  ml\kann\kann_new_weight(input_n_row input_n_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -259,10 +259,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   initialise/create new tensor
 
-  **Call shape:**
+  **Call shape [`new_tensor`](../../docs/core_catalog/bindings/ml.lm2#L5312):**
 
   ```lm2
-  ml\nnom\new_tensor(type := input_type; num_dim := input_num_dim; num_channel := input_num_channel)
+  ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,10 +275,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   memory (malloc + memeset 0)
 
-  **Call shape:**
+  **Call shape [`nnom_mem`](../../docs/core_catalog/bindings/ml.lm2#L6569):**
 
   ```lm2
-  ml\nnom\nnom_mem(size := input_size)
+  ml\nnom\nnom_mem(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -291,7 +291,7 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   get how much memory has been taken
 
-  **Call shape:**
+  **Call shape [`nnom_mem_stat`](../../docs/core_catalog/bindings/ml.lm2#L5993):**
 
   ```lm2
   ml\nnom\nnom_mem_stat()
@@ -307,10 +307,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   change format from CHW to HWC the shape of the data, input data, output data
 
-  **Call shape:**
+  **Call shape [`tensor_chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L6481):**
 
   ```lm2
-  ml\nnom\tensor_chw2hwc_q7(des := input_des; src := input_src)
+  ml\nnom\tensor_chw2hwc_q7(input_des input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -323,10 +323,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   this method copy the attributes of a tensor to a new tensor before that, src and des tensor must already have QTYPE and NUM_OF_DIM set. Note, the tensors must have the same lenght. this method wont cpy the memory pointer data (we will assign memory later after building)
 
-  **Call shape:**
+  **Call shape [`tensor_cpy_attr`](../../docs/core_catalog/bindings/ml.lm2#L6470):**
 
   ```lm2
-  ml\nnom\tensor_cpy_attr(des := input_des; src := input_src)
+  ml\nnom\tensor_cpy_attr(input_des input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -337,10 +337,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L6497)
 
-  **Call shape:**
+  **Call shape [`tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L6497):**
 
   ```lm2
-  ml\nnom\tensor_get_num_channel(t := input_t)
+  ml\nnom\tensor_get_num_channel(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -353,10 +353,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   only support 3d tensor change format from CHW to HWC the shape of the data, input data, output data
 
-  **Call shape:**
+  **Call shape [`tensor_hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L6488):**
 
   ```lm2
-  ml\nnom\tensor_hwc2chw_q7(des := input_des; src := input_src)
+  ml\nnom\tensor_hwc2chw_q7(input_des input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -369,10 +369,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   set tensor by pointer for tensor with quantized type NNOM_QTYPE_PER_AXIS
 
-  **Call shape:**
+  **Call shape [`tensor_set_attr`](../../docs/core_catalog/bindings/ml.lm2#L5572):**
 
   ```lm2
-  ml\nnom\tensor_set_attr(t := input_t; dec_bit := input_dec_bit; offset := input_offset; dim := input_dim; num_dim := input_num_dim; bitwidth := input_bitwidth)
+  ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -385,10 +385,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   set tensor by value for tensor with quantized type NNOM_QTYPE_PER_TENSOR
 
-  **Call shape:**
+  **Call shape [`tensor_set_attr_v`](../../docs/core_catalog/bindings/ml.lm2#L5551):**
 
   ```lm2
-  ml\nnom\tensor_set_attr_v(t := input_t; dec_bit := input_dec_bit; offset := input_offset; dim := input_dim; num_dim := input_num_dim; bitwidth := input_bitwidth)
+  ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -401,10 +401,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   tensor size
 
-  **Call shape:**
+  **Call shape [`tensor_size`](../../docs/core_catalog/bindings/ml.lm2#L6503):**
 
   ```lm2
-  ml\nnom\tensor_size(t := input_t)
+  ml\nnom\tensor_size(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -415,10 +415,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L6508)
 
-  **Call shape:**
+  **Call shape [`tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L6508):**
 
   ```lm2
-  ml\nnom\tensor_size_byte(t := input_t)
+  ml\nnom\tensor_size_byte(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -437,10 +437,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\delete_tensor`](../../docs/core_catalog/bindings/ml.lm2#L6516)
 
-  **Call shape:**
+  **Call shape [`delete_tensor`](../../docs/core_catalog/bindings/ml.lm2#L6516):**
 
   ```lm2
-  ml\nnom\delete_tensor(t := input_t)
+  ml\nnom\delete_tensor(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -453,10 +453,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   Frees the memory used by an ann.
 
-  **Call shape:**
+  **Call shape [`genann_free`](../../docs/core_catalog/bindings/ml.lm2#L356):**
 
   ```lm2
-  ml\genann\genann_free(ann := input_ann)
+  ml\genann\genann_free(input_ann)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -467,10 +467,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1636)
 
-  **Call shape:**
+  **Call shape [`kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1636):**
 
   ```lm2
-  ml\kann\kann_data_free(d := input_d)
+  ml\kann\kann_data_free(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -483,10 +483,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   delete a network generated by kann_new() or kann_layer_final()
 
-  **Call shape:**
+  **Call shape [`kann_delete`](../../docs/core_catalog/bindings/ml.lm2#L1655):**
 
   ```lm2
-  ml\kann\kann_delete(a := input_a)
+  ml\kann\kann_delete(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -499,10 +499,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   delete a network generated by kann_unroll()
 
-  **Call shape:**
+  **Call shape [`kann_delete_unrolled`](../../docs/core_catalog/bindings/ml.lm2#L1661):**
 
   ```lm2
-  ml\kann\kann_delete_unrolled(a := input_a)
+  ml\kann\kann_delete_unrolled(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -513,10 +513,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\nnom_free`](../../docs/core_catalog/bindings/ml.lm2#L6002)
 
-  **Call shape:**
+  **Call shape [`nnom_free`](../../docs/core_catalog/bindings/ml.lm2#L6002):**
 
   ```lm2
-  ml\nnom\nnom_free(p := input_p)
+  ml\nnom\nnom_free(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -527,10 +527,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L6563)
 
-  **Call shape:**
+  **Call shape [`nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L6563):**
 
   ```lm2
-  ml\nnom\nnom_malloc(size := input_size)
+  ml\nnom\nnom_malloc(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -541,10 +541,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\simple_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6449)
 
-  **Call shape:**
+  **Call shape [`simple_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6449):**
 
   ```lm2
-  ml\nnom\simple_cell_free(cell := input_cell)
+  ml\nnom\simple_cell_free(input_cell)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -555,10 +555,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\xtfree`](../../docs/core_catalog/bindings/ml.lm2#L6945)
 
-  **Call shape:**
+  **Call shape [`xtfree`](../../docs/core_catalog/bindings/ml.lm2#L6945):**
 
   ```lm2
-  ml\tinn\xtfree(arg1 := input_arg1)
+  ml\tinn\xtfree(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -579,10 +579,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   Creates ANN from file saved with genann_write.
 
-  **Call shape:**
+  **Call shape [`genann_read`](../../docs/core_catalog/bindings/ml.lm2#L346):**
 
   ```lm2
-  ml\genann\genann_read(in := input_in)
+  ml\genann\genann_read(input_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -595,10 +595,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   Saves the ann.
 
-  **Call shape:**
+  **Call shape [`genann_write`](../../docs/core_catalog/bindings/ml.lm2#L293):**
 
   ```lm2
-  ml\genann\genann_write(ann := input_ann; out := input_out)
+  ml\genann\genann_write(input_ann input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -609,10 +609,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L397)
 
-  **Call shape:**
+  **Call shape [`kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L397):**
 
   ```lm2
-  ml\kann\kann_data_read(fn := input_fn)
+  ml\kann\kann_data_read(input_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -623,10 +623,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\kann_load`](../../docs/core_catalog/bindings/ml.lm2#L406)
 
-  **Call shape:**
+  **Call shape [`kann_load`](../../docs/core_catalog/bindings/ml.lm2#L406):**
 
   ```lm2
-  ml\kann\kann_load(fn := input_fn)
+  ml\kann\kann_load(input_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -637,10 +637,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1454)
 
-  **Call shape:**
+  **Call shape [`kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1454):**
 
   ```lm2
-  ml\kann\kann_load_fp(fp := input_fp)
+  ml\kann\kann_load_fp(input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -651,10 +651,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\kann_save`](../../docs/core_catalog/bindings/ml.lm2#L486)
 
-  **Call shape:**
+  **Call shape [`kann_save`](../../docs/core_catalog/bindings/ml.lm2#L486):**
 
   ```lm2
-  ml\kann\kann_save(fn := input_fn; ann := input_ann)
+  ml\kann\kann_save(input_fn input_ann)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -667,10 +667,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
   model I/O
 
-  **Call shape:**
+  **Call shape [`kann_save_fp`](../../docs/core_catalog/bindings/ml.lm2#L843):**
 
   ```lm2
-  ml\kann\kann_save_fp(fp := input_fp; ann := input_ann)
+  ml\kann\kann_save_fp(input_fp input_ann)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -681,10 +681,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\xtload`](../../docs/core_catalog/bindings/ml.lm2#L6955)
 
-  **Call shape:**
+  **Call shape [`xtload`](../../docs/core_catalog/bindings/ml.lm2#L6955):**
 
   ```lm2
-  ml\tinn\xtload(path := input_path)
+  ml\tinn\xtload(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -695,10 +695,10 @@ Load `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` and the select
 
 - [`ml\xtsave`](../../docs/core_catalog/bindings/ml.lm2#L6980)
 
-  **Call shape:**
+  **Call shape [`xtsave`](../../docs/core_catalog/bindings/ml.lm2#L6980):**
 
   ```lm2
-  ml\tinn\xtsave(arg1 := input_arg1; path := input_path)
+  ml\tinn\xtsave(input_arg1 input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -727,10 +727,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   concate method concate requires more than one input module. aux input will be allocated in model.merge()
 
-  **Call shape:**
+  **Call shape [`Concat`](../../docs/core_catalog/bindings/ml.lm2#L3773):**
 
   ```lm2
-  ml\nnom\Concat(axis := input_axis)
+  ml\nnom\Concat(input_axis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -743,10 +743,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Cropping layer
 
-  **Call shape:**
+  **Call shape [`Cropping`](../../docs/core_catalog/bindings/ml.lm2#L4043):**
 
   ```lm2
-  ml\nnom\Cropping(pad := input_pad)
+  ml\nnom\Cropping(input_pad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -757,7 +757,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`ml\Flatten`](../../docs/core_catalog/bindings/ml.lm2#L5959)
 
-  **Call shape:**
+  **Call shape [`Flatten`](../../docs/core_catalog/bindings/ml.lm2#L5959):**
 
   ```lm2
   ml\nnom\Flatten()
@@ -773,10 +773,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Zero padding layer
 
-  **Call shape:**
+  **Call shape [`ZeroPadding`](../../docs/core_catalog/bindings/ml.lm2#L4049):**
 
   ```lm2
-  ml\nnom\ZeroPadding(pad := input_pad)
+  ml\nnom\ZeroPadding(input_pad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -789,10 +789,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   method
 
-  **Call shape:**
+  **Call shape [`concat_build`](../../docs/core_catalog/bindings/ml.lm2#L6105):**
 
   ```lm2
-  ml\nnom\concat_build(layer := input_layer)
+  ml\nnom\concat_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,10 +803,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`ml\concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6110)
 
-  **Call shape:**
+  **Call shape [`concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6110):**
 
   ```lm2
-  ml\nnom\concat_run(layer := input_layer)
+  ml\nnom\concat_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -819,10 +819,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   API
 
-  **Call shape:**
+  **Call shape [`concat_s`](../../docs/core_catalog/bindings/ml.lm2#L3784):**
 
   ```lm2
-  ml\nnom\concat_s(config := input_config)
+  ml\nnom\concat_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -835,10 +835,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   method
 
-  **Call shape:**
+  **Call shape [`cropping_build`](../../docs/core_catalog/bindings/ml.lm2#L6143):**
 
   ```lm2
-  ml\nnom\cropping_build(layer := input_layer)
+  ml\nnom\cropping_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -849,10 +849,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`ml\cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6148)
 
-  **Call shape:**
+  **Call shape [`cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6148):**
 
   ```lm2
-  ml\nnom\cropping_run(layer := input_layer)
+  ml\nnom\cropping_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,10 +865,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   API
 
-  **Call shape:**
+  **Call shape [`cropping_s`](../../docs/core_catalog/bindings/ml.lm2#L3818):**
 
   ```lm2
-  ml\nnom\cropping_s(config := input_config)
+  ml\nnom\cropping_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -881,10 +881,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   method
 
-  **Call shape:**
+  **Call shape [`flatten_build`](../../docs/core_catalog/bindings/ml.lm2#L6193):**
 
   ```lm2
-  ml\nnom\flatten_build(layer := input_layer)
+  ml\nnom\flatten_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -895,10 +895,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`ml\flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6198)
 
-  **Call shape:**
+  **Call shape [`flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6198):**
 
   ```lm2
-  ml\nnom\flatten_run(layer := input_layer)
+  ml\nnom\flatten_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -911,10 +911,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   API
 
-  **Call shape:**
+  **Call shape [`flatten_s`](../../docs/core_catalog/bindings/ml.lm2#L3840):**
 
   ```lm2
-  ml\nnom\flatten_s(config := input_config)
+  ml\nnom\flatten_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,122 +925,122 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`ml\local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4283)
 
-  **Call shape:**
+  **Call shape [`local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4283):**
 
   ```lm2
-  ml\nnom\local_cropping_CHW_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L800)
+  Source: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L800) · [nnom_local.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L800)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5567691e640b7c7b).
 
 - [`ml\local_cropping_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5050)
 
-  **Call shape:**
+  **Call shape [`local_cropping_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5050):**
 
   ```lm2
-  ml\nnom\local_cropping_CHW_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:341](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L341)
+  Source: [nnom_local.h:341](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L341) · [nnom_local.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_662a5b23e56c19ef).
 
 - [`ml\local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4298)
 
-  **Call shape:**
+  **Call shape [`local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4298):**
 
   ```lm2
-  ml\nnom\local_cropping_HWC_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L788)
+  Source: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L788) · [nnom_local.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L788)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_766c3d1b6c398061).
 
 - [`ml\local_cropping_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5065)
 
-  **Call shape:**
+  **Call shape [`local_cropping_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5065):**
 
   ```lm2
-  ml\nnom\local_cropping_HWC_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:329](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L329)
+  Source: [nnom_local.h:329](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L329) · [nnom_local.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L329)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a69114c43f0fb0a3).
 
 - [`ml\local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4313)
 
-  **Call shape:**
+  **Call shape [`local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4313):**
 
   ```lm2
-  ml\nnom\local_zero_padding_CHW_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L776)
+  Source: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L776) · [nnom_local.h:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L776)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e5f9854b4ca84c6a).
 
 - [`ml\local_zero_padding_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5080)
 
-  **Call shape:**
+  **Call shape [`local_zero_padding_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5080):**
 
   ```lm2
-  ml\nnom\local_zero_padding_CHW_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:317](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L317)
+  Source: [nnom_local.h:317](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L317) · [nnom_local.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4c50973bce36f336).
 
 - [`ml\local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4328)
 
-  **Call shape:**
+  **Call shape [`local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4328):**
 
   ```lm2
-  ml\nnom\local_zero_padding_HWC_q15(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L764)
+  Source: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L764) · [nnom_local.h:764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L764)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_443afb356b10bdfc).
 
 - [`ml\local_zero_padding_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5095)
 
-  **Call shape:**
+  **Call shape [`local_zero_padding_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5095):**
 
   ```lm2
-  ml\nnom\local_zero_padding_HWC_q7(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; padding_top := input_padding_top; padding_bottom := input_padding_bottom; padding_left := input_padding_left; padding_right := input_padding_right; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y)
+  ml\nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:305](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L305)
+  Source: [nnom_local.h:305](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L305) · [nnom_local.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_630f6b16dab37e85).
 
 - [`ml\reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6242)
 
-  **Call shape:**
+  **Call shape [`reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6242):**
 
   ```lm2
-  ml\nnom\reshape_build(layer := input_layer)
+  ml\nnom\reshape_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1051,7 +1051,7 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`ml\reshape_free`](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_c71e432e90c94d8a)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `reshape_free`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [nnom_reshape.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_reshape.h#L47)
 
@@ -1061,10 +1061,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   method
 
-  **Call shape:**
+  **Call shape [`reshape_run`](../../docs/core_catalog/bindings/ml.lm2#L6248):**
 
   ```lm2
-  ml\nnom\reshape_run(layer := input_layer)
+  ml\nnom\reshape_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1077,10 +1077,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   API
 
-  **Call shape:**
+  **Call shape [`reshape_s`](../../docs/core_catalog/bindings/ml.lm2#L3966):**
 
   ```lm2
-  ml\nnom\reshape_s(config := input_config)
+  ml\nnom\reshape_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1093,10 +1093,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   method
 
-  **Call shape:**
+  **Call shape [`zero_padding_build`](../../docs/core_catalog/bindings/ml.lm2#L6309):**
 
   ```lm2
-  ml\nnom\zero_padding_build(layer := input_layer)
+  ml\nnom\zero_padding_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1107,10 +1107,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`ml\zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L6314)
 
-  **Call shape:**
+  **Call shape [`zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L6314):**
 
   ```lm2
-  ml\nnom\zero_padding_run(layer := input_layer)
+  ml\nnom\zero_padding_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,10 +1123,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   API
 
-  **Call shape:**
+  **Call shape [`zeropadding_s`](../../docs/core_catalog/bindings/ml.lm2#L4010):**
 
   ```lm2
-  ml\nnom\zeropadding_s(config := input_config)
+  ml\nnom\zeropadding_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1147,43 +1147,43 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`ml\local_up_sampling_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4240)
 
-  **Call shape:**
+  **Call shape [`local_up_sampling_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4240):**
 
   ```lm2
-  ml\nnom\local_up_sampling_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:632](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L632)
+  Source: [nnom_local.h:632](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L632) · [nnom_local.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L632)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5175b80c9264e0ba).
 
 - [`ml\local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4254)
 
-  **Call shape:**
+  **Call shape [`local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4254):**
 
   ```lm2
-  ml\nnom\local_up_sampling_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:621](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L621)
+  Source: [nnom_local.h:621](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L621) · [nnom_local.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cf06dbd33f931166).
 
 - [`ml\local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5160)
 
-  **Call shape:**
+  **Call shape [`local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5160):**
 
   ```lm2
-  ml\nnom\local_up_sampling_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L172)
+  Source: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L172) · [nnom_local.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b8aac59256ded00d).
 
@@ -1191,10 +1191,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   customised up sample pooling
 
-  **Call shape:**
+  **Call shape [`local_up_sampling_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5175):**
 
   ```lm2
-  ml\nnom\local_up_sampling_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1218,10 +1218,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\Add`](../../docs/core_catalog/bindings/ml.lm2#L3713)
 
-  **Call shape:**
+  **Call shape [`Add`](../../docs/core_catalog/bindings/ml.lm2#L3713):**
 
   ```lm2
-  ml\nnom\Add(oshift := input_oshift)
+  ml\nnom\Add(input_oshift)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1232,10 +1232,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\Mult`](../../docs/core_catalog/bindings/ml.lm2#L3718)
 
-  **Call shape:**
+  **Call shape [`Mult`](../../docs/core_catalog/bindings/ml.lm2#L3718):**
 
   ```lm2
-  ml\nnom\Mult(oshift := input_oshift)
+  ml\nnom\Mult(input_oshift)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1246,10 +1246,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\Sub`](../../docs/core_catalog/bindings/ml.lm2#L3723)
 
-  **Call shape:**
+  **Call shape [`Sub`](../../docs/core_catalog/bindings/ml.lm2#L3723):**
 
   ```lm2
-  ml\nnom\Sub(oshift := input_oshift)
+  ml\nnom\Sub(input_oshift)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1260,10 +1260,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\add_run`](../../docs/core_catalog/bindings/ml.lm2#L6089)
 
-  **Call shape:**
+  **Call shape [`add_run`](../../docs/core_catalog/bindings/ml.lm2#L6089):**
 
   ```lm2
-  ml\nnom\add_run(layer := input_layer)
+  ml\nnom\add_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1276,10 +1276,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   API
 
-  **Call shape:**
+  **Call shape [`add_s`](../../docs/core_catalog/bindings/ml.lm2#L3922):**
 
   ```lm2
-  ml\nnom\add_s(config := input_config)
+  ml\nnom\add_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1292,10 +1292,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   this function is to add a new IO to current inited IO input, the targeted IO that the new IO will be added to output , the new IO
 
-  **Call shape:**
+  **Call shape [`io_add_aux`](../../docs/core_catalog/bindings/ml.lm2#L6066):**
 
   ```lm2
-  ml\nnom\io_add_aux(targeted_io := input_targeted_io)
+  ml\nnom\io_add_aux(input_targeted_io)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,10 +1306,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1464)
 
-  **Call shape:**
+  **Call shape [`kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1464):**
 
   ```lm2
-  ml\kann\kann_layer_layernorm(in := input_in)
+  ml\kann\kann_layer_layernorm(input_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,10 +1320,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L1375)
 
-  **Call shape:**
+  **Call shape [`kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L1375):**
 
   ```lm2
-  ml\kann\kann_layer_layernorm2(offset := input_offset; par := input_par; in := input_in)
+  ml\kann\kann_layer_layernorm2(input_offset input_par input_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1336,10 +1336,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   y = 1 - x
 
-  **Call shape:**
+  **Call shape [`local_1_minor_z_q15`](../../docs/core_catalog/bindings/ml.lm2#L5709):**
 
   ```lm2
-  ml\nnom\local_1_minor_z_q15(src := input_src; des := input_des; dec_bit := input_dec_bit; size := input_size)
+  ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1352,10 +1352,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   add
 
-  **Call shape:**
+  **Call shape [`local_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5727):**
 
   ```lm2
-  ml\nnom\local_add_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+  ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1368,10 +1368,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   add
 
-  **Call shape:**
+  **Call shape [`local_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5888):**
 
   ```lm2
-  ml\nnom\local_add_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+  ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1382,24 +1382,24 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L4683)
 
-  **Call shape:**
+  **Call shape [`local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L4683):**
 
   ```lm2
-  ml\nnom\local_dot_q15(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+  ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L813)
+  Source: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L813) · [nnom_local.h:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L815)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_133c764da66c1ea2).
 
 - [`ml\local_dot_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4693)
 
-  **Call shape:**
+  **Call shape [`local_dot_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4693):**
 
   ```lm2
-  ml\nnom\local_dot_q15_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+  ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1410,15 +1410,15 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L4952)
 
-  **Call shape:**
+  **Call shape [`local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L4952):**
 
   ```lm2
-  ml\nnom\local_dot_q7(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+  ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L381)
+  Source: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L381) · [nnom_local.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_e465bd1f2dd310f1).
 
@@ -1426,10 +1426,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   matrix dot, it takes reorderd weight as input, (see dense layer for detail. this is basiclly a dense opt without bias)
 
-  **Call shape:**
+  **Call shape [`local_dot_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L4964):**
 
   ```lm2
-  ml\nnom\local_dot_q7_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; out_shift := input_out_shift; pOut := input_pOut)
+  ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1442,10 +1442,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   matrix ops q15
 
-  **Call shape:**
+  **Call shape [`local_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5737):**
 
   ```lm2
-  ml\nnom\local_mult_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+  ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1458,10 +1458,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   matrix ops
 
-  **Call shape:**
+  **Call shape [`local_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5898):**
 
   ```lm2
-  ml\nnom\local_mult_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+  ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1474,10 +1474,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   matrix operation Q15
 
-  **Call shape:**
+  **Call shape [`local_multiple_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5590):**
 
   ```lm2
-  ml\nnom\local_multiple_add_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+  ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1490,10 +1490,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   take multiple blocks (>2) as input
 
-  **Call shape:**
+  **Call shape [`local_multiple_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5765):**
 
   ```lm2
-  ml\nnom\local_multiple_add_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+  ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1504,10 +1504,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5599)
 
-  **Call shape:**
+  **Call shape [`local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5599):**
 
   ```lm2
-  ml\nnom\local_multiple_mult_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+  ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1518,10 +1518,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\local_multiple_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5774)
 
-  **Call shape:**
+  **Call shape [`local_multiple_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5774):**
 
   ```lm2
-  ml\nnom\local_multiple_mult_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+  ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1532,10 +1532,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5608)
 
-  **Call shape:**
+  **Call shape [`local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5608):**
 
   ```lm2
-  ml\nnom\local_multiple_sub_q15(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+  ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1546,10 +1546,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5783)
 
-  **Call shape:**
+  **Call shape [`local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5783):**
 
   ```lm2
-  ml\nnom\local_multiple_sub_q7(p_dst := input_p_dst; out_shift := input_out_shift; block_size := input_block_size; num_block := input_num_block; p_src := input_p_src)
+  ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1562,10 +1562,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   sub
 
-  **Call shape:**
+  **Call shape [`local_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5747):**
 
   ```lm2
-  ml\nnom\local_sub_q15(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+  ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1578,10 +1578,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   sub
 
-  **Call shape:**
+  **Call shape [`local_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5908):**
 
   ```lm2
-  ml\nnom\local_sub_q7(pSrcA := input_pSrcA; pSrcB := input_pSrcB; pDst := input_pDst; out_shift := input_out_shift; blockSize := input_blockSize)
+  ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1592,10 +1592,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6232)
 
-  **Call shape:**
+  **Call shape [`mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6232):**
 
   ```lm2
-  ml\nnom\mult_run(layer := input_layer)
+  ml\nnom\mult_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1606,10 +1606,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\mult_s`](../../docs/core_catalog/bindings/ml.lm2#L3927)
 
-  **Call shape:**
+  **Call shape [`mult_s`](../../docs/core_catalog/bindings/ml.lm2#L3927):**
 
   ```lm2
-  ml\nnom\mult_s(config := input_config)
+  ml\nnom\mult_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1622,10 +1622,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   this function is to print sumarry
 
-  **Call shape:**
+  **Call shape [`prediction_summary`](../../docs/core_catalog/bindings/ml.lm2#L6394):**
 
   ```lm2
-  ml\nnom\prediction_summary(pre := input_pre)
+  ml\nnom\prediction_summary(input_pre)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1636,10 +1636,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\sub_run`](../../docs/core_catalog/bindings/ml.lm2#L6279)
 
-  **Call shape:**
+  **Call shape [`sub_run`](../../docs/core_catalog/bindings/ml.lm2#L6279):**
 
   ```lm2
-  ml\nnom\sub_run(layer := input_layer)
+  ml\nnom\sub_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1650,10 +1650,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`ml\sub_s`](../../docs/core_catalog/bindings/ml.lm2#L3932)
 
-  **Call shape:**
+  **Call shape [`sub_s`](../../docs/core_catalog/bindings/ml.lm2#L3932):**
 
   ```lm2
-  ml\nnom\sub_s(config := input_config)
+  ml\nnom\sub_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1683,10 +1683,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Activation
 
-  **Call shape:**
+  **Call shape [`Activation`](../../docs/core_catalog/bindings/ml.lm2#L6024):**
 
   ```lm2
-  ml\nnom\Activation(act := input_act)
+  ml\nnom\Activation(input_act)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1697,10 +1697,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L4063)
 
-  **Call shape:**
+  **Call shape [`AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L4063):**
 
   ```lm2
-  ml\nnom\AdvReLU(alpha := input_alpha; max := input_max; threshold := input_threshold)
+  ml\nnom\AdvReLU(input_alpha input_max input_threshold)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1711,10 +1711,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\LeakyReLU`](../../docs/core_catalog/bindings/ml.lm2#L4081)
 
-  **Call shape:**
+  **Call shape [`LeakyReLU`](../../docs/core_catalog/bindings/ml.lm2#L4081):**
 
   ```lm2
-  ml\nnom\LeakyReLU(alpha := input_alpha)
+  ml\nnom\LeakyReLU(input_alpha)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1725,7 +1725,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\ReLU`](../../docs/core_catalog/bindings/ml.lm2#L5979)
 
-  **Call shape:**
+  **Call shape [`ReLU`](../../docs/core_catalog/bindings/ml.lm2#L5979):**
 
   ```lm2
   ml\nnom\ReLU()
@@ -1739,10 +1739,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\Sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3757)
 
-  **Call shape:**
+  **Call shape [`Sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3757):**
 
   ```lm2
-  ml\nnom\Sigmoid(dec_bit := input_dec_bit)
+  ml\nnom\Sigmoid(input_dec_bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1753,10 +1753,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\TanH`](../../docs/core_catalog/bindings/ml.lm2#L3762)
 
-  **Call shape:**
+  **Call shape [`TanH`](../../docs/core_catalog/bindings/ml.lm2#L3762):**
 
   ```lm2
-  ml\nnom\TanH(dec_bit := input_dec_bit)
+  ml\nnom\TanH(input_dec_bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1767,10 +1767,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L4094)
 
-  **Call shape:**
+  **Call shape [`act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L4094):**
 
   ```lm2
-  ml\nnom\act_adv_relu(negative_slope := input_negative_slope; max := input_max; threshold := input_threshold)
+  ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1783,10 +1783,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   utils
 
-  **Call shape:**
+  **Call shape [`act_get_dec_bit`](../../docs/core_catalog/bindings/ml.lm2#L5297):**
 
   ```lm2
-  ml\nnom\act_get_dec_bit(type := input_type; dec_bit := input_dec_bit)
+  ml\nnom\act_get_dec_bit(input_type input_dec_bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1797,10 +1797,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3733)
 
-  **Call shape:**
+  **Call shape [`act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3733):**
 
   ```lm2
-  ml\nnom\act_hard_sigmoid(dec_bit := input_dec_bit)
+  ml\nnom\act_hard_sigmoid(input_dec_bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1811,10 +1811,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\act_hard_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3738)
 
-  **Call shape:**
+  **Call shape [`act_hard_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3738):**
 
   ```lm2
-  ml\nnom\act_hard_tanh(dec_bit := input_dec_bit)
+  ml\nnom\act_hard_tanh(input_dec_bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1825,10 +1825,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L4072)
 
-  **Call shape:**
+  **Call shape [`act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L4072):**
 
   ```lm2
-  ml\nnom\act_leaky_relu(alpha := input_alpha)
+  ml\nnom\act_leaky_relu(input_alpha)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1841,7 +1841,7 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Activation APIs Softmax is not considered as activation in NNoM, Softmax is in layer API.
 
-  **Call shape:**
+  **Call shape [`act_relu`](../../docs/core_catalog/bindings/ml.lm2#L5946):**
 
   ```lm2
   ml\nnom\act_relu()
@@ -1855,10 +1855,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3743)
 
-  **Call shape:**
+  **Call shape [`act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3743):**
 
   ```lm2
-  ml\nnom\act_sigmoid(dec_bit := input_dec_bit)
+  ml\nnom\act_sigmoid(input_dec_bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1869,10 +1869,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3748)
 
-  **Call shape:**
+  **Call shape [`act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3748):**
 
   ```lm2
-  ml\nnom\act_tanh(dec_bit := input_dec_bit)
+  ml\nnom\act_tanh(input_dec_bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1885,10 +1885,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   a direct api on tensor
 
-  **Call shape:**
+  **Call shape [`act_tensor_run`](../../docs/core_catalog/bindings/ml.lm2#L5436):**
 
   ```lm2
-  ml\nnom\act_tensor_run(act := input_act; tensor := input_tensor)
+  ml\nnom\act_tensor_run(input_act input_tensor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1899,10 +1899,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\activation_function`](../../docs/core_catalog/bindings/ml.lm2#L42)
 
-  **Call shape:**
+  **Call shape [`activation_function`](../../docs/core_catalog/bindings/ml.lm2#L42):**
 
   ```lm2
-  ml\afan_neural_network\activation_function(x := input_x; func := input_func)
+  ml\afan_neural_network\activation_function(input_x input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1913,10 +1913,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L48)
 
-  **Call shape:**
+  **Call shape [`activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L48):**
 
   ```lm2
-  ml\afan_neural_network\activation_function_derivative(x := input_x; func := input_func)
+  ml\afan_neural_network\activation_function_derivative(input_x input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1929,10 +1929,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   method
 
-  **Call shape:**
+  **Call shape [`activation_run`](../../docs/core_catalog/bindings/ml.lm2#L6084):**
 
   ```lm2
-  ml\nnom\activation_run(layer := input_layer)
+  ml\nnom\activation_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1943,10 +1943,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L305)
 
-  **Call shape:**
+  **Call shape [`genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L305):**
 
   ```lm2
-  ml\genann\genann_act_linear(ann := input_ann; a := input_a)
+  ml\genann\genann_act_linear(input_ann input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1957,10 +1957,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\genann_act_relu`](../../docs/core_catalog/bindings/ml.lm2#L311)
 
-  **Call shape:**
+  **Call shape [`genann_act_relu`](../../docs/core_catalog/bindings/ml.lm2#L311):**
 
   ```lm2
-  ml\genann\genann_act_relu(ann := input_ann; a := input_a)
+  ml\genann\genann_act_relu(input_ann input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1971,10 +1971,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L317)
 
-  **Call shape:**
+  **Call shape [`genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L317):**
 
   ```lm2
-  ml\genann\genann_act_sigmoid(ann := input_ann; a := input_a)
+  ml\genann\genann_act_sigmoid(input_ann input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1985,10 +1985,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\genann_act_sigmoid_cached`](../../docs/core_catalog/bindings/ml.lm2#L323)
 
-  **Call shape:**
+  **Call shape [`genann_act_sigmoid_cached`](../../docs/core_catalog/bindings/ml.lm2#L323):**
 
   ```lm2
-  ml\genann\genann_act_sigmoid_cached(ann := input_ann; a := input_a)
+  ml\genann\genann_act_sigmoid_cached(input_ann input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1999,10 +1999,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L329)
 
-  **Call shape:**
+  **Call shape [`genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L329):**
 
   ```lm2
-  ml\genann\genann_act_tanh(ann := input_ann; a := input_a)
+  ml\genann\genann_act_tanh(input_ann input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2013,10 +2013,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\genann_act_threshold`](../../docs/core_catalog/bindings/ml.lm2#L335)
 
-  **Call shape:**
+  **Call shape [`genann_act_threshold`](../../docs/core_catalog/bindings/ml.lm2#L335):**
 
   ```lm2
-  ml\genann\genann_act_threshold(ann := input_ann; a := input_a)
+  ml\genann\genann_act_threshold(input_ann input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2027,10 +2027,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L235)
 
-  **Call shape:**
+  **Call shape [`genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L235):**
 
   ```lm2
-  ml\genann\genann_init_sigmoid_lookup(ann := input_ann)
+  ml\genann\genann_init_sigmoid_lookup(input_ann)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2043,10 +2043,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   alpha in q7 format with dec_bit=7 max and threshold has the same Q format with the activation
 
-  **Call shape:**
+  **Call shape [`local_adv_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5626):**
 
   ```lm2
-  ml\nnom\local_adv_relu_q15(data := input_data; negative_slope := input_negative_slope; max := input_max; threshold := input_threshold; size := input_size)
+  ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_threshold input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2059,10 +2059,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   alpha in q7 format with dec_bit=7 max and threshold has the same Q format with the activation
 
-  **Call shape:**
+  **Call shape [`local_adv_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5801):**
 
   ```lm2
-  ml\nnom\local_adv_relu_q7(data := input_data; alpha := input_alpha; max := input_max; threshold := input_threshold; size := input_size)
+  ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2075,10 +2075,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
-  **Call shape:**
+  **Call shape [`local_hard_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5665):**
 
   ```lm2
-  ml\nnom\local_hard_sigmoid_q15(data := input_data; size := input_size; dec_bit := input_dec_bit)
+  ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2091,10 +2091,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
-  **Call shape:**
+  **Call shape [`local_hard_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5841):**
 
   ```lm2
-  ml\nnom\local_hard_sigmoid_q7(data := input_data; size := input_size; dec_bit := input_dec_bit)
+  ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2107,10 +2107,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
 
-  **Call shape:**
+  **Call shape [`local_hard_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5673):**
 
   ```lm2
-  ml\nnom\local_hard_tanh_q15(data := input_data; size := input_size; dec_bit := input_dec_bit)
+  ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2123,10 +2123,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
 
-  **Call shape:**
+  **Call shape [`local_hard_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5849):**
 
   ```lm2
-  ml\nnom\local_hard_tanh_q7(data := input_data; size := input_size; dec_bit := input_dec_bit)
+  ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2139,10 +2139,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   alpha in q7 format with dec_bit=7
 
-  **Call shape:**
+  **Call shape [`local_leaky_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5640):**
 
   ```lm2
-  ml\nnom\local_leaky_relu_q15(data := input_data; alpha := input_alpha; size := input_size)
+  ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2155,10 +2155,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   leaky relu
 
-  **Call shape:**
+  **Call shape [`local_leaky_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5815):**
 
   ```lm2
-  ml\nnom\local_leaky_relu_q7(data := input_data; alpha := input_alpha; size := input_size)
+  ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2169,10 +2169,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5651)
 
-  **Call shape:**
+  **Call shape [`local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5651):**
 
   ```lm2
-  ml\nnom\local_relu_q15(data := input_data; size := input_size)
+  ml\nnom\local_relu_q15(input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2185,10 +2185,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   relu
 
-  **Call shape:**
+  **Call shape [`local_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5827):**
 
   ```lm2
-  ml\nnom\local_relu_q7(data := input_data; size := input_size)
+  ml\nnom\local_relu_q7(input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2199,10 +2199,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5686)
 
-  **Call shape:**
+  **Call shape [`local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5686):**
 
   ```lm2
-  ml\nnom\local_sigmoid_q15(data := input_data; size := input_size; int_width := input_int_width)
+  ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2215,10 +2215,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   sigmoid
 
-  **Call shape:**
+  **Call shape [`local_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5862):**
 
   ```lm2
-  ml\nnom\local_sigmoid_q7(data := input_data; size := input_size; int_width := input_int_width)
+  ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2229,10 +2229,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`ml\local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5693)
 
-  **Call shape:**
+  **Call shape [`local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5693):**
 
   ```lm2
-  ml\nnom\local_tanh_q15(data := input_data; size := input_size; int_width := input_int_width)
+  ml\nnom\local_tanh_q15(input_data input_size input_int_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2245,10 +2245,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   tanh
 
-  **Call shape:**
+  **Call shape [`local_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5870):**
 
   ```lm2
-  ml\nnom\local_tanh_q7(data := input_data; size := input_size; int_width := input_int_width)
+  ml\nnom\local_tanh_q7(input_data input_size input_int_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2271,7 +2271,7 @@ Examples:
         double: a
         return: double
         run:
-            return: ml\genann_act_linear(ann := ann; a := a)
+            return: ml\genann_act_linear(ann a)
 ```
 
 Native inputs of this example:
@@ -2297,7 +2297,7 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\Softmax`](../../docs/core_catalog/bindings/ml.lm2#L5984)
 
-  **Call shape:**
+  **Call shape [`Softmax`](../../docs/core_catalog/bindings/ml.lm2#L5984):**
 
   ```lm2
   ml\nnom\Softmax()
@@ -2313,10 +2313,10 @@ Test execution status: `NOT_RUN`.
 
   This softmax is a copy from ARM CMSIS implimentation as it was efficient and written in pure-C. original implementation: https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/NN/Source/SoftmaxFunctions/arm_softmax_q15.c
 
-  **Call shape:**
+  **Call shape [`local_softmax_q15`](../../docs/core_catalog/bindings/ml.lm2#L4397):**
 
   ```lm2
-  ml\nnom\local_softmax_q15(vec_in := input_vec_in; dim_vec := input_dim_vec; p_out := input_p_out)
+  ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2327,10 +2327,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5188)
 
-  **Call shape:**
+  **Call shape [`local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5188):**
 
   ```lm2
-  ml\nnom\local_softmax_q7(vec_in := input_vec_in; dim_vec := input_dim_vec; p_out := input_p_out)
+  ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2341,10 +2341,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6268)
 
-  **Call shape:**
+  **Call shape [`softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6268):**
 
   ```lm2
-  ml\nnom\softmax_build(layer := input_layer)
+  ml\nnom\softmax_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2357,10 +2357,10 @@ Test execution status: `NOT_RUN`.
 
   method
 
-  **Call shape:**
+  **Call shape [`softmax_run`](../../docs/core_catalog/bindings/ml.lm2#L6274):**
 
   ```lm2
-  ml\nnom\softmax_run(layer := input_layer)
+  ml\nnom\softmax_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2373,10 +2373,10 @@ Test execution status: `NOT_RUN`.
 
   API
 
-  **Call shape:**
+  **Call shape [`softmax_s`](../../docs/core_catalog/bindings/ml.lm2#L3988):**
 
   ```lm2
-  ml\nnom\softmax_s(config := input_config)
+  ml\nnom\softmax_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2394,10 +2394,10 @@ Test execution status: `NOT_RUN`.
 
   activation delete
 
-  **Call shape:**
+  **Call shape [`act_delete`](../../docs/core_catalog/bindings/ml.lm2#L6033):**
 
   ```lm2
-  ml\nnom\act_delete(act := input_act)
+  ml\nnom\act_delete(input_act)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2410,10 +2410,10 @@ Test execution status: `NOT_RUN`.
 
   activation takes act instance which is created. therefore, it must be free when activation is deleted. this is the callback in layer->free
 
-  **Call shape:**
+  **Call shape [`activation_free`](../../docs/core_catalog/bindings/ml.lm2#L6078):**
 
   ```lm2
-  ml\nnom\activation_free(layer := input_layer)
+  ml\nnom\activation_free(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2442,10 +2442,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\AvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5223)
 
-  **Call shape:**
+  **Call shape [`AvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5223):**
 
   ```lm2
-  ml\nnom\AvgPool(k := input_k; s := input_s; pad_type := input_pad_type)
+  ml\nnom\AvgPool(input_k input_s input_pad_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2458,10 +2458,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   -- NN Constructers -- conv2d
 
-  **Call shape:**
+  **Call shape [`Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5335):**
 
   ```lm2
-  ml\nnom\Conv2D(filters := input_filters; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
+  ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2474,10 +2474,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   deconv2d
 
-  **Call shape:**
+  **Call shape [`Conv2DTrans`](../../docs/core_catalog/bindings/ml.lm2#L5347):**
 
   ```lm2
-  ml\nnom\Conv2DTrans(filters := input_filters; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
+  ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2490,10 +2490,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   depthwise_convolution
 
-  **Call shape:**
+  **Call shape [`DW_Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5369):**
 
   ```lm2
-  ml\nnom\DW_Conv2D(multiplier := input_multiplier; k := input_k; s := input_s; d := input_d; pad_type := input_pad_type; w := input_w; b := input_b)
+  ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_w input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2504,7 +2504,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5964)
 
-  **Call shape:**
+  **Call shape [`GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5964):**
 
   ```lm2
   ml\nnom\GlobalAvgPool()
@@ -2518,7 +2518,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\GlobalMaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5969)
 
-  **Call shape:**
+  **Call shape [`GlobalMaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5969):**
 
   ```lm2
   ml\nnom\GlobalMaxPool()
@@ -2532,7 +2532,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L5974)
 
-  **Call shape:**
+  **Call shape [`GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L5974):**
 
   ```lm2
   ml\nnom\GlobalSumPool()
@@ -2548,10 +2548,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Pooling
 
-  **Call shape:**
+  **Call shape [`MaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5231):**
 
   ```lm2
-  ml\nnom\MaxPool(k := input_k; s := input_s; pad_type := input_pad_type)
+  ml\nnom\MaxPool(input_k input_s input_pad_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2562,10 +2562,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\SumPool`](../../docs/core_catalog/bindings/ml.lm2#L5238)
 
-  **Call shape:**
+  **Call shape [`SumPool`](../../docs/core_catalog/bindings/ml.lm2#L5238):**
 
   ```lm2
-  ml\nnom\SumPool(k := input_k; s := input_s; pad_type := input_pad_type)
+  ml\nnom\SumPool(input_k input_s input_pad_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2576,10 +2576,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6099)
 
-  **Call shape:**
+  **Call shape [`avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6099):**
 
   ```lm2
-  ml\nnom\avgpool_run(layer := input_layer)
+  ml\nnom\avgpool_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2592,10 +2592,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   API
 
-  **Call shape:**
+  **Call shape [`avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3943):**
 
   ```lm2
-  ml\nnom\avgpool_s(config := input_config)
+  ml\nnom\avgpool_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2608,10 +2608,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   method
 
-  **Call shape:**
+  **Call shape [`conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6126):**
 
   ```lm2
-  ml\nnom\conv2d_run(layer := input_layer)
+  ml\nnom\conv2d_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2624,10 +2624,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   API
 
-  **Call shape:**
+  **Call shape [`conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L3795):**
 
   ```lm2
-  ml\nnom\conv2d_s(config := input_config)
+  ml\nnom\conv2d_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2640,10 +2640,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   method
 
-  **Call shape:**
+  **Call shape [`conv2d_trans_run`](../../docs/core_catalog/bindings/ml.lm2#L6137):**
 
   ```lm2
-  ml\nnom\conv2d_trans_run(layer := input_layer)
+  ml\nnom\conv2d_trans_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2656,10 +2656,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   API
 
-  **Call shape:**
+  **Call shape [`conv2d_trans_s`](../../docs/core_catalog/bindings/ml.lm2#L3801):**
 
   ```lm2
-  ml\nnom\conv2d_trans_s(config := input_config)
+  ml\nnom\conv2d_trans_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2670,10 +2670,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6187)
 
-  **Call shape:**
+  **Call shape [`dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6187):**
 
   ```lm2
-  ml\nnom\dw_conv2d_run(layer := input_layer)
+  ml\nnom\dw_conv2d_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2686,10 +2686,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   API
 
-  **Call shape:**
+  **Call shape [`dw_conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L3807):**
 
   ```lm2
-  ml\nnom\dw_conv2d_s(config := input_config)
+  ml\nnom\dw_conv2d_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2700,10 +2700,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3850)
 
-  **Call shape:**
+  **Call shape [`global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3850):**
 
   ```lm2
-  ml\nnom\global_avgpool_s(config := input_config)
+  ml\nnom\global_avgpool_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2716,10 +2716,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   API
 
-  **Call shape:**
+  **Call shape [`global_maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3856):**
 
   ```lm2
-  ml\nnom\global_maxpool_s(config := input_config)
+  ml\nnom\global_maxpool_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2730,10 +2730,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3861)
 
-  **Call shape:**
+  **Call shape [`global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3861):**
 
   ```lm2
-  ml\nnom\global_sumpool_s(config := input_config)
+  ml\nnom\global_sumpool_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2744,10 +2744,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_new_weight_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L455)
 
-  **Call shape:**
+  **Call shape [`kann_new_weight_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L455):**
 
   ```lm2
-  ml\kann\kann_new_weight_conv1d(n_out := input_n_out; n_in := input_n_in; kernel_len := input_kernel_len)
+  ml\kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2758,10 +2758,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L442)
 
-  **Call shape:**
+  **Call shape [`kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L442):**
 
   ```lm2
-  ml\kann\kann_new_weight_conv2d(n_out := input_n_out; n_in := input_n_in; k_row := input_k_row; k_col := input_k_col)
+  ml\kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2772,43 +2772,43 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\local_avepool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4568)
 
-  **Call shape:**
+  **Call shape [`local_avepool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4568):**
 
   ```lm2
-  ml\nnom\local_avepool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:543](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L543)
+  Source: [nnom_local.h:543](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L543) · [nnom_local.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L543)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_1bed58d69db1baf4).
 
 - [`ml\local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4587)
 
-  **Call shape:**
+  **Call shape [`local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4587):**
 
   ```lm2
-  ml\nnom\local_avepool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:527](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L527)
+  Source: [nnom_local.h:527](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L527) · [nnom_local.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L527)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_5752fc759755568a).
 
 - [`ml\local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5001)
 
-  **Call shape:**
+  **Call shape [`local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5001):**
 
   ```lm2
-  ml\nnom\local_avepool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L83)
+  Source: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L83) · [nnom_local.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L83)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f1fee081f3f8de6d).
 
@@ -2816,10 +2816,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Those functions/tables below are partially modifed from CMSIS-NN lib https://github.com/ARM-software/CMSIS_5
 
-  **Call shape:**
+  **Call shape [`local_avepool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5021):**
 
   ```lm2
-  ml\nnom\local_avepool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2830,183 +2830,183 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4213)
 
-  **Call shape:**
+  **Call shape [`local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4213):**
 
   ```lm2
-  ml\nnom\local_conv_trans_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L692)
+  Source: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L692) · [nnom_local.h:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L707)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d856c336749a3fe6).
 
 - [`ml\local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4162)
 
-  **Call shape:**
+  **Call shape [`local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4162):**
 
   ```lm2
-  ml\nnom\local_conv_trans_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:233](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L233)
+  Source: [nnom_local.h:233](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L233) · [nnom_local.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_a270b6ea6a5b79aa).
 
 - [`ml\local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4450)
 
-  **Call shape:**
+  **Call shape [`local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4450):**
 
   ```lm2
-  ml\nnom\local_convolve_CHW_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L667)
+  Source: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L667) · [nnom_local.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L667)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_cfda8a7e6afdaeb4).
 
 - [`ml\local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4762)
 
-  **Call shape:**
+  **Call shape [`local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4762):**
 
   ```lm2
-  ml\nnom\local_convolve_CHW_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L208)
+  Source: [nnom_local.h:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L208) · [nnom_local.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L208)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_efe2b540a0a51020).
 
 - [`ml\local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4477)
 
-  **Call shape:**
+  **Call shape [`local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4477):**
 
   ```lm2
-  ml\nnom\local_convolve_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L643)
+  Source: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L643) · [nnom_local.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_aae3cce675cf2043).
 
 - [`ml\local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4789)
 
-  **Call shape:**
+  **Call shape [`local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4789):**
 
   ```lm2
-  ml\nnom\local_convolve_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:183](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L183)
+  Source: [nnom_local.h:183](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L183) · [nnom_local.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7a70ab1e9c57dd75).
 
 - [`ml\local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4504)
 
-  **Call shape:**
+  **Call shape [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4504):**
 
   ```lm2
-  ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L739)
+  Source: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L739) · [nnom_local.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L739)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_d2897f108f255f7e).
 
 - [`ml\local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4816)
 
-  **Call shape:**
+  **Call shape [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4816):**
 
   ```lm2
-  ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:280](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L280)
+  Source: [nnom_local.h:280](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L280) · [nnom_local.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L280)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7fc4c3d2e3704bf6).
 
 - [`ml\local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4531)
 
-  **Call shape:**
+  **Call shape [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4531):**
 
   ```lm2
-  ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L714)
+  Source: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L714) · [nnom_local.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L714)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_21748bc3c4387762).
 
 - [`ml\local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4843)
 
-  **Call shape:**
+  **Call shape [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4843):**
 
   ```lm2
-  ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; wt := input_wt; ch_im_out := input_ch_im_out; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dilation_x := input_dilation_x; dilation_y := input_dilation_y; bias := input_bias; bias_shift := input_bias_shift; out_shift := input_out_shift; q_type := input_q_type; Im_out := input_Im_out; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; bufferB := input_bufferB)
+  ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:255](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L255)
+  Source: [nnom_local.h:255](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L255) · [nnom_local.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L255)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f7c0467fd2f7dc53).
 
 - [`ml\local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4363)
 
-  **Call shape:**
+  **Call shape [`local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4363):**
 
   ```lm2
-  ml\nnom\local_maxpool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L574)
+  Source: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L574) · [nnom_local.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L574)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_408d82f162886641).
 
 - [`ml\local_maxpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4381)
 
-  **Call shape:**
+  **Call shape [`local_maxpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4381):**
 
   ```lm2
-  ml\nnom\local_maxpool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:559](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L559)
+  Source: [nnom_local.h:559](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L559) · [nnom_local.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L559)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_f443cabe83bb9114).
 
 - [`ml\local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4878)
 
-  **Call shape:**
+  **Call shape [`local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4878):**
 
   ```lm2
-  ml\nnom\local_maxpool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L115)
+  Source: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L115) · [nnom_local.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_4ffc1ce146e3a577).
 
@@ -3014,10 +3014,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   modified from CMSIS-NN test_ref
 
-  **Call shape:**
+  **Call shape [`local_maxpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4897):**
 
   ```lm2
-  ml\nnom\local_maxpool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3028,66 +3028,66 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4606)
 
-  **Call shape:**
+  **Call shape [`local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4606):**
 
   ```lm2
-  ml\nnom\local_sumpool_q15_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L605)
+  Source: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L605) · [nnom_local.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L605)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_40b437190c6ce622).
 
 - [`ml\local_sumpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4625)
 
-  **Call shape:**
+  **Call shape [`local_sumpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4625):**
 
   ```lm2
-  ml\nnom\local_sumpool_q15_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; output_shift := input_output_shift; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:589](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L589)
+  Source: [nnom_local.h:589](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L589) · [nnom_local.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L589)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_7a90846fde5fd2d4).
 
 - [`ml\local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4915)
 
-  **Call shape:**
+  **Call shape [`local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4915):**
 
   ```lm2
-  ml\nnom\local_sumpool_q7_CHW(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L145)
+  Source: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L145) · [nnom_local.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_fc4cd25a95722229).
 
 - [`ml\local_sumpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4933)
 
-  **Call shape:**
+  **Call shape [`local_sumpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4933):**
 
   ```lm2
-  ml\nnom\local_sumpool_q7_HWC(Im_in := input_Im_in; dim_im_in_x := input_dim_im_in_x; dim_im_in_y := input_dim_im_in_y; ch_im_in := input_ch_im_in; dim_kernel_x := input_dim_kernel_x; dim_kernel_y := input_dim_kernel_y; padding_x := input_padding_x; padding_y := input_padding_y; stride_x := input_stride_x; stride_y := input_stride_y; dim_im_out_x := input_dim_im_out_x; dim_im_out_y := input_dim_im_out_y; bufferA := input_bufferA; Im_out := input_Im_out)
+  ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:130](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L130)
+  Source: [nnom_local.h:130](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L130) · [nnom_local.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_b060a1ac8c5c4e8b).
 
 - [`ml\maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6227)
 
-  **Call shape:**
+  **Call shape [`maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6227):**
 
   ```lm2
-  ml\nnom\maxpool_run(layer := input_layer)
+  ml\nnom\maxpool_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3100,10 +3100,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   API
 
-  **Call shape:**
+  **Call shape [`maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3949):**
 
   ```lm2
-  ml\nnom\maxpool_s(config := input_config)
+  ml\nnom\maxpool_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3116,10 +3116,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   sum pooling, dynamic change Q format, must be used in the last layer before softmax in current version
 
-  **Call shape:**
+  **Call shape [`sumpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6291):**
 
   ```lm2
-  ml\nnom\sumpool_run(layer := input_layer)
+  ml\nnom\sumpool_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3132,10 +3132,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   API
 
-  **Call shape:**
+  **Call shape [`sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3955):**
 
   ```lm2
-  ml\nnom\sumpool_s(config := input_config)
+  ml\nnom\sumpool_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3155,10 +3155,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\avgpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6094)
 
-  **Call shape:**
+  **Call shape [`avgpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6094):**
 
   ```lm2
-  ml\nnom\avgpool_build(layer := input_layer)
+  ml\nnom\avgpool_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3171,7 +3171,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   method
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `avgpooling_build`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [nnom_avgpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L34) · [nnom_avgpool.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_avgpool.h#L35)
 
@@ -3179,10 +3179,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6115)
 
-  **Call shape:**
+  **Call shape [`conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6115):**
 
   ```lm2
-  ml\nnom\conv2d_build(layer := input_layer)
+  ml\nnom\conv2d_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3193,10 +3193,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6131)
 
-  **Call shape:**
+  **Call shape [`conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6131):**
 
   ```lm2
-  ml\nnom\conv2d_trans_build(layer := input_layer)
+  ml\nnom\conv2d_trans_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3209,10 +3209,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   utils
 
-  **Call shape:**
+  **Call shape [`conv_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5388):**
 
   ```lm2
-  ml\nnom\conv_output_length(input_length := input_input_length; filter_size := input_filter_size; padding := input_padding; stride := input_stride; dilation := input_dilation)
+  ml\nnom\conv_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3225,10 +3225,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   utils
 
-  **Call shape:**
+  **Call shape [`conv_trans_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5398):**
 
   ```lm2
-  ml\nnom\conv_trans_output_length(input_length := input_input_length; filter_size := input_filter_size; padding := input_padding; stride := input_stride; dilation := input_dilation)
+  ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3241,10 +3241,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   method
 
-  **Call shape:**
+  **Call shape [`dw_conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6182):**
 
   ```lm2
-  ml\nnom\dw_conv2d_build(layer := input_layer)
+  ml\nnom\dw_conv2d_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3257,10 +3257,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   method
 
-  **Call shape:**
+  **Call shape [`global_pool_build`](../../docs/core_catalog/bindings/ml.lm2#L6204):**
 
   ```lm2
-  ml\nnom\global_pool_build(layer := input_layer)
+  ml\nnom\global_pool_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3271,10 +3271,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1005)
 
-  **Call shape:**
+  **Call shape [`kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1005):**
 
   ```lm2
-  ml\kann\kann_layer_conv1d(in := input_in; n_flt := input_n_flt; k_size := input_k_size; stride := input_stride; pad := input_pad)
+  ml\kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3285,10 +3285,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1052)
 
-  **Call shape:**
+  **Call shape [`kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1052):**
 
   ```lm2
-  ml\kann\kann_layer_conv2d(in := input_in; n_flt := input_n_flt; k_rows := input_k_rows; k_cols := input_k_cols; stride_r := input_stride_r; stride_c := input_stride_c; pad_r := input_pad_r; pad_c := input_pad_c)
+  ml\kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3301,10 +3301,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   method
 
-  **Call shape:**
+  **Call shape [`maxpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6222):**
 
   ```lm2
-  ml\nnom\maxpool_build(layer := input_layer)
+  ml\nnom\maxpool_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3317,10 +3317,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   method
 
-  **Call shape:**
+  **Call shape [`sumpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6285):**
 
   ```lm2
-  ml\nnom\sumpool_build(layer := input_layer)
+  ml\nnom\sumpool_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3336,10 +3336,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\conv2d_free`](../../docs/core_catalog/bindings/ml.lm2#L6120)
 
-  **Call shape:**
+  **Call shape [`conv2d_free`](../../docs/core_catalog/bindings/ml.lm2#L6120):**
 
   ```lm2
-  ml\nnom\conv2d_free(layer := input_layer)
+  ml\nnom\conv2d_free(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3361,10 +3361,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   the state buffer and computational buffer shape of the cell
 
-  **Call shape:**
+  **Call shape [`gru_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6411):**
 
   ```lm2
-  ml\nnom\gru_cell_build(cell := input_cell)
+  ml\nnom\gru_cell_build(input_cell)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3375,10 +3375,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6416)
 
-  **Call shape:**
+  **Call shape [`gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6416):**
 
   ```lm2
-  ml\nnom\gru_cell_free(cell := input_cell)
+  ml\nnom\gru_cell_free(input_cell)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3389,10 +3389,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6421)
 
-  **Call shape:**
+  **Call shape [`gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6421):**
 
   ```lm2
-  ml\nnom\gru_cell_run(cell := input_cell)
+  ml\nnom\gru_cell_run(input_cell)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3405,10 +3405,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   gru
 
-  **Call shape:**
+  **Call shape [`gru_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3872):**
 
   ```lm2
-  ml\nnom\gru_cell_s(config := input_config)
+  ml\nnom\gru_cell_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3419,10 +3419,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L918)
 
-  **Call shape:**
+  **Call shape [`kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L918):**
 
   ```lm2
-  ml\kann\kann_layer_gru(in := input_in; n1 := input_n1; rnn_flag := input_rnn_flag)
+  ml\kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3433,10 +3433,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_layer_gru2`](../../docs/core_catalog/bindings/ml.lm2#L1393)
 
-  **Call shape:**
+  **Call shape [`kann_layer_gru2`](../../docs/core_catalog/bindings/ml.lm2#L1393):**
 
   ```lm2
-  ml\kann\kann_layer_gru2(offset := input_offset; par := input_par; in := input_in; h0 := input_h0; rnn_flag := input_rnn_flag)
+  ml\kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3447,10 +3447,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L925)
 
-  **Call shape:**
+  **Call shape [`kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L925):**
 
   ```lm2
-  ml\kann\kann_layer_lstm(in := input_in; n1 := input_n1; rnn_flag := input_rnn_flag)
+  ml\kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3461,10 +3461,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_layer_rnn`](../../docs/core_catalog/bindings/ml.lm2#L932)
 
-  **Call shape:**
+  **Call shape [`kann_layer_rnn`](../../docs/core_catalog/bindings/ml.lm2#L932):**
 
   ```lm2
-  ml\kann\kann_layer_rnn(in := input_in; n1 := input_n1; rnn_flag := input_rnn_flag)
+  ml\kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3475,10 +3475,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L1402)
 
-  **Call shape:**
+  **Call shape [`kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L1402):**
 
   ```lm2
-  ml\kann\kann_layer_rnn2(offset := input_offset; par := input_par; in := input_in; h0 := input_h0; rnn_flag := input_rnn_flag)
+  ml\kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3489,10 +3489,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1666)
 
-  **Call shape:**
+  **Call shape [`kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1666):**
 
   ```lm2
-  ml\kann\kann_rnn_end(a := input_a)
+  ml\kann\kann_rnn_end(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3505,10 +3505,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Get an RNN ready for continuous feeding
 
-  **Call shape:**
+  **Call shape [`kann_rnn_start`](../../docs/core_catalog/bindings/ml.lm2#L1672):**
 
   ```lm2
-  ml\kann\kann_rnn_start(a := input_a)
+  ml\kann\kann_rnn_start(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3519,10 +3519,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6426)
 
-  **Call shape:**
+  **Call shape [`lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6426):**
 
   ```lm2
-  ml\nnom\lstm_cell_free(cell := input_cell)
+  ml\nnom\lstm_cell_free(input_cell)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3535,10 +3535,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   the state buffer and computational buffer shape of the cell
 
-  **Call shape:**
+  **Call shape [`lstm_cell_q7_q15_build`](../../docs/core_catalog/bindings/ml.lm2#L6432):**
 
   ```lm2
-  ml\nnom\lstm_cell_q7_q15_build(cell := input_cell)
+  ml\nnom\lstm_cell_q7_q15_build(input_cell)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3551,10 +3551,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Q7 input output Q7 weights Q15 states and intermediate buffer
 
-  **Call shape:**
+  **Call shape [`lstm_cell_q7_q15_run`](../../docs/core_catalog/bindings/ml.lm2#L6438):**
 
   ```lm2
-  ml\nnom\lstm_cell_q7_q15_run(cell := input_cell)
+  ml\nnom\lstm_cell_q7_q15_run(input_cell)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3567,10 +3567,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   LSTM
 
-  **Call shape:**
+  **Call shape [`lstm_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3911):**
 
   ```lm2
-  ml\nnom\lstm_cell_s(config := input_config)
+  ml\nnom\lstm_cell_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3581,10 +3581,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6253)
 
-  **Call shape:**
+  **Call shape [`rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6253):**
 
   ```lm2
-  ml\nnom\rnn_build(layer := input_layer)
+  ml\nnom\rnn_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3595,10 +3595,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\rnn_free`](../../docs/core_catalog/bindings/ml.lm2#L6258)
 
-  **Call shape:**
+  **Call shape [`rnn_free`](../../docs/core_catalog/bindings/ml.lm2#L6258):**
 
   ```lm2
-  ml\nnom\rnn_free(layer := input_layer)
+  ml\nnom\rnn_free(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3609,10 +3609,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6263)
 
-  **Call shape:**
+  **Call shape [`rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6263):**
 
   ```lm2
-  ml\nnom\rnn_run(layer := input_layer)
+  ml\nnom\rnn_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3625,10 +3625,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   rnn layer
 
-  **Call shape:**
+  **Call shape [`rnn_s`](../../docs/core_catalog/bindings/ml.lm2#L5530):**
 
   ```lm2
-  ml\nnom\rnn_s(cell := input_cell; config := input_config)
+  ml\nnom\rnn_s(input_cell input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3654,7 +3654,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\BaseLayer`](../../docs/core_catalog/bindings/ml.lm2#L5954)
 
-  **Call shape:**
+  **Call shape [`BaseLayer`](../../docs/core_catalog/bindings/ml.lm2#L5954):**
 
   ```lm2
   ml\nnom\BaseLayer()
@@ -3670,10 +3670,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   fully connected, dense
 
-  **Call shape:**
+  **Call shape [`Dense`](../../docs/core_catalog/bindings/ml.lm2#L5923):**
 
   ```lm2
-  ml\nnom\Dense(output_unit := input_output_unit; w := input_w; b := input_b)
+  ml\nnom\Dense(input_output_unit input_w input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3686,10 +3686,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Layer APIs ****** (a summary for each individual layer's files)
 
-  **Call shape:**
+  **Call shape [`Input`](../../docs/core_catalog/bindings/ml.lm2#L5251):**
 
   ```lm2
-  ml\nnom\Input(input_shape := input_input_shape; p_buf := input_p_buf)
+  ml\nnom\Input(input_input_shape input_p_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3700,10 +3700,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\Output`](../../docs/core_catalog/bindings/ml.lm2#L5262)
 
-  **Call shape:**
+  **Call shape [`Output`](../../docs/core_catalog/bindings/ml.lm2#L5262):**
 
   ```lm2
-  ml\nnom\Output(output_shape := input_output_shape; p_buf := input_p_buf)
+  ml\nnom\Output(input_output_shape input_p_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3716,10 +3716,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   API
 
-  **Call shape:**
+  **Call shape [`baselayer_s`](../../docs/core_catalog/bindings/ml.lm2#L3900):**
 
   ```lm2
-  ml\nnom\baselayer_s(config := input_config)
+  ml\nnom\baselayer_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3732,10 +3732,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   check version
 
-  **Call shape:**
+  **Call shape [`check_model_version`](../../docs/core_catalog/bindings/ml.lm2#L4021):**
 
   ```lm2
-  ml\nnom\check_model_version(model_version := input_model_version)
+  ml\nnom\check_model_version(input_model_version)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3748,10 +3748,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   method
 
-  **Call shape:**
+  **Call shape [`default_build`](../../docs/core_catalog/bindings/ml.lm2#L6154):**
 
   ```lm2
-  ml\nnom\default_build(layer := input_layer)
+  ml\nnom\default_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3762,10 +3762,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6165)
 
-  **Call shape:**
+  **Call shape [`dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6165):**
 
   ```lm2
-  ml\nnom\dense_build(layer := input_layer)
+  ml\nnom\dense_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3776,10 +3776,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6176)
 
-  **Call shape:**
+  **Call shape [`dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6176):**
 
   ```lm2
-  ml\nnom\dense_run(layer := input_layer)
+  ml\nnom\dense_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3792,10 +3792,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   API
 
-  **Call shape:**
+  **Call shape [`dense_s`](../../docs/core_catalog/bindings/ml.lm2#L3829):**
 
   ```lm2
-  ml\nnom\dense_s(config := input_config)
+  ml\nnom\dense_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3806,10 +3806,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L101)
 
-  **Call shape:**
+  **Call shape [`forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L101):**
 
   ```lm2
-  ml\afan_neural_network\forward_propagation(network := input_network; input := input_input)
+  ml\afan_neural_network\forward_propagation(input_network input_input)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3822,10 +3822,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   method
 
-  **Call shape:**
+  **Call shape [`input_build`](../../docs/core_catalog/bindings/ml.lm2#L6210):**
 
   ```lm2
-  ml\nnom\input_build(layer := input_layer)
+  ml\nnom\input_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3838,10 +3838,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   run
 
-  **Call shape:**
+  **Call shape [`input_run`](../../docs/core_catalog/bindings/ml.lm2#L6216):**
 
   ```lm2
-  ml\nnom\input_run(layer := input_layer)
+  ml\nnom\input_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3854,10 +3854,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   API
 
-  **Call shape:**
+  **Call shape [`input_s`](../../docs/core_catalog/bindings/ml.lm2#L3883):**
 
   ```lm2
-  ml\nnom\input_s(config := input_config)
+  ml\nnom\input_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3868,10 +3868,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L879)
 
-  **Call shape:**
+  **Call shape [`kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L879):**
 
   ```lm2
-  ml\kann\kann_layer_dense(in := input_in; n1 := input_n1)
+  ml\kann\kann_layer_dense(input_in input_n1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3882,10 +3882,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_layer_dense2`](../../docs/core_catalog/bindings/ml.lm2#L1361)
 
-  **Call shape:**
+  **Call shape [`kann_layer_dense2`](../../docs/core_catalog/bindings/ml.lm2#L1361):**
 
   ```lm2
-  ml\kann\kann_layer_dense2(offset := input_offset; par := input_par; in := input_in; n1 := input_n1)
+  ml\kann\kann_layer_dense2(input_offset input_par input_in input_n1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3896,10 +3896,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L867)
 
-  **Call shape:**
+  **Call shape [`kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L867):**
 
   ```lm2
-  ml\kann\kann_layer_dropout(t := input_t; r := input_r)
+  ml\kann\kann_layer_dropout(input_t input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3910,10 +3910,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L1345)
 
-  **Call shape:**
+  **Call shape [`kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L1345):**
 
   ```lm2
-  ml\kann\kann_layer_dropout2(offset := input_offset; par := input_par; t := input_t; r := input_r)
+  ml\kann\kann_layer_dropout2(input_offset input_par input_t input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3926,10 +3926,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   common layers
 
-  **Call shape:**
+  **Call shape [`kann_layer_input`](../../docs/core_catalog/bindings/ml.lm2#L427):**
 
   ```lm2
-  ml\kann\kann_layer_input(n1 := input_n1)
+  ml\kann\kann_layer_input(input_n1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3942,10 +3942,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   compile as functional model
 
-  **Call shape:**
+  **Call shape [`model_compile`](../../docs/core_catalog/bindings/ml.lm2#L5484):**
 
   ```lm2
-  ml\nnom\model_compile(m := input_m; input := input_input; output := input_output)
+  ml\nnom\model_compile(input_m input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3956,10 +3956,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L6361)
 
-  **Call shape:**
+  **Call shape [`model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L6361):**
 
   ```lm2
-  ml\nnom\model_io_format(m := input_m)
+  ml\nnom\model_io_format(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3972,10 +3972,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   run a prediction
 
-  **Call shape:**
+  **Call shape [`model_run`](../../docs/core_catalog/bindings/ml.lm2#L6335):**
 
   ```lm2
-  ml\nnom\model_run(m := input_m)
+  ml\nnom\model_run(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3988,10 +3988,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   callback, called after each layer has finished the calculation. this callback must return NN_SUCCESS for continually run the model. otherwise, model will be returned with the ERROR code. this function return NN_LENGTH_ERROR if the callback is already set to other.
 
-  **Call shape:**
+  **Call shape [`model_set_callback`](../../docs/core_catalog/bindings/ml.lm2#L5451):**
 
   ```lm2
-  ml\nnom\model_set_callback(m := input_m; layer_callback := input_layer_callback)
+  ml\nnom\model_set_callback(input_m input_layer_callback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4002,10 +4002,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\model_stat`](../../docs/core_catalog/bindings/ml.lm2#L6366)
 
-  **Call shape:**
+  **Call shape [`model_stat`](../../docs/core_catalog/bindings/ml.lm2#L6366):**
 
   ```lm2
-  ml\nnom\model_stat(m := input_m)
+  ml\nnom\model_stat(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4018,10 +4018,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Model APIs create or init a model
 
-  **Call shape:**
+  **Call shape [`new_model`](../../docs/core_catalog/bindings/ml.lm2#L6325):**
 
   ```lm2
-  ml\nnom\new_model(m := input_m)
+  ml\nnom\new_model(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4034,10 +4034,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   -------------------------------
 
-  **Call shape:**
+  **Call shape [`nnom_predict`](../../docs/core_catalog/bindings/ml.lm2#L5499):**
 
   ```lm2
-  ml\nnom\nnom_predict(m := input_m; label := input_label; prob := input_prob)
+  ml\nnom\nnom_predict(input_m input_label input_prob)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4050,7 +4050,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   method
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `output_build`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [nnom_output.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L31) · [nnom_output.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_output.h#L32)
 
@@ -4058,10 +4058,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\output_run`](../../docs/core_catalog/bindings/ml.lm2#L6237)
 
-  **Call shape:**
+  **Call shape [`output_run`](../../docs/core_catalog/bindings/ml.lm2#L6237):**
 
   ```lm2
-  ml\nnom\output_run(layer := input_layer)
+  ml\nnom\output_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4074,10 +4074,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   API
 
-  **Call shape:**
+  **Call shape [`output_s`](../../docs/core_catalog/bindings/ml.lm2#L3889):**
 
   ```lm2
-  ml\nnom\output_s(config := input_config)
+  ml\nnom\output_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4090,10 +4090,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   create a prediction input model, the buf pointer to the softwmax output (Temporary, this can be extract from model) the size of softmax output (the num of lable) the top k that wants to record.
 
-  **Call shape:**
+  **Call shape [`prediction_create`](../../docs/core_catalog/bindings/ml.lm2#L5469):**
 
   ```lm2
-  ml\nnom\prediction_create(m := input_m; buf_prediction := input_buf_prediction; label_num := input_label_num; top_k_size := input_top_k_size)
+  ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top_k_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4106,10 +4106,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   to mark prediction finished
 
-  **Call shape:**
+  **Call shape [`prediction_end`](../../docs/core_catalog/bindings/ml.lm2#L6382):**
 
   ```lm2
-  ml\nnom\prediction_end(pre := input_pre)
+  ml\nnom\prediction_end(input_pre)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4122,10 +4122,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   print matrix
 
-  **Call shape:**
+  **Call shape [`prediction_matrix`](../../docs/core_catalog/bindings/ml.lm2#L6388):**
 
   ```lm2
-  ml\nnom\prediction_matrix(pre := input_pre)
+  ml\nnom\prediction_matrix(input_pre)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4138,10 +4138,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   after a new data is set in input feed data to prediction input the current label, (range from 0 to total number of label -1) (the current input data should be set by user manully to the input buffer of the model.)
 
-  **Call shape:**
+  **Call shape [`prediction_run`](../../docs/core_catalog/bindings/ml.lm2#L5517):**
 
   ```lm2
-  ml\nnom\prediction_run(pre := input_pre; true_label := input_true_label; predict_label := input_predict_label; prob := input_prob)
+  ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4154,10 +4154,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   print top-k
 
-  **Call shape:**
+  **Call shape [`prediction_top_k`](../../docs/core_catalog/bindings/ml.lm2#L6400):**
 
   ```lm2
-  ml\nnom\prediction_top_k(pre := input_pre)
+  ml\nnom\prediction_top_k(input_pre)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4168,10 +4168,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L6992)
 
-  **Call shape:**
+  **Call shape [`xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L6992):**
 
   ```lm2
-  ml\tinn\xtpredict(arg1 := input_arg1; in := input_in)
+  ml\tinn\xtpredict(input_arg1 input_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4196,10 +4196,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Lambda Layers
 
-  **Call shape:**
+  **Call shape [`Lambda`](../../docs/core_catalog/bindings/ml.lm2#L4111):**
 
   ```lm2
-  ml\nnom\Lambda(run := input_run; build := input_build; free := input_free; parameters := input_parameters)
+  ml\nnom\Lambda(input_run input_build input_free input_parameters)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4210,10 +4210,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\border`](../../docs/core_catalog/bindings/ml.lm2#L6584)
 
-  **Call shape:**
+  **Call shape [`border`](../../docs/core_catalog/bindings/ml.lm2#L6584):**
 
   ```lm2
-  ml\nnom\border(top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  ml\nnom\border(input_top input_bottom input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4227,10 +4227,18 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   **LMX example:**
 
   ```lm2
-  ml\afan_neural_network\compute_error(3.0; 1.0)
+  ml\afan_neural_network\compute_error(3.0 1.0)
   ```
 
   Source-grounded example from the component help. Expected result: 2.0. Execution: NOT_RUN.
+
+  **Call shape [`compute_error`](../../docs/core_catalog/bindings/ml.lm2#L30):**
+
+  ```lm2
+  ml\afan_neural_network\compute_error(input_output input_expected_output)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [neural_network.h:56](https://github.com/afan0918/Neural-Network/blob/739c9f472c672ca15efc10ad5f472b2a42e7a4f0/neural_network.h#L56)
 
@@ -4240,10 +4248,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Created by afan on 2024/7/6.
 
-  **Call shape:**
+  **Call shape [`create_network`](../../docs/core_catalog/bindings/ml.lm2#L79):**
 
   ```lm2
-  ml\afan_neural_network\create_network(num_layers := input_num_layers; neurons_per_layer := input_neurons_per_layer; activation := input_activation; lossFunction := input_lossFunction)
+  ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4256,10 +4264,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   simply copy input to output
 
-  **Call shape:**
+  **Call shape [`default_run`](../../docs/core_catalog/bindings/ml.lm2#L6160):**
 
   ```lm2
-  ml\nnom\default_run(layer := input_layer)
+  ml\nnom\default_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4270,10 +4278,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\dilation`](../../docs/core_catalog/bindings/ml.lm2#L6528)
 
-  **Call shape:**
+  **Call shape [`dilation`](../../docs/core_catalog/bindings/ml.lm2#L6528):**
 
   ```lm2
-  ml\nnom\dilation(h := input_h; w := input_w)
+  ml\nnom\dilation(input_h input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4286,10 +4294,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Runs the feedforward algorithm to calculate the ann's output.
 
-  **Call shape:**
+  **Call shape [`genann_run`](../../docs/core_catalog/bindings/ml.lm2#L265):**
 
   ```lm2
-  ml\genann\genann_run(ann := input_ann; inputs := input_inputs)
+  ml\genann\genann_run(input_ann input_inputs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4300,10 +4308,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L114)
 
-  **Call shape:**
+  **Call shape [`initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L114):**
 
   ```lm2
-  ml\afan_neural_network\initialize_weights(network := input_network; min := input_min; max := input_max)
+  ml\afan_neural_network\initialize_weights(input_network input_min input_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4316,10 +4324,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   this function has to be used while assign a io for a layer. because the io needs to know who is its owner.
 
-  **Call shape:**
+  **Call shape [`io_init`](../../docs/core_catalog/bindings/ml.lm2#L5411):**
 
   ```lm2
-  ml\nnom\io_init(owner_layer := input_owner_layer; io := input_io)
+  ml\nnom\io_init(input_owner_layer input_io)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4330,10 +4338,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1137)
 
-  **Call shape:**
+  **Call shape [`kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1137):**
 
   ```lm2
-  ml\kann\kann_eval(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label)
+  ml\kann\kann_eval(input_a input_ext_flag input_ext_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4344,10 +4352,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kann_eval_out`](../../docs/core_catalog/bindings/ml.lm2#L1646)
 
-  **Call shape:**
+  **Call shape [`kann_eval_out`](../../docs/core_catalog/bindings/ml.lm2#L1646):**
 
   ```lm2
-  ml\kann\kann_eval_out(a := input_a)
+  ml\kann\kann_eval_out(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4358,10 +4366,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\kernel`](../../docs/core_catalog/bindings/ml.lm2#L6534)
 
-  **Call shape:**
+  **Call shape [`kernel`](../../docs/core_catalog/bindings/ml.lm2#L6534):**
 
   ```lm2
-  ml\nnom\kernel(h := input_h; w := input_w)
+  ml\nnom\kernel(input_h input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4374,10 +4382,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   original implementation this support none bias, the it will perform like a dot. set the `bias=NULL` to work
 
-  **Call shape:**
+  **Call shape [`local_fully_connected_mat_q7_vec_q15`](../../docs/core_catalog/bindings/ml.lm2#L4651):**
 
   ```lm2
-  ml\nnom\local_fully_connected_mat_q7_vec_q15(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+  ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4388,10 +4396,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4664)
 
-  **Call shape:**
+  **Call shape [`local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4664):**
 
   ```lm2
-  ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+  ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4402,29 +4410,29 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\local_fully_connected_q7`](../../docs/core_catalog/bindings/ml.lm2#L5120)
 
-  **Call shape:**
+  **Call shape [`local_fully_connected_q7`](../../docs/core_catalog/bindings/ml.lm2#L5120):**
 
   ```lm2
-  ml\nnom\local_fully_connected_q7(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+  ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363)
+  Source: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L363) · [nnom_local.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L367)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_2a6f974d7f1c7032).
 
 - [`ml\local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5133)
 
-  **Call shape:**
+  **Call shape [`local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5133):**
 
   ```lm2
-  ml\nnom\local_fully_connected_q7_opt(pV := input_pV; pM := input_pM; dim_vec := input_dim_vec; num_of_rows := input_num_of_rows; bias_shift := input_bias_shift; out_shift := input_out_shift; bias := input_bias; pOut := input_pOut; vec_buffer := input_vec_buffer)
+  ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353)
+  Source: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_local.h#L353) · [nnom_local.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nnom/inc/nnom_local.h#L357)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnom_nnom.md#method-capi_befe592940661307).
 
@@ -4432,10 +4440,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   compile as sequencial model
 
-  **Call shape:**
+  **Call shape [`sequencial_compile`](../../docs/core_catalog/bindings/ml.lm2#L6341):**
 
   ```lm2
-  ml\nnom\sequencial_compile(m := input_m)
+  ml\nnom\sequencial_compile(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4448,10 +4456,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   def call(self, inputs, states, training=None): prev_output = states[0] if nest.is_sequence(states) else states
 
-  **Call shape:**
+  **Call shape [`simple_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6455):**
 
   ```lm2
-  ml\nnom\simple_cell_run(cell := input_cell)
+  ml\nnom\simple_cell_run(input_cell)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4462,10 +4470,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`ml\stride`](../../docs/core_catalog/bindings/ml.lm2#L6540)
 
-  **Call shape:**
+  **Call shape [`stride`](../../docs/core_catalog/bindings/ml.lm2#L6540):**
 
   ```lm2
-  ml\nnom\stride(h := input_h; w := input_w)
+  ml\nnom\stride(input_h input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4478,10 +4486,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   up sampling, or so called unpooling
 
-  **Call shape:**
+  **Call shape [`upsample_run`](../../docs/core_catalog/bindings/ml.lm2#L6303):**
 
   ```lm2
-  ml\nnom\upsample_run(layer := input_layer)
+  ml\nnom\upsample_run(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4502,7 +4510,7 @@ Examples:
         double: expected_output 1.0
         return: double
         run:
-            return: ml\compute_error(output := output; expected_output := expected_output)
+            return: ml\compute_error(output expected_output)
 ```
 
 With these initialized values, the call in CODE is:
@@ -4528,8 +4536,8 @@ The source checks cover these cases:
 
 | Arguments | Result |
 | --- | --- |
-| `output := 3.0; expected_output := 1.0` | `2.0` |
-| `output := 0.5; expected_output := 0.5` | `0.0` |
+| `3.0 1.0` | `2.0` |
+| `0.5 0.5` | `0.0` |
 
 <a id="family-allocate-4"></a>
 ### Storage preparation and release
@@ -4540,10 +4548,10 @@ The source checks cover these cases:
 
   method
 
-  **Call shape:**
+  **Call shape [`dense_free`](../../docs/core_catalog/bindings/ml.lm2#L6171):**
 
   ```lm2
-  ml\nnom\dense_free(layer := input_layer)
+  ml\nnom\dense_free(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4554,10 +4562,10 @@ The source checks cover these cases:
 
 - [`ml\free_network`](../../docs/core_catalog/bindings/ml.lm2#L152)
 
-  **Call shape:**
+  **Call shape [`free_network`](../../docs/core_catalog/bindings/ml.lm2#L152):**
 
   ```lm2
-  ml\afan_neural_network\free_network(network := input_network)
+  ml\afan_neural_network\free_network(input_network)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4570,10 +4578,10 @@ The source checks cover these cases:
 
   delete model.
 
-  **Call shape:**
+  **Call shape [`model_delete`](../../docs/core_catalog/bindings/ml.lm2#L6350):**
 
   ```lm2
-  ml\nnom\model_delete(m := input_m)
+  ml\nnom\model_delete(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4586,10 +4594,10 @@ The source checks cover these cases:
 
   delete callback.
 
-  **Call shape:**
+  **Call shape [`model_delete_callback`](../../docs/core_catalog/bindings/ml.lm2#L6356):**
 
   ```lm2
-  ml\nnom\model_delete_callback(m := input_m)
+  ml\nnom\model_delete_callback(input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4602,10 +4610,10 @@ The source checks cover these cases:
 
   free all resources
 
-  **Call shape:**
+  **Call shape [`prediction_delete`](../../docs/core_catalog/bindings/ml.lm2#L6376):**
 
   ```lm2
-  ml\nnom\prediction_delete(pre := input_pre)
+  ml\nnom\prediction_delete(input_pre)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4621,10 +4629,10 @@ The source checks cover these cases:
 
 - [`ml\load_network`](../../docs/core_catalog/bindings/ml.lm2#L18)
 
-  **Call shape:**
+  **Call shape [`load_network`](../../docs/core_catalog/bindings/ml.lm2#L18):**
 
   ```lm2
-  ml\afan_neural_network\load_network(filename := input_filename)
+  ml\afan_neural_network\load_network(input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4635,10 +4643,10 @@ The source checks cover these cases:
 
 - [`ml\save_network`](../../docs/core_catalog/bindings/ml.lm2#L90)
 
-  **Call shape:**
+  **Call shape [`save_network`](../../docs/core_catalog/bindings/ml.lm2#L90):**
 
   ```lm2
-  ml\afan_neural_network\save_network(network := input_network; filename := input_filename)
+  ml\afan_neural_network\save_network(input_network input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4659,10 +4667,10 @@ The source checks cover these cases:
 
   properties
 
-  **Call shape:**
+  **Call shape [`shape`](../../docs/core_catalog/bindings/ml.lm2#L6554):**
 
   ```lm2
-  ml\nnom\shape(h := input_h; w := input_w; c := input_c)
+  ml\nnom\shape(input_h input_w input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4675,10 +4683,10 @@ The source checks cover these cases:
 
   nnom_qformat_t qformat(int8_t m, int8_t n);
 
-  **Call shape:**
+  **Call shape [`shape_size`](../../docs/core_catalog/bindings/ml.lm2#L6013):**
 
   ```lm2
-  ml\nnom\shape_size(s := input_s)
+  ml\nnom\shape_size(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4700,7 +4708,7 @@ Examples:
         @c.nnom_3d_shape_t: s
         return: size_t
         run:
-            return: ml\shape_size(s := s)
+            return: ml\shape_size(s)
 ```
 
 Native inputs of this example:
@@ -4739,10 +4747,10 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`ml\backward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L127)
 
-  **Call shape:**
+  **Call shape [`backward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L127):**
 
   ```lm2
-  ml\afan_neural_network\backward_propagation(network := input_network; expected_output := input_expected_output; learning_rate := input_learning_rate)
+  ml\afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4753,10 +4761,10 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`ml\compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L143)
 
-  **Call shape:**
+  **Call shape [`compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L143):**
 
   ```lm2
-  ml\afan_neural_network\compute_loss(output := input_output; expected_output := input_expected_output; length := input_length; loss_function := input_loss_function)
+  ml\afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4767,10 +4775,10 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`ml\compute_loss_derivative`](../../docs/core_catalog/bindings/ml.lm2#L62)
 
-  **Call shape:**
+  **Call shape [`compute_loss_derivative`](../../docs/core_catalog/bindings/ml.lm2#L62):**
 
   ```lm2
-  ml\afan_neural_network\compute_loss_derivative(output := input_output; expected_output := input_expected_output; loss_function := input_loss_function)
+  ml\afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4783,10 +4791,10 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   Does a single backprop update.
 
-  **Call shape:**
+  **Call shape [`genann_train`](../../docs/core_catalog/bindings/ml.lm2#L281):**
 
   ```lm2
-  ml\genann\genann_train(ann := input_ann; inputs := input_inputs; desired_outputs := input_desired_outputs; learning_rate := input_learning_rate)
+  ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learning_rate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4797,10 +4805,10 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`ml\kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1163)
 
-  **Call shape:**
+  **Call shape [`kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1163):**
 
   ```lm2
-  ml\kann\kann_train_fnn1(ann := input_ann; lr := input_lr; mini_size := input_mini_size; max_epoch := input_max_epoch; max_drop_streak := input_max_drop_streak; frac_val := input_frac_val; n := input_n; _x := input__x; _y := input__y)
+  ml\kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4813,10 +4821,10 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
   operations on network with a single input node and a single output node
 
-  **Call shape:**
+  **Call shape [`kann_train_fnn1b`](../../docs/core_catalog/bindings/ml.lm2#L1192):**
 
   ```lm2
-  ml\kann\kann_train_fnn1b(ann := input_ann; lr := input_lr; mini_size := input_mini_size; max_epoch := input_max_epoch; min_epoch := input_min_epoch; max_drop_streak := input_max_drop_streak; frac_val := input_frac_val; n := input_n; _x := input__x; _y := input__y)
+  ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4827,10 +4835,10 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`ml\xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7008)
 
-  **Call shape:**
+  **Call shape [`xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7008):**
 
   ```lm2
-  ml\tinn\xttrain(arg1 := input_arg1; in := input_in; tg := input_tg; rate := input_rate)
+  ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4855,7 +4863,7 @@ Examples:
         float: rate
         return: float
         run:
-            return: ml\xttrain(arg1 := arg1; in := in; tg := tg; rate := rate)
+            return: ml\xttrain(arg1 in tg rate)
 ```
 
 Native inputs of this example:
@@ -4899,10 +4907,10 @@ Test execution status: `NOT_RUN`.
 
   f(x) = 1 - x
 
-  **Call shape:**
+  **Call shape [`kad_1minus`](../../docs/core_catalog/bindings/ml.lm2#L1487):**
 
   ```lm2
-  ml\kann\kad_1minus(x := input_x)
+  ml\kann\kad_1minus(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4915,10 +4923,10 @@ Test execution status: `NOT_RUN`.
 
   operators taking two operands
 
-  **Call shape:**
+  **Call shape [`kad_add`](../../docs/core_catalog/bindings/ml.lm2#L1571):**
 
   ```lm2
-  ml\kann\kad_add(x := input_x; y := input_y)
+  ml\kann\kad_add(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4931,10 +4939,10 @@ Test execution status: `NOT_RUN`.
 
   operators taking an indefinite number of operands (e.g. pooling)
 
-  **Call shape:**
+  **Call shape [`kad_avg`](../../docs/core_catalog/bindings/ml.lm2#L685):**
 
   ```lm2
-  ml\kann\kad_avg(n := input_n; x := input_x)
+  ml\kann\kad_avg(input_n input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4947,10 +4955,10 @@ Test execution status: `NOT_RUN`.
 
   1D average pooling
 
-  **Call shape:**
+  **Call shape [`kad_avg1d`](../../docs/core_catalog/bindings/ml.lm2#L978):**
 
   ```lm2
-  ml\kann\kad_avg1d(x := input_x; kernel_size := input_kernel_size; stride := input_stride; pad := input_pad)
+  ml\kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4963,10 +4971,10 @@ Test execution status: `NOT_RUN`.
 
   binary cross-entropy for (0,1)
 
-  **Call shape:**
+  **Call shape [`kad_ce_bin`](../../docs/core_catalog/bindings/ml.lm2#L1578):**
 
   ```lm2
-  ml\kann\kad_ce_bin(x := input_x; y := input_y)
+  ml\kann\kad_ce_bin(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4979,10 +4987,10 @@ Test execution status: `NOT_RUN`.
 
   binary cross-entropy for (-1,1)
 
-  **Call shape:**
+  **Call shape [`kad_ce_bin_neg`](../../docs/core_catalog/bindings/ml.lm2#L1585):**
 
   ```lm2
-  ml\kann\kad_ce_bin_neg(x := input_x; y := input_y)
+  ml\kann\kad_ce_bin_neg(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4995,10 +5003,10 @@ Test execution status: `NOT_RUN`.
 
   multi-class cross-entropy; x is the preidction and y is the truth
 
-  **Call shape:**
+  **Call shape [`kad_ce_multi`](../../docs/core_catalog/bindings/ml.lm2#L1592):**
 
   ```lm2
-  ml\kann\kad_ce_multi(x := input_x; y := input_y)
+  ml\kann\kad_ce_multi(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5009,10 +5017,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_ce_multi_weighted`](../../docs/core_catalog/bindings/ml.lm2#L1477)
 
-  **Call shape:**
+  **Call shape [`kad_ce_multi_weighted`](../../docs/core_catalog/bindings/ml.lm2#L1477):**
 
   ```lm2
-  ml\kann\kad_ce_multi_weighted(pred := input_pred; truth := input_truth; weight := input_weight)
+  ml\kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5023,10 +5031,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L727)
 
-  **Call shape:**
+  **Call shape [`kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L727):**
 
   ```lm2
-  ml\kann\kad_check_grad(n := input_n; a := input_a; from := input_from)
+  ml\kann\kad_check_grad(input_n input_a input_from)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5037,10 +5045,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_clone`](../../docs/core_catalog/bindings/ml.lm2#L761)
 
-  **Call shape:**
+  **Call shape [`kad_clone`](../../docs/core_catalog/bindings/ml.lm2#L761):**
 
   ```lm2
-  ml\kann\kad_clone(n := input_n; v := input_v; batch_size := input_batch_size)
+  ml\kann\kad_clone(input_n input_v input_batch_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5053,10 +5061,10 @@ Test execution status: `NOT_RUN`.
 
   f(x,y) = x * y^T (column-wise matrix product; i.e. y is transposed)
 
-  **Call shape:**
+  **Call shape [`kad_cmul`](../../docs/core_catalog/bindings/ml.lm2#L1599):**
 
   ```lm2
-  ml\kann\kad_cmul(x := input_x; y := input_y)
+  ml\kann\kad_cmul(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5069,7 +5077,7 @@ Test execution status: `NOT_RUN`.
 
   an alternative API to above
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `kad_compile`:** variadic arguments require a finite typed specialization
 
   Source: [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100) · [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L100)
 
@@ -5081,10 +5089,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** list of nodes, of size *n_node
 
-  **Call shape:**
+  **Call shape [`kad_compile_array`](../../docs/core_catalog/bindings/ml.lm2#L1329):**
 
   ```lm2
-  ml\kann\kad_compile_array(n_node := input_n_node; n_roots := input_n_roots; roots := input_roots)
+  ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5097,7 +5105,7 @@ Test execution status: `NOT_RUN`.
 
   a constant; no gradients computed; not unrolled
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `kad_const`:** variadic arguments require a finite typed specialization
 
   Source: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144) · [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L144)
 
@@ -5107,10 +5115,10 @@ Test execution status: `NOT_RUN`.
 
   1D convolution with weight flipped
 
-  **Call shape:**
+  **Call shape [`kad_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1084):**
 
   ```lm2
-  ml\kann\kad_conv1d(x := input_x; w := input_w; stride := input_stride; pad := input_pad)
+  ml\kann\kad_conv1d(input_x input_w input_stride input_pad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5123,10 +5131,10 @@ Test execution status: `NOT_RUN`.
 
   2D convolution with weight matrix flipped
 
-  **Call shape:**
+  **Call shape [`kad_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1105):**
 
   ```lm2
-  ml\kann\kad_conv2d(x := input_x; w := input_w; r_stride := input_r_stride; c_stride := input_c_stride; r_pad := input_r_pad; c_pad := input_c_pad)
+  ml\kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5139,10 +5147,10 @@ Test execution status: `NOT_RUN`.
 
   deallocate a compiled/linearized graph
 
-  **Call shape:**
+  **Call shape [`kad_delete`](../../docs/core_catalog/bindings/ml.lm2#L655):**
 
   ```lm2
-  ml\kann\kad_delete(n := input_n; a := input_a)
+  ml\kann\kad_delete(input_n input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5153,10 +5161,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1439)
 
-  **Call shape:**
+  **Call shape [`kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1439):**
 
   ```lm2
-  ml\kann\kad_drand(d := input_d)
+  ml\kann\kad_drand(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5167,10 +5175,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1444)
 
-  **Call shape:**
+  **Call shape [`kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1444):**
 
   ```lm2
-  ml\kann\kad_drand_normal(d := input_d)
+  ml\kann\kad_drand_normal(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5183,10 +5191,10 @@ Test execution status: `NOT_RUN`.
 
   dropout at rate r
 
-  **Call shape:**
+  **Call shape [`kad_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1559):**
 
   ```lm2
-  ml\kann\kad_dropout(x := input_x; r := input_r)
+  ml\kann\kad_dropout(input_x input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5202,10 +5210,10 @@ Test execution status: `NOT_RUN`.
   **Result:** a pointer to the value (pointing to kad_node_t::x, so don't call
   free() on it!)
 
-  **Call shape:**
+  **Call shape [`kad_eval_at`](../../docs/core_catalog/bindings/ml.lm2#L715):**
 
   ```lm2
-  ml\kann\kad_eval_at(n := input_n; a := input_a; from := input_from)
+  ml\kann\kad_eval_at(input_n input_a input_from)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5216,10 +5224,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L661)
 
-  **Call shape:**
+  **Call shape [`kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L661):**
 
   ```lm2
-  ml\kann\kad_eval_marked(n := input_n; a := input_a)
+  ml\kann\kad_eval_marked(input_n input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5232,10 +5240,10 @@ Test execution status: `NOT_RUN`.
 
   f(x) = exp(x)
 
-  **Call shape:**
+  **Call shape [`kad_exp`](../../docs/core_catalog/bindings/ml.lm2#L1493):**
 
   ```lm2
-  ml\kann\kad_exp(x := input_x)
+  ml\kann\kad_exp(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5248,7 +5256,7 @@ Test execution status: `NOT_RUN`.
 
   an input/output; no gradients computed; unrolled
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `kad_feed`:** variadic arguments require a finite typed specialization
 
   Source: [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145) · [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L145)
 
@@ -5258,10 +5266,10 @@ Test execution status: `NOT_RUN`.
 
   Compute gradient
 
-  **Call shape:**
+  **Call shape [`kad_grad`](../../docs/core_catalog/bindings/ml.lm2#L735):**
 
   ```lm2
-  ml\kann\kad_grad(n := input_n; a := input_a; from := input_from)
+  ml\kann\kad_grad(input_n input_a input_from)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5272,10 +5280,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_len`](../../docs/core_catalog/bindings/ml.lm2#L416)
 
-  **Call shape:**
+  **Call shape [`kad_len`](../../docs/core_catalog/bindings/ml.lm2#L416):**
 
   ```lm2
-  ml\kann\kad_len(p := input_p)
+  ml\kann\kad_len(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5286,10 +5294,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_load`](../../docs/core_catalog/bindings/ml.lm2#L855)
 
-  **Call shape:**
+  **Call shape [`kad_load`](../../docs/core_catalog/bindings/ml.lm2#L855):**
 
   ```lm2
-  ml\kann\kad_load(fp := input_fp; _n_node := input__n_node)
+  ml\kann\kad_load(input_fp input__n_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5302,10 +5310,10 @@ Test execution status: `NOT_RUN`.
 
   f(x) = log(x)
 
-  **Call shape:**
+  **Call shape [`kad_log`](../../docs/core_catalog/bindings/ml.lm2#L1499):**
 
   ```lm2
-  ml\kann\kad_log(x := input_x)
+  ml\kann\kad_log(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5318,10 +5326,10 @@ Test execution status: `NOT_RUN`.
 
   1D max pooling
 
-  **Call shape:**
+  **Call shape [`kad_max1d`](../../docs/core_catalog/bindings/ml.lm2#L987):**
 
   ```lm2
-  ml\kann\kad_max1d(x := input_x; kernel_size := input_kernel_size; stride := input_stride; pad := input_pad)
+  ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5334,10 +5342,10 @@ Test execution status: `NOT_RUN`.
 
   2D max pooling
 
-  **Call shape:**
+  **Call shape [`kad_max2d`](../../docs/core_catalog/bindings/ml.lm2#L1028):**
 
   ```lm2
-  ml\kann\kad_max2d(x := input_x; kernel_h := input_kernel_h; kernel_w := input_kernel_w; r_stride := input_r_stride; c_stride := input_c_stride; r_pad := input_r_pad; c_pad := input_c_pad)
+  ml\kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5350,10 +5358,10 @@ Test execution status: `NOT_RUN`.
 
   loss functions; output scalar
 
-  **Call shape:**
+  **Call shape [`kad_mse`](../../docs/core_catalog/bindings/ml.lm2#L1613):**
 
   ```lm2
-  ml\kann\kad_mse(x := input_x; y := input_y)
+  ml\kann\kad_mse(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5366,10 +5374,10 @@ Test execution status: `NOT_RUN`.
 
   f(x,y) = x * y (generalized element-wise product)
 
-  **Call shape:**
+  **Call shape [`kad_mul`](../../docs/core_catalog/bindings/ml.lm2#L1620):**
 
   ```lm2
-  ml\kann\kad_mul(x := input_x; y := input_y)
+  ml\kann\kad_mul(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5380,10 +5388,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_n_pivots`](../../docs/core_catalog/bindings/ml.lm2#L644)
 
-  **Call shape:**
+  **Call shape [`kad_n_pivots`](../../docs/core_catalog/bindings/ml.lm2#L644):**
 
   ```lm2
-  ml\kann\kad_n_pivots(n_v := input_n_v; v := input_v)
+  ml\kann\kad_n_pivots(input_n_v input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5394,10 +5402,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L831)
 
-  **Call shape:**
+  **Call shape [`kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L831):**
 
   ```lm2
-  ml\kann\kad_print_graph(fp := input_fp; n := input_n; v := input_v)
+  ml\kann\kad_print_graph(input_fp input_n input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5408,10 +5416,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_rand`](../../docs/core_catalog/bindings/ml.lm2#L1430)
 
-  **Call shape:**
+  **Call shape [`kad_rand`](../../docs/core_catalog/bindings/ml.lm2#L1430):**
 
   ```lm2
-  ml\kann\kad_rand(d := input_d)
+  ml\kann\kad_rand(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5424,10 +5432,10 @@ Test execution status: `NOT_RUN`.
 
   f(x) = max{0,x} (element-wise rectifier, aka ReLU)
 
-  **Call shape:**
+  **Call shape [`kad_relu`](../../docs/core_catalog/bindings/ml.lm2#L1505):**
 
   ```lm2
-  ml\kann\kad_relu(x := input_x)
+  ml\kann\kad_relu(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5438,10 +5446,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_reverse`](../../docs/core_catalog/bindings/ml.lm2#L904)
 
-  **Call shape:**
+  **Call shape [`kad_reverse`](../../docs/core_catalog/bindings/ml.lm2#L904):**
 
   ```lm2
-  ml\kann\kad_reverse(x := input_x; axis := input_axis)
+  ml\kann\kad_reverse(input_x input_axis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5454,7 +5462,7 @@ Test execution status: `NOT_RUN`.
 
   random number generator
 
-  **Call shape:**
+  **Call shape [`kad_rng`](../../docs/core_catalog/bindings/ml.lm2#L1412):**
 
   ```lm2
   ml\kann\kad_rng()
@@ -5470,10 +5478,10 @@ Test execution status: `NOT_RUN`.
 
   f(x) = x * r, where r is drawn from a standard normal distribution
 
-  **Call shape:**
+  **Call shape [`kad_sample_normal`](../../docs/core_catalog/bindings/ml.lm2#L1511):**
 
   ```lm2
-  ml\kann\kad_sample_normal(x := input_x)
+  ml\kann\kad_sample_normal(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5486,10 +5494,10 @@ Test execution status: `NOT_RUN`.
 
   graph I/O
 
-  **Call shape:**
+  **Call shape [`kad_save`](../../docs/core_catalog/bindings/ml.lm2#L819):**
 
   ```lm2
-  ml\kann\kad_save(fp := input_fp; n_node := input_n_node; node := input_node)
+  ml\kann\kad_save(input_fp input_n_node input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5500,10 +5508,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L606)
 
-  **Call shape:**
+  **Call shape [`kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L606):**
 
   ```lm2
-  ml\kann\kad_saxpy(n := input_n; a := input_a; x := input_x; y := input_y)
+  ml\kann\kad_saxpy(input_n input_a input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5516,10 +5524,10 @@ Test execution status: `NOT_RUN`.
 
   f(x_1,...,x_n;i) = x_i (select pooling; -1 for the last)
 
-  **Call shape:**
+  **Call shape [`kad_select`](../../docs/core_catalog/bindings/ml.lm2#L775):**
 
   ```lm2
-  ml\kann\kad_select(n := input_n; x := input_x; which := input_which)
+  ml\kann\kad_select(input_n input_x input_which)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5532,10 +5540,10 @@ Test execution status: `NOT_RUN`.
 
   f(x) = 1/(1+exp(-x)) (element-wise sigmoid)
 
-  **Call shape:**
+  **Call shape [`kad_sigm`](../../docs/core_catalog/bindings/ml.lm2#L1517):**
 
   ```lm2
-  ml\kann\kad_sigm(x := input_x)
+  ml\kann\kad_sigm(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5548,10 +5556,10 @@ Test execution status: `NOT_RUN`.
 
   f(x) = sin(x)
 
-  **Call shape:**
+  **Call shape [`kad_sin`](../../docs/core_catalog/bindings/ml.lm2#L1523):**
 
   ```lm2
-  ml\kann\kad_sin(x := input_x)
+  ml\kann\kad_sin(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5564,10 +5572,10 @@ Test execution status: `NOT_RUN`.
 
   total size of all constants
 
-  **Call shape:**
+  **Call shape [`kad_size_const`](../../docs/core_catalog/bindings/ml.lm2#L562):**
 
   ```lm2
-  ml\kann\kad_size_const(n := input_n; v := input_v)
+  ml\kann\kad_size_const(input_n input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5580,10 +5588,10 @@ Test execution status: `NOT_RUN`.
 
   miscellaneous operations on a compiled graph
 
-  **Call shape:**
+  **Call shape [`kad_size_var`](../../docs/core_catalog/bindings/ml.lm2#L569):**
 
   ```lm2
-  ml\kann\kad_size_var(n := input_n; v := input_v)
+  ml\kann\kad_size_var(input_n input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5596,10 +5604,10 @@ Test execution status: `NOT_RUN`.
 
   operators taking one operand
 
-  **Call shape:**
+  **Call shape [`kad_square`](../../docs/core_catalog/bindings/ml.lm2#L1535):**
 
   ```lm2
-  ml\kann\kad_square(x := input_x)
+  ml\kann\kad_square(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5610,10 +5618,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L804)
 
-  **Call shape:**
+  **Call shape [`kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L804):**
 
   ```lm2
-  ml\kann\kad_srand(d := input_d; seed := input_seed)
+  ml\kann\kad_srand(input_d input_seed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5626,10 +5634,10 @@ Test execution status: `NOT_RUN`.
 
   f(x_1,...,x_n) = [x_1,...,x_n] (stack pooling)
 
-  **Call shape:**
+  **Call shape [`kad_stack`](../../docs/core_catalog/bindings/ml.lm2#L699):**
 
   ```lm2
-  ml\kann\kad_stack(n := input_n; x := input_x)
+  ml\kann\kad_stack(input_n input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5642,10 +5650,10 @@ Test execution status: `NOT_RUN`.
 
   layer normalization; applied to the last dimension
 
-  **Call shape:**
+  **Call shape [`kad_stdnorm`](../../docs/core_catalog/bindings/ml.lm2#L1541):**
 
   ```lm2
-  ml\kann\kad_stdnorm(x := input_x)
+  ml\kann\kad_stdnorm(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5658,10 +5666,10 @@ Test execution status: `NOT_RUN`.
 
   f(x,y) = x - y (generalized element-wise subtraction)
 
-  **Call shape:**
+  **Call shape [`kad_sub`](../../docs/core_catalog/bindings/ml.lm2#L1627):**
 
   ```lm2
-  ml\kann\kad_sub(x := input_x; y := input_y)
+  ml\kann\kad_sub(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5674,10 +5682,10 @@ Test execution status: `NOT_RUN`.
 
   manually (as a hyperparameter) choose one input, default to 0
 
-  **Call shape:**
+  **Call shape [`kad_switch`](../../docs/core_catalog/bindings/ml.lm2#L673):**
 
   ```lm2
-  ml\kann\kad_switch(n := input_n; p := input_p)
+  ml\kann\kad_switch(input_n input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5688,10 +5696,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kad_sync_dim`](../../docs/core_catalog/bindings/ml.lm2#L748)
 
-  **Call shape:**
+  **Call shape [`kad_sync_dim`](../../docs/core_catalog/bindings/ml.lm2#L748):**
 
   ```lm2
-  ml\kann\kad_sync_dim(n := input_n; v := input_v; batch_size := input_batch_size)
+  ml\kann\kad_sync_dim(input_n input_v input_batch_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5704,10 +5712,10 @@ Test execution status: `NOT_RUN`.
 
   f(x) = (1-exp(-2x)) / (1+exp(-2x)) (element-wise tanh)
 
-  **Call shape:**
+  **Call shape [`kad_tanh`](../../docs/core_catalog/bindings/ml.lm2#L1547):**
 
   ```lm2
-  ml\kann\kad_tanh(x := input_x)
+  ml\kann\kad_tanh(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5720,7 +5728,7 @@ Test execution status: `NOT_RUN`.
 
   debugging routines
 
-  **Call shape:**
+  **Call shape [`kad_trap_fe`](../../docs/core_catalog/bindings/ml.lm2#L1420):**
 
   ```lm2
   ml\kann\kad_trap_fe()
@@ -5738,10 +5746,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** list of nodes in the unrolled graph
 
-  **Call shape:**
+  **Call shape [`kad_unroll`](../../docs/core_catalog/bindings/ml.lm2#L793):**
 
   ```lm2
-  ml\kann\kad_unroll(n_v := input_n_v; v := input_v; new_n := input_new_n; len := input_len)
+  ml\kann\kad_unroll(input_n_v input_v input_new_n input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5754,7 +5762,7 @@ Test execution status: `NOT_RUN`.
 
   define a variable, a constant or a feed (placeholder in TensorFlow)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `kad_var`:** variadic arguments require a finite typed specialization
 
   Source: [kautodiff.h:142](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L142) · [kautodiff.h:143](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L143)
 
@@ -5773,7 +5781,7 @@ Examples:
         c.lmx_kann_kann_readonly_kad_node_t_34e369b675: p
         return: int
         run:
-            return: ml\kad_len(p := p)
+            return: ml\kad_len(p)
 ```
 
 Native inputs of this example:
@@ -5801,7 +5809,7 @@ Test execution status: `NOT_RUN`.
 
   concatenate on the axis-th dimension
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `kad_concat`:** variadic arguments require a finite typed specialization
 
   Source: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199) · [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L199)
 
@@ -5811,10 +5819,10 @@ Test execution status: `NOT_RUN`.
 
   the array version of concat
 
-  **Call shape:**
+  **Call shape [`kad_concat_array`](../../docs/core_catalog/bindings/ml.lm2#L621):**
 
   ```lm2
-  ml\kann\kad_concat_array(axis := input_axis; n := input_n; p := input_p)
+  ml\kann\kad_concat_array(input_axis input_n input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5827,10 +5835,10 @@ Test execution status: `NOT_RUN`.
 
   reshape; similar behavior to TensorFlow's reshape()
 
-  **Call shape:**
+  **Call shape [`kad_reshape`](../../docs/core_catalog/bindings/ml.lm2#L1067):**
 
   ```lm2
-  ml\kann\kad_reshape(x := input_x; n_d := input_n_d; d := input_d)
+  ml\kann\kad_reshape(input_x input_n_d input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5843,10 +5851,10 @@ Test execution status: `NOT_RUN`.
 
   special operators
 
-  **Call shape:**
+  **Call shape [`kad_slice`](../../docs/core_catalog/bindings/ml.lm2#L962):**
 
   ```lm2
-  ml\kann\kad_slice(x := input_x; axis := input_axis; start := input_start; end := input_end)
+  ml\kann\kad_slice(input_x input_axis input_start input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5864,10 +5872,10 @@ Test execution status: `NOT_RUN`.
 
   f(x,y) = x * y (general matrix product)
 
-  **Call shape:**
+  **Call shape [`kad_matmul`](../../docs/core_catalog/bindings/ml.lm2#L1606):**
 
   ```lm2
-  ml\kann\kad_matmul(x := input_x; y := input_y)
+  ml\kann\kad_matmul(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5888,10 +5896,10 @@ Test execution status: `NOT_RUN`.
 
   f(x_1,...,x_n) = max{x_1,...,x_n} (max pooling)
 
-  **Call shape:**
+  **Call shape [`kad_max`](../../docs/core_catalog/bindings/ml.lm2#L692):**
 
   ```lm2
-  ml\kann\kad_max(n := input_n; x := input_x)
+  ml\kann\kad_max(input_n input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5904,10 +5912,10 @@ Test execution status: `NOT_RUN`.
 
   tf.reduce_mean(x, axis)
 
-  **Call shape:**
+  **Call shape [`kad_reduce_mean`](../../docs/core_catalog/bindings/ml.lm2#L891):**
 
   ```lm2
-  ml\kann\kad_reduce_mean(x := input_x; axis := input_axis)
+  ml\kann\kad_reduce_mean(input_x input_axis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5920,10 +5928,10 @@ Test execution status: `NOT_RUN`.
 
   dimension reduction
 
-  **Call shape:**
+  **Call shape [`kad_reduce_sum`](../../docs/core_catalog/bindings/ml.lm2#L898):**
 
   ```lm2
-  ml\kann\kad_reduce_sum(x := input_x; axis := input_axis)
+  ml\kann\kad_reduce_sum(input_x input_axis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5941,10 +5949,10 @@ Test execution status: `NOT_RUN`.
 
   f_i(x_1,...,x_n) = exp(x_i) / \sum_j exp(x_j) (softmax: tf.nn.softmax(x,dim=-1))
 
-  **Call shape:**
+  **Call shape [`kad_softmax`](../../docs/core_catalog/bindings/ml.lm2#L1529):**
 
   ```lm2
-  ml\kann\kad_softmax(x := input_x)
+  ml\kann\kad_softmax(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5968,10 +5976,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** cost
 
-  **Call shape:**
+  **Call shape [`kann_cost`](../../docs/core_catalog/bindings/ml.lm2#L1231):**
 
   ```lm2
-  ml\kann\kann_cost(a := input_a; cost_label := input_cost_label; cal_grad := input_cal_grad)
+  ml\kann\kann_cost(input_a input_cost_label input_cal_grad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5982,10 +5990,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1273)
 
-  **Call shape:**
+  **Call shape [`kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1273):**
 
   ```lm2
-  ml\kann\kann_cost_fnn1(a := input_a; n := input_n; x := input_x; y := input_y)
+  ml\kann\kann_cost_fnn1(input_a input_n input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5996,10 +6004,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L549)
 
-  **Call shape:**
+  **Call shape [`kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L549):**
 
   ```lm2
-  ml\kann\kann_grad_clip(thres := input_thres; n := input_n; g := input_g)
+  ml\kann\kann_grad_clip(input_thres input_n input_g)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6015,10 +6023,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kann_layer_cost`](../../docs/core_catalog/bindings/ml.lm2#L945)
 
-  **Call shape:**
+  **Call shape [`kann_layer_cost`](../../docs/core_catalog/bindings/ml.lm2#L945):**
 
   ```lm2
-  ml\kann\kann_layer_cost(t := input_t; n_out := input_n_out; cost_type := input_cost_type)
+  ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6042,10 +6050,10 @@ Test execution status: `NOT_RUN`.
 
   padding, cropping, upsample
 
-  **Call shape:**
+  **Call shape [`UpSample`](../../docs/core_catalog/bindings/ml.lm2#L4032):**
 
   ```lm2
-  ml\nnom\UpSample(kernel := input_kernel)
+  ml\nnom\UpSample(input_kernel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6058,10 +6066,10 @@ Test execution status: `NOT_RUN`.
 
   Sets weights randomly. Called by init.
 
-  **Call shape:**
+  **Call shape [`genann_randomize`](../../docs/core_catalog/bindings/ml.lm2#L362):**
 
   ```lm2
-  ml\genann\genann_randomize(ann := input_ann)
+  ml\genann\genann_randomize(input_ann)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6074,10 +6082,10 @@ Test execution status: `NOT_RUN`.
 
   RMSprop update
 
-  **Call shape:**
+  **Call shape [`kann_RMSprop`](../../docs/core_catalog/bindings/ml.lm2#L591):**
 
   ```lm2
-  ml\kann\kann_RMSprop(n := input_n; h0 := input_h0; h := input_h; decay := input_decay; g := input_g; t := input_t; r := input_r)
+  ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6088,10 +6096,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1285)
 
-  **Call shape:**
+  **Call shape [`kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1285):**
 
   ```lm2
-  ml\kann\kann_apply1(a := input_a; x := input_x)
+  ml\kann\kann_apply1(input_a input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6102,10 +6110,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kann_apply1_to`](../../docs/core_catalog/bindings/ml.lm2#L1301)
 
-  **Call shape:**
+  **Call shape [`kann_apply1_to`](../../docs/core_catalog/bindings/ml.lm2#L1301):**
 
   ```lm2
-  ml\kann\kann_apply1_to(a := input_a; x := input_x; ext_flag := input_ext_flag; ext_label := input_ext_label)
+  ml\kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6116,10 +6124,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L523)
 
-  **Call shape:**
+  **Call shape [`kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L523):**
 
   ```lm2
-  ml\kann\kann_class_error(ann := input_ann; base := input_base)
+  ml\kann\kann_class_error(input_ann input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6134,10 +6142,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** size>=0; -1 if not found; -2 if found multiple
 
-  **Call shape:**
+  **Call shape [`kann_feed_dim`](../../docs/core_catalog/bindings/ml.lm2#L502):**
 
   ```lm2
-  ml\kann\kann_feed_dim(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label)
+  ml\kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6152,10 +6160,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** >=0 if found; -1 if not found; -2 if found multiple
 
-  **Call shape:**
+  **Call shape [`kann_find`](../../docs/core_catalog/bindings/ml.lm2#L511):**
 
   ```lm2
-  ml\kann\kann_find(a := input_a; ext_flag := input_ext_flag; ext_label := input_ext_label)
+  ml\kann\kann_find(input_a input_ext_flag input_ext_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6168,10 +6176,10 @@ Test execution status: `NOT_RUN`.
 
   Enable/disable multi-threading (requiring pthread)
 
-  **Call shape:**
+  **Call shape [`kann_mt`](../../docs/core_catalog/bindings/ml.lm2#L1257):**
 
   ```lm2
-  ml\kann\kann_mt(ann := input_ann; n_threads := input_n_threads; max_batch_size := input_max_batch_size)
+  ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6182,10 +6190,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L632)
 
-  **Call shape:**
+  **Call shape [`kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L632):**
 
   ```lm2
-  ml\kann\kann_shuffle(n := input_n; s := input_s)
+  ml\kann\kann_shuffle(input_n input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6198,10 +6206,10 @@ Test execution status: `NOT_RUN`.
 
   Switch between training and prediction networks (effective only when there are switch nodes)
 
-  **Call shape:**
+  **Call shape [`kann_switch`](../../docs/core_catalog/bindings/ml.lm2#L1215):**
 
   ```lm2
-  ml\kann\kann_switch(a := input_a; is_train := input_is_train)
+  ml\kann\kann_switch(input_a input_is_train)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6216,7 +6224,7 @@ Test execution status: `NOT_RUN`.
 
   **Result:** an unrolled network, or NULL if the network is not an RNN
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `kann_unroll`:** variadic arguments require a finite typed specialization
 
   Source: [kann.h:84](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L84) · [kann.h:92](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L92)
 
@@ -6224,10 +6232,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\kann_unroll_array`](../../docs/core_catalog/bindings/ml.lm2#L1313)
 
-  **Call shape:**
+  **Call shape [`kann_unroll_array`](../../docs/core_catalog/bindings/ml.lm2#L1313):**
 
   ```lm2
-  ml\kann\kann_unroll_array(a := input_a; len := input_len)
+  ml\kann\kann_unroll_array(input_a input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6240,10 +6248,10 @@ Test execution status: `NOT_RUN`.
 
   q15 shift to q7
 
-  **Call shape:**
+  **Call shape [`local_q15_to_q7`](../../docs/core_catalog/bindings/ml.lm2#L4709):**
 
   ```lm2
-  ml\nnom\local_q15_to_q7(src := input_src; des := input_des; shift := input_shift; size := input_size)
+  ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6254,10 +6262,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5201)
 
-  **Call shape:**
+  **Call shape [`local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5201):**
 
   ```lm2
-  ml\nnom\local_q7_to_q15(src := input_src; des := input_des; size := input_size)
+  ml\nnom\local_q7_to_q15(input_src input_des input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6270,10 +6278,10 @@ Test execution status: `NOT_RUN`.
 
   Convert Q7 to Q15
 
-  **Call shape:**
+  **Call shape [`local_q7_to_q15_no_shift`](../../docs/core_catalog/bindings/ml.lm2#L5209):**
 
   ```lm2
-  ml\nnom\local_q7_to_q15_no_shift(src := input_src; des := input_des; size := input_size)
+  ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6286,10 +6294,10 @@ Test execution status: `NOT_RUN`.
 
   utils
 
-  **Call shape:**
+  **Call shape [`nnom_alignto`](../../docs/core_catalog/bindings/ml.lm2#L5936):**
 
   ```lm2
-  ml\nnom\nnom_alignto(value := input_value; alignment := input_alignment)
+  ml\nnom\nnom_alignto(input_value input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6302,10 +6310,10 @@ Test execution status: `NOT_RUN`.
 
   return the length of the hook lists
 
-  **Call shape:**
+  **Call shape [`nnom_hook_length`](../../docs/core_catalog/bindings/ml.lm2#L6044):**
 
   ```lm2
-  ml\nnom\nnom_hook_length(hook := input_hook)
+  ml\nnom\nnom_hook_length(input_hook)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6318,10 +6326,10 @@ Test execution status: `NOT_RUN`.
 
   return the length of the io lists
 
-  **Call shape:**
+  **Call shape [`nnom_io_length`](../../docs/core_catalog/bindings/ml.lm2#L6055):**
 
   ```lm2
-  ml\nnom\nnom_io_length(io := input_io)
+  ml\nnom\nnom_io_length(input_io)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6334,10 +6342,10 @@ Test execution status: `NOT_RUN`.
 
   local static functions when libc is not available
 
-  **Call shape:**
+  **Call shape [`nnom_set_static_buf`](../../docs/core_catalog/bindings/ml.lm2#L5423):**
 
   ```lm2
-  ml\nnom\nnom_set_static_buf(buf := input_buf; size := input_size)
+  ml\nnom\nnom_set_static_buf(input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6350,10 +6358,10 @@ Test execution status: `NOT_RUN`.
 
   the state buffer and computational buffer shape of the cell
 
-  **Call shape:**
+  **Call shape [`simple_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6444):**
 
   ```lm2
-  ml\nnom\simple_cell_build(cell := input_cell)
+  ml\nnom\simple_cell_build(input_cell)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6366,10 +6374,10 @@ Test execution status: `NOT_RUN`.
 
   RNN cells The shape for RNN input is (batch, timestamp, feature), where batch is always 1.
 
-  **Call shape:**
+  **Call shape [`simple_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3977):**
 
   ```lm2
-  ml\nnom\simple_cell_s(config := input_config)
+  ml\nnom\simple_cell_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6382,10 +6390,10 @@ Test execution status: `NOT_RUN`.
 
   Methods
 
-  **Call shape:**
+  **Call shape [`upsample_build`](../../docs/core_catalog/bindings/ml.lm2#L6297):**
 
   ```lm2
-  ml\nnom\upsample_build(layer := input_layer)
+  ml\nnom\upsample_build(input_layer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6398,10 +6406,10 @@ Test execution status: `NOT_RUN`.
 
   API
 
-  **Call shape:**
+  **Call shape [`upsample_s`](../../docs/core_catalog/bindings/ml.lm2#L3999):**
 
   ```lm2
-  ml\nnom\upsample_s(config := input_config)
+  ml\nnom\upsample_s(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6412,10 +6420,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L6969)
 
-  **Call shape:**
+  **Call shape [`xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L6969):**
 
   ```lm2
-  ml\tinn\xtbuild(nips := input_nips; nhid := input_nhid; nops := input_nops)
+  ml\tinn\xtbuild(input_nips input_nhid input_nops)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6428,10 +6436,10 @@ Test execution status: `NOT_RUN`.
 
   Prints an array of floats. Useful for printing predictions.
 
-  **Call shape:**
+  **Call shape [`xtprint`](../../docs/core_catalog/bindings/ml.lm2#L7020):**
 
   ```lm2
-  ml\tinn\xtprint(arr := input_arr; size := input_size)
+  ml\tinn\xtprint(input_arr input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

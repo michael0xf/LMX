@@ -44,7 +44,7 @@ C99Help_extras_quirc:
             c.lmx_extras_quirc_readonly_struct_quirc_155019fb75: q
             return: int
             run:
-                return: image\code\quirc_count(q := q)
+                return: image\code\quirc_count(q)
     ---
     Tests:
         []char: file "extras_quirc.help.lm2"
@@ -58,7 +58,7 @@ C99Help_extras_quirc:
             return: int
             check:
                 c.lmx_extras_quirc_readonly_struct_quirc_155019fb75: input00_00 q
-                int: actual00 C99Help_extras_quirc\Examples\usage\run(q := input00_00)
+                int: actual00 C99Help_extras_quirc\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0
                 return: 1

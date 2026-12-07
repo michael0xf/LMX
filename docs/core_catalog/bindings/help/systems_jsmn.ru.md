@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_9ce7ca0b18ad1db1"></a>
 ## `jsmn_init`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `jsmn_parser *` | Параметр исходного C-объявления. |
+| `parser` | `@c.jsmn_parser` | — |
 
 ```c
 JSMN_API void jsmn_init ( jsmn_parser * parser )
@@ -21,10 +23,10 @@ JSMN_API void jsmn_init ( jsmn_parser * parser )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`jsmn_init`](../document.lm2#L60162):**
 
 ```lm2
-document\json\jsmn\jsmn_init(parser := input_parser)
+document\json\jsmn\jsmn_init(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,13 +39,13 @@ document\json\jsmn\jsmn_init(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `jsmn_parser *` | Параметр исходного C-объявления. |
-| `js` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `const size_t` | Параметр исходного C-объявления. |
-| `tokens` | `jsmntok_t *` | Параметр исходного C-объявления. |
-| `num_tokens` | `const unsigned int` | Параметр исходного C-объявления. |
+| `parser` | `@c.jsmn_parser` | — |
+| `js` | `c.lmx_systems_jsmn_readonly_char_ce5e7b48c5` | — |
+| `len` | `c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c` | — |
+| `tokens` | `@c.jsmntok_t` | — |
+| `num_tokens` | `c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd` | — |
 
 ```c
 JSMN_API int jsmn_parse ( jsmn_parser * parser , const char * js , const size_t len , jsmntok_t * tokens , const unsigned int num_tokens )
@@ -53,10 +55,10 @@ JSMN_API int jsmn_parse ( jsmn_parser * parser , const char * js , const size_t 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`jsmn_parse`](../document.lm2#L60152):**
 
 ```lm2
-document\json\jsmn\jsmn_parse(parser := input_parser; js := input_js; len := input_len; tokens := input_tokens; num_tokens := input_num_tokens)
+document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

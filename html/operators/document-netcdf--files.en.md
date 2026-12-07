@@ -10,8 +10,8 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63547) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72604) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72608) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 <a id="purpose-files"></a>
 ## Opening, creation and closing
@@ -26,16 +26,16 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `path`, `filename` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `ncidp`, `mode`, `cmode`, `chunksizehintp`, `initialsz`, `initialsize`, `memory`, `size` | Create/open mode and file-ID result storage; memory plus size supplies an in-memory source. Parallel opening takes MPI comm and info. |
 
-- [`document\netcdf\NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L64405)
+- [`document\netcdf\NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L64409)
 
   Read-only dispatch layers can use these functions to return NC_EPERM to all attempts to modify a file.
 
   **Result:** ::NC_EPERM Cannot create files.
 
-  **Call shape:**
+  **Call shape [`NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L64409):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_create(path := input_path; cmode := input_cmode; initialsz := input_initialsz; basepe := input_basepe; chunksizehintp := input_chunksizehintp; parameters := input_parameters; arg7 := input_arg7; arg8 := input_arg8)
+  document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -44,28 +44,28 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_76348b0f03daed75).
 
-- [`document\netcdf\cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L72628)
+- [`document\netcdf\cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L72632)
 
-  **Call shape:**
+  **Call shape [`cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L72632):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_close(hid := input_hid)
+  document\netcdf\pnetcdf\cdl_hdr_close(input_hid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pnetcdf.h.in:4581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L4581)
+  Source: [pnetcdf.h.in:4581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in#L4581) · [cdl_header_parser.c:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/cdl_header_parser.c#L680)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1a5f665a92754bc1).
 
-- [`document\netcdf\cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L72768)
+- [`document\netcdf\cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L72772)
 
   Prototypes for CDF file header parser APIs
 
-  **Call shape:**
+  **Call shape [`cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L72772):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_open(filename := input_filename; hid := input_hid)
+  document\netcdf\pnetcdf\cdl_hdr_open(input_filename input_hid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -74,7 +74,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_56867f82b2eaafe5).
 
-- [`document\netcdf\nc__create`](../../docs/core_catalog/bindings/document.lm2#L64464)
+- [`document\netcdf\nc__create`](../../docs/core_catalog/bindings/document.lm2#L64468)
 
   Create a netCDF file with some extra parameters controlling classic file caching.
 
@@ -110,20 +110,28 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc__create`](../../docs/core_catalog/bindings/document.lm2#L64468):**
+
+  ```lm2
+  document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L433) · [netcdf.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3f15c36ca4a938b3).
 
-- [`document\netcdf\nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L64429)
+- [`document\netcdf\nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L64433)
 
   The following functions were written to accommodate the old Cray systems. Modern HPC systems do not use these functions any more, but use the nc_open_par()/nc_create_par() functions instead. These functions are retained for backward compatibibility. These functions work as advertised, but you can only use "processor element" 0.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape:**
+  **Call shape [`nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L64433):**
 
   ```lm2
-  document\netcdf\netcdf\nc__create_mp(path := input_path; cmode := input_cmode; initialsz := input_initialsz; basepe := input_basepe; chunksizehintp := input_chunksizehintp; ncidp := input_ncidp)
+  document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -132,7 +140,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_eaf33541d77a35cb).
 
-- [`document\netcdf\nc__open`](../../docs/core_catalog/bindings/document.lm2#L64379)
+- [`document\netcdf\nc__open`](../../docs/core_catalog/bindings/document.lm2#L64383)
 
   **Result:** ::NC_NOERR No error.
 
@@ -143,10 +151,10 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ::NC_EDIMMETA Error in netCDF-4 dimension metadata. (NetCDF-4
   files only.)
 
-  **Call shape:**
+  **Call shape [`nc__open`](../../docs/core_catalog/bindings/document.lm2#L64383):**
 
   ```lm2
-  document\netcdf\netcdf\nc__open(path := input_path; mode := input_mode; chunksizehintp := input_chunksizehintp; ncidp := input_ncidp)
+  document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input_ncidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,16 +163,16 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_99ad0d15b4ed6f15).
 
-- [`document\netcdf\nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L64178)
+- [`document\netcdf\nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L64182)
 
   Open a netCDF file with extra parameters for Cray.
 
   **Result:** ::NC_NOERR
 
-  **Call shape:**
+  **Call shape [`nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L64182):**
 
   ```lm2
-  document\netcdf\netcdf\nc__open_mp(path := input_path; mode := input_mode; basepe := input_basepe; chunksizehintp := input_chunksizehintp; ncidp := input_ncidp)
+  document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -173,7 +181,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_362da34bf8e407c2).
 
-- [`document\netcdf\nc_abort`](../../docs/core_catalog/bindings/document.lm2#L63731)
+- [`document\netcdf\nc_abort`](../../docs/core_catalog/bindings/document.lm2#L63735)
 
   **Result:** ::NC_NOERR No error.
 
@@ -205,11 +213,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_abort`](../../docs/core_catalog/bindings/document.lm2#L63735):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_abort(input_ncid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1233) · [netcdf.h:1063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1063)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ec7e4b862b136104).
 
-- [`document\netcdf\nc_close`](../../docs/core_catalog/bindings/document.lm2#L63739)
+- [`document\netcdf\nc_close`](../../docs/core_catalog/bindings/document.lm2#L63743)
 
   **Result:** ::NC_NOERR No error.
 
@@ -242,11 +258,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_close`](../../docs/core_catalog/bindings/document.lm2#L63743):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_close(input_ncid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:1289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1289) · [netcdf.h:1066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1066)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f1bbc81e42c605ea).
 
-- [`document\netcdf\nc_create`](../../docs/core_catalog/bindings/document.lm2#L64302)
+- [`document\netcdf\nc_create`](../../docs/core_catalog/bindings/document.lm2#L64306)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EEXIST Specifying a file name of a file that exists and also specifying NC_NOCLOBBER.
@@ -273,11 +297,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_create`](../../docs/core_catalog/bindings/document.lm2#L64306):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L234) · [netcdf.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L653)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1e904b975530482c).
 
-- [`document\netcdf\nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L64508)
+- [`document\netcdf\nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L64512)
 
   **Result:** ::NC_NOERR No error.
 
@@ -308,18 +340,26 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L64512):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize input_ncidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L507) · [netcdf_mem.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_mem.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8a6d7bbdb15dd32f).
 
-- [`document\netcdf\nc_delete`](../../docs/core_catalog/bindings/document.lm2#L63580)
+- [`document\netcdf\nc_delete`](../../docs/core_catalog/bindings/document.lm2#L63584)
 
   Delete a file.
 
-  **Call shape:**
+  **Call shape [`nc_delete`](../../docs/core_catalog/bindings/document.lm2#L63584):**
 
   ```lm2
-  document\netcdf\netcdf\nc_delete(path := input_path)
+  document\netcdf\netcdf\nc_delete(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -328,7 +368,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_86c302af97ea08fa).
 
-- [`document\netcdf\nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L64080)
+- [`document\netcdf\nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L64084)
 
   This is an obsolete form of nc_delete(), supported for backwards compatibility.
 
@@ -336,10 +376,10 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ::NC_EIO Couldn't delete file.
   ::NC_EINVAL Invaliod basepe. Must be 0.
 
-  **Call shape:**
+  **Call shape [`nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L64084):**
 
   ```lm2
-  document\netcdf\netcdf\nc_delete_mp(path := input_path; basepe := input_basepe)
+  document\netcdf\netcdf\nc_delete_mp(input_path input_basepe)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -348,7 +388,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5ca74d61fabe8e7b).
 
-- [`document\netcdf\nc_open`](../../docs/core_catalog/bindings/document.lm2#L64350)
+- [`document\netcdf\nc_open`](../../docs/core_catalog/bindings/document.lm2#L64354)
 
   Open an existing netCDF file.
 
@@ -378,11 +418,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_open`](../../docs/core_catalog/bindings/document.lm2#L64354):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L580) · [netcdf.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L660)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_64d4f869fd1f1cf2).
 
-- [`document\netcdf\nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L64488)
+- [`document\netcdf\nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L64492)
 
   Treat a memory block as a file; read-only
 
@@ -420,18 +468,26 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L64492):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory input_ncidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L760) · [netcdf_mem.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_mem.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_20de77c96a571ac0).
 
-- [`document\netcdf\ncabort`](../../docs/core_catalog/bindings/document.lm2#L63776)
+- [`document\netcdf\ncabort`](../../docs/core_catalog/bindings/document.lm2#L63780)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncabort`](../../docs/core_catalog/bindings/document.lm2#L63780):**
 
   ```lm2
-  document\netcdf\netcdf\ncabort(ncid := input_ncid)
+  document\netcdf\netcdf\ncabort(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -440,14 +496,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b335966267a3c2e3).
 
-- [`document\netcdf\ncclose`](../../docs/core_catalog/bindings/document.lm2#L63782)
+- [`document\netcdf\ncclose`](../../docs/core_catalog/bindings/document.lm2#L63786)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncclose`](../../docs/core_catalog/bindings/document.lm2#L63786):**
 
   ```lm2
-  document\netcdf\netcdf\ncclose(ncid := input_ncid)
+  document\netcdf\netcdf\ncclose(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -456,14 +512,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a8ca283c58604453).
 
-- [`document\netcdf\nccreate`](../../docs/core_catalog/bindings/document.lm2#L64092)
+- [`document\netcdf\nccreate`](../../docs/core_catalog/bindings/document.lm2#L64096)
 
   **Result:** the ncid of the created file.
 
-  **Call shape:**
+  **Call shape [`nccreate`](../../docs/core_catalog/bindings/document.lm2#L64096):**
 
   ```lm2
-  document\netcdf\netcdf\nccreate(path := input_path; cmode := input_cmode)
+  document\netcdf\netcdf\nccreate(input_path input_cmode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,14 +528,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ab9dd7cc6b30b010).
 
-- [`document\netcdf\ncopen`](../../docs/core_catalog/bindings/document.lm2#L64104)
+- [`document\netcdf\ncopen`](../../docs/core_catalog/bindings/document.lm2#L64108)
 
   **Result:** the ncid of the created file.
 
-  **Call shape:**
+  **Call shape [`ncopen`](../../docs/core_catalog/bindings/document.lm2#L64108):**
 
   ```lm2
-  document\netcdf\netcdf\ncopen(path := input_path; mode := input_mode)
+  document\netcdf\netcdf\ncopen(input_path input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -495,16 +551,16 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `ncid` | A file/group ID and, for data operations, a variable ID. In/out suffixes distinguish copy source and destination. |
 | `fillmode`, `old_modep`, `h_minfree`, `v_align`, `v_minfree`, `r_align` | Fill mode and its previous value; enddef settings reserve header/data space and align variable/record placement. |
 
-- [`document\netcdf\NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L71191)
+- [`document\netcdf\NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L71195)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape:**
+  **Call shape [`NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L71195):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO__enddef(ncid := input_ncid; h_minfree := input_h_minfree; v_align := input_v_align; v_minfree := input_v_minfree; r_align := input_r_align)
+  document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -513,16 +569,16 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9d3ee5b5091df00f).
 
-- [`document\netcdf\NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L63717)
+- [`document\netcdf\NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L63721)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape:**
+  **Call shape [`NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L63721):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_redef(ncid := input_ncid)
+  document\netcdf\netcdf\NC_RO_redef(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -531,16 +587,16 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9a52372ebf3f8af0).
 
-- [`document\netcdf\NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L70025)
+- [`document\netcdf\NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L70029)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape:**
+  **Call shape [`NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L70029):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_set_fill(ncid := input_ncid; fillmode := input_fillmode; old_modep := input_old_modep)
+  document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -549,16 +605,16 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_358e8a32148ae5e7).
 
-- [`document\netcdf\NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L63724)
+- [`document\netcdf\NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L63728)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape:**
+  **Call shape [`NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L63728):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_sync(ncid := input_ncid)
+  document\netcdf\netcdf\NC_RO_sync(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -567,7 +623,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_887618405f44f786).
 
-- [`document\netcdf\nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L71203)
+- [`document\netcdf\nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L71207)
 
   Is this ever used? Convert to parameter form
 
@@ -583,11 +639,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L71207):**
+
+  ```lm2
+  document\netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:1066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1066) · [netcdf.h:1051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1051)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6c066dc0d275b99a).
 
-- [`document\netcdf\nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L63748)
+- [`document\netcdf\nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L63752)
 
   **Result:** ::NC_NOERR no error
 
@@ -617,11 +681,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L63752):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_enddef(input_ncid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1001) · [netcdf.h:1057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1057)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b14bd5db968bd059).
 
-- [`document\netcdf\nc_redef`](../../docs/core_catalog/bindings/document.lm2#L63757)
+- [`document\netcdf\nc_redef`](../../docs/core_catalog/bindings/document.lm2#L63761)
 
   **Result:** ::NC_NOERR No error.
 
@@ -656,11 +728,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_redef`](../../docs/core_catalog/bindings/document.lm2#L63761):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_redef(input_ncid)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L944) · [netcdf.h:1049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1049)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c6b88487eb0d176d).
 
-- [`document\netcdf\nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L70038)
+- [`document\netcdf\nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L70042)
 
   Set the fill mode (classic or 64-bit offset files only).
 
@@ -700,20 +780,28 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L70042):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:1405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1405) · [netcdf.h:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1021)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_575abd1be018824e).
 
-- [`document\netcdf\nc_sync`](../../docs/core_catalog/bindings/document.lm2#L63770)
+- [`document\netcdf\nc_sync`](../../docs/core_catalog/bindings/document.lm2#L63774)
 
   **Result:** ::NC_NOERR No error.
 
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape:**
+  **Call shape [`nc_sync`](../../docs/core_catalog/bindings/document.lm2#L63774):**
 
   ```lm2
-  document\netcdf\netcdf\nc_sync(ncid := input_ncid)
+  document\netcdf\netcdf\nc_sync(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,14 +810,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_af9b767d51e2f314).
 
-- [`document\netcdf\ncendef`](../../docs/core_catalog/bindings/document.lm2#L63788)
+- [`document\netcdf\ncendef`](../../docs/core_catalog/bindings/document.lm2#L63792)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncendef`](../../docs/core_catalog/bindings/document.lm2#L63792):**
 
   ```lm2
-  document\netcdf\netcdf\ncendef(ncid := input_ncid)
+  document\netcdf\netcdf\ncendef(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -738,14 +826,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6b48f5eeb584e14c).
 
-- [`document\netcdf\ncredef`](../../docs/core_catalog/bindings/document.lm2#L63794)
+- [`document\netcdf\ncredef`](../../docs/core_catalog/bindings/document.lm2#L63798)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncredef`](../../docs/core_catalog/bindings/document.lm2#L63798):**
 
   ```lm2
-  document\netcdf\netcdf\ncredef(ncid := input_ncid)
+  document\netcdf\netcdf\ncredef(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -754,14 +842,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_118e895dd40cf210).
 
-- [`document\netcdf\ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L63812)
+- [`document\netcdf\ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L63816)
 
   **Result:** oldmode for success or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L63816):**
 
   ```lm2
-  document\netcdf\netcdf\ncsetfill(ncid := input_ncid; fillmode := input_fillmode)
+  document\netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,14 +858,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b1bc7d42896f665e).
 
-- [`document\netcdf\ncsync`](../../docs/core_catalog/bindings/document.lm2#L63800)
+- [`document\netcdf\ncsync`](../../docs/core_catalog/bindings/document.lm2#L63804)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncsync`](../../docs/core_catalog/bindings/document.lm2#L63804):**
 
   ```lm2
-  document\netcdf\netcdf\ncsync(ncid := input_ncid)
+  document\netcdf\netcdf\ncsync(input_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -795,16 +883,16 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `xtypep` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `ndimsp`, `nattsp`, `nvarsp`, `formatp`, `unlimdimidp`, `modep`, `xtypep`, `dimidsp` | File/variable information outputs: dimension, variable and attribute counts, format, type and dimension list. |
 
-- [`document\netcdf\NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L64903)
+- [`document\netcdf\NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L64907)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape:**
+  **Call shape [`NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L64907):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_ncid(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -813,14 +901,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2cc33b6dc1943f53).
 
-- [`document\netcdf\cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86390)
+- [`document\netcdf\cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86394)
 
   Returns the format ID of an opened CDL header file ID. 1: classic CDF-1 format 2: classic CDF-2 format 5: classic CDF-5 format
 
-  **Call shape:**
+  **Call shape [`cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L86394):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_format(hid := input_hid; format := input_format)
+  document\netcdf\pnetcdf\cdl_hdr_inq_format(input_hid input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -829,14 +917,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bc3cdc8305814780).
 
-- [`document\netcdf\cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L82147)
+- [`document\netcdf\cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L82151)
 
   Returns the number of attributes of a given variable, specified by its ID, 'varid'.
 
-  **Call shape:**
+  **Call shape [`cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L82151):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_nattrs(hid := input_hid; varid := input_varid; nattrs := input_nattrs)
+  document\netcdf\pnetcdf\cdl_hdr_inq_nattrs(input_hid input_varid input_nattrs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -845,14 +933,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6b4cbbce4d953263).
 
-- [`document\netcdf\cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86402)
+- [`document\netcdf\cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86406)
 
   Returns the number of dimensions defined in the CDL header file.
 
-  **Call shape:**
+  **Call shape [`cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L86406):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_ndims(hid := input_hid; ndims := input_ndims)
+  document\netcdf\pnetcdf\cdl_hdr_inq_ndims(input_hid input_ndims)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,14 +949,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7541e6cdf6b0aa6e).
 
-- [`document\netcdf\cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86414)
+- [`document\netcdf\cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86418)
 
   Returns the number of variables defined in the CDL file, specified by its header ID, 'hid'.
 
-  **Call shape:**
+  **Call shape [`cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L86418):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_nvars(hid := input_hid; nvars := input_nvars)
+  document\netcdf\pnetcdf\cdl_hdr_inq_nvars(input_hid input_nvars)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,7 +965,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6b9601766babfaa3).
 
-- [`document\netcdf\nc_inq`](../../docs/core_catalog/bindings/document.lm2#L70993)
+- [`document\netcdf\nc_inq`](../../docs/core_catalog/bindings/document.lm2#L70997)
 
   **Result:** ::NC_NOERR No error.
 
@@ -904,21 +992,29 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq`](../../docs/core_catalog/bindings/document.lm2#L70997):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimidp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dfile.c:1620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1620) · [netcdf.h:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1069)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_60a868c8ec5f6d35).
 
-- [`document\netcdf\nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L70715)
+- [`document\netcdf\nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L70719)
 
   Added in 3.6.1 to return format of netCDF file.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape:**
+  **Call shape [`nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L70719):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_format(ncid := input_ncid; formatp := input_formatp)
+  document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -927,7 +1023,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f41b490b149467c2).
 
-- [`document\netcdf\nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L70847)
+- [`document\netcdf\nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L70851)
 
   Added in 4.3.1 to return additional format info
 
@@ -935,10 +1031,10 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape:**
+  **Call shape [`nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L70851):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_format_extended(ncid := input_ncid; formatp := input_formatp; modep := input_modep)
+  document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_modep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -947,14 +1043,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e8920bac6d220f01).
 
-- [`document\netcdf\nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L71508)
+- [`document\netcdf\nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L71512)
 
   Return the library version.
 
   **Result:** short string that contains the version information for the
   library.
 
-  **Call shape:**
+  **Call shape [`nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L71512):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_libvers()
@@ -966,7 +1062,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9a20060c44cb1494).
 
-- [`document\netcdf\nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L70729)
+- [`document\netcdf\nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L70733)
 
   nc_inq_natts_example Example
 
@@ -994,11 +1090,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L70733):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [dattinq.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L263) · [netcdf.h:1078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1078)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1f5b04e95649ad17).
 
-- [`document\netcdf\nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L64951)
+- [`document\netcdf\nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L64955)
 
   Given an ncid and group name (NULL gets root group), return locid.
 
@@ -1007,10 +1111,10 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ::NC_ENOTNC4 Not a netCDF-4 file.
   ::NC_ENOGRP Group not found.
 
-  **Call shape:**
+  **Call shape [`nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L64955):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_ncid(ncid := input_ncid; name := input_name; grp_ncid := input_grp_ncid)
+  document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1019,17 +1123,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_abfc6c2d0476f6b6).
 
-- [`document\netcdf\nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L70743)
+- [`document\netcdf\nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L70747)
 
   Find the number of dimensions.
 
   **Result:** ::NC_NOERR  No error.
   ::NC_EBADID Not a valid ID.
 
-  **Call shape:**
+  **Call shape [`nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L70747):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_ndims(ncid := input_ncid; ndimsp := input_ndimsp)
+  document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1038,17 +1142,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ce1e2b60932617d0).
 
-- [`document\netcdf\nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L70756)
+- [`document\netcdf\nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L70760)
 
   Learn the number of variables in a file or group.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape:**
+  **Call shape [`nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L70760):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_nvars(ncid := input_ncid; nvarsp := input_nvarsp)
+  document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1057,17 +1161,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_39d1e2b9b731cc3e).
 
-- [`document\netcdf\nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L71030)
+- [`document\netcdf\nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L71034)
 
   Inquire about user-defined format.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid input.
 
-  **Call shape:**
+  **Call shape [`nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L71034):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_user_format(mode_flag := input_mode_flag; dispatch_table := input_dispatch_table; magic_number := input_magic_number)
+  document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table input_magic_number)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1076,14 +1180,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d24db48542007b5d).
 
-- [`document\netcdf\ncinquire`](../../docs/core_catalog/bindings/document.lm2#L71012)
+- [`document\netcdf\ncinquire`](../../docs/core_catalog/bindings/document.lm2#L71016)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncinquire`](../../docs/core_catalog/bindings/document.lm2#L71016):**
 
   ```lm2
-  document\netcdf\netcdf\ncinquire(ncid := input_ncid; ndimsp := input_ndimsp; nvarsp := input_nvarsp; nattsp := input_nattsp; unlimdimp := input_unlimdimp)
+  document\netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1092,14 +1196,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_02c910be073afcca).
 
-- [`document\netcdf\ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L70966)
+- [`document\netcdf\ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L70970)
 
   **Result:** oldmode for success or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L70970):**
 
   ```lm2
-  document\netcdf\netcdf\ncrecinq(ncid := input_ncid; nrecvarsp := input_nrecvarsp; recvaridsp := input_recvaridsp; recsizesp := input_recsizesp)
+  document\netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp input_recsizesp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1108,14 +1212,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8d3813c95704c0f5).
 
-- [`document\netcdf\ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L69958)
+- [`document\netcdf\ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L69962)
 
   **Result:** varid or -1 for failure.
 
-  **Call shape:**
+  **Call shape [`ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L69962):**
 
   ```lm2
-  document\netcdf\netcdf\ncvarinq(ncid := input_ncid; varid := input_varid; name := input_name; xtypep := input_xtypep; ndimsp := input_ndimsp; dimidsp := input_dimidsp; nattsp := input_nattsp)
+  document\netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1131,17 +1235,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `key` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `key`, `value`, `new_level`, `ncerr`, `format`, `old_formatp`, `mode_flag`, `dispatch_table` | A runtime setting, log level or error code; user-format registration supplies mode, dispatch table and identifying initial bytes. |
 
-- [`document\netcdf\nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L70615)
+- [`document\netcdf\nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L70619)
 
   Add handling of user-defined format.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid input.
 
-  **Call shape:**
+  **Call shape [`nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L70619):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_user_format(mode_flag := input_mode_flag; dispatch_table := input_dispatch_table; magic_number := input_magic_number)
+  document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1150,14 +1254,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4419b7bcba0a89ef).
 
-- [`document\netcdf\nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L71519)
+- [`document\netcdf\nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L71523)
 
   This function may be called to force the library to cleanup global memory so that memory checkers will not report errors. It is not required, however.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EXXX An error occurred during finalization.
 
-  **Call shape:**
+  **Call shape [`nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L71523):**
 
   ```lm2
   document\netcdf\netcdf\nc_finalize()
@@ -1169,11 +1273,11 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_bcea38f8f8aa2765).
 
-- [`document\netcdf\nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L71525)
+- [`document\netcdf\nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L71529)
 
   This function may be called to force the library to initialize itself. It is not required, however.
 
-  **Call shape:**
+  **Call shape [`nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L71529):**
 
   ```lm2
   document\netcdf\netcdf\nc_initialize()
@@ -1185,17 +1289,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c0231d51edf9740a).
 
-- [`document\netcdf\nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L63557)
+- [`document\netcdf\nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L63561)
 
   Get the value corresponding to key | return NULL; caller frees result
 
   **Result:** value matching the key -- caller frees
   NULL if no entry of the form key=value exists
 
-  **Call shape:**
+  **Call shape [`nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L63561):**
 
   ```lm2
-  document\netcdf\netcdf\nc_rc_get(key := input_key)
+  document\netcdf\netcdf\nc_rc_get(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1204,17 +1308,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d543c83e660c4612).
 
-- [`document\netcdf\nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L63570)
+- [`document\netcdf\nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L63574)
 
   Set/overwrite the value corresponding to key
 
   **Result:** NC_NOERR if success
   NC_EINVAL if fail
 
-  **Call shape:**
+  **Call shape [`nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L63574):**
 
   ```lm2
-  document\netcdf\netcdf\nc_rc_set(key := input_key; value := input_value)
+  document\netcdf\netcdf\nc_rc_set(input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1223,14 +1327,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6f80f1824e2da9bf).
 
-- [`document\netcdf\nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L70701)
+- [`document\netcdf\nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L70705)
 
   Set the default nc_create format to NC_FORMAT_CLASSIC, NC_FORMAT_64BIT, NC_FORMAT_CDF5, NC_FORMAT_NETCDF4, or NC_FORMAT_NETCDF4_CLASSIC
 
-  **Call shape:**
+  **Call shape [`nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L70705):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_default_format(format := input_format; old_formatp := input_old_formatp)
+  document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1239,16 +1343,16 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e6289c52e78f81f8).
 
-- [`document\netcdf\nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L64015)
+- [`document\netcdf\nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L64019)
 
   Set the log level. 0 shows only errors, 1 only major messages, etc., to 5, which shows way too much information.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape:**
+  **Call shape [`nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L64019):**
 
   ```lm2
-  document\netcdf\netcdf\nc_set_log_level(new_level := input_new_level)
+  document\netcdf\netcdf\nc_set_log_level(input_new_level)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1257,7 +1361,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f1e5f414577b454d).
 
-- [`document\netcdf\nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L63706)
+- [`document\netcdf\nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L63710)
 
   Given an error number, return an error message.
 
@@ -1282,13 +1386,21 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L63710):**
+
+  ```lm2
+  document\netcdf\netcdf\nc_strerror(input_ncerr)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [derror.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/derror.c#L61) · [netcdf.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L623)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9c6330ec89bf90b7).
 
-- [`document\netcdf\util_initialize`](../../docs/core_catalog/bindings/document.lm2#L71556)
+- [`document\netcdf\util_initialize`](../../docs/core_catalog/bindings/document.lm2#L71560)
 
-  **Call shape:**
+  **Call shape [`util_initialize`](../../docs/core_catalog/bindings/document.lm2#L71560):**
 
   ```lm2
   document\netcdf\netcdf\util_initialize()

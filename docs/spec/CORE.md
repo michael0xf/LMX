@@ -571,7 +571,7 @@ SumContext:
 @SumSignature: sumPtr SumContext\sum
 ~~~
 
-A subsequent `sumPtr(first := 2; second := 3)` maps the public signature names
+A subsequent `sumPtr(first := 2, second := 3)` maps the public signature names
 to positions and then to the candidate's `a` and `b`. Named passing does not
 rename the candidate or change RHS effect order.
 

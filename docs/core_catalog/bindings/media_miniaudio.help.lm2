@@ -48,7 +48,7 @@ C99Help_media_miniaudio:
             float: gain
             return: float
             run:
-                return: audio\ma_volume_db_to_linear(gain := gain)
+                return: audio\ma_volume_db_to_linear(gain)
     ---
     Tests:
         []char: file "media_miniaudio.help.lm2"
@@ -62,7 +62,7 @@ C99Help_media_miniaudio:
             return: int
             check:
                 float: input00_00 gain
-                float: actual00 C99Help_media_miniaudio\Examples\usage\run(gain := input00_00)
+                float: actual00 C99Help_media_miniaudio\Examples\usage\run(input00_00)
                 if: actual00 != (1.0)
                     return: 0
                 return: 1

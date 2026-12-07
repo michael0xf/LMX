@@ -611,7 +611,7 @@
       "api": "FxGcd\\gcd",
       "source": "coreStandardNumeric",
       "arguments": "first; second",
-      "scope": "Exact nonnegative bigint Euclidean GCD, including gcd(0;0)=0.",
+      "scope": "Exact nonnegative bigint Euclidean GCD, including gcd(0 0)=0.",
       "definition": "FxGcd",
       "characters": 172,
       "sha256": "d980228d659b75f6dfb34abfe69157047cb2754fc62c141d35f97bbd22bac2f0",

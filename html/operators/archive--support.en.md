@@ -32,10 +32,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5373)
 
-  **Call shape:**
+  **Call shape [`AlignOffsetAlloc_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5373):**
 
   ```lm2
-  archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(p := input_p)
+  archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -46,10 +46,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4015)
 
-  **Call shape:**
+  **Call shape [`AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4015):**
 
   ```lm2
-  archive\lzma_sdk\AutoResetEvent_Create(p := input_p; signaled := input_signaled)
+  archive\lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -60,10 +60,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5383)
 
-  **Call shape:**
+  **Call shape [`AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5383):**
 
   ```lm2
-  archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(p := input_p)
+  archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -74,10 +74,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5388)
 
-  **Call shape:**
+  **Call shape [`AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5388):**
 
   ```lm2
-  archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(p := input_p)
+  archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -88,10 +88,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6052)
 
-  **Call shape:**
+  **Call shape [`BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6052):**
 
   ```lm2
-  archive\lzma_sdk\BigAlloc(size := input_size)
+  archive\lzma_sdk\BigAlloc(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -102,10 +102,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\BigFree`](../../docs/core_catalog/bindings/archive.lm2#L5329)
 
-  **Call shape:**
+  **Call shape [`BigFree`](../../docs/core_catalog/bindings/archive.lm2#L5329):**
 
   ```lm2
-  archive\lzma_sdk\BigFree(address := input_address)
+  archive\lzma_sdk\BigFree(input_address)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -118,7 +118,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   -****************************** Streaming functions ******************************
 
-  **Call shape:**
+  **Call shape [`LZ4_createStream`](../../docs/core_catalog/bindings/archive.lm2#L2363):**
 
   ```lm2
   archive\lz4\createStream()
@@ -134,7 +134,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   These functions create and release memory for LZ4 HC streaming state. Newly created states are automatically initialized. A same state can be used multiple times consecutively, starting with LZ4_resetStreamHC_fast() to start a new stream of blocks.
 
-  **Call shape:**
+  **Call shape [`LZ4_createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2354):**
 
   ```lm2
   archive\lz4\createStreamHC()
@@ -148,10 +148,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2485)
 
-  **Call shape:**
+  **Call shape [`LZ4_freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2485):**
 
   ```lm2
-  archive\lz4\freeStream(streamPtr := input_streamPtr)
+  archive\lz4\freeStream(input_streamPtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,10 +162,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2475)
 
-  **Call shape:**
+  **Call shape [`LZ4_freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2475):**
 
   ```lm2
-  archive\lz4\freeStreamHC(streamHCPtr := input_streamHCPtr)
+  archive\lz4\freeStreamHC(input_streamHCPtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -176,10 +176,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4284)
 
-  **Call shape:**
+  **Call shape [`ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L4284):**
 
   ```lm2
-  archive\lzma_sdk\ManualResetEvent_Create(p := input_p; signaled := input_signaled)
+  archive\lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -190,10 +190,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5597)
 
-  **Call shape:**
+  **Call shape [`ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L5597):**
 
   ```lm2
-  archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(p := input_p)
+  archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -204,10 +204,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4315)
 
-  **Call shape:**
+  **Call shape [`MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4315):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_Create(p := input_p; historySize := input_historySize; keepAddBufferBefore := input_keepAddBufferBefore; matchMaxLen := input_matchMaxLen; keepAddBufferAfter := input_keepAddBufferAfter; alloc := input_alloc)
+  archive\lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,10 +218,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4326)
 
-  **Call shape:**
+  **Call shape [`MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4326):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_CreateVTable(p := input_p; vTable := input_vTable)
+  archive\lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -232,10 +232,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L4374)
 
-  **Call shape:**
+  **Call shape [`MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L4374):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Create(p := input_p; historySize := input_historySize; keepAddBufferBefore := input_keepAddBufferBefore; matchMaxLen := input_matchMaxLen; keepAddBufferAfter := input_keepAddBufferAfter; alloc := input_alloc)
+  archive\lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -246,10 +246,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4385)
 
-  **Call shape:**
+  **Call shape [`MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L4385):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_CreateVTable(p := input_p; vTable := input_vTable)
+  archive\lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -260,10 +260,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L4337)
 
-  **Call shape:**
+  **Call shape [`MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L4337):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Free(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\MatchFinder_Free(input_p input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,10 +274,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6057)
 
-  **Call shape:**
+  **Call shape [`MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6057):**
 
   ```lm2
-  archive\lzma_sdk\MidAlloc(size := input_size)
+  archive\lzma_sdk\MidAlloc(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,10 +288,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MidFree`](../../docs/core_catalog/bindings/archive.lm2#L5334)
 
-  **Call shape:**
+  **Call shape [`MidFree`](../../docs/core_catalog/bindings/archive.lm2#L5334):**
 
   ```lm2
-  archive\lzma_sdk\MidFree(address := input_address)
+  archive\lzma_sdk\MidFree(input_address)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,10 +302,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5767)
 
-  **Call shape:**
+  **Call shape [`MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5767):**
 
   ```lm2
-  archive\lzma_sdk\MtProgressThunk_CreateVTable(p := input_p)
+  archive\lzma_sdk\MtProgressThunk_CreateVTable(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -318,10 +318,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   is allowed, as free(NULL) MyAlloc(0) : returns NULL : but malloc(0) is allowed to return NULL or non_NULL MyRealloc(NULL, 0) : returns NULL : but realloc(NULL, 0) is allowed to return NULL or non_NULL MyRealloc() is similar to realloc() for the following cases: MyRealloc(non_NULL, 0) : returns NULL and always calls MyFree(ptr) MyRealloc(NULL, non_ZERO) : returns NULL, if allocation failed MyRealloc(non_NULL, non_ZERO) : returns NULL, if reallocation failed
 
-  **Call shape:**
+  **Call shape [`MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6043):**
 
   ```lm2
-  archive\lzma_sdk\MyAlloc(size := input_size)
+  archive\lzma_sdk\MyAlloc(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -332,10 +332,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MyFree`](../../docs/core_catalog/bindings/archive.lm2#L5339)
 
-  **Call shape:**
+  **Call shape [`MyFree`](../../docs/core_catalog/bindings/archive.lm2#L5339):**
 
   ```lm2
-  archive\lzma_sdk\MyFree(address := input_address)
+  archive\lzma_sdk\MyFree(input_address)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -346,10 +346,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L3708)
 
-  **Call shape:**
+  **Call shape [`MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L3708):**
 
   ```lm2
-  archive\lzma_sdk\MyRealloc(address := input_address; size := input_size)
+  archive\lzma_sdk\MyRealloc(input_address input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -360,10 +360,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L4476)
 
-  **Call shape:**
+  **Call shape [`Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L4476):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Alloc(p := input_p; size := input_size; alloc := input_alloc)
+  archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -374,10 +374,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L4462)
 
-  **Call shape:**
+  **Call shape [`Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L4462):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Free(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -388,10 +388,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L4541)
 
-  **Call shape:**
+  **Call shape [`Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L4541):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Create(p := input_p; initCount := input_initCount; maxCount := input_maxCount)
+  archive\lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -402,10 +402,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L4548)
 
-  **Call shape:**
+  **Call shape [`Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L4548):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_OptCreateInit(p := input_p; initCount := input_initCount; maxCount := input_maxCount)
+  archive\lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -416,10 +416,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L4747)
 
-  **Call shape:**
+  **Call shape [`Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L4747):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create(p := input_p; func := input_func; param := input_param)
+  archive\lzma_sdk\Thread_Create(input_p input_func input_param)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -430,10 +430,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L4763)
 
-  **Call shape:**
+  **Call shape [`Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L4763):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create_With_Affinity(p := input_p; func := input_func; param := input_param; affinity := input_affinity)
+  archive\lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -444,10 +444,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L4779)
 
-  **Call shape:**
+  **Call shape [`Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L4779):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create_With_CpuSet(p := input_p; func := input_func; param := input_param; cpuSet := input_cpuSet)
+  archive\lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -458,10 +458,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L4797)
 
-  **Call shape:**
+  **Call shape [`Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L4797):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Create_With_Group(p := input_p; func := input_func; param := input_param; group := input_group; affinityMask := input_affinityMask)
+  archive\lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,10 +472,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L4896)
 
-  **Call shape:**
+  **Call shape [`Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L4896):**
 
   ```lm2
-  archive\lzma_sdk\Xz_Free(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\Xz_Free(input_p input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -486,10 +486,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L5009)
 
-  **Call shape:**
+  **Call shape [`Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L5009):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_Free(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\Xzs_Free(input_p input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -520,16 +520,24 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L13277):**
+
+  ```lm2
+  archive\zstd\createCCtx()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [zstd.h:303](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L303) · [dictionary_compression.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_compression.c#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_48a996bd5f8619db).
 
 - [`archive\createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11339)
 
-  **Call shape:**
+  **Call shape [`ZSTD_createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11339):**
 
   ```lm2
-  archive\zstd\createCCtx_advanced(customMem := input_customMem)
+  archive\zstd\createCCtx_advanced(input_customMem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -540,7 +548,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\createCStream`](../../docs/core_catalog/bindings/archive.lm2#L13297)
 
-  **Call shape:**
+  **Call shape [`ZSTD_createCStream`](../../docs/core_catalog/bindings/archive.lm2#L13297):**
 
   ```lm2
   archive\zstd\createCStream()
@@ -554,10 +562,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11348)
 
-  **Call shape:**
+  **Call shape [`ZSTD_createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11348):**
 
   ```lm2
-  archive\zstd\createCStream_advanced(customMem := input_customMem)
+  archive\zstd\createCStream_advanced(input_customMem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -588,16 +596,24 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13305):**
+
+  ```lm2
+  archive\zstd\createDCtx()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [zstd.h:326](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L326) · [dictionary_decompression.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_decompression.c#L62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9717a8c1ea09e8b2).
 
 - [`archive\createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11357)
 
-  **Call shape:**
+  **Call shape [`ZSTD_createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11357):**
 
   ```lm2
-  archive\zstd\createDCtx_advanced(customMem := input_customMem)
+  archive\zstd\createDCtx_advanced(input_customMem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -608,7 +624,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\createDStream`](../../docs/core_catalog/bindings/archive.lm2#L13313)
 
-  **Call shape:**
+  **Call shape [`ZSTD_createDStream`](../../docs/core_catalog/bindings/archive.lm2#L13313):**
 
   ```lm2
   archive\zstd\createDStream()
@@ -622,10 +638,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11366)
 
-  **Call shape:**
+  **Call shape [`ZSTD_createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11366):**
 
   ```lm2
-  archive\zstd\createDStream_advanced(customMem := input_customMem)
+  archive\zstd\createDStream_advanced(input_customMem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -636,10 +652,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13539)
 
-  **Call shape:**
+  **Call shape [`ZSTD_createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13539):**
 
   ```lm2
-  archive\zstd\createThreadPool(numThreads := input_numThreads)
+  archive\zstd\createThreadPool(input_numThreads)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -672,6 +688,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L13369):**
+
+  ```lm2
+  archive\zstd\freeCCtx(input_cctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:304](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L304) · [zstd.h:304](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e3f5c3c6e141fcc6).
@@ -680,10 +704,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   accept NULL pointer
 
-  **Call shape:**
+  **Call shape [`ZSTD_freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L13419):**
 
   ```lm2
-  archive\zstd\freeCStream(zcs := input_zcs)
+  archive\zstd\freeCStream(input_zcs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -716,6 +740,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13448):**
+
+  ```lm2
+  archive\zstd\freeDCtx(input_dctx)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:327](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L327) · [zstd.h:327](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9519bc16376e96aa).
@@ -724,10 +756,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   accept NULL pointer
 
-  **Call shape:**
+  **Call shape [`ZSTD_freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L13475):**
 
   ```lm2
-  archive\zstd\freeDStream(zds := input_zds)
+  archive\zstd\freeDStream(input_zds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -740,10 +772,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   accept NULL pointer
 
-  **Call shape:**
+  **Call shape [`ZSTD_freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L13492):**
 
   ```lm2
-  archive\zstd\freeThreadPool(pool := input_pool)
+  archive\zstd\freeThreadPool(input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -754,10 +786,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7426)
 
-  **Call shape:**
+  **Call shape [`miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7426):**
 
   ```lm2
-  archive\miniz\miniz_def_alloc_func(opaque := input_opaque; items := input_items; size := input_size)
+  archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -768,10 +800,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L8370)
 
-  **Call shape:**
+  **Call shape [`miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L8370):**
 
   ```lm2
-  archive\miniz\miniz_def_free_func(opaque := input_opaque; address := input_address)
+  archive\miniz\miniz_def_free_func(input_opaque input_address)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -782,10 +814,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7383)
 
-  **Call shape:**
+  **Call shape [`miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L7383):**
 
   ```lm2
-  archive\miniz\miniz_def_realloc_func(opaque := input_opaque; address := input_address; items := input_items; size := input_size)
+  archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -798,10 +830,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   mz_free() internally uses the MZ_FREE() macro (which by default calls free() unless you've modified the MZ_MALLOC macro) to release a block allocated from the heap.
 
-  **Call shape:**
+  **Call shape [`mz_free`](../../docs/core_catalog/bindings/archive.lm2#L8380):**
 
   ```lm2
-  archive\miniz\mz_free(p := input_p)
+  archive\miniz\mz_free(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,10 +844,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6062)
 
-  **Call shape:**
+  **Call shape [`z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L6062):**
 
   ```lm2
-  archive\lzma_sdk\z7_AlignedAlloc(size := input_size)
+  archive\lzma_sdk\z7_AlignedAlloc(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -826,10 +858,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L5353)
 
-  **Call shape:**
+  **Call shape [`z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L5353):**
 
   ```lm2
-  archive\lzma_sdk\z7_AlignedFree(p := input_p)
+  archive\lzma_sdk\z7_AlignedFree(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -847,10 +879,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L5445)
 
-  **Call shape:**
+  **Call shape [`CriticalSection_Delete`](../../docs/core_catalog/bindings/archive.lm2#L5445):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Delete(cs := input_cs)
+  archive\lzma_sdk\CriticalSection_Delete(input_cs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,10 +893,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L5450)
 
-  **Call shape:**
+  **Call shape [`CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L5450):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Enter(cs := input_cs)
+  archive\lzma_sdk\CriticalSection_Enter(input_cs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,10 +907,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L5464)
 
-  **Call shape:**
+  **Call shape [`CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L5464):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Init(p := input_p)
+  archive\lzma_sdk\CriticalSection_Init(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -889,10 +921,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L5455)
 
-  **Call shape:**
+  **Call shape [`CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L5455):**
 
   ```lm2
-  archive\lzma_sdk\CriticalSection_Leave(cs := input_cs)
+  archive\lzma_sdk\CriticalSection_Leave(input_cs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -903,10 +935,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L5489)
 
-  **Call shape:**
+  **Call shape [`Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L5489):**
 
   ```lm2
-  archive\lzma_sdk\Event_Close(p := input_p)
+  archive\lzma_sdk\Event_Close(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -917,10 +949,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5494)
 
-  **Call shape:**
+  **Call shape [`Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L5494):**
 
   ```lm2
-  archive\lzma_sdk\Event_Reset(p := input_p)
+  archive\lzma_sdk\Event_Reset(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -931,10 +963,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L5499)
 
-  **Call shape:**
+  **Call shape [`Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L5499):**
 
   ```lm2
-  archive\lzma_sdk\Event_Set(p := input_p)
+  archive\lzma_sdk\Event_Set(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -945,10 +977,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5504)
 
-  **Call shape:**
+  **Call shape [`Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5504):**
 
   ```lm2
-  archive\lzma_sdk\Event_Wait(p := input_p)
+  archive\lzma_sdk\Event_Wait(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -959,10 +991,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L2821)
 
-  **Call shape:**
+  **Call shape [`Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L2821):**
 
   ```lm2
-  archive\lzma_sdk\Handle_WaitObject(h := input_h)
+  archive\lzma_sdk\Handle_WaitObject(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,10 +1005,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L2899)
 
-  **Call shape:**
+  **Call shape [`InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L2899):**
 
   ```lm2
-  archive\lzma_sdk\InterlockedDecrement(addend := input_addend)
+  archive\lzma_sdk\InterlockedDecrement(input_addend)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -987,10 +1019,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L2904)
 
-  **Call shape:**
+  **Call shape [`InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L2904):**
 
   ```lm2
-  archive\lzma_sdk\InterlockedIncrement(addend := input_addend)
+  archive\lzma_sdk\InterlockedIncrement(input_addend)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1001,10 +1033,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L5678)
 
-  **Call shape:**
+  **Call shape [`MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L5678):**
 
   ```lm2
-  archive\lzma_sdk\MtCoder_Code(p := input_p)
+  archive\lzma_sdk\MtCoder_Code(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1015,10 +1047,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5686)
 
-  **Call shape:**
+  **Call shape [`MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5686):**
 
   ```lm2
-  archive\lzma_sdk\MtCoder_Construct(p := input_p)
+  archive\lzma_sdk\MtCoder_Construct(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1029,10 +1061,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5691)
 
-  **Call shape:**
+  **Call shape [`MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5691):**
 
   ```lm2
-  archive\lzma_sdk\MtCoder_Destruct(p := input_p)
+  archive\lzma_sdk\MtCoder_Destruct(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1043,10 +1075,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L5753)
 
-  **Call shape:**
+  **Call shape [`MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L5753):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_GetError(p := input_p)
+  archive\lzma_sdk\MtProgress_GetError(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1057,10 +1089,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L4426)
 
-  **Call shape:**
+  **Call shape [`MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L4426):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_Init(p := input_p; progress := input_progress)
+  archive\lzma_sdk\MtProgress_Init(input_p input_progress)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1071,10 +1103,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L4451)
 
-  **Call shape:**
+  **Call shape [`MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L4451):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_ProgressAdd(p := input_p; inSize := input_inSize; outSize := input_outSize)
+  archive\lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1085,10 +1117,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L5758)
 
-  **Call shape:**
+  **Call shape [`MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L5758):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_Progress_ST(p := input_p)
+  archive\lzma_sdk\MtProgress_Progress_ST(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1099,10 +1131,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L4437)
 
-  **Call shape:**
+  **Call shape [`MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L4437):**
 
   ```lm2
-  archive\lzma_sdk\MtProgress_SetError(p := input_p; res := input_res)
+  archive\lzma_sdk\MtProgress_SetError(input_p input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1113,10 +1145,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L5863)
 
-  **Call shape:**
+  **Call shape [`Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L5863):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Close(p := input_p)
+  archive\lzma_sdk\Semaphore_Close(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1127,10 +1159,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L5868)
 
-  **Call shape:**
+  **Call shape [`Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L5868):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Release1(p := input_p)
+  archive\lzma_sdk\Semaphore_Release1(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1141,10 +1173,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L4527)
 
-  **Call shape:**
+  **Call shape [`Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L4527):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_ReleaseN(p := input_p; num := input_num)
+  archive\lzma_sdk\Semaphore_ReleaseN(input_p input_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1155,10 +1187,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5873)
 
-  **Call shape:**
+  **Call shape [`Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L5873):**
 
   ```lm2
-  archive\lzma_sdk\Semaphore_Wait(p := input_p)
+  archive\lzma_sdk\Semaphore_Wait(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1169,10 +1201,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L5943)
 
-  **Call shape:**
+  **Call shape [`ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L5943):**
 
   ```lm2
-  archive\lzma_sdk\ThreadNextGroup_GetNext(p := input_p)
+  archive\lzma_sdk\ThreadNextGroup_GetNext(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1183,10 +1215,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L4733)
 
-  **Call shape:**
+  **Call shape [`ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L4733):**
 
   ```lm2
-  archive\lzma_sdk\ThreadNextGroup_Init(p := input_p; numGroups := input_numGroups; startGroup := input_startGroup)
+  archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1197,10 +1229,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L5928)
 
-  **Call shape:**
+  **Call shape [`Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L5928):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Close(p := input_p)
+  archive\lzma_sdk\Thread_Close(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1211,10 +1243,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L5933)
 
-  **Call shape:**
+  **Call shape [`Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L5933):**
 
   ```lm2
-  archive\lzma_sdk\Thread_Wait_Close(p := input_p)
+  archive\lzma_sdk\Thread_Wait_Close(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1225,10 +1257,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L12762)
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L12762):**
 
   ```lm2
-  archive\zstd\CCtx_refThreadPool(cctx := input_cctx; pool := input_pool)
+  archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1246,7 +1278,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L5166)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_AES`](../../docs/core_catalog/bindings/archive.lm2#L5166):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AES()
@@ -1262,7 +1294,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   #define MY_PF_SSSE3_INSTRUCTIONS_AVAILABLE 36 #define MY_PF_SSE4_1_INSTRUCTIONS_AVAILABLE 37 #define MY_PF_SSE4_2_INSTRUCTIONS_AVAILABLE 38 #define MY_PF_AVX_INSTRUCTIONS_AVAILABLE 39 #define MY_PF_AVX2_INSTRUCTIONS_AVAILABLE 40 #define MY_PF_AVX512F_INSTRUCTIONS_AVAILABLE 41
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L5174):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AVX()
@@ -1276,7 +1308,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5179)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5179):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AVX2()
@@ -1290,7 +1322,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L5184)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L5184):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
@@ -1304,7 +1336,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L5189)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L5189):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_CMOV()
@@ -1318,7 +1350,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L5199)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L5199):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_CRYPTO()
@@ -1332,7 +1364,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L5204)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L5204):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_NEON()
@@ -1346,7 +1378,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L5209)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L5209):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_PageGB()
@@ -1360,7 +1392,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L5235)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L5235):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSE()
@@ -1374,7 +1406,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L5240)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L5240):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSE2()
@@ -1388,7 +1420,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L5245)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L5245):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSE41()
@@ -1402,7 +1434,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L5250)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L5250):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_SSSE3()
@@ -1416,7 +1448,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5255)
 
-  **Call shape:**
+  **Call shape [`CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L5255):**
 
   ```lm2
   archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
@@ -1430,10 +1462,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3829)
 
-  **Call shape:**
+  **Call shape [`z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3829):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConvSt_X86_Dec(data := input_data; size := input_size; pc := input_pc; state := input_state)
+  archive\lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1444,10 +1476,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3722)
 
-  **Call shape:**
+  **Call shape [`z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3722):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARM64_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1458,10 +1490,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3736)
 
-  **Call shape:**
+  **Call shape [`z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3736):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARMT_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1472,10 +1504,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3750)
 
-  **Call shape:**
+  **Call shape [`z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3750):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_ARM_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1486,10 +1518,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3764)
 
-  **Call shape:**
+  **Call shape [`z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3764):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_IA64_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1500,10 +1532,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3778)
 
-  **Call shape:**
+  **Call shape [`z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3778):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_PPC_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1514,10 +1546,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3792)
 
-  **Call shape:**
+  **Call shape [`z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3792):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_RISCV_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1528,10 +1560,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3806)
 
-  **Call shape:**
+  **Call shape [`z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L3806):**
 
   ```lm2
-  archive\lzma_sdk\z7_BranchConv_SPARC_Dec(data := input_data; size := input_size; pc := input_pc)
+  archive\lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1542,10 +1574,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L3457)
 
-  **Call shape:**
+  **Call shape [`z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L3457):**
 
   ```lm2
-  archive\lzma_sdk\z7_LargePage_Set(flags := input_flags; pageSize := input_pageSize; threshold := input_threshold)
+  archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1558,10 +1590,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   SwapBytes.h -- Byte Swap conversion filter 2023-04-02 : Igor Pavlov : Public domain
 
-  **Call shape:**
+  **Call shape [`z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L5038):**
 
   ```lm2
-  archive\lzma_sdk\z7_SwapBytes2(data := input_data; numItems := input_numItems)
+  archive\lzma_sdk\z7_SwapBytes2(input_data input_numItems)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1572,10 +1604,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L5145)
 
-  **Call shape:**
+  **Call shape [`z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L5145):**
 
   ```lm2
-  archive\lzma_sdk\z7_SwapBytes4(data := input_data; numItems := input_numItems)
+  archive\lzma_sdk\z7_SwapBytes4(input_data input_numItems)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1586,7 +1618,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5320)
 
-  **Call shape:**
+  **Call shape [`z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5320):**
 
   ```lm2
   archive\lzma_sdk\z7_SwapBytesPrepare()
@@ -1602,10 +1634,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   MY_HWCAP_CHECK_FUNC (SHA3)
 
-  **Call shape:**
+  **Call shape [`z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L3610):**
 
   ```lm2
-  archive\lzma_sdk\z7_sysctlbyname_Get(name := input_name; buf := input_buf; bufSize := input_bufSize)
+  archive\lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1616,10 +1648,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L3622)
 
-  **Call shape:**
+  **Call shape [`z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L3622):**
 
   ```lm2
-  archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(name := input_name; val := input_val)
+  archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1630,10 +1662,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L3484)
 
-  **Call shape:**
+  **Call shape [`z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L3484):**
 
   ```lm2
-  archive\lzma_sdk\z7_x86_cpuid(a := input_a; function := input_function)
+  archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1644,7 +1676,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L5287)
 
-  **Call shape:**
+  **Call shape [`z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L5287):**
 
   ```lm2
   archive\lzma_sdk\z7_x86_cpuid_GetMaxFunc()
@@ -1667,10 +1699,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   ivAes - 16-byte aligned pointer to iv+keyMode+roundKeys sequence: UInt32[AES_NUM_IVMRK_WORDS]
 
-  **Call shape:**
+  **Call shape [`AesCbc_Init`](../../docs/core_catalog/bindings/archive.lm2#L5050):**
 
   ```lm2
-  archive\lzma_sdk\AesCbc_Init(ivAes := input_ivAes; iv := input_iv)
+  archive\lzma_sdk\AesCbc_Init(input_ivAes input_iv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1681,10 +1713,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L5120)
 
-  **Call shape:**
+  **Call shape [`AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L5120):**
 
   ```lm2
-  archive\lzma_sdk\AesCtr_Code(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
+  archive\lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1695,10 +1727,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L5127)
 
-  **Call shape:**
+  **Call shape [`AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L5127):**
 
   ```lm2
-  archive\lzma_sdk\AesCtr_Code_HW(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
+  archive\lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1709,10 +1741,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5134)
 
-  **Call shape:**
+  **Call shape [`AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5134):**
 
   ```lm2
-  archive\lzma_sdk\AesCtr_Code_HW_256(ivAes := input_ivAes; data := input_data; numBlocks := input_numBlocks)
+  archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1725,7 +1757,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Call AesGenTables one time before other AES functions
 
-  **Call shape:**
+  **Call shape [`AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L5264):**
 
   ```lm2
   archive\lzma_sdk\AesGenTables()
@@ -1739,10 +1771,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5064)
 
-  **Call shape:**
+  **Call shape [`Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L5064):**
 
   ```lm2
-  archive\lzma_sdk\Aes_SetKey_Dec(aes := input_aes; key := input_key; keySize := input_keySize)
+  archive\lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1763,7 +1795,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Same as LZ4_compress_fast(), using an externally allocated memory space for its state. Use LZ4_sizeofState() to know how much memory must be allocated, and allocate it on 8-bytes boundaries (using `malloc()` typically). Then, provide this buffer as `void* state` to compression function.
 
-  **Call shape:**
+  **Call shape [`LZ4_sizeofState`](../../docs/core_catalog/bindings/archive.lm2#L2320):**
 
   ```lm2
   archive\lz4\sizeofState()
@@ -1779,7 +1811,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Same as LZ4_compress_HC(), but using an externally allocated memory segment for `state`. `state` size is provided by LZ4_sizeofStateHC(). Memory segment must be aligned on 8-bytes boundaries (which a normal malloc() should do properly).
 
-  **Call shape:**
+  **Call shape [`LZ4_sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2328):**
 
   ```lm2
   archive\lz4\sizeofStateHC()
@@ -1795,7 +1827,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   < library version number; useful to check dll version; requires v1.3.0+
 
-  **Call shape:**
+  **Call shape [`LZ4_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2334):**
 
   ```lm2
   archive\lz4\versionNumber()
@@ -1811,7 +1843,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   < library version string; useful to check dll version; requires v1.7.5+
 
-  **Call shape:**
+  **Call shape [`LZ4_versionString`](../../docs/core_catalog/bindings/archive.lm2#L2303):**
 
   ```lm2
   archive\lz4\versionString()
@@ -1825,10 +1857,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L2811)
 
-  **Call shape:**
+  **Call shape [`XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L2811):**
 
   ```lm2
-  archive\lzma_sdk\XzFlags_GetCheckSize(f := input_f)
+  archive\lzma_sdk\XzFlags_GetCheckSize(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1852,10 +1884,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   or invoking immediately ZSTD_compressStream2(,,,ZSTD_e_end),
   this value is automatically overridden by srcSize instead.
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L12469):**
 
   ```lm2
-  archive\zstd\CCtx_setPledgedSrcSize(cctx := input_cctx; pledgedSrcSize := input_pledgedSrcSize)
+  archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1888,6 +1920,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L13325):**
+
+  ```lm2
+  archive\zstd\CStreamInSize()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [zstd.h:859](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L859) · [zstd.h:872](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L872)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4ae0e367a636eb2e).
@@ -1915,6 +1955,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
+
+  **Call shape [`ZSTD_CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L13331):**
+
+  ```lm2
+  archive\zstd\CStreamOutSize()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
   Source: [zstd.h:873](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L873) · [zstd.h:873](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L873)
 
@@ -1944,6 +1992,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L13337):**
+
+  ```lm2
+  archive\zstd\DStreamInSize()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [zstd.h:983](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L983) · [zstd.h:983](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L983)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4d8d9157edf28331).
@@ -1972,6 +2028,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L13344):**
+
+  ```lm2
+  archive\zstd\DStreamOutSize()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [zstd.h:984](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L984) · [zstd.h:984](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L984)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c144a9956e42118b).
@@ -1980,10 +2044,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   ZSTD_estimate*() : These functions make it possible to estimate memory usage of a future {D,C}Ctx, before its creation. This is useful in combination with ZSTD_initStatic(), which makes it possible to employ a static buffer for ZSTD_CCtx* state.
 
-  **Call shape:**
+  **Call shape [`ZSTD_estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L11519):**
 
   ```lm2
-  archive\zstd\estimateCCtxSize(maxCompressionLevel := input_maxCompressionLevel)
+  archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1996,10 +2060,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   ZSTD_estimateCStreamSize() will provide a memory budget large enough for streaming compression using any compression level up to the max specified one. It will also consider src size to be arbitrarily "large", which is a worst case scenario. If srcSize is known to always be small, ZSTD_estimateCStreamSize_usingCParams() can provide a tighter estimation. ZSTD_estimateCStreamSize_usingCParams() can be used in tandem with ZSTD_getCParams() to create cParams from compressionLevel. ZSTD_estimateCStreamSize_usingCCtxParams() can be used in tandem with ZSTD_CCtxParams_setParameter(). Only single-threaded compression is supported. This function will return an error code if ZSTD_c_nbWorkers is >= 1. Note : CStream size estimation is only correct for single-threaded compression. ZSTD_estimateCStreamSize_usingCCtxParams() will return an error code if ZSTD_c_nbWorkers is >= 1. Note 2 : ZSTD_estimateCStreamSize* functions are not compatible with the Block-Level Sequence Producer API at this time. Size estimates assume that no external sequence producer is registered.
 
-  **Call shape:**
+  **Call shape [`ZSTD_estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L11528):**
 
   ```lm2
-  archive\zstd\estimateCStreamSize(maxCompressionLevel := input_maxCompressionLevel)
+  archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2010,7 +2074,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13349)
 
-  **Call shape:**
+  **Call shape [`ZSTD_estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13349):**
 
   ```lm2
   archive\zstd\estimateDCtxSize()
@@ -2024,10 +2088,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13530)
 
-  **Call shape:**
+  **Call shape [`ZSTD_estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13530):**
 
   ```lm2
-  archive\zstd\estimateDStreamSize(maxWindowSize := input_maxWindowSize)
+  archive\zstd\estimateDStreamSize(input_maxWindowSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2040,10 +2104,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   convert a result into an error code, which can be compared to error enum list
 
-  **Call shape:**
+  **Call shape [`ZSTD_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L13521):**
 
   ```lm2
-  archive\zstd\getErrorCode(functionResult := input_functionResult)
+  archive\zstd\getErrorCode(input_functionResult)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2056,10 +2120,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   < provides readable string from a function result
 
-  **Call shape:**
+  **Call shape [`ZSTD_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L13549):**
 
   ```lm2
-  archive\zstd\getErrorName(result := input_result)
+  archive\zstd\getErrorName(input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2072,10 +2136,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   < Same as ZSTD_getErrorName, but using a `ZSTD_ErrorCode` enum argument
 
-  **Call shape:**
+  **Call shape [`ZSTD_getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L11289):**
 
   ```lm2
-  archive\zstd\getErrorString(code := input_code)
+  archive\zstd\getErrorString(input_code)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2086,7 +2150,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\initCStream_srcSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e78c155bac5860e5)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_initCStream_srcSize`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:2714](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2714)
 
@@ -2118,6 +2182,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
+  **Call shape [`ZSTD_isError`](../../docs/core_catalog/bindings/archive.lm2#L13560):**
+
+  ```lm2
+  archive\zstd\isError(input_result)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [zstd.h:276](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L276) · [zstd.h:281](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L281)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9dd75f33780541a0).
@@ -2126,10 +2198,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   ZSTD_sizeof_*() : Requires v1.4.0+ These functions give the _current_ memory usage of selected object. Note that object memory usage can evolve (increase or decrease) over time.
 
-  **Call shape:**
+  **Call shape [`ZSTD_sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L11404):**
 
   ```lm2
-  archive\zstd\sizeof_CCtx(cctx := input_cctx)
+  archive\zstd\sizeof_CCtx(input_cctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2140,10 +2212,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L11451)
 
-  **Call shape:**
+  **Call shape [`ZSTD_sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L11451):**
 
   ```lm2
-  archive\zstd\sizeof_CStream(zcs := input_zcs)
+  archive\zstd\sizeof_CStream(input_zcs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2154,10 +2226,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L11461)
 
-  **Call shape:**
+  **Call shape [`ZSTD_sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L11461):**
 
   ```lm2
-  archive\zstd\sizeof_DCtx(dctx := input_dctx)
+  archive\zstd\sizeof_DCtx(input_dctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2168,10 +2240,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L11493)
 
-  **Call shape:**
+  **Call shape [`ZSTD_sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L11493):**
 
   ```lm2
-  archive\zstd\sizeof_DStream(zds := input_zds)
+  archive\zstd\sizeof_DStream(input_zds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2192,6 +2264,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Source-grounded example from the component help. Expected result: 10600. Execution: NOT_RUN.
 
+  **Call shape [`ZSTD_versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L13358):**
+
+  ```lm2
+  archive\zstd\versionNumber()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [zstd.h:117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L117) · [zstd.h:119](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4ff949c990ba23b6).
@@ -2200,7 +2280,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Return runtime library version, like "1.4.5". Requires v1.3.0+.
 
-  **Call shape:**
+  **Call shape [`ZSTD_versionString`](../../docs/core_catalog/bindings/archive.lm2#L13239):**
 
   ```lm2
   archive\zstd\versionString()
@@ -2214,10 +2294,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\zError`](../../docs/core_catalog/bindings/archive.lm2#L6872)
 
-  **Call shape:**
+  **Call shape [`zError`](../../docs/core_catalog/bindings/archive.lm2#L6872):**
 
   ```lm2
-  archive\miniz\zError(err := input_err)
+  archive\miniz\zError(input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2230,10 +2310,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Returns a string description of the specified error code, or NULL if the error code is invalid.
 
-  **Call shape:**
+  **Call shape [`mz_error`](../../docs/core_catalog/bindings/archive.lm2#L6867):**
 
   ```lm2
-  archive\miniz\mz_error(err := input_err)
+  archive\miniz\mz_error(input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2246,7 +2326,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   Returns the version string of miniz.c.
 
-  **Call shape:**
+  **Call shape [`mz_version`](../../docs/core_catalog/bindings/archive.lm2#L8341):**
 
   ```lm2
   archive\miniz\mz_version()
@@ -2262,7 +2342,7 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   basic functions
 
-  **Call shape:**
+  **Call shape [`zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L11096):**
 
   ```lm2
   archive\zlib\zlibVersion()
@@ -2278,10 +2358,10 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   undocumented functions (not part of the zlib API)
 
-  **Call shape:**
+  **Call shape [`zError`](../../docs/core_catalog/bindings/archive.lm2#L10192):**
 
   ```lm2
-  archive\zlib\zError(arg1 := input_arg1)
+  archive\zlib\zError(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2328,10 +2408,10 @@ Test execution status: `NOT_RUN`.
 
   Delta.h -- Delta converter 2023-03-03 : Igor Pavlov : Public domain
 
-  **Call shape:**
+  **Call shape [`Delta_Init`](../../docs/core_catalog/bindings/archive.lm2#L5364):**
 
   ```lm2
-  archive\lzma_sdk\Delta_Init(state := input_state)
+  archive\lzma_sdk\Delta_Init(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2342,10 +2422,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L3417)
 
-  **Call shape:**
+  **Call shape [`GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L3417):**
 
   ```lm2
-  archive\lzma_sdk\GetMatchesSpec1(lenLimit := input_lenLimit; curMatch := input_curMatch; pos := input_pos; buffer := input_buffer; son := input_son; _cyclicBufferPos := input__cyclicBufferPos; _cyclicBufferSize := input__cyclicBufferSize; _cutValue := input__cutValue; distances := input_distances; maxLen := input_maxLen)
+  archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2358,10 +2438,10 @@ Test execution status: `NOT_RUN`.
 
   #pragma message(" ==== _GNU_SOURCE set") we need _GNU_SOURCE for cpu_set_t, if we compile for MUSL
 
-  **Call shape:**
+  **Call shape [`HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L6029):**
 
   ```lm2
-  archive\lzma_sdk\HandlePtr_Close(h := input_h)
+  archive\lzma_sdk\HandlePtr_Close(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2374,10 +2454,10 @@ Test execution status: `NOT_RUN`.
 
   Sort.h -- Sort functions : Igor Pavlov : Public domain
 
-  **Call shape:**
+  **Call shape [`HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L5157):**
 
   ```lm2
-  archive\lzma_sdk\HeapSort(p := input_p; size := input_size)
+  archive\lzma_sdk\HeapSort(input_p input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2390,10 +2470,10 @@ Test execution status: `NOT_RUN`.
 
   v1.9.0+ An LZ4_stream_t structure must be initialized at least once. This is automatically done when invoking LZ4_createStream(), but it's not when the structure is simply declared on stack (for example).
 
-  **Call shape:**
+  **Call shape [`LZ4_initStream`](../../docs/core_catalog/bindings/archive.lm2#L1421):**
 
   ```lm2
-  archive\lz4\initStream(stateBuffer := input_stateBuffer; size := input_size)
+  archive\lz4\initStream(input_stateBuffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2406,10 +2486,10 @@ Test execution status: `NOT_RUN`.
 
   v1.9.0+ Required before first use of a statically allocated LZ4_streamHC_t. Before v1.9.0 : use LZ4_resetStreamHC() instead
 
-  **Call shape:**
+  **Call shape [`LZ4_initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L1408):**
 
   ```lm2
-  archive\lz4\initStreamHC(buffer := input_buffer; size := input_size)
+  archive\lz4\initStreamHC(input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2422,7 +2502,7 @@ Test execution status: `NOT_RUN`.
 
   deprecated (v1.11.0) LZ4_resetStream(s) is replaced by LZ4_initStream(s, sizeof(*s)) : same behavior, @s may contain garbage. To start a new stream on an already initialized state, LZ4_resetStream_fast(s) is faster.
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `LZ4_resetStream`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [lz4.c:1692](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1692) · [lz4.h:859](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L859)
 
@@ -2432,7 +2512,7 @@ Test execution status: `NOT_RUN`.
 
   deprecated (v1.11.0) LZ4_resetStreamHC(s, level) is replaced by : LZ4_initStreamHC(s, sizeof(*s)); LZ4_resetStreamHC_fast(s, level); Same behavior : @s may contain garbage, and is initialized as a state of sizeof(LZ4_streamHC_t) bytes. To start a new stream on an already initialized state, LZ4_resetStreamHC_fast(s, level) alone is faster.
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `LZ4_resetStreamHC`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [lz4hc.c:1697](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1697) · [lz4hc.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L297)
 
@@ -2442,10 +2522,10 @@ Test execution status: `NOT_RUN`.
 
   These functions compress data in successive blocks of any size, using previous blocks as dictionary, to improve compression ratio. One key assumption is that previous blocks (up to 64 KB) remain read-accessible while compressing next blocks. There is an exception for ring buffers, which can be smaller than 64 KB. Ring-buffer scenario is automatically detected and handled within LZ4_compress_HC_continue().
 
-  **Call shape:**
+  **Call shape [`LZ4_resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L1925):**
 
   ```lm2
-  archive\lz4\resetStreamHC_fast(streamHCPtr := input_streamHCPtr; compressionLevel := input_compressionLevel)
+  archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2458,10 +2538,10 @@ Test execution status: `NOT_RUN`.
 
   v1.9.0+ Use this to prepare an LZ4_stream_t for a new chain of dependent blocks (e.g., LZ4_compress_fast_continue()).
 
-  **Call shape:**
+  **Call shape [`LZ4_resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2495):**
 
   ```lm2
-  archive\lz4\resetStream_fast(streamPtr := input_streamPtr)
+  archive\lz4\resetStream_fast(input_streamPtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2472,7 +2552,7 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L5303)
 
-  **Call shape:**
+  **Call shape [`LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L5303):**
 
   ```lm2
   archive\lzma_sdk\LoadSecurityDlls()
@@ -2486,7 +2566,7 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5308)
 
-  **Call shape:**
+  **Call shape [`LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L5308):**
 
   ```lm2
   archive\lzma_sdk\LzFindPrepare()
@@ -2502,10 +2582,10 @@ Test execution status: `NOT_RUN`.
 
   only for Mt part
 
-  **Call shape:**
+  **Call shape [`MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5663):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_Construct(p := input_p)
+  archive\lzma_sdk\MatchFinderMt_Construct(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2516,10 +2596,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L4295)
 
-  **Call shape:**
+  **Call shape [`MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L4295):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_Destruct(p := input_p; alloc := input_alloc)
+  archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2532,10 +2612,10 @@ Test execution status: `NOT_RUN`.
 
   call MatchFinderMt_InitMt() before IMatchFinder::Init()
 
-  **Call shape:**
+  **Call shape [`MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L5654):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_InitMt(p := input_p)
+  archive\lzma_sdk\MatchFinderMt_InitMt(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2546,10 +2626,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L5668)
 
-  **Call shape:**
+  **Call shape [`MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L5668):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinderMt_ReleaseStream(p := input_p)
+  archive\lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2560,10 +2640,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5617)
 
-  **Call shape:**
+  **Call shape [`MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5617):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Construct(p := input_p)
+  archive\lzma_sdk\MatchFinder_Construct(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2576,10 +2656,10 @@ Test execution status: `NOT_RUN`.
 
   void MatchFinder_Init(CMatchFinder *p);
 
-  **Call shape:**
+  **Call shape [`MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L5348):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init(p := input_p)
+  archive\lzma_sdk\MatchFinder_Init(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2590,10 +2670,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L5622)
 
-  **Call shape:**
+  **Call shape [`MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L5622):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init_4(p := input_p)
+  archive\lzma_sdk\MatchFinder_Init_4(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2606,10 +2686,10 @@ Test execution status: `NOT_RUN`.
 
   #define Inline_MatchFinder_IsFinishedOK(p) \ ((p)->streamEndWasReached \ && (p)->streamPos == (p)->pos \ && (!(p)->directInput || (p)->directInputRem == 0))
 
-  **Call shape:**
+  **Call shape [`MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L5609):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_NeedMove(p := input_p)
+  archive\lzma_sdk\MatchFinder_NeedMove(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2620,10 +2700,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L3444)
 
-  **Call shape:**
+  **Call shape [`MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L3444):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Normalize3(subValue := input_subValue; items := input_items; numItems := input_numItems)
+  archive\lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2634,10 +2714,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L5643)
 
-  **Call shape:**
+  **Call shape [`MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L5643):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_ReadIfRequired(p := input_p)
+  archive\lzma_sdk\MatchFinder_ReadIfRequired(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2650,7 +2730,7 @@ Test execution status: `NOT_RUN`.
 
   DllSecur.h -- DLL loading for security 2023-03-03 : Igor Pavlov : Public domain
 
-  **Call shape:**
+  **Call shape [`My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L5270):**
 
   ```lm2
   archive\lzma_sdk\My_SetDefaultDllDirectories()
@@ -2664,10 +2744,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5791)
 
-  **Call shape:**
+  **Call shape [`Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5791):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Construct(p := input_p)
+  archive\lzma_sdk\Ppmd7_Construct(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2678,10 +2758,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L4501)
 
-  **Call shape:**
+  **Call shape [`Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L4501):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Init(p := input_p; maxOrder := input_maxOrder)
+  archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2692,10 +2772,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L4515)
 
-  **Call shape:**
+  **Call shape [`Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L4515):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_MakeEscFreq(p := input_p; numMasked := input_numMasked; scale := input_scale)
+  archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2706,10 +2786,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L5796)
 
-  **Call shape:**
+  **Call shape [`Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L5796):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Update1(p := input_p)
+  archive\lzma_sdk\Ppmd7_Update1(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2720,10 +2800,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L5801)
 
-  **Call shape:**
+  **Call shape [`Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L5801):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Update1_0(p := input_p)
+  archive\lzma_sdk\Ppmd7_Update1_0(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2736,10 +2816,10 @@ Test execution status: `NOT_RUN`.
 
   void Ppmd7_UpdateBin(CPpmd7 *p) { unsigned freq = p->FoundState->Freq; p->FoundState->Freq = (Byte)(freq + (freq < 128)); p->PrevSuccess = 1; p->RunLength++; Ppmd7_NextContext(p); }
 
-  **Call shape:**
+  **Call shape [`Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L5808):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7_Update2(p := input_p)
+  archive\lzma_sdk\Ppmd7_Update2(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2750,10 +2830,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L4850)
 
-  **Call shape:**
+  **Call shape [`XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L4850):**
 
   ```lm2
-  archive\lzma_sdk\XzCheck_Final(p := input_p; digest := input_digest)
+  archive\lzma_sdk\XzCheck_Final(input_p input_digest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2764,10 +2844,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L4861)
 
-  **Call shape:**
+  **Call shape [`XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L4861):**
 
   ```lm2
-  archive\lzma_sdk\XzCheck_Init(p := input_p; mode := input_mode)
+  archive\lzma_sdk\XzCheck_Init(input_p input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2778,10 +2858,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L4838)
 
-  **Call shape:**
+  **Call shape [`XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L4838):**
 
   ```lm2
-  archive\lzma_sdk\XzCheck_Update(p := input_p; data := input_data; size := input_size)
+  archive\lzma_sdk\XzCheck_Update(input_p input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2792,10 +2872,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L5979)
 
-  **Call shape:**
+  **Call shape [`XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L5979):**
 
   ```lm2
-  archive\lzma_sdk\XzStatInfo_Clear(p := input_p)
+  archive\lzma_sdk\XzStatInfo_Clear(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2806,10 +2886,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5988)
 
-  **Call shape:**
+  **Call shape [`Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5988):**
 
   ```lm2
-  archive\lzma_sdk\Xz_Construct(p := input_p)
+  archive\lzma_sdk\Xz_Construct(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2820,10 +2900,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L4885)
 
-  **Call shape:**
+  **Call shape [`Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L4885):**
 
   ```lm2
-  archive\lzma_sdk\Xz_ParseHeader(p := input_p; buf := input_buf)
+  archive\lzma_sdk\Xz_ParseHeader(input_p input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2834,10 +2914,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4873)
 
-  **Call shape:**
+  **Call shape [`Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4873):**
 
   ```lm2
-  archive\lzma_sdk\Xz_ReadHeader(p := input_p; inStream := input_inStream)
+  archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2850,10 +2930,10 @@ Test execution status: `NOT_RUN`.
 
   Xz.h - Xz interface Igor Pavlov : Public domain
 
-  **Call shape:**
+  **Call shape [`Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3515):**
 
   ```lm2
-  archive\lzma_sdk\Xz_ReadVarInt(p := input_p; maxSize := input_maxSize; value := input_value)
+  archive\lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2864,10 +2944,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L5025)
 
-  **Call shape:**
+  **Call shape [`Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L5025):**
 
   ```lm2
-  archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(p := input_p; id := input_id; func := input_func; alloc := input_alloc)
+  archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2878,10 +2958,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3849)
 
-  **Call shape:**
+  **Call shape [`Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L3849):**
 
   ```lm2
-  archive\lzma_sdk\Xz_WriteVarInt(buf := input_buf; v := input_v)
+  archive\lzma_sdk\Xz_WriteVarInt(input_buf input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2892,10 +2972,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6018)
 
-  **Call shape:**
+  **Call shape [`Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6018):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_Construct(p := input_p)
+  archive\lzma_sdk\Xzs_Construct(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2908,10 +2988,10 @@ Test execution status: `NOT_RUN`.
 
   Xzs_ReadBackward() must be called for empty CXzs object. Xzs_ReadBackward() can return non empty object with (p->num != 0) even in case of error.
 
-  **Call shape:**
+  **Call shape [`Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L4998):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_ReadBackward(p := input_p; inStream := input_inStream; startOffset := input_startOffset; progress := input_progress; alloc := input_alloc)
+  archive\lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2924,10 +3004,10 @@ Test execution status: `NOT_RUN`.
 
   There are 2 different things that can be reset, independently or jointly : - The session : will stop compressing current frame, and make CCtx ready to start a new one. Useful after an error, or to interrupt any ongoing compression. Any internal data not yet flushed is cancelled. With nbWorkers >= 1, it waits for the jobs already started to complete. Compression parameters and dictionary remain unchanged. They will be used to compress next frame. Resetting session never fails. - The parameters : changes all parameters back to "default". This also removes any reference to any dictionary or external sequence producer. Parameters can only be changed between 2 sessions (i.e. no compression is currently ongoing) otherwise the reset fails, and function returns an error value (which can be tested using ZSTD_isError()) - Both : similar to resetting the session, followed by resetting parameters.
 
-  **Call shape:**
+  **Call shape [`ZSTD_CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L12253):**
 
   ```lm2
-  archive\zstd\CCtx_reset(cctx := input_cctx; reset := input_reset)
+  archive\zstd\CCtx_reset(input_cctx input_reset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2942,10 +3022,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** : 0, or an error code, which can be tested with ZSTD_isError()
 
-  **Call shape:**
+  **Call shape [`ZSTD_DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L12829):**
 
   ```lm2
-  archive\zstd\DCtx_reset(dctx := input_dctx; reset := input_reset)
+  archive\zstd\DCtx_reset(input_dctx input_reset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2958,7 +3038,7 @@ Test execution status: `NOT_RUN`.
 
   < default compression level, specified by ZSTD_CLEVEL_DEFAULT, requires v1.5.0+
 
-  **Call shape:**
+  **Call shape [`ZSTD_defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13248):**
 
   ```lm2
   archive\zstd\defaultCLevel()
@@ -2974,10 +3054,10 @@ Test execution status: `NOT_RUN`.
 
   Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_end).
 
-  **Call shape:**
+  **Call shape [`ZSTD_endStream`](../../docs/core_catalog/bindings/archive.lm2#L12788):**
 
   ```lm2
-  archive\zstd\endStream(zcs := input_zcs; output := input_output)
+  archive\zstd\endStream(input_zcs input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2990,10 +3070,10 @@ Test execution status: `NOT_RUN`.
 
   Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_flush).
 
-  **Call shape:**
+  **Call shape [`ZSTD_flushStream`](../../docs/core_catalog/bindings/archive.lm2#L12795):**
 
   ```lm2
-  archive\zstd\flushStream(zcs := input_zcs; output := input_output)
+  archive\zstd\flushStream(input_zcs input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3006,10 +3086,10 @@ Test execution status: `NOT_RUN`.
 
   Equivalent to:
 
-  **Call shape:**
+  **Call shape [`ZSTD_initCStream`](../../docs/core_catalog/bindings/archive.lm2#L12775):**
 
   ```lm2
-  archive\zstd\initCStream(zcs := input_zcs; compressionLevel := input_compressionLevel)
+  archive\zstd\initCStream(input_zcs input_compressionLevel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3020,7 +3100,7 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\initCStream_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_36ff9e540b219002)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_initCStream_advanced`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:2750](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2750)
 
@@ -3030,10 +3110,10 @@ Test execution status: `NOT_RUN`.
 
   Initialize/reset DStream state for new decompression operation. Call before new decompression operation using same DStream.
 
-  **Call shape:**
+  **Call shape [`ZSTD_initDStream`](../../docs/core_catalog/bindings/archive.lm2#L13482):**
 
   ```lm2
-  archive\zstd\initDStream(zds := input_zds)
+  archive\zstd\initDStream(input_zds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3063,10 +3143,10 @@ Test execution status: `NOT_RUN`.
   Limitation 2 : static cctx currently not compatible with multi-threading.
   Limitation 3 : static dctx is incompatible with legacy support.
 
-  **Call shape:**
+  **Call shape [`ZSTD_initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L11910):**
 
   ```lm2
-  archive\zstd\initStaticCCtx(workspace := input_workspace; workspaceSize := input_workspaceSize)
+  archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3079,10 +3159,10 @@ Test execution status: `NOT_RUN`.
 
   < same as ZSTD_initStaticCCtx()
 
-  **Call shape:**
+  **Call shape [`ZSTD_initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L11922):**
 
   ```lm2
-  archive\zstd\initStaticCStream(workspace := input_workspace; workspaceSize := input_workspaceSize)
+  archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3093,10 +3173,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L11933)
 
-  **Call shape:**
+  **Call shape [`ZSTD_initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L11933):**
 
   ```lm2
-  archive\zstd\initStaticDCtx(workspace := input_workspace; workspaceSize := input_workspaceSize)
+  archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3109,10 +3189,10 @@ Test execution status: `NOT_RUN`.
 
   < same as ZSTD_initStaticDCtx()
 
-  **Call shape:**
+  **Call shape [`ZSTD_initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L11945):**
 
   ```lm2
-  archive\zstd\initStaticDStream(workspace := input_workspace; workspaceSize := input_workspaceSize)
+  archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3125,7 +3205,7 @@ Test execution status: `NOT_RUN`.
 
   Returns 1 if the library is built using standard compilation flags, and participates in determinism guarantees with other builds of the same version. If this function returns 0, it means the library was compiled with non-standard compilation flags that change the output of the compressor. This is mainly used for Zstd's determinism test suite, which is only run when this function returns 1.
 
-  **Call shape:**
+  **Call shape [`ZSTD_isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L13257):**
 
   ```lm2
   archive\zstd\isDeterministicBuild()
@@ -3141,7 +3221,7 @@ Test execution status: `NOT_RUN`.
 
   < maximum compression level available
 
-  **Call shape:**
+  **Call shape [`ZSTD_maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13263):**
 
   ```lm2
   archive\zstd\maxCLevel()
@@ -3157,7 +3237,7 @@ Test execution status: `NOT_RUN`.
 
   < minimum negative compression level allowed, requires v1.4.0+
 
-  **Call shape:**
+  **Call shape [`ZSTD_minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L13269):**
 
   ```lm2
   archive\zstd\minCLevel()
@@ -3171,10 +3251,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L13429)
 
-  **Call shape:**
+  **Call shape [`ZSTD_nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L13429):**
 
   ```lm2
-  archive\zstd\nextInputType(dctx := input_dctx)
+  archive\zstd\nextInputType(input_dctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3185,7 +3265,7 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\resetCStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_29cc3122c194a213)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_resetCStream`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:2806](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2806)
 
@@ -3193,7 +3273,7 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\resetDStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8a854b1a8d75c682)
 
-  **Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+  **Call form `ZSTD_resetDStream`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
   Source: [zstd.h:2874](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2874)
 
@@ -3211,10 +3291,10 @@ Test execution status: `NOT_RUN`.
   therefore flush speed is limited by production speed of oldest job
   irrespective of the speed of concurrent (and newer) jobs.
 
-  **Call shape:**
+  **Call shape [`ZSTD_toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L13380):**
 
   ```lm2
-  archive\zstd\toFlushNow(cctx := input_cctx)
+  archive\zstd\toFlushNow(input_cctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3227,10 +3307,10 @@ Test execution status: `NOT_RUN`.
 
   #define ZSEEK64(filefunc,filestream,pos,mode) ((*((filefunc).zseek64_file)) ((filefunc).opaque,filestream,pos,mode))
 
-  **Call shape:**
+  **Call shape [`call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L9078):**
 
   ```lm2
-  archive\minizip\call_zopen64(pfilefunc := input_pfilefunc; filename := input_filename; mode := input_mode)
+  archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3241,10 +3321,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L9062)
 
-  **Call shape:**
+  **Call shape [`call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L9062):**
 
   ```lm2
-  archive\minizip\call_zseek64(pfilefunc := input_pfilefunc; filestream := input_filestream; offset := input_offset; origin := input_origin)
+  archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3255,10 +3335,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L9090)
 
-  **Call shape:**
+  **Call shape [`call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L9090):**
 
   ```lm2
-  archive\minizip\call_ztell64(pfilefunc := input_pfilefunc; filestream := input_filestream)
+  archive\minizip\call_ztell64(input_pfilefunc input_filestream)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3271,10 +3351,10 @@ Test execution status: `NOT_RUN`.
 
   Associate a gzFile with the file descriptor fd. File descriptors are obtained from calls like open, dup, creat, pipe or fileno (if the file has been previously opened with fopen). The mode parameter is as in gzopen. An 'e' in mode will set fd's flag to close the file on an execve() call. An 'N' in mode will set fd's non-blocking flag.
 
-  **Call shape:**
+  **Call shape [`gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L10383):**
 
   ```lm2
-  archive\zlib\gzbuffer(file := input_file; size := input_size)
+  archive\zlib\gzbuffer(input_file input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3287,10 +3367,10 @@ Test execution status: `NOT_RUN`.
 
   Return true (1) if the end-of-file indicator for file has been set while reading, false (0) otherwise. Note that the end-of-file indicator is set only if the read tried to go past the end of the input, but came up short. Therefore, just like feof(), gzeof() may return false even if there is no more data to read, in the event that the last read request was for the exact number of bytes remaining in the input file. This will happen if the input file size is an exact multiple of the buffer size.
 
-  **Call shape:**
+  **Call shape [`gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L9943):**
 
   ```lm2
-  archive\zlib\gzdirect(file := input_file)
+  archive\zlib\gzdirect(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3303,10 +3383,10 @@ Test execution status: `NOT_RUN`.
 
   ZEXTERN gzFile ZEXPORT gzopen(const char *path, const char *mode);
 
-  **Call shape:**
+  **Call shape [`gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L10950):**
 
   ```lm2
-  archive\zlib\gzdopen(fd := input_fd; mode := input_mode)
+  archive\zlib\gzdopen(input_fd input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3319,10 +3399,10 @@ Test execution status: `NOT_RUN`.
 
   Read and decompress up to len uncompressed bytes from file into buf. If the input file is not in gzip format, gzread copies the given number of bytes into the buffer directly from the file.
 
-  **Call shape:**
+  **Call shape [`gzfread`](../../docs/core_catalog/bindings/archive.lm2#L10520):**
 
   ```lm2
-  archive\zlib\gzfread(buf := input_buf; size := input_size; nitems := input_nitems; file := input_file)
+  archive\zlib\gzfread(input_buf input_size input_nitems input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3335,10 +3415,10 @@ Test execution status: `NOT_RUN`.
 
   Compress and write the len uncompressed bytes at buf to file. gzwrite returns the number of uncompressed bytes written, or 0 in case of error or if len is 0. If the write destination is non-blocking, then gzwrite() may return a number of bytes written that is not 0 and less than len.
 
-  **Call shape:**
+  **Call shape [`gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L10539):**
 
   ```lm2
-  archive\zlib\gzfwrite(buf := input_buf; size := input_size; nitems := input_nitems; file := input_file)
+  archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3351,10 +3431,10 @@ Test execution status: `NOT_RUN`.
 
   Compress and write the given null-terminated string s to file, excluding the terminating null character.
 
-  **Call shape:**
+  **Call shape [`gzgets`](../../docs/core_catalog/bindings/archive.lm2#L10351):**
 
   ```lm2
-  archive\zlib\gzgets(file := input_file; buf := input_buf; len := input_len)
+  archive\zlib\gzgets(input_file input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3367,10 +3447,10 @@ Test execution status: `NOT_RUN`.
 
   -- see zlib.h --
 
-  **Call shape:**
+  **Call shape [`gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L9903):**
 
   ```lm2
-  archive\zlib\gzoffset(arg1 := input_arg1)
+  archive\zlib\gzoffset(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3383,10 +3463,10 @@ Test execution status: `NOT_RUN`.
 
   -- see zlib.h --
 
-  **Call shape:**
+  **Call shape [`gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L9887):**
 
   ```lm2
-  archive\zlib\gzoffset64(arg1 := input_arg1)
+  archive\zlib\gzoffset64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3399,10 +3479,10 @@ Test execution status: `NOT_RUN`.
 
   ZEXTERN z_off_t ZEXPORT gzseek(gzFile file, z_off_t offset, int whence);
 
-  **Call shape:**
+  **Call shape [`gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L9968):**
 
   ```lm2
-  archive\zlib\gzrewind(file := input_file)
+  archive\zlib\gzrewind(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3415,10 +3495,10 @@ Test execution status: `NOT_RUN`.
 
   Read and decompress one byte from file. gzgetc returns this byte or -1 in case of end of file or error. If some data was read before an error, then that data is returned until exhausted, after which the next call will return -1 to signal the error.
 
-  **Call shape:**
+  **Call shape [`gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L10937):**
 
   ```lm2
-  archive\zlib\gzungetc(c := input_c; file := input_file)
+  archive\zlib\gzungetc(input_c input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3431,10 +3511,10 @@ Test execution status: `NOT_RUN`.
 
   -- see zlib.h --
 
-  **Call shape:**
+  **Call shape [`gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L10223):**
 
   ```lm2
-  archive\zlib\gzvprintf(file := input_file; format := input_format; va := input_va)
+  archive\zlib\gzvprintf(input_file input_format input_va)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3447,7 +3527,7 @@ Test execution status: `NOT_RUN`.
 
   All memory allocated by inflateBackInit() is freed.
 
-  **Call shape:**
+  **Call shape [`zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L11115):**
 
   ```lm2
   archive\zlib\zlibCompileFlags()
@@ -3461,10 +3541,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L5627)
 
-  **Call shape:**
+  **Call shape [`MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L5627):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init_HighHash(p := input_p)
+  archive\lzma_sdk\MatchFinder_Init_HighHash(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3475,10 +3555,10 @@ Test execution status: `NOT_RUN`.
 
 - [`archive\MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L5632)
 
-  **Call shape:**
+  **Call shape [`MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L5632):**
 
   ```lm2
-  archive\lzma_sdk\MatchFinder_Init_LowHash(p := input_p)
+  archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

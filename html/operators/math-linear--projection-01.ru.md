@@ -36,10 +36,10 @@
 
   проверьте, пересекается ли AABB с усеченными плоскостями
 
-  **Форма вызова:**
+  **Форма вызова [`glm_aabb_frustum`](../../docs/core_catalog/bindings/math.lm2#L18430):**
 
   ```lm2
-  math\linear\cglm\aabb_frustum(box := input_box; planes := input_planes)
+  math\linear\cglm\aabb_frustum(input_box input_planes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -52,10 +52,10 @@
 
   настроить матрицу перспективной проекции
 
-  **Форма вызова:**
+  **Форма вызова [`glm_frustum`](../../docs/core_catalog/bindings/math.lm2#L27412):**
 
   ```lm2
-  math\linear\cglm\frustum(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\frustum(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,10 +68,10 @@
 
   находит ограничивающую рамку усеченной пирамиды относительно заданной матрицы, например. Посмотреть коврик
 
-  **Форма вызова:**
+  **Форма вызова [`glm_frustum_box`](../../docs/core_catalog/bindings/math.lm2#L18974):**
 
   ```lm2
-  math\linear\cglm\frustum_box(corners := input_corners; m := input_m; box := input_box)
+  math\linear\cglm\frustum_box(input_corners input_m input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -84,10 +84,10 @@
 
   находит усеченный центр обзора
 
-  **Форма вызова:**
+  **Форма вызова [`glm_frustum_center`](../../docs/core_catalog/bindings/math.lm2#L18993):**
 
   ```lm2
-  math\linear\cglm\frustum_center(corners := input_corners; dest := input_dest)
+  math\linear\cglm\frustum_center(input_corners input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -100,10 +100,10 @@
 
   извлекает углы усеченного конуса просмотра, используя координаты пространства отсечения
 
-  **Форма вызова:**
+  **Форма вызова [`glm_frustum_corners`](../../docs/core_catalog/bindings/math.lm2#L20879):**
 
   ```lm2
-  math\linear\cglm\frustum_corners(invMat := input_invMat; dest := input_dest)
+  math\linear\cglm\frustum_corners(input_invMat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -116,10 +116,10 @@
 
   находит углы плоскостей, которые находятся между ближней и дальней плоскостями (параллельно)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_frustum_corners_at`](../../docs/core_catalog/bindings/math.lm2#L19015):**
 
   ```lm2
-  math\linear\cglm\frustum_corners_at(corners := input_corners; splitDist := input_splitDist; farDist := input_farDist; planeCorners := input_planeCorners)
+  math\linear\cglm\frustum_corners_at(input_corners input_splitDist input_farDist input_planeCorners)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -132,10 +132,10 @@
 
   настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_frustum_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27424):**
 
   ```lm2
-  math\linear\cglm\frustum_lh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\frustum_lh_no(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -148,10 +148,10 @@
 
   настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_frustum_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27436):**
 
   ```lm2
-  math\linear\cglm\frustum_lh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\frustum_lh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -164,10 +164,10 @@
 
   выдержки просмотра усеченных плоскостей
 
-  **Форма вызова:**
+  **Форма вызова [`glm_frustum_planes`](../../docs/core_catalog/bindings/math.lm2#L20861):**
 
   ```lm2
-  math\linear\cglm\frustum_planes(m := input_m; dest := input_dest)
+  math\linear\cglm\frustum_planes(input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -180,10 +180,10 @@
 
   настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_frustum_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27448):**
 
   ```lm2
-  math\linear\cglm\frustum_rh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\frustum_rh_no(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -196,10 +196,10 @@
 
   настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_frustum_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27460):**
 
   ```lm2
-  math\linear\cglm\frustum_rh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\frustum_rh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -212,10 +212,10 @@
 
   Расширить дальнее расстояние матрицы перспективной проекции
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L21499):**
 
   ```lm2
-  math\linear\cglm\persp_move_far(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\persp_move_far(input_proj input_deltaFar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -228,10 +228,10 @@
 
   расширить матрицу перспективной проекции на дальнее расстояние с помощью левой системы координат и пространства отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21507):**
 
   ```lm2
-  math\linear\cglm\persp_move_far_lh_no(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\persp_move_far_lh_no(input_proj input_deltaFar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,10 +244,10 @@
 
   Расширьте дальнее расстояние матрицы перспективной проекции с помощью левой системы координат и пространства отсечения со значениями глубины от нуля до единицы.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21515):**
 
   ```lm2
-  math\linear\cglm\persp_move_far_lh_zo(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\persp_move_far_lh_zo(input_proj input_deltaFar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -260,10 +260,10 @@
 
   Расширьте дальнее расстояние матрицы перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21523):**
 
   ```lm2
-  math\linear\cglm\persp_move_far_rh_no(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\persp_move_far_rh_no(input_proj input_deltaFar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -276,10 +276,10 @@
 
   Расширьте дальнее расстояние матрицы перспективной проекции с помощью правой системы координат и пространства отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21531):**
 
   ```lm2
-  math\linear\cglm\persp_move_far_rh_zo(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\persp_move_far_rh_zo(input_proj input_deltaFar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -292,10 +292,10 @@
 
   настроить матрицу перспективной проекции
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective`](../../docs/core_catalog/bindings/math.lm2#L27290):**
 
   ```lm2
-  math\linear\cglm\perspective(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\perspective(input_fovy input_aspect input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -308,10 +308,10 @@
 
   настроить матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L26637):**
 
   ```lm2
-  math\linear\cglm\perspective_default(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\perspective_default(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -324,10 +324,10 @@
 
   настроить матрицу проекции бесконечной перспективы со значениями ближнего и угла по умолчанию
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_default_infinite`](../../docs/core_catalog/bindings/math.lm2#L26644):**
 
   ```lm2
-  math\linear\cglm\perspective_default_infinite(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\perspective_default_infinite(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -340,10 +340,10 @@
 
   настроить бесконечную матрицу проекции перспективы со значениями ближнего и углового значения по умолчанию с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_default_infinite_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26652):**
 
   ```lm2
-  math\linear\cglm\perspective_default_infinite_lh_no(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\perspective_default_infinite_lh_no(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -356,10 +356,10 @@
 
   настроить бесконечную матрицу проекции перспективы со значениями ближнего и углового значения по умолчанию с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_default_infinite_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26660):**
 
   ```lm2
-  math\linear\cglm\perspective_default_infinite_lh_zo(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\perspective_default_infinite_lh_zo(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -372,10 +372,10 @@
 
   настроить бесконечную матрицу проекции перспективы со значениями ближнего и угла по умолчанию с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_default_infinite_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26668):**
 
   ```lm2
-  math\linear\cglm\perspective_default_infinite_rh_no(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\perspective_default_infinite_rh_no(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -388,10 +388,10 @@
 
   настроить бесконечную матрицу проекции перспективы со значениями ближнего и угла по умолчанию с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_default_infinite_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26676):**
 
   ```lm2
-  math\linear\cglm\perspective_default_infinite_rh_zo(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\perspective_default_infinite_rh_zo(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -404,10 +404,10 @@
 
   настройте матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26684):**
 
   ```lm2
-  math\linear\cglm\perspective_default_lh_no(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\perspective_default_lh_no(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -420,10 +420,10 @@
 
   настройте матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26692):**
 
   ```lm2
-  math\linear\cglm\perspective_default_lh_zo(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\perspective_default_lh_zo(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -436,10 +436,10 @@
 
   настроить матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26700):**
 
   ```lm2
-  math\linear\cglm\perspective_default_rh_no(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\perspective_default_rh_no(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -452,10 +452,10 @@
 
   настроить матрицу перспективной проекции со значениями ближнего/дальнего угла по умолчанию и значениями угла с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26708):**
 
   ```lm2
-  math\linear\cglm\perspective_default_rh_zo(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\perspective_default_rh_zo(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -468,10 +468,10 @@
 
   настроить матрицу перспективной проекции с бесконечной дальней плоскостью
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_infinite`](../../docs/core_catalog/bindings/math.lm2#L27184):**
 
   ```lm2
-  math\linear\cglm\perspective_infinite(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; dest := input_dest)
+  math\linear\cglm\perspective_infinite(input_fovy input_aspect input_nearZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -484,10 +484,10 @@
 
   настройте матрицу проекции бесконечной перспективы с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_infinite_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27193):**
 
   ```lm2
-  math\linear\cglm\perspective_infinite_lh_no(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; dest := input_dest)
+  math\linear\cglm\perspective_infinite_lh_no(input_fovy input_aspect input_nearZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -500,10 +500,10 @@
 
   настройте матрицу проекции бесконечной перспективы с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_infinite_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27202):**
 
   ```lm2
-  math\linear\cglm\perspective_infinite_lh_zo(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; dest := input_dest)
+  math\linear\cglm\perspective_infinite_lh_zo(input_fovy input_aspect input_nearZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -516,10 +516,10 @@
 
   настройте матрицу проекции бесконечной перспективы с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_infinite_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27211):**
 
   ```lm2
-  math\linear\cglm\perspective_infinite_rh_no(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; dest := input_dest)
+  math\linear\cglm\perspective_infinite_rh_no(input_fovy input_aspect input_nearZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -532,10 +532,10 @@
 
   настройте матрицу проекции бесконечной перспективы с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_infinite_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27220):**
 
   ```lm2
-  math\linear\cglm\perspective_infinite_rh_zo(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; dest := input_dest)
+  math\linear\cglm\perspective_infinite_rh_zo(input_fovy input_aspect input_nearZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -548,10 +548,10 @@
 
   настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27300):**
 
   ```lm2
-  math\linear\cglm\perspective_lh_no(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\perspective_lh_no(input_fovy input_aspect input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -564,10 +564,10 @@
 
   настройте матрицу перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27310):**
 
   ```lm2
-  math\linear\cglm\perspective_lh_zo(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\perspective_lh_zo(input_fovy input_aspect input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -580,10 +580,10 @@
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта при повторном использовании окна/окна просмотра.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L26750):**
 
   ```lm2
-  math\linear\cglm\perspective_resize(aspect := input_aspect; proj := input_proj)
+  math\linear\cglm\perspective_resize(input_aspect input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -596,10 +596,10 @@
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда размер окна/окна просмотра изменяется с использованием левой системы координат и пространства отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26758):**
 
   ```lm2
-  math\linear\cglm\perspective_resize_lh_no(aspect := input_aspect; proj := input_proj)
+  math\linear\cglm\perspective_resize_lh_no(input_aspect input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -612,10 +612,10 @@
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта при повторном использовании окна/окна просмотра.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26766):**
 
   ```lm2
-  math\linear\cglm\perspective_resize_lh_zo(aspect := input_aspect; proj := input_proj)
+  math\linear\cglm\perspective_resize_lh_zo(input_aspect input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -628,10 +628,10 @@
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда размер окна/окна просмотра изменяется с использованием правой системы координат и пространства отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26774):**
 
   ```lm2
-  math\linear\cglm\perspective_resize_rh_no(aspect := input_aspect; proj := input_proj)
+  math\linear\cglm\perspective_resize_rh_no(input_aspect input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -644,10 +644,10 @@
 
   изменить размер матрицы перспективы по соотношению сторон (ширина/высота). Это позволяет очень легко изменить размер матрицы проекта, когда размер окна/окна просмотра изменяется с использованием правой системы координат и пространства отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26782):**
 
   ```lm2
-  math\linear\cglm\perspective_resize_rh_zo(aspect := input_aspect; proj := input_proj)
+  math\linear\cglm\perspective_resize_rh_zo(input_aspect input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -660,10 +660,10 @@
 
   настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27320):**
 
   ```lm2
-  math\linear\cglm\perspective_rh_no(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\perspective_rh_no(input_fovy input_aspect input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -676,10 +676,10 @@
 
   настройте матрицу перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27330):**
 
   ```lm2
-  math\linear\cglm\perspective_rh_zo(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\perspective_rh_zo(input_fovy input_aspect input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -690,416 +690,416 @@
 
 - [`math\linear\glmc_aabb_frustum`](../../docs/core_catalog/bindings/math.lm2#L18441)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_aabb_frustum`](../../docs/core_catalog/bindings/math.lm2#L18441):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_frustum(box := input_box; planes := input_planes)
+  math\linear\cglm\glmc_aabb_frustum(input_box input_planes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [box.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L37)
+  Источник: [box.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/box.h#L37) · [box.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/box.c#L40)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1d1434935fdf4747).
 
 - [`math\linear\glmc_frustum`](../../docs/core_catalog/bindings/math.lm2#L27471)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_frustum`](../../docs/core_catalog/bindings/math.lm2#L27471):**
 
   ```lm2
-  math\linear\cglm\glmc_frustum(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\glmc_frustum(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L18)
+  Источник: [cam.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L18) · [cam.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_21e5d6fb9cc03775).
 
 - [`math\linear\glmc_frustum_box`](../../docs/core_catalog/bindings/math.lm2#L18981)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_frustum_box`](../../docs/core_catalog/bindings/math.lm2#L18981):**
 
   ```lm2
-  math\linear\cglm\glmc_frustum_box(corners := input_corners; m := input_m; box := input_box)
+  math\linear\cglm\glmc_frustum_box(input_corners input_m input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [frustum.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L30)
+  Источник: [frustum.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L30) · [frustum.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/frustum.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_eb193ae2c8ca590b).
 
 - [`math\linear\glmc_frustum_center`](../../docs/core_catalog/bindings/math.lm2#L18999)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_frustum_center`](../../docs/core_catalog/bindings/math.lm2#L18999):**
 
   ```lm2
-  math\linear\cglm\glmc_frustum_center(corners := input_corners; dest := input_dest)
+  math\linear\cglm\glmc_frustum_center(input_corners input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [frustum.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L26)
+  Источник: [frustum.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L26) · [frustum.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/frustum.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_20b00c93d452ec63).
 
 - [`math\linear\glmc_frustum_corners`](../../docs/core_catalog/bindings/math.lm2#L20885)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_frustum_corners`](../../docs/core_catalog/bindings/math.lm2#L20885):**
 
   ```lm2
-  math\linear\cglm\glmc_frustum_corners(invMat := input_invMat; dest := input_dest)
+  math\linear\cglm\glmc_frustum_corners(input_invMat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [frustum.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L22)
+  Источник: [frustum.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L22) · [frustum.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/frustum.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8d1eb8a94189b646).
 
 - [`math\linear\glmc_frustum_corners_at`](../../docs/core_catalog/bindings/math.lm2#L19023)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_frustum_corners_at`](../../docs/core_catalog/bindings/math.lm2#L19023):**
 
   ```lm2
-  math\linear\cglm\glmc_frustum_corners_at(corners := input_corners; splitDist := input_splitDist; farDist := input_farDist; planeCorners := input_planeCorners)
+  math\linear\cglm\glmc_frustum_corners_at(input_corners input_splitDist input_farDist input_planeCorners)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [frustum.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L34)
+  Источник: [frustum.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L34) · [frustum.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/frustum.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3aedad845427f083).
 
 - [`math\linear\glmc_frustum_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27482)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_frustum_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27482):**
 
   ```lm2
-  math\linear\cglm\glmc_frustum_lh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\glmc_frustum_lh_no(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L18)
+  Источник: [persp_lh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L18) · [persp_lh_no.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_565b94abe1ee9203).
 
 - [`math\linear\glmc_frustum_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27493)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_frustum_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27493):**
 
   ```lm2
-  math\linear\cglm\glmc_frustum_lh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\glmc_frustum_lh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L18)
+  Источник: [persp_lh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L18) · [persp_lh_zo.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7e0bfbd2524e42bd).
 
 - [`math\linear\glmc_frustum_planes`](../../docs/core_catalog/bindings/math.lm2#L20867)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_frustum_planes`](../../docs/core_catalog/bindings/math.lm2#L20867):**
 
   ```lm2
-  math\linear\cglm\glmc_frustum_planes(m := input_m; dest := input_dest)
+  math\linear\cglm\glmc_frustum_planes(input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [frustum.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L18)
+  Источник: [frustum.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/frustum.h#L18) · [frustum.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/frustum.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8b0fe8249d8d779f).
 
 - [`math\linear\glmc_frustum_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27504)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_frustum_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27504):**
 
   ```lm2
-  math\linear\cglm\glmc_frustum_rh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\glmc_frustum_rh_no(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L18)
+  Источник: [persp_rh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L18) · [persp_rh_no.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e9352ce7355b11ec).
 
 - [`math\linear\glmc_frustum_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27515)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_frustum_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27515):**
 
   ```lm2
-  math\linear\cglm\glmc_frustum_rh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\glmc_frustum_rh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L18)
+  Источник: [persp_rh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L18) · [persp_rh_zo.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_74a6f118eb73ad78).
 
 - [`math\linear\glmc_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L21468)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L21468):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_move_far(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\glmc_persp_move_far(input_proj input_deltaFar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:60](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L60)
+  Источник: [cam.h:60](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L60) · [cam.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4c7f3dc456ca6798).
 
 - [`math\linear\glmc_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21474)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21474):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_move_far_lh_no(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\glmc_persp_move_far_lh_no(input_proj input_deltaFar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L37)
+  Источник: [persp_lh_no.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L37) · [persp_lh_no.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L45)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_43bb165b36a58555).
 
 - [`math\linear\glmc_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21480)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21480):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_move_far_lh_zo(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\glmc_persp_move_far_lh_zo(input_proj input_deltaFar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L37)
+  Источник: [persp_lh_zo.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L37) · [persp_lh_zo.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L45)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_af974bfdf6ab58fb).
 
 - [`math\linear\glmc_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21486)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21486):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_move_far_rh_no(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\glmc_persp_move_far_rh_no(input_proj input_deltaFar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L37)
+  Источник: [persp_rh_no.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L37) · [persp_rh_no.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L45)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c5e80dd7424d2beb).
 
 - [`math\linear\glmc_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21492)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21492):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_move_far_rh_zo(proj := input_proj; deltaFar := input_deltaFar)
+  math\linear\cglm\glmc_persp_move_far_rh_zo(input_proj input_deltaFar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L37)
+  Источник: [persp_rh_zo.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L37) · [persp_rh_zo.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L45)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d5f3c11f75926e3c).
 
 - [`math\linear\glmc_perspective`](../../docs/core_catalog/bindings/math.lm2#L27280)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_perspective`](../../docs/core_catalog/bindings/math.lm2#L27280):**
 
   ```lm2
-  math\linear\cglm\glmc_perspective(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\glmc_perspective(input_fovy input_aspect input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L52)
+  Источник: [cam.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L52) · [cam.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L61)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d8d19838f95bdd8a).
 
 - [`math\linear\glmc_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L26589)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L26589):**
 
   ```lm2
-  math\linear\cglm\glmc_perspective_default(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\glmc_perspective_default(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L64)
+  Источник: [cam.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L64) · [cam.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L79)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c075122a5ff90537).
 
 - [`math\linear\glmc_perspective_default_infinite`](../../docs/core_catalog/bindings/math.lm2#L26595)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_perspective_default_infinite`](../../docs/core_catalog/bindings/math.lm2#L26595):**
 
   ```lm2
-  math\linear\cglm\glmc_perspective_default_infinite(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\glmc_perspective_default_infinite(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:68](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L68)
+  Источник: [cam.h:68](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L68) · [cam.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L85)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a836ccf83eaf6ae7).
 
 - [`math\linear\glmc_perspective_infinite`](../../docs/core_catalog/bindings/math.lm2#L27175)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_perspective_infinite`](../../docs/core_catalog/bindings/math.lm2#L27175):**
 
   ```lm2
-  math\linear\cglm\glmc_perspective_infinite(fovy := input_fovy; aspect := input_aspect; nearZ := input_nearZ; dest := input_dest)
+  math\linear\cglm\glmc_perspective_infinite(input_fovy input_aspect input_nearZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:56](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L56)
+  Источник: [cam.h:56](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L56) · [cam.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L67)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_23a5f3376205c037).
 
 - [`math\linear\glmc_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27237)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27237):**
 
   ```lm2
-  math\linear\cglm\glmc_perspective_lh_no(fovy := input_fovy; aspect := input_aspect; nearVal := input_nearVal; farVal := input_farVal; dest := input_dest)
+  math\linear\cglm\glmc_perspective_lh_no(input_fovy input_aspect input_nearVal input_farVal input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L25)
+  Источник: [persp_lh_no.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L25) · [persp_lh_no.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c939b1fffdb1da6c).
 
 - [`math\linear\glmc_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27246)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27246):**
 
   ```lm2
-  math\linear\cglm\glmc_perspective_lh_zo(fovy := input_fovy; aspect := input_aspect; nearVal := input_nearVal; farVal := input_farVal; dest := input_dest)
+  math\linear\cglm\glmc_perspective_lh_zo(input_fovy input_aspect input_nearVal input_farVal input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L25)
+  Источник: [persp_lh_zo.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L25) · [persp_lh_zo.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8d9a3cf530912be4).
 
 - [`math\linear\glmc_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L26718)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L26718):**
 
   ```lm2
-  math\linear\cglm\glmc_perspective_resize(aspect := input_aspect; proj := input_proj)
+  math\linear\cglm\glmc_perspective_resize(input_aspect input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L72)
+  Источник: [cam.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L72) · [cam.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L91)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6551063848a7864a).
 
 - [`math\linear\glmc_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26724)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26724):**
 
   ```lm2
-  math\linear\cglm\glmc_perspective_resize_lh_no(aspect := input_aspect; proj := input_proj)
+  math\linear\cglm\glmc_perspective_resize_lh_no(input_aspect input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L33)
+  Источник: [persp_lh_no.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L33) · [persp_lh_no.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L39)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_23dc688da3bf2d85).
 
 - [`math\linear\glmc_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26730)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26730):**
 
   ```lm2
-  math\linear\cglm\glmc_perspective_resize_lh_zo(aspect := input_aspect; proj := input_proj)
+  math\linear\cglm\glmc_perspective_resize_lh_zo(input_aspect input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L33)
+  Источник: [persp_lh_zo.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L33) · [persp_lh_zo.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L39)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f2b8ae8269146b1f).
 
 - [`math\linear\glmc_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26736)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26736):**
 
   ```lm2
-  math\linear\cglm\glmc_perspective_resize_rh_no(aspect := input_aspect; proj := input_proj)
+  math\linear\cglm\glmc_perspective_resize_rh_no(input_aspect input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L33)
+  Источник: [persp_rh_no.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L33) · [persp_rh_no.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L39)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4091aee1139b1845).
 
 - [`math\linear\glmc_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26742)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26742):**
 
   ```lm2
-  math\linear\cglm\glmc_perspective_resize_rh_zo(aspect := input_aspect; proj := input_proj)
+  math\linear\cglm\glmc_perspective_resize_rh_zo(input_aspect input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L33)
+  Источник: [persp_rh_zo.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L33) · [persp_rh_zo.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L39)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_da1fdcdfca82ffd8).
 
 - [`math\linear\glmc_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27255)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27255):**
 
   ```lm2
-  math\linear\cglm\glmc_perspective_rh_no(fovy := input_fovy; aspect := input_aspect; nearVal := input_nearVal; farVal := input_farVal; dest := input_dest)
+  math\linear\cglm\glmc_perspective_rh_no(input_fovy input_aspect input_nearVal input_farVal input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L25)
+  Источник: [persp_rh_no.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L25) · [persp_rh_no.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_586cc202f9483802).
 
 - [`math\linear\glmc_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27264)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27264):**
 
   ```lm2
-  math\linear\cglm\glmc_perspective_rh_zo(fovy := input_fovy; aspect := input_aspect; nearVal := input_nearVal; farVal := input_farVal; dest := input_dest)
+  math\linear\cglm\glmc_perspective_rh_zo(input_fovy input_aspect input_nearVal input_farVal input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L25)
+  Источник: [persp_rh_zo.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L25) · [persp_rh_zo.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d5907e27f721f8ca).
 
 - [`math\linear\glms_aabb_frustum`](../../docs/core_catalog/bindings/math.lm2#L18803)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_aabb_frustum`](../../docs/core_catalog/bindings/math.lm2#L18803):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_frustum(box := input_box; planes := input_planes)
+  math\linear\cglm\glms_aabb_frustum(input_box input_planes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1114,10 +1114,10 @@
 
   **Результат:** матрица результатов
 
-  **Форма вызова:**
+  **Форма вызова [`glms_frustum`](../../docs/core_catalog/bindings/math.lm2#L16078):**
 
   ```lm2
-  math\linear\cglm\glms_frustum(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_frustum(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1130,10 +1130,10 @@
 
   находит ограничивающую рамку усеченной пирамиды относительно заданной матрицы, например. Посмотреть коврик
 
-  **Форма вызова:**
+  **Форма вызова [`glms_frustum_box`](../../docs/core_catalog/bindings/math.lm2#L19050):**
 
   ```lm2
-  math\linear\cglm\glms_frustum_box(corners := input_corners; m := input_m; box := input_box)
+  math\linear\cglm\glms_frustum_box(input_corners input_m input_box)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1148,10 +1148,10 @@
 
   **Результат:** просмотреть центр пирамиды
 
-  **Форма вызова:**
+  **Форма вызова [`glms_frustum_center`](../../docs/core_catalog/bindings/math.lm2#L10156):**
 
   ```lm2
-  math\linear\cglm\glms_frustum_center(corners := input_corners)
+  math\linear\cglm\glms_frustum_center(input_corners)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1164,10 +1164,10 @@
 
   извлекает углы усеченного конуса просмотра, используя координаты пространства отсечения
 
-  **Форма вызова:**
+  **Форма вызова [`glms_frustum_corners`](../../docs/core_catalog/bindings/math.lm2#L22237):**
 
   ```lm2
-  math\linear\cglm\glms_frustum_corners(invMat := input_invMat; dest := input_dest)
+  math\linear\cglm\glms_frustum_corners(input_invMat input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1180,10 +1180,10 @@
 
   находит углы плоскостей, которые находятся между ближней и дальней плоскостями (параллельно)
 
-  **Форма вызова:**
+  **Форма вызова [`glms_frustum_corners_at`](../../docs/core_catalog/bindings/math.lm2#L19066):**
 
   ```lm2
-  math\linear\cglm\glms_frustum_corners_at(corners := input_corners; splitDist := input_splitDist; farDist := input_farDist; planeCorners := input_planeCorners)
+  math\linear\cglm\glms_frustum_corners_at(input_corners input_splitDist input_farDist input_planeCorners)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1198,10 +1198,10 @@
 
   **Результат:** матрица результатов
 
-  **Форма вызова:**
+  **Форма вызова [`glms_frustum_lh_no`](../../docs/core_catalog/bindings/math.lm2#L16090):**
 
   ```lm2
-  math\linear\cglm\glms_frustum_lh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_frustum_lh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1216,10 +1216,10 @@
 
   **Результат:** матрица результатов
 
-  **Форма вызова:**
+  **Форма вызова [`glms_frustum_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L16102):**
 
   ```lm2
-  math\linear\cglm\glms_frustum_lh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_frustum_lh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1232,10 +1232,10 @@
 
   выдержки просмотра усеченных плоскостей
 
-  **Форма вызова:**
+  **Форма вызова [`glms_frustum_planes`](../../docs/core_catalog/bindings/math.lm2#L22225):**
 
   ```lm2
-  math\linear\cglm\glms_frustum_planes(m := input_m; dest := input_dest)
+  math\linear\cglm\glms_frustum_planes(input_m input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1250,10 +1250,10 @@
 
   **Результат:** матрица результатов
 
-  **Форма вызова:**
+  **Форма вызова [`glms_frustum_rh_no`](../../docs/core_catalog/bindings/math.lm2#L16114):**
 
   ```lm2
-  math\linear\cglm\glms_frustum_rh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_frustum_rh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1268,10 +1268,10 @@
 
   **Результат:** матрица результатов
 
-  **Форма вызова:**
+  **Форма вызова [`glms_frustum_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L16126):**
 
   ```lm2
-  math\linear\cglm\glms_frustum_rh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glms_frustum_rh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1293,10 +1293,10 @@
 
   настроить матрицу просмотра
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look`](../../docs/core_catalog/bindings/math.lm2#L24131):**
 
   ```lm2
-  math\linear\cglm\look(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
+  math\linear\cglm\look(input_eye input_dir input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1309,10 +1309,10 @@
 
   настроить матрицу просмотра
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look_anyup`](../../docs/core_catalog/bindings/math.lm2#L23918):**
 
   ```lm2
-  math\linear\cglm\look_anyup(eye := input_eye; dir := input_dir; dest := input_dest)
+  math\linear\cglm\look_anyup(input_eye input_dir input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1325,10 +1325,10 @@
 
   настроить матрицу вида с левой системой координат
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look_anyup_lh`](../../docs/core_catalog/bindings/math.lm2#L23926):**
 
   ```lm2
-  math\linear\cglm\look_anyup_lh(eye := input_eye; dir := input_dir; dest := input_dest)
+  math\linear\cglm\look_anyup_lh(input_eye input_dir input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1341,10 +1341,10 @@
 
   настроить матрицу вида в левой системе координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look_anyup_lh_no`](../../docs/core_catalog/bindings/math.lm2#L23934):**
 
   ```lm2
-  math\linear\cglm\look_anyup_lh_no(eye := input_eye; dir := input_dir; dest := input_dest)
+  math\linear\cglm\look_anyup_lh_no(input_eye input_dir input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1357,10 +1357,10 @@
 
   настроить матрицу вида в левой системе координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L23942):**
 
   ```lm2
-  math\linear\cglm\look_anyup_lh_zo(eye := input_eye; dir := input_dir; dest := input_dest)
+  math\linear\cglm\look_anyup_lh_zo(input_eye input_dir input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1373,10 +1373,10 @@
 
   настроить матрицу вида с правосторонней системой координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look_anyup_rh`](../../docs/core_catalog/bindings/math.lm2#L23950):**
 
   ```lm2
-  math\linear\cglm\look_anyup_rh(eye := input_eye; dir := input_dir; dest := input_dest)
+  math\linear\cglm\look_anyup_rh(input_eye input_dir input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1389,10 +1389,10 @@
 
   настроить матрицу вида с правосторонней системой координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L23958):**
 
   ```lm2
-  math\linear\cglm\look_anyup_rh_no(eye := input_eye; dir := input_dir; dest := input_dest)
+  math\linear\cglm\look_anyup_rh_no(input_eye input_dir input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1405,10 +1405,10 @@
 
   настроить матрицу вида с правосторонней системой координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L23966):**
 
   ```lm2
-  math\linear\cglm\look_anyup_rh_zo(eye := input_eye; dir := input_dir; dest := input_dest)
+  math\linear\cglm\look_anyup_rh_zo(input_eye input_dir input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1421,10 +1421,10 @@
 
   настроить матрицу вида с левой системой координат
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look_lh`](../../docs/core_catalog/bindings/math.lm2#L24140):**
 
   ```lm2
-  math\linear\cglm\look_lh(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
+  math\linear\cglm\look_lh(input_eye input_dir input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1437,10 +1437,10 @@
 
   настроить матрицу вида в левой системе координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L24149):**
 
   ```lm2
-  math\linear\cglm\look_lh_no(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
+  math\linear\cglm\look_lh_no(input_eye input_dir input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1453,10 +1453,10 @@
 
   настроить матрицу вида в левой системе координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L24158):**
 
   ```lm2
-  math\linear\cglm\look_lh_zo(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
+  math\linear\cglm\look_lh_zo(input_eye input_dir input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1469,10 +1469,10 @@
 
   настроить матрицу вида с правосторонней системой координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look_rh`](../../docs/core_catalog/bindings/math.lm2#L24167):**
 
   ```lm2
-  math\linear\cglm\look_rh(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
+  math\linear\cglm\look_rh(input_eye input_dir input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1485,10 +1485,10 @@
 
   настроить матрицу вида с правосторонней системой координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L24176):**
 
   ```lm2
-  math\linear\cglm\look_rh_no(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
+  math\linear\cglm\look_rh_no(input_eye input_dir input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1501,10 +1501,10 @@
 
   настроить матрицу вида с правосторонней системой координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L24185):**
 
   ```lm2
-  math\linear\cglm\look_rh_zo(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
+  math\linear\cglm\look_rh_zo(input_eye input_dir input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1517,10 +1517,10 @@
 
   настроить матрицу просмотра
 
-  **Форма вызова:**
+  **Форма вызова [`glm_lookat`](../../docs/core_catalog/bindings/math.lm2#L24022):**
 
   ```lm2
-  math\linear\cglm\lookat(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
+  math\linear\cglm\lookat(input_eye input_center input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1533,10 +1533,10 @@
 
   настроить матрицу просмотра (LH)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_lookat_lh`](../../docs/core_catalog/bindings/math.lm2#L24031):**
 
   ```lm2
-  math\linear\cglm\lookat_lh(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
+  math\linear\cglm\lookat_lh(input_eye input_center input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1549,10 +1549,10 @@
 
   настроить матрицу вида в левой системе координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L24040):**
 
   ```lm2
-  math\linear\cglm\lookat_lh_no(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
+  math\linear\cglm\lookat_lh_no(input_eye input_center input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1565,10 +1565,10 @@
 
   настроить матрицу вида в левой системе координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L24049):**
 
   ```lm2
-  math\linear\cglm\lookat_lh_zo(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
+  math\linear\cglm\lookat_lh_zo(input_eye input_center input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1581,10 +1581,10 @@
 
   настроить матрицу вида с правосторонней системой координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_lookat_rh`](../../docs/core_catalog/bindings/math.lm2#L24058):**
 
   ```lm2
-  math\linear\cglm\lookat_rh(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
+  math\linear\cglm\lookat_rh(input_eye input_center input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1597,10 +1597,10 @@
 
   настроить матрицу вида с правосторонней системой координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L24067):**
 
   ```lm2
-  math\linear\cglm\lookat_rh_no(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
+  math\linear\cglm\lookat_rh_no(input_eye input_center input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1613,10 +1613,10 @@
 
   настроить матрицу вида с правосторонней системой координат.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L24076):**
 
   ```lm2
-  math\linear\cglm\lookat_rh_zo(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
+  math\linear\cglm\lookat_rh_zo(input_eye input_center input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1627,211 +1627,211 @@
 
 - [`math\linear\glmc_look`](../../docs/core_catalog/bindings/math.lm2#L24090)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_look`](../../docs/core_catalog/bindings/math.lm2#L24090):**
 
   ```lm2
-  math\linear\cglm\glmc_look(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
+  math\linear\cglm\glmc_look(input_eye input_dir input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L80)
+  Источник: [cam.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L80) · [cam.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6968ac60d5b0b277).
 
 - [`math\linear\glmc_look_anyup`](../../docs/core_catalog/bindings/math.lm2#L23882)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_look_anyup`](../../docs/core_catalog/bindings/math.lm2#L23882):**
 
   ```lm2
-  math\linear\cglm\glmc_look_anyup(eye := input_eye; dir := input_dir; dest := input_dest)
+  math\linear\cglm\glmc_look_anyup(input_eye input_dir input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:84](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L84)
+  Источник: [cam.h:84](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L84) · [cam.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_600e6c49981e119b).
 
 - [`math\linear\glmc_look_anyup_lh_no`](../../docs/core_catalog/bindings/math.lm2#L23889)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_look_anyup_lh_no`](../../docs/core_catalog/bindings/math.lm2#L23889):**
 
   ```lm2
-  math\linear\cglm\glmc_look_anyup_lh_no(eye := input_eye; dir := input_dir; dest := input_dest)
+  math\linear\cglm\glmc_look_anyup_lh_no(input_eye input_dir input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [view_lh_no.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_no.h#L26)
+  Источник: [view_lh_no.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_no.h#L26) · [view_lh_no.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/view_lh_no.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cca73733ddac50e9).
 
 - [`math\linear\glmc_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L23896)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L23896):**
 
   ```lm2
-  math\linear\cglm\glmc_look_anyup_lh_zo(eye := input_eye; dir := input_dir; dest := input_dest)
+  math\linear\cglm\glmc_look_anyup_lh_zo(input_eye input_dir input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [view_lh_zo.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_zo.h#L26)
+  Источник: [view_lh_zo.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_zo.h#L26) · [view_lh_zo.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/view_lh_zo.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_367446c17ecc476b).
 
 - [`math\linear\glmc_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L23903)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L23903):**
 
   ```lm2
-  math\linear\cglm\glmc_look_anyup_rh_no(eye := input_eye; dir := input_dir; dest := input_dest)
+  math\linear\cglm\glmc_look_anyup_rh_no(input_eye input_dir input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [view_rh_no.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_no.h#L26)
+  Источник: [view_rh_no.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_no.h#L26) · [view_rh_no.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/view_rh_no.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6f6bd05e51de4292).
 
 - [`math\linear\glmc_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L23910)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L23910):**
 
   ```lm2
-  math\linear\cglm\glmc_look_anyup_rh_zo(eye := input_eye; dir := input_dir; dest := input_dest)
+  math\linear\cglm\glmc_look_anyup_rh_zo(input_eye input_dir input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [view_rh_zo.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_zo.h#L26)
+  Источник: [view_rh_zo.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_zo.h#L26) · [view_rh_zo.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/view_rh_zo.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f78ab03131db3966).
 
 - [`math\linear\glmc_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L24098)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L24098):**
 
   ```lm2
-  math\linear\cglm\glmc_look_lh_no(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
+  math\linear\cglm\glmc_look_lh_no(input_eye input_dir input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [view_lh_no.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_no.h#L22)
+  Источник: [view_lh_no.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_no.h#L22) · [view_lh_no.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/view_lh_no.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_da0f9b97139da85c).
 
 - [`math\linear\glmc_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L24106)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L24106):**
 
   ```lm2
-  math\linear\cglm\glmc_look_lh_zo(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
+  math\linear\cglm\glmc_look_lh_zo(input_eye input_dir input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [view_lh_zo.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_zo.h#L22)
+  Источник: [view_lh_zo.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_zo.h#L22) · [view_lh_zo.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/view_lh_zo.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_72722057c5b7d249).
 
 - [`math\linear\glmc_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L24114)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L24114):**
 
   ```lm2
-  math\linear\cglm\glmc_look_rh_no(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
+  math\linear\cglm\glmc_look_rh_no(input_eye input_dir input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [view_rh_no.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_no.h#L22)
+  Источник: [view_rh_no.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_no.h#L22) · [view_rh_no.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/view_rh_no.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bd36f3e349ed7d1d).
 
 - [`math\linear\glmc_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L24122)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L24122):**
 
   ```lm2
-  math\linear\cglm\glmc_look_rh_zo(eye := input_eye; dir := input_dir; up := input_up; dest := input_dest)
+  math\linear\cglm\glmc_look_rh_zo(input_eye input_dir input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [view_rh_zo.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_zo.h#L22)
+  Источник: [view_rh_zo.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_zo.h#L22) · [view_rh_zo.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/view_rh_zo.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_634c47414b38d259).
 
 - [`math\linear\glmc_lookat`](../../docs/core_catalog/bindings/math.lm2#L23981)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_lookat`](../../docs/core_catalog/bindings/math.lm2#L23981):**
 
   ```lm2
-  math\linear\cglm\glmc_lookat(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
+  math\linear\cglm\glmc_lookat(input_eye input_center input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:76](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L76)
+  Источник: [cam.h:76](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L76) · [cam.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L97)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_44c30dcec7fa4334).
 
 - [`math\linear\glmc_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L23989)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L23989):**
 
   ```lm2
-  math\linear\cglm\glmc_lookat_lh_no(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
+  math\linear\cglm\glmc_lookat_lh_no(input_eye input_center input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [view_lh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_no.h#L18)
+  Источник: [view_lh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_no.h#L18) · [view_lh_no.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/view_lh_no.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0f49562e06c2c4fe).
 
 - [`math\linear\glmc_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L23997)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L23997):**
 
   ```lm2
-  math\linear\cglm\glmc_lookat_lh_zo(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
+  math\linear\cglm\glmc_lookat_lh_zo(input_eye input_center input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [view_lh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_zo.h#L18)
+  Источник: [view_lh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_lh_zo.h#L18) · [view_lh_zo.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/view_lh_zo.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5289f6191f985b67).
 
 - [`math\linear\glmc_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L24005)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L24005):**
 
   ```lm2
-  math\linear\cglm\glmc_lookat_rh_no(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
+  math\linear\cglm\glmc_lookat_rh_no(input_eye input_center input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [view_rh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_no.h#L18)
+  Источник: [view_rh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_no.h#L18) · [view_rh_no.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/view_rh_no.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_db91dabb6efacddc).
 
 - [`math\linear\glmc_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L24013)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L24013):**
 
   ```lm2
-  math\linear\cglm\glmc_lookat_rh_zo(eye := input_eye; center := input_center; up := input_up; dest := input_dest)
+  math\linear\cglm\glmc_lookat_rh_zo(input_eye input_center input_up input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [view_rh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_zo.h#L18)
+  Источник: [view_rh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/view_rh_zo.h#L18) · [view_rh_zo.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/view_rh_zo.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3dbb93641c527afc).
 
@@ -1841,10 +1841,10 @@
 
   **Результат:** матрица результатов
 
-  **Форма вызова:**
+  **Форма вызова [`glms_look`](../../docs/core_catalog/bindings/math.lm2#L13881):**
 
   ```lm2
-  math\linear\cglm\glms_look(eye := input_eye; dir := input_dir; up := input_up)
+  math\linear\cglm\glms_look(input_eye input_dir input_up)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1859,10 +1859,10 @@
 
   **Результат:** матрица результатов
 
-  **Форма вызова:**
+  **Форма вызова [`glms_look_anyup`](../../docs/core_catalog/bindings/math.lm2#L13834):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup(eye := input_eye; dir := input_dir)
+  math\linear\cglm\glms_look_anyup(input_eye input_dir)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1877,10 +1877,10 @@
 
   **Результат:** матрица результатов
 
-  **Форма вызова:**
+  **Форма вызова [`glms_look_anyup_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13842):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup_lh_no(eye := input_eye; dir := input_dir)
+  math\linear\cglm\glms_look_anyup_lh_no(input_eye input_dir)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1903,10 +1903,10 @@
 
   настроить матрицу ортогональной проекции
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho`](../../docs/core_catalog/bindings/math.lm2#L27582):**
 
   ```lm2
-  math\linear\cglm\ortho(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\ortho(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1919,10 +1919,10 @@
 
   настроить матрицу ортогональной проекции, используя ограничивающую рамку
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L18483):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb(box := input_box; dest := input_dest)
+  math\linear\cglm\ortho_aabb(input_box input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1935,10 +1935,10 @@
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18491):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_lh_no(box := input_box; dest := input_dest)
+  math\linear\cglm\ortho_aabb_lh_no(input_box input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1951,10 +1951,10 @@
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18499):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_lh_zo(box := input_box; dest := input_dest)
+  math\linear\cglm\ortho_aabb_lh_zo(input_box input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1967,10 +1967,10 @@
 
   настроить матрицу ортогональной проекции, используя ограничивающую рамку
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L18685):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_p(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\ortho_aabb_p(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1983,10 +1983,10 @@
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18694):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_p_lh_no(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\ortho_aabb_p_lh_no(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1999,10 +1999,10 @@
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18703):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_p_lh_zo(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\ortho_aabb_p_lh_zo(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2015,10 +2015,10 @@
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18712):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_p_rh_no(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\ortho_aabb_p_rh_no(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2031,10 +2031,10 @@
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространство отсечения со значениями глубины от нуля до единицы.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18721):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_p_rh_zo(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\ortho_aabb_p_rh_zo(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2047,10 +2047,10 @@
 
   настроить матрицу ортогональной проекции, используя ограничивающую рамку
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L18729):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_pz(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\ortho_aabb_pz(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2063,10 +2063,10 @@
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18738):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_pz_lh_no(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\ortho_aabb_pz_lh_no(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2079,10 +2079,10 @@
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18747):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_pz_lh_zo(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\ortho_aabb_pz_lh_zo(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2095,10 +2095,10 @@
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18756):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_pz_rh_no(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\ortho_aabb_pz_rh_no(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2111,10 +2111,10 @@
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространство отсечения со значениями глубины от нуля до единицы.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18765):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_pz_rh_zo(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\ortho_aabb_pz_rh_zo(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2127,10 +2127,10 @@
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18507):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_rh_no(box := input_box; dest := input_dest)
+  math\linear\cglm\ortho_aabb_rh_no(input_box input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2143,10 +2143,10 @@
 
   настройте матрицу ортогональной проекции, используя ограничивающую рамку с правой системой координат и пространство отсечения со значениями глубины от нуля до единицы.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18515):**
 
   ```lm2
-  math\linear\cglm\ortho_aabb_rh_zo(box := input_box; dest := input_dest)
+  math\linear\cglm\ortho_aabb_rh_zo(input_box input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2159,10 +2159,10 @@
 
   настроить матрицу ортогональной проекции единицы
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L26602):**
 
   ```lm2
-  math\linear\cglm\ortho_default(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\ortho_default(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2175,10 +2175,10 @@
 
   настройте единичную матрицу ортогональной проекции с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26609):**
 
   ```lm2
-  math\linear\cglm\ortho_default_lh_no(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\ortho_default_lh_no(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2191,10 +2191,10 @@
 
   настройте единичную матрицу ортогональной проекции с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26616):**
 
   ```lm2
-  math\linear\cglm\ortho_default_lh_zo(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\ortho_default_lh_zo(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2207,10 +2207,10 @@
 
   настройте единичную матрицу ортогональной проекции с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26623):**
 
   ```lm2
-  math\linear\cglm\ortho_default_rh_no(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\ortho_default_rh_no(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2223,10 +2223,10 @@
 
   настройте единичную матрицу ортогональной проекции с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26630):**
 
   ```lm2
-  math\linear\cglm\ortho_default_rh_zo(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\ortho_default_rh_zo(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2239,10 +2239,10 @@
 
   настроить матрицу ортогональной проекции с заданным размером CUBE
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L27048):**
 
   ```lm2
-  math\linear\cglm\ortho_default_s(aspect := input_aspect; size := input_size; dest := input_dest)
+  math\linear\cglm\ortho_default_s(input_aspect input_size input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2255,10 +2255,10 @@
 
   настроить матрицу ортогональной проекции с заданным размером CUBE с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27057):**
 
   ```lm2
-  math\linear\cglm\ortho_default_s_lh_no(aspect := input_aspect; size := input_size; dest := input_dest)
+  math\linear\cglm\ortho_default_s_lh_no(input_aspect input_size input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2271,10 +2271,10 @@
 
   настроить матрицу ортогональной проекции с заданным размером CUBE с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27066):**
 
   ```lm2
-  math\linear\cglm\ortho_default_s_lh_zo(aspect := input_aspect; size := input_size; dest := input_dest)
+  math\linear\cglm\ortho_default_s_lh_zo(input_aspect input_size input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2287,10 +2287,10 @@
 
   настроить матрицу ортогональной проекции с заданным размером CUBE с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27075):**
 
   ```lm2
-  math\linear\cglm\ortho_default_s_rh_no(aspect := input_aspect; size := input_size; dest := input_dest)
+  math\linear\cglm\ortho_default_s_rh_no(input_aspect input_size input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2303,10 +2303,10 @@
 
   настроить матрицу ортогональной проекции заданного размера CUBE с правой системой координат и пространством отсечения со значениями глубины от нуля до единицы.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27084):**
 
   ```lm2
-  math\linear\cglm\ortho_default_s_rh_zo(aspect := input_aspect; size := input_size; dest := input_dest)
+  math\linear\cglm\ortho_default_s_rh_zo(input_aspect input_size input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2319,10 +2319,10 @@
 
   настройте матрицу ортогональной проекции с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27594):**
 
   ```lm2
-  math\linear\cglm\ortho_lh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\ortho_lh_no(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2335,10 +2335,10 @@
 
   настройте матрицу ортогональной проекции с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27606):**
 
   ```lm2
-  math\linear\cglm\ortho_lh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\ortho_lh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2351,10 +2351,10 @@
 
   настройте матрицу ортогональной проекции с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27618):**
 
   ```lm2
-  math\linear\cglm\ortho_rh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\ortho_rh_no(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2367,10 +2367,10 @@
 
   настройте матрицу ортогональной проекции с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27630):**
 
   ```lm2
-  math\linear\cglm\ortho_rh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\ortho_rh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2381,421 +2381,421 @@
 
 - [`math\linear\glmc_ortho`](../../docs/core_catalog/bindings/math.lm2#L27526)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho`](../../docs/core_catalog/bindings/math.lm2#L27526):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\glmc_ortho(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L25)
+  Источник: [cam.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L25) · [cam.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L22)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5661efce0a541f12).
 
 - [`math\linear\glmc_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L18452)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L18452):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb(box := input_box; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb(input_box input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:32](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L32)
+  Источник: [cam.h:32](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L32) · [cam.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_99fa5debef67fb7d).
 
 - [`math\linear\glmc_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18458)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18458):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_lh_no(box := input_box; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_lh_no(input_box input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_lh_no.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L25)
+  Источник: [ortho_lh_no.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L25) · [ortho_lh_no.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_lh_no.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_10e0b028afc7c95f).
 
 - [`math\linear\glmc_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18464)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18464):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_lh_zo(box := input_box; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_lh_zo(input_box input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_lh_zo.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L25)
+  Источник: [ortho_lh_zo.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L25) · [ortho_lh_zo.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_lh_zo.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0de83c181141776d).
 
 - [`math\linear\glmc_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L18614)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L18614):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_p(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_p(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:36](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L36)
+  Источник: [cam.h:36](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L36) · [cam.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0a4031173da9ebb4).
 
 - [`math\linear\glmc_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18621)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18621):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_p_lh_no(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_p_lh_no(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_lh_no.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L29)
+  Источник: [ortho_lh_no.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L29) · [ortho_lh_no.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_lh_no.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_46f7dd0b8921425b).
 
 - [`math\linear\glmc_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18628)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18628):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_p_lh_zo(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_p_lh_zo(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_lh_zo.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L29)
+  Источник: [ortho_lh_zo.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L29) · [ortho_lh_zo.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_lh_zo.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_76eca5cd1f2fc542).
 
 - [`math\linear\glmc_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18635)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18635):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_p_rh_no(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_p_rh_no(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_rh_no.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L29)
+  Источник: [ortho_rh_no.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L29) · [ortho_rh_no.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_rh_no.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_848377dbb7783d7d).
 
 - [`math\linear\glmc_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18642)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18642):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_p_rh_zo(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_p_rh_zo(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_rh_zo.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L29)
+  Источник: [ortho_rh_zo.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L29) · [ortho_rh_zo.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_rh_zo.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e5d1c41b4bc51b16).
 
 - [`math\linear\glmc_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L18649)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L18649):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_pz(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_pz(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:40](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L40)
+  Источник: [cam.h:40](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L40) · [cam.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e9895cedc6e4a39b).
 
 - [`math\linear\glmc_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18656)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18656):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_pz_lh_no(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_pz_lh_no(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_lh_no.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L33)
+  Источник: [ortho_lh_no.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L33) · [ortho_lh_no.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_lh_no.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8859388d32f78d58).
 
 - [`math\linear\glmc_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18663)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18663):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_pz_lh_zo(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_pz_lh_zo(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_lh_zo.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L33)
+  Источник: [ortho_lh_zo.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L33) · [ortho_lh_zo.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_lh_zo.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d871ae2ba476223c).
 
 - [`math\linear\glmc_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18670)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18670):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_pz_rh_no(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_pz_rh_no(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_rh_no.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L33)
+  Источник: [ortho_rh_no.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L33) · [ortho_rh_no.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_rh_no.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6fb27d5fd368371a).
 
 - [`math\linear\glmc_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18677)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18677):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_pz_rh_zo(box := input_box; padding := input_padding; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_pz_rh_zo(input_box input_padding input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_rh_zo.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L33)
+  Источник: [ortho_rh_zo.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L33) · [ortho_rh_zo.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_rh_zo.c#L37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d6effd72bdbdc149).
 
 - [`math\linear\glmc_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18470)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18470):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_rh_no(box := input_box; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_rh_no(input_box input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_rh_no.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L25)
+  Источник: [ortho_rh_no.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L25) · [ortho_rh_no.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_rh_no.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0aa1247ddbac458f).
 
 - [`math\linear\glmc_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18476)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18476):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_aabb_rh_zo(box := input_box; dest := input_dest)
+  math\linear\cglm\glmc_ortho_aabb_rh_zo(input_box input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_rh_zo.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L25)
+  Источник: [ortho_rh_zo.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L25) · [ortho_rh_zo.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_rh_zo.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_155349e974cc0eb6).
 
 - [`math\linear\glmc_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L26559)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L26559):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_default(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\glmc_ortho_default(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L44)
+  Источник: [cam.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L44) · [cam.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a0e21b9a85d921a6).
 
 - [`math\linear\glmc_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26565)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26565):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_default_lh_no(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\glmc_ortho_default_lh_no(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_lh_no.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L37)
+  Источник: [ortho_lh_no.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L37) · [ortho_lh_no.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_lh_no.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fba5ab4663cc4efb).
 
 - [`math\linear\glmc_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26571)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26571):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_default_lh_zo(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\glmc_ortho_default_lh_zo(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_lh_zo.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L37)
+  Источник: [ortho_lh_zo.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L37) · [ortho_lh_zo.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_lh_zo.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d031319db660fdfe).
 
 - [`math\linear\glmc_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26577)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26577):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_default_rh_no(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\glmc_ortho_default_rh_no(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_rh_no.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L37)
+  Источник: [ortho_rh_no.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L37) · [ortho_rh_no.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_rh_no.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6a1a1ca4d0b3fef3).
 
 - [`math\linear\glmc_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26583)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26583):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_default_rh_zo(aspect := input_aspect; dest := input_dest)
+  math\linear\cglm\glmc_ortho_default_rh_zo(input_aspect input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_rh_zo.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L37)
+  Источник: [ortho_rh_zo.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L37) · [ortho_rh_zo.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_rh_zo.c#L43)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_58b9c77814fbbfd9).
 
 - [`math\linear\glmc_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L27012)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L27012):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_default_s(aspect := input_aspect; size := input_size; dest := input_dest)
+  math\linear\cglm\glmc_ortho_default_s(input_aspect input_size input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L48)
+  Источник: [cam.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L48) · [cam.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L55)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5a3fc657ece46677).
 
 - [`math\linear\glmc_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27019)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27019):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_default_s_lh_no(aspect := input_aspect; size := input_size; dest := input_dest)
+  math\linear\cglm\glmc_ortho_default_s_lh_no(input_aspect input_size input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_lh_no.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L41)
+  Источник: [ortho_lh_no.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L41) · [ortho_lh_no.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_lh_no.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7ff6e62a7d268c0b).
 
 - [`math\linear\glmc_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27026)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27026):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_default_s_lh_zo(aspect := input_aspect; size := input_size; dest := input_dest)
+  math\linear\cglm\glmc_ortho_default_s_lh_zo(input_aspect input_size input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_lh_zo.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L41)
+  Источник: [ortho_lh_zo.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L41) · [ortho_lh_zo.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_lh_zo.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c45bc05c0b5f5ee8).
 
 - [`math\linear\glmc_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27033)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27033):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_default_s_rh_no(aspect := input_aspect; size := input_size; dest := input_dest)
+  math\linear\cglm\glmc_ortho_default_s_rh_no(input_aspect input_size input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_rh_no.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L41)
+  Источник: [ortho_rh_no.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L41) · [ortho_rh_no.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_rh_no.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0b02f84a54d9389a).
 
 - [`math\linear\glmc_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27040)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27040):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_default_s_rh_zo(aspect := input_aspect; size := input_size; dest := input_dest)
+  math\linear\cglm\glmc_ortho_default_s_rh_zo(input_aspect input_size input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_rh_zo.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L41)
+  Источник: [ortho_rh_zo.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L41) · [ortho_rh_zo.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_rh_zo.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c1eec311aef6ee01).
 
 - [`math\linear\glmc_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27537)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27537):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_lh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\glmc_ortho_lh_no(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_lh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L18)
+  Источник: [ortho_lh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_no.h#L18) · [ortho_lh_no.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_lh_no.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5cadf38f3ab236f2).
 
 - [`math\linear\glmc_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27548)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27548):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_lh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\glmc_ortho_lh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_lh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L18)
+  Источник: [ortho_lh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_lh_zo.h#L18) · [ortho_lh_zo.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_lh_zo.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f829ca7f5194739d).
 
 - [`math\linear\glmc_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27559)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27559):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_rh_no(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\glmc_ortho_rh_no(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_rh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L18)
+  Источник: [ortho_rh_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_no.h#L18) · [ortho_rh_no.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_rh_no.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4fc2c14391ee74ba).
 
 - [`math\linear\glmc_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27570)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27570):**
 
   ```lm2
-  math\linear\cglm\glmc_ortho_rh_zo(left := input_left; right := input_right; bottom := input_bottom; top := input_top; nearZ := input_nearZ; farZ := input_farZ; dest := input_dest)
+  math\linear\cglm\glmc_ortho_rh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [ortho_rh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L18)
+  Источник: [ortho_rh_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/ortho_rh_zo.h#L18) · [ortho_rh_zo.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/ortho_rh_zo.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9bf4fd96372c3436).
 
@@ -2812,10 +2812,10 @@
 
   возвращает соотношение сторон перспективной проекции
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L11033):**
 
   ```lm2
-  math\linear\cglm\persp_aspect(proj := input_proj)
+  math\linear\cglm\persp_aspect(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2828,10 +2828,10 @@
 
   возвращает соотношение сторон перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L11039):**
 
   ```lm2
-  math\linear\cglm\persp_aspect_lh_no(proj := input_proj)
+  math\linear\cglm\persp_aspect_lh_no(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2844,10 +2844,10 @@
 
   возвращает соотношение сторон перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L11045):**
 
   ```lm2
-  math\linear\cglm\persp_aspect_lh_zo(proj := input_proj)
+  math\linear\cglm\persp_aspect_lh_zo(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2860,10 +2860,10 @@
 
   возвращает соотношение сторон перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L11051):**
 
   ```lm2
-  math\linear\cglm\persp_aspect_rh_no(proj := input_proj)
+  math\linear\cglm\persp_aspect_rh_no(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2876,10 +2876,10 @@
 
   возвращает соотношение сторон перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11057):**
 
   ```lm2
-  math\linear\cglm\persp_aspect_rh_zo(proj := input_proj)
+  math\linear\cglm\persp_aspect_rh_zo(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2892,10 +2892,10 @@
 
   разлагает усеченные значения перспективной проекции.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L20546):**
 
   ```lm2
-  math\linear\cglm\persp_decomp(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\persp_decomp(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2908,10 +2908,10 @@
 
   разлагает далеко значение перспективной проекции.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L20368):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_far(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\persp_decomp_far(input_proj input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2924,10 +2924,10 @@
 
   разлагает дальнее значение перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20375):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_far_lh_no(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\persp_decomp_far_lh_no(input_proj input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2940,10 +2940,10 @@
 
   разлагает дальнее значение перспективной проекции на значения углов с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20383):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_far_lh_zo(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\persp_decomp_far_lh_zo(input_proj input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2956,10 +2956,10 @@
 
   разлагает дальнее значение перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20390):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_far_rh_no(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\persp_decomp_far_rh_no(input_proj input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2972,10 +2972,10 @@
 
   разлагает дальнее значение перспективной проекции на значения углов с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20398):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_far_rh_zo(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\persp_decomp_far_rh_zo(input_proj input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2988,10 +2988,10 @@
 
   разлагает значения усеченной пирамиды перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20559):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_lh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\persp_decomp_lh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3004,10 +3004,10 @@
 
   разлагает значения усеченной пирамиды перспективной проекции на значения углов с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20572):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_lh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\persp_decomp_lh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3020,10 +3020,10 @@
 
   разлагается вблизи значения перспективной проекции.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L20439):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_near(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\persp_decomp_near(input_proj input_nearZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3036,10 +3036,10 @@
 
   разлагает близкое значение перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20446):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_near_lh_no(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\persp_decomp_near_lh_no(input_proj input_nearZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3052,10 +3052,10 @@
 
   разлагает ближайшее значение перспективной проекции на значения углов с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20454):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_near_lh_zo(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\persp_decomp_near_lh_zo(input_proj input_nearZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3068,10 +3068,10 @@
 
   разлагает близкое значение перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20461):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_near_rh_no(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\persp_decomp_near_rh_no(input_proj input_nearZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3084,10 +3084,10 @@
 
   разлагает ближайшее значение перспективной проекции на значения углов с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20469):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_near_rh_zo(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\persp_decomp_near_rh_zo(input_proj input_nearZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3100,10 +3100,10 @@
 
   разлагает значения усеченной пирамиды перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20585):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_rh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\persp_decomp_rh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3116,10 +3116,10 @@
 
   разлагает значения усеченной пирамиды перспективной проекции на значения углов с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20598):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_rh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\persp_decomp_rh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3132,10 +3132,10 @@
 
   разлагает левые и правые значения перспективной проекции. x означает ось x (левая/правая ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L20647):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_x(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\persp_decomp_x(input_proj input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3148,10 +3148,10 @@
 
   разлагает левые и правые значения перспективной проекции с помощью левой системы координат и пространства отсечения [-1, 1]. x означает ось x (левая/правая ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20656):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_x_lh_no(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\persp_decomp_x_lh_no(input_proj input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3164,10 +3164,10 @@
 
   разлагает левые и правые значения перспективной проекции (ZO). x означает ось x (левая/правая ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20664):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_x_lh_zo(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\persp_decomp_x_lh_zo(input_proj input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3180,10 +3180,10 @@
 
   разлагает левые и правые значения перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1]. x означает ось x (левая/правая ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20673):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_x_rh_no(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\persp_decomp_x_rh_no(input_proj input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3196,10 +3196,10 @@
 
   разлагает левые и правые значения перспективной проекции (ZO). x означает ось x (левая/правая ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20681):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_x_rh_zo(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\persp_decomp_x_rh_zo(input_proj input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3212,10 +3212,10 @@
 
   разлагает верхние и нижние значения перспективной проекции. y означает ось y (верхняя/нижняя ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L20813):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_y(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\persp_decomp_y(input_proj input_top input_bottom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3228,10 +3228,10 @@
 
   разлагает верхние и нижние значения перспективной проекции с использованием левой системы координат и пространства отсечения [-1, 1]. y обозначает ось y (верхняя/нижняя ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20822):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_y_lh_no(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\persp_decomp_y_lh_no(input_proj input_top input_bottom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3244,10 +3244,10 @@
 
   разлагает верхние и нижние значения перспективной проекции на значения углов с левой системой координат и пространством отсечения [0, 1]. y означает ось y (верхняя/нижняя ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20831):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_y_lh_zo(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\persp_decomp_y_lh_zo(input_proj input_top input_bottom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3260,10 +3260,10 @@
 
   разлагает верхние и нижние значения перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1]. y обозначает ось y (верхняя/нижняя ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20840):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_y_rh_no(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\persp_decomp_y_rh_no(input_proj input_top input_bottom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3276,10 +3276,10 @@
 
   разлагает верхние и нижние значения перспективной проекции на значения углов с правой системой координат и пространством отсечения [0, 1]. y означает ось y (верхняя/нижняя ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20849):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_y_rh_zo(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\persp_decomp_y_rh_zo(input_proj input_top input_bottom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3292,10 +3292,10 @@
 
   разлагает ближние и дальние значения перспективной проекции. z означает ось z (ближняя/дальняя ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L20729):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_z(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\persp_decomp_z(input_proj input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3308,10 +3308,10 @@
 
   разлагает ближние и дальние значения перспективной проекции с левой системой координат и пространством отсечения [-1, 1]. z обозначает ось z (ближняя/дальняя ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20738):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_z_lh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\persp_decomp_z_lh_no(input_proj input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3324,10 +3324,10 @@
 
   разлагает ближние и дальние значения перспективной проекции на значения углов с левой системой координат и пространством отсечения [0, 1]. z обозначает ось z (ближняя/дальняя ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20747):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_z_lh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\persp_decomp_z_lh_zo(input_proj input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3340,10 +3340,10 @@
 
   разлагает ближние и дальние значения перспективной проекции с правой системой координат и пространством отсечения [-1, 1]. z обозначает ось z (ближняя/дальняя ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20756):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_z_rh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\persp_decomp_z_rh_no(input_proj input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3356,10 +3356,10 @@
 
   разлагает ближние и дальние значения перспективной проекции на значения углов с правой системой координат и пространством отсечения [0, 1]. z обозначает ось z (ближняя/дальняя ось)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20765):**
 
   ```lm2
-  math\linear\cglm\persp_decomp_z_rh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\persp_decomp_z_rh_zo(input_proj input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3372,10 +3372,10 @@
 
   разлагает усеченные значения перспективной проекции. это позволяет легко получить все значения одновременно
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L20294):**
 
   ```lm2
-  math\linear\cglm\persp_decompv(proj := input_proj; dest := input_dest)
+  math\linear\cglm\persp_decompv(input_proj input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3388,10 +3388,10 @@
 
   разлагает значения усеченной пирамиды перспективной проекции с помощью левой системы координат и пространства отсечения [-1, 1]. , это позволяет легко получить все значения одновременно
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20302):**
 
   ```lm2
-  math\linear\cglm\persp_decompv_lh_no(proj := input_proj; dest := input_dest)
+  math\linear\cglm\persp_decompv_lh_no(input_proj input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3404,10 +3404,10 @@
 
   разлагает значения усеченной пирамиды перспективной проекции на значения углов с левой системой координат и пространством отсечения [0, 1]. , это позволяет легко получить все значения одновременно
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20310):**
 
   ```lm2
-  math\linear\cglm\persp_decompv_lh_zo(proj := input_proj; dest := input_dest)
+  math\linear\cglm\persp_decompv_lh_zo(input_proj input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3420,10 +3420,10 @@
 
   разлагает значения усеченной пирамиды перспективной проекции с помощью правой системы координат и пространства отсечения [-1, 1]. , это позволяет легко получить все значения одновременно
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20318):**
 
   ```lm2
-  math\linear\cglm\persp_decompv_rh_no(proj := input_proj; dest := input_dest)
+  math\linear\cglm\persp_decompv_rh_no(input_proj input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3436,10 +3436,10 @@
 
   разлагает значения усеченной пирамиды перспективной проекции на значения углов с правой системой координат и пространством отсечения [0, 1]. , это позволяет легко получить все значения одновременно
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20326):**
 
   ```lm2
-  math\linear\cglm\persp_decompv_rh_zo(proj := input_proj; dest := input_dest)
+  math\linear\cglm\persp_decompv_rh_zo(input_proj input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3452,10 +3452,10 @@
 
   возвращает угол field зрения по оси Y (в радианах)
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L11063):**
 
   ```lm2
-  math\linear\cglm\persp_fovy(proj := input_proj)
+  math\linear\cglm\persp_fovy(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3468,10 +3468,10 @@
 
   возвращает угол field зрения по оси Y (в радианах) с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L11070):**
 
   ```lm2
-  math\linear\cglm\persp_fovy_lh_no(proj := input_proj)
+  math\linear\cglm\persp_fovy_lh_no(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3484,10 +3484,10 @@
 
   возвращает угол field зрения по оси Y (в радианах) с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L11077):**
 
   ```lm2
-  math\linear\cglm\persp_fovy_lh_zo(proj := input_proj)
+  math\linear\cglm\persp_fovy_lh_zo(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3500,10 +3500,10 @@
 
   возвращает угол field зрения по оси Y (в радианах) с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L11084):**
 
   ```lm2
-  math\linear\cglm\persp_fovy_rh_no(proj := input_proj)
+  math\linear\cglm\persp_fovy_rh_no(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3516,10 +3516,10 @@
 
   возвращает угол field зрения по оси Y (в радианах) с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11091):**
 
   ```lm2
-  math\linear\cglm\persp_fovy_rh_zo(proj := input_proj)
+  math\linear\cglm\persp_fovy_rh_zo(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3532,10 +3532,10 @@
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L21762):**
 
   ```lm2
-  math\linear\cglm\persp_sizes(proj := input_proj; fovy := input_fovy; dest := input_dest)
+  math\linear\cglm\persp_sizes(input_proj input_fovy input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3548,10 +3548,10 @@
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции с левой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21771):**
 
   ```lm2
-  math\linear\cglm\persp_sizes_lh_no(proj := input_proj; fovy := input_fovy; dest := input_dest)
+  math\linear\cglm\persp_sizes_lh_no(input_proj input_fovy input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3564,10 +3564,10 @@
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции с левой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21780):**
 
   ```lm2
-  math\linear\cglm\persp_sizes_lh_zo(proj := input_proj; fovy := input_fovy; dest := input_dest)
+  math\linear\cglm\persp_sizes_lh_zo(input_proj input_fovy input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3580,10 +3580,10 @@
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции с правой системой координат и пространством отсечения [-1, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21789):**
 
   ```lm2
-  math\linear\cglm\persp_sizes_rh_no(proj := input_proj; fovy := input_fovy; dest := input_dest)
+  math\linear\cglm\persp_sizes_rh_no(input_proj input_fovy input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3596,10 +3596,10 @@
 
   возвращает размеры ближней и дальней плоскостей перспективной проекции с правой системой координат и пространством отсечения [0, 1].
 
-  **Форма вызова:**
+  **Форма вызова [`glm_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21798):**
 
   ```lm2
-  math\linear\cglm\persp_sizes_rh_zo(proj := input_proj; fovy := input_fovy; dest := input_dest)
+  math\linear\cglm\persp_sizes_rh_zo(input_proj input_fovy input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3610,701 +3610,701 @@
 
 - [`math\linear\glmc_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L10982)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L10982):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_aspect(proj := input_proj)
+  math\linear\cglm\glmc_persp_aspect(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:132](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L132)
+  Источник: [cam.h:132](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L132) · [cam.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_aa7ad9cee9b78bcc).
 
 - [`math\linear\glmc_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L10987)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L10987):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_aspect_lh_no(proj := input_proj)
+  math\linear\cglm\glmc_persp_aspect_lh_no(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L86)
+  Источник: [persp_lh_no.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L86) · [persp_lh_no.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e5ca87aa9e75aca9).
 
 - [`math\linear\glmc_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L10992)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L10992):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_aspect_lh_zo(proj := input_proj)
+  math\linear\cglm\glmc_persp_aspect_lh_zo(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L86)
+  Источник: [persp_lh_zo.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L86) · [persp_lh_zo.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ee80db376f5c22e6).
 
 - [`math\linear\glmc_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L10997)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L10997):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_aspect_rh_no(proj := input_proj)
+  math\linear\cglm\glmc_persp_aspect_rh_no(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L86)
+  Источник: [persp_rh_no.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L86) · [persp_rh_no.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_62ddf01de14f30e5).
 
 - [`math\linear\glmc_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11002)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11002):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_aspect_rh_zo(proj := input_proj)
+  math\linear\cglm\glmc_persp_aspect_rh_zo(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L86)
+  Источник: [persp_rh_zo.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L86) · [persp_rh_zo.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0f3d0dc8df28942f).
 
 - [`math\linear\glmc_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L20490)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L20490):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\glmc_persp_decomp(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L88)
+  Источник: [cam.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L88) · [cam.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6cb8d53e5a06e3a6).
 
 - [`math\linear\glmc_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L20337)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L20337):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_far(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\glmc_persp_decomp_far(input_proj input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L120)
+  Источник: [cam.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L120) · [cam.c:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L157)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b192a63460cdabe6).
 
 - [`math\linear\glmc_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20343)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20343):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_far_lh_no(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\glmc_persp_decomp_far_lh_no(input_proj input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L70)
+  Источник: [persp_lh_no.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L70) · [persp_lh_no.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L90)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2b2735501018fcfd).
 
 - [`math\linear\glmc_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20349)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20349):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_far_lh_zo(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\glmc_persp_decomp_far_lh_zo(input_proj input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L70)
+  Источник: [persp_lh_zo.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L70) · [persp_lh_zo.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L90)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_af08a9f8fddc6822).
 
 - [`math\linear\glmc_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20355)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20355):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_far_rh_no(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\glmc_persp_decomp_far_rh_no(input_proj input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L70)
+  Источник: [persp_rh_no.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L70) · [persp_rh_no.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L90)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_87f2a9faa1c3b698).
 
 - [`math\linear\glmc_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20361)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20361):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_far_rh_zo(proj := input_proj; farZ := input_farZ)
+  math\linear\cglm\glmc_persp_decomp_far_rh_zo(input_proj input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L70)
+  Источник: [persp_rh_zo.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L70) · [persp_rh_zo.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L90)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ee943502e2167a17).
 
 - [`math\linear\glmc_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20501)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20501):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_lh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\glmc_persp_decomp_lh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L41)
+  Источник: [persp_lh_no.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L41) · [persp_lh_no.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L51)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_58d785af761b6ee1).
 
 - [`math\linear\glmc_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20512)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20512):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_lh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\glmc_persp_decomp_lh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L41)
+  Источник: [persp_lh_zo.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L41) · [persp_lh_zo.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L51)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_58263120bfdcdeb9).
 
 - [`math\linear\glmc_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L20408)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L20408):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_near(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\glmc_persp_decomp_near(input_proj input_nearZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:124](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L124)
+  Источник: [cam.h:124](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L124) · [cam.c:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_96f0ae5df0396c7e).
 
 - [`math\linear\glmc_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20414)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20414):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_near_lh_no(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\glmc_persp_decomp_near_lh_no(input_proj input_nearZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L74)
+  Источник: [persp_lh_no.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L74) · [persp_lh_no.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L96)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6417a1a299655a5d).
 
 - [`math\linear\glmc_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20420)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20420):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_near_lh_zo(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\glmc_persp_decomp_near_lh_zo(input_proj input_nearZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L74)
+  Источник: [persp_lh_zo.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L74) · [persp_lh_zo.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L96)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_797536470fae2a0e).
 
 - [`math\linear\glmc_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20426)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20426):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_near_rh_no(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\glmc_persp_decomp_near_rh_no(input_proj input_nearZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L74)
+  Источник: [persp_rh_no.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L74) · [persp_rh_no.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L96)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a07f1b5bb09b2f37).
 
 - [`math\linear\glmc_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20432)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20432):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_near_rh_zo(proj := input_proj; nearZ := input_nearZ)
+  math\linear\cglm\glmc_persp_decomp_near_rh_zo(input_proj input_nearZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L74)
+  Источник: [persp_rh_zo.h:74](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L74) · [persp_rh_zo.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L96)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9a6caad036a6391f).
 
 - [`math\linear\glmc_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20523)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20523):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_rh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\glmc_persp_decomp_rh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L41)
+  Источник: [persp_rh_no.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L41) · [persp_rh_no.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L51)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4d83be62c5e94f65).
 
 - [`math\linear\glmc_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20534)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20534):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_rh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ; top := input_top; bottom := input_bottom; left := input_left; right := input_right)
+  math\linear\cglm\glmc_persp_decomp_rh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L41)
+  Источник: [persp_rh_zo.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L41) · [persp_rh_zo.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L51)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_33d8efaaba85e9a7).
 
 - [`math\linear\glmc_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L20611)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L20611):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_x(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\glmc_persp_decomp_x(input_proj input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L102)
+  Источник: [cam.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L102) · [cam.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L133)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d3d1aa3769bb286f).
 
 - [`math\linear\glmc_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20618)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20618):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_x_lh_no(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\glmc_persp_decomp_x_lh_no(input_proj input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L52)
+  Источник: [persp_lh_no.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L52) · [persp_lh_no.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L66)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_268cf4ae4a00572d).
 
 - [`math\linear\glmc_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20625)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20625):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_x_lh_zo(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\glmc_persp_decomp_x_lh_zo(input_proj input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L52)
+  Источник: [persp_lh_zo.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L52) · [persp_lh_zo.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L66)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e2c25b736358b783).
 
 - [`math\linear\glmc_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20632)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20632):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_x_rh_no(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\glmc_persp_decomp_x_rh_no(input_proj input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L52)
+  Источник: [persp_rh_no.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L52) · [persp_rh_no.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L66)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f4ea809623282189).
 
 - [`math\linear\glmc_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20639)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20639):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_x_rh_zo(proj := input_proj; left := input_left; right := input_right)
+  math\linear\cglm\glmc_persp_decomp_x_rh_zo(input_proj input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L52)
+  Источник: [persp_rh_zo.h:52](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L52) · [persp_rh_zo.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L66)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cba00fcb1c58fada).
 
 - [`math\linear\glmc_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L20777)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L20777):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_y(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\glmc_persp_decomp_y(input_proj input_top input_bottom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:108](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L108)
+  Источник: [cam.h:108](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L108) · [cam.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L141)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_06f06110195b8425).
 
 - [`math\linear\glmc_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20784)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20784):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_y_lh_no(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\glmc_persp_decomp_y_lh_no(input_proj input_top input_bottom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L58)
+  Источник: [persp_lh_no.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L58) · [persp_lh_no.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L74)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9abdb0fa3b82985a).
 
 - [`math\linear\glmc_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20791)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20791):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_y_lh_zo(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\glmc_persp_decomp_y_lh_zo(input_proj input_top input_bottom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L58)
+  Источник: [persp_lh_zo.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L58) · [persp_lh_zo.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L74)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e8e05ab67a344204).
 
 - [`math\linear\glmc_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20798)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20798):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_y_rh_no(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\glmc_persp_decomp_y_rh_no(input_proj input_top input_bottom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L58)
+  Источник: [persp_rh_no.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L58) · [persp_rh_no.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L74)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_28d50dabc324742c).
 
 - [`math\linear\glmc_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20805)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20805):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_y_rh_zo(proj := input_proj; top := input_top; bottom := input_bottom)
+  math\linear\cglm\glmc_persp_decomp_y_rh_zo(input_proj input_top input_bottom)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L58)
+  Источник: [persp_rh_zo.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L58) · [persp_rh_zo.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L74)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_407a303446be4c44).
 
 - [`math\linear\glmc_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L20693)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L20693):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_z(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glmc_persp_decomp_z(input_proj input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:114](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L114)
+  Источник: [cam.h:114](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L114) · [cam.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L149)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3f6597dfdec7c87b).
 
 - [`math\linear\glmc_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20700)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20700):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_z_lh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glmc_persp_decomp_z_lh_no(input_proj input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L64)
+  Источник: [persp_lh_no.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L64) · [persp_lh_no.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L82)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_106087bb9c42b7ee).
 
 - [`math\linear\glmc_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20707)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20707):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_z_lh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glmc_persp_decomp_z_lh_zo(input_proj input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L64)
+  Источник: [persp_lh_zo.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L64) · [persp_lh_zo.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L82)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5421415b49d247c5).
 
 - [`math\linear\glmc_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20714)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20714):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_z_rh_no(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glmc_persp_decomp_z_rh_no(input_proj input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L64)
+  Источник: [persp_rh_no.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L64) · [persp_rh_no.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L82)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c9af5c2f93812d34).
 
 - [`math\linear\glmc_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20721)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20721):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decomp_z_rh_zo(proj := input_proj; nearZ := input_nearZ; farZ := input_farZ)
+  math\linear\cglm\glmc_persp_decomp_z_rh_zo(input_proj input_nearZ input_farZ)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L64)
+  Источник: [persp_rh_zo.h:64](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L64) · [persp_rh_zo.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L82)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_605a0f13b7b9ee60).
 
 - [`math\linear\glmc_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L20263)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L20263):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decompv(proj := input_proj; dest := input_dest)
+  math\linear\cglm\glmc_persp_decompv(input_proj input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L98)
+  Источник: [cam.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L98) · [cam.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_20e203d607945ee2).
 
 - [`math\linear\glmc_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20269)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20269):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decompv_lh_no(proj := input_proj; dest := input_dest)
+  math\linear\cglm\glmc_persp_decompv_lh_no(input_proj input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L48)
+  Источник: [persp_lh_no.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L48) · [persp_lh_no.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L60)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_749e96f47b54a78a).
 
 - [`math\linear\glmc_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20275)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20275):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decompv_lh_zo(proj := input_proj; dest := input_dest)
+  math\linear\cglm\glmc_persp_decompv_lh_zo(input_proj input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L48)
+  Источник: [persp_lh_zo.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L48) · [persp_lh_zo.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L60)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9c41b8b0210d4db6).
 
 - [`math\linear\glmc_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20281)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20281):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decompv_rh_no(proj := input_proj; dest := input_dest)
+  math\linear\cglm\glmc_persp_decompv_rh_no(input_proj input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L48)
+  Источник: [persp_rh_no.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L48) · [persp_rh_no.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L60)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b440d91077eaee9f).
 
 - [`math\linear\glmc_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20287)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20287):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_decompv_rh_zo(proj := input_proj; dest := input_dest)
+  math\linear\cglm\glmc_persp_decompv_rh_zo(input_proj input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L48)
+  Источник: [persp_rh_zo.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L48) · [persp_rh_zo.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L60)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b314382b0a4938b7).
 
 - [`math\linear\glmc_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L11007)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L11007):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_fovy(proj := input_proj)
+  math\linear\cglm\glmc_persp_fovy(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:128](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L128)
+  Источник: [cam.h:128](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L128) · [cam.c:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_13d0411901241939).
 
 - [`math\linear\glmc_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L11012)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L11012):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_fovy_lh_no(proj := input_proj)
+  math\linear\cglm\glmc_persp_fovy_lh_no(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L82)
+  Источник: [persp_lh_no.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L82) · [persp_lh_no.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5c7c3e9b277062d6).
 
 - [`math\linear\glmc_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L11017)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L11017):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_fovy_lh_zo(proj := input_proj)
+  math\linear\cglm\glmc_persp_fovy_lh_zo(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L82)
+  Источник: [persp_lh_zo.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L82) · [persp_lh_zo.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0e923376086f04ea).
 
 - [`math\linear\glmc_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L11022)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L11022):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_fovy_rh_no(proj := input_proj)
+  math\linear\cglm\glmc_persp_fovy_rh_no(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L82)
+  Источник: [persp_rh_no.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L82) · [persp_rh_no.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_75380f36c7e3cee9).
 
 - [`math\linear\glmc_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11027)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L11027):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_fovy_rh_zo(proj := input_proj)
+  math\linear\cglm\glmc_persp_fovy_rh_zo(input_proj)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L82)
+  Источник: [persp_rh_zo.h:82](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L82) · [persp_rh_zo.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5a51c4eacd46db29).
 
 - [`math\linear\glmc_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L21726)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L21726):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_sizes(proj := input_proj; fovy := input_fovy; dest := input_dest)
+  math\linear\cglm\glmc_persp_sizes(input_proj input_fovy input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [cam.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L136)
+  Источник: [cam.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/cam.h#L136) · [cam.c:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/cam.c#L181)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e4cf1e9c6c56ba2d).
 
 - [`math\linear\glmc_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21733)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21733):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_sizes_lh_no(proj := input_proj; fovy := input_fovy; dest := input_dest)
+  math\linear\cglm\glmc_persp_sizes_lh_no(input_proj input_fovy input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_no.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L78)
+  Источник: [persp_lh_no.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_no.h#L78) · [persp_lh_no.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_no.c#L102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_df693b61582f5025).
 
 - [`math\linear\glmc_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21740)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21740):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_sizes_lh_zo(proj := input_proj; fovy := input_fovy; dest := input_dest)
+  math\linear\cglm\glmc_persp_sizes_lh_zo(input_proj input_fovy input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_lh_zo.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L78)
+  Источник: [persp_lh_zo.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_lh_zo.h#L78) · [persp_lh_zo.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_lh_zo.c#L102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f05a1a27100ec86b).
 
 - [`math\linear\glmc_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21747)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21747):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_sizes_rh_no(proj := input_proj; fovy := input_fovy; dest := input_dest)
+  math\linear\cglm\glmc_persp_sizes_rh_no(input_proj input_fovy input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_no.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L78)
+  Источник: [persp_rh_no.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_no.h#L78) · [persp_rh_no.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_no.c#L102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4bf6ecc81d0e47f7).
 
 - [`math\linear\glmc_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21754)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21754):**
 
   ```lm2
-  math\linear\cglm\glmc_persp_sizes_rh_zo(proj := input_proj; fovy := input_fovy; dest := input_dest)
+  math\linear\cglm\glmc_persp_sizes_rh_zo(input_proj input_fovy input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [persp_rh_zo.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L78)
+  Источник: [persp_rh_zo.h:78](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/persp_rh_zo.h#L78) · [persp_rh_zo.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/persp_rh_zo.c#L102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0b076ed879eb2320).
 
@@ -4322,10 +4322,10 @@
 
   сопоставить координаты object с координатами окна
 
-  **Форма вызова:**
+  **Форма вызова [`glm_project`](../../docs/core_catalog/bindings/math.lm2#L23842):**
 
   ```lm2
-  math\linear\cglm\project(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
+  math\linear\cglm\project(input_pos input_m input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4338,10 +4338,10 @@
 
   сопоставить координаты object с координатами окна
 
-  **Форма вызова:**
+  **Форма вызова [`glm_project_no`](../../docs/core_catalog/bindings/math.lm2#L23851):**
 
   ```lm2
-  math\linear\cglm\project_no(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
+  math\linear\cglm\project_no(input_pos input_m input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4356,10 +4356,10 @@
 
   **Результат:** проекция координаты Z
 
-  **Форма вызова:**
+  **Форма вызова [`glm_project_z`](../../docs/core_catalog/bindings/math.lm2#L23721):**
 
   ```lm2
-  math\linear\cglm\project_z(v := input_v; m := input_m)
+  math\linear\cglm\project_z(input_v input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4374,10 +4374,10 @@
 
   **Результат:** проекция координаты Z
 
-  **Форма вызова:**
+  **Форма вызова [`glm_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L23729):**
 
   ```lm2
-  math\linear\cglm\project_z_no(v := input_v; m := input_m)
+  math\linear\cglm\project_z_no(input_v input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4392,10 +4392,10 @@
 
   **Результат:** проекция координаты Z
 
-  **Форма вызова:**
+  **Форма вызова [`glm_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L23737):**
 
   ```lm2
-  math\linear\cglm\project_z_zo(v := input_v; m := input_m)
+  math\linear\cglm\project_z_zo(input_v input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4408,10 +4408,10 @@
 
   сопоставить координаты object с координатами окна
 
-  **Форма вызова:**
+  **Форма вызова [`glm_project_zo`](../../docs/core_catalog/bindings/math.lm2#L23860):**
 
   ```lm2
-  math\linear\cglm\project_zo(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
+  math\linear\cglm\project_zo(input_pos input_m input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4424,10 +4424,10 @@
 
   отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_unproject`](../../docs/core_catalog/bindings/math.lm2#L23869):**
 
   ```lm2
-  math\linear\cglm\unproject(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
+  math\linear\cglm\unproject(input_pos input_m input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4440,10 +4440,10 @@
 
   отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L23777):**
 
   ```lm2
-  math\linear\cglm\unprojecti(pos := input_pos; invMat := input_invMat; vp := input_vp; dest := input_dest)
+  math\linear\cglm\unprojecti(input_pos input_invMat input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4456,10 +4456,10 @@
 
   отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L23786):**
 
   ```lm2
-  math\linear\cglm\unprojecti_no(pos := input_pos; invMat := input_invMat; vp := input_vp; dest := input_dest)
+  math\linear\cglm\unprojecti_no(input_pos input_invMat input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4472,10 +4472,10 @@
 
   отображает указанные координаты viewport в указанное пространство [1] матрица должна содержать матрицу проекции.
 
-  **Форма вызова:**
+  **Форма вызова [`glm_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L23795):**
 
   ```lm2
-  math\linear\cglm\unprojecti_zo(pos := input_pos; invMat := input_invMat; vp := input_vp; dest := input_dest)
+  math\linear\cglm\unprojecti_zo(input_pos input_invMat input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4486,141 +4486,141 @@
 
 - [`math\linear\glmc_project`](../../docs/core_catalog/bindings/math.lm2#L23809)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_project`](../../docs/core_catalog/bindings/math.lm2#L23809):**
 
   ```lm2
-  math\linear\cglm\glmc_project(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
+  math\linear\cglm\glmc_project(input_pos input_m input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [project.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L26)
+  Источник: [project.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L26) · [project.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/project.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0e99ecb9f11f4c07).
 
 - [`math\linear\glmc_project_no`](../../docs/core_catalog/bindings/math.lm2#L23817)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_project_no`](../../docs/core_catalog/bindings/math.lm2#L23817):**
 
   ```lm2
-  math\linear\cglm\glmc_project_no(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
+  math\linear\cglm\glmc_project_no(input_pos input_m input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [project_no.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_no.h#L22)
+  Источник: [project_no.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_no.h#L22) · [project_no.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/project_no.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_62b54576825777f7).
 
 - [`math\linear\glmc_project_z`](../../docs/core_catalog/bindings/math.lm2#L23696)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_project_z`](../../docs/core_catalog/bindings/math.lm2#L23696):**
 
   ```lm2
-  math\linear\cglm\glmc_project_z(pos := input_pos; m := input_m)
+  math\linear\cglm\glmc_project_z(input_pos input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [project.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L30)
+  Источник: [project.h:30](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L30) · [project.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/project.c#L31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e7a1c175459340c1).
 
 - [`math\linear\glmc_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L23702)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L23702):**
 
   ```lm2
-  math\linear\cglm\glmc_project_z_no(pos := input_pos; m := input_m)
+  math\linear\cglm\glmc_project_z_no(input_pos input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [project_no.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_no.h#L26)
+  Источник: [project_no.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_no.h#L26) · [project_no.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/project_no.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4b7eb401ce302191).
 
 - [`math\linear\glmc_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L23708)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L23708):**
 
   ```lm2
-  math\linear\cglm\glmc_project_z_zo(pos := input_pos; m := input_m)
+  math\linear\cglm\glmc_project_z_zo(input_pos input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [project_zo.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_zo.h#L26)
+  Источник: [project_zo.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_zo.h#L26) · [project_zo.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/project_zo.c#L25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_97bef63ec98e47b0).
 
 - [`math\linear\glmc_project_zo`](../../docs/core_catalog/bindings/math.lm2#L23825)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_project_zo`](../../docs/core_catalog/bindings/math.lm2#L23825):**
 
   ```lm2
-  math\linear\cglm\glmc_project_zo(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
+  math\linear\cglm\glmc_project_zo(input_pos input_m input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [project_zo.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_zo.h#L22)
+  Источник: [project_zo.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_zo.h#L22) · [project_zo.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/project_zo.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_688c8668beb3df89).
 
 - [`math\linear\glmc_unproject`](../../docs/core_catalog/bindings/math.lm2#L23833)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_unproject`](../../docs/core_catalog/bindings/math.lm2#L23833):**
 
   ```lm2
-  math\linear\cglm\glmc_unproject(pos := input_pos; m := input_m; vp := input_vp; dest := input_dest)
+  math\linear\cglm\glmc_unproject(input_pos input_m input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [project.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L22)
+  Источник: [project.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L22) · [project.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/project.c#L19)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_74480b0dd0f85e38).
 
 - [`math\linear\glmc_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L23752)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L23752):**
 
   ```lm2
-  math\linear\cglm\glmc_unprojecti(pos := input_pos; invMat := input_invMat; vp := input_vp; dest := input_dest)
+  math\linear\cglm\glmc_unprojecti(input_pos input_invMat input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [project.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L18)
+  Источник: [project.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/project.h#L18) · [project.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/project.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bc471cf25e5e9877).
 
 - [`math\linear\glmc_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L23760)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L23760):**
 
   ```lm2
-  math\linear\cglm\glmc_unprojecti_no(pos := input_pos; invMat := input_invMat; vp := input_vp; dest := input_dest)
+  math\linear\cglm\glmc_unprojecti_no(input_pos input_invMat input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [project_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_no.h#L18)
+  Источник: [project_no.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_no.h#L18) · [project_no.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/project_no.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_123af4bd2580fe54).
 
 - [`math\linear\glmc_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L23768)
 
-  **Форма вызова:**
+  **Форма вызова [`glmc_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L23768):**
 
   ```lm2
-  math\linear\cglm\glmc_unprojecti_zo(pos := input_pos; invMat := input_invMat; vp := input_vp; dest := input_dest)
+  math\linear\cglm\glmc_unprojecti_zo(input_pos input_invMat input_vp input_dest)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [project_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_zo.h#L18)
+  Источник: [project_zo.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/clipspace/project_zo.h#L18) · [project_zo.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/clipspace/project_zo.c#L13)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b73cd4f5f9408a63).
 

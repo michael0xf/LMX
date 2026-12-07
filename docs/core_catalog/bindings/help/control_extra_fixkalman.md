@@ -4,15 +4,17 @@ Pinned source version: `snapshot fda184f12e42`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_8740c90190cacdde"></a>
 ## `kalman_correct`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] The Kalman Filter structure to correct. |
-| `kfm` | `kalman16_observation_t *` | Parameter of the source C declaration. |
+| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure to correct. |
+| `kfm` | `@c.kalman16_observation_t` | — |
 
 ```c
 HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm )
@@ -22,10 +24,10 @@ Performs the measurement update step.
 
 **Native result:** `HOT NONNULL void`.
 
-**Call shape:**
+**Call shape [`kalman_correct`](../math.lm2#L1570):**
 
 ```lm2
-math\filter\fixkalman\kalman_correct(kf := input_kf; kfm := input_kfm)
+math\filter\fixkalman\kalman_correct(input_kf input_kfm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,10 +40,10 @@ Source: [fixkalman.c:675](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] The Kalman Filter structure to correct. |
-| `kfm` | `kalman16_observation_t *` | Parameter of the source C declaration. |
+| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure to correct. |
+| `kfm` | `@c.kalman16_observation_t` | — |
 
 ```c
 HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16_observation_t * kfm )
@@ -51,10 +53,10 @@ Performs the measurement update step.
 
 **Native result:** `HOT NONNULL STATIC_INLINE void`.
 
-**Call shape:**
+**Call shape [`kalman_correct_uc`](../math.lm2#L1611):**
 
 ```lm2
-math\filter\fixkalman\kalman_correct_uc(kf := input_kf; kfm := input_kfm)
+math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,10 +69,10 @@ Source: [fixkalman.h:545](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `register kalman16_uc_t * const` | [in] The Kalman Filter structure to predict with. |
-| `deltaT` | `register fix16_t` | [in] The time differential (seconds) |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] The Kalman Filter structure to predict with. |
+| `deltaT` | `c.fix16_t` | [in] The time differential (seconds) |
 
 ```c
 HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )
@@ -85,10 +87,10 @@ Performs the time update / prediction step of only the state covariance matrix
 see: kalman_predict_uc
 see: kalman_predict_P_tuned_uc
 
-**Call shape:**
+**Call shape [`kalman_cpredict_P_uc`](../math.lm2#L1510):**
 
 ```lm2
-math\filter\fixkalman\kalman_cpredict_P_uc(kf := input_kf; deltaT := input_deltaT)
+math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,10 +103,10 @@ Source: [fixkalman.c:546](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] The Kalman Filter structure to predict with. |
-| `deltaT` | `register fix16_t` | [in] The time differential (seconds)  This call assumes that the input covariance and variables are already set in the filter structure. |
+| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure to predict with. |
+| `deltaT` | `c.fix16_t` | [in] The time differential (seconds)  This call assumes that the input covariance and variables are already set in the filter structure. |
 
 ```c
 NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , register fix16_t deltaT )
@@ -117,10 +119,10 @@ Performs the continous-time filter time update / prediction step with integratio
 see: kalman_predict_x
 see: kalman_predict_P
 
-**Call shape:**
+**Call shape [`kalman_cpredict_uc`](../math.lm2#L1584):**
 
 ```lm2
-math\filter\fixkalman\kalman_cpredict_uc(kf := input_kf; deltaT := input_deltaT)
+math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,10 +135,10 @@ Source: [fixkalman.h:485](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `register kalman16_uc_t * const` | [in] The Kalman Filter structure to predict with. |
-| `deltaT` | `register fix16_t` | [in] The time differential (seconds) |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] The Kalman Filter structure to predict with. |
+| `deltaT` | `c.fix16_t` | [in] The time differential (seconds) |
 
 ```c
 HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )
@@ -151,10 +153,10 @@ Performs the time update / prediction step of only the state vector
 see: kalman_predict_uc
 see: kalman_predict_tuned_uc
 
-**Call shape:**
+**Call shape [`kalman_cpredict_x_uc`](../math.lm2#L1517):**
 
 ```lm2
-math\filter\fixkalman\kalman_cpredict_x_uc(kf := input_kf; deltaT := input_deltaT)
+math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -167,11 +169,11 @@ Source: [fixkalman.c:454](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_t * const` | [in] The Kalman Filter structure to initialize |
-| `num_states` | `uint_fast8_t` | [in] The number of state variables |
-| `num_inputs` | `uint_fast8_t` | [in] The number of input variables |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] The Kalman Filter structure to initialize |
+| `num_states` | `c.uint_fast8_t` | [in] The number of state variables |
+| `num_inputs` | `c.uint_fast8_t` | [in] The number of input variables |
 
 ```c
 COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_t num_states , uint_fast8_t num_inputs )
@@ -181,10 +183,10 @@ Initializes the Kalman Filter
 
 **Native result:** `COLD NONNULL void`.
 
-**Call shape:**
+**Call shape [`kalman_filter_initialize`](../math.lm2#L1497):**
 
 ```lm2
-math\filter\fixkalman\kalman_filter_initialize(kf := input_kf; num_states := input_num_states; num_inputs := input_num_inputs)
+math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -197,10 +199,10 @@ Source: [fixkalman.h:158](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_uc_t * const` | [in] The Kalman Filter structure to initialize |
-| `num_states` | `uint_fast8_t` | [in] The number of state variables |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] The Kalman Filter structure to initialize |
+| `num_states` | `c.uint_fast8_t` | [in] The number of state variables |
 
 ```c
 COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_fast8_t num_states )
@@ -210,10 +212,10 @@ Initializes the Kalman Filter
 
 **Native result:** `COLD NONNULL void`.
 
-**Call shape:**
+**Call shape [`kalman_filter_initialize_uc`](../math.lm2#L1542):**
 
 ```lm2
-math\filter\fixkalman\kalman_filter_initialize_uc(kf := input_kf; num_states := input_num_states)
+math\filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -226,9 +228,9 @@ Source: [fixkalman.h:393](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] The Kalman Filter structure |
+| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_covariance ( kalman16_t * kf )
@@ -238,10 +240,10 @@ Gets a pointer to the input covariance matrix P.
 
 **Result:** The input covariance matrix.
 
-**Call shape:**
+**Call shape [`kalman_get_input_covariance`](../math.lm2#L1663):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_input_covariance(kf := input_kf)
+math\filter\fixkalman\kalman_get_input_covariance(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -254,9 +256,9 @@ Source: [fixkalman.h:327](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] The Kalman Filter structure |
+| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_transition ( kalman16_t * kf )
@@ -266,10 +268,10 @@ Gets a pointer to the input transition matrix B.
 
 **Result:** The input transition matrix B.
 
-**Call shape:**
+**Call shape [`kalman_get_input_transition`](../math.lm2#L1670):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_input_transition(kf := input_kf)
+math\filter\fixkalman\kalman_get_input_transition(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -282,9 +284,9 @@ Source: [fixkalman.h:316](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] The Kalman Filter structure |
+| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_vector ( kalman16_t * kf )
@@ -294,10 +296,10 @@ Gets a pointer to the input vector u.
 
 **Result:** The input vector u.
 
-**Call shape:**
+**Call shape [`kalman_get_input_vector`](../math.lm2#L1677):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_input_vector(kf := input_kf)
+math\filter\fixkalman\kalman_get_input_vector(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -310,9 +312,9 @@ Source: [fixkalman.h:305](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kfm` | `kalman16_observation_t *` | [in] The Kalman Filter measurement structure. |
+| `kfm` | `@c.kalman16_observation_t` | [in] The Kalman Filter measurement structure. |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_process_noise ( kalman16_observation_t * kfm )
@@ -322,10 +324,10 @@ Gets a pointer to the process noise matrix R.
 
 **Result:** The process noise matrix R.
 
-**Call shape:**
+**Call shape [`kalman_get_observation_process_noise`](../math.lm2#L1623):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_observation_process_noise(kfm := input_kfm)
+math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -338,9 +340,9 @@ Source: [fixkalman.h:376](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kfm` | `kalman16_observation_t *` | [in] The Kalman Filter measurement structure. |
+| `kfm` | `@c.kalman16_observation_t` | [in] The Kalman Filter measurement structure. |
 
 ```c
 RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_transformation ( kalman16_observation_t * kfm )
@@ -350,10 +352,10 @@ Gets a pointer to the measurement transformation matrix H.
 
 **Result:** The measurement transformation matrix H.
 
-**Call shape:**
+**Call shape [`kalman_get_observation_transformation`](../math.lm2#L1641):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_observation_transformation(kfm := input_kfm)
+math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,9 +368,9 @@ Source: [fixkalman.h:365](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kfm` | `kalman16_observation_t *` | [in] The Kalman Filter measurement structure. |
+| `kfm` | `@c.kalman16_observation_t` | [in] The Kalman Filter measurement structure. |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_vector ( kalman16_observation_t * kfm )
@@ -378,10 +380,10 @@ Gets a pointer to the measurement vector z.
 
 **Result:** The measurement vector z.
 
-**Call shape:**
+**Call shape [`kalman_get_observation_vector`](../math.lm2#L1630):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_observation_vector(kfm := input_kfm)
+math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,9 +396,9 @@ Source: [fixkalman.h:354](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] The Kalman Filter structure |
+| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition ( kalman16_t * kf )
@@ -406,10 +408,10 @@ Gets a pointer to the state transition matrix A.
 
 **Result:** The state transition matrix A.
 
-**Call shape:**
+**Call shape [`kalman_get_state_transition`](../math.lm2#L1684):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_transition(kf := input_kf)
+math\filter\fixkalman\kalman_get_state_transition(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -422,9 +424,9 @@ Source: [fixkalman.h:283](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] The Kalman Filter structure |
+| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition_uc ( kalman16_uc_t * kf )
@@ -434,10 +436,10 @@ Gets a pointer to the state transition matrix A.
 
 **Result:** The state transition matrix A.
 
-**Call shape:**
+**Call shape [`kalman_get_state_transition_uc`](../math.lm2#L1714):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_transition_uc(kf := input_kf)
+math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,9 +452,9 @@ Source: [fixkalman.h:567](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] The Kalman Filter structure |
+| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector ( kalman16_t * kf )
@@ -462,10 +464,10 @@ Gets a pointer to the state vector x.
 
 **Result:** The state vector x.
 
-**Call shape:**
+**Call shape [`kalman_get_state_vector`](../math.lm2#L1691):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_vector(kf := input_kf)
+math\filter\fixkalman\kalman_get_state_vector(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -478,9 +480,9 @@ Source: [fixkalman.h:272](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] The Kalman Filter structure |
+| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector_uc ( kalman16_uc_t * kf )
@@ -490,10 +492,10 @@ Gets a pointer to the state vector x.
 
 **Result:** The state vector x.
 
-**Call shape:**
+**Call shape [`kalman_get_state_vector_uc`](../math.lm2#L1721):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_vector_uc(kf := input_kf)
+math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,9 +508,9 @@ Source: [fixkalman.h:556](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] The Kalman Filter structure |
+| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance ( kalman16_t * kf )
@@ -518,10 +520,10 @@ Gets a pointer to the system covariance matrix P.
 
 **Result:** The system covariance matrix.
 
-**Call shape:**
+**Call shape [`kalman_get_system_covariance`](../math.lm2#L1702):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_system_covariance(kf := input_kf)
+math\filter\fixkalman\kalman_get_system_covariance(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -534,9 +536,9 @@ Source: [fixkalman.h:294](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] The Kalman Filter structure |
+| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance_uc ( kalman16_uc_t * kf )
@@ -546,10 +548,10 @@ Gets a pointer to the system covariance matrix P.
 
 **Result:** The system covariance matrix.
 
-**Call shape:**
+**Call shape [`kalman_get_system_covariance_uc`](../math.lm2#L1732):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_system_covariance_uc(kf := input_kf)
+math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -562,9 +564,9 @@ Source: [fixkalman.h:578](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] The Kalman Filter structure |
+| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure |
 
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_process_noise_uc ( kalman16_uc_t * kf )
@@ -574,10 +576,10 @@ Gets a pointer to the system process noise vector.
 
 **Result:** The process noise vector.
 
-**Call shape:**
+**Call shape [`kalman_get_system_process_noise_uc`](../math.lm2#L1739):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_system_process_noise_uc(kf := input_kf)
+math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -590,11 +592,11 @@ Source: [fixkalman.h:589](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kfm` | `kalman16_observation_t * const` | [in] The Kalman Filter measurement structure to initialize |
-| `num_states` | `uint_fast8_t` | [in] The number of states |
-| `num_observations` | `uint_fast8_t` | [in] The number of observations |
+| `kfm` | `c.lmx_control_extra_fixkalman_kalman16_observation_t_const_f4857787b4` | [in] The Kalman Filter measurement structure to initialize |
+| `num_states` | `c.uint_fast8_t` | [in] The number of states |
+| `num_observations` | `c.uint_fast8_t` | [in] The number of observations |
 
 ```c
 COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * const kfm , uint_fast8_t num_states , uint_fast8_t num_observations )
@@ -604,10 +606,10 @@ Sets the measurement vector
 
 **Native result:** `COLD LEAF NONNULL void`.
 
-**Call shape:**
+**Call shape [`kalman_observation_initialize`](../math.lm2#L1469):**
 
 ```lm2
-math\filter\fixkalman\kalman_observation_initialize(kfm := input_kfm; num_states := input_num_states; num_observations := input_num_observations)
+math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -620,9 +622,9 @@ Source: [fixkalman.h:344](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] The Kalman Filter structure to predict with. |
+| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure to predict with. |
 
 ```c
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )
@@ -635,10 +637,10 @@ Performs the time update / prediction step.
 see: kalman_predict_x
 see: kalman_predict_P
 
-**Call shape:**
+**Call shape [`kalman_predict`](../math.lm2#L1652):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict(kf := input_kf)
+math\filter\fixkalman\kalman_predict(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -651,9 +653,9 @@ Source: [fixkalman.h:201](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `register kalman16_t * const` | [in] The Kalman Filter structure to predict with. |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] The Kalman Filter structure to predict with. |
 
 ```c
 HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )
@@ -666,10 +668,10 @@ Performs the time update / prediction step of only the state covariance matrix
 see: kalman_predict
 see: kalman_predict_P_tuned
 
-**Call shape:**
+**Call shape [`kalman_predict_P`](../math.lm2#L1431):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P(kf := input_kf)
+math\filter\fixkalman\kalman_predict_P(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,10 +684,10 @@ Source: [fixkalman.h:177](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `register kalman16_t * const` | [in] The Kalman Filter structure to predict with. |
-| `lambda` | `fix16_t` | Parameter of the source C declaration. |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] The Kalman Filter structure to predict with. |
+| `lambda` | `c.fix16_t` | — |
 
 ```c
 HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16_t lambda )
@@ -698,10 +700,10 @@ Performs the time update / prediction step of only the state covariance matrix
 see: kalman_predict_tuned
 see: kalman_predict_P
 
-**Call shape:**
+**Call shape [`kalman_predict_P_tuned`](../math.lm2#L1482):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P_tuned(kf := input_kf; lambda := input_lambda)
+math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -714,10 +716,10 @@ Source: [fixkalman.c:575](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `register kalman16_uc_t * const` | [in] The Kalman Filter structure to predict with. |
-| `lambda` | `fix16_t` | Parameter of the source C declaration. |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] The Kalman Filter structure to predict with. |
+| `lambda` | `c.fix16_t` | — |
 
 ```c
 HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf , fix16_t lambda )
@@ -730,10 +732,10 @@ Performs the time update / prediction step of only the state covariance matrix
 see: kalman_predict_tuned_uc
 see: kalman_predict_P_uc
 
-**Call shape:**
+**Call shape [`kalman_predict_P_tuned_uc`](../math.lm2#L1529):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P_tuned_uc(kf := input_kf; lambda := input_lambda)
+math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,9 +748,9 @@ Source: [fixkalman.c:632](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `register kalman16_uc_t * const` | [in] The Kalman Filter structure to predict with. |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] The Kalman Filter structure to predict with. |
 
 ```c
 HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )
@@ -761,10 +763,10 @@ Performs the time update / prediction step of only the state covariance matrix
 see: kalman_predict_uc
 see: kalman_predict_P_tuned_uc
 
-**Call shape:**
+**Call shape [`kalman_predict_P_uc`](../math.lm2#L1448):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P_uc(kf := input_kf)
+math\filter\fixkalman\kalman_predict_P_uc(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -777,10 +779,10 @@ Source: [fixkalman.h:422](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_t *` | [in] The Kalman Filter structure to predict with. |
-| `lambda` | `fix16_t` | [in] Lambda factor (`0` < {`lambda`} <= `1`) to forcibly reduce prediction certainty. Smaller values mean larger uncertainty.  This call assumes that the input covariance and variables are already set in the filter structure. |
+| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure to predict with. |
+| `lambda` | `c.fix16_t` | [in] Lambda factor (`0` < {`lambda`} <= `1`) to forcibly reduce prediction certainty. Smaller values mean larger uncertainty.  This call assumes that the input covariance and variables are already set in the filter structure. |
 
 ```c
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , fix16_t lambda )
@@ -793,10 +795,10 @@ Performs the time update / prediction step.
 see: kalman_predict_x
 see: kalman_predict_P_tuned
 
-**Call shape:**
+**Call shape [`kalman_predict_tuned`](../math.lm2#L1557):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_tuned(kf := input_kf; lambda := input_lambda)
+math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -809,10 +811,10 @@ Source: [fixkalman.h:231](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] The Kalman Filter structure to predict with. |
-| `lambda` | `fix16_t` | [in] Lambda factor (`0` < {`lambda`} <= `1`) to forcibly reduce prediction certainty. Smaller values mean larger uncertainty.  This call assumes that the input covariance and variables are already set in the filter structure. |
+| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure to predict with. |
+| `lambda` | `c.fix16_t` | [in] Lambda factor (`0` < {`lambda`} <= `1`) to forcibly reduce prediction certainty. Smaller values mean larger uncertainty.  This call assumes that the input covariance and variables are already set in the filter structure. |
 
 ```c
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * kf , fix16_t lambda )
@@ -825,10 +827,10 @@ Performs the time update / prediction step.
 see: kalman_predict_x
 see: kalman_predict_P_tuned
 
-**Call shape:**
+**Call shape [`kalman_predict_tuned_uc`](../math.lm2#L1598):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_tuned_uc(kf := input_kf; lambda := input_lambda)
+math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -841,9 +843,9 @@ Source: [fixkalman.h:515](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `kalman16_uc_t *` | [in] The Kalman Filter structure to predict with. |
+| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure to predict with. |
 
 ```c
 NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )
@@ -856,10 +858,10 @@ Performs the time update / prediction step.
 see: kalman_predict_x
 see: kalman_predict_P
 
-**Call shape:**
+**Call shape [`kalman_predict_uc`](../math.lm2#L1749):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_uc(kf := input_kf)
+math\filter\fixkalman\kalman_predict_uc(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -872,9 +874,9 @@ Source: [fixkalman.h:457](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `register kalman16_t * const` | [in] The Kalman Filter structure to predict with. |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] The Kalman Filter structure to predict with. |
 
 ```c
 HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )
@@ -887,10 +889,10 @@ Performs the time update / prediction step of only the state vector
 see: kalman_predict
 see: kalman_predict_tuned
 
-**Call shape:**
+**Call shape [`kalman_predict_x`](../math.lm2#L1437):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_x(kf := input_kf)
+math\filter\fixkalman\kalman_predict_x(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -903,9 +905,9 @@ Source: [fixkalman.h:167](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `register kalman16_uc_t * const` | [in] The Kalman Filter structure to predict with. |
+| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] The Kalman Filter structure to predict with. |
 
 ```c
 HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )
@@ -918,10 +920,10 @@ Performs the time update / prediction step of only the state vector
 see: kalman_predict_uc
 see: kalman_predict_tuned_uc
 
-**Call shape:**
+**Call shape [`kalman_predict_x_uc`](../math.lm2#L1454):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_x_uc(kf := input_kf)
+math\filter\fixkalman\kalman_predict_x_uc(input_kf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

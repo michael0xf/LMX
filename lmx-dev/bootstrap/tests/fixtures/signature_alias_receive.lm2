@@ -19,4 +19,4 @@ probe:
         int: value 0
     run:
         @A: original @first\work
-        Seen\value := consumer\apply(original; 41)
+        Seen\value := consumer\apply(original 41)

@@ -28,11 +28,11 @@ FxPipe:
         @: current value
         int: i 0
         while: i < length(heldStages)
-            @: stage \FxSeqRead\read(heldStages; i)
+            @: stage \FxSeqRead\read(heldStages i)
             @: shape FxKernel\signature(stage)
             if: length(shape\inputTypes) != 1 || shape\hasResult = 0
                 throw: FxArity()
-            current := FxApply\apply(stage; FxOne\make(current))
+            current := FxApply\apply(stage, FxOne\make(current))
             i += 1
         return: current
 ```
@@ -88,7 +88,7 @@ In LMX, the shared executor constructs right, and the library explicitly perform
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 370 | 18 |
+| LMX | 369 | 18 |
 | Java | 215 | 8 |
 | Go | 111 | 5 |
 

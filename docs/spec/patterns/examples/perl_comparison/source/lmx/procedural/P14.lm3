@@ -13,12 +13,12 @@ Example:
                 if: i = begin
                     empty += 1
                 []char: part []
-                sys\resize(part; i - begin)
+                sys\resize(part, i - begin)
                 int: j 0
                 while: j < length(part)
                     part[j] := text[begin + j]
                     j += 1
-                FxSeqPush\append(out; (part record))
+                FxSeqPush\append(out, (part record))
                 if: i = length(text)
                     return: (out; length(out) = columns; empty)
                 begin := i + 1

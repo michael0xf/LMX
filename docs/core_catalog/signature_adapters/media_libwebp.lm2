@@ -9,7 +9,7 @@ C99CallbackAdapters_media_libwebp:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_libwebp\Callbacks\WebPProgressHook; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_libwebp\capi_abfa49316b3d6ef6; sourceId := "capi_abfa49316b3d6ef6"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_libwebp\Callbacks\WebPProgressHook, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_libwebp\capi_abfa49316b3d6ef6, sourceId := "capi_abfa49316b3d6ef6", context := context, owner := owner, lifetime := lifetime)
         ---
         WebPWriterFunction:
             @C99Signatures_media_libwebp\Callbacks\WebPWriterFunction: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_media_libwebp:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_libwebp\Callbacks\WebPWriterFunction; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_libwebp\capi_de07f220e59fb6ef; sourceId := "capi_de07f220e59fb6ef"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_libwebp\Callbacks\WebPWriterFunction, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_libwebp\capi_de07f220e59fb6ef, sourceId := "capi_de07f220e59fb6ef", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_media_libwebp:
     Callbacks:

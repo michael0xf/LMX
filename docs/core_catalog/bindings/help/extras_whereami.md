@@ -4,16 +4,18 @@ Pinned source version: `pinned upstream HEAD`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_5f8b741ff264264e"></a>
 ## `wai_getExecutablePath`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `char *` | Parameter of the source C declaration. |
-| `capacity` | `int` | Parameter of the source C declaration. |
-| `dirname_length` | `int *` | Parameter of the source C declaration. |
+| `out` | `@char` | — |
+| `capacity` | `int` | — |
+| `dirname_length` | `@int` | — |
 
 ```c
 int wai_getExecutablePath ( char * out , int capacity , int * dirname_length )
@@ -41,10 +43,10 @@ if (length > 0)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`wai_getExecutablePath`](../os.lm2#L5375):**
 
 ```lm2
-os\path\whereami\wai_getExecutablePath(out := input_out; capacity := input_capacity; dirname_length := input_dirname_length)
+os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -59,11 +61,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `char *` | Parameter of the source C declaration. |
-| `capacity` | `int` | Parameter of the source C declaration. |
-| `dirname_length` | `int *` | Parameter of the source C declaration. |
+| `out` | `@char` | — |
+| `capacity` | `int` | — |
+| `dirname_length` | `@int` | — |
 
 ```c
 int wai_getModulePath ( char * out , int capacity , int * dirname_length )
@@ -91,10 +93,10 @@ if (length > 0)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`wai_getModulePath`](../os.lm2#L5382):**
 
 ```lm2
-os\path\whereami\wai_getModulePath(out := input_out; capacity := input_capacity; dirname_length := input_dirname_length)
+os\path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

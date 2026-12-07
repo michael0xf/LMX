@@ -10,7 +10,7 @@ Group: `document\dom`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L24447) | Build and inspect DOM objects with reference-counted strings and nodes. |
+| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L24451) | Build and inspect DOM objects with reference-counted strings and nodes. |
 
 <a id="purpose-forms"></a>
 ## Forms and input controls
@@ -25,12 +25,12 @@ Form controls store values, selection state and availability. Input, select, tex
 | `action`, `method`, `enctype`, `accept_charset`, `target` | The associated form, its target/method/encoding or a field’s string value. Default_value and value represent the initial and current values. |
 | `col`, `len` | A list item and insertion position, index or returned collection. Html_for links a label to a form-control ID. |
 
-- [`document\dom\dom_html_form_element_get_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28245)
+- [`document\dom\dom_html_form_element_get_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28249)
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_get_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28249):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_accept_charset(ele := input_ele; accept_charset := input_accept_charset)
+  document\dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_accept_charset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,12 +39,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cf7f068a88a7bdf1).
 
-- [`document\dom\dom_html_form_element_get_action`](../../docs/core_catalog/bindings/document.lm2#L28256)
+- [`document\dom\dom_html_form_element_get_action`](../../docs/core_catalog/bindings/document.lm2#L28260)
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_get_action`](../../docs/core_catalog/bindings/document.lm2#L28260):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_action(ele := input_ele; action := input_action)
+  document\dom\libdom\dom_html_form_element_get_action(input_ele input_action)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -53,16 +53,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_511731d00cf621d7).
 
-- [`document\dom\dom_html_form_element_get_elements`](../../docs/core_catalog/bindings/document.lm2#L28163)
+- [`document\dom\dom_html_form_element_get_elements`](../../docs/core_catalog/bindings/document.lm2#L28167)
 
   Get the form controls under this form element
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_get_elements`](../../docs/core_catalog/bindings/document.lm2#L28167):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_elements(ele := input_ele; col := input_col)
+  document\dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -71,12 +71,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1687bde682a20db7).
 
-- [`document\dom\dom_html_form_element_get_enctype`](../../docs/core_catalog/bindings/document.lm2#L28267)
+- [`document\dom\dom_html_form_element_get_enctype`](../../docs/core_catalog/bindings/document.lm2#L28271)
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_get_enctype`](../../docs/core_catalog/bindings/document.lm2#L28271):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_enctype(ele := input_ele; enctype := input_enctype)
+  document\dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -85,16 +85,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bb84e603a43c6775).
 
-- [`document\dom\dom_html_form_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L28233)
+- [`document\dom\dom_html_form_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L28237)
 
   Get the number of form controls under this form element
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L28237):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_length(ele := input_ele; len := input_len)
+  document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -103,12 +103,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_28592d1167b2e5cd).
 
-- [`document\dom\dom_html_form_element_get_method`](../../docs/core_catalog/bindings/document.lm2#L28278)
+- [`document\dom\dom_html_form_element_get_method`](../../docs/core_catalog/bindings/document.lm2#L28282)
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_get_method`](../../docs/core_catalog/bindings/document.lm2#L28282):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_method(ele := input_ele; method := input_method)
+  document\dom\libdom\dom_html_form_element_get_method(input_ele input_method)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -117,12 +117,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_de9e437feb9669e9).
 
-- [`document\dom\dom_html_form_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L28289)
+- [`document\dom\dom_html_form_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L28293)
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L28293):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_get_target(ele := input_ele; target := input_target)
+  document\dom\libdom\dom_html_form_element_get_target(input_ele input_target)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -131,16 +131,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_748cf4e2c7674602).
 
-- [`document\dom\dom_html_form_element_reset`](../../docs/core_catalog/bindings/document.lm2#L33574)
+- [`document\dom\dom_html_form_element_reset`](../../docs/core_catalog/bindings/document.lm2#L33578)
 
   Reset this form
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_reset`](../../docs/core_catalog/bindings/document.lm2#L33578):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_reset(ele := input_ele)
+  document\dom\libdom\dom_html_form_element_reset(input_ele)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,12 +149,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a4caa5f9232517cf).
 
-- [`document\dom\dom_html_form_element_set_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28175)
+- [`document\dom\dom_html_form_element_set_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28179)
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_set_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28179):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_set_accept_charset(ele := input_ele; accept_charset := input_accept_charset)
+  document\dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_accept_charset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,12 +163,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c246d2a418376b82).
 
-- [`document\dom\dom_html_form_element_set_action`](../../docs/core_catalog/bindings/document.lm2#L28186)
+- [`document\dom\dom_html_form_element_set_action`](../../docs/core_catalog/bindings/document.lm2#L28190)
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_set_action`](../../docs/core_catalog/bindings/document.lm2#L28190):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_set_action(ele := input_ele; action := input_action)
+  document\dom\libdom\dom_html_form_element_set_action(input_ele input_action)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -177,12 +177,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_85ae3ed7f4bade9e).
 
-- [`document\dom\dom_html_form_element_set_enctype`](../../docs/core_catalog/bindings/document.lm2#L28197)
+- [`document\dom\dom_html_form_element_set_enctype`](../../docs/core_catalog/bindings/document.lm2#L28201)
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_set_enctype`](../../docs/core_catalog/bindings/document.lm2#L28201):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_set_enctype(ele := input_ele; enctype := input_enctype)
+  document\dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -191,12 +191,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7cbdae01e628c791).
 
-- [`document\dom\dom_html_form_element_set_method`](../../docs/core_catalog/bindings/document.lm2#L28208)
+- [`document\dom\dom_html_form_element_set_method`](../../docs/core_catalog/bindings/document.lm2#L28212)
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_set_method`](../../docs/core_catalog/bindings/document.lm2#L28212):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_set_method(ele := input_ele; method := input_method)
+  document\dom\libdom\dom_html_form_element_set_method(input_ele input_method)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -205,12 +205,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_149d134424d6c3e6).
 
-- [`document\dom\dom_html_form_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L28219)
+- [`document\dom\dom_html_form_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L28223)
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L28223):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_set_target(ele := input_ele; target := input_target)
+  document\dom\libdom\dom_html_form_element_set_target(input_ele input_target)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -219,16 +219,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9abb2c28aa279855).
 
-- [`document\dom\dom_html_form_element_submit`](../../docs/core_catalog/bindings/document.lm2#L33581)
+- [`document\dom\dom_html_form_element_submit`](../../docs/core_catalog/bindings/document.lm2#L33585)
 
   Submit this form
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_form_element_submit`](../../docs/core_catalog/bindings/document.lm2#L33585):**
 
   ```lm2
-  document\dom\libdom\dom_html_form_element_submit(ele := input_ele)
+  document\dom\libdom\dom_html_form_element_submit(input_ele)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -246,12 +246,12 @@ Form controls store values, selection state and availability. Input, select, tex
 | `name`, `value`, `form`, `type`, `default_value` | The associated form, its target/method/encoding or a field’s string value. Default_value and value represent the initial and current values. |
 | `disabled`, `tab_index`, `access_key`, `checked`, `default_checked`, `read_only`, `max_length`, `size` | Availability/selection state and input limits. Checked/selected is current state, default_* is initial state, and rows/cols controls text-field dimensions. |
 
-- [`document\dom\dom_html_button_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27691)
+- [`document\dom\dom_html_button_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27695)
 
-  **Call shape:**
+  **Call shape [`dom_html_button_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27695):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_access_key(button := input_button; access_key := input_access_key)
+  document\dom\libdom\dom_html_button_element_get_access_key(input_button input_access_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -260,16 +260,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_60208146b16e27cc).
 
-- [`document\dom\dom_html_button_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L27621)
+- [`document\dom\dom_html_button_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L27625)
 
   Get the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_button_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L27625):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_disabled(button := input_button; disabled := input_disabled)
+  document\dom\libdom\dom_html_button_element_get_disabled(input_button input_disabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -278,12 +278,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4dae1c164648a04e).
 
-- [`document\dom\dom_html_button_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L27679)
+- [`document\dom\dom_html_button_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L27683)
 
-  **Call shape:**
+  **Call shape [`dom_html_button_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L27683):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_form(button := input_button; form := input_form)
+  document\dom\libdom\dom_html_button_element_get_form(input_button input_form)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -292,12 +292,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_539bd056c605830e).
 
-- [`document\dom\dom_html_button_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27702)
+- [`document\dom\dom_html_button_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27706)
 
-  **Call shape:**
+  **Call shape [`dom_html_button_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27706):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_name(button := input_button; name := input_name)
+  document\dom\libdom\dom_html_button_element_get_name(input_button input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -306,12 +306,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_11e5d54dbb4f8cb7).
 
-- [`document\dom\dom_html_button_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27667)
+- [`document\dom\dom_html_button_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27671)
 
-  **Call shape:**
+  **Call shape [`dom_html_button_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27671):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_tab_index(button := input_button; tab_index := input_tab_index)
+  document\dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -320,12 +320,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_08c336c79b821f00).
 
-- [`document\dom\dom_html_button_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L27713)
+- [`document\dom\dom_html_button_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L27717)
 
-  **Call shape:**
+  **Call shape [`dom_html_button_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L27717):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_type(button := input_button; type := input_type)
+  document\dom\libdom\dom_html_button_element_get_type(input_button input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -334,12 +334,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f20f751dc5fc6f32).
 
-- [`document\dom\dom_html_button_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L27724)
+- [`document\dom\dom_html_button_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L27728)
 
-  **Call shape:**
+  **Call shape [`dom_html_button_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L27728):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_get_value(button := input_button; value := input_value)
+  document\dom\libdom\dom_html_button_element_get_value(input_button input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -348,12 +348,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4949959d8f9c6872).
 
-- [`document\dom\dom_html_button_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27633)
+- [`document\dom\dom_html_button_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27637)
 
-  **Call shape:**
+  **Call shape [`dom_html_button_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27637):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_set_access_key(button := input_button; access_key := input_access_key)
+  document\dom\libdom\dom_html_button_element_set_access_key(input_button input_access_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -362,16 +362,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4b16a01033af5df4).
 
-- [`document\dom\dom_html_button_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L27595)
+- [`document\dom\dom_html_button_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L27599)
 
   Set the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_button_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L27599):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_set_disabled(button := input_button; disabled := input_disabled)
+  document\dom\libdom\dom_html_button_element_set_disabled(input_button input_disabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -380,12 +380,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e5d19e4905587996).
 
-- [`document\dom\dom_html_button_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27644)
+- [`document\dom\dom_html_button_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27648)
 
-  **Call shape:**
+  **Call shape [`dom_html_button_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27648):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_set_name(button := input_button; name := input_name)
+  document\dom\libdom\dom_html_button_element_set_name(input_button input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,12 +394,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5ea35bc137f167ca).
 
-- [`document\dom\dom_html_button_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27607)
+- [`document\dom\dom_html_button_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27611)
 
-  **Call shape:**
+  **Call shape [`dom_html_button_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27611):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_set_tab_index(button := input_button; tab_index := input_tab_index)
+  document\dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -408,12 +408,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5459ca240bfbbb7e).
 
-- [`document\dom\dom_html_button_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L27655)
+- [`document\dom\dom_html_button_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L27659)
 
-  **Call shape:**
+  **Call shape [`dom_html_button_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L27659):**
 
   ```lm2
-  document\dom\libdom\dom_html_button_element_set_value(button := input_button; value := input_value)
+  document\dom\libdom\dom_html_button_element_set_value(input_button input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -422,16 +422,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8d57456a6152ba3e).
 
-- [`document\dom\dom_html_input_element_blur`](../../docs/core_catalog/bindings/document.lm2#L33593)
+- [`document\dom\dom_html_input_element_blur`](../../docs/core_catalog/bindings/document.lm2#L33597)
 
   Blur this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_blur`](../../docs/core_catalog/bindings/document.lm2#L33597):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_blur(ele := input_ele)
+  document\dom\libdom\dom_html_input_element_blur(input_ele)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -440,16 +440,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_55465c380e16d950).
 
-- [`document\dom\dom_html_input_element_click`](../../docs/core_catalog/bindings/document.lm2#L33600)
+- [`document\dom\dom_html_input_element_click`](../../docs/core_catalog/bindings/document.lm2#L33604)
 
   Click this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_click`](../../docs/core_catalog/bindings/document.lm2#L33604):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_click(ele := input_ele)
+  document\dom\libdom\dom_html_input_element_click(input_ele)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -458,16 +458,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f5814ba39534c6c3).
 
-- [`document\dom\dom_html_input_element_focus`](../../docs/core_catalog/bindings/document.lm2#L33607)
+- [`document\dom\dom_html_input_element_focus`](../../docs/core_catalog/bindings/document.lm2#L33611)
 
   Focus this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_focus`](../../docs/core_catalog/bindings/document.lm2#L33611):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_focus(ele := input_ele)
+  document\dom\libdom\dom_html_input_element_focus(input_ele)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -476,12 +476,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6786063f49a1ee52).
 
-- [`document\dom\dom_html_input_element_get_accept`](../../docs/core_catalog/bindings/document.lm2#L29463)
+- [`document\dom\dom_html_input_element_get_accept`](../../docs/core_catalog/bindings/document.lm2#L29467)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_accept`](../../docs/core_catalog/bindings/document.lm2#L29467):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_accept(input := input_input; accept := input_accept)
+  document\dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -490,12 +490,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7ca57ad5a28fb272).
 
-- [`document\dom\dom_html_input_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29474)
+- [`document\dom\dom_html_input_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29478)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29478):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_access_key(input := input_input; access_key := input_access_key)
+  document\dom\libdom\dom_html_input_element_get_access_key(input_input input_access_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -504,12 +504,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7153e33a136344b7).
 
-- [`document\dom\dom_html_input_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29485)
+- [`document\dom\dom_html_input_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29489)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29489):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_align(input := input_input; align := input_align)
+  document\dom\libdom\dom_html_input_element_get_align(input_input input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -518,12 +518,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_390a8211bc3367d0).
 
-- [`document\dom\dom_html_input_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29496)
+- [`document\dom\dom_html_input_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29500)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29500):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_alt(input := input_input; alt := input_alt)
+  document\dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -532,16 +532,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_18f02fae6dd59242).
 
-- [`document\dom\dom_html_input_element_get_checked`](../../docs/core_catalog/bindings/document.lm2#L29263)
+- [`document\dom\dom_html_input_element_get_checked`](../../docs/core_catalog/bindings/document.lm2#L29267)
 
   Get the checked property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_checked`](../../docs/core_catalog/bindings/document.lm2#L29267):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_checked(input := input_input; checked := input_checked)
+  document\dom\libdom\dom_html_input_element_get_checked(input_input input_checked)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -550,16 +550,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_382893322c54de57).
 
-- [`document\dom\dom_html_input_element_get_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29276)
+- [`document\dom\dom_html_input_element_get_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29280)
 
   Get the defaultChecked property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29280):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_default_checked(input := input_input; default_checked := input_default_checked)
+  document\dom\libdom\dom_html_input_element_get_default_checked(input_input input_default_checked)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -568,16 +568,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6d67032cc2a46a01).
 
-- [`document\dom\dom_html_input_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L29509)
+- [`document\dom\dom_html_input_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L29513)
 
   Get the defaultValue property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L29513):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_default_value(input := input_input; default_value := input_default_value)
+  document\dom\libdom\dom_html_input_element_get_default_value(input_input input_default_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -586,16 +586,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7fda0491e39f2897).
 
-- [`document\dom\dom_html_input_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L29289)
+- [`document\dom\dom_html_input_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L29293)
 
   Get the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L29293):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_disabled(input := input_input; disabled := input_disabled)
+  document\dom\libdom\dom_html_input_element_get_disabled(input_input input_disabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -604,12 +604,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2cd56a0038463e07).
 
-- [`document\dom\dom_html_input_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29451)
+- [`document\dom\dom_html_input_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29455)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29455):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_form(input := input_input; form := input_form)
+  document\dom\libdom\dom_html_input_element_get_form(input_input input_form)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,12 +618,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0d3f24070fdf8bbb).
 
-- [`document\dom\dom_html_input_element_get_max_length`](../../docs/core_catalog/bindings/document.lm2#L29428)
+- [`document\dom\dom_html_input_element_get_max_length`](../../docs/core_catalog/bindings/document.lm2#L29432)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_max_length`](../../docs/core_catalog/bindings/document.lm2#L29432):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_max_length(input := input_input; max_length := input_max_length)
+  document\dom\libdom\dom_html_input_element_get_max_length(input_input input_max_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -632,12 +632,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b8b4940db58b1269).
 
-- [`document\dom\dom_html_input_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29520)
+- [`document\dom\dom_html_input_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29524)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29524):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_name(input := input_input; name := input_name)
+  document\dom\libdom\dom_html_input_element_get_name(input_input input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -646,16 +646,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e9c637c65ca4e62b).
 
-- [`document\dom\dom_html_input_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L29302)
+- [`document\dom\dom_html_input_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L29306)
 
   Get the readOnly property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L29306):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_read_only(input := input_input; read_only := input_read_only)
+  document\dom\libdom\dom_html_input_element_get_read_only(input_input input_read_only)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -664,12 +664,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ede9d40d39a46322).
 
-- [`document\dom\dom_html_input_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L29416)
+- [`document\dom\dom_html_input_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L29420)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L29420):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_size(input := input_input; size := input_size)
+  document\dom\libdom\dom_html_input_element_get_size(input_input input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -678,12 +678,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ebd2ef10d7ef2f3d).
 
-- [`document\dom\dom_html_input_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29531)
+- [`document\dom\dom_html_input_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29535)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29535):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_src(input := input_input; src := input_src)
+  document\dom\libdom\dom_html_input_element_get_src(input_input input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -692,12 +692,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6c7d45c526673c73).
 
-- [`document\dom\dom_html_input_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29439)
+- [`document\dom\dom_html_input_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29443)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29443):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_tab_index(input := input_input; tab_index := input_tab_index)
+  document\dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -706,12 +706,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_722e2265af08847f).
 
-- [`document\dom\dom_html_input_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L29542)
+- [`document\dom\dom_html_input_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L29546)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L29546):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_type(input := input_input; type := input_type)
+  document\dom\libdom\dom_html_input_element_get_type(input_input input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -720,12 +720,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8455057e974dcab1).
 
-- [`document\dom\dom_html_input_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29553)
+- [`document\dom\dom_html_input_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29557)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29557):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_use_map(input := input_input; use_map := input_use_map)
+  document\dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -734,12 +734,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_401414b6842cf83e).
 
-- [`document\dom\dom_html_input_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L29564)
+- [`document\dom\dom_html_input_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L29568)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L29568):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_get_value(input := input_input; value := input_value)
+  document\dom\libdom\dom_html_input_element_get_value(input_input input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -748,16 +748,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ef69e3801d2bf568).
 
-- [`document\dom\dom_html_input_element_select`](../../docs/core_catalog/bindings/document.lm2#L33614)
+- [`document\dom\dom_html_input_element_select`](../../docs/core_catalog/bindings/document.lm2#L33618)
 
   Select this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_select`](../../docs/core_catalog/bindings/document.lm2#L33618):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_select(ele := input_ele)
+  document\dom\libdom\dom_html_input_element_select(input_ele)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -766,12 +766,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0cdcd96195f1c242).
 
-- [`document\dom\dom_html_input_element_set_accept`](../../docs/core_catalog/bindings/document.lm2#L29314)
+- [`document\dom\dom_html_input_element_set_accept`](../../docs/core_catalog/bindings/document.lm2#L29318)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_accept`](../../docs/core_catalog/bindings/document.lm2#L29318):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_accept(input := input_input; accept := input_accept)
+  document\dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,12 +780,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_676c5496b7514b67).
 
-- [`document\dom\dom_html_input_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29325)
+- [`document\dom\dom_html_input_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29329)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29329):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_access_key(input := input_input; access_key := input_access_key)
+  document\dom\libdom\dom_html_input_element_set_access_key(input_input input_access_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -794,12 +794,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_36d7faa55b8e6f22).
 
-- [`document\dom\dom_html_input_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29336)
+- [`document\dom\dom_html_input_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29340)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29340):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_align(input := input_input; align := input_align)
+  document\dom\libdom\dom_html_input_element_set_align(input_input input_align)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -808,12 +808,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_482d13d40748a60b).
 
-- [`document\dom\dom_html_input_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29347)
+- [`document\dom\dom_html_input_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29351)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29351):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_alt(input := input_input; alt := input_alt)
+  document\dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -822,16 +822,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6d966aa62c648f77).
 
-- [`document\dom\dom_html_input_element_set_checked`](../../docs/core_catalog/bindings/document.lm2#L29175)
+- [`document\dom\dom_html_input_element_set_checked`](../../docs/core_catalog/bindings/document.lm2#L29179)
 
   Set the checked property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_checked`](../../docs/core_catalog/bindings/document.lm2#L29179):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_checked(input := input_input; checked := input_checked)
+  document\dom\libdom\dom_html_input_element_set_checked(input_input input_checked)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -840,16 +840,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2425e0d08692d18a).
 
-- [`document\dom\dom_html_input_element_set_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29188)
+- [`document\dom\dom_html_input_element_set_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29192)
 
   Set the defaultChecked property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29192):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_default_checked(input := input_input; default_checked := input_default_checked)
+  document\dom\libdom\dom_html_input_element_set_default_checked(input_input input_default_checked)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -858,16 +858,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2ec129e88aa6052e).
 
-- [`document\dom\dom_html_input_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L29360)
+- [`document\dom\dom_html_input_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L29364)
 
   Set the defaultValue property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L29364):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_default_value(input := input_input; default_value := input_default_value)
+  document\dom\libdom\dom_html_input_element_set_default_value(input_input input_default_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -876,16 +876,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8f4bc41b617746d9).
 
-- [`document\dom\dom_html_input_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L29201)
+- [`document\dom\dom_html_input_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L29205)
 
   Set the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L29205):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_disabled(input := input_input; disabled := input_disabled)
+  document\dom\libdom\dom_html_input_element_set_disabled(input_input input_disabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -894,12 +894,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_931ef66083aee89a).
 
-- [`document\dom\dom_html_input_element_set_max_length`](../../docs/core_catalog/bindings/document.lm2#L29238)
+- [`document\dom\dom_html_input_element_set_max_length`](../../docs/core_catalog/bindings/document.lm2#L29242)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_max_length`](../../docs/core_catalog/bindings/document.lm2#L29242):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_max_length(input := input_input; max_length := input_max_length)
+  document\dom\libdom\dom_html_input_element_set_max_length(input_input input_max_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -908,12 +908,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4758bbbf1a5d2fb2).
 
-- [`document\dom\dom_html_input_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29371)
+- [`document\dom\dom_html_input_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29375)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29375):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_name(input := input_input; name := input_name)
+  document\dom\libdom\dom_html_input_element_set_name(input_input input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -922,16 +922,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b902b24ebb479cfd).
 
-- [`document\dom\dom_html_input_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L29214)
+- [`document\dom\dom_html_input_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L29218)
 
   Set the readOnly property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L29218):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_read_only(input := input_input; read_only := input_read_only)
+  document\dom\libdom\dom_html_input_element_set_read_only(input_input input_read_only)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,12 +940,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_33674863fbfd973e).
 
-- [`document\dom\dom_html_input_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L29226)
+- [`document\dom\dom_html_input_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L29230)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L29230):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_size(input := input_input; size := input_size)
+  document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -954,12 +954,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d638dec61d6b0114).
 
-- [`document\dom\dom_html_input_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29382)
+- [`document\dom\dom_html_input_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29386)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29386):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_src(input := input_input; src := input_src)
+  document\dom\libdom\dom_html_input_element_set_src(input_input input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -968,12 +968,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8b69e9358d3491e7).
 
-- [`document\dom\dom_html_input_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29249)
+- [`document\dom\dom_html_input_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29253)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29253):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_tab_index(input := input_input; tab_index := input_tab_index)
+  document\dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -982,12 +982,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_801c60260a23a4a3).
 
-- [`document\dom\dom_html_input_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29393)
+- [`document\dom\dom_html_input_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29397)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29397):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_use_map(input := input_input; use_map := input_use_map)
+  document\dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -996,12 +996,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b16655879bbcc0ce).
 
-- [`document\dom\dom_html_input_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L29404)
+- [`document\dom\dom_html_input_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L29408)
 
-  **Call shape:**
+  **Call shape [`dom_html_input_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L29408):**
 
   ```lm2
-  document\dom\libdom\dom_html_input_element_set_value(input := input_input; value := input_value)
+  document\dom\libdom\dom_html_input_element_set_value(input_input input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1020,14 +1020,14 @@ Form controls store values, selection state and availability. Input, select, tex
 | `disabled`, `selected`, `default_selected`, `multiple`, `size`, `tab_index` | Availability/selection state and input limits. Checked/selected is current state, default_* is initial state, and rows/cols controls text-field dimensions. |
 | `option`, `col`, `index`, `len`, `node`, `select`, `before`, `opt_group` | A list item and insertion position, index or returned collection. Html_for links a label to a form-control ID. |
 
-- [`document\dom\dom__html_select_element_add`](../../docs/core_catalog/bindings/document.lm2#L31418)
+- [`document\dom\dom__html_select_element_add`](../../docs/core_catalog/bindings/document.lm2#L31422)
 
   Functions
 
-  **Call shape:**
+  **Call shape [`dom__html_select_element_add`](../../docs/core_catalog/bindings/document.lm2#L31422):**
 
   ```lm2
-  document\dom\libdom\dom__html_select_element_add(select := input_select; ele := input_ele; before := input_before)
+  document\dom\libdom\dom__html_select_element_add(input_select input_ele input_before)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1036,16 +1036,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0dbb77b8862760f5).
 
-- [`document\dom\dom__html_select_element_get_options`](../../docs/core_catalog/bindings/document.lm2#L31432)
+- [`document\dom\dom__html_select_element_get_options`](../../docs/core_catalog/bindings/document.lm2#L31436)
 
   The collection of OPTION elements of this element
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom__html_select_element_get_options`](../../docs/core_catalog/bindings/document.lm2#L31436):**
 
   ```lm2
-  document\dom\libdom\dom__html_select_element_get_options(ele := input_ele; col := input_col)
+  document\dom\libdom\dom__html_select_element_get_options(input_ele input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1056,22 +1056,22 @@ Form controls store values, selection state and availability. Input, select, tex
 
 - [`document\dom\dom_html_opt_group_element_get_form`](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ddccbd493f1616c9)
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `dom_html_opt_group_element_get_form`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [html_opt_group_element.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_opt_group_element.h#L18)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ddccbd493f1616c9).
 
-- [`document\dom\dom_html_option_element_get_default_selected`](../../docs/core_catalog/bindings/document.lm2#L30766)
+- [`document\dom\dom_html_option_element_get_default_selected`](../../docs/core_catalog/bindings/document.lm2#L30770)
 
   Get the defaultSelected property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_option_element_get_default_selected`](../../docs/core_catalog/bindings/document.lm2#L30770):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_default_selected(option := input_option; default_selected := input_default_selected)
+  document\dom\libdom\dom_html_option_element_get_default_selected(input_option input_default_selected)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1080,16 +1080,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6064da74e61ddc54).
 
-- [`document\dom\dom_html_option_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30779)
+- [`document\dom\dom_html_option_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30783)
 
   Get the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_option_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30783):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_disabled(option := input_option; disabled := input_disabled)
+  document\dom\libdom\dom_html_option_element_get_disabled(input_option input_disabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1098,14 +1098,14 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_953bb1c777e43382).
 
-- [`document\dom\dom_html_option_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30846)
+- [`document\dom\dom_html_option_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30850)
 
   Public APIs
 
-  **Call shape:**
+  **Call shape [`dom_html_option_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30850):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_form(option := input_option; form := input_form)
+  document\dom\libdom\dom_html_option_element_get_form(input_option input_form)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1114,16 +1114,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_28613e4d7584f674).
 
-- [`document\dom\dom_html_option_element_get_index`](../../docs/core_catalog/bindings/document.lm2#L30833)
+- [`document\dom\dom_html_option_element_get_index`](../../docs/core_catalog/bindings/document.lm2#L30837)
 
   Obtain the index of this option in its parent
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_option_element_get_index`](../../docs/core_catalog/bindings/document.lm2#L30837):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_index(option := input_option; index := input_index)
+  document\dom\libdom\dom_html_option_element_get_index(input_option input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1132,16 +1132,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c5a177184d7d8e78).
 
-- [`document\dom\dom_html_option_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L30860)
+- [`document\dom\dom_html_option_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L30864)
 
   Get the label property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_option_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L30864):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_label(option := input_option; label := input_label)
+  document\dom\libdom\dom_html_option_element_get_label(input_option input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1150,16 +1150,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f37746753c57f07e).
 
-- [`document\dom\dom_html_option_element_get_selected`](../../docs/core_catalog/bindings/document.lm2#L30792)
+- [`document\dom\dom_html_option_element_get_selected`](../../docs/core_catalog/bindings/document.lm2#L30796)
 
   Get the selected property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_option_element_get_selected`](../../docs/core_catalog/bindings/document.lm2#L30796):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_selected(option := input_option; selected := input_selected)
+  document\dom\libdom\dom_html_option_element_get_selected(input_option input_selected)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1168,16 +1168,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6e42eb4232eee980).
 
-- [`document\dom\dom_html_option_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L30873)
+- [`document\dom\dom_html_option_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L30877)
 
   Get the text contained in the option
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`dom_html_option_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L30877):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_text(option := input_option; text := input_text)
+  document\dom\libdom\dom_html_option_element_get_text(input_option input_text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1186,16 +1186,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_fc27b625ad228843).
 
-- [`document\dom\dom_html_option_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L30886)
+- [`document\dom\dom_html_option_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L30890)
 
   Get the value property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_option_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L30890):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_get_value(option := input_option; value := input_value)
+  document\dom\libdom\dom_html_option_element_get_value(input_option input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1204,16 +1204,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ebb5b5fc905c9d34).
 
-- [`document\dom\dom_html_option_element_set_default_selected`](../../docs/core_catalog/bindings/document.lm2#L30726)
+- [`document\dom\dom_html_option_element_set_default_selected`](../../docs/core_catalog/bindings/document.lm2#L30730)
 
   Set the defaultSelected property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_option_element_set_default_selected`](../../docs/core_catalog/bindings/document.lm2#L30730):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_set_default_selected(option := input_option; default_selected := input_default_selected)
+  document\dom\libdom\dom_html_option_element_set_default_selected(input_option input_default_selected)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1222,16 +1222,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_df040ba60c044e13).
 
-- [`document\dom\dom_html_option_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30739)
+- [`document\dom\dom_html_option_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30743)
 
   Set the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_option_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30743):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_set_disabled(option := input_option; disabled := input_disabled)
+  document\dom\libdom\dom_html_option_element_set_disabled(input_option input_disabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1240,16 +1240,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_fd1ee1bc775e5e4f).
 
-- [`document\dom\dom_html_option_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L30806)
+- [`document\dom\dom_html_option_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L30810)
 
   Set the label property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_option_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L30810):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_set_label(option := input_option; label := input_label)
+  document\dom\libdom\dom_html_option_element_set_label(input_option input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1258,16 +1258,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a4eee432c9262df7).
 
-- [`document\dom\dom_html_option_element_set_selected`](../../docs/core_catalog/bindings/document.lm2#L30752)
+- [`document\dom\dom_html_option_element_set_selected`](../../docs/core_catalog/bindings/document.lm2#L30756)
 
   Set the selected property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_option_element_set_selected`](../../docs/core_catalog/bindings/document.lm2#L30756):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_set_selected(option := input_option; selected := input_selected)
+  document\dom\libdom\dom_html_option_element_set_selected(input_option input_selected)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1276,16 +1276,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_19b85361600d53a0).
 
-- [`document\dom\dom_html_option_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L30819)
+- [`document\dom\dom_html_option_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L30823)
 
   Set the value property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_option_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L30823):**
 
   ```lm2
-  document\dom\libdom\dom_html_option_element_set_value(option := input_option; value := input_value)
+  document\dom\libdom\dom_html_option_element_set_value(input_option input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1294,16 +1294,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3e97334399bfadd4).
 
-- [`document\dom\dom_html_options_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L30946)
+- [`document\dom\dom_html_options_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L30950)
 
   Get the length of this dom_html_options_collection
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_options_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L30950):**
 
   ```lm2
-  document\dom\libdom\dom_html_options_collection_get_length(col := input_col; len := input_len)
+  document\dom\libdom\dom_html_options_collection_get_length(input_col input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1312,16 +1312,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b9cd26c0e24f905c).
 
-- [`document\dom\dom_html_options_collection_item`](../../docs/core_catalog/bindings/document.lm2#L30916)
+- [`document\dom\dom_html_options_collection_item`](../../docs/core_catalog/bindings/document.lm2#L30920)
 
   Get the node with certain index
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_options_collection_item`](../../docs/core_catalog/bindings/document.lm2#L30920):**
 
   ```lm2
-  document\dom\libdom\dom_html_options_collection_item(col := input_col; index := input_index; node := input_node)
+  document\dom\libdom\dom_html_options_collection_item(input_col input_index input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1330,16 +1330,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_efc58562932d9a07).
 
-- [`document\dom\dom_html_options_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L30932)
+- [`document\dom\dom_html_options_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L30936)
 
   Get the node in the collection according name
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_options_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L30936):**
 
   ```lm2
-  document\dom\libdom\dom_html_options_collection_named_item(col := input_col; name := input_name; node := input_node)
+  document\dom\libdom\dom_html_options_collection_named_item(input_col input_name input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1348,14 +1348,14 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_01728e8500111ac8).
 
-- [`document\dom\dom_html_options_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33624)
+- [`document\dom\dom_html_options_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33628)
 
   Claim a reference on this collection
 
-  **Call shape:**
+  **Call shape [`dom_html_options_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33628):**
 
   ```lm2
-  document\dom\libdom\dom_html_options_collection_ref(col := input_col)
+  document\dom\libdom\dom_html_options_collection_ref(input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1364,16 +1364,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d182eee94abb5bfe).
 
-- [`document\dom\dom_html_options_collection_set_length`](../../docs/core_catalog/bindings/document.lm2#L30900)
+- [`document\dom\dom_html_options_collection_set_length`](../../docs/core_catalog/bindings/document.lm2#L30904)
 
   Set the length of this dom_html_options_collection
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_options_collection_set_length`](../../docs/core_catalog/bindings/document.lm2#L30904):**
 
   ```lm2
-  document\dom\libdom\dom_html_options_collection_set_length(col := input_col; len := input_len)
+  document\dom\libdom\dom_html_options_collection_set_length(input_col input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1382,14 +1382,14 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f2f4baafd8a6c2be).
 
-- [`document\dom\dom_html_options_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33630)
+- [`document\dom\dom_html_options_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33634)
 
   Relese a reference on this collection
 
-  **Call shape:**
+  **Call shape [`dom_html_options_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33634):**
 
   ```lm2
-  document\dom\libdom\dom_html_options_collection_unref(col := input_col)
+  document\dom\libdom\dom_html_options_collection_unref(input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1398,16 +1398,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1c8e692e399103c1).
 
-- [`document\dom\dom_html_select_element_blur`](../../docs/core_catalog/bindings/document.lm2#L24510)
+- [`document\dom\dom_html_select_element_blur`](../../docs/core_catalog/bindings/document.lm2#L24514)
 
   Blur this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_blur`](../../docs/core_catalog/bindings/document.lm2#L24514):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_blur(ele := input_ele)
+  document\dom\libdom\dom_html_select_element_blur(input_ele)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1416,16 +1416,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ae2fef6cdc3bf79b).
 
-- [`document\dom\dom_html_select_element_focus`](../../docs/core_catalog/bindings/document.lm2#L24517)
+- [`document\dom\dom_html_select_element_focus`](../../docs/core_catalog/bindings/document.lm2#L24521)
 
   Focus this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_focus`](../../docs/core_catalog/bindings/document.lm2#L24521):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_focus(ele := input_ele)
+  document\dom\libdom\dom_html_select_element_focus(input_ele)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1434,16 +1434,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bff1061d97c5f181).
 
-- [`document\dom\dom_html_select_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31460)
+- [`document\dom\dom_html_select_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31464)
 
   Whether this element is disabled
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31464):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_disabled(ele := input_ele; disabled := input_disabled)
+  document\dom\libdom\dom_html_select_element_get_disabled(input_ele input_disabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1452,16 +1452,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f6e2d958cf0e1ec0).
 
-- [`document\dom\dom_html_select_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L31568)
+- [`document\dom\dom_html_select_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L31572)
 
   Get the form associated with a select
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L31572):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_form(ele := input_ele; form := input_form)
+  document\dom\libdom\dom_html_select_element_get_form(input_ele input_form)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1470,16 +1470,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2700b8990220d450).
 
-- [`document\dom\dom_html_select_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L31554)
+- [`document\dom\dom_html_select_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L31558)
 
   Get the number of options in this select element
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L31558):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_length(ele := input_ele; len := input_len)
+  document\dom\libdom\dom_html_select_element_get_length(input_ele input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1488,16 +1488,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7dab384888552642).
 
-- [`document\dom\dom_html_select_element_get_multiple`](../../docs/core_catalog/bindings/document.lm2#L31473)
+- [`document\dom\dom_html_select_element_get_multiple`](../../docs/core_catalog/bindings/document.lm2#L31477)
 
   Whether this element can be multiple selected
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_get_multiple`](../../docs/core_catalog/bindings/document.lm2#L31477):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_multiple(ele := input_ele; multiple := input_multiple)
+  document\dom\libdom\dom_html_select_element_get_multiple(input_ele input_multiple)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1506,16 +1506,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8a40ba97213a57e3).
 
-- [`document\dom\dom_html_select_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31582)
+- [`document\dom\dom_html_select_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31586)
 
   Get the name property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31586):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_name(ele := input_ele; name := input_name)
+  document\dom\libdom\dom_html_select_element_get_name(input_ele input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1524,16 +1524,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_dbd2c5732153f61c).
 
-- [`document\dom\dom_html_select_element_get_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31514)
+- [`document\dom\dom_html_select_element_get_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31518)
 
   Get the ordinal index of the selected option
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_get_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31518):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_selected_index(ele := input_ele; index := input_index)
+  document\dom\libdom\dom_html_select_element_get_selected_index(input_ele input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1542,16 +1542,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2db8606d1ad09627).
 
-- [`document\dom\dom_html_select_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L31527)
+- [`document\dom\dom_html_select_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L31531)
 
   Get the size property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L31531):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_size(ele := input_ele; size := input_size)
+  document\dom\libdom\dom_html_select_element_get_size(input_ele input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1560,16 +1560,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2f7aac0e6793d12e).
 
-- [`document\dom\dom_html_select_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31540)
+- [`document\dom\dom_html_select_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31544)
 
   Get the tabindex property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31544):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_tab_index(ele := input_ele; tab_index := input_tab_index)
+  document\dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1578,16 +1578,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9c3174129deb0c8f).
 
-- [`document\dom\dom_html_select_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31595)
+- [`document\dom\dom_html_select_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31599)
 
   Get the type of selection control
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31599):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_type(ele := input_ele; type := input_type)
+  document\dom\libdom\dom_html_select_element_get_type(input_ele input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1596,16 +1596,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e4f5fb370fb547a6).
 
-- [`document\dom\dom_html_select_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31608)
+- [`document\dom\dom_html_select_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31612)
 
   Get the value of this form control
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31612):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_get_value(ele := input_ele; value := input_value)
+  document\dom\libdom\dom_html_select_element_get_value(input_ele input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1614,12 +1614,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7b009e187169dd64).
 
-- [`document\dom\dom_html_select_element_remove`](../../docs/core_catalog/bindings/document.lm2#L31369)
+- [`document\dom\dom_html_select_element_remove`](../../docs/core_catalog/bindings/document.lm2#L31373)
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_remove`](../../docs/core_catalog/bindings/document.lm2#L31373):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_remove(ele := input_ele; index := input_index)
+  document\dom\libdom\dom_html_select_element_remove(input_ele input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1628,16 +1628,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f1c90ccabe7672af).
 
-- [`document\dom\dom_html_select_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31344)
+- [`document\dom\dom_html_select_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31348)
 
   Set the disabled status of this element
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31348):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_disabled(ele := input_ele; disabled := input_disabled)
+  document\dom\libdom\dom_html_select_element_set_disabled(input_ele input_disabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1646,7 +1646,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_313f2d68462bba87).
 
-- [`document\dom\dom_html_select_element_set_length`](../../docs/core_catalog/bindings/document.lm2#L31446)
+- [`document\dom\dom_html_select_element_set_length`](../../docs/core_catalog/bindings/document.lm2#L31450)
 
   Set the number of options in this select element
 
@@ -1654,10 +1654,10 @@ Form controls store values, selection state and availability. Input, select, tex
 
   todo: how to deal with set the len of the children option objects?
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_set_length`](../../docs/core_catalog/bindings/document.lm2#L31450):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_length(ele := input_ele; len := input_len)
+  document\dom\libdom\dom_html_select_element_set_length(input_ele input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1666,16 +1666,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9459654aa2d4df38).
 
-- [`document\dom\dom_html_select_element_set_multiple`](../../docs/core_catalog/bindings/document.lm2#L31357)
+- [`document\dom\dom_html_select_element_set_multiple`](../../docs/core_catalog/bindings/document.lm2#L31361)
 
   Set whether this element can be multiple selected
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_set_multiple`](../../docs/core_catalog/bindings/document.lm2#L31361):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_multiple(ele := input_ele; multiple := input_multiple)
+  document\dom\libdom\dom_html_select_element_set_multiple(input_ele input_multiple)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1684,16 +1684,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_aca48347373e92de).
 
-- [`document\dom\dom_html_select_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31487)
+- [`document\dom\dom_html_select_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31491)
 
   Set the name property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31491):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_name(ele := input_ele; name := input_name)
+  document\dom\libdom\dom_html_select_element_set_name(input_ele input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1702,16 +1702,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_013cd27fd0d87091).
 
-- [`document\dom\dom_html_select_element_set_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31377)
+- [`document\dom\dom_html_select_element_set_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31381)
 
   Set the ordinal index of the selected option
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_set_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31381):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_selected_index(ele := input_ele; index := input_index)
+  document\dom\libdom\dom_html_select_element_set_selected_index(input_ele input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1720,16 +1720,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_687b7f7b915f167a).
 
-- [`document\dom\dom_html_select_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L31390)
+- [`document\dom\dom_html_select_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L31394)
 
   Set the size property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L31394):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_size(ele := input_ele; size := input_size)
+  document\dom\libdom\dom_html_select_element_set_size(input_ele input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1738,16 +1738,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3d4d14ddae1d214d).
 
-- [`document\dom\dom_html_select_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31403)
+- [`document\dom\dom_html_select_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31407)
 
   Set the tabindex property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31407):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_tab_index(ele := input_ele; tab_index := input_tab_index)
+  document\dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1756,16 +1756,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_50893561f482bab5).
 
-- [`document\dom\dom_html_select_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31500)
+- [`document\dom\dom_html_select_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31504)
 
   Set the value of this form control
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape:**
+  **Call shape [`dom_html_select_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31504):**
 
   ```lm2
-  document\dom\libdom\dom_html_select_element_set_value(ele := input_ele; value := input_value)
+  document\dom\libdom\dom_html_select_element_set_value(input_ele input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1783,16 +1783,16 @@ Form controls store values, selection state and availability. Input, select, tex
 | `name`, `value`, `default_value`, `form`, `type` | The associated form, its target/method/encoding or a field’s string value. Default_value and value represent the initial and current values. |
 | `disabled`, `read_only`, `rows`, `cols`, `tab_index`, `access_key` | Availability/selection state and input limits. Checked/selected is current state, default_* is initial state, and rows/cols controls text-field dimensions. |
 
-- [`document\dom\dom_html_text_area_element_blur`](../../docs/core_catalog/bindings/document.lm2#L33668)
+- [`document\dom\dom_html_text_area_element_blur`](../../docs/core_catalog/bindings/document.lm2#L33672)
 
   Blur this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_blur`](../../docs/core_catalog/bindings/document.lm2#L33672):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_blur(ele := input_ele)
+  document\dom\libdom\dom_html_text_area_element_blur(input_ele)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1801,16 +1801,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5834803e39f58b3d).
 
-- [`document\dom\dom_html_text_area_element_focus`](../../docs/core_catalog/bindings/document.lm2#L33675)
+- [`document\dom\dom_html_text_area_element_focus`](../../docs/core_catalog/bindings/document.lm2#L33679)
 
   Focus this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_focus`](../../docs/core_catalog/bindings/document.lm2#L33679):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_focus(ele := input_ele)
+  document\dom\libdom\dom_html_text_area_element_focus(input_ele)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1819,12 +1819,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_58fa931c5f79750b).
 
-- [`document\dom\dom_html_text_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L33069)
+- [`document\dom\dom_html_text_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L33073)
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L33073):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_access_key(text_area := input_text_area; access_key := input_access_key)
+  document\dom\libdom\dom_html_text_area_element_get_access_key(input_text_area input_access_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1833,12 +1833,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3a4c98494b4f54d1).
 
-- [`document\dom\dom_html_text_area_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L33023)
+- [`document\dom\dom_html_text_area_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L33027)
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L33027):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_cols(text_area := input_text_area; cols := input_cols)
+  document\dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_cols)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1847,16 +1847,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c5b12ee2bdf69728).
 
-- [`document\dom\dom_html_text_area_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L33082)
+- [`document\dom\dom_html_text_area_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L33086)
 
   Get the defaultValue property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L33086):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_default_value(text_area := input_text_area; default_value := input_default_value)
+  document\dom\libdom\dom_html_text_area_element_get_default_value(input_text_area input_default_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1865,16 +1865,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e6ccc14cba74d18b).
 
-- [`document\dom\dom_html_text_area_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L32949)
+- [`document\dom\dom_html_text_area_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L32953)
 
   Get the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L32953):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_disabled(text_area := input_text_area; disabled := input_disabled)
+  document\dom\libdom\dom_html_text_area_element_get_disabled(input_text_area input_disabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1883,12 +1883,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_849548b24122d699).
 
-- [`document\dom\dom_html_text_area_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L33057)
+- [`document\dom\dom_html_text_area_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L33061)
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L33061):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_form(text_area := input_text_area; form := input_form)
+  document\dom\libdom\dom_html_text_area_element_get_form(input_text_area input_form)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1897,12 +1897,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e0f4f75a52870ea2).
 
-- [`document\dom\dom_html_text_area_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L33093)
+- [`document\dom\dom_html_text_area_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L33097)
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L33097):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_name(text_area := input_text_area; name := input_name)
+  document\dom\libdom\dom_html_text_area_element_get_name(input_text_area input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1911,16 +1911,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2aadcf3288c98bc1).
 
-- [`document\dom\dom_html_text_area_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L32962)
+- [`document\dom\dom_html_text_area_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L32966)
 
   Get the readOnly property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L32966):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_read_only(text_area := input_text_area; read_only := input_read_only)
+  document\dom\libdom\dom_html_text_area_element_get_read_only(input_text_area input_read_only)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1929,12 +1929,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1dffd820ec8353b1).
 
-- [`document\dom\dom_html_text_area_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33034)
+- [`document\dom\dom_html_text_area_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33038)
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33038):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_rows(text_area := input_text_area; rows := input_rows)
+  document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_rows)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1943,12 +1943,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f87ca8e1ec325103).
 
-- [`document\dom\dom_html_text_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L33045)
+- [`document\dom\dom_html_text_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L33049)
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L33049):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_tab_index(text_area := input_text_area; tab_index := input_tab_index)
+  document\dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area input_tab_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1957,12 +1957,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9a15595e2059bbaa).
 
-- [`document\dom\dom_html_text_area_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L33104)
+- [`document\dom\dom_html_text_area_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L33108)
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L33108):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_type(text_area := input_text_area; type := input_type)
+  document\dom\libdom\dom_html_text_area_element_get_type(input_text_area input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1971,16 +1971,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ff68915e4fa87800).
 
-- [`document\dom\dom_html_text_area_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L33117)
+- [`document\dom\dom_html_text_area_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L33121)
 
   Get the value property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L33121):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_get_value(text_area := input_text_area; value := input_value)
+  document\dom\libdom\dom_html_text_area_element_get_value(input_text_area input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1989,16 +1989,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_08a066ac532aea5a).
 
-- [`document\dom\dom_html_text_area_element_select`](../../docs/core_catalog/bindings/document.lm2#L33682)
+- [`document\dom\dom_html_text_area_element_select`](../../docs/core_catalog/bindings/document.lm2#L33686)
 
   Select this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_select`](../../docs/core_catalog/bindings/document.lm2#L33686):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_select(ele := input_ele)
+  document\dom\libdom\dom_html_text_area_element_select(input_ele)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2007,12 +2007,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d1ba941f6b32a98c).
 
-- [`document\dom\dom_html_text_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L32974)
+- [`document\dom\dom_html_text_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L32978)
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L32978):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_access_key(text_area := input_text_area; access_key := input_access_key)
+  document\dom\libdom\dom_html_text_area_element_set_access_key(input_text_area input_access_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2021,12 +2021,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3ced66a9ef5ea515).
 
-- [`document\dom\dom_html_text_area_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L32913)
+- [`document\dom\dom_html_text_area_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L32917)
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L32917):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_cols(text_area := input_text_area; cols := input_cols)
+  document\dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_cols)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2035,16 +2035,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2671760ae9a61793).
 
-- [`document\dom\dom_html_text_area_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L32987)
+- [`document\dom\dom_html_text_area_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L32991)
 
   Set the defaultValue property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L32991):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_default_value(text_area := input_text_area; default_value := input_default_value)
+  document\dom\libdom\dom_html_text_area_element_set_default_value(input_text_area input_default_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2053,16 +2053,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ebf24f00a2147ff0).
 
-- [`document\dom\dom_html_text_area_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L32888)
+- [`document\dom\dom_html_text_area_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L32892)
 
   Set the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L32892):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_disabled(text_area := input_text_area; disabled := input_disabled)
+  document\dom\libdom\dom_html_text_area_element_set_disabled(input_text_area input_disabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2071,12 +2071,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_db061440ab21df20).
 
-- [`document\dom\dom_html_text_area_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L32998)
+- [`document\dom\dom_html_text_area_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L33002)
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L33002):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_name(text_area := input_text_area; name := input_name)
+  document\dom\libdom\dom_html_text_area_element_set_name(input_text_area input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2085,16 +2085,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f5fd45fda6412908).
 
-- [`document\dom\dom_html_text_area_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L32901)
+- [`document\dom\dom_html_text_area_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L32905)
 
   Set the readOnly property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L32905):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_read_only(text_area := input_text_area; read_only := input_read_only)
+  document\dom\libdom\dom_html_text_area_element_set_read_only(input_text_area input_read_only)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2103,12 +2103,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9063d959d5bb97d8).
 
-- [`document\dom\dom_html_text_area_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L32924)
+- [`document\dom\dom_html_text_area_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L32928)
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L32928):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_rows(text_area := input_text_area; rows := input_rows)
+  document\dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_rows)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2117,12 +2117,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_49fdcdefee9fc2d4).
 
-- [`document\dom\dom_html_text_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L32935)
+- [`document\dom\dom_html_text_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L32939)
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L32939):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_tab_index(text_area := input_text_area; tab_index := input_tab_index)
+  document\dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area input_tab_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2131,16 +2131,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2b867f43a4314063).
 
-- [`document\dom\dom_html_text_area_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L33011)
+- [`document\dom\dom_html_text_area_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L33015)
 
   Set the value property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_text_area_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L33015):**
 
   ```lm2
-  document\dom\libdom\dom_html_text_area_element_set_value(text_area := input_text_area; value := input_value)
+  document\dom\libdom\dom_html_text_area_element_set_value(input_text_area input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2159,12 +2159,12 @@ Form controls store values, selection state and availability. Input, select, tex
 | `access_key` | Availability/selection state and input limits. Checked/selected is current state, default_* is initial state, and rows/cols controls text-field dimensions. |
 | `html_for`, `col` | A list item and insertion position, index or returned collection. Html_for links a label to a form-control ID. |
 
-- [`document\dom\dom_document_get_input_encoding`](../../docs/core_catalog/bindings/document.lm2#L25287)
+- [`document\dom\dom_document_get_input_encoding`](../../docs/core_catalog/bindings/document.lm2#L25291)
 
-  **Call shape:**
+  **Call shape [`dom_document_get_input_encoding`](../../docs/core_catalog/bindings/document.lm2#L25291):**
 
   ```lm2
-  document\dom\libdom\dom_document_get_input_encoding(doc := input_doc; result := input_result)
+  document\dom\libdom\dom_document_get_input_encoding(input_doc input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2173,12 +2173,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6e4bf9ae39c65aa6).
 
-- [`document\dom\dom_html_document_get_forms`](../../docs/core_catalog/bindings/document.lm2#L27921)
+- [`document\dom\dom_html_document_get_forms`](../../docs/core_catalog/bindings/document.lm2#L27925)
 
-  **Call shape:**
+  **Call shape [`dom_html_document_get_forms`](../../docs/core_catalog/bindings/document.lm2#L27925):**
 
   ```lm2
-  document\dom\libdom\dom_html_document_get_forms(doc := input_doc; col := input_col)
+  document\dom\libdom\dom_html_document_get_forms(input_doc input_col)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2187,16 +2187,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_758854657d378332).
 
-- [`document\dom\dom_html_field_set_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L28081)
+- [`document\dom\dom_html_field_set_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L28085)
 
   Get the dom_html_form_element object
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_field_set_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L28085):**
 
   ```lm2
-  document\dom\libdom\dom_html_field_set_element_get_form(ele := input_ele; form := input_form)
+  document\dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2205,16 +2205,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f2be6f0c4f588a55).
 
-- [`document\dom\dom_html_isindex_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29578)
+- [`document\dom\dom_html_isindex_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29582)
 
   Get the form element which contains this element
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape:**
+  **Call shape [`dom_html_isindex_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29582):**
 
   ```lm2
-  document\dom\libdom\dom_html_isindex_element_get_form(ele := input_ele; form := input_form)
+  document\dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2223,12 +2223,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_47daf23bcb4b4c70).
 
-- [`document\dom\dom_html_label_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29651)
+- [`document\dom\dom_html_label_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29655)
 
-  **Call shape:**
+  **Call shape [`dom_html_label_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29655):**
 
   ```lm2
-  document\dom\libdom\dom_html_label_element_get_access_key(ele := input_ele; access_key := input_access_key)
+  document\dom\libdom\dom_html_label_element_get_access_key(input_ele input_access_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2237,16 +2237,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8be4cbea49bd8977).
 
-- [`document\dom\dom_html_label_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29639)
+- [`document\dom\dom_html_label_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29643)
 
   Get the dom_html_form_element object
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_label_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29643):**
 
   ```lm2
-  document\dom\libdom\dom_html_label_element_get_form(ele := input_ele; form := input_form)
+  document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2255,12 +2255,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b42e50bc2d8e7d76).
 
-- [`document\dom\dom_html_label_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L29662)
+- [`document\dom\dom_html_label_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L29666)
 
-  **Call shape:**
+  **Call shape [`dom_html_label_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L29666):**
 
   ```lm2
-  document\dom\libdom\dom_html_label_element_get_html_for(ele := input_ele; html_for := input_html_for)
+  document\dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2269,12 +2269,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_21dc87df11428144).
 
-- [`document\dom\dom_html_label_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29614)
+- [`document\dom\dom_html_label_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29618)
 
-  **Call shape:**
+  **Call shape [`dom_html_label_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29618):**
 
   ```lm2
-  document\dom\libdom\dom_html_label_element_set_access_key(ele := input_ele; access_key := input_access_key)
+  document\dom\libdom\dom_html_label_element_set_access_key(input_ele input_access_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2283,12 +2283,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_726bcc992c9cba30).
 
-- [`document\dom\dom_html_label_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L29625)
+- [`document\dom\dom_html_label_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L29629)
 
-  **Call shape:**
+  **Call shape [`dom_html_label_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L29629):**
 
   ```lm2
-  document\dom\libdom\dom_html_label_element_set_html_for(ele := input_ele; html_for := input_html_for)
+  document\dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2297,16 +2297,16 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9665f8ece46a1e88).
 
-- [`document\dom\dom_html_legend_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29699)
+- [`document\dom\dom_html_legend_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29703)
 
   Get the dom_html_form_element object
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape:**
+  **Call shape [`dom_html_legend_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29703):**
 
   ```lm2
-  document\dom\libdom\dom_html_legend_element_get_form(ele := input_ele; form := input_form)
+  document\dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2315,12 +2315,12 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c64015770f9fc4ec).
 
-- [`document\dom\dom_html_object_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30440)
+- [`document\dom\dom_html_object_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30444)
 
-  **Call shape:**
+  **Call shape [`dom_html_object_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30444):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_form(ele := input_ele; form := input_form)
+  document\dom\libdom\dom_html_object_element_get_form(input_ele input_form)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

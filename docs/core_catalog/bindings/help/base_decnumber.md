@@ -4,15 +4,17 @@ Pinned source version: `3.68`. License: ICU License (ICU 1.8.1 and later).
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_e168a2c7676bcdcf"></a>
 ## `decContextClearStatus`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decContext *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decContext` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern decContext * decContextClearStatus ( decContext * , uint32_t )
@@ -22,10 +24,10 @@ decContext routines
 
 **Native result:** `decContext *`.
 
-**Call shape:**
+**Call shape [`decContextClearStatus`](../number.lm2#L4243):**
 
 ```lm2
-number\decimal\decnumber\decContextClearStatus(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decContextClearStatus(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,10 +40,10 @@ Source: [decContext.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decContext *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decContext` | — |
+| `arg2` | `c.int32_t` | — |
 
 ```c
 extern decContext * decContextDefault ( decContext * , int32_t )
@@ -49,10 +51,10 @@ extern decContext * decContextDefault ( decContext * , int32_t )
 
 **Native result:** `decContext *`.
 
-**Call shape:**
+**Call shape [`decContextDefault`](../number.lm2#L4200):**
 
 ```lm2
-number\decimal\decnumber\decContextDefault(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decContextDefault(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,9 +69,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decContext` | is the context structure to be queried |
 
 ```c
 extern enum rounding decContextGetRounding ( decContext * )
@@ -77,17 +79,15 @@ extern enum rounding decContextGetRounding ( decContext * )
 
 **Native result:** `enum rounding`.
 
-**Call shape:**
+**Call shape [`decContextGetRounding`](../number.lm2#L5909):**
 
 ```lm2
-number\decimal\decnumber\decContextGetRounding(arg1 := input_arg1)
+number\decimal\decnumber\decContextGetRounding(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decContext.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L239)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decContext.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L239) · [decContext.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L132)
 
 
 <a id="method-capi_674e4e21cf941e37"></a>
@@ -95,9 +95,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decContext` | is the context structure to be queried |
 
 ```c
 extern uint32_t decContextGetStatus ( decContext * )
@@ -105,17 +105,15 @@ extern uint32_t decContextGetStatus ( decContext * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decContextGetStatus`](../number.lm2#L5918):**
 
 ```lm2
-number\decimal\decnumber\decContextGetStatus(arg1 := input_arg1)
+number\decimal\decnumber\decContextGetStatus(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decContext.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L240)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decContext.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L240) · [decContext.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L144)
 
 
 <a id="method-capi_59fc33ed9502cdf6"></a>
@@ -123,11 +121,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decContext *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
-| `arg3` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decContext` | — |
+| `arg2` | `c.uint32_t` | — |
+| `arg3` | `c.uint32_t` | — |
 
 ```c
 extern decContext * decContextRestoreStatus ( decContext * , uint32_t , uint32_t )
@@ -135,10 +133,10 @@ extern decContext * decContextRestoreStatus ( decContext * , uint32_t , uint32_t
 
 **Native result:** `decContext *`.
 
-**Call shape:**
+**Call shape [`decContextRestoreStatus`](../number.lm2#L4286):**
 
 ```lm2
-number\decimal\decnumber\decContextRestoreStatus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decContextRestoreStatus(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -153,10 +151,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decContext *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decContext` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern uint32_t decContextSaveStatus ( decContext * , uint32_t )
@@ -164,10 +162,10 @@ extern uint32_t decContextSaveStatus ( decContext * , uint32_t )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decContextSaveStatus`](../number.lm2#L4266):**
 
 ```lm2
-number\decimal\decnumber\decContextSaveStatus(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decContextSaveStatus(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -182,10 +180,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decContext *` | Parameter of the source C declaration. |
-| `arg2` | `enum rounding` | Parameter of the source C declaration. |
+| `arg1` | `@c.decContext` | is the context structure to be updated |
+| `arg2` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | is the value which will replace the current mode |
 
 ```c
 extern decContext * decContextSetRounding ( decContext * , enum rounding )
@@ -193,17 +191,15 @@ extern decContext * decContextSetRounding ( decContext * , enum rounding )
 
 **Native result:** `decContext *`.
 
-**Call shape:**
+**Call shape [`decContextSetRounding`](../number.lm2#L4212):**
 
 ```lm2
-number\decimal\decnumber\decContextSetRounding(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decContext.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L243)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decContext.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L243) · [decContext.c:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L189) · [decContext.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L190)
 
 
 <a id="method-capi_91c6a5d7ad010199"></a>
@@ -211,10 +207,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decContext *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decContext` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern decContext * decContextSetStatus ( decContext * , uint32_t )
@@ -222,10 +218,10 @@ extern decContext * decContextSetStatus ( decContext * , uint32_t )
 
 **Native result:** `decContext *`.
 
-**Call shape:**
+**Call shape [`decContextSetStatus`](../number.lm2#L4249):**
 
 ```lm2
-number\decimal\decnumber\decContextSetStatus(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,10 +236,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decContext *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decContext` | is the context structure to be updated |
+| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is a string exactly equal to one that might be returned by decContextStatusToString |
 
 ```c
 extern decContext * decContextSetStatusFromString ( decContext * , const char * )
@@ -251,17 +247,15 @@ extern decContext * decContextSetStatusFromString ( decContext * , const char * 
 
 **Native result:** `decContext *`.
 
-**Call shape:**
+**Call shape [`decContextSetStatusFromString`](../number.lm2#L4224):**
 
 ```lm2
-number\decimal\decnumber\decContextSetStatusFromString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decContext.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L245)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decContext.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L245) · [decContext.c:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L219) · [decContext.c:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L220)
 
 
 <a id="method-capi_d2bb62770d6c37c6"></a>
@@ -269,10 +263,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decContext *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decContext` | is the context structure to be updated |
+| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is a string exactly equal to one that might be returned by decContextStatusToString |
 
 ```c
 extern decContext * decContextSetStatusFromStringQuiet ( decContext * , const char * )
@@ -280,17 +274,15 @@ extern decContext * decContextSetStatusFromStringQuiet ( decContext * , const ch
 
 **Native result:** `decContext *`.
 
-**Call shape:**
+**Call shape [`decContextSetStatusFromStringQuiet`](../number.lm2#L4230):**
 
 ```lm2
-number\decimal\decnumber\decContextSetStatusFromStringQuiet(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decContext.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L246)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decContext.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L246) · [decContext.c:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L270) · [decContext.c:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L271)
 
 
 <a id="method-capi_1a94f002b7163f6e"></a>
@@ -298,10 +290,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decContext *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decContext` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern decContext * decContextSetStatusQuiet ( decContext * , uint32_t )
@@ -309,10 +301,10 @@ extern decContext * decContextSetStatusQuiet ( decContext * , uint32_t )
 
 **Native result:** `decContext *`.
 
-**Call shape:**
+**Call shape [`decContextSetStatusQuiet`](../number.lm2#L4255):**
 
 ```lm2
-number\decimal\decnumber\decContextSetStatusQuiet(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -327,9 +319,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decContext *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decContext_3c8c941b53` | is a context with valid status field |
 
 ```c
 extern const char * decContextStatusToString ( const decContext * )
@@ -337,17 +329,15 @@ extern const char * decContextStatusToString ( const decContext * )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`decContextStatusToString`](../number.lm2#L3377):**
 
 ```lm2
-number\decimal\decnumber\decContextStatusToString(arg1 := input_arg1)
+number\decimal\decnumber\decContextStatusToString(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decContext.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L248)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decContext.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L248) · [decContext.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L334)
 
 
 <a id="method-capi_ccd6f7c45cce979e"></a>
@@ -355,9 +345,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint8_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uint8_t` | — |
 
 ```c
 extern int32_t decContextTestEndian ( uint8_t )
@@ -365,10 +355,10 @@ extern int32_t decContextTestEndian ( uint8_t )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decContextTestEndian`](../number.lm2#L3700):**
 
 ```lm2
-number\decimal\decnumber\decContextTestEndian(arg1 := input_arg1)
+number\decimal\decnumber\decContextTestEndian(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -383,10 +373,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern uint32_t decContextTestSavedStatus ( uint32_t , uint32_t )
@@ -394,10 +384,10 @@ extern uint32_t decContextTestSavedStatus ( uint32_t , uint32_t )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decContextTestSavedStatus`](../number.lm2#L3690):**
 
 ```lm2
-number\decimal\decnumber\decContextTestSavedStatus(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decContextTestSavedStatus(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -412,10 +402,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decContext *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decContext` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern uint32_t decContextTestStatus ( decContext * , uint32_t )
@@ -423,10 +413,10 @@ extern uint32_t decContextTestStatus ( decContext * , uint32_t )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decContextTestStatus`](../number.lm2#L4272):**
 
 ```lm2
-number\decimal\decnumber\decContextTestStatus(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -441,9 +431,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decContext` | is the context structure to be updated |
 
 ```c
 extern decContext * decContextZeroStatus ( decContext * )
@@ -451,17 +441,15 @@ extern decContext * decContextZeroStatus ( decContext * )
 
 **Native result:** `decContext *`.
 
-**Call shape:**
+**Call shape [`decContextZeroStatus`](../number.lm2#L5900):**
 
 ```lm2
-number\decimal\decnumber\decContextZeroStatus(arg1 := input_arg1)
+number\decimal\decnumber\decContextZeroStatus(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decContext.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L252)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decContext.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.h#L252) · [decContext.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decContext.c#L428)
 
 
 <a id="method-capi_884790423f84e797"></a>
@@ -469,11 +457,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the canonicalized df with sign 0 |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to abs |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleAbs ( decDouble * , const decDouble * , decContext * )
@@ -483,15 +471,15 @@ Computational (result is a decDouble)
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleAbs`](../number.lm2#L4604):**
 
 ```lm2
-number\decimal\decnumber\decDoubleAbs(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L82) · [decDouble.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L83)
+Source: [decDouble.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L82) · [decDouble.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L83) · [decBasic.c:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1058) · [decDouble.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L69) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1059) · [decBasic.c:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1060)
 
 
 <a id="method-capi_36a4f31cea9c97bd"></a>
@@ -499,12 +487,12 @@ Source: [decDouble.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg4` | `@c.decContext` | — |
 
 ```c
 extern decDouble * decDoubleAdd ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -512,10 +500,10 @@ extern decDouble * decDoubleAdd ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleAdd`](../number.lm2#L4412):**
 
 ```lm2
-number\decimal\decnumber\decDoubleAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -530,12 +518,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of ANDing dfl and dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleAnd ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -543,17 +531,15 @@ extern decDouble * decDoubleAnd ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleAnd`](../number.lm2#L4420):**
 
 ```lm2
-number\decimal\decnumber\decDoubleAnd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L85)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L85) · [decBasic.c:1573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1573) · [decDouble.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L73) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1574) · [decBasic.c:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1575) · [decBasic.c:1576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1576)
 
 
 <a id="method-capi_2eca16938b6c5ecc"></a>
@@ -561,10 +547,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the canonicalized df |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to copy and make canonical |
 
 ```c
 extern decDouble * decDoubleCanonical ( decDouble * , const decDouble * )
@@ -574,15 +560,15 @@ Copies
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleCanonical`](../number.lm2#L4673):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCanonical(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decDoubleCanonical(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L120) · [decDouble.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L121)
+Source: [decDouble.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L120) · [decDouble.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L121) · [decBasic.c:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1605) · [decDouble.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L107) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1606)
 
 
 <a id="method-capi_ac31d07fe619328e"></a>
@@ -590,9 +576,9 @@ Source: [decDouble.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to test |
 
 ```c
 extern enum decClass decDoubleClass ( const decDouble * )
@@ -602,15 +588,15 @@ Non-computational
 
 **Native result:** `enum decClass`.
 
-**Call shape:**
+**Call shape [`decDoubleClass`](../number.lm2#L3408):**
 
 ```lm2
-number\decimal\decnumber\decDoubleClass(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleClass(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L127) · [decDouble.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L128)
+Source: [decDouble.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L127) · [decDouble.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L128) · [decBasic.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1618) · [decDouble.c:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L114) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 
 <a id="method-capi_58a8fdece990688d"></a>
@@ -618,9 +604,9 @@ Source: [decDouble.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to test |
 
 ```c
 extern const char * decDoubleClassString ( const decDouble * )
@@ -628,17 +614,15 @@ extern const char * decDoubleClassString ( const decDouble * )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`decDoubleClassString`](../number.lm2#L3417):**
 
 ```lm2
-number\decimal\decnumber\decDoubleClassString(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleClassString(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L129)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L129) · [decBasic.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1650) · [decDouble.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L117) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 
 <a id="method-capi_e80856618a2dc53b"></a>
@@ -646,12 +630,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of comparing dfl and dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleCompare ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -661,15 +645,15 @@ Comparisons
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleCompare`](../number.lm2#L4429):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCompare(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L114) · [decDouble.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L115)
+Source: [decDouble.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L114) · [decDouble.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L115) · [decBasic.c:1671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1671) · [decDouble.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L101) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1672) · [decBasic.c:1673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1673) · [decBasic.c:1674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1674)
 
 
 <a id="method-capi_e4a024fb58323a1a"></a>
@@ -677,12 +661,12 @@ Source: [decDouble.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of comparing dfl and dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleCompareSignal ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -690,17 +674,15 @@ extern decDouble * decDoubleCompareSignal ( decDouble * , const decDouble * , co
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleCompareSignal`](../number.lm2#L4437):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCompareSignal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L116)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L116) · [decBasic.c:1695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1695) · [decDouble.c:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L104) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1696) · [decBasic.c:1697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1697) · [decBasic.c:1698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1698)
 
 
 <a id="method-capi_df373fc79bf7b89b"></a>
@@ -708,11 +690,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of comparing dfl and dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
 
 ```c
 extern decDouble * decDoubleCompareTotal ( decDouble * , const decDouble * , const decDouble * )
@@ -720,17 +702,15 @@ extern decDouble * decDoubleCompareTotal ( decDouble * , const decDouble * , con
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleCompareTotal`](../number.lm2#L4364):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCompareTotal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L117)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L117) · [decBasic.c:1722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1722) · [decDouble.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L105) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1723) · [decBasic.c:1724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1724)
 
 
 <a id="method-capi_43585de139fb4697"></a>
@@ -738,11 +718,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of comparing abs(dfl) and abs(dfr) |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
 
 ```c
 extern decDouble * decDoubleCompareTotalMag ( decDouble * , const decDouble * , const decDouble * )
@@ -750,17 +730,15 @@ extern decDouble * decDoubleCompareTotalMag ( decDouble * , const decDouble * , 
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleCompareTotalMag`](../number.lm2#L4371):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCompareTotalMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L118)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L118) · [decBasic.c:1788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1788) · [decDouble.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L106) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1789) · [decBasic.c:1790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1790)
 
 
 <a id="method-capi_62b186fcc3abcae4"></a>
@@ -768,10 +746,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the copy of dfl |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to copy |
 
 ```c
 extern decDouble * decDoubleCopy ( decDouble * , const decDouble * )
@@ -779,17 +757,15 @@ extern decDouble * decDoubleCopy ( decDouble * , const decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleCopy`](../number.lm2#L4679):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCopy(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L122)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L122) · [decBasic.c:1811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1811) · [decDouble.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L110) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1812)
 
 
 <a id="method-capi_29bc7fb87f8142ad"></a>
@@ -797,10 +773,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the copy of dfl with sign bit 0 |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to copy |
 
 ```c
 extern decDouble * decDoubleCopyAbs ( decDouble * , const decDouble * )
@@ -808,17 +784,15 @@ extern decDouble * decDoubleCopyAbs ( decDouble * , const decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleCopyAbs`](../number.lm2#L4685):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCopyAbs(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L123)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L123) · [decBasic.c:1825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1825) · [decDouble.c:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L111) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1826)
 
 
 <a id="method-capi_7bf8ed02a46de527"></a>
@@ -826,10 +800,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the copy of dfl with sign bit inverted |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to copy |
 
 ```c
 extern decDouble * decDoubleCopyNegate ( decDouble * , const decDouble * )
@@ -837,17 +811,15 @@ extern decDouble * decDoubleCopyNegate ( decDouble * , const decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleCopyNegate`](../number.lm2#L4691):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCopyNegate(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L124)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L124) · [decBasic.c:1840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1840) · [decDouble.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L112) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1841)
 
 
 <a id="method-capi_0506323f97833766"></a>
@@ -855,11 +827,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of copying dfl with the sign of dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
 
 ```c
 extern decDouble * decDoubleCopySign ( decDouble * , const decDouble * , const decDouble * )
@@ -867,17 +839,15 @@ extern decDouble * decDoubleCopySign ( decDouble * , const decDouble * , const d
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleCopySign`](../number.lm2#L4378):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCopySign(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L125)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L125) · [decBasic.c:1855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1855) · [decDouble.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L113) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1856) · [decBasic.c:1857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1857)
 
 
 <a id="method-capi_7d69e9d849e87b9c"></a>
@@ -885,9 +855,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleDigits ( const decDouble * )
@@ -895,10 +865,10 @@ extern uint32_t decDoubleDigits ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleDigits`](../number.lm2#L3426):**
 
 ```lm2
-number\decimal\decnumber\decDoubleDigits(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleDigits(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,12 +883,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of dividing dfl by dfr: |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleDivide ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -926,17 +896,15 @@ extern decDouble * decDoubleDivide ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleDivide`](../number.lm2#L4445):**
 
 ```lm2
-number\decimal\decnumber\decDoubleDivide(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L86)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L86) · [decBasic.c:1955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1955) · [decDouble.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L74) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1956) · [decBasic.c:1957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1957) · [decBasic.c:1958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1958)
 
 
 <a id="method-capi_5db588c0dbc6f3d9"></a>
@@ -944,12 +912,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of dividing dfl by dfr: |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleDivideInteger ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -957,17 +925,15 @@ extern decDouble * decDoubleDivideInteger ( decDouble * , const decDouble * , co
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleDivideInteger`](../number.lm2#L4453):**
 
 ```lm2
-number\decimal\decnumber\decDoubleDivideInteger(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L87)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L87) · [decBasic.c:1972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1972) · [decDouble.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L75) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1973) · [decBasic.c:1974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1974) · [decBasic.c:1975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1975)
 
 
 <a id="method-capi_12b474623e05e9f9"></a>
@@ -975,13 +941,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg5` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of (dfl*dfr)+dff with a single rounding |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the final decFloat (fhs) |
+| `arg5` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleFMA ( decDouble * , const decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -989,17 +955,15 @@ extern decDouble * decDoubleFMA ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleFMA`](../number.lm2#L4396):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFMA(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L88)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L88) · [decBasic.c:1988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1988) · [decDouble.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L76) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1989) · [decBasic.c:1990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1990) · [decBasic.c:1991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1991) · [decBasic.c:1992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1992)
 
 
 <a id="method-capi_524743201b16b06f"></a>
@@ -1007,12 +971,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `const uint8_t *` | Parameter of the source C declaration. |
-| `arg4` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | is the target decFloat |
+| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
+| `arg4` | `c.int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
 
 ```c
 extern decDouble * decDoubleFromBCD ( decDouble * , int32_t , const uint8_t * , int32_t )
@@ -1022,15 +986,15 @@ Utilities and conversions, extractors, etc.)
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleFromBCD`](../number.lm2#L4315):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L58) · [decDouble.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L59)
+Source: [decDouble.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L58) · [decDouble.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L59) · [decCommon.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L565) · [decDouble.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L45) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L566) · [decCommon.c:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L568) · [decCommon.c:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L572)
 
 
 <a id="method-capi_36cf41fa25818e0f"></a>
@@ -1038,10 +1002,10 @@ Source: [decDouble.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | — |
+| `arg2` | `c.int32_t` | — |
 
 ```c
 extern decDouble * decDoubleFromInt32 ( decDouble * , int32_t )
@@ -1049,10 +1013,10 @@ extern decDouble * decDoubleFromInt32 ( decDouble * , int32_t )
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleFromInt32`](../number.lm2#L4298):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromInt32(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1067,11 +1031,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | is the target decFloat |
+| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
 
 ```c
 extern decDouble * decDoubleFromPacked ( decDouble * , int32_t , const uint8_t * )
@@ -1079,17 +1043,15 @@ extern decDouble * decDoubleFromPacked ( decDouble * , int32_t , const uint8_t *
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleFromPacked`](../number.lm2#L4329):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromPacked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L61)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L61) · [decCommon.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L651) · [decDouble.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L49) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L652) · [decCommon.c:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L654)
 
 
 <a id="method-capi_26f5079771c4c267"></a>
@@ -1097,11 +1059,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | is the target decFloat |
+| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
 
 ```c
 extern decDouble * decDoubleFromPackedChecked ( decDouble * , int32_t , const uint8_t * )
@@ -1109,17 +1071,15 @@ extern decDouble * decDoubleFromPackedChecked ( decDouble * , int32_t , const ui
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleFromPackedChecked`](../number.lm2#L4336):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromPackedChecked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L62)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L62) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693) · [decDouble.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L50) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L694) · [decCommon.c:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L696)
 
 
 <a id="method-capi_d435912bf867284d"></a>
@@ -1127,11 +1087,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleFromString ( decDouble * , const char * , decContext * )
@@ -1139,17 +1099,15 @@ extern decDouble * decDoubleFromString ( decDouble * , const char * , decContext
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleFromString`](../number.lm2#L4350):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L63)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L63) · [decCommon.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L757) · [decDouble.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L51) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L759) · [decCommon.c:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L763)
 
 
 <a id="method-capi_5119b9490698e524"></a>
@@ -1157,10 +1115,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern decDouble * decDoubleFromUInt32 ( decDouble * , uint32_t )
@@ -1168,10 +1126,10 @@ extern decDouble * decDoubleFromUInt32 ( decDouble * , uint32_t )
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleFromUInt32`](../number.lm2#L4731):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromUInt32(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1186,11 +1144,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloatWider format number which will be narrowed |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleFromWider ( decDouble * , const decQuad * , decContext * )
@@ -1198,17 +1156,15 @@ extern decDouble * decDoubleFromWider ( decDouble * , const decQuad * , decConte
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleFromWider`](../number.lm2#L4705):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromWider(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L65)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L65) · [decCommon.c:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1007) · [decDouble.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L53) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1009) · [decCommon.c:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1010)
 
 
 <a id="method-capi_8cc4a09f027a89d9"></a>
@@ -1216,10 +1172,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat from which to extract the coefficient |
+| `arg2` | `@c.uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
 
 ```c
 extern int32_t decDoubleGetCoefficient ( const decDouble * , uint8_t * )
@@ -1227,17 +1183,15 @@ extern int32_t decDoubleGetCoefficient ( const decDouble * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleGetCoefficient`](../number.lm2#L3809):**
 
 ```lm2
-number\decimal\decnumber\decDoubleGetCoefficient(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L66)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L66) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047) · [decDouble.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L54) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1048)
 
 
 <a id="method-capi_4e3e66e0357ed90f"></a>
@@ -1245,9 +1199,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat from which to extract the exponent |
 
 ```c
 extern int32_t decDoubleGetExponent ( const decDouble * )
@@ -1255,17 +1209,15 @@ extern int32_t decDoubleGetExponent ( const decDouble * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleGetExponent`](../number.lm2#L3398):**
 
 ```lm2
-number\decimal\decnumber\decDoubleGetExponent(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleGetExponent(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L67)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L67) · [decCommon.c:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1070) · [decDouble.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L55) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 
 <a id="method-capi_89b6ac35ada267f0"></a>
@@ -1273,11 +1225,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of INVERTing df |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to invert |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleInvert ( decDouble * , const decDouble * , decContext * )
@@ -1285,17 +1237,15 @@ extern decDouble * decDoubleInvert ( decDouble * , const decDouble * , decContex
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleInvert`](../number.lm2#L4611):**
 
 ```lm2
-number\decimal\decnumber\decDoubleInvert(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L89)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L89) · [decBasic.c:2331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2331) · [decDouble.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L77) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2332) · [decBasic.c:2333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2333)
 
 
 <a id="method-capi_4a7f56397e24ee6d"></a>
@@ -1303,9 +1253,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsCanonical ( const decDouble * )
@@ -1313,10 +1263,10 @@ extern uint32_t decDoubleIsCanonical ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsCanonical`](../number.lm2#L3431):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsCanonical(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsCanonical(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1331,9 +1281,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsFinite ( const decDouble * )
@@ -1341,10 +1291,10 @@ extern uint32_t decDoubleIsFinite ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsFinite`](../number.lm2#L3436):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsFinite(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsFinite(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1359,9 +1309,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsInfinite ( const decDouble * )
@@ -1369,10 +1319,10 @@ extern uint32_t decDoubleIsInfinite ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsInfinite`](../number.lm2#L3441):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsInfinite(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsInfinite(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1387,9 +1337,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsInteger ( const decDouble * )
@@ -1397,10 +1347,10 @@ extern uint32_t decDoubleIsInteger ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsInteger`](../number.lm2#L3446):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsInteger(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsInteger(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1415,9 +1365,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsLogical ( const decDouble * )
@@ -1425,10 +1375,10 @@ extern uint32_t decDoubleIsLogical ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsLogical`](../number.lm2#L3451):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsLogical(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsLogical(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1443,9 +1393,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsNaN ( const decDouble * )
@@ -1453,10 +1403,10 @@ extern uint32_t decDoubleIsNaN ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsNaN`](../number.lm2#L3456):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsNaN(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsNaN(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1471,9 +1421,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsNegative ( const decDouble * )
@@ -1481,10 +1431,10 @@ extern uint32_t decDoubleIsNegative ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsNegative`](../number.lm2#L3461):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsNegative(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsNegative(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1499,9 +1449,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsNormal ( const decDouble * )
@@ -1509,10 +1459,10 @@ extern uint32_t decDoubleIsNormal ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsNormal`](../number.lm2#L3466):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsNormal(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsNormal(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1527,9 +1477,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsPositive ( const decDouble * )
@@ -1537,10 +1487,10 @@ extern uint32_t decDoubleIsPositive ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsPositive`](../number.lm2#L3471):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsPositive(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsPositive(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1555,9 +1505,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsSignaling ( const decDouble * )
@@ -1565,10 +1515,10 @@ extern uint32_t decDoubleIsSignaling ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsSignaling`](../number.lm2#L3476):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsSignaling(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsSignaling(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1583,9 +1533,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsSignalling ( const decDouble * )
@@ -1593,10 +1543,10 @@ extern uint32_t decDoubleIsSignalling ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsSignalling`](../number.lm2#L3481):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsSignalling(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsSignalling(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1611,9 +1561,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsSigned ( const decDouble * )
@@ -1621,10 +1571,10 @@ extern uint32_t decDoubleIsSigned ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsSigned`](../number.lm2#L3486):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsSigned(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsSigned(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1639,9 +1589,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsSubnormal ( const decDouble * )
@@ -1649,10 +1599,10 @@ extern uint32_t decDoubleIsSubnormal ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsSubnormal`](../number.lm2#L3491):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsSubnormal(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsSubnormal(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1667,9 +1617,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
 
 ```c
 extern uint32_t decDoubleIsZero ( const decDouble * )
@@ -1677,10 +1627,10 @@ extern uint32_t decDoubleIsZero ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleIsZero`](../number.lm2#L3496):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsZero(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleIsZero(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1695,11 +1645,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the adjusted exponent as an integer, or a NaN etc. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to be examined |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleLogB ( decDouble * , const decDouble * , decContext * )
@@ -1707,17 +1657,15 @@ extern decDouble * decDoubleLogB ( decDouble * , const decDouble * , decContext 
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleLogB`](../number.lm2#L4618):**
 
 ```lm2
-number\decimal\decnumber\decDoubleLogB(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleLogB(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L90)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L90) · [decBasic.c:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2463) · [decDouble.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L78) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2464) · [decBasic.c:2465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2465)
 
 
 <a id="method-capi_2ce065a21db61d3a"></a>
@@ -1725,12 +1673,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the chosen decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleMax ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -1738,17 +1686,15 @@ extern decDouble * decDoubleMax ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleMax`](../number.lm2#L4461):**
 
 ```lm2
-number\decimal\decnumber\decDoubleMax(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L91)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L91) · [decBasic.c:2511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2511) · [decDouble.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L79) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2512) · [decBasic.c:2513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2513) · [decBasic.c:2514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2514)
 
 
 <a id="method-capi_fa1213c6f40e529e"></a>
@@ -1756,12 +1702,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the chosen decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleMaxMag ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -1769,17 +1715,15 @@ extern decDouble * decDoubleMaxMag ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleMaxMag`](../number.lm2#L4469):**
 
 ```lm2
-number\decimal\decnumber\decDoubleMaxMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L92)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L92) · [decBasic.c:2543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2543) · [decDouble.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L80) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2544) · [decBasic.c:2545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2545) · [decBasic.c:2546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2546)
 
 
 <a id="method-capi_10439ad64401696e"></a>
@@ -1787,12 +1731,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the chosen decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleMin ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -1800,17 +1744,15 @@ extern decDouble * decDoubleMin ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleMin`](../number.lm2#L4477):**
 
 ```lm2
-number\decimal\decnumber\decDoubleMin(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L93)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L93) · [decBasic.c:2570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2570) · [decDouble.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L81) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2571) · [decBasic.c:2572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2572) · [decBasic.c:2573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2573)
 
 
 <a id="method-capi_6b6bfe87e5664498"></a>
@@ -1818,12 +1760,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the chosen decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleMinMag ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -1831,17 +1773,15 @@ extern decDouble * decDoubleMinMag ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleMinMag`](../number.lm2#L4485):**
 
 ```lm2
-number\decimal\decnumber\decDoubleMinMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L94)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L94) · [decBasic.c:2602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2602) · [decDouble.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L82) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2603) · [decBasic.c:2604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2604) · [decBasic.c:2605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2605)
 
 
 <a id="method-capi_b6b96432816e3d0a"></a>
@@ -1849,11 +1789,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the canonicalized 0-df |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to minus |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleMinus ( decDouble * , const decDouble * , decContext * )
@@ -1861,17 +1801,15 @@ extern decDouble * decDoubleMinus ( decDouble * , const decDouble * , decContext
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleMinus`](../number.lm2#L4625):**
 
 ```lm2
-number\decimal\decnumber\decDoubleMinus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L95)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L95) · [decBasic.c:2629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2629) · [decDouble.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L83) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2630) · [decBasic.c:2631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2631)
 
 
 <a id="method-capi_6a4ee95e031186d8"></a>
@@ -1879,12 +1817,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of multiplying dfl and dfr: |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleMultiply ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -1892,17 +1830,15 @@ extern decDouble * decDoubleMultiply ( decDouble * , const decDouble * , const d
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleMultiply`](../number.lm2#L4493):**
 
 ```lm2
-number\decimal\decnumber\decDoubleMultiply(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L96)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L96) · [decBasic.c:2652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2652) · [decDouble.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L84) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2653) · [decBasic.c:2654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2654) · [decBasic.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2655)
 
 
 <a id="method-capi_6824f6a902c4f1c3"></a>
@@ -1910,11 +1846,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the next lesser decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to start with |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleNextMinus ( decDouble * , const decDouble * , decContext * )
@@ -1922,17 +1858,15 @@ extern decDouble * decDoubleNextMinus ( decDouble * , const decDouble * , decCon
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleNextMinus`](../number.lm2#L4632):**
 
 ```lm2
-number\decimal\decnumber\decDoubleNextMinus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleNextMinus(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L97)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L97) · [decBasic.c:2684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2684) · [decDouble.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L85) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2685) · [decBasic.c:2686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2686)
 
 
 <a id="method-capi_1e0dd0d195ca26cc"></a>
@@ -1940,11 +1874,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the next larger decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to start with |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleNextPlus ( decDouble * , const decDouble * , decContext * )
@@ -1952,17 +1886,15 @@ extern decDouble * decDoubleNextPlus ( decDouble * , const decDouble * , decCont
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleNextPlus`](../number.lm2#L4639):**
 
 ```lm2
-number\decimal\decnumber\decDoubleNextPlus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleNextPlus(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L98)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L98) · [decBasic.c:2727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2727) · [decDouble.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L86) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2728) · [decBasic.c:2729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2729)
 
 
 <a id="method-capi_d9fbfde0fb537516"></a>
@@ -1970,12 +1902,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the next decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to start with |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to move toward |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleNextToward ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -1983,17 +1915,15 @@ extern decDouble * decDoubleNextToward ( decDouble * , const decDouble * , const
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleNextToward`](../number.lm2#L4501):**
 
 ```lm2
-number\decimal\decnumber\decDoubleNextToward(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L99)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L99) · [decBasic.c:2771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2771) · [decDouble.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L87) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2772) · [decBasic.c:2773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2773) · [decBasic.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2774)
 
 
 <a id="method-capi_be3fc3537f6277f1"></a>
@@ -2001,12 +1931,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of ORing dfl and dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleOr ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2014,17 +1944,15 @@ extern decDouble * decDoubleOr ( decDouble * , const decDouble * , const decDoub
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleOr`](../number.lm2#L4509):**
 
 ```lm2
-number\decimal\decnumber\decDoubleOr(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleOr(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L100)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L100) · [decBasic.c:2836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2836) · [decDouble.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L88) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2837) · [decBasic.c:2838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2838) · [decBasic.c:2839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2839)
 
 
 <a id="method-capi_738b98cc0c1c4be7"></a>
@@ -2032,11 +1960,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the canonicalized 0+df |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to plus |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoublePlus ( decDouble * , const decDouble * , decContext * )
@@ -2044,17 +1972,15 @@ extern decDouble * decDoublePlus ( decDouble * , const decDouble * , decContext 
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoublePlus`](../number.lm2#L4646):**
 
 ```lm2
-number\decimal\decnumber\decDoublePlus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L101)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L101) · [decBasic.c:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2868) · [decDouble.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L89) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2869) · [decBasic.c:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2870)
 
 
 <a id="method-capi_22f2977754e1214a"></a>
@@ -2062,12 +1988,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of quantizing dfl to match dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs), which sets the exponent |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleQuantize ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2075,17 +2001,15 @@ extern decDouble * decDoubleQuantize ( decDouble * , const decDouble * , const d
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleQuantize`](../number.lm2#L4517):**
 
 ```lm2
-number\decimal\decnumber\decDoubleQuantize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L102)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L102) · [decBasic.c:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2890) · [decDouble.c:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L90) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2891) · [decBasic.c:2892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2892) · [decBasic.c:2893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2893)
 
 
 <a id="method-capi_20fbfc867f74baea"></a>
@@ -2093,9 +2017,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is any decFloat of this format |
 
 ```c
 extern uint32_t decDoubleRadix ( const decDouble * )
@@ -2103,17 +2027,15 @@ extern uint32_t decDoubleRadix ( const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleRadix`](../number.lm2#L3501):**
 
 ```lm2
-number\decimal\decnumber\decDoubleRadix(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleRadix(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L145)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L145) · [decCommon.c:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1140) · [decDouble.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L133) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 
 <a id="method-capi_5a934efc247633d3"></a>
@@ -2121,11 +2043,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the reduced decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the source decFloat |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleReduce ( decDouble * , const decDouble * , decContext * )
@@ -2133,17 +2055,15 @@ extern decDouble * decDoubleReduce ( decDouble * , const decDouble * , decContex
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleReduce`](../number.lm2#L4653):**
 
 ```lm2
-number\decimal\decnumber\decDoubleReduce(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleReduce(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L103)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L103) · [decBasic.c:3179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3179) · [decDouble.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L91) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3180) · [decBasic.c:3181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3181)
 
 
 <a id="method-capi_378253727df59869"></a>
@@ -2151,12 +2071,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the remainder of dividing dfl by dfr: |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleRemainder ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2164,17 +2084,15 @@ extern decDouble * decDoubleRemainder ( decDouble * , const decDouble * , const 
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleRemainder`](../number.lm2#L4525):**
 
 ```lm2
-number\decimal\decnumber\decDoubleRemainder(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L104)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L104) · [decBasic.c:3219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3219) · [decDouble.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L92) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3220) · [decBasic.c:3221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3221) · [decBasic.c:3222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3222)
 
 
 <a id="method-capi_e086ad74fbd2ba29"></a>
@@ -2182,12 +2100,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the remainder of dividing dfl by dfr: |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleRemainderNear ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2195,17 +2113,15 @@ extern decDouble * decDoubleRemainderNear ( decDouble * , const decDouble * , co
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleRemainderNear`](../number.lm2#L4533):**
 
 ```lm2
-number\decimal\decnumber\decDoubleRemainderNear(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L105)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L105) · [decBasic.c:3235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3235) · [decDouble.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L93) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3236) · [decBasic.c:3237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3237) · [decBasic.c:3238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3238)
 
 
 <a id="method-capi_09d907b2cee53d4b"></a>
@@ -2213,12 +2129,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg4` | `@c.decContext` | — |
 
 ```c
 extern decDouble * decDoubleRotate ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2226,10 +2142,10 @@ extern decDouble * decDoubleRotate ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleRotate`](../number.lm2#L4541):**
 
 ```lm2
-number\decimal\decnumber\decDoubleRotate(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleRotate(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2244,10 +2160,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
 
 ```c
 extern uint32_t decDoubleSameQuantum ( const decDouble * , const decDouble * )
@@ -2255,17 +2171,15 @@ extern uint32_t decDoubleSameQuantum ( const decDouble * , const decDouble * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleSameQuantum`](../number.lm2#L3389):**
 
 ```lm2
-number\decimal\decnumber\decDoubleSameQuantum(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L146)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L146) · [decBasic.c:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3322) · [decDouble.c:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L134) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3323)
 
 
 <a id="method-capi_df6405f224787ee0"></a>
@@ -2273,12 +2187,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg4` | `@c.decContext` | — |
 
 ```c
 extern decDouble * decDoubleScaleB ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2286,10 +2200,10 @@ extern decDouble * decDoubleScaleB ( decDouble * , const decDouble * , const dec
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleScaleB`](../number.lm2#L4549):**
 
 ```lm2
-number\decimal\decnumber\decDoubleScaleB(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2304,11 +2218,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const uint8_t *` | Parameter of the source C declaration. |
-| `arg3` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | is the target decFloat (and source of exponent/special value) |
+| `arg2` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
+| `arg3` | `c.int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
 
 ```c
 extern decDouble * decDoubleSetCoefficient ( decDouble * , const uint8_t * , int32_t )
@@ -2316,17 +2230,15 @@ extern decDouble * decDoubleSetCoefficient ( decDouble * , const uint8_t * , int
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleSetCoefficient`](../number.lm2#L4719):**
 
 ```lm2
-number\decimal\decnumber\decDoubleSetCoefficient(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L68)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L68) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086) · [decDouble.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L56) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1087) · [decCommon.c:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1090)
 
 
 <a id="method-capi_e40b02f1737c3cf6"></a>
@@ -2334,11 +2246,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
-| `arg3` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | is the target decFloat (and source of coefficient/payload) |
+| `arg2` | `@c.decContext` | is the context for reporting status |
+| `arg3` | `c.int32_t` | is the unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
 
 ```c
 extern decDouble * decDoubleSetExponent ( decDouble * , decContext * , int32_t )
@@ -2346,17 +2258,15 @@ extern decDouble * decDoubleSetExponent ( decDouble * , decContext * , int32_t )
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleSetExponent`](../number.lm2#L4745):**
 
 ```lm2
-number\decimal\decnumber\decDoubleSetExponent(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L69)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L69) · [decCommon.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1115) · [decDouble.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L57) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1116) · [decCommon.c:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1117)
 
 
 <a id="method-capi_cf71b2fc203e3324"></a>
@@ -2364,12 +2274,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of shifting dfl |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the source decFloat to shift |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the count of digits to shift, an integer (with q=0) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleShift ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2377,17 +2287,15 @@ extern decDouble * decDoubleShift ( decDouble * , const decDouble * , const decD
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleShift`](../number.lm2#L4557):**
 
 ```lm2
-number\decimal\decnumber\decDoubleShift(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleShift(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L108)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L108) · [decBasic.c:3383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3383) · [decDouble.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L96) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3384) · [decBasic.c:3385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3385) · [decBasic.c:3386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3386)
 
 
 <a id="method-capi_109c66eb999af4c4"></a>
@@ -2395,10 +2303,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat to show |
+| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is a tag string displayed with the number |
 
 ```c
 extern void decDoubleShow ( const decDouble * , const char * )
@@ -2406,17 +2314,15 @@ extern void decDoubleShow ( const decDouble * , const char * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`decDoubleShow`](../number.lm2#L3723):**
 
 ```lm2
-number\decimal\decnumber\decDoubleShow(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L70)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L70) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151) · [decDouble.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L58) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1152)
 
 
 <a id="method-capi_f2a555bf957fcad1"></a>
@@ -2424,12 +2330,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of subtracting dfr from dfl: |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleSubtract ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2437,17 +2343,15 @@ extern decDouble * decDoubleSubtract ( decDouble * , const decDouble * , const d
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleSubtract`](../number.lm2#L4565):**
 
 ```lm2
-number\decimal\decnumber\decDoubleSubtract(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L109)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L109) · [decBasic.c:3450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3450) · [decDouble.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L97) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3451) · [decBasic.c:3452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3452) · [decBasic.c:3453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3453)
 
 
 <a id="method-capi_290e0a6c1e585755"></a>
@@ -2455,11 +2359,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t *` | Parameter of the source C declaration. |
-| `arg3` | `uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the source decFloat |
+| `arg2` | `@c.int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
+| `arg3` | `@c.uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
 
 ```c
 extern int32_t decDoubleToBCD ( const decDouble * , int32_t * , uint8_t * )
@@ -2467,17 +2371,15 @@ extern int32_t decDoubleToBCD ( const decDouble * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleToBCD`](../number.lm2#L3790):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L71)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L71) · [decCommon.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1180) · [decDouble.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L59) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1181) · [decCommon.c:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1183)
 
 
 <a id="method-capi_6a82adc9ec62aa01"></a>
@@ -2485,10 +2387,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat format number to convert |
+| `arg2` | `@char` | is the string where the result will be laid out |
 
 ```c
 extern char * decDoubleToEngString ( const decDouble * , char * )
@@ -2496,17 +2398,15 @@ extern char * decDoubleToEngString ( const decDouble * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decDoubleToEngString`](../number.lm2#L3821):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToEngString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L72)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L72) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212) · [decDouble.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L60) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1213)
 
 
 <a id="method-capi_2fb30dd9fa691868"></a>
@@ -2514,11 +2414,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
-| `arg3` | `enum rounding` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg2` | `@c.decContext` | — |
+| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
 
 ```c
 extern int32_t decDoubleToInt32 ( const decDouble * , decContext * , enum rounding )
@@ -2526,10 +2426,10 @@ extern int32_t decDoubleToInt32 ( const decDouble * , decContext * , enum roundi
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleToInt32`](../number.lm2#L3737):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToInt32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2544,11 +2444,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
-| `arg3` | `enum rounding` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg2` | `@c.decContext` | — |
+| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
 
 ```c
 extern int32_t decDoubleToInt32Exact ( const decDouble * , decContext * , enum rounding )
@@ -2556,10 +2456,10 @@ extern int32_t decDoubleToInt32Exact ( const decDouble * , decContext * , enum r
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleToInt32Exact`](../number.lm2#L3744):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToInt32Exact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2574,11 +2474,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg3` | `@c.decContext` | — |
 
 ```c
 extern decDouble * decDoubleToIntegralExact ( decDouble * , const decDouble * , decContext * )
@@ -2586,10 +2486,10 @@ extern decDouble * decDoubleToIntegralExact ( decDouble * , const decDouble * , 
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleToIntegralExact`](../number.lm2#L4660):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToIntegralExact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2604,12 +2504,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
-| `arg4` | `enum rounding` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg3` | `@c.decContext` | — |
+| `arg4` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
 
 ```c
 extern decDouble * decDoubleToIntegralValue ( decDouble * , const decDouble * , decContext * , enum rounding )
@@ -2617,10 +2517,10 @@ extern decDouble * decDoubleToIntegralValue ( decDouble * , const decDouble * , 
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleToIntegralValue`](../number.lm2#L4589):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToIntegralValue(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2635,11 +2535,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t *` | Parameter of the source C declaration. |
-| `arg3` | `uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the source decFloat |
+| `arg2` | `@c.int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
+| `arg3` | `@c.uint8_t` | is where DECPMAX nibbles will be written with the sign as final nibble (0x0c for +, 0x0d for -); a NaN has a first nibble of zero, and an infinity is all zeros. decDouble and decQuad have a additional leading zero nibble, leading to result lengths of 4, 9, and 18 bytes. |
 
 ```c
 extern int32_t decDoubleToPacked ( const decDouble * , int32_t * , uint8_t * )
@@ -2647,17 +2547,15 @@ extern int32_t decDoubleToPacked ( const decDouble * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleToPacked`](../number.lm2#L3797):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToPacked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L75)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L75) · [decCommon.c:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1443) · [decDouble.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L63) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1444) · [decCommon.c:1446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1446)
 
 
 <a id="method-capi_4e935c1108fb259f"></a>
@@ -2665,10 +2563,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat format number to convert |
+| `arg2` | `@char` | is the string where the result will be laid out |
 
 ```c
 extern char * decDoubleToString ( const decDouble * , char * )
@@ -2676,17 +2574,15 @@ extern char * decDoubleToString ( const decDouble * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decDoubleToString`](../number.lm2#L3827):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L76)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L76) · [decCommon.c:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1491) · [decDouble.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L64) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1492)
 
 
 <a id="method-capi_b4240de2602d6544"></a>
@@ -2694,11 +2590,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
-| `arg3` | `enum rounding` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg2` | `@c.decContext` | — |
+| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
 
 ```c
 extern uint32_t decDoubleToUInt32 ( const decDouble * , decContext * , enum rounding )
@@ -2706,10 +2602,10 @@ extern uint32_t decDoubleToUInt32 ( const decDouble * , decContext * , enum roun
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleToUInt32`](../number.lm2#L3757):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToUInt32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2724,11 +2620,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
-| `arg3` | `enum rounding` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg2` | `@c.decContext` | — |
+| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
 
 ```c
 extern uint32_t decDoubleToUInt32Exact ( const decDouble * , decContext * , enum rounding )
@@ -2736,10 +2632,10 @@ extern uint32_t decDoubleToUInt32Exact ( const decDouble * , decContext * , enum
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decDoubleToUInt32Exact`](../number.lm2#L3764):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToUInt32Exact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2754,10 +2650,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `@c.decQuad` | is the decFloatWider format number which will be narrowed |
 
 ```c
 extern decQuad * decDoubleToWider ( const decDouble * , decQuad * )
@@ -2765,17 +2661,15 @@ extern decQuad * decDoubleToWider ( const decDouble * , decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decDoubleToWider`](../number.lm2#L3776):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToWider(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L79)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L79) · [decCommon.c:1703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1703) · [decDouble.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L67) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1705)
 
 
 <a id="method-capi_4f60a11ef1901a7d"></a>
@@ -2791,7 +2685,7 @@ extern const char * decDoubleVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`decDoubleVersion`](../number.lm2#L5875):**
 
 ```lm2
 number\decimal\decnumber\decDoubleVersion()
@@ -2809,12 +2703,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | gets the result of XORing dfl and dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decDouble * decDoubleXor ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -2822,17 +2716,15 @@ extern decDouble * decDoubleXor ( decDouble * , const decDouble * , const decDou
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleXor`](../number.lm2#L4573):**
 
 ```lm2
-number\decimal\decnumber\decDoubleXor(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decDoubleXor(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L112)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L112) · [decBasic.c:3519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3519) · [decDouble.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L100) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3520) · [decBasic.c:3521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3521) · [decBasic.c:3522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3522)
 
 
 <a id="method-capi_c75196c69b78055a"></a>
@@ -2840,9 +2732,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decDouble` | is the decFloat format number to integer +0 (q=0, c=+0) |
 
 ```c
 extern decDouble * decDoubleZero ( decDouble * )
@@ -2850,17 +2742,15 @@ extern decDouble * decDoubleZero ( decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decDoubleZero`](../number.lm2#L5928):**
 
 ```lm2
-number\decimal\decnumber\decDoubleZero(arg1 := input_arg1)
+number\decimal\decnumber\decDoubleZero(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decDouble.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L80)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decDouble.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.h#L80) · [decCommon.c:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1755) · [decDouble.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decDouble.c#L68) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 
 <a id="method-capi_e79e3cdf0f5aa609"></a>
@@ -2868,11 +2758,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = abs(A). |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = abs(A). |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberAbs ( decNumber * , const decNumber * , decContext * )
@@ -2882,15 +2772,15 @@ Operators and elementary functions
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberAbs`](../number.lm2#L4829):**
 
 ```lm2
-number\decimal\decnumber\decNumberAbs(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L109) · [decNumber.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L110)
+Source: [decNumber.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L109) · [decNumber.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L110) · [decNumber.c:717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L717) · [decNumber.c:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L718) · [decNumber.c:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L719)
 
 
 <a id="method-capi_2e1fc3233e6498ba"></a>
@@ -2898,12 +2788,12 @@ Source: [decNumber.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X+X). This computes C = A + B. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A + B. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A + B. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberAdd ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -2913,15 +2803,15 @@ This just calls the routine shared with Subtract
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberAdd`](../number.lm2#L4966):**
 
 ```lm2
-number\decimal\decnumber\decNumberAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L758) · [decNumber.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L111)
+Source: [decNumber.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L758) · [decNumber.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L111) · [decNumber.c:751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L751) · [decNumber.c:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L752) · [decNumber.c:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L753) · [decNumber.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L754)
 
 
 <a id="method-capi_2e6cb7f0575570e1"></a>
@@ -2929,12 +2819,12 @@ Source: [decNumber.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X&X). This computes C = A & B. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A & B. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A & B. |
+| `arg4` | `@c.decContext` | is the context (used for result length and error report) |
 
 ```c
 decNumber * decNumberAnd ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -2942,17 +2832,15 @@ decNumber * decNumberAnd ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberAnd`](../number.lm2#L4974):**
 
 ```lm2
-number\decimal\decnumber\decNumberAnd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L112)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L112) · [decNumber.c:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L775) · [decNumber.c:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L776) · [decNumber.c:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L777) · [decNumber.c:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L778)
 
 
 <a id="method-capi_975d5892d3a7c2ba"></a>
@@ -2960,10 +2848,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | the decNumber to test |
+| `arg2` | `@c.decContext` | the context to use for Emin |
 
 ```c
 enum decClass decNumberClass ( const decNumber * , decContext * )
@@ -2973,15 +2861,15 @@ Utilities
 
 **Native result:** `enum decClass`.
 
-**Call shape:**
+**Call shape [`decNumberClass`](../number.lm2#L3864):**
 
 ```lm2
-number\decimal\decnumber\decNumberClass(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decNumberClass(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L150) · [decNumber.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L151)
+Source: [decNumber.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L150) · [decNumber.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L151) · [decNumber.c:3293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3293) · [decNumber.c:3294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3294)
 
 
 <a id="method-capi_2bd038f274daf88e"></a>
@@ -2989,9 +2877,9 @@ Source: [decNumber.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `enum decClass` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_enum_decClass_305568ce0e` | is a valid decClass |
 
 ```c
 const char * decNumberClassToString ( enum decClass )
@@ -2999,17 +2887,15 @@ const char * decNumberClassToString ( enum decClass )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`decNumberClassToString`](../number.lm2#L3367):**
 
 ```lm2
-number\decimal\decnumber\decNumberClassToString(arg1 := input_arg1)
+number\decimal\decnumber\decNumberClassToString(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L152)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L152) · [decNumber.c:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3322)
 
 
 <a id="method-capi_48a8fb30259da612"></a>
@@ -3017,12 +2903,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberCompare ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3030,17 +2916,15 @@ decNumber * decNumberCompare ( decNumber * , const decNumber * , const decNumber
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberCompare`](../number.lm2#L4982):**
 
 ```lm2
-number\decimal\decnumber\decNumberCompare(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L113)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L113) · [decNumber.c:846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L846) · [decNumber.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L847) · [decNumber.c:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L848) · [decNumber.c:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L849)
 
 
 <a id="method-capi_dcc5568685397e91"></a>
@@ -3048,12 +2932,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberCompareSignal ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3061,17 +2945,15 @@ decNumber * decNumberCompareSignal ( decNumber * , const decNumber * , const dec
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberCompareSignal`](../number.lm2#L4990):**
 
 ```lm2
-number\decimal\decnumber\decNumberCompareSignal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L114)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L114) · [decNumber.c:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L866) · [decNumber.c:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L867) · [decNumber.c:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L868) · [decNumber.c:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L869)
 
 
 <a id="method-capi_9d9d1561aa80c83d"></a>
@@ -3079,12 +2961,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, under total ordering. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B, under total ordering. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B, under total ordering. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberCompareTotal ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3092,17 +2974,15 @@ decNumber * decNumberCompareTotal ( decNumber * , const decNumber * , const decN
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberCompareTotal`](../number.lm2#L4998):**
 
 ```lm2
-number\decimal\decnumber\decNumberCompareTotal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L115)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L115) · [decNumber.c:886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L886) · [decNumber.c:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L887) · [decNumber.c:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L888) · [decNumber.c:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L889)
 
 
 <a id="method-capi_295b071c8af3b68f"></a>
@@ -3110,12 +2990,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = \|A\| ? \|B\|, under total ordering. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = \|A\| ? \|B\|, under total ordering. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = \|A\| ? \|B\|, under total ordering. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberCompareTotalMag ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3123,17 +3003,15 @@ decNumber * decNumberCompareTotalMag ( decNumber * , const decNumber * , const d
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberCompareTotalMag`](../number.lm2#L5006):**
 
 ```lm2
-number\decimal\decnumber\decNumberCompareTotalMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L116)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L116) · [decNumber.c:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L907) · [decNumber.c:908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L908) · [decNumber.c:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L909) · [decNumber.c:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L910)
 
 
 <a id="method-capi_567ad1de010d57de"></a>
@@ -3141,10 +3019,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is the target decNumber |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the source decNumber |
 
 ```c
 decNumber * decNumberCopy ( decNumber * , const decNumber * )
@@ -3152,17 +3030,15 @@ decNumber * decNumberCopy ( decNumber * , const decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberCopy`](../number.lm2#L4784):**
 
 ```lm2
-number\decimal\decnumber\decNumberCopy(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L153)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L153) · [decNumber.c:3342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3342) · [decNumber.c:3343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3343)
 
 
 <a id="method-capi_5a86896751c0e88c"></a>
@@ -3170,10 +3046,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A |
 
 ```c
 decNumber * decNumberCopyAbs ( decNumber * , const decNumber * )
@@ -3181,17 +3057,15 @@ decNumber * decNumberCopyAbs ( decNumber * , const decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberCopyAbs`](../number.lm2#L4790):**
 
 ```lm2
-number\decimal\decnumber\decNumberCopyAbs(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L154)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L154) · [decNumber.c:3383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3383) · [decNumber.c:3384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3384)
 
 
 <a id="method-capi_3b45f7cde7459643"></a>
@@ -3199,10 +3073,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A |
 
 ```c
 decNumber * decNumberCopyNegate ( decNumber * , const decNumber * )
@@ -3210,17 +3084,15 @@ decNumber * decNumberCopyNegate ( decNumber * , const decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberCopyNegate`](../number.lm2#L4796):**
 
 ```lm2
-number\decimal\decnumber\decNumberCopyNegate(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L155)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L155) · [decNumber.c:3404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3404) · [decNumber.c:3405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3405)
 
 
 <a id="method-capi_240244022eaff9d4"></a>
@@ -3228,11 +3100,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B |
 
 ```c
 decNumber * decNumberCopySign ( decNumber * , const decNumber * , const decNumber * )
@@ -3240,17 +3112,15 @@ decNumber * decNumberCopySign ( decNumber * , const decNumber * , const decNumbe
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberCopySign`](../number.lm2#L4942):**
 
 ```lm2
-number\decimal\decnumber\decNumberCopySign(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L156)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L156) · [decNumber.c:3425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3425) · [decNumber.c:3426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3426) · [decNumber.c:3427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3427)
 
 
 <a id="method-capi_0f48797d23663d75"></a>
@@ -3258,12 +3128,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X/X). This computes C = A / B. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A / B. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A / B. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberDivide ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3271,17 +3141,15 @@ decNumber * decNumberDivide ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberDivide`](../number.lm2#L5014):**
 
 ```lm2
-number\decimal\decnumber\decNumberDivide(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L117)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L117) · [decNumber.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L973) · [decNumber.c:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L974) · [decNumber.c:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L975) · [decNumber.c:976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L976)
 
 
 <a id="method-capi_52429a8c0d43bf1f"></a>
@@ -3289,12 +3157,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X#X). This computes C = A # B, where # is the integer divide operator. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A # B, where # is the integer divide operator. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A # B, where # is the integer divide operator. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberDivideInteger ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3302,17 +3170,15 @@ decNumber * decNumberDivideInteger ( decNumber * , const decNumber * , const dec
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberDivideInteger`](../number.lm2#L5022):**
 
 ```lm2
-number\decimal\decnumber\decNumberDivideInteger(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L118)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L118) · [decNumber.c:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L996) · [decNumber.c:997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L997) · [decNumber.c:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L998) · [decNumber.c:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L999)
 
 
 <a id="method-capi_05d2a931888bce6a"></a>
@@ -3320,11 +3186,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = exp(A). |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = exp(A). |
+| `arg3` | `@c.decContext` | is the context; note that rounding mode has no effect |
 
 ```c
 decNumber * decNumberExp ( decNumber * , const decNumber * , decContext * )
@@ -3332,17 +3198,15 @@ decNumber * decNumberExp ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberExp`](../number.lm2#L4836):**
 
 ```lm2
-number\decimal\decnumber\decNumberExp(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberExp(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L119)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L119) · [decNumber.c:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1016) · [decNumber.c:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1017) · [decNumber.c:1018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1018)
 
 
 <a id="method-capi_a640bd3db377046c"></a>
@@ -3350,13 +3214,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg5` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is D, the result. D may be A or B or C (e.g., X=FMA(X,X,X)). This computes D = (A * B) + C with only one rounding. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes D = (A * B) + C with only one rounding. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes D = (A * B) + C with only one rounding. |
+| `arg4` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is C [far hand side]. This computes D = (A * B) + C with only one rounding. |
+| `arg5` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberFMA ( decNumber * , const decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3364,17 +3228,15 @@ decNumber * decNumberFMA ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberFMA`](../number.lm2#L4814):**
 
 ```lm2
-number\decimal\decnumber\decNumberFMA(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+number\decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L120)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L120) · [decNumber.c:1081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1081) · [decNumber.c:1082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1082) · [decNumber.c:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1083) · [decNumber.c:1084](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1084) · [decNumber.c:1085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1085)
 
 
 <a id="method-capi_a11de71ff6110661"></a>
@@ -3382,10 +3244,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | — |
+| `arg2` | `c.int32_t` | — |
 
 ```c
 decNumber * decNumberFromInt32 ( decNumber * , int32_t )
@@ -3395,10 +3257,10 @@ Conversions
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberFromInt32`](../number.lm2#L4758):**
 
 ```lm2
-number\decimal\decnumber\decNumberFromInt32(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3411,11 +3273,11 @@ Source: [decNumber.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | the number structure to fill |
+| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | the string to convert ('\0' terminated) |
+| `arg3` | `@c.decContext` | the context used for processing any error, determining the maximum precision available (set.digits), determining the maximum and minimum exponent (set.emax and set.emin), determining if extended values are allowed, and checking the rounding mode if overflow occurs or rounding is needed. |
 
 ```c
 decNumber * decNumberFromString ( decNumber * , const char * , decContext * )
@@ -3423,17 +3285,15 @@ decNumber * decNumberFromString ( decNumber * , const char * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberFromString`](../number.lm2#L4772):**
 
 ```lm2
-number\decimal\decnumber\decNumberFromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L101)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L101) · [decNumber.c:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L462) · [decNumber.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L463) · [decNumber.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L464)
 
 
 <a id="method-capi_085f6cd256db992e"></a>
@@ -3441,10 +3301,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 decNumber * decNumberFromUInt32 ( decNumber * , uint32_t )
@@ -3452,10 +3312,10 @@ decNumber * decNumberFromUInt32 ( decNumber * , uint32_t )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberFromUInt32`](../number.lm2#L5184):**
 
 ```lm2
-number\decimal\decnumber\decNumberFromUInt32(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3470,10 +3330,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg2` | `@c.uint8_t` | — |
 
 ```c
 uint8_t * decNumberGetBCD ( const decNumber * , uint8_t * )
@@ -3481,10 +3341,10 @@ uint8_t * decNumberGetBCD ( const decNumber * , uint8_t * )
 
 **Native result:** `uint8_t *`.
 
-**Call shape:**
+**Call shape [`decNumberGetBCD`](../number.lm2#L3887):**
 
 ```lm2
-number\decimal\decnumber\decNumberGetBCD(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3499,11 +3359,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A (e.g., X=~X). This computes C = ~A. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = ~A. |
+| `arg3` | `@c.decContext` | is the context (used for result length and error report) |
 
 ```c
 decNumber * decNumberInvert ( decNumber * , const decNumber * , decContext * )
@@ -3511,17 +3371,15 @@ decNumber * decNumberInvert ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberInvert`](../number.lm2#L4843):**
 
 ```lm2
-number\decimal\decnumber\decNumberInvert(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L121)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L121) · [decNumber.c:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1174) · [decNumber.c:1175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1175) · [decNumber.c:1176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1176)
 
 
 <a id="method-capi_406b3dd40005bc77"></a>
@@ -3529,10 +3387,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the decNumber to test |
+| `arg2` | `@c.decContext` | is the context to use for Emin |
 
 ```c
 int32_t decNumberIsNormal ( const decNumber * , decContext * )
@@ -3542,15 +3400,15 @@ Functions for testing decNumbers (normality depends on context)
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decNumberIsNormal`](../number.lm2#L3840):**
 
 ```lm2
-number\decimal\decnumber\decNumberIsNormal(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L164) · [decNumber.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L165)
+Source: [decNumber.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L164) · [decNumber.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L165) · [decNumber.c:3510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3510) · [decNumber.c:3511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3511)
 
 
 <a id="method-capi_64b5c74b6749fbcd"></a>
@@ -3558,10 +3416,10 @@ Source: [decNumber.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the decNumber to test |
+| `arg2` | `@c.decContext` | is the context to use for Emin |
 
 ```c
 int32_t decNumberIsSubnormal ( const decNumber * , decContext * )
@@ -3569,17 +3427,15 @@ int32_t decNumberIsSubnormal ( const decNumber * , decContext * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decNumberIsSubnormal`](../number.lm2#L3846):**
 
 ```lm2
-number\decimal\decnumber\decNumberIsSubnormal(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L166)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L166) · [decNumber.c:3530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3530) · [decNumber.c:3531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3531)
 
 
 <a id="method-capi_60bfa78e4ccbcbfe"></a>
@@ -3587,11 +3443,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = ln(A). |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = ln(A). |
+| `arg3` | `@c.decContext` | is the context; note that rounding mode has no effect |
 
 ```c
 decNumber * decNumberLn ( decNumber * , const decNumber * , decContext * )
@@ -3599,17 +3455,15 @@ decNumber * decNumberLn ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberLn`](../number.lm2#L4850):**
 
 ```lm2
-number\decimal\decnumber\decNumberLn(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberLn(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L122)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L122) · [decNumber.c:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1233) · [decNumber.c:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1234) · [decNumber.c:1235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1235)
 
 
 <a id="method-capi_97204599a58ce902"></a>
@@ -3617,11 +3471,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = log10(A). |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = log10(A). |
+| `arg3` | `@c.decContext` | is the context; note that rounding mode has no effect |
 
 ```c
 decNumber * decNumberLog10 ( decNumber * , const decNumber * , decContext * )
@@ -3629,17 +3483,15 @@ decNumber * decNumberLog10 ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberLog10`](../number.lm2#L4857):**
 
 ```lm2
-number\decimal\decnumber\decNumberLog10(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberLog10(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L124)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L124) · [decNumber.c:1358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1358) · [decNumber.c:1359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1359) · [decNumber.c:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1360)
 
 
 <a id="method-capi_35f30280f8353aee"></a>
@@ -3647,11 +3499,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg3` | `@c.decContext` | — |
 
 ```c
 decNumber * decNumberLogB ( decNumber * , const decNumber * , decContext * )
@@ -3659,10 +3511,10 @@ decNumber * decNumberLogB ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberLogB`](../number.lm2#L4864):**
 
 ```lm2
-number\decimal\decnumber\decNumberLogB(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberLogB(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3677,12 +3529,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberMax ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3690,17 +3542,15 @@ decNumber * decNumberMax ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberMax`](../number.lm2#L5030):**
 
 ```lm2
-number\decimal\decnumber\decNumberMax(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L125)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L125) · [decNumber.c:1525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1525) · [decNumber.c:1526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1526) · [decNumber.c:1527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1527) · [decNumber.c:1528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1528)
 
 
 <a id="method-capi_f3d8c1a3fb1c5518"></a>
@@ -3708,12 +3558,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B, returning the maximum by 754 rules. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberMaxMag ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3721,17 +3571,15 @@ decNumber * decNumberMaxMag ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberMaxMag`](../number.lm2#L5038):**
 
 ```lm2
-number\decimal\decnumber\decNumberMaxMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L126)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L126) · [decNumber.c:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1548) · [decNumber.c:1549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1549) · [decNumber.c:1550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1550) · [decNumber.c:1551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1551)
 
 
 <a id="method-capi_064f0f7cdf65754d"></a>
@@ -3739,12 +3587,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberMin ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3752,17 +3600,15 @@ decNumber * decNumberMin ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberMin`](../number.lm2#L5046):**
 
 ```lm2
-number\decimal\decnumber\decNumberMin(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L127)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L127) · [decNumber.c:1571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1571) · [decNumber.c:1572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1572) · [decNumber.c:1573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1573) · [decNumber.c:1574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1574)
 
 
 <a id="method-capi_6b36e0c0f89b2ffe"></a>
@@ -3770,12 +3616,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X?X). This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ? B, returning the minimum by 754 rules. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberMinMag ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3783,17 +3629,15 @@ decNumber * decNumberMinMag ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberMinMag`](../number.lm2#L5054):**
 
 ```lm2
-number\decimal\decnumber\decNumberMinMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L128)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L128) · [decNumber.c:1594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1594) · [decNumber.c:1595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1595) · [decNumber.c:1596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1596) · [decNumber.c:1597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1597)
 
 
 <a id="method-capi_e1df28337a7e007f"></a>
@@ -3801,11 +3645,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = 0 - A. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = 0 - A. |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberMinus ( decNumber * , const decNumber * , decContext * )
@@ -3813,17 +3657,15 @@ decNumber * decNumberMinus ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberMinus`](../number.lm2#L4871):**
 
 ```lm2
-number\decimal\decnumber\decNumberMinus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L129)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L129) · [decNumber.c:1617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1617) · [decNumber.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1618) · [decNumber.c:1619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1619)
 
 
 <a id="method-capi_3a8588dcde5585a0"></a>
@@ -3831,12 +3673,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X+X). This computes C = A x B. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A x B. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A x B. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberMultiply ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3844,17 +3686,15 @@ decNumber * decNumberMultiply ( decNumber * , const decNumber * , const decNumbe
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberMultiply`](../number.lm2#L5062):**
 
 ```lm2
-number\decimal\decnumber\decNumberMultiply(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L130)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L130) · [decNumber.c:1893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1893) · [decNumber.c:1894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1894) · [decNumber.c:1895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1895) · [decNumber.c:1896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1896)
 
 
 <a id="method-capi_082948a9eee0edb2"></a>
@@ -3862,11 +3702,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = A - infinitesimal, rounded towards -Infinity. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A - infinitesimal, rounded towards -Infinity. |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberNextMinus ( decNumber * , const decNumber * , decContext * )
@@ -3874,17 +3714,15 @@ decNumber * decNumberNextMinus ( decNumber * , const decNumber * , decContext * 
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberNextMinus`](../number.lm2#L4878):**
 
 ```lm2
-number\decimal\decnumber\decNumberNextMinus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberNextMinus(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L157)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L157) · [decNumber.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1650) · [decNumber.c:1651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1651) · [decNumber.c:1652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1652)
 
 
 <a id="method-capi_c1ee9b1ddce4b60e"></a>
@@ -3892,11 +3730,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = A + infinitesimal, rounded towards +Infinity. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A + infinitesimal, rounded towards +Infinity. |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberNextPlus ( decNumber * , const decNumber * , decContext * )
@@ -3904,17 +3742,15 @@ decNumber * decNumberNextPlus ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberNextPlus`](../number.lm2#L4885):**
 
 ```lm2
-number\decimal\decnumber\decNumberNextPlus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberNextPlus(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L158)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L158) · [decNumber.c:1686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1686) · [decNumber.c:1687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1687) · [decNumber.c:1688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1688)
 
 
 <a id="method-capi_1ba5712361e6082b"></a>
@@ -3922,12 +3758,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A or B.. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A +/- infinitesimal, rounded towards +/-Infinity in the direction of B, as per 754-1985 nextafter modified during revision but dropped from 754-2008. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberNextToward ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3935,17 +3771,15 @@ decNumber * decNumberNextToward ( decNumber * , const decNumber * , const decNum
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberNextToward`](../number.lm2#L5070):**
 
 ```lm2
-number\decimal\decnumber\decNumberNextToward(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L159)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L159) · [decNumber.c:1725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1725) · [decNumber.c:1726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1726) · [decNumber.c:1727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1727) · [decNumber.c:1728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1728)
 
 
 <a id="method-capi_54acd2e1c82beea8"></a>
@@ -3953,11 +3787,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg3` | `@c.decContext` | — |
 
 ```c
 decNumber * decNumberNormalize ( decNumber * , const decNumber * , decContext * )
@@ -3967,10 +3801,10 @@ Previously known as Normalize
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberNormalize`](../number.lm2#L4893):**
 
 ```lm2
-number\decimal\decnumber\decNumberNormalize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberNormalize(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3983,12 +3817,12 @@ Source: [decNumber.c:2301](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X\|X). This computes C = A \| B. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A \| B. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A \| B. |
+| `arg4` | `@c.decContext` | is the context (used for result length and error report) |
 
 ```c
 decNumber * decNumberOr ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -3996,17 +3830,15 @@ decNumber * decNumberOr ( decNumber * , const decNumber * , const decNumber * , 
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberOr`](../number.lm2#L5078):**
 
 ```lm2
-number\decimal\decnumber\decNumberOr(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberOr(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L132)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L132) · [decNumber.c:1790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1790) · [decNumber.c:1791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1791) · [decNumber.c:1792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1792) · [decNumber.c:1793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1793)
 
 
 <a id="method-capi_9f7849a6b5e5aafa"></a>
@@ -4014,11 +3846,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = 0 + A. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = 0 + A. |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberPlus ( decNumber * , const decNumber * , decContext * )
@@ -4026,17 +3858,15 @@ decNumber * decNumberPlus ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberPlus`](../number.lm2#L4900):**
 
 ```lm2
-number\decimal\decnumber\decNumberPlus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L133)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L133) · [decNumber.c:1859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1859) · [decNumber.c:1860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1860) · [decNumber.c:1861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1861)
 
 
 <a id="method-capi_22b499bf6aa46b1b"></a>
@@ -4044,12 +3874,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X**X). This computes C = A ** B. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ** B. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ** B. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberPower ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4057,17 +3887,15 @@ decNumber * decNumberPower ( decNumber * , const decNumber * , const decNumber *
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberPower`](../number.lm2#L5086):**
 
 ```lm2
-number\decimal\decnumber\decNumberPower(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberPower(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L134)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L134) · [decNumber.c:1916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1916) · [decNumber.c:1917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1917) · [decNumber.c:1918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1918) · [decNumber.c:1919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L1919)
 
 
 <a id="method-capi_2cbc4fecf54d0ce8"></a>
@@ -4075,12 +3903,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A or B. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A, the number to adjust. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B, the number with exponent to match. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has exponent of B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberQuantize ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4088,17 +3916,15 @@ decNumber * decNumberQuantize ( decNumber * , const decNumber * , const decNumbe
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberQuantize`](../number.lm2#L5094):**
 
 ```lm2
-number\decimal\decnumber\decNumberQuantize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L135)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L135) · [decNumber.c:2272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2272) · [decNumber.c:2273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2273) · [decNumber.c:2274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2274) · [decNumber.c:2275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2275)
 
 
 <a id="method-capi_15cb34d884e11f88"></a>
@@ -4106,11 +3932,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg3` | `@c.decContext` | — |
 
 ```c
 decNumber * decNumberReduce ( decNumber * , const decNumber * , decContext * )
@@ -4118,10 +3944,10 @@ decNumber * decNumberReduce ( decNumber * , const decNumber * , decContext * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberReduce`](../number.lm2#L4907):**
 
 ```lm2
-number\decimal\decnumber\decNumberReduce(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberReduce(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4136,12 +3962,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X%X). This computes C = A % B. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A % B. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A % B. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberRemainder ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4149,17 +3975,15 @@ decNumber * decNumberRemainder ( decNumber * , const decNumber * , const decNumb
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberRemainder`](../number.lm2#L5102):**
 
 ```lm2
-number\decimal\decnumber\decNumberRemainder(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L137)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L137) · [decNumber.c:2384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2384) · [decNumber.c:2385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2385) · [decNumber.c:2386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2386) · [decNumber.c:2387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2387)
 
 
 <a id="method-capi_e94fca15ee372726"></a>
@@ -4167,12 +3991,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X%X). This computes C = A % B, where % is the IEEE remainder operator. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A % B, where % is the IEEE remainder operator. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A % B, where % is the IEEE remainder operator. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberRemainderNear ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4180,17 +4004,15 @@ decNumber * decNumberRemainderNear ( decNumber * , const decNumber * , const dec
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberRemainderNear`](../number.lm2#L5110):**
 
 ```lm2
-number\decimal\decnumber\decNumberRemainderNear(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L138)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L138) · [decNumber.c:2407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2407) · [decNumber.c:2408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2408) · [decNumber.c:2409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2409) · [decNumber.c:2410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2410)
 
 
 <a id="method-capi_676b03d3dc53c651"></a>
@@ -4198,12 +4020,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A or B. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A, the number to adjust. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B, the requested exponent. This computes C = op(A, B), where op adjusts the coefficient of C (by rounding or shifting) such that the exponent (-scale) of C has the value B. The numerical value of C will equal A, except for the effects of any rounding that occurred. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberRescale ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4211,17 +4033,15 @@ decNumber * decNumberRescale ( decNumber * , const decNumber * , const decNumber
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberRescale`](../number.lm2#L5118):**
 
 ```lm2
-number\decimal\decnumber\decNumberRescale(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberRescale(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L139)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L139) · [decNumber.c:2361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2361) · [decNumber.c:2362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2362) · [decNumber.c:2363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2363) · [decNumber.c:2364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2364)
 
 
 <a id="method-capi_cc5de99d11fa0720"></a>
@@ -4229,12 +4049,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=XrotX). This computes C = A rot B (in base ten and rotating set->digits digits). |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A rot B (in base ten and rotating set->digits digits). |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B, the number of digits to rotate (-ve to right). This computes C = A rot B (in base ten and rotating set->digits digits). |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberRotate ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4242,17 +4062,15 @@ decNumber * decNumberRotate ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberRotate`](../number.lm2#L5126):**
 
 ```lm2
-number\decimal\decnumber\decNumberRotate(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberRotate(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L140)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L140) · [decNumber.c:2431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2431) · [decNumber.c:2432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2432) · [decNumber.c:2433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2433) · [decNumber.c:2434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2434)
 
 
 <a id="method-capi_e19b2e669755bdc0"></a>
@@ -4260,11 +4078,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is the result number, which will contain either 0 or 1 |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is a number to test |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the second (usually a pattern) |
 
 ```c
 decNumber * decNumberSameQuantum ( decNumber * , const decNumber * , const decNumber * )
@@ -4272,17 +4090,15 @@ decNumber * decNumberSameQuantum ( decNumber * , const decNumber * , const decNu
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberSameQuantum`](../number.lm2#L4949):**
 
 ```lm2
-number\decimal\decnumber\decNumberSameQuantum(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L141)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L141) · [decNumber.c:2565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2565) · [decNumber.c:2566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2566) · [decNumber.c:2567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2567)
 
 
 <a id="method-capi_3243e96508d10282"></a>
@@ -4290,12 +4106,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A or B. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A, the number to adjust. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B, the requested power of ten to use. This computes C = A x 10**B where B is an integer (q=0) with maximum magnitude 2*(emax+digits). |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberScaleB ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4303,17 +4119,15 @@ decNumber * decNumberScaleB ( decNumber * , const decNumber * , const decNumber 
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberScaleB`](../number.lm2#L5134):**
 
 ```lm2
-number\decimal\decnumber\decNumberScaleB(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L142)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L142) · [decNumber.c:2597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2597) · [decNumber.c:2598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2598) · [decNumber.c:2599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2599) · [decNumber.c:2600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2600)
 
 
 <a id="method-capi_7618bd67b05fd75a"></a>
@@ -4321,11 +4135,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const uint8_t *` | Parameter of the source C declaration. |
-| `arg3` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | — |
+| `arg3` | `c.uint32_t` | — |
 
 ```c
 decNumber * decNumberSetBCD ( decNumber * , const uint8_t * , uint32_t )
@@ -4333,10 +4147,10 @@ decNumber * decNumberSetBCD ( decNumber * , const uint8_t * , uint32_t )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberSetBCD`](../number.lm2#L5172):**
 
 ```lm2
-number\decimal\decnumber\decNumberSetBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4351,12 +4165,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X<<X). This computes C = A << B or C = A >> -B (in base ten). |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A << B or C = A >> -B (in base ten). |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B, the number of digits to shift (-ve to right). This computes C = A << B or C = A >> -B (in base ten). |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberShift ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4364,17 +4178,15 @@ decNumber * decNumberShift ( decNumber * , const decNumber * , const decNumber *
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberShift`](../number.lm2#L5142):**
 
 ```lm2
-number\decimal\decnumber\decNumberShift(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberShift(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L143)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L143) · [decNumber.c:2656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2656) · [decNumber.c:2657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2657) · [decNumber.c:2658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2658) · [decNumber.c:2659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2659)
 
 
 <a id="method-capi_82e239f1c8b7471b"></a>
@@ -4382,11 +4194,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A. This computes C = squareroot(A). |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = squareroot(A). |
+| `arg3` | `@c.decContext` | is the context; note that rounding mode has no effect |
 
 ```c
 decNumber * decNumberSquareRoot ( decNumber * , const decNumber * , decContext * )
@@ -4394,17 +4206,15 @@ decNumber * decNumberSquareRoot ( decNumber * , const decNumber * , decContext *
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberSquareRoot`](../number.lm2#L4914):**
 
 ```lm2
-number\decimal\decnumber\decNumberSquareRoot(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberSquareRoot(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L144)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L144) · [decNumber.c:2734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2734) · [decNumber.c:2735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2735) · [decNumber.c:2736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L2736)
 
 
 <a id="method-capi_174a33509817b343"></a>
@@ -4412,12 +4222,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X-X). This computes C = A - B. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A - B. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A - B. |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberSubtract ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4425,17 +4235,15 @@ decNumber * decNumberSubtract ( decNumber * , const decNumber * , const decNumbe
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberSubtract`](../number.lm2#L5150):**
 
 ```lm2
-number\decimal\decnumber\decNumberSubtract(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L145)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L145) · [decNumber.c:3136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3136) · [decNumber.c:3137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3137) · [decNumber.c:3138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3138) · [decNumber.c:3139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3139)
 
 
 <a id="method-capi_808fa7a4ed45747b"></a>
@@ -4443,10 +4251,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg2` | `@char` | — |
 
 ```c
 char * decNumberToEngString ( const decNumber * , char * )
@@ -4454,10 +4262,10 @@ char * decNumberToEngString ( const decNumber * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decNumberToEngString`](../number.lm2#L3899):**
 
 ```lm2
-number\decimal\decnumber\decNumberToEngString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4472,10 +4280,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg2` | `@c.decContext` | — |
 
 ```c
 int32_t decNumberToInt32 ( const decNumber * , decContext * )
@@ -4483,10 +4291,10 @@ int32_t decNumberToInt32 ( const decNumber * , decContext * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decNumberToInt32`](../number.lm2#L3852):**
 
 ```lm2
-number\decimal\decnumber\decNumberToInt32(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4501,11 +4309,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is the result |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is input number |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 decNumber * decNumberToIntegralExact ( decNumber * , const decNumber * , decContext * )
@@ -4513,17 +4321,15 @@ decNumber * decNumberToIntegralExact ( decNumber * , const decNumber * , decCont
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberToIntegralExact`](../number.lm2#L4921):**
 
 ```lm2
-number\decimal\decnumber\decNumberToIntegralExact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L146)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L146) · [decNumber.c:3159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3159) · [decNumber.c:3160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3160) · [decNumber.c:3161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3161)
 
 
 <a id="method-capi_7baff53195532044"></a>
@@ -4531,11 +4337,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg3` | `@c.decContext` | — |
 
 ```c
 decNumber * decNumberToIntegralValue ( decNumber * , const decNumber * , decContext * )
@@ -4543,10 +4349,10 @@ decNumber * decNumberToIntegralValue ( decNumber * , const decNumber * , decCont
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberToIntegralValue`](../number.lm2#L4928):**
 
 ```lm2
-number\decimal\decnumber\decNumberToIntegralValue(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4561,10 +4367,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg2` | `@char` | — |
 
 ```c
 char * decNumberToString ( const decNumber * , char * )
@@ -4572,10 +4378,10 @@ char * decNumberToString ( const decNumber * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decNumberToString`](../number.lm2#L3905):**
 
 ```lm2
-number\decimal\decnumber\decNumberToString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decNumberToString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4590,10 +4396,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg2` | `@c.decContext` | — |
 
 ```c
 uint32_t decNumberToUInt32 ( const decNumber * , decContext * )
@@ -4601,10 +4407,10 @@ uint32_t decNumberToUInt32 ( const decNumber * , decContext * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decNumberToUInt32`](../number.lm2#L3875):**
 
 ```lm2
-number\decimal\decnumber\decNumberToUInt32(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4619,9 +4425,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is the number to trim |
 
 ```c
 decNumber * decNumberTrim ( decNumber * )
@@ -4629,17 +4435,15 @@ decNumber * decNumberTrim ( decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberTrim`](../number.lm2#L5938):**
 
 ```lm2
-number\decimal\decnumber\decNumberTrim(arg1 := input_arg1)
+number\decimal\decnumber\decNumberTrim(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L160)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L160) · [decNumber.c:3551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3551)
 
 
 <a id="method-capi_3ce24317240c3f25"></a>
@@ -4655,7 +4459,7 @@ const char * decNumberVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`decNumberVersion`](../number.lm2#L5880):**
 
 ```lm2
 number\decimal\decnumber\decNumberVersion()
@@ -4673,12 +4477,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is C, the result. C may be A and/or B (e.g., X=X^X). This computes C = A ^ B. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is A. This computes C = A ^ B. |
+| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is B. This computes C = A ^ B. |
+| `arg4` | `@c.decContext` | is the context (used for result length and error report) |
 
 ```c
 decNumber * decNumberXor ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -4686,17 +4490,15 @@ decNumber * decNumberXor ( decNumber * , const decNumber * , const decNumber * ,
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberXor`](../number.lm2#L5158):**
 
 ```lm2
-number\decimal\decnumber\decNumberXor(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L148)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decNumber.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L148) · [decNumber.c:3222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3222) · [decNumber.c:3223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3223) · [decNumber.c:3224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3224) · [decNumber.c:3225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3225)
 
 
 <a id="method-capi_77e9bdf974669374"></a>
@@ -4704,9 +4506,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decNumber *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decNumber` | is the number to set, with space for one digit |
 
 ```c
 decNumber * decNumberZero ( decNumber * )
@@ -4716,15 +4518,15 @@ Memset is not used as it is much slower in some environments.
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decNumberZero`](../number.lm2#L5944):**
 
 ```lm2
-number\decimal\decnumber\decNumberZero(arg1 := input_arg1)
+number\decimal\decnumber\decNumberZero(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumber.c:3585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3585) · [decNumber.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L162)
+Source: [decNumber.c:3585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3585) · [decNumber.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.h#L162) · [decNumber.c:3580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumber.c#L3580)
 
 
 <a id="method-capi_695c0b8d0368871a"></a>
@@ -4732,12 +4534,12 @@ Source: [decNumber.c:3585](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint8_t *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `int32_t *` | Parameter of the source C declaration. |
-| `arg4` | `const decNumber *` | Parameter of the source C declaration. |
+| `arg1` | `@c.uint8_t` | — |
+| `arg2` | `c.int32_t` | — |
+| `arg3` | `@c.int32_t` | — |
+| `arg4` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
 
 ```c
 uint8_t * decPackedFromNumber ( uint8_t * , int32_t , int32_t * , const decNumber * )
@@ -4747,10 +4549,10 @@ Conversions
 
 **Native result:** `uint8_t *`.
 
-**Call shape:**
+**Call shape [`decPackedFromNumber`](../number.lm2#L5866):**
 
 ```lm2
-number\decimal\decnumber\decPackedFromNumber(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4763,12 +4565,12 @@ Source: [decPacked.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const uint8_t *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `const int32_t *` | Parameter of the source C declaration. |
-| `arg4` | `decNumber *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | — |
+| `arg2` | `c.int32_t` | — |
+| `arg3` | `c.lmx_base_decnumber_readonly_int32_t_5c57769f29` | — |
+| `arg4` | `@c.decNumber` | — |
 
 ```c
 decNumber * decPackedToNumber ( const uint8_t * , int32_t , const int32_t * , decNumber * )
@@ -4776,10 +4578,10 @@ decNumber * decPackedToNumber ( const uint8_t * , int32_t , const int32_t * , de
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decPackedToNumber`](../number.lm2#L4188):**
 
 ```lm2
-number\decimal\decnumber\decPackedToNumber(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4794,11 +4596,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the canonicalized df with sign 0 |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to abs |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadAbs ( decQuad * , const decQuad * , decContext * )
@@ -4808,15 +4610,15 @@ Computational (result is a decQuad)
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadAbs`](../number.lm2#L5533):**
 
 ```lm2
-number\decimal\decnumber\decQuadAbs(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L104) · [decQuad.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L105)
+Source: [decQuad.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L104) · [decQuad.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L105) · [decBasic.c:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1058) · [decQuad.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L61) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1059) · [decBasic.c:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1060)
 
 
 <a id="method-capi_379eb11a7e629a62"></a>
@@ -4824,12 +4626,12 @@ Source: [decQuad.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg4` | `@c.decContext` | — |
 
 ```c
 extern decQuad * decQuadAdd ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -4837,10 +4639,10 @@ extern decQuad * decQuadAdd ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadAdd`](../number.lm2#L5295):**
 
 ```lm2
-number\decimal\decnumber\decQuadAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4855,12 +4657,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of ANDing dfl and dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadAnd ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -4868,17 +4670,15 @@ extern decQuad * decQuadAnd ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadAnd`](../number.lm2#L5303):**
 
 ```lm2
-number\decimal\decnumber\decQuadAnd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L107)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L107) · [decBasic.c:1573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1573) · [decQuad.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L65) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1574) · [decBasic.c:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1575) · [decBasic.c:1576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1576)
 
 
 <a id="method-capi_15e59e89f85bcd92"></a>
@@ -4886,10 +4686,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the canonicalized df |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to copy and make canonical |
 
 ```c
 extern decQuad * decQuadCanonical ( decQuad * , const decQuad * )
@@ -4899,15 +4699,15 @@ Copies
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadCanonical`](../number.lm2#L5261):**
 
 ```lm2
-number\decimal\decnumber\decQuadCanonical(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decQuadCanonical(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L142) · [decQuad.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L143)
+Source: [decQuad.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L142) · [decQuad.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L143) · [decBasic.c:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1605) · [decQuad.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L99) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1606)
 
 
 <a id="method-capi_7c6b18ee2f4851bf"></a>
@@ -4915,9 +4715,9 @@ Source: [decQuad.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to test |
 
 ```c
 extern enum decClass decQuadClass ( const decQuad * )
@@ -4927,15 +4727,15 @@ Non-computational
 
 **Native result:** `enum decClass`.
 
-**Call shape:**
+**Call shape [`decQuadClass`](../number.lm2#L3532):**
 
 ```lm2
-number\decimal\decnumber\decQuadClass(arg1 := input_arg1)
+number\decimal\decnumber\decQuadClass(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L149) · [decQuad.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L150)
+Source: [decQuad.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L149) · [decQuad.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L150) · [decBasic.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1618) · [decQuad.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L106) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 
 <a id="method-capi_922396eebd770d02"></a>
@@ -4943,9 +4743,9 @@ Source: [decQuad.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to test |
 
 ```c
 extern const char * decQuadClassString ( const decQuad * )
@@ -4953,17 +4753,15 @@ extern const char * decQuadClassString ( const decQuad * )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`decQuadClassString`](../number.lm2#L3541):**
 
 ```lm2
-number\decimal\decnumber\decQuadClassString(arg1 := input_arg1)
+number\decimal\decnumber\decQuadClassString(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L151)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L151) · [decBasic.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1650) · [decQuad.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L109) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 
 <a id="method-capi_bfa83fae26e60a31"></a>
@@ -4971,12 +4769,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of comparing dfl and dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadCompare ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -4986,15 +4784,15 @@ Comparisons
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadCompare`](../number.lm2#L5312):**
 
 ```lm2
-number\decimal\decnumber\decQuadCompare(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L136) · [decQuad.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L137)
+Source: [decQuad.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L136) · [decQuad.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L137) · [decBasic.c:1671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1671) · [decQuad.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L93) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1672) · [decBasic.c:1673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1673) · [decBasic.c:1674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1674)
 
 
 <a id="method-capi_6a6707d8706aa3ac"></a>
@@ -5002,12 +4800,12 @@ Source: [decQuad.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of comparing dfl and dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadCompareSignal ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -5015,17 +4813,15 @@ extern decQuad * decQuadCompareSignal ( decQuad * , const decQuad * , const decQ
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadCompareSignal`](../number.lm2#L5320):**
 
 ```lm2
-number\decimal\decnumber\decQuadCompareSignal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L138)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L138) · [decBasic.c:1695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1695) · [decQuad.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L96) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1696) · [decBasic.c:1697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1697) · [decBasic.c:1698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1698)
 
 
 <a id="method-capi_53fcd9b15eaddb46"></a>
@@ -5033,11 +4829,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of comparing dfl and dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
 
 ```c
 extern decQuad * decQuadCompareTotal ( decQuad * , const decQuad * , const decQuad * )
@@ -5045,17 +4841,15 @@ extern decQuad * decQuadCompareTotal ( decQuad * , const decQuad * , const decQu
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadCompareTotal`](../number.lm2#L5486):**
 
 ```lm2
-number\decimal\decnumber\decQuadCompareTotal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L139)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L139) · [decBasic.c:1722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1722) · [decQuad.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L97) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1723) · [decBasic.c:1724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1724)
 
 
 <a id="method-capi_5171d1b1856921dc"></a>
@@ -5063,11 +4857,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of comparing abs(dfl) and abs(dfr) |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
 
 ```c
 extern decQuad * decQuadCompareTotalMag ( decQuad * , const decQuad * , const decQuad * )
@@ -5075,17 +4869,15 @@ extern decQuad * decQuadCompareTotalMag ( decQuad * , const decQuad * , const de
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadCompareTotalMag`](../number.lm2#L5493):**
 
 ```lm2
-number\decimal\decnumber\decQuadCompareTotalMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L140)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L140) · [decBasic.c:1788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1788) · [decQuad.c:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L98) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1789) · [decBasic.c:1790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1790)
 
 
 <a id="method-capi_311a1f9e2d2060e7"></a>
@@ -5093,10 +4885,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the copy of dfl |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to copy |
 
 ```c
 extern decQuad * decQuadCopy ( decQuad * , const decQuad * )
@@ -5104,17 +4896,15 @@ extern decQuad * decQuadCopy ( decQuad * , const decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadCopy`](../number.lm2#L5267):**
 
 ```lm2
-number\decimal\decnumber\decQuadCopy(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L144)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L144) · [decBasic.c:1811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1811) · [decQuad.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L102) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1812)
 
 
 <a id="method-capi_43990465891fc55e"></a>
@@ -5122,10 +4912,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the copy of dfl with sign bit 0 |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to copy |
 
 ```c
 extern decQuad * decQuadCopyAbs ( decQuad * , const decQuad * )
@@ -5133,17 +4923,15 @@ extern decQuad * decQuadCopyAbs ( decQuad * , const decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadCopyAbs`](../number.lm2#L5273):**
 
 ```lm2
-number\decimal\decnumber\decQuadCopyAbs(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L145)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L145) · [decBasic.c:1825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1825) · [decQuad.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L103) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1826)
 
 
 <a id="method-capi_c4d90fb21ebffe82"></a>
@@ -5151,10 +4939,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the copy of dfl with sign bit inverted |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to copy |
 
 ```c
 extern decQuad * decQuadCopyNegate ( decQuad * , const decQuad * )
@@ -5162,17 +4950,15 @@ extern decQuad * decQuadCopyNegate ( decQuad * , const decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadCopyNegate`](../number.lm2#L5279):**
 
 ```lm2
-number\decimal\decnumber\decQuadCopyNegate(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L146)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L146) · [decBasic.c:1840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1840) · [decQuad.c:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L104) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1841)
 
 
 <a id="method-capi_15f94310d8d06b44"></a>
@@ -5180,11 +4966,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of copying dfl with the sign of dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
 
 ```c
 extern decQuad * decQuadCopySign ( decQuad * , const decQuad * , const decQuad * )
@@ -5192,17 +4978,15 @@ extern decQuad * decQuadCopySign ( decQuad * , const decQuad * , const decQuad *
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadCopySign`](../number.lm2#L5500):**
 
 ```lm2
-number\decimal\decnumber\decQuadCopySign(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L147)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L147) · [decBasic.c:1855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1855) · [decQuad.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L105) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1856) · [decBasic.c:1857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1857)
 
 
 <a id="method-capi_1614b84cbfc18272"></a>
@@ -5210,9 +4994,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadDigits ( const decQuad * )
@@ -5220,10 +5004,10 @@ extern uint32_t decQuadDigits ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadDigits`](../number.lm2#L3550):**
 
 ```lm2
-number\decimal\decnumber\decQuadDigits(arg1 := input_arg1)
+number\decimal\decnumber\decQuadDigits(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5238,12 +5022,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of dividing dfl by dfr: |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadDivide ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -5251,17 +5035,15 @@ extern decQuad * decQuadDivide ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadDivide`](../number.lm2#L5328):**
 
 ```lm2
-number\decimal\decnumber\decQuadDivide(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L108)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L108) · [decBasic.c:1955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1955) · [decQuad.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L66) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1956) · [decBasic.c:1957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1957) · [decBasic.c:1958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1958)
 
 
 <a id="method-capi_dd0e1c78b59106cb"></a>
@@ -5269,12 +5051,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of dividing dfl by dfr: |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadDivideInteger ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -5282,17 +5064,15 @@ extern decQuad * decQuadDivideInteger ( decQuad * , const decQuad * , const decQ
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadDivideInteger`](../number.lm2#L5336):**
 
 ```lm2
-number\decimal\decnumber\decQuadDivideInteger(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L109)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L109) · [decBasic.c:1972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1972) · [decQuad.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L67) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1973) · [decBasic.c:1974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1974) · [decBasic.c:1975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1975)
 
 
 <a id="method-capi_c15c8f260089248b"></a>
@@ -5300,13 +5080,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg5` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of (dfl*dfr)+dff with a single rounding |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the final decFloat (fhs) |
+| `arg5` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadFMA ( decQuad * , const decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -5314,17 +5094,15 @@ extern decQuad * decQuadFMA ( decQuad * , const decQuad * , const decQuad * , co
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadFMA`](../number.lm2#L5518):**
 
 ```lm2
-number\decimal\decnumber\decQuadFMA(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L110)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L110) · [decBasic.c:1988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1988) · [decQuad.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L68) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:1989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1989) · [decBasic.c:1990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1990) · [decBasic.c:1991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1991) · [decBasic.c:1992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L1992)
 
 
 <a id="method-capi_72816b36f55f256d"></a>
@@ -5332,12 +5110,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `const uint8_t *` | Parameter of the source C declaration. |
-| `arg4` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | is the target decFloat |
+| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
+| `arg4` | `c.int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
 
 ```c
 extern decQuad * decQuadFromBCD ( decQuad * , int32_t , const uint8_t * , int32_t )
@@ -5347,15 +5125,15 @@ Utilities and conversions, extractors, etc.)
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadFromBCD`](../number.lm2#L5234):**
 
 ```lm2
-number\decimal\decnumber\decQuadFromBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L82) · [decQuad.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L83)
+Source: [decQuad.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L82) · [decQuad.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L83) · [decCommon.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L565) · [decQuad.c:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L37) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L566) · [decCommon.c:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L568) · [decCommon.c:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L572)
 
 
 <a id="method-capi_d384c570acc8ebe3"></a>
@@ -5363,10 +5141,10 @@ Source: [decQuad.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | — |
+| `arg2` | `c.int32_t` | — |
 
 ```c
 extern decQuad * decQuadFromInt32 ( decQuad * , int32_t )
@@ -5374,10 +5152,10 @@ extern decQuad * decQuadFromInt32 ( decQuad * , int32_t )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadFromInt32`](../number.lm2#L5196):**
 
 ```lm2
-number\decimal\decnumber\decQuadFromInt32(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5392,11 +5170,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | is the target decFloat |
+| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
 
 ```c
 extern decQuad * decQuadFromPacked ( decQuad * , int32_t , const uint8_t * )
@@ -5404,17 +5182,15 @@ extern decQuad * decQuadFromPacked ( decQuad * , int32_t , const uint8_t * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadFromPacked`](../number.lm2#L5210):**
 
 ```lm2
-number\decimal\decnumber\decQuadFromPacked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L85)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L85) · [decCommon.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L651) · [decQuad.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L41) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L652) · [decCommon.c:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L654)
 
 
 <a id="method-capi_49daef7eacc123c6"></a>
@@ -5422,11 +5198,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | is the target decFloat |
+| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
 
 ```c
 extern decQuad * decQuadFromPackedChecked ( decQuad * , int32_t , const uint8_t * )
@@ -5434,17 +5210,15 @@ extern decQuad * decQuadFromPackedChecked ( decQuad * , int32_t , const uint8_t 
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadFromPackedChecked`](../number.lm2#L5217):**
 
 ```lm2
-number\decimal\decnumber\decQuadFromPackedChecked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L86)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L86) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693) · [decQuad.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L42) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L694) · [decCommon.c:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L696)
 
 
 <a id="method-capi_05207857cfaa479e"></a>
@@ -5452,11 +5226,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadFromString ( decQuad * , const char * , decContext * )
@@ -5464,17 +5238,15 @@ extern decQuad * decQuadFromString ( decQuad * , const char * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadFromString`](../number.lm2#L5248):**
 
 ```lm2
-number\decimal\decnumber\decQuadFromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L87)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L87) · [decCommon.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L757) · [decQuad.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L43) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L759) · [decCommon.c:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L763)
 
 
 <a id="method-capi_a1c7d2bb66cd75c5"></a>
@@ -5482,10 +5254,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | — |
+| `arg2` | `c.uint32_t` | — |
 
 ```c
 extern decQuad * decQuadFromUInt32 ( decQuad * , uint32_t )
@@ -5493,10 +5265,10 @@ extern decQuad * decQuadFromUInt32 ( decQuad * , uint32_t )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadFromUInt32`](../number.lm2#L5615):**
 
 ```lm2
-number\decimal\decnumber\decQuadFromUInt32(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5511,10 +5283,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat from which to extract the coefficient |
+| `arg2` | `@c.uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
 
 ```c
 extern int32_t decQuadGetCoefficient ( const decQuad * , uint8_t * )
@@ -5522,17 +5294,15 @@ extern int32_t decQuadGetCoefficient ( const decQuad * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decQuadGetCoefficient`](../number.lm2#L3990):**
 
 ```lm2
-number\decimal\decnumber\decQuadGetCoefficient(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L89)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L89) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047) · [decQuad.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L46) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1048)
 
 
 <a id="method-capi_3d485108e85aacfe"></a>
@@ -5540,9 +5310,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat from which to extract the exponent |
 
 ```c
 extern int32_t decQuadGetExponent ( const decQuad * )
@@ -5550,17 +5320,15 @@ extern int32_t decQuadGetExponent ( const decQuad * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decQuadGetExponent`](../number.lm2#L3522):**
 
 ```lm2
-number\decimal\decnumber\decQuadGetExponent(arg1 := input_arg1)
+number\decimal\decnumber\decQuadGetExponent(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L90)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L90) · [decCommon.c:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1070) · [decQuad.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L47) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 
 <a id="method-capi_a57cd15b133a59f5"></a>
@@ -5568,11 +5336,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of INVERTing df |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to invert |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadInvert ( decQuad * , const decQuad * , decContext * )
@@ -5580,17 +5348,15 @@ extern decQuad * decQuadInvert ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadInvert`](../number.lm2#L5540):**
 
 ```lm2
-number\decimal\decnumber\decQuadInvert(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L111)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L111) · [decBasic.c:2331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2331) · [decQuad.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L69) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2332) · [decBasic.c:2333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2333)
 
 
 <a id="method-capi_19c15d4329b203dc"></a>
@@ -5598,9 +5364,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsCanonical ( const decQuad * )
@@ -5608,10 +5374,10 @@ extern uint32_t decQuadIsCanonical ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsCanonical`](../number.lm2#L3555):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsCanonical(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsCanonical(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5626,9 +5392,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsFinite ( const decQuad * )
@@ -5636,10 +5402,10 @@ extern uint32_t decQuadIsFinite ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsFinite`](../number.lm2#L3560):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsFinite(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsFinite(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5654,9 +5420,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsInfinite ( const decQuad * )
@@ -5664,10 +5430,10 @@ extern uint32_t decQuadIsInfinite ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsInfinite`](../number.lm2#L3565):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsInfinite(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsInfinite(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5682,9 +5448,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsInteger ( const decQuad * )
@@ -5692,10 +5458,10 @@ extern uint32_t decQuadIsInteger ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsInteger`](../number.lm2#L3570):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsInteger(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsInteger(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5710,9 +5476,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsLogical ( const decQuad * )
@@ -5720,10 +5486,10 @@ extern uint32_t decQuadIsLogical ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsLogical`](../number.lm2#L3575):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsLogical(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsLogical(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5738,9 +5504,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsNaN ( const decQuad * )
@@ -5748,10 +5514,10 @@ extern uint32_t decQuadIsNaN ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsNaN`](../number.lm2#L3580):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsNaN(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsNaN(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5766,9 +5532,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsNegative ( const decQuad * )
@@ -5776,10 +5542,10 @@ extern uint32_t decQuadIsNegative ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsNegative`](../number.lm2#L3585):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsNegative(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsNegative(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5794,9 +5560,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsNormal ( const decQuad * )
@@ -5804,10 +5570,10 @@ extern uint32_t decQuadIsNormal ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsNormal`](../number.lm2#L3590):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsNormal(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsNormal(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5822,9 +5588,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsPositive ( const decQuad * )
@@ -5832,10 +5598,10 @@ extern uint32_t decQuadIsPositive ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsPositive`](../number.lm2#L3595):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsPositive(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsPositive(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5850,9 +5616,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsSignaling ( const decQuad * )
@@ -5860,10 +5626,10 @@ extern uint32_t decQuadIsSignaling ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsSignaling`](../number.lm2#L3600):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsSignaling(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsSignaling(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5878,9 +5644,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsSignalling ( const decQuad * )
@@ -5888,10 +5654,10 @@ extern uint32_t decQuadIsSignalling ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsSignalling`](../number.lm2#L3605):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsSignalling(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsSignalling(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5906,9 +5672,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsSigned ( const decQuad * )
@@ -5916,10 +5682,10 @@ extern uint32_t decQuadIsSigned ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsSigned`](../number.lm2#L3610):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsSigned(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsSigned(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5934,9 +5700,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsSubnormal ( const decQuad * )
@@ -5944,10 +5710,10 @@ extern uint32_t decQuadIsSubnormal ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsSubnormal`](../number.lm2#L3615):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsSubnormal(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsSubnormal(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5962,9 +5728,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
 
 ```c
 extern uint32_t decQuadIsZero ( const decQuad * )
@@ -5972,10 +5738,10 @@ extern uint32_t decQuadIsZero ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadIsZero`](../number.lm2#L3620):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsZero(arg1 := input_arg1)
+number\decimal\decnumber\decQuadIsZero(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5990,11 +5756,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the adjusted exponent as an integer, or a NaN etc. |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to be examined |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadLogB ( decQuad * , const decQuad * , decContext * )
@@ -6002,17 +5768,15 @@ extern decQuad * decQuadLogB ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadLogB`](../number.lm2#L5547):**
 
 ```lm2
-number\decimal\decnumber\decQuadLogB(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadLogB(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L112)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L112) · [decBasic.c:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2463) · [decQuad.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L70) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2464) · [decBasic.c:2465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2465)
 
 
 <a id="method-capi_d9f1bf633cf763ce"></a>
@@ -6020,12 +5784,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the chosen decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadMax ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6033,17 +5797,15 @@ extern decQuad * decQuadMax ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadMax`](../number.lm2#L5344):**
 
 ```lm2
-number\decimal\decnumber\decQuadMax(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L113)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L113) · [decBasic.c:2511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2511) · [decQuad.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L71) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2512) · [decBasic.c:2513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2513) · [decBasic.c:2514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2514)
 
 
 <a id="method-capi_f87f10d2dd7114db"></a>
@@ -6051,12 +5813,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the chosen decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadMaxMag ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6064,17 +5826,15 @@ extern decQuad * decQuadMaxMag ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadMaxMag`](../number.lm2#L5352):**
 
 ```lm2
-number\decimal\decnumber\decQuadMaxMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L114)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L114) · [decBasic.c:2543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2543) · [decQuad.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L72) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2544) · [decBasic.c:2545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2545) · [decBasic.c:2546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2546)
 
 
 <a id="method-capi_06fe49c682046e35"></a>
@@ -6082,12 +5842,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the chosen decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadMin ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6095,17 +5855,15 @@ extern decQuad * decQuadMin ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadMin`](../number.lm2#L5360):**
 
 ```lm2
-number\decimal\decnumber\decQuadMin(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L115)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L115) · [decBasic.c:2570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2570) · [decQuad.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L73) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2571) · [decBasic.c:2572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2572) · [decBasic.c:2573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2573)
 
 
 <a id="method-capi_4da224abc3359f56"></a>
@@ -6113,12 +5871,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the chosen decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadMinMag ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6126,17 +5884,15 @@ extern decQuad * decQuadMinMag ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadMinMag`](../number.lm2#L5368):**
 
 ```lm2
-number\decimal\decnumber\decQuadMinMag(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L116)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L116) · [decBasic.c:2602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2602) · [decQuad.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L74) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2603) · [decBasic.c:2604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2604) · [decBasic.c:2605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2605)
 
 
 <a id="method-capi_18fe58ef3ee48548"></a>
@@ -6144,11 +5900,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the canonicalized 0-df |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to minus |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadMinus ( decQuad * , const decQuad * , decContext * )
@@ -6156,17 +5912,15 @@ extern decQuad * decQuadMinus ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadMinus`](../number.lm2#L5554):**
 
 ```lm2
-number\decimal\decnumber\decQuadMinus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L117)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L117) · [decBasic.c:2629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2629) · [decQuad.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L75) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2630) · [decBasic.c:2631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2631)
 
 
 <a id="method-capi_ff474e1d2976eccc"></a>
@@ -6174,12 +5928,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of multiplying dfl and dfr: |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadMultiply ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6187,17 +5941,15 @@ extern decQuad * decQuadMultiply ( decQuad * , const decQuad * , const decQuad *
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadMultiply`](../number.lm2#L5376):**
 
 ```lm2
-number\decimal\decnumber\decQuadMultiply(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L118)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L118) · [decBasic.c:2652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2652) · [decQuad.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L76) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2653) · [decBasic.c:2654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2654) · [decBasic.c:2655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2655)
 
 
 <a id="method-capi_a7f79c395216d5bf"></a>
@@ -6205,11 +5957,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the next lesser decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to start with |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadNextMinus ( decQuad * , const decQuad * , decContext * )
@@ -6217,17 +5969,15 @@ extern decQuad * decQuadNextMinus ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadNextMinus`](../number.lm2#L5561):**
 
 ```lm2
-number\decimal\decnumber\decQuadNextMinus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadNextMinus(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L119)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L119) · [decBasic.c:2684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2684) · [decQuad.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L77) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2685) · [decBasic.c:2686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2686)
 
 
 <a id="method-capi_4187075ba1cd819e"></a>
@@ -6235,11 +5985,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the next larger decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to start with |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadNextPlus ( decQuad * , const decQuad * , decContext * )
@@ -6247,17 +5997,15 @@ extern decQuad * decQuadNextPlus ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadNextPlus`](../number.lm2#L5568):**
 
 ```lm2
-number\decimal\decnumber\decQuadNextPlus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadNextPlus(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L120)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L120) · [decBasic.c:2727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2727) · [decQuad.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L78) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2728) · [decBasic.c:2729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2729)
 
 
 <a id="method-capi_6b2ff677e0805733"></a>
@@ -6265,12 +6013,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the next decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to start with |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to move toward |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadNextToward ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6278,17 +6026,15 @@ extern decQuad * decQuadNextToward ( decQuad * , const decQuad * , const decQuad
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadNextToward`](../number.lm2#L5384):**
 
 ```lm2
-number\decimal\decnumber\decQuadNextToward(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L121)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L121) · [decBasic.c:2771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2771) · [decQuad.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L79) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2772) · [decBasic.c:2773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2773) · [decBasic.c:2774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2774)
 
 
 <a id="method-capi_6c0bc4e5740f232e"></a>
@@ -6296,12 +6042,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of ORing dfl and dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadOr ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6309,17 +6055,15 @@ extern decQuad * decQuadOr ( decQuad * , const decQuad * , const decQuad * , dec
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadOr`](../number.lm2#L5392):**
 
 ```lm2
-number\decimal\decnumber\decQuadOr(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadOr(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L122)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L122) · [decBasic.c:2836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2836) · [decQuad.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L80) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2837) · [decBasic.c:2838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2838) · [decBasic.c:2839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2839)
 
 
 <a id="method-capi_11128a84c094657f"></a>
@@ -6327,11 +6071,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the canonicalized 0+df |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to plus |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadPlus ( decQuad * , const decQuad * , decContext * )
@@ -6339,17 +6083,15 @@ extern decQuad * decQuadPlus ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadPlus`](../number.lm2#L5575):**
 
 ```lm2
-number\decimal\decnumber\decQuadPlus(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L123)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L123) · [decBasic.c:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2868) · [decQuad.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L81) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2869) · [decBasic.c:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2870)
 
 
 <a id="method-capi_a844711870e55c8d"></a>
@@ -6357,12 +6099,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of quantizing dfl to match dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs), which sets the exponent |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadQuantize ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6370,17 +6112,15 @@ extern decQuad * decQuadQuantize ( decQuad * , const decQuad * , const decQuad *
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadQuantize`](../number.lm2#L5400):**
 
 ```lm2
-number\decimal\decnumber\decQuadQuantize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L124)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L124) · [decBasic.c:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2890) · [decQuad.c:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L82) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:2891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2891) · [decBasic.c:2892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2892) · [decBasic.c:2893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L2893)
 
 
 <a id="method-capi_588137a24a5c4945"></a>
@@ -6388,9 +6128,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is any decFloat of this format |
 
 ```c
 extern uint32_t decQuadRadix ( const decQuad * )
@@ -6398,17 +6138,15 @@ extern uint32_t decQuadRadix ( const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadRadix`](../number.lm2#L3625):**
 
 ```lm2
-number\decimal\decnumber\decQuadRadix(arg1 := input_arg1)
+number\decimal\decnumber\decQuadRadix(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L167)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L167) · [decCommon.c:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1140) · [decQuad.c:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L125) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 
 <a id="method-capi_78bfe599f8e24bd5"></a>
@@ -6416,11 +6154,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the reduced decFloat |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the source decFloat |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadReduce ( decQuad * , const decQuad * , decContext * )
@@ -6428,17 +6166,15 @@ extern decQuad * decQuadReduce ( decQuad * , const decQuad * , decContext * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadReduce`](../number.lm2#L5582):**
 
 ```lm2
-number\decimal\decnumber\decQuadReduce(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadReduce(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L125)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L125) · [decBasic.c:3179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3179) · [decQuad.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L83) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3180) · [decBasic.c:3181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3181)
 
 
 <a id="method-capi_41aed78c9356a4bf"></a>
@@ -6446,12 +6182,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the remainder of dividing dfl by dfr: |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadRemainder ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6459,17 +6195,15 @@ extern decQuad * decQuadRemainder ( decQuad * , const decQuad * , const decQuad 
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadRemainder`](../number.lm2#L5408):**
 
 ```lm2
-number\decimal\decnumber\decQuadRemainder(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L126)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L126) · [decBasic.c:3219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3219) · [decQuad.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L84) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3220) · [decBasic.c:3221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3221) · [decBasic.c:3222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3222)
 
 
 <a id="method-capi_38902307f5ef3adf"></a>
@@ -6477,12 +6211,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the remainder of dividing dfl by dfr: |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadRemainderNear ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6490,17 +6224,15 @@ extern decQuad * decQuadRemainderNear ( decQuad * , const decQuad * , const decQ
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadRemainderNear`](../number.lm2#L5416):**
 
 ```lm2
-number\decimal\decnumber\decQuadRemainderNear(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L127)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L127) · [decBasic.c:3235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3235) · [decQuad.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L85) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3236) · [decBasic.c:3237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3237) · [decBasic.c:3238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3238)
 
 
 <a id="method-capi_37b0235df8bc1f0f"></a>
@@ -6508,12 +6240,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg4` | `@c.decContext` | — |
 
 ```c
 extern decQuad * decQuadRotate ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6521,10 +6253,10 @@ extern decQuad * decQuadRotate ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadRotate`](../number.lm2#L5424):**
 
 ```lm2
-number\decimal\decnumber\decQuadRotate(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadRotate(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6539,10 +6271,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
 
 ```c
 extern uint32_t decQuadSameQuantum ( const decQuad * , const decQuad * )
@@ -6550,17 +6282,15 @@ extern uint32_t decQuadSameQuantum ( const decQuad * , const decQuad * )
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadSameQuantum`](../number.lm2#L3513):**
 
 ```lm2
-number\decimal\decnumber\decQuadSameQuantum(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L168)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L168) · [decBasic.c:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3322) · [decQuad.c:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L126) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3323)
 
 
 <a id="method-capi_acf6f8a4e3440f72"></a>
@@ -6568,12 +6298,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg4` | `@c.decContext` | — |
 
 ```c
 extern decQuad * decQuadScaleB ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6581,10 +6311,10 @@ extern decQuad * decQuadScaleB ( decQuad * , const decQuad * , const decQuad * ,
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadScaleB`](../number.lm2#L5432):**
 
 ```lm2
-number\decimal\decnumber\decQuadScaleB(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6599,11 +6329,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const uint8_t *` | Parameter of the source C declaration. |
-| `arg3` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | is the target decFloat (and source of exponent/special value) |
+| `arg2` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
+| `arg3` | `c.int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
 
 ```c
 extern decQuad * decQuadSetCoefficient ( decQuad * , const uint8_t * , int32_t )
@@ -6611,17 +6341,15 @@ extern decQuad * decQuadSetCoefficient ( decQuad * , const uint8_t * , int32_t )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadSetCoefficient`](../number.lm2#L5603):**
 
 ```lm2
-number\decimal\decnumber\decQuadSetCoefficient(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L91)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L91) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086) · [decQuad.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L48) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1087) · [decCommon.c:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1090)
 
 
 <a id="method-capi_4d4ee9961f2b3304"></a>
@@ -6629,11 +6357,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
-| `arg3` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | is the target decFloat (and source of coefficient/payload) |
+| `arg2` | `@c.decContext` | is the context for reporting status |
+| `arg3` | `c.int32_t` | is the unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
 
 ```c
 extern decQuad * decQuadSetExponent ( decQuad * , decContext * , int32_t )
@@ -6641,17 +6369,15 @@ extern decQuad * decQuadSetExponent ( decQuad * , decContext * , int32_t )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadSetExponent`](../number.lm2#L5629):**
 
 ```lm2
-number\decimal\decnumber\decQuadSetExponent(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L92)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L92) · [decCommon.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1115) · [decQuad.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L49) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1116) · [decCommon.c:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1117)
 
 
 <a id="method-capi_ae02991fab6799dc"></a>
@@ -6659,12 +6385,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of shifting dfl |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the source decFloat to shift |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the count of digits to shift, an integer (with q=0) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadShift ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6672,17 +6398,15 @@ extern decQuad * decQuadShift ( decQuad * , const decQuad * , const decQuad * , 
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadShift`](../number.lm2#L5440):**
 
 ```lm2
-number\decimal\decnumber\decQuadShift(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadShift(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L130)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L130) · [decBasic.c:3383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3383) · [decQuad.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L88) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3384) · [decBasic.c:3385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3385) · [decBasic.c:3386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3386)
 
 
 <a id="method-capi_33473a4a5ecaf158"></a>
@@ -6690,10 +6414,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat to show |
+| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is a tag string displayed with the number |
 
 ```c
 extern void decQuadShow ( const decQuad * , const char * )
@@ -6701,17 +6425,15 @@ extern void decQuadShow ( const decQuad * , const char * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`decQuadShow`](../number.lm2#L3916):**
 
 ```lm2
-number\decimal\decnumber\decQuadShow(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decQuadShow(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L93)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L93) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151) · [decQuad.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L50) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1152)
 
 
 <a id="method-capi_8ce9940bce1ae040"></a>
@@ -6719,12 +6441,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of subtracting dfr from dfl: |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadSubtract ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -6732,17 +6454,15 @@ extern decQuad * decQuadSubtract ( decQuad * , const decQuad * , const decQuad *
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadSubtract`](../number.lm2#L5448):**
 
 ```lm2
-number\decimal\decnumber\decQuadSubtract(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L131)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L131) · [decBasic.c:3450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3450) · [decQuad.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L89) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3451) · [decBasic.c:3452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3452) · [decBasic.c:3453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3453)
 
 
 <a id="method-capi_d4aabec026564d22"></a>
@@ -6750,11 +6470,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t *` | Parameter of the source C declaration. |
-| `arg3` | `uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the source decFloat |
+| `arg2` | `@c.int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
+| `arg3` | `@c.uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
 
 ```c
 extern int32_t decQuadToBCD ( const decQuad * , int32_t * , uint8_t * )
@@ -6762,17 +6482,15 @@ extern int32_t decQuadToBCD ( const decQuad * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decQuadToBCD`](../number.lm2#L3971):**
 
 ```lm2
-number\decimal\decnumber\decQuadToBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L94)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L94) · [decCommon.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1180) · [decQuad.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L51) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1181) · [decCommon.c:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1183)
 
 
 <a id="method-capi_37dde2db560afc79"></a>
@@ -6780,10 +6498,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat format number to convert |
+| `arg2` | `@char` | is the string where the result will be laid out |
 
 ```c
 extern char * decQuadToEngString ( const decQuad * , char * )
@@ -6791,17 +6509,15 @@ extern char * decQuadToEngString ( const decQuad * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decQuadToEngString`](../number.lm2#L4002):**
 
 ```lm2
-number\decimal\decnumber\decQuadToEngString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L95)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L95) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212) · [decQuad.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L52) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1213)
 
 
 <a id="method-capi_7b5dc7f8c8dc8a87"></a>
@@ -6809,11 +6525,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
-| `arg3` | `enum rounding` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg2` | `@c.decContext` | — |
+| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
 
 ```c
 extern int32_t decQuadToInt32 ( const decQuad * , decContext * , enum rounding )
@@ -6821,10 +6537,10 @@ extern int32_t decQuadToInt32 ( const decQuad * , decContext * , enum rounding )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decQuadToInt32`](../number.lm2#L3930):**
 
 ```lm2
-number\decimal\decnumber\decQuadToInt32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6839,11 +6555,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
-| `arg3` | `enum rounding` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg2` | `@c.decContext` | — |
+| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
 
 ```c
 extern int32_t decQuadToInt32Exact ( const decQuad * , decContext * , enum rounding )
@@ -6851,10 +6567,10 @@ extern int32_t decQuadToInt32Exact ( const decQuad * , decContext * , enum round
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decQuadToInt32Exact`](../number.lm2#L3937):**
 
 ```lm2
-number\decimal\decnumber\decQuadToInt32Exact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6869,11 +6585,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg3` | `@c.decContext` | — |
 
 ```c
 extern decQuad * decQuadToIntegralExact ( decQuad * , const decQuad * , decContext * )
@@ -6881,10 +6597,10 @@ extern decQuad * decQuadToIntegralExact ( decQuad * , const decQuad * , decConte
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadToIntegralExact`](../number.lm2#L5589):**
 
 ```lm2
-number\decimal\decnumber\decQuadToIntegralExact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6899,12 +6615,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
-| `arg4` | `enum rounding` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg3` | `@c.decContext` | — |
+| `arg4` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
 
 ```c
 extern decQuad * decQuadToIntegralValue ( decQuad * , const decQuad * , decContext * , enum rounding )
@@ -6912,10 +6628,10 @@ extern decQuad * decQuadToIntegralValue ( decQuad * , const decQuad * , decConte
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadToIntegralValue`](../number.lm2#L5472):**
 
 ```lm2
-number\decimal\decnumber\decQuadToIntegralValue(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6930,11 +6646,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t *` | Parameter of the source C declaration. |
-| `arg3` | `uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the source decFloat |
+| `arg2` | `@c.int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
+| `arg3` | `@c.uint8_t` | is where DECPMAX nibbles will be written with the sign as final nibble (0x0c for +, 0x0d for -); a NaN has a first nibble of zero, and an infinity is all zeros. decDouble and decQuad have a additional leading zero nibble, leading to result lengths of 4, 9, and 18 bytes. |
 
 ```c
 extern int32_t decQuadToPacked ( const decQuad * , int32_t * , uint8_t * )
@@ -6942,17 +6658,15 @@ extern int32_t decQuadToPacked ( const decQuad * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decQuadToPacked`](../number.lm2#L3978):**
 
 ```lm2
-number\decimal\decnumber\decQuadToPacked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L98)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L98) · [decCommon.c:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1443) · [decQuad.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L55) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1444) · [decCommon.c:1446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1446)
 
 
 <a id="method-capi_418ecba25574ac32"></a>
@@ -6960,10 +6674,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the decFloat format number to convert |
+| `arg2` | `@char` | is the string where the result will be laid out |
 
 ```c
 extern char * decQuadToString ( const decQuad * , char * )
@@ -6971,17 +6685,15 @@ extern char * decQuadToString ( const decQuad * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decQuadToString`](../number.lm2#L4008):**
 
 ```lm2
-number\decimal\decnumber\decQuadToString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decQuadToString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L99)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L99) · [decCommon.c:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1491) · [decQuad.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L56) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1492)
 
 
 <a id="method-capi_82b8da62336bfa72"></a>
@@ -6989,11 +6701,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
-| `arg3` | `enum rounding` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg2` | `@c.decContext` | — |
+| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
 
 ```c
 extern uint32_t decQuadToUInt32 ( const decQuad * , decContext * , enum rounding )
@@ -7001,10 +6713,10 @@ extern uint32_t decQuadToUInt32 ( const decQuad * , decContext * , enum rounding
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadToUInt32`](../number.lm2#L3950):**
 
 ```lm2
-number\decimal\decnumber\decQuadToUInt32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7019,11 +6731,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
-| `arg3` | `enum rounding` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg2` | `@c.decContext` | — |
+| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
 
 ```c
 extern uint32_t decQuadToUInt32Exact ( const decQuad * , decContext * , enum rounding )
@@ -7031,10 +6743,10 @@ extern uint32_t decQuadToUInt32Exact ( const decQuad * , decContext * , enum rou
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decQuadToUInt32Exact`](../number.lm2#L3957):**
 
 ```lm2
-number\decimal\decnumber\decQuadToUInt32Exact(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7057,7 +6769,7 @@ extern const char * decQuadVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`decQuadVersion`](../number.lm2#L5885):**
 
 ```lm2
 number\decimal\decnumber\decQuadVersion()
@@ -7075,12 +6787,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
-| `arg2` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg3` | `const decQuad *` | Parameter of the source C declaration. |
-| `arg4` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | gets the result of XORing dfl and dfr |
+| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the first decFloat (lhs) |
+| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | is the second decFloat (rhs) |
+| `arg4` | `@c.decContext` | is the context |
 
 ```c
 extern decQuad * decQuadXor ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -7088,17 +6800,15 @@ extern decQuad * decQuadXor ( decQuad * , const decQuad * , const decQuad * , de
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadXor`](../number.lm2#L5456):**
 
 ```lm2
-number\decimal\decnumber\decQuadXor(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decQuadXor(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L134)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L134) · [decBasic.c:3519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3519) · [decQuad.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L92) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decBasic.c:3520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3520) · [decBasic.c:3521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3521) · [decBasic.c:3522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decBasic.c#L3522)
 
 
 <a id="method-capi_eff61ca56b0e4818"></a>
@@ -7106,9 +6816,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decQuad *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decQuad` | is the decFloat format number to integer +0 (q=0, c=+0) |
 
 ```c
 extern decQuad * decQuadZero ( decQuad * )
@@ -7116,17 +6826,15 @@ extern decQuad * decQuadZero ( decQuad * )
 
 **Native result:** `decQuad *`.
 
-**Call shape:**
+**Call shape [`decQuadZero`](../number.lm2#L5954):**
 
 ```lm2
-number\decimal\decnumber\decQuadZero(arg1 := input_arg1)
+number\decimal\decnumber\decQuadZero(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decQuad.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L102)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decQuad.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.h#L102) · [decCommon.c:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1755) · [decQuad.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decQuad.c#L60) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 
 <a id="method-capi_39c38906bbbe35dd"></a>
@@ -7134,10 +6842,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const bcdnum *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_bcdnum_24527cadb5` | is the bcdnum to display |
+| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is a string to label the display |
 
 ```c
 extern void decShowNum ( const bcdnum * , const char * )
@@ -7147,15 +6855,15 @@ Private generic (utility) routine
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`decShowNum`](../number.lm2#L3712):**
 
 ```lm2
-number\decimal\decnumber\decShowNum(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decNumberLocal.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L352) · [decNumberLocal.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L354)
+Source: [decNumberLocal.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L352) · [decNumberLocal.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L354) · [decCommon.c:1781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1781) · [decCommon.c:1782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1782)
 
 
 <a id="method-capi_cf976dca26a472ef"></a>
@@ -7163,12 +6871,12 @@ Source: [decNumberLocal.h:352](https://github.com/michael0xf/LMX/blob/43981fc237
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `const uint8_t *` | Parameter of the source C declaration. |
-| `arg4` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decSingle` | is the target decFloat |
+| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. All bytes must be in 0-9; results are undefined otherwise. |
+| `arg4` | `c.int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
 
 ```c
 extern decSingle * decSingleFromBCD ( decSingle * , int32_t , const uint8_t * , int32_t )
@@ -7178,15 +6886,15 @@ Utilities (binary argument(s) or result, extractors, etc.)
 
 **Native result:** `decSingle *`.
 
-**Call shape:**
+**Call shape [`decSingleFromBCD`](../number.lm2#L5646):**
 
 ```lm2
-number\decimal\decnumber\decSingleFromBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L56) · [decSingle.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L57)
+Source: [decSingle.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L56) · [decSingle.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L57) · [decCommon.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L565) · [decSingle.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L45) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L566) · [decCommon.c:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L568) · [decCommon.c:572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L572)
 
 
 <a id="method-capi_2bcdf1cfccd7c656"></a>
@@ -7194,11 +6902,11 @@ Source: [decSingle.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decSingle` | is the target decFloat |
+| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) is ignored if df is a NaN and all except sign are ignored if df is infinite. For DOUBLE and QUAD the first (pad) nibble is also ignored in all cases. All coefficient nibbles must be in 0-9 and sign in A-F; results are undefined otherwise. |
 
 ```c
 extern decSingle * decSingleFromPacked ( decSingle * , int32_t , const uint8_t * )
@@ -7206,17 +6914,15 @@ extern decSingle * decSingleFromPacked ( decSingle * , int32_t , const uint8_t *
 
 **Native result:** `decSingle *`.
 
-**Call shape:**
+**Call shape [`decSingleFromPacked`](../number.lm2#L5660):**
 
 ```lm2
-number\decimal\decnumber\decSingleFromPacked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L58)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L58) · [decCommon.c:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L651) · [decSingle.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L48) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L652) · [decCommon.c:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L654)
 
 
 <a id="method-capi_602b65b8b50cf3a9"></a>
@@ -7224,11 +6930,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t` | Parameter of the source C declaration. |
-| `arg3` | `const uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decSingle` | is the target decFloat |
+| `arg2` | `c.int32_t` | is the in-range unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
+| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX packed decimal digits plus a sign nibble (all 6 codes are OK); the first (MSD) must be 0 if df is a NaN and all digits must be 0 if df is infinite. For DOUBLE and QUAD the first (pad) nibble must be 0. All coefficient nibbles must be in 0-9 and sign in A-F. |
 
 ```c
 extern decSingle * decSingleFromPackedChecked ( decSingle * , int32_t , const uint8_t * )
@@ -7236,17 +6942,15 @@ extern decSingle * decSingleFromPackedChecked ( decSingle * , int32_t , const ui
 
 **Native result:** `decSingle *`.
 
-**Call shape:**
+**Call shape [`decSingleFromPackedChecked`](../number.lm2#L5667):**
 
 ```lm2
-number\decimal\decnumber\decSingleFromPackedChecked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L59)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L59) · [decCommon.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L693) · [decSingle.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L49) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L694) · [decCommon.c:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L696)
 
 
 <a id="method-capi_ad0fd95341f5dd91"></a>
@@ -7254,11 +6958,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decSingle` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is the character string which should contain a valid number (which may be a special value), \0-terminated If there are too many significant digits in the coefficient it will be rounded. |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decSingle * decSingleFromString ( decSingle * , const char * , decContext * )
@@ -7266,17 +6970,15 @@ extern decSingle * decSingleFromString ( decSingle * , const char * , decContext
 
 **Native result:** `decSingle *`.
 
-**Call shape:**
+**Call shape [`decSingleFromString`](../number.lm2#L5681):**
 
 ```lm2
-number\decimal\decnumber\decSingleFromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L60)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L60) · [decCommon.c:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L757) · [decSingle.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L50) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L759) · [decCommon.c:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L763)
 
 
 <a id="method-capi_03a60060eb3b26b2"></a>
@@ -7284,11 +6986,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `const decDouble *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decSingle` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | is the decFloatWider format number which will be narrowed |
+| `arg3` | `@c.decContext` | is the context |
 
 ```c
 extern decSingle * decSingleFromWider ( decSingle * , const decDouble * , decContext * )
@@ -7296,17 +6998,15 @@ extern decSingle * decSingleFromWider ( decSingle * , const decDouble * , decCon
 
 **Native result:** `decSingle *`.
 
-**Call shape:**
+**Call shape [`decSingleFromWider`](../number.lm2#L5695):**
 
 ```lm2
-number\decimal\decnumber\decSingleFromWider(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L61)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L61) · [decCommon.c:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1007) · [decSingle.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L51) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1009) · [decCommon.c:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1010)
 
 
 <a id="method-capi_f93ff981eb41c900"></a>
@@ -7314,10 +7014,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the decFloat from which to extract the coefficient |
+| `arg2` | `@c.uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
 
 ```c
 extern int32_t decSingleGetCoefficient ( const decSingle * , uint8_t * )
@@ -7325,17 +7025,15 @@ extern int32_t decSingleGetCoefficient ( const decSingle * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decSingleGetCoefficient`](../number.lm2#L4064):**
 
 ```lm2
-number\decimal\decnumber\decSingleGetCoefficient(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L62)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L62) · [decCommon.c:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1047) · [decSingle.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L52) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1048)
 
 
 <a id="method-capi_8520f675cf5f8b55"></a>
@@ -7343,9 +7041,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decSingle *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the decFloat from which to extract the exponent |
 
 ```c
 extern int32_t decSingleGetExponent ( const decSingle * )
@@ -7353,17 +7051,15 @@ extern int32_t decSingleGetExponent ( const decSingle * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decSingleGetExponent`](../number.lm2#L3635):**
 
 ```lm2
-number\decimal\decnumber\decSingleGetExponent(arg1 := input_arg1)
+number\decimal\decnumber\decSingleGetExponent(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L63)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L63) · [decCommon.c:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1070) · [decSingle.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L53) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 
 <a id="method-capi_795af580c465a8b8"></a>
@@ -7371,9 +7067,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decSingle *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is any decFloat of this format |
 
 ```c
 extern uint32_t decSingleRadix ( const decSingle * )
@@ -7383,15 +7079,15 @@ Non-computational
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decSingleRadix`](../number.lm2#L3645):**
 
 ```lm2
-number\decimal\decnumber\decSingleRadix(arg1 := input_arg1)
+number\decimal\decnumber\decSingleRadix(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L76) · [decSingle.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L77)
+Source: [decSingle.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L76) · [decSingle.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L77) · [decCommon.c:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1140) · [decSingle.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L63) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 
 <a id="method-capi_bc20bf1a11dcc32e"></a>
@@ -7399,11 +7095,11 @@ Source: [decSingle.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `const uint8_t *` | Parameter of the source C declaration. |
-| `arg3` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decSingle` | is the target decFloat (and source of exponent/special value) |
+| `arg2` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | holds DECPMAX digits to set the coefficient from, one digit in each byte (BCD8 encoding); the first (MSD) is ignored if df is a NaN; all are ignored if df is infinite. |
+| `arg3` | `c.int32_t` | is DECFLOAT_Sign to set the sign bit, 0 otherwise |
 
 ```c
 extern decSingle * decSingleSetCoefficient ( decSingle * , const uint8_t * , int32_t )
@@ -7411,17 +7107,15 @@ extern decSingle * decSingleSetCoefficient ( decSingle * , const uint8_t * , int
 
 **Native result:** `decSingle *`.
 
-**Call shape:**
+**Call shape [`decSingleSetCoefficient`](../number.lm2#L5709):**
 
 ```lm2
-number\decimal\decnumber\decSingleSetCoefficient(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L64)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L64) · [decCommon.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1086) · [decSingle.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L54) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1087) · [decCommon.c:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1090)
 
 
 <a id="method-capi_19b6ab2c1f7a875d"></a>
@@ -7429,11 +7123,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `decContext *` | Parameter of the source C declaration. |
-| `arg3` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.decSingle` | is the target decFloat (and source of coefficient/payload) |
+| `arg2` | `@c.decContext` | is the context for reporting status |
+| `arg3` | `c.int32_t` | is the unbiased exponent, q, or a special value in the form returned by decFloatGetExponent |
 
 ```c
 extern decSingle * decSingleSetExponent ( decSingle * , decContext * , int32_t )
@@ -7441,17 +7135,15 @@ extern decSingle * decSingleSetExponent ( decSingle * , decContext * , int32_t )
 
 **Native result:** `decSingle *`.
 
-**Call shape:**
+**Call shape [`decSingleSetExponent`](../number.lm2#L5723):**
 
 ```lm2
-number\decimal\decnumber\decSingleSetExponent(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L65)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L65) · [decCommon.c:1115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1115) · [decSingle.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L55) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1116) · [decCommon.c:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1117)
 
 
 <a id="method-capi_0eb08595f8565dbe"></a>
@@ -7459,10 +7151,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the decFloat to show |
+| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | is a tag string displayed with the number |
 
 ```c
 extern void decSingleShow ( const decSingle * , const char * )
@@ -7470,17 +7162,15 @@ extern void decSingleShow ( const decSingle * , const char * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`decSingleShow`](../number.lm2#L4019):**
 
 ```lm2
-number\decimal\decnumber\decSingleShow(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decSingleShow(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L66)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L66) · [decCommon.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1151) · [decSingle.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L56) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1152)
 
 
 <a id="method-capi_0113dadab6370ce3"></a>
@@ -7488,11 +7178,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t *` | Parameter of the source C declaration. |
-| `arg3` | `uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the source decFloat |
+| `arg2` | `@c.int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
+| `arg3` | `@c.uint8_t` | is where DECPMAX bytes will be written, one BCD digit in each byte (BCD8 encoding); if df is a NaN the first byte will be zero, and if it is infinite they will all be zero |
 
 ```c
 extern int32_t decSingleToBCD ( const decSingle * , int32_t * , uint8_t * )
@@ -7500,17 +7190,15 @@ extern int32_t decSingleToBCD ( const decSingle * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decSingleToBCD`](../number.lm2#L4045):**
 
 ```lm2
-number\decimal\decnumber\decSingleToBCD(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L67)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L67) · [decCommon.c:1180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1180) · [decSingle.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L57) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1181) · [decCommon.c:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1183)
 
 
 <a id="method-capi_9559c02dfa211e84"></a>
@@ -7518,10 +7206,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the decFloat format number to convert |
+| `arg2` | `@char` | is the string where the result will be laid out |
 
 ```c
 extern char * decSingleToEngString ( const decSingle * , char * )
@@ -7529,17 +7217,15 @@ extern char * decSingleToEngString ( const decSingle * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decSingleToEngString`](../number.lm2#L4076):**
 
 ```lm2
-number\decimal\decnumber\decSingleToEngString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L68)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L68) · [decCommon.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1212) · [decSingle.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L58) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1213)
 
 
 <a id="method-capi_079be26c5df97cb1"></a>
@@ -7547,11 +7233,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `int32_t *` | Parameter of the source C declaration. |
-| `arg3` | `uint8_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the source decFloat |
+| `arg2` | `@c.int32_t` | will be set to the unbiased exponent, q, or to a special value in the form returned by decFloatGetExponent |
+| `arg3` | `@c.uint8_t` | is where DECPMAX nibbles will be written with the sign as final nibble (0x0c for +, 0x0d for -); a NaN has a first nibble of zero, and an infinity is all zeros. decDouble and decQuad have a additional leading zero nibble, leading to result lengths of 4, 9, and 18 bytes. |
 
 ```c
 extern int32_t decSingleToPacked ( const decSingle * , int32_t * , uint8_t * )
@@ -7559,17 +7245,15 @@ extern int32_t decSingleToPacked ( const decSingle * , int32_t * , uint8_t * )
 
 **Native result:** `int32_t`.
 
-**Call shape:**
+**Call shape [`decSingleToPacked`](../number.lm2#L4052):**
 
 ```lm2
-number\decimal\decnumber\decSingleToPacked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L69)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L69) · [decCommon.c:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1443) · [decSingle.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L59) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1444) · [decCommon.c:1446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1446)
 
 
 <a id="method-capi_2263f3ddd7255a59"></a>
@@ -7577,10 +7261,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the decFloat format number to convert |
+| `arg2` | `@char` | is the string where the result will be laid out |
 
 ```c
 extern char * decSingleToString ( const decSingle * , char * )
@@ -7588,17 +7272,15 @@ extern char * decSingleToString ( const decSingle * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decSingleToString`](../number.lm2#L4082):**
 
 ```lm2
-number\decimal\decnumber\decSingleToString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decSingleToString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L70)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L70) · [decCommon.c:1491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1491) · [decSingle.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L60) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1492)
 
 
 <a id="method-capi_a112334e94791ebc"></a>
@@ -7606,10 +7288,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decSingle *` | Parameter of the source C declaration. |
-| `arg2` | `decDouble *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | is the decFloat format number which gets the result of the conversion |
+| `arg2` | `@c.decDouble` | is the decFloatWider format number which will be narrowed |
 
 ```c
 extern decDouble * decSingleToWider ( const decSingle * , decDouble * )
@@ -7617,17 +7299,15 @@ extern decDouble * decSingleToWider ( const decSingle * , decDouble * )
 
 **Native result:** `decDouble *`.
 
-**Call shape:**
+**Call shape [`decSingleToWider`](../number.lm2#L4031):**
 
 ```lm2
-number\decimal\decnumber\decSingleToWider(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L71)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L71) · [decCommon.c:1703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1703) · [decSingle.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L61) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1) · [decCommon.c:1705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1705)
 
 
 <a id="method-capi_d3220ab9fa421e28"></a>
@@ -7643,7 +7323,7 @@ extern const char * decSingleVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`decSingleVersion`](../number.lm2#L5890):**
 
 ```lm2
 number\decimal\decnumber\decSingleVersion()
@@ -7661,9 +7341,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decSingle *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decSingle` | is the decFloat format number to integer +0 (q=0, c=+0) |
 
 ```c
 extern decSingle * decSingleZero ( decSingle * )
@@ -7671,17 +7351,15 @@ extern decSingle * decSingleZero ( decSingle * )
 
 **Native result:** `decSingle *`.
 
-**Call shape:**
+**Call shape [`decSingleZero`](../number.lm2#L5964):**
 
 ```lm2
-number\decimal\decnumber\decSingleZero(arg1 := input_arg1)
+number\decimal\decnumber\decSingleZero(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decSingle.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L72)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decSingle.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.h#L72) · [decCommon.c:1755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decCommon.c#L1755) · [decSingle.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decSingle.c#L62) · [decNumberLocal.h:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decNumberLocal.h#L1)
 
 
 <a id="method-capi_9b334bb507d58e49"></a>
@@ -7689,10 +7367,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decimal128 *` | Parameter of the source C declaration. |
-| `arg2` | `const decimal128 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decimal128` | is the target (may be the same decimal128) |
+| `arg2` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | is the source decimal128 |
 
 ```c
 decimal128 * decimal128Canonical ( decimal128 * , const decimal128 * )
@@ -7700,17 +7378,15 @@ decimal128 * decimal128Canonical ( decimal128 * , const decimal128 * )
 
 **Native result:** `decimal128 *`.
 
-**Call shape:**
+**Call shape [`decimal128Canonical`](../number.lm2#L5765):**
 
 ```lm2
-number\decimal\decnumber\decimal128Canonical(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decimal128.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L79)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decimal128.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L79) · [decimal128.c:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L486) · [decimal128.c:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L485)
 
 
 <a id="method-capi_95431fe9de508da7"></a>
@@ -7718,11 +7394,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decimal128 *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decimal128` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the source number (assumed valid) |
+| `arg3` | `@c.decContext` | is the context, used only for reporting errors |
 
 ```c
 decimal128 * decimal128FromNumber ( decimal128 * , const decNumber * , decContext * )
@@ -7732,15 +7408,15 @@ decNumber conversions
 
 **Native result:** `decimal128 *`.
 
-**Call shape:**
+**Call shape [`decimal128FromNumber`](../number.lm2#L5753):**
 
 ```lm2
-number\decimal\decnumber\decimal128FromNumber(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decimal128.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L72) · [decimal128.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L73)
+Source: [decimal128.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L72) · [decimal128.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L73) · [decimal128.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L61) · [decimal128.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L62)
 
 
 <a id="method-capi_c38a5d3b10539a7b"></a>
@@ -7748,11 +7424,11 @@ Source: [decimal128.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decimal128 *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decimal128` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | — |
+| `arg3` | `@c.decContext` | — |
 
 ```c
 decimal128 * decimal128FromString ( decimal128 * , const char * , decContext * )
@@ -7762,10 +7438,10 @@ String conversions
 
 **Native result:** `decimal128 *`.
 
-**Call shape:**
+**Call shape [`decimal128FromString`](../number.lm2#L5738):**
 
 ```lm2
-number\decimal\decnumber\decimal128FromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7778,9 +7454,9 @@ Source: [decimal128.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decimal128 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | is the source decimal128 |
 
 ```c
 uint32_t decimal128IsCanonical ( const decimal128 * )
@@ -7790,15 +7466,15 @@ Format-dependent utilities
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decimal128IsCanonical`](../number.lm2#L3656):**
 
 ```lm2
-number\decimal\decnumber\decimal128IsCanonical(arg1 := input_arg1)
+number\decimal\decnumber\decimal128IsCanonical(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decimal128.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L77) · [decimal128.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L78)
+Source: [decimal128.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L77) · [decimal128.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L78) · [decimal128.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L469)
 
 
 <a id="method-capi_b9586f949d78839a"></a>
@@ -7806,10 +7482,10 @@ Source: [decimal128.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decimal128 *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | — |
+| `arg2` | `@char` | — |
 
 ```c
 char * decimal128ToEngString ( const decimal128 * , char * )
@@ -7817,10 +7493,10 @@ char * decimal128ToEngString ( const decimal128 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decimal128ToEngString`](../number.lm2#L4106):**
 
 ```lm2
-number\decimal\decnumber\decimal128ToEngString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7835,10 +7511,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decimal128 *` | Parameter of the source C declaration. |
-| `arg2` | `decNumber *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | is the source decimal128 |
+| `arg2` | `@c.decNumber` | is the target number, with appropriate space No error is possible. |
 
 ```c
 decNumber * decimal128ToNumber ( const decimal128 * , decNumber * )
@@ -7846,17 +7522,15 @@ decNumber * decimal128ToNumber ( const decimal128 * , decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decimal128ToNumber`](../number.lm2#L4094):**
 
 ```lm2
-number\decimal\decnumber\decimal128ToNumber(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decimal128.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L75)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decimal128.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.h#L75) · [decimal128.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L185) · [decimal128.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal128.c#L186)
 
 
 <a id="method-capi_e2f2e264928b8e15"></a>
@@ -7864,10 +7538,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decimal128 *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | — |
+| `arg2` | `@char` | — |
 
 ```c
 char * decimal128ToString ( const decimal128 * , char * )
@@ -7875,10 +7549,10 @@ char * decimal128ToString ( const decimal128 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decimal128ToString`](../number.lm2#L4112):**
 
 ```lm2
-number\decimal\decnumber\decimal128ToString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7893,10 +7567,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decimal32 *` | Parameter of the source C declaration. |
-| `arg2` | `const decimal32 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decimal32` | is the target (may be the same decimal32) |
+| `arg2` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | is the source decimal32 |
 
 ```c
 decimal32 * decimal32Canonical ( decimal32 * , const decimal32 * )
@@ -7904,17 +7578,15 @@ decimal32 * decimal32Canonical ( decimal32 * , const decimal32 * )
 
 **Native result:** `decimal32 *`.
 
-**Call shape:**
+**Call shape [`decimal32Canonical`](../number.lm2#L5807):**
 
 ```lm2
-number\decimal\decnumber\decimal32Canonical(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decimal32Canonical(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decimal32.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L79)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decimal32.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L79) · [decimal32.c:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L413) · [decimal32.c:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L412)
 
 
 <a id="method-capi_0efa4c72367f9cdb"></a>
@@ -7922,11 +7594,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decimal32 *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decimal32` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the source number (assumed valid) |
+| `arg3` | `@c.decContext` | is the context, used only for reporting errors |
 
 ```c
 decimal32 * decimal32FromNumber ( decimal32 * , const decNumber * , decContext * )
@@ -7936,15 +7608,15 @@ decNumber conversions
 
 **Native result:** `decimal32 *`.
 
-**Call shape:**
+**Call shape [`decimal32FromNumber`](../number.lm2#L5795):**
 
 ```lm2
-number\decimal\decnumber\decimal32FromNumber(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decimal32.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L72) · [decimal32.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L73)
+Source: [decimal32.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L72) · [decimal32.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L73) · [decimal32.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L61) · [decimal32.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L62)
 
 
 <a id="method-capi_d5a7e94343a976f3"></a>
@@ -7952,11 +7624,11 @@ Source: [decimal32.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decimal32 *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decimal32` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | — |
+| `arg3` | `@c.decContext` | — |
 
 ```c
 decimal32 * decimal32FromString ( decimal32 * , const char * , decContext * )
@@ -7966,10 +7638,10 @@ String conversions
 
 **Native result:** `decimal32 *`.
 
-**Call shape:**
+**Call shape [`decimal32FromString`](../number.lm2#L5780):**
 
 ```lm2
-number\decimal\decnumber\decimal32FromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7982,9 +7654,9 @@ Source: [decimal32.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decimal32 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | is the source decimal32 |
 
 ```c
 uint32_t decimal32IsCanonical ( const decimal32 * )
@@ -7994,15 +7666,15 @@ Format-dependent utilities
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decimal32IsCanonical`](../number.lm2#L3667):**
 
 ```lm2
-number\decimal\decnumber\decimal32IsCanonical(arg1 := input_arg1)
+number\decimal\decnumber\decimal32IsCanonical(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decimal32.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L77) · [decimal32.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L78)
+Source: [decimal32.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L77) · [decimal32.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L78) · [decimal32.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L396)
 
 
 <a id="method-capi_1a14a53fe85953cb"></a>
@@ -8010,10 +7682,10 @@ Source: [decimal32.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decimal32 *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | — |
+| `arg2` | `@char` | — |
 
 ```c
 char * decimal32ToEngString ( const decimal32 * , char * )
@@ -8021,10 +7693,10 @@ char * decimal32ToEngString ( const decimal32 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decimal32ToEngString`](../number.lm2#L4136):**
 
 ```lm2
-number\decimal\decnumber\decimal32ToEngString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8039,10 +7711,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decimal32 *` | Parameter of the source C declaration. |
-| `arg2` | `decNumber *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | is the source decimal32 |
+| `arg2` | `@c.decNumber` | is the target number, with appropriate space No error is possible. |
 
 ```c
 decNumber * decimal32ToNumber ( const decimal32 * , decNumber * )
@@ -8050,17 +7722,15 @@ decNumber * decimal32ToNumber ( const decimal32 * , decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decimal32ToNumber`](../number.lm2#L4124):**
 
 ```lm2
-number\decimal\decnumber\decimal32ToNumber(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decimal32.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L75)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decimal32.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.h#L75) · [decimal32.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L175) · [decimal32.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal32.c#L176)
 
 
 <a id="method-capi_c2831c7d932e9b11"></a>
@@ -8068,10 +7738,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decimal32 *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | — |
+| `arg2` | `@char` | — |
 
 ```c
 char * decimal32ToString ( const decimal32 * , char * )
@@ -8079,10 +7749,10 @@ char * decimal32ToString ( const decimal32 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decimal32ToString`](../number.lm2#L4142):**
 
 ```lm2
-number\decimal\decnumber\decimal32ToString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8097,10 +7767,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decimal64 *` | Parameter of the source C declaration. |
-| `arg2` | `const decimal64 *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decimal64` | is the target (may be the same decimal64) |
+| `arg2` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | is the source decimal64 |
 
 ```c
 decimal64 * decimal64Canonical ( decimal64 * , const decimal64 * )
@@ -8108,17 +7778,15 @@ decimal64 * decimal64Canonical ( decimal64 * , const decimal64 * )
 
 **Native result:** `decimal64 *`.
 
-**Call shape:**
+**Call shape [`decimal64Canonical`](../number.lm2#L5849):**
 
 ```lm2
-number\decimal\decnumber\decimal64Canonical(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decimal64.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L81)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decimal64.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L81) · [decimal64.c:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L475) · [decimal64.c:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L474)
 
 
 <a id="method-capi_4aafd1953b532f3b"></a>
@@ -8126,11 +7794,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decimal64 *` | Parameter of the source C declaration. |
-| `arg2` | `const decNumber *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decimal64` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | is the source number (assumed valid) |
+| `arg3` | `@c.decContext` | is the context, used only for reporting errors |
 
 ```c
 decimal64 * decimal64FromNumber ( decimal64 * , const decNumber * , decContext * )
@@ -8140,15 +7808,15 @@ decNumber conversions
 
 **Native result:** `decimal64 *`.
 
-**Call shape:**
+**Call shape [`decimal64FromNumber`](../number.lm2#L5837):**
 
 ```lm2
-number\decimal\decnumber\decimal64FromNumber(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decimal64.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L74) · [decimal64.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L75)
+Source: [decimal64.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L74) · [decimal64.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L75) · [decimal64.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L67) · [decimal64.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L68)
 
 
 <a id="method-capi_9dbe4699655c028c"></a>
@@ -8156,11 +7824,11 @@ Source: [decimal64.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `decimal64 *` | Parameter of the source C declaration. |
-| `arg2` | `const char *` | Parameter of the source C declaration. |
-| `arg3` | `decContext *` | Parameter of the source C declaration. |
+| `arg1` | `@c.decimal64` | — |
+| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | — |
+| `arg3` | `@c.decContext` | — |
 
 ```c
 decimal64 * decimal64FromString ( decimal64 * , const char * , decContext * )
@@ -8170,10 +7838,10 @@ String conversions
 
 **Native result:** `decimal64 *`.
 
-**Call shape:**
+**Call shape [`decimal64FromString`](../number.lm2#L5822):**
 
 ```lm2
-number\decimal\decnumber\decimal64FromString(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8186,9 +7854,9 @@ Source: [decimal64.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decimal64 *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | is the source decimal64 |
 
 ```c
 uint32_t decimal64IsCanonical ( const decimal64 * )
@@ -8198,15 +7866,15 @@ Format-dependent utilities
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`decimal64IsCanonical`](../number.lm2#L3678):**
 
 ```lm2
-number\decimal\decnumber\decimal64IsCanonical(arg1 := input_arg1)
+number\decimal\decnumber\decimal64IsCanonical(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decimal64.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L79) · [decimal64.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L80)
+Source: [decimal64.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L79) · [decimal64.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L80) · [decimal64.c:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L458)
 
 
 <a id="method-capi_bcceacd8f4e689f9"></a>
@@ -8214,10 +7882,10 @@ Source: [decimal64.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decimal64 *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | — |
+| `arg2` | `@char` | — |
 
 ```c
 char * decimal64ToEngString ( const decimal64 * , char * )
@@ -8225,10 +7893,10 @@ char * decimal64ToEngString ( const decimal64 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decimal64ToEngString`](../number.lm2#L4166):**
 
 ```lm2
-number\decimal\decnumber\decimal64ToEngString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8243,10 +7911,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decimal64 *` | Parameter of the source C declaration. |
-| `arg2` | `decNumber *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | is the source decimal64 |
+| `arg2` | `@c.decNumber` | is the target number, with appropriate space No error is possible. |
 
 ```c
 decNumber * decimal64ToNumber ( const decimal64 * , decNumber * )
@@ -8254,17 +7922,15 @@ decNumber * decimal64ToNumber ( const decimal64 * , decNumber * )
 
 **Native result:** `decNumber *`.
 
-**Call shape:**
+**Call shape [`decimal64ToNumber`](../number.lm2#L4154):**
 
 ```lm2
-number\decimal\decnumber\decimal64ToNumber(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [decimal64.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L77)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [decimal64.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.h#L77) · [decimal64.c:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L202) · [decimal64.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/decnumber/decimal64.c#L203)
 
 
 <a id="method-capi_f18520962ce3fbbc"></a>
@@ -8272,10 +7938,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const decimal64 *` | Parameter of the source C declaration. |
-| `arg2` | `char *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | — |
+| `arg2` | `@char` | — |
 
 ```c
 char * decimal64ToString ( const decimal64 * , char * )
@@ -8283,10 +7949,10 @@ char * decimal64ToString ( const decimal64 * , char * )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`decimal64ToString`](../number.lm2#L4172):**
 
 ```lm2
-number\decimal\decnumber\decimal64ToString(arg1 := input_arg1; arg2 := input_arg2)
+number\decimal\decnumber\decimal64ToString(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

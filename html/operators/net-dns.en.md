@@ -37,7 +37,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\dns\ares_create_query`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_d3385e7b78e22336)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_create_query`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L965)
 
@@ -59,10 +59,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L5385):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_add(dnsrec := input_dnsrec; name := input_name; qtype := input_qtype; qclass := input_qclass)
+  net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -77,10 +77,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** count of queries
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L4432):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_cnt(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -91,7 +91,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_mkquery`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_34f55336748dadb8)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_mkquery`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L969)
 
@@ -99,7 +99,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_query`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_53cf74c128c6a1db)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_query`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L844)
 
@@ -111,10 +111,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** One of the c-ares status codes.
 
-  **Call shape:**
+  **Call shape [`ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5150):**
 
   ```lm2
-  net\dns\cares\ares_query_dnsrec(channel := input_channel; name := input_name; dnsclass := input_dnsclass; type := input_type; callback := input_callback; arg := input_arg; qid := input_qid)
+  net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,7 +127,7 @@ The following methods operate on the selected family’s state and data.
 
   Search for a DNS name with given class and type. Wrapper around ares_search_int() where the DNS record to search is first constructed.
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_search`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares_search.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_search.c#L428) · [ares.h:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L867)
 
@@ -141,10 +141,10 @@ The following methods operate on the selected family’s state and data.
   ARES_EFORMERR due to misuse, this error code will also be sent
   to the provided callback.
 
-  **Call shape:**
+  **Call shape [`ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5087):**
 
   ```lm2
-  net\dns\cares\ares_search_dnsrec(channel := input_channel; dnsrec := input_dnsrec; callback := input_callback; arg := input_arg)
+  net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,7 +155,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_send`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_46361b7488313b91)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_send`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L824)
 
@@ -167,10 +167,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** One of the c-ares status codes.
 
-  **Call shape:**
+  **Call shape [`ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5067):**
 
   ```lm2
-  net\dns\cares\ares_send_dnsrec(channel := input_channel; dnsrec := input_dnsrec; callback := input_callback; arg := input_arg; qid := input_qid)
+  net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,10 +195,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L4644):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_get(dnsrec := input_dnsrec; idx := input_idx; name := input_name; qtype := input_qtype; qclass := input_qclass)
+  net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -213,10 +213,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L5432):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_set_name(dnsrec := input_dnsrec; idx := input_idx; name := input_name)
+  net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -227,10 +227,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\dns\ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L5169)
 
-  **Call shape:**
+  **Call shape [`ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L5169):**
 
   ```lm2
-  net\dns\cares\ares_getaddrinfo(channel := input_channel; node := input_node; service := input_service; hints := input_hints; callback := input_callback; arg := input_arg)
+  net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -241,10 +241,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\dns\ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L5279)
 
-  **Call shape:**
+  **Call shape [`ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L5279):**
 
   ```lm2
-  net\dns\cares\ares_gethostbyaddr(channel := input_channel; addr := input_addr; addrlen := input_addrlen; family := input_family; callback := input_callback; arg := input_arg)
+  net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -255,7 +255,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\dns\ares_gethostbyname`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_8b4dcaf574db13d7)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_gethostbyname`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L887)
 
@@ -263,10 +263,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\dns\ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L5125)
 
-  **Call shape:**
+  **Call shape [`ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L5125):**
 
   ```lm2
-  net\dns\cares\ares_gethostbyname_file(channel := input_channel; name := input_name; family := input_family; host := input_host)
+  net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,10 +277,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\dns\ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L5248)
 
-  **Call shape:**
+  **Call shape [`ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L5248):**
 
   ```lm2
-  net\dns\cares\ares_getnameinfo(channel := input_channel; sa := input_sa; salen := input_salen; flags := input_flags; callback := input_callback; arg := input_arg)
+  net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -301,10 +301,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L5416):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_set_type(dnsrec := input_dnsrec; idx := input_idx; qtype := input_qtype)
+  net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -337,10 +337,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** String representing PTR, use ares_free_string() to free
 
-  **Call shape:**
+  **Call shape [`ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L4489):**
 
   ```lm2
-  net\dns\cares\ares_dns_addr_to_ptr(addr := input_addr)
+  net\dns\cares\ares_dns_addr_to_ptr(input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -355,10 +355,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** ARES_TRUE on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L5321):**
 
   ```lm2
-  net\dns\cares\ares_dns_class_fromstr(qclass := input_qclass; str := input_str)
+  net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -373,10 +373,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** string
 
-  **Call shape:**
+  **Call shape [`ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L4255):**
 
   ```lm2
-  net\dns\cares\ares_dns_class_tostr(qclass := input_qclass)
+  net\dns\cares\ares_dns_class_tostr(input_qclass)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -391,10 +391,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** string
 
-  **Call shape:**
+  **Call shape [`ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L4267):**
 
   ```lm2
-  net\dns\cares\ares_dns_opcode_tostr(opcode := input_opcode)
+  net\dns\cares\ares_dns_opcode_tostr(input_opcode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -409,10 +409,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L4928):**
 
   ```lm2
-  net\dns\cares\ares_dns_parse(buf := input_buf; buf_len := input_buf_len; flags := input_flags; dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -427,10 +427,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** Pointer to start of binary address or NULL on error.
 
-  **Call shape:**
+  **Call shape [`ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L4873):**
 
   ```lm2
-  net\dns\cares\ares_dns_pton(ipaddr := input_ipaddr; addr := input_addr; out_len := input_out_len)
+  net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -445,10 +445,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** ARES_TRUE on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L4279):**
 
   ```lm2
-  net\dns\cares\ares_dns_rcode_tostr(rcode := input_rcode)
+  net\dns\cares\ares_dns_rcode_tostr(input_rcode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -463,10 +463,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** ARES_TRUE on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L5335):**
 
   ```lm2
-  net\dns\cares\ares_dns_rec_type_fromstr(qtype := input_qtype; str := input_str)
+  net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -481,10 +481,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** string
 
-  **Call shape:**
+  **Call shape [`ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L4291):**
 
   ```lm2
-  net\dns\cares\ares_dns_rec_type_tostr(type := input_type)
+  net\dns\cares\ares_dns_rec_type_tostr(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -499,10 +499,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** duplicated DNS record object, or NULL on out of memory.
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L4421):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_duplicate(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -517,10 +517,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L5690):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_add(rr_out := input_rr_out; dnsrec := input_dnsrec; sect := input_sect; name := input_name; type := input_type; rclass := input_rclass; ttl := input_ttl)
+  net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,10 +535,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** count of resource records.
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L4658):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_cnt(dnsrec := input_dnsrec; sect := input_sect)
+  net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -553,10 +553,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** ARES_SUCCESS on success, otherwise an error code.
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L5351):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_del(dnsrec := input_dnsrec; sect := input_sect; idx := input_idx)
+  net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -571,10 +571,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L5517):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_add_abin(dns_rr := input_dns_rr; key := input_key; val := input_val; len := input_len)
+  net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -589,10 +589,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L5599):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_del_abin(dns_rr := input_dns_rr; key := input_key; idx := input_idx)
+  net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -607,10 +607,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** ARES_SUCCESS if removed, ARES_ENOTFOUND if not found
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L5482):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_del_opt_byid(dns_rr := input_dns_rr; key := input_key; opt := input_opt)
+  net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -625,10 +625,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** datatype
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L4303):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_key_datatype(key := input_key)
+  net\dns\cares\ares_dns_rr_key_datatype(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -643,10 +643,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** DNS Resource Record Type
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L4314):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_key_to_rec_type(key := input_key)
+  net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -661,10 +661,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** string
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L4325):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_key_tostr(key := input_key)
+  net\dns\cares\ares_dns_rr_key_tostr(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -679,10 +679,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** string
 
-  **Call shape:**
+  **Call shape [`ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L4337):**
 
   ```lm2
-  net\dns\cares\ares_dns_section_tostr(section := input_section)
+  net\dns\cares\ares_dns_section_tostr(input_section)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -697,10 +697,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L4623):**
 
   ```lm2
-  net\dns\cares\ares_dns_write(dnsrec := input_dnsrec; buf := input_buf; buf_len := input_buf_len)
+  net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -713,7 +713,7 @@ The following methods operate on the selected family’s state and data.
 
   * Parse the buffer, starting at *abuf and of length alen bytes, previously * obtained from an ares_search call. Put the results in *host, if nonnull. * Also, if addrttls is nonnull, put up to *naddrttls IPv4 addresses along with * their TTLs in that array, and set *naddrttls to the number of addresses * so written.
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_parse_a_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1098) · [ares.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1106)
 
@@ -721,7 +721,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_parse_aaaa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_ff85b05e2a514ba7)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_parse_aaaa_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1110)
 
@@ -729,7 +729,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_parse_caa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_4e93763143f1ac53)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_parse_caa_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1114)
 
@@ -737,7 +737,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_parse_mx_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_2d2e1fe3150272c1)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_parse_mx_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1127)
 
@@ -745,7 +745,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_parse_naptr_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_865b1ce5110a50f5)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_parse_naptr_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1136)
 
@@ -753,7 +753,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_parse_ns_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_d8c54d3ac76afb16)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_parse_ns_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1121)
 
@@ -761,7 +761,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_parse_ptr_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b7ade3b482baad48)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_parse_ptr_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1117)
 
@@ -769,7 +769,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_parse_soa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_fc4340bd09fcf4f5)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_parse_soa_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1139)
 
@@ -777,7 +777,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_parse_srv_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_944c47b59f462df1)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_parse_srv_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1124)
 
@@ -785,7 +785,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_parse_txt_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_905a01a7abffc3f0)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_parse_txt_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1130)
 
@@ -793,7 +793,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_parse_txt_reply_ext`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_5731d24b8dfd6562)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_parse_txt_reply_ext`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1133)
 
@@ -801,7 +801,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_parse_uri_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_c9145241c3e6e291)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_parse_uri_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1142)
 
@@ -822,10 +822,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** Datatype
 
-  **Call shape:**
+  **Call shape [`ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L4564):**
 
   ```lm2
-  net\dns\cares\ares_dns_opt_get_datatype(key := input_key; opt := input_opt)
+  net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -840,10 +840,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** name, or NULL if not known.
 
-  **Call shape:**
+  **Call shape [`ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L4578):**
 
   ```lm2
-  net\dns\cares\ares_dns_opt_get_name(key := input_key; opt := input_opt)
+  net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -858,10 +858,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** One or more \ares_dns_flags_t
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L4403):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_flags(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -876,10 +876,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** DNS query id
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L4410):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_id(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_get_id(input_dnsrec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -894,10 +894,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** opcode
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L4381):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_opcode(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -912,10 +912,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** rcode
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L4392):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_rcode(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -930,10 +930,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** NULL on misuse, otherwise a writable pointer to the resource record
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L5366):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_get(dnsrec := input_dnsrec; sect := input_sect; idx := input_idx)
+  net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -948,10 +948,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** NULL on misuse, otherwise a const pointer to the resource record
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L4674):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_get_const(dnsrec := input_dnsrec; sect := input_sect; idx := input_idx)
+  net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -966,10 +966,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** pointer binary data or NULL on error
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L4856):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_abin(dns_rr := input_dns_rr; key := input_key; idx := input_idx; len := input_len)
+  net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -984,10 +984,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** count of values
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L4794):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_abin_cnt(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1002,10 +1002,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** pointer to ipv4 address or NULL on error
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L4754):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_addr(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1020,10 +1020,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** pointer to ipv6 address or NULL on error
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L4741):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_addr6(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1038,10 +1038,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** pointer binary data or NULL on error
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L4713):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_bin(dns_rr := input_dns_rr; key := input_key; len := input_len)
+  net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1056,10 +1056,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** class
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L4444):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_class(rr := input_rr)
+  net\dns\cares\ares_dns_rr_get_class(input_rr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1074,10 +1074,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** array of keys associated with Resource Record
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L4549):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_keys(type := input_type; cnt := input_cnt)
+  net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1092,10 +1092,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** Name
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L4466):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_name(rr := input_rr)
+  net\dns\cares\ares_dns_rr_get_name(input_rr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1110,10 +1110,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** option key/id on success, 65535 on misuse.
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L4836):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_opt(dns_rr := input_dns_rr; key := input_key; idx := input_idx; val := input_val; val_len := input_val_len)
+  net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1128,10 +1128,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** ARES_TRUE on success, ARES_FALSE on misuse.
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L4695):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_opt_byid(dns_rr := input_dns_rr; key := input_key; opt := input_opt; val := input_val; val_len := input_val_len)
+  net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1146,10 +1146,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** count, or 0 if none.
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L4802):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_opt_cnt(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1164,10 +1164,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** pointer string or NULL on error
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L4728):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_str(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1182,10 +1182,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** TTL
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L4477):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_ttl(rr := input_rr)
+  net\dns\cares\ares_dns_rr_get_ttl(input_rr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1200,10 +1200,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** type
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L4455):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_type(rr := input_rr)
+  net\dns\cares\ares_dns_rr_get_type(input_rr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1218,10 +1218,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** 16bit unsigned integer
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L4780):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_u16(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1236,10 +1236,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** 32bit unsigned integer
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L4815):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_u32(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1254,10 +1254,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** 8bit unsigned integer
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L4767):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_u8(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1278,10 +1278,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L5665):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_create(dnsrec := input_dnsrec; id := input_id; flags := input_flags; opcode := input_opcode; rcode := input_rcode)
+  net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1300,10 +1300,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   Destroy a DNS record object
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L5791):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_destroy(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_destroy(input_dnsrec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1327,10 +1327,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** ARES_TRUE on success, ARES_FALSE on usage error
 
-  **Call shape:**
+  **Call shape [`ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L5399):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_set_id(dnsrec := input_dnsrec; id := input_id)
+  net\dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1345,10 +1345,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L5466):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_addr(dns_rr := input_dns_rr; key := input_key; addr := input_addr)
+  net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1363,10 +1363,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L5565):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_addr6(dns_rr := input_dns_rr; key := input_key; addr := input_addr)
+  net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1381,10 +1381,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L5528):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_bin(dns_rr := input_dns_rr; key := input_key; val := input_val; len := input_len)
+  net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1399,10 +1399,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L5548):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_opt(dns_rr := input_dns_rr; key := input_key; opt := input_opt; val := input_val; val_len := input_val_len)
+  net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1417,10 +1417,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L5582):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_str(dns_rr := input_dns_rr; key := input_key; val := input_val)
+  net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1435,10 +1435,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L5498):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_u16(dns_rr := input_dns_rr; key := input_key; val := input_val)
+  net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1453,10 +1453,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L5616):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_u32(dns_rr := input_dns_rr; key := input_key; val := input_val)
+  net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1471,10 +1471,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape:**
+  **Call shape [`ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L5449):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_u8(dns_rr := input_dns_rr; key := input_key; val := input_val)
+  net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1496,10 +1496,10 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
 - [`net\dns\ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L4909)
 
-  **Call shape:**
+  **Call shape [`ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L4909):**
 
   ```lm2
-  net\dns\cares\ares_expand_name(encoded := input_encoded; abuf := input_abuf; alen := input_alen; s := input_s; enclen := input_enclen)
+  net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1510,10 +1510,10 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
 - [`net\dns\ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L4891)
 
-  **Call shape:**
+  **Call shape [`ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L4891):**
 
   ```lm2
-  net\dns\cares\ares_expand_string(encoded := input_encoded; abuf := input_abuf; alen := input_alen; s := input_s; enclen := input_enclen)
+  net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1524,10 +1524,10 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
 - [`net\dns\ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L4516)
 
-  **Call shape:**
+  **Call shape [`ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L4516):**
 
   ```lm2
-  net\dns\cares\ares_free_hostent(host := input_host)
+  net\dns\cares\ares_free_hostent(input_host)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1538,10 +1538,10 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
 - [`net\dns\ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L4498)
 
-  **Call shape:**
+  **Call shape [`ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L4498):**
 
   ```lm2
-  net\dns\cares\ares_freeaddrinfo(ai := input_ai)
+  net\dns\cares\ares_freeaddrinfo(input_ai)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1558,10 +1558,10 @@ Conversions distinguish textual names, numeric addresses and structured represen
   author:
   Paul Vixie, 1996.
 
-  **Call shape:**
+  **Call shape [`ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L4965):**
 
   ```lm2
-  net\dns\cares\ares_inet_ntop(af := input_af; src := input_src; dst := input_dst; size := input_size)
+  net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1578,10 +1578,10 @@ Conversions distinguish textual names, numeric addresses and structured represen
   inet_pton() does for any unparsable input), or -1 with errno set to
   EAFNOSUPPORT if af is not supported.
 
-  **Call shape:**
+  **Call shape [`ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L4947):**
 
   ```lm2
-  net\dns\cares\ares_inet_pton(af := input_af; src := input_src; dst := input_dst)
+  net\dns\cares\ares_inet_pton(input_af input_src input_dst)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1605,7 +1605,7 @@ Examples:
         @: dst
         return: int
         run:
-            return: net\dns\ares_inet_pton(af := af; src := src; dst := dst)
+            return: net\dns\ares_inet_pton(af src dst)
 ```
 
 Native inputs of this example:
@@ -1655,10 +1655,10 @@ The following methods operate on the selected family’s state and data.
 
   ares_cancel() cancels all ongoing requests/resolves that might be going on on the given channel. It does NOT kill the channel, use ares_destroy() for that.
 
-  **Call shape:**
+  **Call shape [`ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L5771):**
 
   ```lm2
-  net\dns\cares\ares_cancel(channel := input_channel)
+  net\dns\cares\ares_cancel(input_channel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1671,10 +1671,10 @@ The following methods operate on the selected family’s state and data.
 
   ares_dup() duplicates a channel handle with all its options and returns a new channel handle
 
-  **Call shape:**
+  **Call shape [`ares_dup`](../../docs/core_catalog/bindings/net.lm2#L5629):**
 
   ```lm2
-  net\dns\cares\ares_dup(dest := input_dest; src := input_src)
+  net\dns\cares\ares_dup(input_dest input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1685,7 +1685,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_fds`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_a0a0c8239d43796e)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_fds`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L906)
 
@@ -1695,7 +1695,7 @@ The following methods operate on the selected family’s state and data.
 
   Something interesting happened on the wire, or there was a timeout. See what's up and respond accordingly.
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_process`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares_process.c:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_process.c#L406) · [ares.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L918)
 
@@ -1703,10 +1703,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L5046)
 
-  **Call shape:**
+  **Call shape [`ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L5046):**
 
   ```lm2
-  net\dns\cares\ares_process_fd(channel := input_channel; read_fd := input_read_fd; write_fd := input_write_fd)
+  net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1722,10 +1722,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** ARES_ENOMEM on out of memory, ARES_EFORMERR on misuse,
   otherwise ARES_SUCCESS
 
-  **Call shape:**
+  **Call shape [`ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L5109):**
 
   ```lm2
-  net\dns\cares\ares_process_fds(channel := input_channel; events := input_events; nevents := input_nevents; flags := input_flags)
+  net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1736,10 +1736,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L5781)
 
-  **Call shape:**
+  **Call shape [`ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L5781):**
 
   ```lm2
-  net\dns\cares\ares_process_pending_write(channel := input_channel)
+  net\dns\cares\ares_process_pending_write(input_channel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1754,10 +1754,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** Number of active queries to servers
 
-  **Call shape:**
+  **Call shape [`ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L4369):**
 
   ```lm2
-  net\dns\cares\ares_queue_active_queries(channel := input_channel)
+  net\dns\cares\ares_queue_active_queries(input_channel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1773,10 +1773,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** ARES_ENOTIMP if not built with threading support, ARES_ETIMEOUT
   if requested timeout expires, ARES_SUCCESS when queue is empty.
 
-  **Call shape:**
+  **Call shape [`ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L5294):**
 
   ```lm2
-  net\dns\cares\ares_queue_wait_empty(channel := input_channel; timeout_ms := input_timeout_ms)
+  net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1787,10 +1787,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L4592)
 
-  **Call shape:**
+  **Call shape [`ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L4592):**
 
   ```lm2
-  net\dns\cares\ares_save_options(channel := input_channel; options := input_options; optmask := input_optmask)
+  net\dns\cares\ares_save_options(input_channel input_options input_optmask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1801,10 +1801,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L4526)
 
-  **Call shape:**
+  **Call shape [`ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L4526):**
 
   ```lm2
-  net\dns\cares\ares_strerror(code := input_code)
+  net\dns\cares\ares_strerror(input_code)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1819,7 +1819,7 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** ARES_TRUE if built with threadsafety, ARES_FALSE if not
 
-  **Call shape:**
+  **Call shape [`ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L5701):**
 
   ```lm2
   net\dns\cares\ares_threadsafety()
@@ -1833,10 +1833,10 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\dns\ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L4606)
 
-  **Call shape:**
+  **Call shape [`ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L4606):**
 
   ```lm2
-  net\dns\cares\ares_timeout(channel := input_channel; maxtv := input_maxtv; tv := input_tv)
+  net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1853,10 +1853,10 @@ Completion operations close an exchange or release resources owned by an object.
 
 - [`net\dns\ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L5776)
 
-  **Call shape:**
+  **Call shape [`ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L5776):**
 
   ```lm2
-  net\dns\cares\ares_destroy(channel := input_channel)
+  net\dns\cares\ares_destroy(input_channel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1867,10 +1867,10 @@ Completion operations close an exchange or release resources owned by an object.
 
 - [`net\dns\ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L4507)
 
-  **Call shape:**
+  **Call shape [`ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L4507):**
 
   ```lm2
-  net\dns\cares\ares_destroy_options(options := input_options)
+  net\dns\cares\ares_destroy_options(input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1883,10 +1883,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   * ares_free_data() - c-ares external API function. * * This function must be used by the application to free data memory that * has been internally allocated by some c-ares function and for which a * pointer has already been returned to the calling application. The list * of c-ares functions returning pointers that must be free'ed using this * function is: * * ares_get_servers() * ares_parse_srv_reply() * ares_parse_txt_reply()
 
-  **Call shape:**
+  **Call shape [`ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L5734):**
 
   ```lm2
-  net\dns\cares\ares_free_data(dataptr := input_dataptr)
+  net\dns\cares\ares_free_data(input_dataptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1897,10 +1897,10 @@ Completion operations close an exchange or release resources owned by an object.
 
 - [`net\dns\ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L5742)
 
-  **Call shape:**
+  **Call shape [`ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L5742):**
 
   ```lm2
-  net\dns\cares\ares_free_string(str := input_str)
+  net\dns\cares\ares_free_string(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1911,7 +1911,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 - [`net\dns\ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L5721)
 
-  **Call shape:**
+  **Call shape [`ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L5721):**
 
   ```lm2
   net\dns\cares\ares_library_cleanup()
@@ -1934,7 +1934,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\dns\ares_get_servers`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_3a76d772a579a006)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_get_servers`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1191)
 
@@ -1942,10 +1942,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\dns\ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L4357)
 
-  **Call shape:**
+  **Call shape [`ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L4357):**
 
   ```lm2
-  net\dns\cares\ares_get_servers_csv(channel := input_channel)
+  net\dns\cares\ares_get_servers_csv(input_channel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1956,7 +1956,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\dns\ares_get_servers_ports`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_de6cfc047109d74b)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_get_servers_ports`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1196)
 
@@ -1964,7 +1964,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\dns\ares_getsock`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_288ca4cd988aecea)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_getsock`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L911)
 
@@ -1972,10 +1972,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 - [`net\dns\ares_version`](../../docs/core_catalog/bindings/net.lm2#L5801)
 
-  **Call shape:**
+  **Call shape [`ares_version`](../../docs/core_catalog/bindings/net.lm2#L5801):**
 
   ```lm2
-  net\dns\cares\ares_version(version := input_version)
+  net\dns\cares\ares_version(input_version)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1997,7 +1997,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   From the Bionic sources
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_init`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares_init.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_init.c#L51) · [ares.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L495)
 
@@ -2005,10 +2005,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\dns\ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L5643)
 
-  **Call shape:**
+  **Call shape [`ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L5643):**
 
   ```lm2
-  net\dns\cares\ares_init_options(channelptr := input_channelptr; options := input_options; optmask := input_optmask)
+  net\dns\cares\ares_init_options(input_channelptr input_options input_optmask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2019,7 +2019,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\dns\ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L5709)
 
-  **Call shape:**
+  **Call shape [`ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L5709):**
 
   ```lm2
   net\dns\cares\ares_library_android_initialized()
@@ -2033,10 +2033,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\dns\ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L4535)
 
-  **Call shape:**
+  **Call shape [`ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L4535):**
 
   ```lm2
-  net\dns\cares\ares_library_init(flags := input_flags)
+  net\dns\cares\ares_library_init(input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2047,10 +2047,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\dns\ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L4347)
 
-  **Call shape:**
+  **Call shape [`ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L4347):**
 
   ```lm2
-  net\dns\cares\ares_library_init_android(connectivity_manager := input_connectivity_manager)
+  net\dns\cares\ares_library_init_android(input_connectivity_manager)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2061,10 +2061,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\dns\ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L5751)
 
-  **Call shape:**
+  **Call shape [`ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L5751):**
 
   ```lm2
-  net\dns\cares\ares_library_init_jvm(jvm := input_jvm)
+  net\dns\cares\ares_library_init_jvm(input_jvm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2075,10 +2075,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\dns\ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L4981)
 
-  **Call shape:**
+  **Call shape [`ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L4981):**
 
   ```lm2
-  net\dns\cares\ares_library_init_mem(flags := input_flags; amalloc := input_amalloc; afree := input_afree; arealloc := input_arealloc)
+  net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2089,7 +2089,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\dns\ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L5714)
 
-  **Call shape:**
+  **Call shape [`ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L5714):**
 
   ```lm2
   net\dns\cares\ares_library_initialized()
@@ -2103,10 +2103,10 @@ Creation and initialization prepare working state; reset returns it to the start
 
 - [`net\dns\ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L5761)
 
-  **Call shape:**
+  **Call shape [`ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L5761):**
 
   ```lm2
-  net\dns\cares\ares_reinit(channel := input_channel)
+  net\dns\cares\ares_reinit(input_channel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2129,10 +2129,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   local_dev_name should be null terminated.
 
-  **Call shape:**
+  **Call shape [`ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L5181):**
 
   ```lm2
-  net\dns\cares\ares_set_local_dev(channel := input_channel; local_dev_name := input_local_dev_name)
+  net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2145,10 +2145,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   These next 3 configure local binding for the out-going socket connection. Use these to specify source IP and/or network device on multi-homed systems.
 
-  **Call shape:**
+  **Call shape [`ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L5307):**
 
   ```lm2
-  net\dns\cares\ares_set_local_ip4(channel := input_channel; local_ip := input_local_ip)
+  net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2161,10 +2161,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   local_ip6 should be 16 bytes in length
 
-  **Call shape:**
+  **Call shape [`ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L5260):**
 
   ```lm2
-  net\dns\cares\ares_set_local_ip6(channel := input_channel; local_ip6 := input_local_ip6)
+  net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2175,10 +2175,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\dns\ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L4994)
 
-  **Call shape:**
+  **Call shape [`ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L4994):**
 
   ```lm2
-  net\dns\cares\ares_set_pending_write_cb(channel := input_channel; callback := input_callback; user_data := input_user_data)
+  net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2189,10 +2189,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\dns\ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L5007)
 
-  **Call shape:**
+  **Call shape [`ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L5007):**
 
   ```lm2
-  net\dns\cares\ares_set_server_state_callback(channel := input_channel; callback := input_callback; user_data := input_user_data)
+  net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2203,7 +2203,7 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\dns\ares_set_servers`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b1ad1ac624ed6bd5)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_set_servers`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1176)
 
@@ -2213,10 +2213,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Incoming string format: host[:port][,host[:port]]...
 
-  **Call shape:**
+  **Call shape [`ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L5193):**
 
   ```lm2
-  net\dns\cares\ares_set_servers_csv(channel := input_channel; servers := input_servers)
+  net\dns\cares\ares_set_servers_csv(input_channel input_servers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2227,7 +2227,7 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\dns\ares_set_servers_ports`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_9e7d233b6a4276af)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_set_servers_ports`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1181)
 
@@ -2235,10 +2235,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\dns\ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L5199)
 
-  **Call shape:**
+  **Call shape [`ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L5199):**
 
   ```lm2
-  net\dns\cares\ares_set_servers_ports_csv(channel := input_channel; servers := input_servers)
+  net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2249,10 +2249,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\dns\ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L5033)
 
-  **Call shape:**
+  **Call shape [`ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L5033):**
 
   ```lm2
-  net\dns\cares\ares_set_socket_callback(channel := input_channel; callback := input_callback; user_data := input_user_data)
+  net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2263,10 +2263,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\dns\ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L5020)
 
-  **Call shape:**
+  **Call shape [`ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L5020):**
 
   ```lm2
-  net\dns\cares\ares_set_socket_configure_callback(channel := input_channel; callback := input_callback; user_data := input_user_data)
+  net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2277,7 +2277,7 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\dns\ares_set_socket_functions`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_6d43c933f0fe6dc6)
 
-  **Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+  **Call form `ares_set_socket_functions`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
   Source: [ares.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L579)
 
@@ -2290,10 +2290,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** ARES_SUCCESS on success, or another error code such as ARES_EFORMERR
   on misuse.
 
-  **Call shape:**
+  **Call shape [`ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L5229):**
 
   ```lm2
-  net\dns\cares\ares_set_socket_functions_ex(channel := input_channel; funcs := input_funcs; user_data := input_user_data)
+  net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2304,10 +2304,10 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\dns\ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L5210)
 
-  **Call shape:**
+  **Call shape [`ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L5210):**
 
   ```lm2
-  net\dns\cares\ares_set_sortlist(channel := input_channel; sortstr := input_sortstr)
+  net\dns\cares\ares_set_sortlist(input_channel input_sortstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

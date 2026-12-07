@@ -9,7 +9,7 @@ C99CallbackAdapters_archives_kuba_zip:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_archives_kuba_zip\Callbacks\zip_entry_extract__arg_on_extract; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_archives_kuba_zip\capi_2c6db1713f7cb10c_arg1; sourceId := "capi_2c6db1713f7cb10c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_archives_kuba_zip\Callbacks\zip_entry_extract__arg_on_extract, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_archives_kuba_zip\capi_2c6db1713f7cb10c_arg1, sourceId := "capi_2c6db1713f7cb10c", context := context, owner := owner, lifetime := lifetime)
         ---
         zip_extract__arg_on_extract_entry:
             @C99Signatures_archives_kuba_zip\Callbacks\zip_extract__arg_on_extract_entry: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_archives_kuba_zip:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_archives_kuba_zip\Callbacks\zip_extract__arg_on_extract_entry; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_archives_kuba_zip\capi_d77a201e748c0329_arg2; sourceId := "capi_d77a201e748c0329"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_archives_kuba_zip\Callbacks\zip_extract__arg_on_extract_entry, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_archives_kuba_zip\capi_d77a201e748c0329_arg2, sourceId := "capi_d77a201e748c0329", context := context, owner := owner, lifetime := lifetime)
         ---
         zip_stream_extract__arg_on_extract:
             @C99Signatures_archives_kuba_zip\Callbacks\zip_stream_extract__arg_on_extract: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_archives_kuba_zip:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_archives_kuba_zip\Callbacks\zip_stream_extract__arg_on_extract; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_archives_kuba_zip\capi_4fa962875eff8aa2_arg3; sourceId := "capi_4fa962875eff8aa2"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_archives_kuba_zip\Callbacks\zip_stream_extract__arg_on_extract, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_archives_kuba_zip\capi_4fa962875eff8aa2_arg3, sourceId := "capi_4fa962875eff8aa2", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_archives_kuba_zip:
     Callbacks:

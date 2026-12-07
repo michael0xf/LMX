@@ -1,6 +1,6 @@
 # Распространённые алгоритмы
 
-Редакция 5 декабря 2026 года. Полные размеры листингов.
+Редакция 7 декабря 2026 года. Полные размеры листингов.
 
 ## Распространённые алгоритмы
 
@@ -8,12 +8,12 @@
 
 | ID | Сценарий | LMX процедурный | LMX функциональный | Язык 1 | Символы | Язык 2 | Символы |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 100 | Lower bound / двоичный поиск границы | 508 | 820 | Python | <span style="color:#176233"><u>182</u></span> | C++ | 328 |
-| 101 | Breadth-first search / поиск в ширину | 1259 | 1413 | Python | <span style="color:#176233"><u>293</u></span> | Java | 447 |
-| 102 | Kahn topological sort / порядок зависимостей | 1579 | 1829 | Python | <span style="color:#176233"><u>333</u></span> | Java | 423 |
-| 103 | Union–find / непересекающиеся множества | 1724 | 1678 | C++ | <span style="color:#176233"><u>578</u></span> | Java | 608 |
-| 104 | Levenshtein distance / расстояние редактирования | 1197 | 1530 | Python | <span style="color:#176233"><u>296</u></span> | JavaScript | 388 |
-| 105 | Dijkstra / кратчайшие взвешенные пути | 1592 | 1683 | Python | <span style="color:#176233"><u>443</u></span> | C++ | 753 |
+| 100 | Lower bound / двоичный поиск границы | 506 | 810 | Python | <span style="color:#176233"><u>182</u></span> | C++ | 328 |
+| 101 | Breadth-first search / поиск в ширину | 1257 | 1411 | Python | <span style="color:#176233"><u>293</u></span> | Java | 447 |
+| 102 | Kahn topological sort / порядок зависимостей | 1576 | 1826 | Python | <span style="color:#176233"><u>333</u></span> | Java | 423 |
+| 103 | Union–find / непересекающиеся множества | 1719 | 1674 | C++ | <span style="color:#176233"><u>578</u></span> | Java | 608 |
+| 104 | Levenshtein distance / расстояние редактирования | 1194 | 1525 | Python | <span style="color:#176233"><u>296</u></span> | JavaScript | 388 |
+| 105 | Dijkstra / кратчайшие взвешенные пути | 1588 | 1680 | Python | <span style="color:#176233"><u>443</u></span> | C++ | 753 |
 
 Языки выбираются по задаче: generic search и weighted graphs — Python/C++; обходы и зависимости — Python/Java; индексная union-find — C++/Java; обработка токенов — Python/JavaScript.
 

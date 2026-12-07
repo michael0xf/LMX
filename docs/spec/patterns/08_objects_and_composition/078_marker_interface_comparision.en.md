@@ -26,7 +26,7 @@ Check:
     @: item
     return: int
     accepts:
-        return: satisfies(item; @Marker) != 0
+        return: satisfies(item, @Marker) != 0
     demo:
         return: accepts(item := @Marked) * 10 + accepts(item := @Unmarked)
 ```

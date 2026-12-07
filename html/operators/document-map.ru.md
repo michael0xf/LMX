@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_tiled | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L60727) | Чтение карт и наборов тайлов Tiled, просмотр слоёв, объектов и идентификаторов тайлов. |
+| cute_tiled | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L60731) | Чтение карт и наборов тайлов Tiled, просмотр слоёв, объектов и идентификаторов тайлов. |
 
 <a id="purpose-parsing"></a>
 ## Чтение картографических данных
@@ -22,14 +22,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 | `mem_ctx`, `path`, `memory`, `size_in_bytes`, `map`, `tileset` | Файл или JSON в памяти с длиной в байтах; map/tileset выбирают загруженный объект, mem_ctx передаётся аллокаторам. |
 | `tile_data_gid`, `flip_horizontal`, `flip_vertical`, `flip_diagonal` | GID тайла с битами отражения. Выходные flip_* получают отдельные флаги; unset_flags возвращает номер тайла без этих битов. |
 
-- [`document\map\cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L60836)
+- [`document\map\cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L60840)
 
   Освободите всю динамическую memory, связанную с этим внешним набором плиток.
 
-  **Форма вызова:**
+  **Форма вызова [`cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L60840):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_free_external_tileset(tileset := input_tileset)
+  document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,14 +38,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.ru.md#method-capi_e09e1a54bf4a5f1f).
 
-- [`document\map\cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L60820)
+- [`document\map\cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L60824)
 
   Освободите всю динамическую memory, связанную с этой картой.
 
-  **Форма вызова:**
+  **Форма вызова [`cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L60824):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_free_map(map := input_map)
+  document\map\cute_tiled\cute_tiled_free_map(input_map)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -54,14 +54,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.ru.md#method-capi_b46b2bb3d9a209b6).
 
-- [`document\map\cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L60810)
+- [`document\map\cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L60814)
 
   Помощник для обработки данных тайла в /ref `cute_tiled_layer_t` `data`. flag хранятся в array GID `data` для переворачивания изображения. Получает все три type flag.
 
-  **Форма вызова:**
+  **Форма вызова [`cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L60814):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_get_flags(tile_data_gid := input_tile_data_gid; flip_horizontal := input_flip_horizontal; flip_vertical := input_flip_vertical; flip_diagonal := input_flip_diagonal)
+  document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_horizontal input_flip_vertical input_flip_diagonal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -70,14 +70,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.ru.md#method-capi_0a9c35c8175b407f).
 
-- [`document\map\cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L60764)
+- [`document\map\cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L60768)
 
   Загрузите внешний набор тайлов с диска, помещенный в выделенную heap memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
 
-  **Форма вызова:**
+  **Форма вызова [`cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L60768):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_external_tileset(path := input_path; mem_ctx := input_mem_ctx)
+  document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -86,14 +86,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.ru.md#method-capi_bacd8d415d2c5c6e).
 
-- [`document\map\cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L60793)
+- [`document\map\cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L60797)
 
   Загрузите внешний набор тайлов из memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
 
-  **Форма вызова:**
+  **Форма вызова [`cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L60797):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(memory := input_memory; size_in_bytes := input_size_in_bytes; mem_ctx := input_mem_ctx)
+  document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -102,14 +102,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.ru.md#method-capi_f7d52b32b7b8e664).
 
-- [`document\map\cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L60751)
+- [`document\map\cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L60755)
 
   Загрузите карту с диска, помещенную в выделенную heap memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
 
-  **Форма вызова:**
+  **Форма вызова [`cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L60755):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_map_from_file(path := input_path; mem_ctx := input_mem_ctx)
+  document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -118,14 +118,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.ru.md#method-capi_30a34d217c53af01).
 
-- [`document\map\cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L60779)
+- [`document\map\cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L60783)
 
   Загрузите карту из memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
 
-  **Форма вызова:**
+  **Форма вызова [`cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L60783):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_load_map_from_memory(memory := input_memory; size_in_bytes := input_size_in_bytes; mem_ctx := input_mem_ctx)
+  document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_in_bytes input_mem_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -134,14 +134,14 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.ru.md#method-capi_597aeaa91faaf2d4).
 
-- [`document\map\cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L60826)
+- [`document\map\cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L60830)
 
   Меняет порядок слоев на обратный, поэтому они отображаются в порядке, обратном тому, который отображается в редакторе плиток.
 
-  **Форма вызова:**
+  **Форма вызова [`cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L60830):**
 
   ```lm2
-  document\map\cute_tiled\cute_tiled_reverse_layers(map := input_map)
+  document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -150,7 +150,7 @@ Tiled-карта содержит слои, объекты и наборы та�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.ru.md#method-capi_62d9235ce830da8d).
 
-- [`document\map\cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L60737)
+- [`document\map\cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L60741)
 
   Помощник для обработки данных фрагмента в /ref `cute_tiled_layer_t` `data`. Снимает все flag переворачивания изображения в старшем bit /p `tile_data_gid`.
 
@@ -161,6 +161,14 @@ Tiled-карта содержит слои, объекты и наборы та�
   ```
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 7. Пример не запускался (NOT_RUN).
+
+  **Форма вызова [`cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L60741):**
+
+  ```lm2
+  document\map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [cute_tiled.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L314) · [cute_tiled.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L318)
 
@@ -177,7 +185,7 @@ Examples:
         int: tile_data_gid 1073741831
         return: int
         run:
-            return: document\map\cute_tiled_unset_flags(tile_data_gid := tile_data_gid)
+            return: document\map\cute_tiled_unset_flags(tile_data_gid)
 ```
 
 С этими начальными значениями вызов в CODE:
@@ -196,5 +204,5 @@ C99Help_bundles_extra_cute_tiled\Examples\usage\run()
 
 | Аргументы | Результат |
 | --- | --- |
-| `tile_data_gid := 1073741831` | `7` |
-| `tile_data_gid := 7` | `7` |
+| `1073741831` | `7` |
+| `7` | `7` |

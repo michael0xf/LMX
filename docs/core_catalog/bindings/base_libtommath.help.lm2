@@ -43,7 +43,7 @@ C99Help_base_libtommath:
             int: size 2048
             return: int
             run:
-                return: number\bigint\prime_rabin_miller_trials(size := size)
+                return: number\bigint\prime_rabin_miller_trials(size)
     ---
     Tests:
         []char: file "base_libtommath.help.lm2"
@@ -56,7 +56,7 @@ C99Help_base_libtommath:
             return: int
             check:
                 int: input00_00 2048
-                int: actual00 C99Help_base_libtommath\Examples\usage\run(size := input00_00)
+                int: actual00 C99Help_base_libtommath\Examples\usage\run(input00_00)
                 if: actual00 != (6)
                     return: 0
                 return: 1

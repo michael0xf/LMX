@@ -4,18 +4,20 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_af48fd6d7626511a"></a>
 ## `bw_transform`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] Входная string. |
-| `U` | `sauchar_t *` | [0..n-1] Выходная string. (может быть Т) |
-| `SA` | `saidx_t *` | [0..n-1] array суффиксов. (может быть NULL) |
-| `n` | `saidx_t` | Длина заданной string. |
-| `idx` | `saidx_t *` | Выходной первичный index. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] Входная string. |
+| `U` | `@c.sauchar_t` | [0..n-1] Выходная string. (может быть Т) |
+| `SA` | `@c.saidx_t` | [0..n-1] array суффиксов. (может быть NULL) |
+| `n` | `c.saidx_t` | Длина заданной string. |
+| `idx` | `@c.saidx_t` | Выходной первичный index. |
 
 ```c
 DIVSUFSORT_API saint_t bw_transform ( const sauchar_t * T , sauchar_t * U , saidx_t * SA , saidx_t n , saidx_t * idx )
@@ -27,10 +29,10 @@ DIVSUFSORT_API saint_t bw_transform ( const sauchar_t * T , sauchar_t * U , said
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`bw_transform`](../text.lm2#L8146):**
 
 ```lm2
-text\search\libdivsufsort\bw_transform(T := input_T; U := input_U; SA := input_SA; n := input_n; idx := input_idx)
+text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -43,13 +45,13 @@ text\search\libdivsufsort\bw_transform(T := input_T; U := input_U; SA := input_S
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] Входная string. |
-| `U` | `sauchar_t *` | [0..n-1] Выходная string. (может быть Т) |
-| `SA` | `saidx64_t *` | [0..n-1] array суффиксов. (может быть NULL) |
-| `n` | `saidx64_t` | Длина заданной string. |
-| `idx` | `saidx64_t *` | Выходной первичный index. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] Входная string. |
+| `U` | `@c.sauchar_t` | [0..n-1] Выходная string. (может быть Т) |
+| `SA` | `@c.saidx64_t` | [0..n-1] array суффиксов. (может быть NULL) |
+| `n` | `c.saidx64_t` | Длина заданной string. |
+| `idx` | `@c.saidx64_t` | Выходной первичный index. |
 
 ```c
 DIVSUFSORT_API saint_t bw_transform64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * SA , saidx64_t n , saidx64_t * idx )
@@ -59,10 +61,10 @@ DIVSUFSORT_API saint_t bw_transform64 ( const sauchar_t * T , sauchar_t * U , sa
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`bw_transform64`](../text.lm2#L8166):**
 
 ```lm2
-text\search\libdivsufsort\bw_transform64(T := input_T; U := input_U; SA := input_SA; n := input_n; idx := input_idx)
+text\search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,12 +77,12 @@ text\search\libdivsufsort\bw_transform64(T := input_T; U := input_U; SA := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] Входная string. |
-| `U` | `sauchar_t *` | [0..n-1] Выходная string. (может быть Т) |
-| `A` | `saidx_t *` | [0..n-1] Временный array. (может быть NULL) |
-| `n` | `saidx_t` | Длина заданной string. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] Входная string. |
+| `U` | `@c.sauchar_t` | [0..n-1] Выходная string. (может быть Т) |
+| `A` | `@c.saidx_t` | [0..n-1] Временный array. (может быть NULL) |
+| `n` | `c.saidx_t` | Длина заданной string. |
 
 ```c
 DIVSUFSORT_API saidx_t divbwt ( const sauchar_t * T , sauchar_t * U , saidx_t * A , saidx_t n )
@@ -90,10 +92,10 @@ DIVSUFSORT_API saidx_t divbwt ( const sauchar_t * T , sauchar_t * U , saidx_t * 
 
 **Результат:** Основной index, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`divbwt`](../text.lm2#L8048):**
 
 ```lm2
-text\search\libdivsufsort\divbwt(T := input_T; U := input_U; A := input_A; n := input_n)
+text\search\libdivsufsort\divbwt(input_T input_U input_A input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -106,12 +108,12 @@ text\search\libdivsufsort\divbwt(T := input_T; U := input_U; A := input_A; n := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] Входная string. |
-| `U` | `sauchar_t *` | [0..n-1] Выходная string. (может быть Т) |
-| `A` | `saidx64_t *` | [0..n-1] Временный array. (может быть NULL) |
-| `n` | `saidx64_t` | Длина заданной string. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] Входная string. |
+| `U` | `@c.sauchar_t` | [0..n-1] Выходная string. (может быть Т) |
+| `A` | `@c.saidx64_t` | [0..n-1] Временный array. (может быть NULL) |
+| `n` | `c.saidx64_t` | Длина заданной string. |
 
 ```c
 DIVSUFSORT_API saidx64_t divbwt64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * A , saidx64_t n )
@@ -121,10 +123,10 @@ DIVSUFSORT_API saidx64_t divbwt64 ( const sauchar_t * T , sauchar_t * U , saidx6
 
 **Результат:** Основной index, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`divbwt64`](../text.lm2#L7928):**
 
 ```lm2
-text\search\libdivsufsort\divbwt64(T := input_T; U := input_U; A := input_A; n := input_n)
+text\search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,11 +139,11 @@ text\search\libdivsufsort\divbwt64(T := input_T; U := input_U; A := input_A; n :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] Входная string. |
-| `SA` | `saidx_t *` | [0..n-1] Выходной array суффиксов. |
-| `n` | `saidx_t` | Длина заданной string. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] Входная string. |
+| `SA` | `@c.saidx_t` | [0..n-1] Выходной array суффиксов. |
+| `n` | `c.saidx_t` | Длина заданной string. |
 
 ```c
 DIVSUFSORT_API saint_t divsufsort ( const sauchar_t * T , saidx_t * SA , saidx_t n )
@@ -153,10 +155,10 @@ DIVSUFSORT_API saint_t divsufsort ( const sauchar_t * T , saidx_t * SA , saidx_t
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`divsufsort`](../text.lm2#L8030):**
 
 ```lm2
-text\search\libdivsufsort\divsufsort(T := input_T; SA := input_SA; n := input_n)
+text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -169,11 +171,11 @@ text\search\libdivsufsort\divsufsort(T := input_T; SA := input_SA; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] Входная string. |
-| `SA` | `saidx64_t *` | [0..n-1] Выходной array суффиксов. |
-| `n` | `saidx64_t` | Длина заданной string. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] Входная string. |
+| `SA` | `@c.saidx64_t` | [0..n-1] Выходной array суффиксов. |
+| `n` | `c.saidx64_t` | Длина заданной string. |
 
 ```c
 DIVSUFSORT_API saint_t divsufsort64 ( const sauchar_t * T , saidx64_t * SA , saidx64_t n )
@@ -183,10 +185,10 @@ DIVSUFSORT_API saint_t divsufsort64 ( const sauchar_t * T , saidx64_t * SA , sai
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`divsufsort64`](../text.lm2#L8106):**
 
 ```lm2
-text\search\libdivsufsort\divsufsort64(T := input_T; SA := input_SA; n := input_n)
+text\search\libdivsufsort\divsufsort64(input_T input_SA input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -209,7 +211,7 @@ DIVSUFSORT_API const char * divsufsort64_version ( void )
 
 **Результат:** string номера версии.
 
-**Форма вызова:**
+**Форма вызова [`divsufsort64_version`](../text.lm2#L8177):**
 
 ```lm2
 text\search\libdivsufsort\divsufsort64_version()
@@ -235,7 +237,7 @@ DIVSUFSORT_API const char * divsufsort_version ( void )
 
 **Результат:** string номера версии.
 
-**Форма вызова:**
+**Форма вызова [`divsufsort_version`](../text.lm2#L8184):**
 
 ```lm2
 text\search\libdivsufsort\divsufsort_version()
@@ -251,13 +253,13 @@ text\search\libdivsufsort\divsufsort_version()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] Входная string. |
-| `U` | `sauchar_t *` | [0..n-1] Выходная string. (может быть Т) |
-| `A` | `saidx_t *` | [0..n-1] Временный array. (может быть NULL) |
-| `n` | `saidx_t` | Длина заданной string. |
-| `idx` | `saidx_t` | Первичный index. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] Входная string. |
+| `U` | `@c.sauchar_t` | [0..n-1] Выходная string. (может быть Т) |
+| `A` | `@c.saidx_t` | [0..n-1] Временный array. (может быть NULL) |
+| `n` | `c.saidx_t` | Длина заданной string. |
+| `idx` | `c.saidx_t` | Первичный index. |
 
 ```c
 DIVSUFSORT_API saint_t inverse_bw_transform ( const sauchar_t * T , sauchar_t * U , saidx_t * A , saidx_t n , saidx_t idx )
@@ -269,10 +271,10 @@ Inverse BW — преобразует заданную string BWTed.
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`inverse_bw_transform`](../text.lm2#L7910):**
 
 ```lm2
-text\search\libdivsufsort\inverse_bw_transform(T := input_T; U := input_U; A := input_A; n := input_n; idx := input_idx)
+text\search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -285,13 +287,13 @@ text\search\libdivsufsort\inverse_bw_transform(T := input_T; U := input_U; A := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] Входная string. |
-| `U` | `sauchar_t *` | [0..n-1] Выходная string. (может быть Т) |
-| `A` | `saidx64_t *` | [0..n-1] Временный array. (может быть NULL) |
-| `n` | `saidx64_t` | Длина заданной string. |
-| `idx` | `saidx64_t` | Первичный index. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] Входная string. |
+| `U` | `@c.sauchar_t` | [0..n-1] Выходная string. (может быть Т) |
+| `A` | `@c.saidx64_t` | [0..n-1] Временный array. (может быть NULL) |
+| `n` | `c.saidx64_t` | Длина заданной string. |
+| `idx` | `c.saidx64_t` | Первичный index. |
 
 ```c
 DIVSUFSORT_API saint_t inverse_bw_transform64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * A , saidx64_t n , saidx64_t idx )
@@ -301,10 +303,10 @@ Inverse BW — преобразует заданную string BWTed.
 
 **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`inverse_bw_transform64`](../text.lm2#L8126):**
 
 ```lm2
-text\search\libdivsufsort\inverse_bw_transform64(T := input_T; U := input_U; A := input_A; n := input_n; idx := input_idx)
+text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -317,15 +319,15 @@ text\search\libdivsufsort\inverse_bw_transform64(T := input_T; U := input_U; A :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..Tsize-1] Входная string. |
-| `Tsize` | `saidx_t` | Длина заданной string. |
-| `P` | `const sauchar_t *` | [0..Psize-1] string входного шаблона. |
-| `Psize` | `saidx_t` | Длина данной string шаблона. |
-| `SA` | `const saidx_t *` | [0..SAsize-1] array входных суффиксов. |
-| `SAsize` | `saidx_t` | Длина данного array суффиксов. |
-| `left` | `saidx_t *` | Параметр исходного C-объявления. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..Tsize-1] Входная string. |
+| `Tsize` | `c.saidx_t` | Длина заданной string. |
+| `P` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..Psize-1] string входного шаблона. |
+| `Psize` | `c.saidx_t` | Длина данной string шаблона. |
+| `SA` | `c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d` | [0..SAsize-1] array входных суффиксов. |
+| `SAsize` | `c.saidx_t` | Длина данного array суффиксов. |
+| `left` | `@c.saidx_t` | — |
 
 ```c
 DIVSUFSORT_API saidx_t sa_search ( const sauchar_t * T , saidx_t Tsize , const sauchar_t * P , saidx_t Psize , const saidx_t * SA , saidx_t SAsize , saidx_t * left )
@@ -335,10 +337,10 @@ DIVSUFSORT_API saidx_t sa_search ( const sauchar_t * T , saidx_t Tsize , const s
 
 **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-**Форма вызова:**
+**Форма вызова [`sa_search`](../text.lm2#L8014):**
 
 ```lm2
-text\search\libdivsufsort\sa_search(T := input_T; Tsize := input_Tsize; P := input_P; Psize := input_Psize; SA := input_SA; SAsize := input_SAsize; left := input_left)
+text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -351,15 +353,15 @@ text\search\libdivsufsort\sa_search(T := input_T; Tsize := input_Tsize; P := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..Tsize-1] Входная string. |
-| `Tsize` | `saidx64_t` | Длина заданной string. |
-| `P` | `const sauchar_t *` | [0..Psize-1] string входного шаблона. |
-| `Psize` | `saidx64_t` | Длина данной string шаблона. |
-| `SA` | `const saidx64_t *` | [0..SAsize-1] array входных суффиксов. |
-| `SAsize` | `saidx64_t` | Длина данного array суффиксов. |
-| `left` | `saidx64_t *` | Параметр исходного C-объявления. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..Tsize-1] Входная string. |
+| `Tsize` | `c.saidx64_t` | Длина заданной string. |
+| `P` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..Psize-1] string входного шаблона. |
+| `Psize` | `c.saidx64_t` | Длина данной string шаблона. |
+| `SA` | `c.lmx_text_hash_extra_libdivsufsort_readonly_saidx64_t_43688129e6` | [0..SAsize-1] array входных суффиксов. |
+| `SAsize` | `c.saidx64_t` | Длина данного array суффиксов. |
+| `left` | `@c.saidx64_t` | — |
 
 ```c
 DIVSUFSORT_API saidx64_t sa_search64 ( const sauchar_t * T , saidx64_t Tsize , const sauchar_t * P , saidx64_t Psize , const saidx64_t * SA , saidx64_t SAsize , saidx64_t * left )
@@ -369,10 +371,10 @@ DIVSUFSORT_API saidx64_t sa_search64 ( const sauchar_t * T , saidx64_t Tsize , c
 
 **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-**Форма вызова:**
+**Форма вызова [`sa_search64`](../text.lm2#L8090):**
 
 ```lm2
-text\search\libdivsufsort\sa_search64(T := input_T; Tsize := input_Tsize; P := input_P; Psize := input_Psize; SA := input_SA; SAsize := input_SAsize; left := input_left)
+text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -385,14 +387,14 @@ text\search\libdivsufsort\sa_search64(T := input_T; Tsize := input_Tsize; P := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..Tsize-1] Входная string. |
-| `Tsize` | `saidx_t` | Длина заданной string. |
-| `SA` | `const saidx_t *` | [0..SAsize-1] array входных суффиксов. |
-| `SAsize` | `saidx_t` | Длина данного array суффиксов. |
-| `c` | `saint_t` | Входной символ. |
-| `left` | `saidx_t *` | Параметр исходного C-объявления. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..Tsize-1] Входная string. |
+| `Tsize` | `c.saidx_t` | Длина заданной string. |
+| `SA` | `c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d` | [0..SAsize-1] array входных суффиксов. |
+| `SAsize` | `c.saidx_t` | Длина данного array суффиксов. |
+| `c` | `c.saint_t` | Входной символ. |
+| `left` | `@c.saidx_t` | — |
 
 ```c
 DIVSUFSORT_API saidx_t sa_simplesearch ( const sauchar_t * T , saidx_t Tsize , const saidx_t * SA , saidx_t SAsize , saint_t c , saidx_t * left )
@@ -402,10 +404,10 @@ DIVSUFSORT_API saidx_t sa_simplesearch ( const sauchar_t * T , saidx_t Tsize , c
 
 **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-**Форма вызова:**
+**Форма вызова [`sa_simplesearch`](../text.lm2#L7972):**
 
 ```lm2
-text\search\libdivsufsort\sa_simplesearch(T := input_T; Tsize := input_Tsize; SA := input_SA; SAsize := input_SAsize; c := input_c; left := input_left)
+text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -418,14 +420,14 @@ text\search\libdivsufsort\sa_simplesearch(T := input_T; Tsize := input_Tsize; SA
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..Tsize-1] Входная string. |
-| `Tsize` | `saidx64_t` | Длина заданной string. |
-| `SA` | `const saidx64_t *` | [0..SAsize-1] array входных суффиксов. |
-| `SAsize` | `saidx64_t` | Длина данного array суффиксов. |
-| `c` | `saint_t` | Входной символ. |
-| `left` | `saidx64_t *` | Параметр исходного C-объявления. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..Tsize-1] Входная string. |
+| `Tsize` | `c.saidx64_t` | Длина заданной string. |
+| `SA` | `c.lmx_text_hash_extra_libdivsufsort_readonly_saidx64_t_43688129e6` | [0..SAsize-1] array входных суффиксов. |
+| `SAsize` | `c.saidx64_t` | Длина данного array суффиксов. |
+| `c` | `c.saint_t` | Входной символ. |
+| `left` | `@c.saidx64_t` | — |
 
 ```c
 DIVSUFSORT_API saidx64_t sa_simplesearch64 ( const sauchar_t * T , saidx64_t Tsize , const saidx64_t * SA , saidx64_t SAsize , saint_t c , saidx64_t * left )
@@ -435,10 +437,10 @@ DIVSUFSORT_API saidx64_t sa_simplesearch64 ( const sauchar_t * T , saidx64_t Tsi
 
 **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-**Форма вызова:**
+**Форма вызова [`sa_simplesearch64`](../text.lm2#L7950):**
 
 ```lm2
-text\search\libdivsufsort\sa_simplesearch64(T := input_T; Tsize := input_Tsize; SA := input_SA; SAsize := input_SAsize; c := input_c; left := input_left)
+text\search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -451,12 +453,12 @@ text\search\libdivsufsort\sa_simplesearch64(T := input_T; Tsize := input_Tsize; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] Входная string. |
-| `SA` | `const saidx_t *` | [0..n-1] array входных суффиксов. |
-| `n` | `saidx_t` | Длина заданной string. |
-| `verbose` | `saint_t` | Подробный режим. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] Входная string. |
+| `SA` | `c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d` | [0..n-1] array входных суффиксов. |
+| `n` | `c.saidx_t` | Длина заданной string. |
+| `verbose` | `c.saint_t` | Подробный режим. |
 
 ```c
 DIVSUFSORT_API saint_t sufcheck ( const sauchar_t * T , const saidx_t * SA , saidx_t n , saint_t verbose )
@@ -468,10 +470,10 @@ DIVSUFSORT_API saint_t sufcheck ( const sauchar_t * T , const saidx_t * SA , sai
 
 **Результат:** 0, если ошибок не произошло.
 
-**Форма вызова:**
+**Форма вызова [`sufcheck`](../text.lm2#L7990):**
 
 ```lm2
-text\search\libdivsufsort\sufcheck(T := input_T; SA := input_SA; n := input_n; verbose := input_verbose)
+text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -484,12 +486,12 @@ text\search\libdivsufsort\sufcheck(T := input_T; SA := input_SA; n := input_n; v
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `T` | `const sauchar_t *` | [0..n-1] Входная string. |
-| `SA` | `const saidx64_t *` | [0..n-1] array входных суффиксов. |
-| `n` | `saidx64_t` | Длина заданной string. |
-| `verbose` | `saint_t` | Подробный режим. |
+| `T` | `c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a` | [0..n-1] Входная string. |
+| `SA` | `c.lmx_text_hash_extra_libdivsufsort_readonly_saidx64_t_43688129e6` | [0..n-1] array входных суффиксов. |
+| `n` | `c.saidx64_t` | Длина заданной string. |
+| `verbose` | `c.saint_t` | Подробный режим. |
 
 ```c
 DIVSUFSORT_API saint_t sufcheck64 ( const sauchar_t * T , const saidx64_t * SA , saidx64_t n , saint_t verbose )
@@ -499,10 +501,10 @@ DIVSUFSORT_API saint_t sufcheck64 ( const sauchar_t * T , const saidx64_t * SA ,
 
 **Результат:** 0, если ошибок не произошло.
 
-**Форма вызова:**
+**Форма вызова [`sufcheck64`](../text.lm2#L8066):**
 
 ```lm2
-text\search\libdivsufsort\sufcheck64(T := input_T; SA := input_SA; n := input_n; verbose := input_verbose)
+text\search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -34,10 +34,10 @@ Encode bit sequences and detect or correct errors.
 
   useful functions
 
-  **Call shape:**
+  **Call shape [`count_bit_errors`](../../docs/core_catalog/bindings/audio.lm2#L30692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\count_bit_errors(_s1 := input__s1; _s2 := input__s2)
+  audio\dsp\liquid_dsp\count_bit_errors(input__s1 input__s2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -50,10 +50,10 @@ Encode bit sequences and detect or correct errors.
 
   counts the number of different bits between two arrays of symbols
 
-  **Call shape:**
+  **Call shape [`count_bit_errors_array`](../../docs/core_catalog/bindings/audio.lm2#L18341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\count_bit_errors_array(_msg0 := input__msg0; _msg1 := input__msg1; _n := input__n)
+  audio\dsp\liquid_dsp\count_bit_errors_array(input__msg0 input__msg1 input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,10 +66,10 @@ Encode bit sequences and detect or correct errors.
 
   converts a gray-encoded symbol to binary-coded decimal (BCD)
 
-  **Call shape:**
+  **Call shape [`gray_decode`](../../docs/core_catalog/bindings/audio.lm2#L30823):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gray_decode(symbol_in := input_symbol_in)
+  audio\dsp\liquid_dsp\gray_decode(input_symbol_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -82,10 +82,10 @@ Encode bit sequences and detect or correct errors.
 
   converts binary-coded decimal (BCD) to gray, ensuring successive values differ by exactly one bit
 
-  **Call shape:**
+  **Call shape [`gray_encode`](../../docs/core_catalog/bindings/audio.lm2#L30829):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gray_encode(symbol_in := input_symbol_in)
+  audio\dsp\liquid_dsp\gray_encode(input_symbol_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,10 +98,10 @@ Encode bit sequences and detect or correct errors.
 
   Count leading zeros in an integer
 
-  **Call shape:**
+  **Call shape [`liquid_count_leading_zeros`](../../docs/core_catalog/bindings/audio.lm2#L30737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_leading_zeros(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_leading_zeros(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -114,10 +114,10 @@ Encode bit sequences and detect or correct errors.
 
   Count the number of ones in an integer (native length)
 
-  **Call shape:**
+  **Call shape [`liquid_count_ones`](../../docs/core_catalog/bindings/audio.lm2#L30743):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_ones(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -130,10 +130,10 @@ Encode bit sequences and detect or correct errors.
 
   Count number of ones in an integer (native length), modulo 2
 
-  **Call shape:**
+  **Call shape [`liquid_count_ones_mod2`](../../docs/core_catalog/bindings/audio.lm2#L30749):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_mod2(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_ones_mod2(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -146,10 +146,10 @@ Encode bit sequences and detect or correct errors.
 
   Count the number of ones in a 16-bit integer, modulo 2
 
-  **Call shape:**
+  **Call shape [`liquid_count_ones_mod2_uint16`](../../docs/core_catalog/bindings/audio.lm2#L11227):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint16(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint16(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,10 +162,10 @@ Encode bit sequences and detect or correct errors.
 
   Count the number of ones in a 32-bit integer, modulo 2
 
-  **Call shape:**
+  **Call shape [`liquid_count_ones_mod2_uint32`](../../docs/core_catalog/bindings/audio.lm2#L11256):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint32(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint32(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -178,10 +178,10 @@ Encode bit sequences and detect or correct errors.
 
   Count the number of ones in a 16-bit integer
 
-  **Call shape:**
+  **Call shape [`liquid_count_ones_uint16`](../../docs/core_catalog/bindings/audio.lm2#L11233):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_uint16(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_ones_uint16(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -194,10 +194,10 @@ Encode bit sequences and detect or correct errors.
 
   Count the number of ones in a 32-bit integer
 
-  **Call shape:**
+  **Call shape [`liquid_count_ones_uint32`](../../docs/core_catalog/bindings/audio.lm2#L11262):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_count_ones_uint32(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_count_ones_uint32(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -210,10 +210,10 @@ Encode bit sequences and detect or correct errors.
 
   Hamming window
 
-  **Call shape:**
+  **Call shape [`liquid_hamming`](../../docs/core_catalog/bindings/audio.lm2#L30052):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_hamming(_i := input__i; _wlen := input__wlen)
+  audio\dsp\liquid_dsp\liquid_hamming(input__i input__wlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -226,10 +226,10 @@ Encode bit sequences and detect or correct errors.
 
   circular shift array to the left _b bits
 
-  **Call shape:**
+  **Call shape [`liquid_lbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18592):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lbcircshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_lbcircshift(input__src input__n input__b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -242,10 +242,10 @@ Encode bit sequences and detect or correct errors.
 
   shift array to the left _b bits, filling in zeros
 
-  **Call shape:**
+  **Call shape [`liquid_lbshift`](../../docs/core_catalog/bindings/audio.lm2#L18600):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lbshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_lbshift(input__src input__n input__b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -258,10 +258,10 @@ Encode bit sequences and detect or correct errors.
 
   circular shift array to the left _b bytes
 
-  **Call shape:**
+  **Call shape [`liquid_lcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18608):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lcircshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_lcircshift(input__src input__n input__b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,10 +274,10 @@ Encode bit sequences and detect or correct errors.
 
   shift array to the left _b bytes, filling in zeros
 
-  **Call shape:**
+  **Call shape [`liquid_lshift`](../../docs/core_catalog/bindings/audio.lm2#L18616):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_lshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_lshift(input__src input__n input__b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -290,10 +290,10 @@ Encode bit sequences and detect or correct errors.
 
   Most-significant bit index
 
-  **Call shape:**
+  **Call shape [`liquid_msb_index`](../../docs/core_catalog/bindings/audio.lm2#L30755):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_msb_index(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_msb_index(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -306,10 +306,10 @@ Encode bit sequences and detect or correct errors.
 
   pack binary array with symbol(s)
 
-  **Call shape:**
+  **Call shape [`liquid_pack_array`](../../docs/core_catalog/bindings/audio.lm2#L18552):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_pack_array(_src := input__src; _n := input__n; _k := input__k; _b := input__b; _sym_in := input__sym_in)
+  audio\dsp\liquid_dsp\liquid_pack_array(input__src input__n input__k input__b input__sym_in)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -322,10 +322,10 @@ Encode bit sequences and detect or correct errors.
 
   pack one-bit symbols into bytes (8-bit symbols)
 
-  **Call shape:**
+  **Call shape [`liquid_pack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L18416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_pack_bytes(_sym_in := input__sym_in; _sym_in_len := input__sym_in_len; _sym_out := input__sym_out; _sym_out_len := input__sym_out_len; _num_written := input__num_written)
+  audio\dsp\liquid_dsp\liquid_pack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -338,10 +338,10 @@ Encode bit sequences and detect or correct errors.
 
   pack soft bits into symbol
 
-  **Call shape:**
+  **Call shape [`liquid_pack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L18441):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_pack_soft_bits(_soft_bits := input__soft_bits; _bps := input__bps; _sym_out := input__sym_out)
+  audio\dsp\liquid_dsp\liquid_pack_soft_bits(input__soft_bits input__bps input__sym_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,10 +354,10 @@ Encode bit sequences and detect or correct errors.
 
   circular shift array to the right _b bits
 
-  **Call shape:**
+  **Call shape [`liquid_rbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18624):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rbcircshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_rbcircshift(input__src input__n input__b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -370,10 +370,10 @@ Encode bit sequences and detect or correct errors.
 
   shift array to the right _b bits, filling in zeros
 
-  **Call shape:**
+  **Call shape [`liquid_rbshift`](../../docs/core_catalog/bindings/audio.lm2#L18632):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rbshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_rbshift(input__src input__n input__b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -386,10 +386,10 @@ Encode bit sequences and detect or correct errors.
 
   circular shift array to the right _b bytes
 
-  **Call shape:**
+  **Call shape [`liquid_rcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18640):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rcircshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_rcircshift(input__src input__n input__b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -402,10 +402,10 @@ Encode bit sequences and detect or correct errors.
 
   repack bytes with arbitrary symbol sizes
 
-  **Call shape:**
+  **Call shape [`liquid_repack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L18533):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_repack_bytes(_sym_in := input__sym_in; _sym_in_bps := input__sym_in_bps; _sym_in_len := input__sym_in_len; _sym_out := input__sym_out; _sym_out_bps := input__sym_out_bps; _sym_out_len := input__sym_out_len; _num_written := input__num_written)
+  audio\dsp\liquid_dsp\liquid_repack_bytes(input__sym_in input__sym_in_bps input__sym_in_len input__sym_out input__sym_out_bps input__sym_out_len input__num_written)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -418,10 +418,10 @@ Encode bit sequences and detect or correct errors.
 
   reverse byte, word, etc.
 
-  **Call shape:**
+  **Call shape [`liquid_reverse_byte`](../../docs/core_catalog/bindings/audio.lm2#L8007):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_byte(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_reverse_byte(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -434,10 +434,10 @@ Encode bit sequences and detect or correct errors.
 
   reverse integer with 16 bits of data
 
-  **Call shape:**
+  **Call shape [`liquid_reverse_uint16`](../../docs/core_catalog/bindings/audio.lm2#L30767):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_uint16(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_reverse_uint16(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,10 +450,10 @@ Encode bit sequences and detect or correct errors.
 
   reverse integer with 24 bits of data
 
-  **Call shape:**
+  **Call shape [`liquid_reverse_uint24`](../../docs/core_catalog/bindings/audio.lm2#L30773):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_uint24(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_reverse_uint24(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -466,10 +466,10 @@ Encode bit sequences and detect or correct errors.
 
   reverse integer with 32 bits of data
 
-  **Call shape:**
+  **Call shape [`liquid_reverse_uint32`](../../docs/core_catalog/bindings/audio.lm2#L30779):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_reverse_uint32(_x := input__x)
+  audio\dsp\liquid_dsp\liquid_reverse_uint32(input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -482,10 +482,10 @@ Encode bit sequences and detect or correct errors.
 
   shift array to the right _b bytes, filling in zeros
 
-  **Call shape:**
+  **Call shape [`liquid_rshift`](../../docs/core_catalog/bindings/audio.lm2#L18648):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rshift(_src := input__src; _n := input__n; _b := input__b)
+  audio\dsp\liquid_dsp\liquid_rshift(input__src input__n input__b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -498,10 +498,10 @@ Encode bit sequences and detect or correct errors.
 
   print bitstring to char array
 
-  **Call shape:**
+  **Call shape [`liquid_sprintf_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L25361):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_sprintf_bitstring(_str := input__str; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\liquid_sprintf_bitstring(input__str input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -514,10 +514,10 @@ Encode bit sequences and detect or correct errors.
 
   unpack symbols from binary array
 
-  **Call shape:**
+  **Call shape [`liquid_unpack_array`](../../docs/core_catalog/bindings/audio.lm2#L18491):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unpack_array(_src := input__src; _n := input__n; _k := input__k; _b := input__b; _sym_out := input__sym_out)
+  audio\dsp\liquid_dsp\liquid_unpack_array(input__src input__n input__k input__b input__sym_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -530,10 +530,10 @@ Encode bit sequences and detect or correct errors.
 
   unpack 8-bit symbols (full bytes) into one-bit symbols
 
-  **Call shape:**
+  **Call shape [`liquid_unpack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L18426):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unpack_bytes(_sym_in := input__sym_in; _sym_in_len := input__sym_in_len; _sym_out := input__sym_out; _sym_out_len := input__sym_out_len; _num_written := input__num_written)
+  audio\dsp\liquid_dsp\liquid_unpack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -546,10 +546,10 @@ Encode bit sequences and detect or correct errors.
 
   unpack soft bits into symbol
 
-  **Call shape:**
+  **Call shape [`liquid_unpack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L28549):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_unpack_soft_bits(_sym_in := input__sym_in; _bps := input__bps; _soft_bits := input__soft_bits)
+  audio\dsp\liquid_dsp\liquid_unpack_soft_bits(input__sym_in input__bps input__soft_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -571,10 +571,10 @@ Encode bit sequences and detect or correct errors.
 
   generate error-detection key and append to end of message
 
-  **Call shape:**
+  **Call shape [`crc_append_key`](../../docs/core_catalog/bindings/audio.lm2#L13175):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_append_key(_scheme := input__scheme; _msg := input__msg; _n := input__n)
+  audio\dsp\liquid_dsp\crc_append_key(input__scheme input__msg input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -587,10 +587,10 @@ Encode bit sequences and detect or correct errors.
 
   check message with key appended to end of array
 
-  **Call shape:**
+  **Call shape [`crc_check_key`](../../docs/core_catalog/bindings/audio.lm2#L13183):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_check_key(_scheme := input__scheme; _msg := input__msg; _n := input__n)
+  audio\dsp\liquid_dsp\crc_check_key(input__scheme input__msg input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -603,10 +603,10 @@ Encode bit sequences and detect or correct errors.
 
   generate error-detection key
 
-  **Call shape:**
+  **Call shape [`crc_generate_key`](../../docs/core_catalog/bindings/audio.lm2#L13197):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_generate_key(_scheme := input__scheme; _msg := input__msg; _n := input__n)
+  audio\dsp\liquid_dsp\crc_generate_key(input__scheme input__msg input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -619,10 +619,10 @@ Encode bit sequences and detect or correct errors.
 
   get length of CRC (bytes)
 
-  **Call shape:**
+  **Call shape [`crc_get_length`](../../docs/core_catalog/bindings/audio.lm2#L4909):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_get_length(_scheme := input__scheme)
+  audio\dsp\liquid_dsp\crc_get_length(input__scheme)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -635,10 +635,10 @@ Encode bit sequences and detect or correct errors.
 
   get size of key (bytes)
 
-  **Call shape:**
+  **Call shape [`crc_sizeof_key`](../../docs/core_catalog/bindings/audio.lm2#L4915):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_sizeof_key(_scheme := input__scheme)
+  audio\dsp\liquid_dsp\crc_sizeof_key(input__scheme)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -651,10 +651,10 @@ Encode bit sequences and detect or correct errors.
 
   validate message using error-detection key
 
-  **Call shape:**
+  **Call shape [`crc_validate_message`](../../docs/core_catalog/bindings/audio.lm2#L13214):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crc_validate_message(_scheme := input__scheme; _msg := input__msg; _n := input__n; _key := input__key)
+  audio\dsp\liquid_dsp\crc_validate_message(input__scheme input__msg input__n input__key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -677,10 +677,10 @@ Encode bit sequences and detect or correct errors.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`fec_copy`](../../docs/core_catalog/bindings/audio.lm2#L5632):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_copy(_q := input__q)
+  audio\dsp\liquid_dsp\fec_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -693,10 +693,10 @@ Encode bit sequences and detect or correct errors.
 
   Create a fec object of a particular scheme
 
-  **Call shape:**
+  **Call shape [`fec_create`](../../docs/core_catalog/bindings/audio.lm2#L14465):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_create(_scheme := input__scheme; _opts := input__opts)
+  audio\dsp\liquid_dsp\fec_create(input__scheme input__opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -709,10 +709,10 @@ Encode bit sequences and detect or correct errors.
 
   Decode a block of data using a fec scheme
 
-  **Call shape:**
+  **Call shape [`fec_decode`](../../docs/core_catalog/bindings/audio.lm2#L14511):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_decode(_q := input__q; _dec_msg_len := input__dec_msg_len; _msg_enc := input__msg_enc; _msg_dec := input__msg_dec)
+  audio\dsp\liquid_dsp\fec_decode(input__q input__dec_msg_len input__msg_enc input__msg_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -725,10 +725,10 @@ Encode bit sequences and detect or correct errors.
 
   Decode a block of data using a fec scheme (soft decision)
 
-  **Call shape:**
+  **Call shape [`fec_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L14520):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_decode_soft(_q := input__q; _dec_msg_len := input__dec_msg_len; _msg_enc := input__msg_enc; _msg_dec := input__msg_dec)
+  audio\dsp\liquid_dsp\fec_decode_soft(input__q input__dec_msg_len input__msg_enc input__msg_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -741,10 +741,10 @@ Encode bit sequences and detect or correct errors.
 
   Destroy fec object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`fec_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5642):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fec_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -757,10 +757,10 @@ Encode bit sequences and detect or correct errors.
 
   Encode a block of data using a fec scheme
 
-  **Call shape:**
+  **Call shape [`fec_encode`](../../docs/core_catalog/bindings/audio.lm2#L14495):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_encode(_q := input__q; _dec_msg_len := input__dec_msg_len; _msg_dec := input__msg_dec; _msg_enc := input__msg_enc)
+  audio\dsp\liquid_dsp\fec_encode(input__q input__dec_msg_len input__msg_dec input__msg_enc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -773,10 +773,10 @@ Encode bit sequences and detect or correct errors.
 
   Return the encoded message length using a particular error- correction scheme (object-independent method)
 
-  **Call shape:**
+  **Call shape [`fec_get_enc_msg_length`](../../docs/core_catalog/bindings/audio.lm2#L14478):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_get_enc_msg_length(_scheme := input__scheme; _msg_len := input__msg_len)
+  audio\dsp\liquid_dsp\fec_get_enc_msg_length(input__scheme input__msg_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -789,10 +789,10 @@ Encode bit sequences and detect or correct errors.
 
   Get the theoretical rate of a particular forward error- correction scheme (object-independent method)
 
-  **Call shape:**
+  **Call shape [`fec_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L5659):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_get_rate(_scheme := input__scheme)
+  audio\dsp\liquid_dsp\fec_get_rate(input__scheme)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -805,10 +805,10 @@ Encode bit sequences and detect or correct errors.
 
   Print fec object internals to stdout
 
-  **Call shape:**
+  **Call shape [`fec_print`](../../docs/core_catalog/bindings/audio.lm2#L5648):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_print(_q := input__q)
+  audio\dsp\liquid_dsp\fec_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -821,10 +821,10 @@ Encode bit sequences and detect or correct errors.
 
   Recreate fec object with new scheme, handling internal memory allocation and re-allocation appropriately
 
-  **Call shape:**
+  **Call shape [`fec_recreate`](../../docs/core_catalog/bindings/audio.lm2#L14452):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fec_recreate(_q := input__q; _scheme := input__scheme; _opts := input__opts)
+  audio\dsp\liquid_dsp\fec_recreate(input__q input__scheme input__opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -835,15 +835,15 @@ Encode bit sequences and detect or correct errors.
 
 - [`audio\dsp\hamming`](../../docs/core_catalog/bindings/audio.lm2#L30018)
 
-  **Call shape:**
+  **Call shape [`hamming`](../../docs/core_catalog/bindings/audio.lm2#L30018):**
 
   ```lm2
-  audio\dsp\liquid_dsp\hamming(_i := input__i; _wlen := input__wlen)
+  audio\dsp\liquid_dsp\hamming(input__i input__wlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [liquid.h:7977](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7977)
+  Source: [liquid.h:7977](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7977) · [windows.c:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liquid_dsp/src/math/src/windows.c#L377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3add4e1d7047eb2c).
 
@@ -860,10 +860,10 @@ Encode bit sequences and detect or correct errors.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`interleaver_copy`](../../docs/core_catalog/bindings/audio.lm2#L7721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_copy(_q := input__q)
+  audio\dsp\liquid_dsp\interleaver_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -876,10 +876,10 @@ Encode bit sequences and detect or correct errors.
 
   Create interleaver for a specified number of input bytes
 
-  **Call shape:**
+  **Call shape [`interleaver_create`](../../docs/core_catalog/bindings/audio.lm2#L30403):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_create(_n := input__n)
+  audio\dsp\liquid_dsp\interleaver_create(input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -892,10 +892,10 @@ Encode bit sequences and detect or correct errors.
 
   Execute reverse interleaver (decoder)
 
-  **Call shape:**
+  **Call shape [`interleaver_decode`](../../docs/core_catalog/bindings/audio.lm2#L17898):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_decode(_q := input__q; _msg_enc := input__msg_enc; _msg_dec := input__msg_dec)
+  audio\dsp\liquid_dsp\interleaver_decode(input__q input__msg_enc input__msg_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -908,10 +908,10 @@ Encode bit sequences and detect or correct errors.
 
   Execute reverse interleaver (decoder) on soft bits
 
-  **Call shape:**
+  **Call shape [`interleaver_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17906):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_decode_soft(_q := input__q; _msg_enc := input__msg_enc; _msg_dec := input__msg_dec)
+  audio\dsp\liquid_dsp\interleaver_decode_soft(input__q input__msg_enc input__msg_dec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -924,10 +924,10 @@ Encode bit sequences and detect or correct errors.
 
   Destroy interleaver object
 
-  **Call shape:**
+  **Call shape [`interleaver_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7731):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\interleaver_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,10 +940,10 @@ Encode bit sequences and detect or correct errors.
 
   Execute forward interleaver (encoder)
 
-  **Call shape:**
+  **Call shape [`interleaver_encode`](../../docs/core_catalog/bindings/audio.lm2#L17876):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_encode(_q := input__q; _msg_dec := input__msg_dec; _msg_enc := input__msg_enc)
+  audio\dsp\liquid_dsp\interleaver_encode(input__q input__msg_dec input__msg_enc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -956,10 +956,10 @@ Encode bit sequences and detect or correct errors.
 
   Execute forward interleaver (encoder) on soft bits
 
-  **Call shape:**
+  **Call shape [`interleaver_encode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17884):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_encode_soft(_q := input__q; _msg_dec := input__msg_dec; _msg_enc := input__msg_enc)
+  audio\dsp\liquid_dsp\interleaver_encode_soft(input__q input__msg_dec input__msg_enc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -972,10 +972,10 @@ Encode bit sequences and detect or correct errors.
 
   Print interleaver object internals
 
-  **Call shape:**
+  **Call shape [`interleaver_print`](../../docs/core_catalog/bindings/audio.lm2#L7737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_print(_q := input__q)
+  audio\dsp\liquid_dsp\interleaver_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -988,10 +988,10 @@ Encode bit sequences and detect or correct errors.
 
   Set depth (number of internal iterations)
 
-  **Call shape:**
+  **Call shape [`interleaver_set_depth`](../../docs/core_catalog/bindings/audio.lm2#L17919):**
 
   ```lm2
-  audio\dsp\liquid_dsp\interleaver_set_depth(_q := input__q; _depth := input__depth)
+  audio\dsp\liquid_dsp\interleaver_set_depth(input__q input__depth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1009,10 +1009,10 @@ Encode bit sequences and detect or correct errors.
 
   Data scrambler : whiten data sequence
 
-  **Call shape:**
+  **Call shape [`scramble_data`](../../docs/core_catalog/bindings/audio.lm2#L18365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\scramble_data(_x := input__x; _len := input__len)
+  audio\dsp\liquid_dsp\scramble_data(input__x input__len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1023,10 +1023,10 @@ Encode bit sequences and detect or correct errors.
 
 - [`audio\dsp\unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L18371)
 
-  **Call shape:**
+  **Call shape [`unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L18371):**
 
   ```lm2
-  audio\dsp\liquid_dsp\unscramble_data(_x := input__x; _len := input__len)
+  audio\dsp\liquid_dsp\unscramble_data(input__x input__len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1039,10 +1039,10 @@ Encode bit sequences and detect or correct errors.
 
   unscramble soft bits _n : original message length (bytes)
 
-  **Call shape:**
+  **Call shape [`unscramble_data_soft`](../../docs/core_catalog/bindings/audio.lm2#L18378):**
 
   ```lm2
-  audio\dsp\liquid_dsp\unscramble_data_soft(_x := input__x; _len := input__len)
+  audio\dsp\liquid_dsp\unscramble_data_soft(input__x input__len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

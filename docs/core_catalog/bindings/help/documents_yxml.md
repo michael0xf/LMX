@@ -4,14 +4,16 @@ Pinned source version: `66507906673b`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_23a6863cfadd7c26"></a>
 ## `yxml_eof`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `yxml_t *` | Parameter of the source C declaration. |
+| `arg1` | `@c.yxml_t` | — |
 
 ```c
 yxml_ret_t yxml_eof ( yxml_t * )
@@ -21,10 +23,10 @@ May be called after the last character has been given to yxml_parse(). Returns Y
 
 **Native result:** `yxml_ret_t`.
 
-**Call shape:**
+**Call shape [`yxml_eof`](../document.lm2#L62396):**
 
 ```lm2
-document\markup\yxml\yxml_eof(arg1 := input_arg1)
+document\markup\yxml\yxml_eof(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,11 +39,11 @@ Source: [yxml.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `yxml_t *` | Parameter of the source C declaration. |
-| `arg2` | `void *` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `@c.yxml_t` | — |
+| `arg2` | `@` | — |
+| `arg3` | `size_t` | — |
 
 ```c
 void yxml_init ( yxml_t * , void * , size_t )
@@ -49,10 +51,10 @@ void yxml_init ( yxml_t * , void * , size_t )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`yxml_init`](../document.lm2#L62382):**
 
 ```lm2
-document\markup\yxml\yxml_init(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,10 +69,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `yxml_t *` | Parameter of the source C declaration. |
-| `arg2` | `int` | Parameter of the source C declaration. |
+| `arg1` | `@c.yxml_t` | — |
+| `arg2` | `int` | — |
 
 ```c
 yxml_ret_t yxml_parse ( yxml_t * , int )
@@ -78,10 +80,10 @@ yxml_ret_t yxml_parse ( yxml_t * , int )
 
 **Native result:** `yxml_ret_t`.
 
-**Call shape:**
+**Call shape [`yxml_parse`](../document.lm2#L62369):**
 
 ```lm2
-document\markup\yxml\yxml_parse(arg1 := input_arg1; arg2 := input_arg2)
+document\markup\yxml\yxml_parse(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -96,10 +98,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `yxml_t *` | Parameter of the source C declaration. |
-| `s` | `const char *` | Parameter of the source C declaration. |
+| `x` | `@c.yxml_t` | — |
+| `s` | `c.lmx_documents_yxml_readonly_char_ab82662916` | — |
 
 ```c
 static inline size_t yxml_symlen ( yxml_t * x , const char * s )
@@ -109,10 +111,10 @@ Returns the length of the element name (x->elem), attribute name (x->attr), or P
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`yxml_symlen`](../document.lm2#L62357):**
 
 ```lm2
-document\markup\yxml\yxml_symlen(x := input_x; s := input_s)
+document\markup\yxml\yxml_symlen(input_x input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

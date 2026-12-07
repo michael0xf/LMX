@@ -287,7 +287,7 @@ Outer:
 
 ### 007_code_local_isolation: Локал CODE и явная передача
 
-Непомеченный локал CODE не захватывается вызываемым методом. Явная передача значения и ссылки на объект остаётся обычной. Изменяемый объект создаётся через merge(@Object; ()), поэтому запись не изменяет модель Object.
+Непомеченный локал CODE не захватывается вызываемым методом. Явная передача значения и ссылки на объект остаётся обычной. Изменяемый объект создаётся через merge(@Object, ()), поэтому запись не изменяет модель Object.
 
 Наблюдение `Positive\run()`: ожидается [9, 9, 7]. Локал local=9 скопирован в собственный формал value; явно переданный объект изменён через state\value. Это не захват места local.
 
@@ -315,7 +315,7 @@ Positive:
     run:
         int: local 9
         int: received ReadArgument\read(local)
-        @: object (merge(@Object; ()))
+        @: object (merge(@Object, ()))
         WriteObject\write(object)
         return: (local received object\value)
 
@@ -384,7 +384,7 @@ local
 
 Позиционные и именованные actuals обрабатываются при каждом вызове. Готовое пропущенное место сохраняется, а явный actual заменяет общее место после обычного приёма.
 
-Наблюдение `SharedArguments\positional()`: ожидается 2323. inspect(2;3) получает и сохраняет общий x=2,y=3; оба чтения в вызываемом и после возврата дают 23.
+Наблюдение `SharedArguments\positional()`: ожидается 2323. inspect(2 3) получает и сохраняет общий x=2,y=3; оба чтения в вызываемом и после возврата дают 23.
 
 Наблюдение `SharedArguments\named()`: ожидается 9494. inspect(y:=4) сохраняет готовое общее x=9 и принимает y=4; оба чтения дают 94.
 
@@ -400,7 +400,7 @@ SharedArguments:
     positional:
         x := 9
         y := 8
-        int: observed inspect(2; 3)
+        int: observed inspect(2 3)
         return: observed * 100 + x * 10 + y
     named:
         x := 9
@@ -410,7 +410,7 @@ SharedArguments:
     refused:
         x := 9
         y := 8
-        return: inspect("not an int"; 3)
+        return: inspect("not an int" 3)
 ```
 
 ### 012_code_local_and_raw_record: Явный путь к исходной записи CODE

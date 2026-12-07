@@ -30,10 +30,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_copy`](../../docs/core_catalog/bindings/db.lm2#L10011)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_copy`](../../docs/core_catalog/bindings/db.lm2#L10011):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_copy(collection := input_collection)
+  db\document\mongo_c_driver\mongoc_collection_copy(input_collection)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -44,10 +44,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_create_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6975)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_create_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6975):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_create_indexes_with_opts(collection := input_collection; models := input_models; n_models := input_n_models; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_create_indexes_with_opts(input_collection input_models input_n_models input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -77,16 +77,24 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_collection_destroy`](../../docs/core_catalog/bindings/db.lm2#L10031):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_collection_destroy(input_collection)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-collection.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L48) · [example-client.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L70)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c0cd4e4a96e2dd26).
 
 - [`db\document\mongoc_collection_drop`](../../docs/core_catalog/bindings/db.lm2#L7512)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_drop`](../../docs/core_catalog/bindings/db.lm2#L7512):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_drop(collection := input_collection; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_drop(input_collection input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,10 +105,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_drop_index`](../../docs/core_catalog/bindings/db.lm2#L7222)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_drop_index`](../../docs/core_catalog/bindings/db.lm2#L7222):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_drop_index(collection := input_collection; index_name := input_index_name; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_drop_index(input_collection input_index_name input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -111,10 +119,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_drop_index_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7238)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_drop_index_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7238):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_drop_index_with_opts(collection := input_collection; index_name := input_index_name; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_drop_index_with_opts(input_collection input_index_name input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,10 +133,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7208)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7208):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_drop_with_opts(collection := input_collection; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_drop_with_opts(input_collection input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -139,10 +147,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_find_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7110)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_find_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7110):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_find_indexes_with_opts(collection := input_collection; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_collection_find_indexes_with_opts(input_collection input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,10 +170,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_get_name`](../../docs/core_catalog/bindings/db.lm2#L10023):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_get_name(collection := input_collection)
+  db\document\mongo_c_driver\mongoc_collection_get_name(input_collection)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -185,10 +193,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L2047):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_get_read_concern(collection := input_collection)
+  db\document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,10 +216,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L2059):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_get_read_prefs(collection := input_collection)
+  db\document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -231,10 +239,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L2071):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_get_write_concern(collection := input_collection)
+  db\document\mongo_c_driver\mongoc_collection_get_write_concern(input_collection)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -251,10 +259,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Side effects:
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_rename`](../../docs/core_catalog/bindings/db.lm2#L7150):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_rename(collection := input_collection; new_db := input_new_db; new_name := input_new_name; drop_target_before_rename := input_drop_target_before_rename; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -265,10 +273,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_rename_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7170)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_rename_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7170):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_rename_with_opts(collection := input_collection; new_db := input_new_db; new_name := input_new_name; drop_target_before_rename := input_drop_target_before_rename; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_rename_with_opts(input_collection input_new_db input_new_name input_drop_target_before_rename input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,10 +287,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_database_aggregate`](../../docs/core_catalog/bindings/db.lm2#L7700)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_aggregate`](../../docs/core_catalog/bindings/db.lm2#L7700):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_aggregate(db := input_db; pipeline := input_pipeline; opts := input_opts; read_prefs := input_read_prefs)
+  db\document\mongo_c_driver\mongoc_database_aggregate(input_db input_pipeline input_opts input_read_prefs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,10 +301,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_database_create_collection`](../../docs/core_catalog/bindings/db.lm2#L7783)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_create_collection`](../../docs/core_catalog/bindings/db.lm2#L7783):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_create_collection(database := input_database; name := input_name; options := input_options; error := input_error)
+  db\document\mongo_c_driver\mongoc_database_create_collection(input_database input_name input_options input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -307,10 +315,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_database_find_collections_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7862)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_find_collections_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7862):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_find_collections_with_opts(database := input_database; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_database_find_collections_with_opts(input_database input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -321,10 +329,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_database_get_collection`](../../docs/core_catalog/bindings/db.lm2#L7874)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_get_collection`](../../docs/core_catalog/bindings/db.lm2#L7874):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_collection(database := input_database; name := input_name)
+  db\document\mongo_c_driver\mongoc_database_get_collection(input_database input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -335,10 +343,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_database_get_collection_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7850)
 
-  **Call shape:**
+  **Call shape [`mongoc_database_get_collection_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7850):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_get_collection_names_with_opts(database := input_database; opts := input_opts; error := input_error)
+  db\document\mongo_c_driver\mongoc_database_get_collection_names_with_opts(input_database input_opts input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -353,10 +361,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   **Result:** %true if @name exists, otherwise %false. @error may be set.
 
-  **Call shape:**
+  **Call shape [`mongoc_database_has_collection`](../../docs/core_catalog/bindings/db.lm2#L7637):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_database_has_collection(database := input_database; name := input_name; error := input_error)
+  db\document\mongo_c_driver\mongoc_database_has_collection(input_database input_name input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -376,10 +384,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_aggregate`](../../docs/core_catalog/bindings/db.lm2#L7462)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_aggregate`](../../docs/core_catalog/bindings/db.lm2#L7462):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_aggregate(collection := input_collection; flags := input_flags; pipeline := input_pipeline; opts := input_opts; read_prefs := input_read_prefs)
+  db\document\mongo_c_driver\mongoc_collection_aggregate(input_collection input_flags input_pipeline input_opts input_read_prefs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -390,10 +398,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_count_documents`](../../docs/core_catalog/bindings/db.lm2#L7026)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_count_documents`](../../docs/core_catalog/bindings/db.lm2#L7026):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_count_documents(coll := input_coll; filter := input_filter; opts := input_opts; read_prefs := input_read_prefs; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_count_documents(input_coll input_filter input_opts input_read_prefs input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -437,16 +445,24 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_collection_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7130):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_collection_find_with_opts(input_collection input_filter input_opts input_read_prefs)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-collection.c:300](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L300) · [mongoc-collection.h:123](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bdd1c714b8d57024).
 
 - [`db\document\mongoc_collection_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7330)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7330):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_read_command_with_opts(collection := input_collection; command := input_command; read_prefs := input_read_prefs; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_read_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -457,10 +473,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_watch`](../../docs/core_catalog/bindings/db.lm2#L3592)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_watch`](../../docs/core_catalog/bindings/db.lm2#L3592):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_watch(coll := input_coll; pipeline := input_pipeline; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_collection_watch(input_coll input_pipeline input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,10 +496,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7061)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7061):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_command_simple(collection := input_collection; command := input_command; read_prefs := input_read_prefs; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_command_simple(input_collection input_command input_read_prefs input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -494,10 +510,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7320)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7320):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_command_with_opts(collection := input_collection; command := input_command; read_prefs := input_read_prefs; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -508,10 +524,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_delete_many`](../../docs/core_catalog/bindings/db.lm2#L7396)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_delete_many`](../../docs/core_catalog/bindings/db.lm2#L7396):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_delete_many(collection := input_collection; selector := input_selector; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_delete_many(input_collection input_selector input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -522,10 +538,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_delete_one`](../../docs/core_catalog/bindings/db.lm2#L7405)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_delete_one`](../../docs/core_catalog/bindings/db.lm2#L7405):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_delete_one(collection := input_collection; selector := input_selector; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_delete_one(input_collection input_selector input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -536,10 +552,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_estimated_document_count`](../../docs/core_catalog/bindings/db.lm2#L7044)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_estimated_document_count`](../../docs/core_catalog/bindings/db.lm2#L7044):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_estimated_document_count(coll := input_coll; opts := input_opts; read_prefs := input_read_prefs; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_estimated_document_count(input_coll input_opts input_read_prefs input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -550,10 +566,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_insert`](../../docs/core_catalog/bindings/db.lm2#L7444)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_insert`](../../docs/core_catalog/bindings/db.lm2#L7444):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_insert(collection := input_collection; flags := input_flags; document := input_document; write_concern := input_write_concern; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_insert(input_collection input_flags input_document input_write_concern input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -574,10 +590,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_insert_many`](../../docs/core_catalog/bindings/db.lm2#L7194):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_insert_many(collection := input_collection; documents := input_documents; n_documents := input_n_documents; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_documents input_n_documents input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,16 +634,24 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_collection_insert_one`](../../docs/core_catalog/bindings/db.lm2#L7379):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_collection_insert_one(input_collection input_document input_opts input_reply input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-collection.c:1159](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1159) · [mongoc-collection.h:136](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_53b6480514cd2f3c).
 
 - [`db\document\mongoc_collection_keys_to_index_string`](../../docs/core_catalog/bindings/db.lm2#L908)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_keys_to_index_string`](../../docs/core_catalog/bindings/db.lm2#L908):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_keys_to_index_string(keys := input_keys)
+  db\document\mongo_c_driver\mongoc_collection_keys_to_index_string(input_keys)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -638,24 +662,24 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7340)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7340):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_read_write_command_with_opts(collection := input_collection; command := input_command; read_prefs := input_read_prefs; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_read_write_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L66)
+  Source: [mongoc-collection.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L66) · [mongoc-collection.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection.c#L396)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b6b12792ce7f2cf6).
 
 - [`db\document\mongoc_collection_remove`](../../docs/core_catalog/bindings/db.lm2#L7480)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_remove`](../../docs/core_catalog/bindings/db.lm2#L7480):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_remove(collection := input_collection; flags := input_flags; selector := input_selector; write_concern := input_write_concern; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_remove(input_collection input_flags input_selector input_write_concern input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -666,10 +690,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_replace_one`](../../docs/core_catalog/bindings/db.lm2#L7271)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_replace_one`](../../docs/core_catalog/bindings/db.lm2#L7271):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_replace_one(collection := input_collection; selector := input_selector; replacement := input_replacement; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_replace_one(input_collection input_selector input_replacement input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -689,10 +713,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7074):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_set_read_concern(collection := input_collection; read_concern := input_read_concern)
+  db\document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection input_read_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -712,10 +736,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L7251):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_set_read_prefs(collection := input_collection; read_prefs := input_read_prefs)
+  db\document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection input_read_prefs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -735,10 +759,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7087):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_set_write_concern(collection := input_collection; write_concern := input_write_concern)
+  db\document\mongo_c_driver\mongoc_collection_set_write_concern(input_collection input_write_concern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -749,10 +773,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_update`](../../docs/core_catalog/bindings/db.lm2#L7500)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_update`](../../docs/core_catalog/bindings/db.lm2#L7500):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_update(collection := input_collection; flags := input_flags; selector := input_selector; update := input_update; write_concern := input_write_concern; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_update(input_collection input_flags input_selector input_update input_write_concern input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -763,10 +787,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_update_many`](../../docs/core_catalog/bindings/db.lm2#L7290)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_update_many`](../../docs/core_catalog/bindings/db.lm2#L7290):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_update_many(collection := input_collection; selector := input_selector; update := input_update; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_update_many(input_collection input_selector input_update input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -777,10 +801,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_update_one`](../../docs/core_catalog/bindings/db.lm2#L7300)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_update_one`](../../docs/core_catalog/bindings/db.lm2#L7300):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_update_one(collection := input_collection; selector := input_selector; update := input_update; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_update_one(input_collection input_selector input_update input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -791,10 +815,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_collection_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7358)
 
-  **Call shape:**
+  **Call shape [`mongoc_collection_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7358):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_collection_write_command_with_opts(collection := input_collection; command := input_command; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_collection_write_command_with_opts(input_collection input_command input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -817,10 +841,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   `mcd_nsinfo_append` adds `ns`. It is the callers responsibility to ensure duplicates are not inserted. Namespaces are assigned indexes in order of insertion, starting at 0. Returns the resulting non-negative index on success. Returns -1 on error.
 
-  **Call shape:**
+  **Call shape [`mcd_nsinfo_append`](../../docs/core_catalog/bindings/db.lm2#L4254):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_append(self := input_self; ns := input_ns; error := input_error)
+  db\document\mongo_c_driver\mcd_nsinfo_append(input_self input_ns input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -833,10 +857,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   `mcd_nsinfo_as_document_sequence` returns a document sequence. Useful for constructing an OP_MSG Section with payloadType=1.
 
-  **Call shape:**
+  **Call shape [`mcd_nsinfo_as_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L1011):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_as_document_sequence(self := input_self)
+  db\document\mongo_c_driver\mcd_nsinfo_as_document_sequence(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -847,10 +871,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mcd_nsinfo_destroy`](../../docs/core_catalog/bindings/db.lm2#L9672)
 
-  **Call shape:**
+  **Call shape [`mcd_nsinfo_destroy`](../../docs/core_catalog/bindings/db.lm2#L9672):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_destroy(self := input_self)
+  db\document\mongo_c_driver\mcd_nsinfo_destroy(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -863,10 +887,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   `mcd_nsinfo_find` returns the non-negative index if found. Returns -1 if not found.
 
-  **Call shape:**
+  **Call shape [`mcd_nsinfo_find`](../../docs/core_catalog/bindings/db.lm2#L3336):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_find(self := input_self; ns := input_ns)
+  db\document\mongo_c_driver\mcd_nsinfo_find(input_self input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -879,10 +903,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   `mcd_nsinfo_get_bson_size` returns the size of the BSON document { "ns": "<ns>" } Useful for checking whether a namespace can be added without exceeding a size limit.
 
-  **Call shape:**
+  **Call shape [`mcd_nsinfo_get_bson_size`](../../docs/core_catalog/bindings/db.lm2#L981):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_nsinfo_get_bson_size(ns := input_ns)
+  db\document\mongo_c_driver\mcd_nsinfo_get_bson_size(input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -893,7 +917,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mcd_nsinfo_new`](../../docs/core_catalog/bindings/db.lm2#L9307)
 
-  **Call shape:**
+  **Call shape [`mcd_nsinfo_new`](../../docs/core_catalog/bindings/db.lm2#L9307):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_nsinfo_new()
@@ -909,10 +933,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Get the OP_DELETE fullCollectionName field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_delete_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1144):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,10 +949,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Set the OP_DELETE fullCollectionName field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_delete_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4504):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(rpc := input_rpc; full_collection_name := input_full_collection_name)
+  db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -941,10 +965,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Get the OP_GET_MORE fullCollectionName field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_get_more_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1150):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -957,10 +981,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Set the OP_GET_MORE fullCollectionName field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_get_more_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4511):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(rpc := input_rpc; full_collection_name := input_full_collection_name)
+  db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,10 +997,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Get the OP_INSERT fullCollectionName field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_insert_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1156):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -989,10 +1013,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Set the OP_INSERT fullCollectionName field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_insert_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4518):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(rpc := input_rpc; full_collection_name := input_full_collection_name)
+  db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1005,10 +1029,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Get the OP_QUERY flags field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_query_get_flags`](../../docs/core_catalog/bindings/db.lm2#L1082):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_flags(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1021,10 +1045,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Get the OP_QUERY fullCollectionName field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_query_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1162):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1037,10 +1061,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Get the OP_QUERY numberToReturn field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_query_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L1088):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1053,10 +1077,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Get the OP_QUERY numberToSkip field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_query_get_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L1094):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1069,10 +1093,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Get the OP_QUERY query field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_query_get_query`](../../docs/core_catalog/bindings/db.lm2#L1216):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_query(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1085,10 +1109,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Get the OP_QUERY returnFieldsSelector field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_query_get_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L1222):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1101,10 +1125,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Set the OP_QUERY flags field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_query_set_flags`](../../docs/core_catalog/bindings/db.lm2#L4281):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(rpc := input_rpc; flags := input_flags)
+  db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1117,10 +1141,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Set the OP_QUERY fullCollectionName field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_query_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4525):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(rpc := input_rpc; full_collection_name := input_full_collection_name)
+  db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1133,10 +1157,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Set the OP_QUERY numberToReturn field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_query_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L4331):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(rpc := input_rpc; number_to_return := input_number_to_return)
+  db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input_number_to_return)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1149,10 +1173,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Set the OP_QUERY numberToSkip field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_query_set_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L4343):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(rpc := input_rpc; number_to_skip := input_number_to_skip)
+  db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_number_to_skip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1165,10 +1189,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Set the OP_QUERY query field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_query_set_query`](../../docs/core_catalog/bindings/db.lm2#L4582):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_query(rpc := input_rpc; query := input_query)
+  db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1181,10 +1205,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Set the OP_QUERY returnFieldsSelector field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_query_set_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L4594):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(rpc := input_rpc; return_fields_selector := input_return_fields_selector)
+  db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc input_return_fields_selector)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1197,10 +1221,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Get the OP_UPDATE fullCollectionName field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_update_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1168):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(rpc := input_rpc)
+  db\document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1213,10 +1237,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Set the OP_UPDATE fullCollectionName field.
 
-  **Call shape:**
+  **Call shape [`mcd_rpc_op_update_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4532):**
 
   ```lm2
-  db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(rpc := input_rpc; full_collection_name := input_full_collection_name)
+  db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1257,16 +1281,24 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_client_get_collection`](../../docs/core_catalog/bindings/db.lm2#L6842):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_client_get_collection(input_client input_db input_collection)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-client.c:1404](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1404) · [mongoc-client.h:193](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L193)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b475af40113d07e6).
 
 - [`db\document\mongoc_index_model_destroy`](../../docs/core_catalog/bindings/db.lm2#L10237)
 
-  **Call shape:**
+  **Call shape [`mongoc_index_model_destroy`](../../docs/core_catalog/bindings/db.lm2#L10237):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_index_model_destroy(model := input_model)
+  db\document\mongo_c_driver\mongoc_index_model_destroy(input_model)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1277,10 +1309,10 @@ Obtain a collection from a client or database. Queries select documents, update 
 
 - [`db\document\mongoc_index_model_new`](../../docs/core_catalog/bindings/db.lm2#L899)
 
-  **Call shape:**
+  **Call shape [`mongoc_index_model_new`](../../docs/core_catalog/bindings/db.lm2#L899):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_index_model_new(keys := input_keys; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_index_model_new(input_keys input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

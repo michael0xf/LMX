@@ -4,14 +4,16 @@ Pinned source version: `v1.11.1`. License: BSD-2-Clause.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_90399fc52058e896"></a>
 ## `LZ4F_cctx_size`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `const LZ4F_cctx *` | Parameter of the source C declaration. |
+| `cctx` | `c.lmx_systems_lz4_readonly_LZ4F_cctx_fc696979a0` | — |
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_cctx_size ( const LZ4F_cctx * cctx )
@@ -21,10 +23,10 @@ Context size inspection : v1.11.0+ These functions return the total memory footp
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`LZ4F_cctx_size`](../archive.lm2#L880):**
 
 ```lm2
-archive\lz4\LZ4F_cctx_size(cctx := input_cctx)
+archive\lz4\LZ4F_cctx_size(input_cctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,12 +39,12 @@ Source: [lz4frame.h:902](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Parameter of the source C declaration. |
-| `dstBuffer` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `prefsPtr` | `const LZ4F_preferences_t *` | Parameter of the source C declaration. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_preferences_t * prefsPtr )
@@ -53,10 +55,10 @@ will write the frame header into dstBuffer. Success is guaranteed when dstCapaci
 **Result:** : number of bytes written into dstBuffer for the header
 or an error code (which can be tested using LZ4F_isError())
 
-**Call shape:**
+**Call shape [`LZ4F_compressBegin`](../archive.lm2#L1526):**
 
 ```lm2
-archive\lz4\LZ4F_compressBegin(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; prefsPtr := input_prefsPtr)
+archive\lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity input_prefsPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,13 +71,13 @@ Source: [lz4frame.h:375](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Parameter of the source C declaration. |
-| `dstBuffer` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `cdict` | `const LZ4F_CDict *` | Parameter of the source C declaration. |
-| `prefsPtr` | `const LZ4F_preferences_t *` | Parameter of the source C declaration. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `cdict` | `c.lmx_systems_lz4_readonly_LZ4F_CDict_97cae1542b` | — |
+| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin_usingCDict ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_CDict * cdict , const LZ4F_preferences_t * prefsPtr )
@@ -86,10 +88,10 @@ stable since v1.10 Inits streaming dictionary compression, and writes the frame 
 **Result:** : number of bytes written into dstBuffer for the header,
 or an error code, which can be tested using LZ4F_isError().
 
-**Call shape:**
+**Call shape [`LZ4F_compressBegin_usingCDict`](../archive.lm2#L1466):**
 
 ```lm2
-archive\lz4\LZ4F_compressBegin_usingCDict(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cdict := input_cdict; prefsPtr := input_prefsPtr)
+archive\lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCapacity input_cdict input_prefsPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -102,14 +104,14 @@ Source: [lz4frame.h:731](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Parameter of the source C declaration. |
-| `dstBuffer` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `dictBuffer` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `prefsPtr` | `const LZ4F_preferences_t *` | Parameter of the source C declaration. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `dictBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictSize` | `size_t` | — |
+| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin_usingDict ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * dictBuffer , size_t dictSize , const LZ4F_preferences_t * prefsPtr )
@@ -126,10 +128,10 @@ The dictionary is digested at each frame start, for its compression level : fast
 but less thoroughly at fast levels (frames can be slightly larger than with a CDict, or smaller at level 2).
 To compress multiple frames, prefer a CDict.
 
-**Call shape:**
+**Call shape [`LZ4F_compressBegin_usingDict`](../archive.lm2#L1614):**
 
 ```lm2
-archive\lz4\LZ4F_compressBegin_usingDict(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; dictBuffer := input_dictBuffer; dictSize := input_dictSize; prefsPtr := input_prefsPtr)
+archive\lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCapacity input_dictBuffer input_dictSize input_prefsPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -142,10 +144,10 @@ Source: [lz4frame.h:656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `prefsPtr` | `const LZ4F_preferences_t *` | Parameter of the source C declaration. |
+| `srcSize` | `size_t` | — |
+| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBound ( size_t srcSize , const LZ4F_preferences_t * prefsPtr )
@@ -170,10 +172,10 @@ minimum capacity of dstBuffer for a given srcSize to handle worst case scenario.
 LZ4F_preferences_t structure is optional : if NULL, preferences will be set to cover worst case scenario.
 This function cannot fail.
 
-**Call shape:**
+**Call shape [`LZ4F_compressBound`](../archive.lm2#L2293):**
 
 ```lm2
-archive\lz4\LZ4F_compressBound(srcSize := input_srcSize; prefsPtr := input_prefsPtr)
+archive\lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,12 +188,12 @@ Source: [lz4frame.c:1123](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Parameter of the source C declaration. |
-| `dstBuffer` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `cOptPtr` | `const LZ4F_compressOptions_t *` | Parameter of the source C declaration. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressEnd ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_compressOptions_t * cOptPtr )
@@ -212,10 +214,10 @@ or an error code if it fails (which can be tested using LZ4F_isError())
 dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall), without modifying the frame.
 Once completed, or after an error, `cctx` is available again for another compression task.
 
-**Call shape:**
+**Call shape [`LZ4F_compressEnd`](../archive.lm2#L1488):**
 
 ```lm2
-archive\lz4\LZ4F_compressEnd(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cOptPtr := input_cOptPtr)
+archive\lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -228,13 +230,13 @@ Source: [lz4frame.c:2645](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dstBuffer` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `srcBuffer` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `preferencesPtr` | `const LZ4F_preferences_t *` | Parameter of the source C declaration. |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSize` | `size_t` | — |
+| `preferencesPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressFrame ( void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_preferences_t * preferencesPtr )
@@ -265,10 +267,10 @@ The LZ4F_preferences_t structure is optional : you can provide NULL as argument.
 **Result:** : number of bytes written into dstBuffer.
 or an error code if it fails (can be tested using LZ4F_isError())
 
-**Call shape:**
+**Call shape [`LZ4F_compressFrame`](../archive.lm2#L1443):**
 
 ```lm2
-archive\lz4\LZ4F_compressFrame(dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; srcBuffer := input_srcBuffer; srcSize := input_srcSize; preferencesPtr := input_preferencesPtr)
+archive\lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_preferencesPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -281,10 +283,10 @@ Source: [lz4frame.c:641](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `preferencesPtr` | `const LZ4F_preferences_t *` | Parameter of the source C declaration. |
+| `srcSize` | `size_t` | — |
+| `preferencesPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressFrameBound ( size_t srcSize , const LZ4F_preferences_t * preferencesPtr )
@@ -294,10 +296,10 @@ Returns the maximum possible compressed size with LZ4F_compressFrame() given src
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`LZ4F_compressFrameBound`](../archive.lm2#L2269):**
 
 ```lm2
-archive\lz4\LZ4F_compressFrameBound(srcSize := input_srcSize; preferencesPtr := input_preferencesPtr)
+archive\lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -310,15 +312,15 @@ Source: [lz4frame.h:288](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Parameter of the source C declaration. |
-| `dst` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `cdict` | `const LZ4F_CDict *` | Parameter of the source C declaration. |
-| `preferencesPtr` | `const LZ4F_preferences_t *` | Parameter of the source C declaration. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSize` | `size_t` | — |
+| `cdict` | `c.lmx_systems_lz4_readonly_LZ4F_CDict_97cae1542b` | — |
+| `preferencesPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressFrame_usingCDict ( LZ4F_cctx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const LZ4F_CDict * cdict , const LZ4F_preferences_t * preferencesPtr )
@@ -342,10 +344,10 @@ this entry point uses the dictionary for each block.
 : number of bytes written into dstBuffer,
 or an error code if it fails (can be tested using LZ4F_isError())
 
-**Call shape:**
+**Call shape [`LZ4F_compressFrame_usingCDict`](../archive.lm2#L1556):**
 
 ```lm2
-archive\lz4\LZ4F_compressFrame_usingCDict(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; cdict := input_cdict; preferencesPtr := input_preferencesPtr)
+archive\lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict input_preferencesPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,14 +360,14 @@ Source: [lz4frame.c:570](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Parameter of the source C declaration. |
-| `dstBuffer` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `srcBuffer` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `cOptPtr` | `const LZ4F_compressOptions_t *` | Parameter of the source C declaration. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSize` | `size_t` | — |
+| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )
@@ -392,10 +394,10 @@ or an error code if it fails (which can be tested using LZ4F_isError())
 or an error code if it fails (which can be tested using LZ4F_isError())
 After an error, the frame is invalidated, and must be restarted with LZ4F_compressBegin().
 
-**Call shape:**
+**Call shape [`LZ4F_compressUpdate`](../archive.lm2#L1584):**
 
 ```lm2
-archive\lz4\LZ4F_compressUpdate(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; srcBuffer := input_srcBuffer; srcSize := input_srcSize; cOptPtr := input_cOptPtr)
+archive\lz4\LZ4F_compressUpdate(input_cctx input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_cOptPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -416,7 +418,7 @@ LZ4FLIB_API int LZ4F_compressionLevel_max ( void )
 
 **Result:** maximum allowed compression level (currently: 12)
 
-**Call shape:**
+**Call shape [`LZ4F_compressionLevel_max`](../archive.lm2#L2312):**
 
 ```lm2
 archive\lz4\LZ4F_compressionLevel_max()
@@ -432,10 +434,10 @@ Source: [lz4frame.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dictBuffer` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `dictBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 LZ4FLIB_API LZ4F_CDict * LZ4F_createCDict ( const void * dictBuffer , size_t dictSize )
@@ -451,10 +453,10 @@ can be released after LZ4F_CDict creation, since its content is copied within CD
 
 **Result:** : digested dictionary for compression, or NULL if failed
 
-**Call shape:**
+**Call shape [`LZ4F_createCDict`](../archive.lm2#L1229):**
 
 ```lm2
-archive\lz4\LZ4F_createCDict(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -467,11 +469,11 @@ Source: [lz4frame.c:736](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `LZ4F_CustomMem` | Parameter of the source C declaration. |
-| `dictBuffer` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `customMem` | `c.LZ4F_CustomMem` | — |
+| `dictBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_CDict * LZ4F_createCDict_advanced ( LZ4F_CustomMem customMem , const void * dictBuffer , size_t dictSize )
@@ -481,10 +483,10 @@ LZ4FLIB_STATIC_API LZ4F_CDict * LZ4F_createCDict_advanced ( LZ4F_CustomMem custo
 
 **Native result:** `LZ4F_CDict *`.
 
-**Call shape:**
+**Call shape [`LZ4F_createCDict_advanced`](../archive.lm2#L987):**
 
 ```lm2
-archive\lz4\LZ4F_createCDict_advanced(customMem := input_customMem; dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+archive\lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -497,10 +499,10 @@ Source: [lz4frame.c:694](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctxPtr` | `LZ4F_cctx * *` | Parameter of the source C declaration. |
-| `version` | `unsigned` | Parameter of the source C declaration. |
+| `cctxPtr` | `@@c.LZ4F_cctx` | — |
+| `version` | `unsigned` | — |
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_createCompressionContext ( LZ4F_cctx * * cctxPtr , unsigned version )
@@ -518,10 +520,10 @@ Object can release its memory using LZ4F_freeCompressionContext();
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape:**
+**Call shape [`LZ4F_createCompressionContext`](../archive.lm2#L2169):**
 
 ```lm2
-archive\lz4\LZ4F_createCompressionContext(cctxPtr := input_cctxPtr; version := input_version)
+archive\lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -534,10 +536,10 @@ Source: [lz4frame.c:776](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `LZ4F_CustomMem` | Parameter of the source C declaration. |
-| `version` | `unsigned` | Parameter of the source C declaration. |
+| `customMem` | `c.LZ4F_CustomMem` | — |
+| `version` | `unsigned` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_cctx * LZ4F_createCompressionContext_advanced ( LZ4F_CustomMem customMem , unsigned version )
@@ -547,10 +549,10 @@ LZ4FLIB_STATIC_API LZ4F_cctx * LZ4F_createCompressionContext_advanced ( LZ4F_Cus
 
 **Native result:** `LZ4F_cctx *`.
 
-**Call shape:**
+**Call shape [`LZ4F_createCompressionContext_advanced`](../archive.lm2#L1000):**
 
 ```lm2
-archive\lz4\LZ4F_createCompressionContext_advanced(customMem := input_customMem; version := input_version)
+archive\lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -563,10 +565,10 @@ Source: [lz4frame.c:758](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctxPtr` | `LZ4F_dctx * *` | Parameter of the source C declaration. |
-| `version` | `unsigned` | Parameter of the source C declaration. |
+| `dctxPtr` | `@@c.LZ4F_dctx` | — |
+| `version` | `unsigned` | — |
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_createDecompressionContext ( LZ4F_dctx * * dctxPtr , unsigned version )
@@ -581,10 +583,10 @@ Object can later be released using LZ4F_freeDecompressionContext().
 
 **Result:** : if != 0, there was an error during context creation.
 
-**Call shape:**
+**Call shape [`LZ4F_createDecompressionContext`](../archive.lm2#L2185):**
 
 ```lm2
-archive\lz4\LZ4F_createDecompressionContext(dctxPtr := input_dctxPtr; version := input_version)
+archive\lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -597,10 +599,10 @@ Source: [lz4frame.c:2764](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `customMem` | `LZ4F_CustomMem` | Parameter of the source C declaration. |
-| `version` | `unsigned` | Parameter of the source C declaration. |
+| `customMem` | `c.LZ4F_CustomMem` | — |
+| `version` | `unsigned` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_dctx * LZ4F_createDecompressionContext_advanced ( LZ4F_CustomMem customMem , unsigned version )
@@ -608,10 +610,10 @@ LZ4FLIB_STATIC_API LZ4F_dctx * LZ4F_createDecompressionContext_advanced ( LZ4F_C
 
 **Native result:** `LZ4F_dctx *`.
 
-**Call shape:**
+**Call shape [`LZ4F_createDecompressionContext_advanced`](../archive.lm2#L1011):**
 
 ```lm2
-archive\lz4\LZ4F_createDecompressionContext_advanced(customMem := input_customMem; version := input_version)
+archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_version)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -626,9 +628,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `const LZ4F_dctx *` | Parameter of the source C declaration. |
+| `dctx` | `c.lmx_systems_lz4_readonly_LZ4F_dctx_f8cadd6325` | — |
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_dctx_size ( const LZ4F_dctx * dctx )
@@ -636,10 +638,10 @@ LZ4FLIB_STATIC_API size_t LZ4F_dctx_size ( const LZ4F_dctx * dctx )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`LZ4F_dctx_size`](../archive.lm2#L890):**
 
 ```lm2
-archive\lz4\LZ4F_dctx_size(dctx := input_dctx)
+archive\lz4\LZ4F_dctx_size(input_dctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -654,14 +656,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `LZ4F_dctx *` | [in] A valid decompression context created by LZ4F_createDecompressionContext(). |
-| `dstBuffer` | `void *` | [out] Destination buffer for decompressed bytes. May change between calls. |
-| `dstSizePtr` | `size_t *` | [in,out] In: capacity of `dstBuffer` in bytes. Out: number of bytes written (<= input value). |
-| `srcBuffer` | `const void *` | [in] Source buffer containing (more) compressed data. May point to the middle of a larger buffer. |
-| `srcSizePtr` | `size_t *` | [in,out] In: number of available bytes in `srcBuffer.` Out: number of bytes consumed (<= input value). |
-| `dOptPtr` | `const LZ4F_decompressOptions_t *` | Parameter of the source C declaration. |
+| `dctx` | `@c.LZ4F_dctx` | [in] A valid decompression context created by LZ4F_createDecompressionContext(). |
+| `dstBuffer` | `@` | [out] Destination buffer for decompressed bytes. May change between calls. |
+| `dstSizePtr` | `@size_t` | [in,out] In: capacity of `dstBuffer` in bytes. Out: number of bytes written (<= input value). |
+| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | [in] Source buffer containing (more) compressed data. May point to the middle of a larger buffer. |
+| `srcSizePtr` | `@size_t` | [in,out] In: number of available bytes in `srcBuffer.` Out: number of bytes consumed (<= input value). |
+| `dOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_decompressOptions_t_07a8bd894d` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_decompress ( LZ4F_dctx * dctx , void * dstBuffer , size_t * dstSizePtr , const void * srcBuffer , size_t * srcSizePtr , const LZ4F_decompressOptions_t * dOptPtr )
@@ -730,10 +732,10 @@ to do so can cause decompression failure or, worse, silent corruption.
 see: LZ4F_getFrameInfo(), LZ4F_isError(), LZ4F_resetDecompressionContext(),
 LZ4F_createDecompressionContext(), LZ4F_freeDecompressionContext()
 
-**Call shape:**
+**Call shape [`LZ4F_decompress`](../archive.lm2#L1697):**
 
 ```lm2
-archive\lz4\LZ4F_decompress(dctx := input_dctx; dstBuffer := input_dstBuffer; dstSizePtr := input_dstSizePtr; srcBuffer := input_srcBuffer; srcSizePtr := input_srcSizePtr; dOptPtr := input_dOptPtr)
+archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,16 +748,16 @@ Source: [lz4frame.c:3152](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctxPtr` | `LZ4F_dctx *` | Parameter of the source C declaration. |
-| `dstBuffer` | `void *` | Parameter of the source C declaration. |
-| `dstSizePtr` | `size_t *` | Parameter of the source C declaration. |
-| `srcBuffer` | `const void *` | Parameter of the source C declaration. |
-| `srcSizePtr` | `size_t *` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
-| `decompressOptionsPtr` | `const LZ4F_decompressOptions_t *` | Parameter of the source C declaration. |
+| `dctxPtr` | `@c.LZ4F_dctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstSizePtr` | `@size_t` | — |
+| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSizePtr` | `@size_t` | — |
+| `dict` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictSize` | `size_t` | — |
+| `decompressOptionsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_decompressOptions_t_07a8bd894d` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_decompress_usingDict ( LZ4F_dctx * dctxPtr , void * dstBuffer , size_t * dstSizePtr , const void * srcBuffer , size_t * srcSizePtr , const void * dict , size_t dictSize , const LZ4F_decompressOptions_t * decompressOptionsPtr )
@@ -770,10 +772,10 @@ It must remain accessible throughout the entire frame decoding.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`LZ4F_decompress_usingDict`](../archive.lm2#L1663):**
 
 ```lm2
-archive\lz4\LZ4F_decompress_usingDict(dctxPtr := input_dctxPtr; dstBuffer := input_dstBuffer; dstSizePtr := input_dstSizePtr; srcBuffer := input_srcBuffer; srcSizePtr := input_srcSizePtr; dict := input_dict; dictSize := input_dictSize; decompressOptionsPtr := input_decompressOptionsPtr)
+archive\lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dict input_dictSize input_decompressOptionsPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -786,12 +788,12 @@ Source: [lz4frame.c:3578](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Parameter of the source C declaration. |
-| `dstBuffer` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `cOptPtr` | `const LZ4F_compressOptions_t *` | Parameter of the source C declaration. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_flush ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_compressOptions_t * cOptPtr )
@@ -817,10 +819,10 @@ or an error code if it fails (which can be tested using LZ4F_isError())
 dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall) when output remains, without modifying the frame.
 LZ4F_flush() requires a frame in progress.
 
-**Call shape:**
+**Call shape [`LZ4F_flush`](../archive.lm2#L1504):**
 
 ```lm2
-archive\lz4\LZ4F_flush(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cOptPtr := input_cOptPtr)
+archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -833,9 +835,9 @@ Source: [lz4frame.c:2606](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `CDict` | `LZ4F_CDict *` | Parameter of the source C declaration. |
+| `CDict` | `@c.LZ4F_CDict` | — |
 
 ```c
 LZ4FLIB_API void LZ4F_freeCDict ( LZ4F_CDict * CDict )
@@ -843,10 +845,10 @@ LZ4FLIB_API void LZ4F_freeCDict ( LZ4F_CDict * CDict )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`LZ4F_freeCDict`](../archive.lm2#L2413):**
 
 ```lm2
-archive\lz4\LZ4F_freeCDict(CDict := input_CDict)
+archive\lz4\LZ4F_freeCDict(input_CDict)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,9 +863,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Parameter of the source C declaration. |
+| `cctx` | `@c.LZ4F_cctx` | — |
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeCompressionContext ( LZ4F_cctx * cctx )
@@ -871,10 +873,10 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeCompressionContext ( LZ4F_cctx * cctx )
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape:**
+**Call shape [`LZ4F_freeCompressionContext`](../archive.lm2#L2423):**
 
 ```lm2
-archive\lz4\LZ4F_freeCompressionContext(cctx := input_cctx)
+archive\lz4\LZ4F_freeCompressionContext(input_cctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -889,9 +891,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `LZ4F_dctx *` | Parameter of the source C declaration. |
+| `dctx` | `@c.LZ4F_dctx` | — |
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeDecompressionContext ( LZ4F_dctx * dctx )
@@ -899,10 +901,10 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeDecompressionContext ( LZ4F_dctx * dctx )
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape:**
+**Call shape [`LZ4F_freeDecompressionContext`](../archive.lm2#L2433):**
 
 ```lm2
-archive\lz4\LZ4F_freeDecompressionContext(dctx := input_dctx)
+archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -917,9 +919,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `blockSizeID` | `LZ4F_blockSizeID_t` | Parameter of the source C declaration. |
+| `blockSizeID` | `c.LZ4F_blockSizeID_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_getBlockSize ( LZ4F_blockSizeID_t blockSizeID )
@@ -929,10 +931,10 @@ LZ4FLIB_STATIC_API size_t LZ4F_getBlockSize ( LZ4F_blockSizeID_t blockSizeID )
 the maximum block size associated with @blockSizeID,
 or an error code (can be tested using LZ4F_isError()) if @blockSizeID is invalid.
 
-**Call shape:**
+**Call shape [`LZ4F_getBlockSize`](../archive.lm2#L848):**
 
 ```lm2
-archive\lz4\LZ4F_getBlockSize(blockSizeID := input_blockSizeID)
+archive\lz4\LZ4F_getBlockSize(input_blockSizeID)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -945,9 +947,9 @@ Source: [lz4frame.h:821](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `functionResult` | `size_t` | Parameter of the source C declaration. |
+| `functionResult` | `size_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCodes LZ4F_getErrorCode ( size_t functionResult )
@@ -957,10 +959,10 @@ former name, kept for compatibility
 
 **Native result:** `LZ4F_errorCodes`.
 
-**Call shape:**
+**Call shape [`LZ4F_getErrorCode`](../archive.lm2#L2539):**
 
 ```lm2
-archive\lz4\LZ4F_getErrorCode(functionResult := input_functionResult)
+archive\lz4\LZ4F_getErrorCode(input_functionResult)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,9 +975,9 @@ Source: [lz4frame.h:812](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `LZ4F_errorCode_t` | Parameter of the source C declaration. |
+| `code` | `c.LZ4F_errorCode_t` | — |
 
 ```c
 LZ4FLIB_API const char * LZ4F_getErrorName ( LZ4F_errorCode_t code )
@@ -985,10 +987,10 @@ LZ4FLIB_API const char * LZ4F_getErrorName ( LZ4F_errorCode_t code )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`LZ4F_getErrorName`](../archive.lm2#L859):**
 
 ```lm2
-archive\lz4\LZ4F_getErrorName(code := input_code)
+archive\lz4\LZ4F_getErrorName(input_code)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1001,12 +1003,12 @@ Source: [lz4frame.h:120](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `LZ4F_dctx *` | Parameter of the source C declaration. |
-| `frameInfoPtr` | `LZ4F_frameInfo_t *` | Parameter of the source C declaration. |
-| `srcBuffer` | `const void *` | Parameter of the source C declaration. |
-| `srcSizePtr` | `size_t *` | Parameter of the source C declaration. |
+| `dctx` | `@c.LZ4F_dctx` | — |
+| `frameInfoPtr` | `@c.LZ4F_frameInfo_t` | — |
+| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSizePtr` | `@size_t` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_getFrameInfo ( LZ4F_dctx * dctx , LZ4F_frameInfo_t * frameInfoPtr , const void * srcBuffer , size_t * srcSizePtr )
@@ -1069,10 +1071,10 @@ or an error code which can be tested using LZ4F_isError()
 note 1 : in case of error, dctx is not modified. Decoding operations can resume from where they stopped.
 note 2 : frame parameters are *copied into* an already allocated LZ4F_frameInfo_t structure.
 
-**Call shape:**
+**Call shape [`LZ4F_getFrameInfo`](../archive.lm2#L1722):**
 
 ```lm2
-archive\lz4\LZ4F_getFrameInfo(dctx := input_dctx; frameInfoPtr := input_frameInfoPtr; srcBuffer := input_srcBuffer; srcSizePtr := input_srcSizePtr)
+archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1097,7 +1099,7 @@ v1.11.0+ (experimental, see LZ4F_preferences_t.nbWorkers)
 0 when this library is compiled without multi-threading support (LZ4F_MULTITHREAD),
 otherwise the cap applied to LZ4F_preferences_t.nbWorkers (1024, or 128 on 32-bit systems).
 
-**Call shape:**
+**Call shape [`LZ4F_getMaxNbWorkers`](../archive.lm2#L2393):**
 
 ```lm2
 archive\lz4\LZ4F_getMaxNbWorkers()
@@ -1121,7 +1123,7 @@ LZ4FLIB_API unsigned LZ4F_getVersion ( void )
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`LZ4F_getVersion`](../archive.lm2#L2398):**
 
 ```lm2
 archive\lz4\LZ4F_getVersion()
@@ -1139,10 +1141,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
+| `src` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_headerSize ( const void * src , size_t srcSize )
@@ -1160,10 +1162,10 @@ note : Frame header size is variable, but is guaranteed to be
 : size of frame header
 or an error code, which can be tested using LZ4F_isError()
 
-**Call shape:**
+**Call shape [`LZ4F_headerSize`](../archive.lm2#L1245):**
 
 ```lm2
-archive\lz4\LZ4F_headerSize(src := input_src; srcSize := input_srcSize)
+archive\lz4\LZ4F_headerSize(input_src input_srcSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1176,9 +1178,9 @@ Source: [lz4frame.c:2916](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `LZ4F_errorCode_t` | Parameter of the source C declaration. |
+| `code` | `c.LZ4F_errorCode_t` | — |
 
 ```c
 LZ4FLIB_API unsigned LZ4F_isError ( LZ4F_errorCode_t code )
@@ -1188,10 +1190,10 @@ LZ4FLIB_API unsigned LZ4F_isError ( LZ4F_errorCode_t code )
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`LZ4F_isError`](../archive.lm2#L869):**
 
 ```lm2
-archive\lz4\LZ4F_isError(code := input_code)
+archive\lz4\LZ4F_isError(input_code)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1204,11 +1206,11 @@ Source: [lz4frame.h:119](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `LZ4_readFile_t *` | Parameter of the source C declaration. |
-| `buf` | `void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `lz4fRead` | `@c.LZ4_readFile_t` | — |
+| `buf` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_read ( LZ4_readFile_t * lz4fRead , void * buf , size_t size )
@@ -1220,10 +1222,10 @@ Read lz4file content to buffer. `lz4f` must use LZ4_readOpen to set first. `buf`
 A file ending within a frame (truncated) is reported as an error (ERROR_io_read).
 After a decoding error (corrupted data), it keeps returning that error, until a backward LZ4F_seek().
 
-**Call shape:**
+**Call shape [`LZ4F_read`](../archive.lm2#L1761):**
 
 ```lm2
-archive\lz4\LZ4F_read(lz4fRead := input_lz4fRead; buf := input_buf; size := input_size)
+archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1236,9 +1238,9 @@ Source: [lz4file.h:74](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `LZ4_readFile_t *` | Parameter of the source C declaration. |
+| `lz4fRead` | `@c.LZ4_readFile_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readClose ( LZ4_readFile_t * lz4fRead )
@@ -1248,10 +1250,10 @@ Close lz4file handle. `lz4f` must use LZ4_readOpen to set first.
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape:**
+**Call shape [`LZ4F_readClose`](../archive.lm2#L2455):**
 
 ```lm2
-archive\lz4\LZ4F_readClose(lz4fRead := input_lz4fRead)
+archive\lz4\LZ4F_readClose(input_lz4fRead)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1264,10 +1266,10 @@ Source: [lz4file.h:104](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `LZ4_readFile_t * *` | Pointer to receive the read file handle. It is an OUT parameter, so its initial value is ignored and will be overwritten. Its value on exit is only valid if the function returns LZ4F_OK_NoError. On failure, it is set to NULL. |
-| `fp` | `FILE *` | FILE* positioned at start of LZ4 file (binary mode). |
+| `lz4fRead` | `@@c.LZ4_readFile_t` | Pointer to receive the read file handle. It is an OUT parameter, so its initial value is ignored and will be overwritten. Its value on exit is only valid if the function returns LZ4F_OK_NoError. On failure, it is set to NULL. |
+| `fp` | `@c.FILE` | FILE* positioned at start of LZ4 file (binary mode). |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen ( LZ4_readFile_t * * lz4fRead , FILE * fp )
@@ -1280,10 +1282,10 @@ Can be tested with LZ4F_isError().
 
 note: Must be closed with LZ4F_readClose() when done.
 
-**Call shape:**
+**Call shape [`LZ4F_readOpen`](../archive.lm2#L2201):**
 
 ```lm2
-archive\lz4\LZ4F_readOpen(lz4fRead := input_lz4fRead; fp := input_fp)
+archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1296,11 +1298,11 @@ Source: [lz4file.h:51](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `LZ4_readFile_t * *` | Parameter of the source C declaration. |
-| `fp` | `FILE *` | Parameter of the source C declaration. |
-| `customMem` | `LZ4F_CustomMem` | Parameter of the source C declaration. |
+| `lz4fRead` | `@@c.LZ4_readFile_t` | — |
+| `fp` | `@c.FILE` | — |
+| `customMem` | `c.LZ4F_CustomMem` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen_advanced ( LZ4_readFile_t * * lz4fRead , FILE * fp , LZ4F_CustomMem customMem )
@@ -1310,10 +1312,10 @@ v1.11.0+ Same as LZ4F_readOpen(), with all allocations performed by @customMem :
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape:**
+**Call shape [`LZ4F_readOpen_advanced`](../archive.lm2#L2217):**
 
 ```lm2
-archive\lz4\LZ4F_readOpen_advanced(lz4fRead := input_lz4fRead; fp := input_fp; customMem := input_customMem)
+archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1326,9 +1328,9 @@ Source: [lz4file.h:68](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `LZ4F_dctx *` | Parameter of the source C declaration. |
+| `dctx` | `@c.LZ4F_dctx` | — |
 
 ```c
 LZ4FLIB_API void LZ4F_resetDecompressionContext ( LZ4F_dctx * dctx )
@@ -1340,10 +1342,10 @@ added in v1.8.0 In case of an error, the context is left in "undefined" state. I
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`LZ4F_resetDecompressionContext`](../archive.lm2#L2444):**
 
 ```lm2
-archive\lz4\LZ4F_resetDecompressionContext(dctx := input_dctx)
+archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1356,13 +1358,13 @@ Source: [lz4frame.c:2803](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dctx` | `LZ4F_dctx *` | Parameter of the source C declaration. |
-| `frameInfo` | `const LZ4F_frameInfo_t *` | Parameter of the source C declaration. |
-| `decodedPos` | `unsigned long long` | Parameter of the source C declaration. |
-| `dict` | `const void *` | Parameter of the source C declaration. |
-| `dictSize` | `size_t` | Parameter of the source C declaration. |
+| `dctx` | `@c.LZ4F_dctx` | — |
+| `frameInfo` | `c.lmx_systems_lz4_readonly_LZ4F_frameInfo_t_cf9edede7c` | — |
+| `decodedPos` | `c.lmx_systems_lz4_unsigned_long_long_11da1ec8e9` | — |
+| `dict` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_resumeFrame ( LZ4F_dctx * dctx , const LZ4F_frameInfo_t * frameInfo , unsigned long long decodedPos , const void * dict , size_t dictSize )
@@ -1375,10 +1377,10 @@ see lz4frame.h (static section)
 
 **Result:** : 0, or an error code (can be tested using LZ4F_isError())
 
-**Call shape:**
+**Call shape [`LZ4F_resumeFrame`](../archive.lm2#L1637):**
 
 ```lm2
-archive\lz4\LZ4F_resumeFrame(dctx := input_dctx; frameInfo := input_frameInfo; decodedPos := input_decodedPos; dict := input_dict; dictSize := input_dictSize)
+archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_dict input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1391,11 +1393,11 @@ Source: [lz4frame.c:3598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `LZ4_readFile_t *` | Parameter of the source C declaration. |
-| `offset` | `long long` | Parameter of the source C declaration. |
-| `origin` | `int` | Parameter of the source C declaration. |
+| `lz4fRead` | `@c.LZ4_readFile_t` | — |
+| `offset` | `c.lmx_systems_lz4_long_long_e9bc290f7d` | — |
+| `origin` | `int` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_seek ( LZ4_readFile_t * lz4fRead , long long offset , int origin )
@@ -1406,10 +1408,10 @@ v1.11.0+ Moves the reading position within decoded data, like fseek(). : SEEK_SE
 **Result:** : 0 on success, or an error code (can be tested using LZ4F_isError()).
 Seeking beyond the end of decoded data stops at the end, and returns an error.
 
-**Call shape:**
+**Call shape [`LZ4F_seek`](../archive.lm2#L1742):**
 
 ```lm2
-archive\lz4\LZ4F_seek(lz4fRead := input_lz4fRead; offset := input_offset; origin := input_origin)
+archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1422,9 +1424,9 @@ Source: [lz4file.h:85](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fRead` | `const LZ4_readFile_t *` | Parameter of the source C declaration. |
+| `lz4fRead` | `c.lmx_systems_lz4_readonly_LZ4_readFile_t_54def92650` | — |
 
 ```c
 LZ4FLIB_STATIC_API unsigned long long LZ4F_tell ( const LZ4_readFile_t * lz4fRead )
@@ -1434,10 +1436,10 @@ v1.11.0+
 
 **Result:** : current reading position within decoded data.
 
-**Call shape:**
+**Call shape [`LZ4F_tell`](../archive.lm2#L902):**
 
 ```lm2
-archive\lz4\LZ4F_tell(lz4fRead := input_lz4fRead)
+archive\lz4\LZ4F_tell(input_lz4fRead)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1450,14 +1452,14 @@ Source: [lz4file.h:99](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Parameter of the source C declaration. |
-| `dstBuffer` | `void *` | Parameter of the source C declaration. |
-| `dstCapacity` | `size_t` | Parameter of the source C declaration. |
-| `srcBuffer` | `const void *` | Parameter of the source C declaration. |
-| `srcSize` | `size_t` | Parameter of the source C declaration. |
-| `cOptPtr` | `const LZ4F_compressOptions_t *` | Parameter of the source C declaration. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSize` | `size_t` | — |
+| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
 
 ```c
 LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead" ) LZ4FLIB_STATIC_API size_t LZ4F_uncompressedUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )
@@ -1467,7 +1469,7 @@ deprecated LZ4F_compressUpdate() with option uncompressed.
 
 **Native result:** `LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead" ) size_t`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `LZ4F_uncompressedUpdate`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [lz4frame.c:2551](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2551) · [lz4frame.h:841](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L841)
 
@@ -1477,11 +1479,11 @@ Source: [lz4frame.c:2551](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fWrite` | `LZ4_writeFile_t *` | Parameter of the source C declaration. |
-| `buf` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `lz4fWrite` | `@c.LZ4_writeFile_t` | — |
+| `buf` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `size` | `size_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_write ( LZ4_writeFile_t * lz4fWrite , const void * buf , size_t size )
@@ -1491,10 +1493,10 @@ Write buffer to lz4file. `lz4f` must use LZ4F_writeOpen to set first. `buf` writ
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`LZ4F_write`](../archive.lm2#L2052):**
 
 ```lm2
-archive\lz4\LZ4F_write(lz4fWrite := input_lz4fWrite; buf := input_buf; size := input_size)
+archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1507,9 +1509,9 @@ Source: [lz4file.h:136](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fWrite` | `LZ4_writeFile_t *` | Parameter of the source C declaration. |
+| `lz4fWrite` | `@c.LZ4_writeFile_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeClose ( LZ4_writeFile_t * lz4fWrite )
@@ -1521,10 +1523,10 @@ Close lz4file handle. `lz4f` must use LZ4F_writeOpen to set first.
 including one from a previous LZ4F_write() : the frame is then incomplete.
 Resources are released in all cases.
 
-**Call shape:**
+**Call shape [`LZ4F_writeClose`](../archive.lm2#L2508):**
 
 ```lm2
-archive\lz4\LZ4F_writeClose(lz4fWrite := input_lz4fWrite)
+archive\lz4\LZ4F_writeClose(input_lz4fWrite)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1537,11 +1539,11 @@ Source: [lz4file.h:144](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fWrite` | `LZ4_writeFile_t * *` | Pointer to receive the write file handle. It is an OUT parameter, so its initial value is ignored and will be overwritten. Its value on exit is only valid if the function returns LZ4F_OK_NoError. On failure, it is set to NULL. |
-| `fp` | `FILE *` | FILE* positioned at start of LZ4 file (binary mode). |
-| `prefsPtr` | `const LZ4F_preferences_t *` | Parameter of the source C declaration. |
+| `lz4fWrite` | `@@c.LZ4_writeFile_t` | Pointer to receive the write file handle. It is an OUT parameter, so its initial value is ignored and will be overwritten. Its value on exit is only valid if the function returns LZ4F_OK_NoError. On failure, it is set to NULL. |
+| `fp` | `@c.FILE` | FILE* positioned at start of LZ4 file (binary mode). |
+| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen ( LZ4_writeFile_t * * lz4fWrite , FILE * fp , const LZ4F_preferences_t * prefsPtr )
@@ -1554,10 +1556,10 @@ Can be tested with LZ4F_isError().
 
 note: Must be closed with LZ4F_writeClose() when done.
 
-**Call shape:**
+**Call shape [`LZ4F_writeOpen`](../archive.lm2#L2235):**
 
 ```lm2
-archive\lz4\LZ4F_writeOpen(lz4fWrite := input_lz4fWrite; fp := input_fp; prefsPtr := input_prefsPtr)
+archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1570,12 +1572,12 @@ Source: [lz4file.h:112](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `lz4fWrite` | `LZ4_writeFile_t * *` | Parameter of the source C declaration. |
-| `fp` | `FILE *` | Parameter of the source C declaration. |
-| `prefsPtr` | `const LZ4F_preferences_t *` | Parameter of the source C declaration. |
-| `customMem` | `LZ4F_CustomMem` | Parameter of the source C declaration. |
+| `lz4fWrite` | `@@c.LZ4_writeFile_t` | — |
+| `fp` | `@c.FILE` | — |
+| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `customMem` | `c.LZ4F_CustomMem` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen_advanced ( LZ4_writeFile_t * * lz4fWrite , FILE * fp , const LZ4F_preferences_t * prefsPtr , LZ4F_CustomMem customMem )
@@ -1585,10 +1587,10 @@ v1.11.0+ Same as LZ4F_writeOpen(), with all allocations performed by @customMem 
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Call shape:**
+**Call shape [`LZ4F_writeOpen_advanced`](../archive.lm2#L2253):**
 
 ```lm2
-archive\lz4\LZ4F_writeOpen_advanced(lz4fWrite := input_lz4fWrite; fp := input_fp; prefsPtr := input_prefsPtr; customMem := input_customMem)
+archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr input_customMem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1601,10 +1603,10 @@ Source: [lz4file.h:129](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `working_stream` | `LZ4_streamHC_t *` | Parameter of the source C declaration. |
-| `dictionary_stream` | `const LZ4_streamHC_t *` | Parameter of the source C declaration. |
+| `working_stream` | `@c.LZ4_streamHC_t` | — |
+| `dictionary_stream` | `c.lmx_systems_lz4_readonly_LZ4_streamHC_t_ff50910668` | — |
 
 ```c
 LZ4LIB_API void LZ4_attach_HC_dictionary ( LZ4_streamHC_t * working_stream , const LZ4_streamHC_t * dictionary_stream )
@@ -1635,10 +1637,10 @@ through the lifetime of the stream session.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`LZ4_attach_HC_dictionary`](../archive.lm2#L1829):**
 
 ```lm2
-archive\lz4\attach_HC_dictionary(working_stream := input_working_stream; dictionary_stream := input_dictionary_stream)
+archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1651,10 +1653,10 @@ Source: [lz4hc.h:191](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `workingStream` | `LZ4_stream_t *` | Parameter of the source C declaration. |
-| `dictionaryStream` | `const LZ4_stream_t *` | Parameter of the source C declaration. |
+| `workingStream` | `@c.LZ4_stream_t` | — |
+| `dictionaryStream` | `c.lmx_systems_lz4_readonly_LZ4_stream_t_1cb33a9f19` | — |
 
 ```c
 LZ4LIB_API void LZ4_attach_dictionary ( LZ4_stream_t * workingStream , const LZ4_stream_t * dictionaryStream )
@@ -1694,10 +1696,10 @@ or the stateless LZ4_decompress_safe_usingDict() for one-shot decompression.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`LZ4_attach_dictionary`](../archive.lm2#L1955):**
 
 ```lm2
-archive\lz4\attach_dictionary(workingStream := input_workingStream; dictionaryStream := input_dictionaryStream)
+archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1710,7 +1712,7 @@ Source: [lz4.h:391](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `inputSize` | `int` | max supported value is LZ4_MAX_INPUT_SIZE |
 
@@ -1731,10 +1733,10 @@ archive\lz4\compressBound(0)
 
 Source-grounded example from the component help. Expected result: 16. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`LZ4_compressBound`](../archive.lm2#L957):**
 
 ```lm2
-archive\lz4\compressBound(inputSize := input_inputSize)
+archive\lz4\compressBound(input_inputSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1747,13 +1749,13 @@ Source: [lz4.h:224](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSize` | `int` | Parameter of the source C declaration. |
-| `dstCapacity` | `int` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_HC ( const char * src , char * dst , int srcSize , int dstCapacity , int compressionLevel )
@@ -1764,10 +1766,10 @@ Compress data from `src` into `dst`, using the powerful but slower "HC" algorith
 **Result:** : the number of bytes written into 'dst'
 or 0 if compression fails.
 
-**Call shape:**
+**Call shape [`LZ4_compress_HC`](../archive.lm2#L1153):**
 
 ```lm2
-archive\lz4\compress_HC(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; compressionLevel := input_compressionLevel)
+archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1780,13 +1782,13 @@ Source: [lz4hc.h:55](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `LZ4_streamHC_t *` | Parameter of the source C declaration. |
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSize` | `int` | Parameter of the source C declaration. |
-| `maxDstSize` | `int` | Parameter of the source C declaration. |
+| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `maxDstSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_continue ( LZ4_streamHC_t * streamHCPtr , const char * src , char * dst , int srcSize , int maxDstSize )
@@ -1794,10 +1796,10 @@ LZ4LIB_API int LZ4_compress_HC_continue ( LZ4_streamHC_t * streamHCPtr , const c
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_compress_HC_continue`](../archive.lm2#L1862):**
 
 ```lm2
-archive\lz4\compress_HC_continue(streamHCPtr := input_streamHCPtr; src := input_src; dst := input_dst; srcSize := input_srcSize; maxDstSize := input_maxDstSize)
+archive\lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_srcSize input_maxDstSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1812,13 +1814,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamHCPtr` | `LZ4_streamHC_t *` | Parameter of the source C declaration. |
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSizePtr` | `int *` | Parameter of the source C declaration. |
-| `targetDstSize` | `int` | Parameter of the source C declaration. |
+| `LZ4_streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSizePtr` | `@int` | — |
+| `targetDstSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_continue_destSize ( LZ4_streamHC_t * LZ4_streamHCPtr , const char * src , char * dst , int * srcSizePtr , int targetDstSize )
@@ -1831,10 +1833,10 @@ or 0 if compression fails.
 `srcSizePtr` : on success, *srcSizePtr will be updated to indicate how much bytes were read from `src`.
 Note that this function may not consume the entire input.
 
-**Call shape:**
+**Call shape [`LZ4_compress_HC_continue_destSize`](../archive.lm2#L1885):**
 
 ```lm2
-archive\lz4\compress_HC_continue_destSize(LZ4_streamHCPtr := input_LZ4_streamHCPtr; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize)
+archive\lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_dst input_srcSizePtr input_targetDstSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1847,14 +1849,14 @@ Source: [lz4hc.h:167](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stateHC` | `void *` | Parameter of the source C declaration. |
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSizePtr` | `int *` | Parameter of the source C declaration. |
-| `targetDstSize` | `int` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `stateHC` | `@` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSizePtr` | `@int` | — |
+| `targetDstSize` | `int` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_destSize ( void * stateHC , const char * src , char * dst , int * srcSizePtr , int targetDstSize , int compressionLevel )
@@ -1868,10 +1870,10 @@ state is presumed sized correctly (>= sizeof(LZ4_streamHC_t))
 or 0 if compression fails.
 `srcSizePtr` : on success, *srcSizePtr is updated to indicate how much bytes were read from `src`
 
-**Call shape:**
+**Call shape [`LZ4_compress_HC_destSize`](../archive.lm2#L1373):**
 
 ```lm2
-archive\lz4\compress_HC_destSize(stateHC := input_stateHC; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize; compressionLevel := input_compressionLevel)
+archive\lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSizePtr input_targetDstSize input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1884,14 +1886,14 @@ Source: [lz4hc.c:1638](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stateHC` | `void *` | Parameter of the source C declaration. |
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSize` | `int` | Parameter of the source C declaration. |
-| `maxDstSize` | `int` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `stateHC` | `@` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `maxDstSize` | `int` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_extStateHC ( void * stateHC , const char * src , char * dst , int srcSize , int maxDstSize , int compressionLevel )
@@ -1899,10 +1901,10 @@ LZ4LIB_API int LZ4_compress_HC_extStateHC ( void * stateHC , const char * src , 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_compress_HC_extStateHC`](../archive.lm2#L1299):**
 
 ```lm2
-archive\lz4\compress_HC_extStateHC(stateHC := input_stateHC; src := input_src; dst := input_dst; srcSize := input_srcSize; maxDstSize := input_maxDstSize; compressionLevel := input_compressionLevel)
+archive\lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSize input_maxDstSize input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1917,14 +1919,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `void *` | Parameter of the source C declaration. |
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSize` | `int` | Parameter of the source C declaration. |
-| `dstCapacity` | `int` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `state` | `@` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4LIB_STATIC_API int LZ4_compress_HC_extStateHC_fastReset ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int compressionLevel )
@@ -1945,10 +1947,10 @@ in which case its size and alignment have already been validate
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_compress_HC_extStateHC_fastReset`](../archive.lm2#L1349):**
 
 ```lm2
-archive\lz4\compress_HC_extStateHC_fastReset(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; compressionLevel := input_compressionLevel)
+archive\lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1961,10 +1963,10 @@ Source: [lz4hc.c:1598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
 | `srcSize` | `int` | max supported value is LZ4_MAX_INPUT_SIZE. |
 | `dstCapacity` | `int` | size of buffer 'dst' (which must be already allocated) |
 
@@ -1978,10 +1980,10 @@ Compresses 'srcSize' bytes from buffer 'src' into already allocated 'dst' buffer
 or 0 if compression fails
 Note : This function is protected against buffer overflow scenarios (never writes outside 'dst' buffer, nor read outside 'source' buffer).
 
-**Call shape:**
+**Call shape [`LZ4_compress_default`](../archive.lm2#L1062):**
 
 ```lm2
-archive\lz4\compress_default(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity)
+archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1994,12 +1996,12 @@ Source: [lz4.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSizePtr` | `int *` | Parameter of the source C declaration. |
-| `targetDstSize` | `int` | Parameter of the source C declaration. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSizePtr` | `@int` | — |
+| `targetDstSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_destSize ( const char * src , char * dst , int * srcSizePtr , int targetDstSize )
@@ -2027,10 +2029,10 @@ the receiving decompression function should provide
 a dstCapacity which is > decompressedSize, by at least 1 byte.
 See https://github.com/lz4/lz4/issues/859 for details
 
-**Call shape:**
+**Call shape [`LZ4_compress_destSize`](../archive.lm2#L1212):**
 
 ```lm2
-archive\lz4\compress_destSize(src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize)
+archive\lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetDstSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2043,14 +2045,14 @@ Source: [lz4.h:255](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `void *` | Parameter of the source C declaration. |
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSizePtr` | `int *` | Parameter of the source C declaration. |
-| `targetDstSize` | `int` | Parameter of the source C declaration. |
-| `acceleration` | `int` | Parameter of the source C declaration. |
+| `state` | `@` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSizePtr` | `@int` | — |
+| `targetDstSize` | `int` | — |
+| `acceleration` | `int` | — |
 
 ```c
 int LZ4_compress_destSize_extState ( void * state , const char * src , char * dst , int * srcSizePtr , int targetDstSize , int acceleration )
@@ -2060,10 +2062,10 @@ introduced in v1.10.0 Same as LZ4_compress_destSize(), but using an externally a
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_compress_destSize_extState`](../archive.lm2#L1394):**
 
 ```lm2
-archive\lz4\compress_destSize_extState(state := input_state; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize; acceleration := input_acceleration)
+archive\lz4\compress_destSize_extState(input_state input_src input_dst input_srcSizePtr input_targetDstSize input_acceleration)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2076,13 +2078,13 @@ Source: [lz4.h:630](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSize` | `int` | Parameter of the source C declaration. |
-| `dstCapacity` | `int` | Parameter of the source C declaration. |
-| `acceleration` | `int` | Parameter of the source C declaration. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `acceleration` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_fast ( const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2092,10 +2094,10 @@ Same as LZ4_compress_default(), but allows selection of "acceleration" factor. T
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_compress_fast`](../archive.lm2#L1132):**
 
 ```lm2
-archive\lz4\compress_fast(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+archive\lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity input_acceleration)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2108,14 +2110,14 @@ Source: [lz4.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Parameter of the source C declaration. |
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSize` | `int` | Parameter of the source C declaration. |
-| `dstCapacity` | `int` | Parameter of the source C declaration. |
-| `acceleration` | `int` | Parameter of the source C declaration. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `acceleration` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_fast_continue ( LZ4_stream_t * streamPtr , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2145,10 +2147,10 @@ Note 4 : If input buffer is a ring-buffer, it can have any size, including < 64 
 
 Note 5 : After an error, the stream status is undefined (invalid), it can only be reset or freed.
 
-**Call shape:**
+**Call shape [`LZ4_compress_fast_continue`](../archive.lm2#L2017):**
 
 ```lm2
-archive\lz4\compress_fast_continue(streamPtr := input_streamPtr; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+archive\lz4\compress_fast_continue(input_streamPtr input_src input_dst input_srcSize input_dstCapacity input_acceleration)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2161,14 +2163,14 @@ Source: [lz4.c:1848](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `void *` | Parameter of the source C declaration. |
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSize` | `int` | Parameter of the source C declaration. |
-| `dstCapacity` | `int` | Parameter of the source C declaration. |
-| `acceleration` | `int` | Parameter of the source C declaration. |
+| `state` | `@` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `acceleration` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_fast_extState ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2176,10 +2178,10 @@ LZ4LIB_API int LZ4_compress_fast_extState ( void * state , const char * src , ch
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_compress_fast_extState`](../archive.lm2#L1318):**
 
 ```lm2
-archive\lz4\compress_fast_extState(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+archive\lz4\compress_fast_extState(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2194,14 +2196,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `void *` | Parameter of the source C declaration. |
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSize` | `int` | Parameter of the source C declaration. |
-| `dstCapacity` | `int` | Parameter of the source C declaration. |
-| `acceleration` | `int` | Parameter of the source C declaration. |
+| `state` | `@` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `acceleration` | `int` | — |
 
 ```c
 LZ4LIB_STATIC_API int LZ4_compress_fast_extState_fastReset ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2226,10 +2228,10 @@ to call if the state buffer is known to be correctly initialized already
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_compress_fast_extState_fastReset`](../archive.lm2#L1329):**
 
 ```lm2
-archive\lz4\compress_fast_extState_fastReset(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+archive\lz4\compress_fast_extState_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2252,7 +2254,7 @@ LZ4LIB_API LZ4_stream_t * LZ4_createStream ( void )
 
 **Native result:** `LZ4_stream_t *`.
 
-**Call shape:**
+**Call shape [`LZ4_createStream`](../archive.lm2#L2363):**
 
 ```lm2
 archive\lz4\createStream()
@@ -2278,7 +2280,7 @@ LZ4LIB_API LZ4_streamDecode_t * LZ4_createStreamDecode ( void )
 
 **Native result:** `LZ4_streamDecode_t *`.
 
-**Call shape:**
+**Call shape [`LZ4_createStreamDecode`](../archive.lm2#L2343):**
 
 ```lm2
 archive\lz4\createStreamDecode()
@@ -2306,7 +2308,7 @@ allocation
 
 **Native result:** `LZ4_streamHC_t *`.
 
-**Call shape:**
+**Call shape [`LZ4_createStreamHC`](../archive.lm2#L2354):**
 
 ```lm2
 archive\lz4\createStreamHC()
@@ -2322,9 +2324,9 @@ Source: [lz4hc.c:1653](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `maxBlockSize` | `int` | Parameter of the source C declaration. |
+| `maxBlockSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_decoderRingBufferSize ( int maxBlockSize )
@@ -2344,10 +2346,10 @@ decoding resumes from beginning of ring buffer.
 **Result:** : minimum ring buffer size,
 or 0 if there is an error (invalid maxBlockSize).
 
-**Call shape:**
+**Call shape [`LZ4_decoderRingBufferSize`](../archive.lm2#L971):**
 
 ```lm2
-archive\lz4\decoderRingBufferSize(maxBlockSize := input_maxBlockSize)
+archive\lz4\decoderRingBufferSize(input_maxBlockSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2360,11 +2362,11 @@ Source: [lz4.c:2723](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `originalSize` | `int` | Parameter of the source C declaration. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `originalSize` | `int` | is the uncompressed size to regenerate. `dst` must be already allocated, its size must be >= 'originalSize' bytes. |
 
 ```c
 LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial() instead" ) LZ4LIB_API int LZ4_decompress_fast ( const char * src , char * dst , int originalSize )
@@ -2372,11 +2374,9 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 **Native result:** `LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial() instead" ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `LZ4_decompress_fast`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
-Source: [lz4.h:852](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L852)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [lz4.h:852](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L852) · [lz4.h:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h#L839)
 
 
 <a id="method-capi_03c649b8bd70e8f7"></a>
@@ -2384,12 +2384,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamDecode` | `LZ4_streamDecode_t *` | Parameter of the source C declaration. |
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `originalSize` | `int` | Parameter of the source C declaration. |
+| `LZ4_streamDecode` | `@c.LZ4_streamDecode_t` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `originalSize` | `int` | — |
 
 ```c
 LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating towards LZ4_decompress_safe_continue() instead. " "Note that the contract will change (requires block's compressed size, instead of decompressed size)" ) LZ4LIB_API int LZ4_decompress_fast_continue ( LZ4_streamDecode_t * LZ4_streamDecode , const char * src , char * dst , int originalSize )
@@ -2397,7 +2397,7 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating tow
 
 **Native result:** `LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating towards LZ4_decompress_safe_continue() instead. " "Note that the contract will change (requires block's compressed size, instead of decompressed size)" ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `LZ4_decompress_fast_continue`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [lz4.h:855](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L855)
 
@@ -2409,13 +2409,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `originalSize` | `int` | Parameter of the source C declaration. |
-| `dictStart` | `const char *` | Parameter of the source C declaration. |
-| `dictSize` | `int` | Parameter of the source C declaration. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `originalSize` | `int` | — |
+| `dictStart` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial_usingDict() instead" ) LZ4LIB_API int LZ4_decompress_fast_usingDict ( const char * src , char * dst , int originalSize , const char * dictStart , int dictSize )
@@ -2423,7 +2423,7 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 **Native result:** `LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial_usingDict() instead" ) int`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `LZ4_decompress_fast_usingDict`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [lz4.h:857](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L857)
 
@@ -2435,12 +2435,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `compressedSize` | `int` | Parameter of the source C declaration. |
-| `dstCapacity` | `int` | Parameter of the source C declaration. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `compressedSize` | `int` | — |
+| `dstCapacity` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe ( const char * src , char * dst , int compressedSize , int dstCapacity )
@@ -2464,10 +2464,10 @@ Note 2 : compressedSize and dstCapacity must be provided to the function, the co
 The implementation is free to send / store / derive this information in whichever way is most beneficial.
 If there is a need for a different format which bundles together both compressed data and its metadata, consider looking at lz4frame.h instead.
 
-**Call shape:**
+**Call shape [`LZ4_decompress_safe`](../archive.lm2#L1040):**
 
 ```lm2
-archive\lz4\decompress_safe(src := input_src; dst := input_dst; compressedSize := input_compressedSize; dstCapacity := input_dstCapacity)
+archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCapacity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2480,13 +2480,13 @@ Source: [lz4.c:2566](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamDecode` | `LZ4_streamDecode_t *` | Parameter of the source C declaration. |
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSize` | `int` | Parameter of the source C declaration. |
-| `dstCapacity` | `int` | Parameter of the source C declaration. |
+| `LZ4_streamDecode` | `@c.LZ4_streamDecode_t` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_continue ( LZ4_streamDecode_t * LZ4_streamDecode , const char * src , char * dst , int srcSize , int dstCapacity )
@@ -2531,10 +2531,10 @@ Whenever these conditions are not possible,
 save the last 64KB of decoded data into a safe buffer where it can't be modified during decompression,
 then indicate where this data is saved using LZ4_setStreamDecode(), before decompressing next block.
 
-**Call shape:**
+**Call shape [`LZ4_decompress_safe_continue`](../archive.lm2#L1817):**
 
 ```lm2
-archive\lz4\decompress_safe_continue(LZ4_streamDecode := input_LZ4_streamDecode; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity)
+archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst input_srcSize input_dstCapacity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2547,13 +2547,13 @@ Source: [lz4.c:2746](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSize` | `int` | Parameter of the source C declaration. |
-| `targetOutputSize` | `int` | Parameter of the source C declaration. |
-| `dstCapacity` | `int` | Parameter of the source C declaration. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `targetOutputSize` | `int` | — |
+| `dstCapacity` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_partial ( const char * src , char * dst , int srcSize , int targetOutputSize , int dstCapacity )
@@ -2587,10 +2587,10 @@ Note 5 : If srcSize is _larger_ than block's compressed size,
 then targetOutputSize **MUST** be <= block's decompressed size.
 Otherwise, *silent corruption will occur*.
 
-**Call shape:**
+**Call shape [`LZ4_decompress_safe_partial`](../archive.lm2#L1185):**
 
 ```lm2
-archive\lz4\decompress_safe_partial(src := input_src; dst := input_dst; srcSize := input_srcSize; targetOutputSize := input_targetOutputSize; dstCapacity := input_dstCapacity)
+archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targetOutputSize input_dstCapacity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2603,15 +2603,15 @@ Source: [lz4.h:283](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `compressedSize` | `int` | Parameter of the source C declaration. |
-| `targetOutputSize` | `int` | Parameter of the source C declaration. |
-| `maxOutputSize` | `int` | Parameter of the source C declaration. |
-| `dictStart` | `const char *` | Parameter of the source C declaration. |
-| `dictSize` | `int` | Parameter of the source C declaration. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `compressedSize` | `int` | — |
+| `targetOutputSize` | `int` | — |
+| `maxOutputSize` | `int` | — |
+| `dictStart` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_partial_usingDict ( const char * src , char * dst , int compressedSize , int targetOutputSize , int maxOutputSize , const char * dictStart , int dictSize )
@@ -2621,10 +2621,10 @@ Behaves the same as LZ4_decompress_safe_partial() with the added ability to spec
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_decompress_safe_partial_usingDict`](../archive.lm2#L1110):**
 
 ```lm2
-archive\lz4\decompress_safe_partial_usingDict(src := input_src; dst := input_dst; compressedSize := input_compressedSize; targetOutputSize := input_targetOutputSize; maxOutputSize := input_maxOutputSize; dictStart := input_dictStart; dictSize := input_dictSize)
+archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compressedSize input_targetOutputSize input_maxOutputSize input_dictStart input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2637,14 +2637,14 @@ Source: [lz4.h:559](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const char *` | Parameter of the source C declaration. |
-| `dst` | `char *` | Parameter of the source C declaration. |
-| `srcSize` | `int` | Parameter of the source C declaration. |
-| `dstCapacity` | `int` | Parameter of the source C declaration. |
-| `dictStart` | `const char *` | Parameter of the source C declaration. |
-| `dictSize` | `int` | Parameter of the source C declaration. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `dictStart` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_usingDict ( const char * src , char * dst , int srcSize , int dstCapacity , const char * dictStart , int dictSize )
@@ -2659,10 +2659,10 @@ the dictionary must be explicitly provided within parameters
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_decompress_safe_usingDict`](../archive.lm2#L1086):**
 
 ```lm2
-archive\lz4\decompress_safe_usingDict(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; dictStart := input_dictStart; dictSize := input_dictSize)
+archive\lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_dstCapacity input_dictStart input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2675,10 +2675,10 @@ Source: [lz4.c:2835](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamHCPtr` | `LZ4_streamHC_t *` | Parameter of the source C declaration. |
-| `favor` | `int` | Parameter of the source C declaration. |
+| `LZ4_streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `favor` | `int` | — |
 
 ```c
 LZ4LIB_STATIC_API void LZ4_favorDecompressionSpeed ( LZ4_streamHC_t * LZ4_streamHCPtr , int favor )
@@ -2688,10 +2688,10 @@ v1.8.2+ (experimental) Opt. Parser will favor decompression speed over compressi
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`LZ4_favorDecompressionSpeed`](../archive.lm2#L1911):**
 
 ```lm2
-archive\lz4\favorDecompressionSpeed(LZ4_streamHCPtr := input_LZ4_streamHCPtr; favor := input_favor)
+archive\lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2704,9 +2704,9 @@ Source: [lz4hc.h:341](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Parameter of the source C declaration. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
 
 ```c
 LZ4LIB_API int LZ4_freeStream ( LZ4_stream_t * streamPtr )
@@ -2714,10 +2714,10 @@ LZ4LIB_API int LZ4_freeStream ( LZ4_stream_t * streamPtr )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_freeStream`](../archive.lm2#L2485):**
 
 ```lm2
-archive\lz4\freeStream(streamPtr := input_streamPtr)
+archive\lz4\freeStream(input_streamPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2732,9 +2732,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_stream` | `LZ4_streamDecode_t *` | Parameter of the source C declaration. |
+| `LZ4_stream` | `@c.LZ4_streamDecode_t` | — |
 
 ```c
 LZ4LIB_API int LZ4_freeStreamDecode ( LZ4_streamDecode_t * LZ4_stream )
@@ -2742,10 +2742,10 @@ LZ4LIB_API int LZ4_freeStreamDecode ( LZ4_streamDecode_t * LZ4_stream )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_freeStreamDecode`](../archive.lm2#L2465):**
 
 ```lm2
-archive\lz4\freeStreamDecode(LZ4_stream := input_LZ4_stream)
+archive\lz4\freeStreamDecode(input_LZ4_stream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2760,9 +2760,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `LZ4_streamHC_t *` | Parameter of the source C declaration. |
+| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
 
 ```c
 LZ4LIB_API int LZ4_freeStreamHC ( LZ4_streamHC_t * streamHCPtr )
@@ -2770,10 +2770,10 @@ LZ4LIB_API int LZ4_freeStreamHC ( LZ4_streamHC_t * streamHCPtr )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_freeStreamHC`](../archive.lm2#L2475):**
 
 ```lm2
-archive\lz4\freeStreamHC(streamHCPtr := input_streamHCPtr)
+archive\lz4\freeStreamHC(input_streamHCPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2788,10 +2788,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `stateBuffer` | `void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `stateBuffer` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 LZ4LIB_API LZ4_stream_t * LZ4_initStream ( void * stateBuffer , size_t size )
@@ -2810,10 +2810,10 @@ Note3: Before v1.9.0, use LZ4_resetStream() instead
 
 **Native result:** `LZ4_stream_t *`.
 
-**Call shape:**
+**Call shape [`LZ4_initStream`](../archive.lm2#L1421):**
 
 ```lm2
-archive\lz4\initStream(stateBuffer := input_stateBuffer; size := input_size)
+archive\lz4\initStream(input_stateBuffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2826,10 +2826,10 @@ Source: [lz4.h:752](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `buffer` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 LZ4LIB_API LZ4_streamHC_t * LZ4_initStreamHC ( void * buffer , size_t size )
@@ -2839,10 +2839,10 @@ v1.9.0+ Required before first use of a statically allocated LZ4_streamHC_t. Befo
 
 **Native result:** `LZ4_streamHC_t *`.
 
-**Call shape:**
+**Call shape [`LZ4_initStreamHC`](../archive.lm2#L1408):**
 
 ```lm2
-archive\lz4\initStreamHC(buffer := input_buffer; size := input_size)
+archive\lz4\initStreamHC(input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2855,11 +2855,11 @@ Source: [lz4hc.h:281](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Parameter of the source C declaration. |
-| `dictionary` | `const char *` | Parameter of the source C declaration. |
-| `dictSize` | `int` | Parameter of the source C declaration. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_loadDict ( LZ4_stream_t * streamPtr , const char * dictionary , int dictSize )
@@ -2869,10 +2869,10 @@ Use this function to reference a static dictionary into LZ4_stream_t. The dictio
 
 **Result:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
 
-**Call shape:**
+**Call shape [`LZ4_loadDict`](../archive.lm2#L1974):**
 
 ```lm2
-archive\lz4\loadDict(streamPtr := input_streamPtr; dictionary := input_dictionary; dictSize := input_dictSize)
+archive\lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2885,11 +2885,11 @@ Source: [lz4.h:369](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `LZ4_streamHC_t *` | Parameter of the source C declaration. |
-| `dictionary` | `const char *` | Parameter of the source C declaration. |
-| `dictSize` | `int` | Parameter of the source C declaration. |
+| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_loadDictHC ( LZ4_streamHC_t * streamHCPtr , const char * dictionary , int dictSize )
@@ -2899,10 +2899,10 @@ LZ4_streamHCPtr is presumed properly initialized
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_loadDictHC`](../archive.lm2#L1844):**
 
 ```lm2
-archive\lz4\loadDictHC(streamHCPtr := input_streamHCPtr; dictionary := input_dictionary; dictSize := input_dictSize)
+archive\lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2915,11 +2915,11 @@ Source: [lz4hc.c:1730](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Parameter of the source C declaration. |
-| `dictionary` | `const char *` | Parameter of the source C declaration. |
-| `dictSize` | `int` | Parameter of the source C declaration. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_loadDictSlow ( LZ4_stream_t * streamPtr , const char * dictionary , int dictSize )
@@ -2929,10 +2929,10 @@ v1.10.0+ Same as LZ4_loadDict(), but uses a bit more cpu to reference the dictio
 
 **Result:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
 
-**Call shape:**
+**Call shape [`LZ4_loadDictSlow`](../archive.lm2#L1985):**
 
 ```lm2
-archive\lz4\loadDictSlow(streamPtr := input_streamPtr; dictionary := input_dictionary; dictSize := input_dictSize)
+archive\lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2945,9 +2945,9 @@ Source: [lz4.h:382](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Parameter of the source C declaration. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
 
 ```c
 LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) LZ4LIB_API void LZ4_resetStream ( LZ4_stream_t * streamPtr )
@@ -2960,7 +2960,7 @@ prefer initStream() which is more general
 
 **Native result:** `LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) void`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `LZ4_resetStream`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [lz4.c:1692](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1692) · [lz4.h:859](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L859) · [lz4.h:863](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L863)
 
@@ -2970,10 +2970,10 @@ Source: [lz4.c:1692](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `LZ4_streamHC_t *` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fast(s, level) instead" ) LZ4LIB_API void LZ4_resetStreamHC ( LZ4_streamHC_t * streamHCPtr , int compressionLevel )
@@ -2985,7 +2985,7 @@ initializes arbitrary data, as LZ4_initStreamHC() : its extension marker can't b
 
 **Native result:** `LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fast(s, level) instead" ) void`.
 
-**Call form:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+**Call form `LZ4_resetStreamHC`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
 Source: [lz4hc.c:1697](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1697) · [lz4hc.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L297) · [lz4hc.h:304](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L304)
 
@@ -2995,10 +2995,10 @@ Source: [lz4hc.c:1697](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `LZ4_streamHC_t *` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4LIB_API void LZ4_resetStreamHC_fast ( LZ4_streamHC_t * streamHCPtr , int compressionLevel )
@@ -3045,10 +3045,10 @@ just by resetting it, using LZ4_resetStreamHC_fast().
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`LZ4_resetStreamHC_fast`](../archive.lm2#L1925):**
 
 ```lm2
-archive\lz4\resetStreamHC_fast(streamHCPtr := input_streamHCPtr; compressionLevel := input_compressionLevel)
+archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3061,9 +3061,9 @@ Source: [lz4hc.h:115](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Parameter of the source C declaration. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
 
 ```c
 LZ4LIB_API void LZ4_resetStream_fast ( LZ4_stream_t * streamPtr )
@@ -3091,10 +3091,10 @@ Invoking LZ4_resetStream_fast() before is redundant, and even counterproductive.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`LZ4_resetStream_fast`](../archive.lm2#L2495):**
 
 ```lm2
-archive\lz4\resetStream_fast(streamPtr := input_streamPtr)
+archive\lz4\resetStream_fast(input_streamPtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3107,11 +3107,11 @@ Source: [lz4.h:345](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Parameter of the source C declaration. |
-| `safeBuffer` | `char *` | Parameter of the source C declaration. |
-| `maxDictSize` | `int` | Parameter of the source C declaration. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `safeBuffer` | `@char` | — |
+| `maxDictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_saveDict ( LZ4_stream_t * streamPtr , char * safeBuffer , int maxDictSize )
@@ -3129,10 +3129,10 @@ one can therefore call LZ4_compress_fast_continue() right after.
 
 : saved dictionary size in bytes (necessarily <= dictSize), or 0 if error.
 
-**Call shape:**
+**Call shape [`LZ4_saveDict`](../archive.lm2#L2036):**
 
 ```lm2
-archive\lz4\saveDict(streamPtr := input_streamPtr; safeBuffer := input_safeBuffer; maxDictSize := input_maxDictSize)
+archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3145,11 +3145,11 @@ Source: [lz4.c:1958](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `streamHCPtr` | `LZ4_streamHC_t *` | Parameter of the source C declaration. |
-| `safeBuffer` | `char *` | Parameter of the source C declaration. |
-| `maxDictSize` | `int` | Parameter of the source C declaration. |
+| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `safeBuffer` | `@char` | — |
+| `maxDictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_saveDictHC ( LZ4_streamHC_t * streamHCPtr , char * safeBuffer , int maxDictSize )
@@ -3167,10 +3167,10 @@ This function is always successful, and expects its arguments to be valid.
 To this end, let's remind that (NULL,0) is valid,
 but (NULL,!0) is not, and will result in a segfault (or assert() depending on compilation mode).
 
-**Call shape:**
+**Call shape [`LZ4_saveDictHC`](../archive.lm2#L1943):**
 
 ```lm2
-archive\lz4\saveDictHC(streamHCPtr := input_streamHCPtr; safeBuffer := input_safeBuffer; maxDictSize := input_maxDictSize)
+archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3183,10 +3183,10 @@ Source: [lz4hc.c:1851](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamHCPtr` | `LZ4_streamHC_t *` | Parameter of the source C declaration. |
-| `compressionLevel` | `int` | Parameter of the source C declaration. |
+| `LZ4_streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4LIB_STATIC_API void LZ4_setCompressionLevel ( LZ4_streamHC_t * LZ4_streamHCPtr , int compressionLevel )
@@ -3196,10 +3196,10 @@ v1.8.0+ (experimental) It's possible to change compression level between success
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`LZ4_setCompressionLevel`](../archive.lm2#L1898):**
 
 ```lm2
-archive\lz4\setCompressionLevel(LZ4_streamHCPtr := input_LZ4_streamHCPtr; compressionLevel := input_compressionLevel)
+archive\lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3212,11 +3212,11 @@ Source: [lz4hc.h:333](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `LZ4_streamDecode` | `LZ4_streamDecode_t *` | Parameter of the source C declaration. |
-| `dictionary` | `const char *` | Parameter of the source C declaration. |
-| `dictSize` | `int` | Parameter of the source C declaration. |
+| `LZ4_streamDecode` | `@c.LZ4_streamDecode_t` | — |
+| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_setStreamDecode ( LZ4_streamDecode_t * LZ4_streamDecode , const char * dictionary , int dictSize )
@@ -3231,10 +3231,10 @@ Loading a size of 0 is allowed (same effect as no dictionary).
 
 **Result:** : 1 if OK, 0 if error
 
-**Call shape:**
+**Call shape [`LZ4_setStreamDecode`](../archive.lm2#L1779):**
 
 ```lm2
-archive\lz4\setStreamDecode(LZ4_streamDecode := input_LZ4_streamDecode; dictionary := input_dictionary; dictSize := input_dictSize)
+archive\lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3257,7 +3257,7 @@ Same as LZ4_compress_fast(), using an externally allocated memory space for its 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_sizeofState`](../archive.lm2#L2320):**
 
 ```lm2
 archive\lz4\sizeofState()
@@ -3283,7 +3283,7 @@ Same as LZ4_compress_HC(), but using an externally allocated memory segment for 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_sizeofStateHC`](../archive.lm2#L2328):**
 
 ```lm2
 archive\lz4\sizeofStateHC()
@@ -3313,7 +3313,7 @@ Local Utils
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`LZ4_versionNumber`](../archive.lm2#L2334):**
 
 ```lm2
 archive\lz4\versionNumber()
@@ -3339,7 +3339,7 @@ LZ4LIB_API const char * LZ4_versionString ( void )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`LZ4_versionString`](../archive.lm2#L2303):**
 
 ```lm2
 archive\lz4\versionString()
@@ -3355,11 +3355,11 @@ Source: [lz4.h:147](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
-| `seed` | `unsigned int` | Parameter of the source C declaration. |
+| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `length` | `size_t` | — |
+| `seed` | `unsigned` | — |
 
 ```c
 XXH_PUBLIC_API XXH32_hash_t XXH32 ( const void * input , size_t length , unsigned int seed )
@@ -3369,10 +3369,10 @@ Calculate the 32-bit hash of sequence "length" bytes stored at memory address "i
 
 **Native result:** `XXH32_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH32`](../archive.lm2#L1279):**
 
 ```lm2
-archive\lz4\XXH32(input := input_input; length := input_length; seed := input_seed)
+archive\lz4\XXH32(input_input input_length input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3385,10 +3385,10 @@ Source: [xxhash.h:164](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `XXH32_canonical_t *` | Parameter of the source C declaration. |
-| `hash` | `XXH32_hash_t` | Parameter of the source C declaration. |
+| `dst` | `@c.XXH32_canonical_t` | — |
+| `hash` | `c.XXH32_hash_t` | — |
 
 ```c
 XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )
@@ -3398,10 +3398,10 @@ Default XXH result types are basic unsigned 32 and 64 bits. The canonical repres
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`XXH32_canonicalFromHash`](../archive.lm2#L2067):**
 
 ```lm2
-archive\lz4\XXH32_canonicalFromHash(dst := input_dst; hash := input_hash)
+archive\lz4\XXH32_canonicalFromHash(input_dst input_hash)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3414,10 +3414,10 @@ Source: [xxhash.c:559](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst_state` | `XXH32_state_t *` | Parameter of the source C declaration. |
-| `src_state` | `const XXH32_state_t *` | Parameter of the source C declaration. |
+| `dst_state` | `@c.XXH32_state_t` | — |
+| `src_state` | `c.lmx_systems_lz4_readonly_XXH32_state_t_2031e1bb90` | — |
 
 ```c
 XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )
@@ -3425,10 +3425,10 @@ XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_st
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`XXH32_copyState`](../archive.lm2#L2078):**
 
 ```lm2
-archive\lz4\XXH32_copyState(dst_state := input_dst_state; src_state := input_src_state)
+archive\lz4\XXH32_copyState(input_dst_state input_src_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3453,7 +3453,7 @@ XXH_PUBLIC_API XXH32_state_t * XXH32_createState ( void )
 
 **Native result:** `XXH32_state_t *`.
 
-**Call shape:**
+**Call shape [`XXH32_createState`](../archive.lm2#L2372):**
 
 ```lm2
 archive\lz4\XXH32_createState()
@@ -3469,9 +3469,9 @@ Source: [xxhash.c:420](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `const XXH32_state_t *` | Parameter of the source C declaration. |
+| `statePtr` | `c.lmx_systems_lz4_readonly_XXH32_state_t_2031e1bb90` | — |
 
 ```c
 XXH_PUBLIC_API XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
@@ -3479,10 +3479,10 @@ XXH_PUBLIC_API XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
 
 **Native result:** `XXH32_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH32_digest`](../archive.lm2#L922):**
 
 ```lm2
-archive\lz4\XXH32_digest(statePtr := input_statePtr)
+archive\lz4\XXH32_digest(input_statePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3497,9 +3497,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH32_state_t *` | Parameter of the source C declaration. |
+| `statePtr` | `@c.XXH32_state_t` | — |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
@@ -3507,10 +3507,10 @@ XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape:**
+**Call shape [`XXH32_freeState`](../archive.lm2#L2518):**
 
 ```lm2
-archive\lz4\XXH32_freeState(statePtr := input_statePtr)
+archive\lz4\XXH32_freeState(input_statePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3525,9 +3525,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const XXH32_canonical_t *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_systems_lz4_readonly_XXH32_canonical_t_60f849018d` | — |
 
 ```c
 XXH_PUBLIC_API XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * src )
@@ -3535,10 +3535,10 @@ XXH_PUBLIC_API XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * 
 
 **Native result:** `XXH32_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH32_hashFromCanonical`](../archive.lm2#L912):**
 
 ```lm2
-archive\lz4\XXH32_hashFromCanonical(src := input_src)
+archive\lz4\XXH32_hashFromCanonical(input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3553,10 +3553,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH32_state_t *` | Parameter of the source C declaration. |
-| `seed` | `unsigned int` | Parameter of the source C declaration. |
+| `statePtr` | `@c.XXH32_state_t` | — |
+| `seed` | `unsigned` | — |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , unsigned int seed )
@@ -3564,10 +3564,10 @@ XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , unsigned i
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape:**
+**Call shape [`XXH32_reset`](../archive.lm2#L2104):**
 
 ```lm2
-archive\lz4\XXH32_reset(statePtr := input_statePtr; seed := input_seed)
+archive\lz4\XXH32_reset(input_statePtr input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3582,11 +3582,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH32_state_t *` | Parameter of the source C declaration. |
-| `input` | `const void *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
+| `statePtr` | `@c.XXH32_state_t` | — |
+| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `length` | `size_t` | — |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const void * input , size_t length )
@@ -3594,10 +3594,10 @@ XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const voi
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape:**
+**Call shape [`XXH32_update`](../archive.lm2#L2092):**
 
 ```lm2
-archive\lz4\XXH32_update(statePtr := input_statePtr; input := input_input; length := input_length)
+archive\lz4\XXH32_update(input_statePtr input_input input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3612,11 +3612,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const void *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
-| `seed` | `unsigned long long` | Parameter of the source C declaration. |
+| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `length` | `size_t` | — |
+| `seed` | `c.lmx_systems_lz4_unsigned_long_long_11da1ec8e9` | — |
 
 ```c
 XXH_PUBLIC_API XXH64_hash_t XXH64 ( const void * input , size_t length , unsigned long long seed )
@@ -3626,10 +3626,10 @@ Calculate the 64-bit hash of sequence of length "len" stored at memory address "
 
 **Native result:** `XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH64`](../archive.lm2#L1262):**
 
 ```lm2
-archive\lz4\XXH64(input := input_input; length := input_length; seed := input_seed)
+archive\lz4\XXH64(input_input input_length input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3642,10 +3642,10 @@ Source: [xxhash.h:221](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `XXH64_canonical_t *` | Parameter of the source C declaration. |
-| `hash` | `XXH64_hash_t` | Parameter of the source C declaration. |
+| `dst` | `@c.XXH64_canonical_t` | — |
+| `hash` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_hash_t hash )
@@ -3655,10 +3655,10 @@ XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_ha
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`XXH64_canonicalFromHash`](../archive.lm2#L2116):**
 
 ```lm2
-archive\lz4\XXH64_canonicalFromHash(dst := input_dst; hash := input_hash)
+archive\lz4\XXH64_canonicalFromHash(input_dst input_hash)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3671,10 +3671,10 @@ Source: [xxhash.c:1016](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dst_state` | `XXH64_state_t *` | Parameter of the source C declaration. |
-| `src_state` | `const XXH64_state_t *` | Parameter of the source C declaration. |
+| `dst_state` | `@c.XXH64_state_t` | — |
+| `src_state` | `c.lmx_systems_lz4_readonly_XXH64_state_t_6a8f7deb85` | — |
 
 ```c
 XXH_PUBLIC_API void XXH64_copyState ( XXH64_state_t * dst_state , const XXH64_state_t * src_state )
@@ -3682,10 +3682,10 @@ XXH_PUBLIC_API void XXH64_copyState ( XXH64_state_t * dst_state , const XXH64_st
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`XXH64_copyState`](../archive.lm2#L2127):**
 
 ```lm2
-archive\lz4\XXH64_copyState(dst_state := input_dst_state; src_state := input_src_state)
+archive\lz4\XXH64_copyState(input_dst_state input_src_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3710,7 +3710,7 @@ XXH_PUBLIC_API XXH64_state_t * XXH64_createState ( void )
 
 **Native result:** `XXH64_state_t *`.
 
-**Call shape:**
+**Call shape [`XXH64_createState`](../archive.lm2#L2381):**
 
 ```lm2
 archive\lz4\XXH64_createState()
@@ -3726,9 +3726,9 @@ Source: [xxhash.c:881](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `const XXH64_state_t *` | Parameter of the source C declaration. |
+| `statePtr` | `c.lmx_systems_lz4_readonly_XXH64_state_t_6a8f7deb85` | — |
 
 ```c
 XXH_PUBLIC_API XXH64_hash_t XXH64_digest ( const XXH64_state_t * statePtr )
@@ -3736,10 +3736,10 @@ XXH_PUBLIC_API XXH64_hash_t XXH64_digest ( const XXH64_state_t * statePtr )
 
 **Native result:** `XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH64_digest`](../archive.lm2#L942):**
 
 ```lm2
-archive\lz4\XXH64_digest(statePtr := input_statePtr)
+archive\lz4\XXH64_digest(input_statePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3754,9 +3754,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH64_state_t *` | Parameter of the source C declaration. |
+| `statePtr` | `@c.XXH64_state_t` | — |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
@@ -3764,10 +3764,10 @@ XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape:**
+**Call shape [`XXH64_freeState`](../archive.lm2#L2528):**
 
 ```lm2
-archive\lz4\XXH64_freeState(statePtr := input_statePtr)
+archive\lz4\XXH64_freeState(input_statePtr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3782,9 +3782,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const XXH64_canonical_t *` | Parameter of the source C declaration. |
+| `src` | `c.lmx_systems_lz4_readonly_XXH64_canonical_t_70ede369da` | — |
 
 ```c
 XXH_PUBLIC_API XXH64_hash_t XXH64_hashFromCanonical ( const XXH64_canonical_t * src )
@@ -3792,10 +3792,10 @@ XXH_PUBLIC_API XXH64_hash_t XXH64_hashFromCanonical ( const XXH64_canonical_t * 
 
 **Native result:** `XXH64_hash_t`.
 
-**Call shape:**
+**Call shape [`XXH64_hashFromCanonical`](../archive.lm2#L932):**
 
 ```lm2
-archive\lz4\XXH64_hashFromCanonical(src := input_src)
+archive\lz4\XXH64_hashFromCanonical(input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3810,10 +3810,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH64_state_t *` | Parameter of the source C declaration. |
-| `seed` | `unsigned long long` | Parameter of the source C declaration. |
+| `statePtr` | `@c.XXH64_state_t` | — |
+| `seed` | `c.lmx_systems_lz4_unsigned_long_long_11da1ec8e9` | — |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH64_state_t * statePtr , unsigned long long seed )
@@ -3821,10 +3821,10 @@ XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH64_state_t * statePtr , unsigned l
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape:**
+**Call shape [`XXH64_reset`](../archive.lm2#L2153):**
 
 ```lm2
-archive\lz4\XXH64_reset(statePtr := input_statePtr; seed := input_seed)
+archive\lz4\XXH64_reset(input_statePtr input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3839,11 +3839,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `statePtr` | `XXH64_state_t *` | Parameter of the source C declaration. |
-| `input` | `const void *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
+| `statePtr` | `@c.XXH64_state_t` | — |
+| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `length` | `size_t` | — |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH64_state_t * statePtr , const void * input , size_t length )
@@ -3851,10 +3851,10 @@ XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH64_state_t * statePtr , const voi
 
 **Native result:** `XXH_errorcode`.
 
-**Call shape:**
+**Call shape [`XXH64_update`](../archive.lm2#L2141):**
 
 ```lm2
-archive\lz4\XXH64_update(statePtr := input_statePtr; input := input_input; length := input_length)
+archive\lz4\XXH64_update(input_statePtr input_input input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3879,7 +3879,7 @@ XXH_PUBLIC_API unsigned XXH_versionNumber ( void )
 
 **Native result:** `unsigned`.
 
-**Call shape:**
+**Call shape [`XXH_versionNumber`](../archive.lm2#L2404):**
 
 ```lm2
 archive\lz4\XXH_versionNumber()

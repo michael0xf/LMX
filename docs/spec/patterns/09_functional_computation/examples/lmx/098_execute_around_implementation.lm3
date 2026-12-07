@@ -11,8 +11,8 @@ FxAround:
         @: useResource action
         @: callArguments arguments
         @: resourceArgs (copy(()))
-        sys\resize(resourceArgs; 1)
-        resourceArgs[0] := FxApply\apply(openResource; ())
+        sys\resize(resourceArgs 1)
+        resourceArgs[0] := FxApply\apply(openResource, ())
         finally:
-            FxApply\apply(closeResource; resourceArgs)
-        return: FxApply\apply(useResource; FxAppend\append(resourceArgs; callArguments))
+            FxApply\apply(closeResource resourceArgs)
+        return: FxApply\apply(useResource, FxAppend\append(resourceArgs callArguments))

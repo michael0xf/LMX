@@ -4,15 +4,17 @@ Pinned source version: `pinned snapshot 2024-07-05`. License: NOASSERTION.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_4740df7b22b29d1d"></a>
 ## `activation_function`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `double` | Parameter of the source C declaration. |
-| `func` | `ActivationFunction` | Parameter of the source C declaration. |
+| `x` | `double` | — |
+| `func` | `c.ActivationFunction` | — |
 
 ```c
 double activation_function ( double x , ActivationFunction func )
@@ -20,10 +22,10 @@ double activation_function ( double x , ActivationFunction func )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`activation_function`](../ml.lm2#L42):**
 
 ```lm2
-ml\afan_neural_network\activation_function(x := input_x; func := input_func)
+ml\afan_neural_network\activation_function(input_x input_func)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,10 +40,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `double` | Parameter of the source C declaration. |
-| `func` | `ActivationFunction` | Parameter of the source C declaration. |
+| `x` | `double` | — |
+| `func` | `c.ActivationFunction` | — |
 
 ```c
 double activation_function_derivative ( double x , ActivationFunction func )
@@ -49,10 +51,10 @@ double activation_function_derivative ( double x , ActivationFunction func )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`activation_function_derivative`](../ml.lm2#L48):**
 
 ```lm2
-ml\afan_neural_network\activation_function_derivative(x := input_x; func := input_func)
+ml\afan_neural_network\activation_function_derivative(input_x input_func)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,11 +69,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `NeuralNetwork *` | Parameter of the source C declaration. |
-| `expected_output` | `double *` | Parameter of the source C declaration. |
-| `learning_rate` | `double` | Parameter of the source C declaration. |
+| `network` | `@c.NeuralNetwork` | — |
+| `expected_output` | `@double` | — |
+| `learning_rate` | `double` | — |
 
 ```c
 void backward_propagation ( NeuralNetwork * network , double * expected_output , double learning_rate )
@@ -79,10 +81,10 @@ void backward_propagation ( NeuralNetwork * network , double * expected_output ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`backward_propagation`](../ml.lm2#L127):**
 
 ```lm2
-ml\afan_neural_network\backward_propagation(network := input_network; expected_output := input_expected_output; learning_rate := input_learning_rate)
+ml\afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,10 +99,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `output` | `double` | Parameter of the source C declaration. |
-| `expected_output` | `double` | Parameter of the source C declaration. |
+| `output` | `double` | — |
+| `expected_output` | `double` | — |
 
 ```c
 double compute_error ( double output , double expected_output )
@@ -111,15 +113,15 @@ double compute_error ( double output , double expected_output )
 **LMX example:**
 
 ```lm2
-ml\afan_neural_network\compute_error(3.0; 1.0)
+ml\afan_neural_network\compute_error(3.0 1.0)
 ```
 
 Source-grounded example from the component help. Expected result: 2.0. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`compute_error`](../ml.lm2#L30):**
 
 ```lm2
-ml\afan_neural_network\compute_error(output := input_output; expected_output := input_expected_output)
+ml\afan_neural_network\compute_error(input_output input_expected_output)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -134,12 +136,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `output` | `double *` | Parameter of the source C declaration. |
-| `expected_output` | `double *` | Parameter of the source C declaration. |
-| `length` | `int` | Parameter of the source C declaration. |
-| `loss_function` | `LossFunction` | Parameter of the source C declaration. |
+| `output` | `@double` | — |
+| `expected_output` | `@double` | — |
+| `length` | `int` | — |
+| `loss_function` | `c.LossFunction` | — |
 
 ```c
 double compute_loss ( double * output , double * expected_output , int length , LossFunction loss_function )
@@ -147,10 +149,10 @@ double compute_loss ( double * output , double * expected_output , int length , 
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`compute_loss`](../ml.lm2#L143):**
 
 ```lm2
-ml\afan_neural_network\compute_loss(output := input_output; expected_output := input_expected_output; length := input_length; loss_function := input_loss_function)
+ml\afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -165,11 +167,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `output` | `double` | Parameter of the source C declaration. |
-| `expected_output` | `double` | Parameter of the source C declaration. |
-| `loss_function` | `LossFunction` | Parameter of the source C declaration. |
+| `output` | `double` | — |
+| `expected_output` | `double` | — |
+| `loss_function` | `c.LossFunction` | — |
 
 ```c
 double compute_loss_derivative ( double output , double expected_output , LossFunction loss_function )
@@ -177,10 +179,10 @@ double compute_loss_derivative ( double output , double expected_output , LossFu
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`compute_loss_derivative`](../ml.lm2#L62):**
 
 ```lm2
-ml\afan_neural_network\compute_loss_derivative(output := input_output; expected_output := input_expected_output; loss_function := input_loss_function)
+ml\afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,12 +197,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `num_layers` | `int` | Parameter of the source C declaration. |
-| `neurons_per_layer` | `const int *` | Parameter of the source C declaration. |
-| `activation` | `ActivationFunction` | Parameter of the source C declaration. |
-| `lossFunction` | `LossFunction` | Parameter of the source C declaration. |
+| `num_layers` | `int` | — |
+| `neurons_per_layer` | `c.lmx_micro_mlp_afan_neural_network_readonly_int_83ab415c6f` | — |
+| `activation` | `c.ActivationFunction` | — |
+| `lossFunction` | `c.LossFunction` | — |
 
 ```c
 NeuralNetwork * create_network ( int num_layers , const int * neurons_per_layer , ActivationFunction activation , LossFunction lossFunction )
@@ -210,10 +212,10 @@ Created by afan on 2024/7/6.
 
 **Native result:** `NeuralNetwork *`.
 
-**Call shape:**
+**Call shape [`create_network`](../ml.lm2#L79):**
 
 ```lm2
-ml\afan_neural_network\create_network(num_layers := input_num_layers; neurons_per_layer := input_neurons_per_layer; activation := input_activation; lossFunction := input_lossFunction)
+ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -226,10 +228,10 @@ Source: [neural_network.c:1](https://github.com/afan0918/Neural-Network/blob/739
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `NeuralNetwork *` | Parameter of the source C declaration. |
-| `input` | `const double *` | Parameter of the source C declaration. |
+| `network` | `@c.NeuralNetwork` | — |
+| `input` | `c.lmx_micro_mlp_afan_neural_network_readonly_double_4429459082` | — |
 
 ```c
 void forward_propagation ( NeuralNetwork * network , const double * input )
@@ -237,10 +239,10 @@ void forward_propagation ( NeuralNetwork * network , const double * input )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`forward_propagation`](../ml.lm2#L101):**
 
 ```lm2
-ml\afan_neural_network\forward_propagation(network := input_network; input := input_input)
+ml\afan_neural_network\forward_propagation(input_network input_input)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -255,9 +257,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `NeuralNetwork *` | Parameter of the source C declaration. |
+| `network` | `@c.NeuralNetwork` | — |
 
 ```c
 void free_network ( NeuralNetwork * network )
@@ -265,10 +267,10 @@ void free_network ( NeuralNetwork * network )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`free_network`](../ml.lm2#L152):**
 
 ```lm2
-ml\afan_neural_network\free_network(network := input_network)
+ml\afan_neural_network\free_network(input_network)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -283,11 +285,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `NeuralNetwork *` | Parameter of the source C declaration. |
-| `min` | `double` | Parameter of the source C declaration. |
-| `max` | `double` | Parameter of the source C declaration. |
+| `network` | `@c.NeuralNetwork` | — |
+| `min` | `double` | — |
+| `max` | `double` | — |
 
 ```c
 void initialize_weights ( NeuralNetwork * network , double min , double max )
@@ -295,10 +297,10 @@ void initialize_weights ( NeuralNetwork * network , double min , double max )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`initialize_weights`](../ml.lm2#L114):**
 
 ```lm2
-ml\afan_neural_network\initialize_weights(network := input_network; min := input_min; max := input_max)
+ml\afan_neural_network\initialize_weights(input_network input_min input_max)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -313,9 +315,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_micro_mlp_afan_neural_network_readonly_char_be62b09105` | — |
 
 ```c
 NeuralNetwork * load_network ( const char * filename )
@@ -323,10 +325,10 @@ NeuralNetwork * load_network ( const char * filename )
 
 **Native result:** `NeuralNetwork *`.
 
-**Call shape:**
+**Call shape [`load_network`](../ml.lm2#L18):**
 
 ```lm2
-ml\afan_neural_network\load_network(filename := input_filename)
+ml\afan_neural_network\load_network(input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -341,10 +343,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `network` | `NeuralNetwork *` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
+| `network` | `@c.NeuralNetwork` | — |
+| `filename` | `c.lmx_micro_mlp_afan_neural_network_readonly_char_be62b09105` | — |
 
 ```c
 void save_network ( NeuralNetwork * network , const char * filename )
@@ -352,10 +354,10 @@ void save_network ( NeuralNetwork * network , const char * filename )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`save_network`](../ml.lm2#L90):**
 
 ```lm2
-ml\afan_neural_network\save_network(network := input_network; filename := input_filename)
+ml\afan_neural_network\save_network(input_network input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

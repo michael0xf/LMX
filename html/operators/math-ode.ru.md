@@ -14,7 +14,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L34845) | Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач. |
+| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L34891) | Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач. |
 
 ## Содержание
 
@@ -34,7 +34,7 @@
 
 - [`math\ode\lsoda_create_ctx`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_186995b9895bbc05)
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `lsoda_create_ctx`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [lsoda.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L43)
 
@@ -42,20 +42,20 @@
 
 - [`math\ode\lsoda_create_opt`](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_989a0dc62724e5e0)
 
-  **Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+  **Форма вызова `lsoda_create_opt`:** Объявление f() в C99 не задаёт требования к argument
 
   Источник: [lsoda.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L44)
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#method-capi_989a0dc62724e5e0).
 
-- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L34899)
+- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L34945)
 
   готовит lsoda_context_t с опциями. используйте lsoda_free в context после того, как context больше не используется.
 
-  **Форма вызова:**
+  **Форма вызова [`lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L34945):**
 
   ```lm2
-  math\ode\liblsoda\lsoda_prepare(ctx := input_ctx; opt := input_opt)
+  math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,14 +75,14 @@
 | `y` | Изменяемый массив из `ctx.neq` значений: начальное состояние на входе, найденное решение на выходе. |
 | `t`, `tout` | `t` — изменяемое текущее время, `tout` — целевое. Их единицы должны совпадать с независимой переменной callback. |
 
-- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L34886)
+- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L34932)
 
   интегрировать от t к tout в context ctx.
 
-  **Форма вызова:**
+  **Форма вызова [`lsoda`](../../docs/core_catalog/bindings/math.lm2#L34932):**
 
   ```lm2
-  math\ode\liblsoda\lsoda(ctx := input_ctx; y := input_y; t := input_t; tout := input_tout)
+  math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -107,7 +107,7 @@ Examples:
         double: tout
         return: int
         run:
-            return: math\ode\lsoda(ctx := ctx; y := y; t := t; tout := tout)
+            return: math\ode\lsoda(ctx y t tout)
 ```
 
 Нативные входы этого примера:
@@ -148,14 +148,14 @@ Examples:
 | `ctx` | Контекст для reset либо освобождения внутренней рабочей памяти; сам блок контекста остаётся у вызывающего. |
 | `opt` | Блок параметров; `lsoda_free_opt` освобождает также принадлежащие ему массивы допусков. |
 
-- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L34854)
+- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L34900)
 
   Уничтожьте context, обратите внимание, что memory, содержащая context, не освобождается, поскольку это может быть автоматическая переменная в stack вызывающего объекта.
 
-  **Форма вызова:**
+  **Форма вызова [`lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L34900):**
 
   ```lm2
-  math\ode\liblsoda\lsoda_free(ctx := input_ctx)
+  math\ode\liblsoda\lsoda_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -164,12 +164,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#method-capi_fce998da4c5b1e9d).
 
-- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L34869)
+- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L34915)
 
-  **Форма вызова:**
+  **Форма вызова [`lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L34915):**
 
   ```lm2
-  math\ode\liblsoda\lsoda_free_opt(opt := input_opt)
+  math\ode\liblsoda\lsoda_free_opt(input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -178,14 +178,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#method-capi_8a5ab182ea4a8ad6).
 
-- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L34860)
+- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L34906)
 
   Чтобы повторно использовать context для другой проблемы (не продолжая текущую проблему!), вызовите lsoda_reset.
 
-  **Форма вызова:**
+  **Форма вызова [`lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L34906):**
 
   ```lm2
-  math\ode\liblsoda\lsoda_reset(ctx := input_ctx)
+  math\ode\liblsoda\lsoda_reset(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

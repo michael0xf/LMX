@@ -49,8 +49,8 @@ Point:
         return: x * 10 + y
     demo:
         throws: ReceiverParent
-        @: original bindFields(@Point\score; (int: x 7))
-        @: replica bindFields(original; (int: y 9))
+        @: original bindFields(@Point\score, (int: x 7))
+        @: replica bindFields(original, (int: y 9))
         return: original() + replica()
 ```
 Внешний вызов: `Point\demo()`. Он не входит в подсчёт.
@@ -72,10 +72,10 @@ Point:
     score:
         return: x * 10 + y
     demo:
-        @: original (merge(@Point; ()))
+        @: original (merge(@Point, ()))
         original := parent(original\score)
         original\x := 7
-        @: replica (merge(original; ()))
+        @: replica (merge(original, ()))
         replica := parent(replica\score)
         replica\y := 9
         return: original\score() + replica\score()
@@ -110,8 +110,8 @@ RxComposeData:
         @: data parent(code)
         if: data = 0
             throw: ReceiverParent()
-        int: bodyIndex sys\indexof(code; data)
-        @: composed (merge(data; overlay))
+        int: bodyIndex sys\indexof(code data)
+        @: composed (merge(data overlay))
         return: composed[bodyIndex]
 
 RxBindFields:
@@ -120,7 +120,7 @@ RxBindFields:
     return: @
     bindFields:
         throws: ReceiverParent
-        return: RxComposeData\composeData(operation; bindings)
+        return: RxComposeData\composeData(operation bindings)
 ```
 | Учитываемая часть | Непробельные символы | Строки |
 | --- | ---: | ---: |

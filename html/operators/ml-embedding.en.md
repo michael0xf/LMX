@@ -29,10 +29,10 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
 - [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L187)
 
-  **Call shape:**
+  **Call shape [`lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L187):**
 
   ```lm2
-  ml\embedding\static_embeddings\lmx_embedding_status_string(status := input_status)
+  ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -45,10 +45,10 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
   Arithmetic mean of the rows selected by ids, optionally L2-normalized.
 
-  **Call shape:**
+  **Call shape [`lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L208):**
 
   ```lm2
-  ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(table := input_table; ids := input_ids; token_count := input_token_count; normalize := input_normalize; output := input_output; output_count := input_output_count)
+  ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -75,7 +75,7 @@ Examples:
         size_t: output_count
         return: c.lmx_embedding_status
         run:
-            return: ml\embedding\lmx_static_embeddings_encode_ids(table := table; ids := ids; token_count := token_count; normalize := normalize; output := output; output_count := output_count)
+            return: ml\embedding\lmx_static_embeddings_encode_ids(table ids token_count normalize output output_count)
 ```
 
 Native inputs of this example:

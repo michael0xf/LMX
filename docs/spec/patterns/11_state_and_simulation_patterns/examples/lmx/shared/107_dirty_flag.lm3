@@ -9,7 +9,7 @@ CacheMake:
     return: @
     make:
         @: state (@: values 0; int: dirty 1; int: cached 0; int: rebuilds 0)
-        return: CacheWrite\reset(state; values)
+        return: CacheWrite\reset(state values)
 
 CacheWrite:
     @CachedMaximum: state

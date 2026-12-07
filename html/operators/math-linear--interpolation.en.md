@@ -33,10 +33,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
   **Result:** B(s)
 
-  **Call shape:**
+  **Call shape [`glm_bezier`](../../docs/core_catalog/bindings/math.lm2#L16243):**
 
   ```lm2
-  math\linear\cglm\bezier(s := input_s; p0 := input_p0; c0 := input_c0; c1 := input_c1; p1 := input_p1)
+  math\linear\cglm\bezier(input_s input_p0 input_c0 input_c1 input_p1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -51,10 +51,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
   **Result:** parameter to use in cubic equation
 
-  **Call shape:**
+  **Call shape [`glm_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L16205):**
 
   ```lm2
-  math\linear\cglm\decasteljau(prm := input_prm; p0 := input_p0; c0 := input_c0; c1 := input_c1; p1 := input_p1)
+  math\linear\cglm\decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,10 +69,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
   **Result:** H(s)
 
-  **Call shape:**
+  **Call shape [`glm_hermite`](../../docs/core_catalog/bindings/math.lm2#L16280):**
 
   ```lm2
-  math\linear\cglm\hermite(s := input_s; p0 := input_p0; t0 := input_t0; t1 := input_t1; p1 := input_p1)
+  math\linear\cglm\hermite(input_s input_p0 input_t0 input_t1 input_p1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -83,43 +83,43 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L16252)
 
-  **Call shape:**
+  **Call shape [`glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L16252):**
 
   ```lm2
-  math\linear\cglm\glmc_bezier(s := input_s; p0 := input_p0; c0 := input_c0; c1 := input_c1; p1 := input_p1)
+  math\linear\cglm\glmc_bezier(input_s input_p0 input_c0 input_c1 input_p1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bezier.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/bezier.h#L18)
+  Source: [bezier.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/bezier.h#L18) · [bezier.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/bezier.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2593c52a3e5822fa).
 
 - [`math\linear\glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L16214)
 
-  **Call shape:**
+  **Call shape [`glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L16214):**
 
   ```lm2
-  math\linear\cglm\glmc_decasteljau(prm := input_prm; p0 := input_p0; c0 := input_c0; c1 := input_c1; p1 := input_p1)
+  math\linear\cglm\glmc_decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bezier.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/bezier.h#L26)
+  Source: [bezier.h:26](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/bezier.h#L26) · [bezier.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/bezier.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c8f94be680f2e5cb).
 
 - [`math\linear\glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L16269)
 
-  **Call shape:**
+  **Call shape [`glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L16269):**
 
   ```lm2
-  math\linear\cglm\glmc_hermite(s := input_s; p0 := input_p0; t0 := input_t0; t1 := input_t1; p1 := input_p1)
+  math\linear\cglm\glmc_hermite(input_s input_p0 input_t0 input_t1 input_p1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bezier.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/bezier.h#L22)
+  Source: [bezier.h:22](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/bezier.h#L22) · [bezier.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/bezier.c#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fea9dcbbc8083d2e).
 
@@ -130,10 +130,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L16332)
 
-  **Call shape:**
+  **Call shape [`glm_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L16332):**
 
   ```lm2
-  math\linear\cglm\ease_back_in(t := input_t)
+  math\linear\cglm\ease_back_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -144,10 +144,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L16337)
 
-  **Call shape:**
+  **Call shape [`glm_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L16337):**
 
   ```lm2
-  math\linear\cglm\ease_back_inout(t := input_t)
+  math\linear\cglm\ease_back_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -158,10 +158,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L16342)
 
-  **Call shape:**
+  **Call shape [`glm_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L16342):**
 
   ```lm2
-  math\linear\cglm\ease_back_out(t := input_t)
+  math\linear\cglm\ease_back_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -172,10 +172,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L16347)
 
-  **Call shape:**
+  **Call shape [`glm_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L16347):**
 
   ```lm2
-  math\linear\cglm\ease_bounce_in(t := input_t)
+  math\linear\cglm\ease_bounce_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,10 +186,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L16352)
 
-  **Call shape:**
+  **Call shape [`glm_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L16352):**
 
   ```lm2
-  math\linear\cglm\ease_bounce_inout(t := input_t)
+  math\linear\cglm\ease_bounce_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -200,10 +200,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L16357)
 
-  **Call shape:**
+  **Call shape [`glm_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L16357):**
 
   ```lm2
-  math\linear\cglm\ease_bounce_out(t := input_t)
+  math\linear\cglm\ease_bounce_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,10 +214,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L16362)
 
-  **Call shape:**
+  **Call shape [`glm_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L16362):**
 
   ```lm2
-  math\linear\cglm\ease_circ_in(t := input_t)
+  math\linear\cglm\ease_circ_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -228,10 +228,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L16367)
 
-  **Call shape:**
+  **Call shape [`glm_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L16367):**
 
   ```lm2
-  math\linear\cglm\ease_circ_inout(t := input_t)
+  math\linear\cglm\ease_circ_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -242,10 +242,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L16372)
 
-  **Call shape:**
+  **Call shape [`glm_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L16372):**
 
   ```lm2
-  math\linear\cglm\ease_circ_out(t := input_t)
+  math\linear\cglm\ease_circ_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -256,10 +256,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L16377)
 
-  **Call shape:**
+  **Call shape [`glm_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L16377):**
 
   ```lm2
-  math\linear\cglm\ease_cubic_in(t := input_t)
+  math\linear\cglm\ease_cubic_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -270,10 +270,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L16382)
 
-  **Call shape:**
+  **Call shape [`glm_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L16382):**
 
   ```lm2
-  math\linear\cglm\ease_cubic_inout(t := input_t)
+  math\linear\cglm\ease_cubic_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -284,10 +284,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L16387)
 
-  **Call shape:**
+  **Call shape [`glm_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L16387):**
 
   ```lm2
-  math\linear\cglm\ease_cubic_out(t := input_t)
+  math\linear\cglm\ease_cubic_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -298,10 +298,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L16392)
 
-  **Call shape:**
+  **Call shape [`glm_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L16392):**
 
   ```lm2
-  math\linear\cglm\ease_elast_in(t := input_t)
+  math\linear\cglm\ease_elast_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -312,10 +312,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L16397)
 
-  **Call shape:**
+  **Call shape [`glm_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L16397):**
 
   ```lm2
-  math\linear\cglm\ease_elast_inout(t := input_t)
+  math\linear\cglm\ease_elast_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -326,10 +326,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L16402)
 
-  **Call shape:**
+  **Call shape [`glm_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L16402):**
 
   ```lm2
-  math\linear\cglm\ease_elast_out(t := input_t)
+  math\linear\cglm\ease_elast_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -340,10 +340,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L16407)
 
-  **Call shape:**
+  **Call shape [`glm_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L16407):**
 
   ```lm2
-  math\linear\cglm\ease_exp_in(t := input_t)
+  math\linear\cglm\ease_exp_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,10 +354,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L16412)
 
-  **Call shape:**
+  **Call shape [`glm_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L16412):**
 
   ```lm2
-  math\linear\cglm\ease_exp_inout(t := input_t)
+  math\linear\cglm\ease_exp_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -368,10 +368,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L16417)
 
-  **Call shape:**
+  **Call shape [`glm_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L16417):**
 
   ```lm2
-  math\linear\cglm\ease_exp_out(t := input_t)
+  math\linear\cglm\ease_exp_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -382,10 +382,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_linear`](../../docs/core_catalog/bindings/math.lm2#L16422)
 
-  **Call shape:**
+  **Call shape [`glm_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L16422):**
 
   ```lm2
-  math\linear\cglm\ease_linear(t := input_t)
+  math\linear\cglm\ease_linear(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -396,10 +396,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L16427)
 
-  **Call shape:**
+  **Call shape [`glm_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L16427):**
 
   ```lm2
-  math\linear\cglm\ease_quad_in(t := input_t)
+  math\linear\cglm\ease_quad_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -410,10 +410,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L16432)
 
-  **Call shape:**
+  **Call shape [`glm_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L16432):**
 
   ```lm2
-  math\linear\cglm\ease_quad_inout(t := input_t)
+  math\linear\cglm\ease_quad_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -424,10 +424,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L16437)
 
-  **Call shape:**
+  **Call shape [`glm_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L16437):**
 
   ```lm2
-  math\linear\cglm\ease_quad_out(t := input_t)
+  math\linear\cglm\ease_quad_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -438,10 +438,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L16442)
 
-  **Call shape:**
+  **Call shape [`glm_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L16442):**
 
   ```lm2
-  math\linear\cglm\ease_quart_in(t := input_t)
+  math\linear\cglm\ease_quart_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -452,10 +452,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L16447)
 
-  **Call shape:**
+  **Call shape [`glm_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L16447):**
 
   ```lm2
-  math\linear\cglm\ease_quart_inout(t := input_t)
+  math\linear\cglm\ease_quart_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -466,10 +466,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L16452)
 
-  **Call shape:**
+  **Call shape [`glm_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L16452):**
 
   ```lm2
-  math\linear\cglm\ease_quart_out(t := input_t)
+  math\linear\cglm\ease_quart_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,10 +480,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L16457)
 
-  **Call shape:**
+  **Call shape [`glm_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L16457):**
 
   ```lm2
-  math\linear\cglm\ease_quint_in(t := input_t)
+  math\linear\cglm\ease_quint_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -494,10 +494,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L16462)
 
-  **Call shape:**
+  **Call shape [`glm_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L16462):**
 
   ```lm2
-  math\linear\cglm\ease_quint_inout(t := input_t)
+  math\linear\cglm\ease_quint_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -508,10 +508,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L16467)
 
-  **Call shape:**
+  **Call shape [`glm_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L16467):**
 
   ```lm2
-  math\linear\cglm\ease_quint_out(t := input_t)
+  math\linear\cglm\ease_quint_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -522,10 +522,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L16472)
 
-  **Call shape:**
+  **Call shape [`glm_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L16472):**
 
   ```lm2
-  math\linear\cglm\ease_sine_in(t := input_t)
+  math\linear\cglm\ease_sine_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -536,10 +536,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L16477)
 
-  **Call shape:**
+  **Call shape [`glm_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L16477):**
 
   ```lm2
-  math\linear\cglm\ease_sine_inout(t := input_t)
+  math\linear\cglm\ease_sine_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -550,10 +550,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L16482)
 
-  **Call shape:**
+  **Call shape [`glm_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L16482):**
 
   ```lm2
-  math\linear\cglm\ease_sine_out(t := input_t)
+  math\linear\cglm\ease_sine_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -564,10 +564,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L16487)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L16487):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_back_in(t := input_t)
+  math\linear\cglm\glmc_ease_back_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -578,10 +578,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L16492)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L16492):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_back_inout(t := input_t)
+  math\linear\cglm\glmc_ease_back_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -592,10 +592,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L16497)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L16497):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_back_out(t := input_t)
+  math\linear\cglm\glmc_ease_back_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -606,10 +606,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L16502)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L16502):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_bounce_in(t := input_t)
+  math\linear\cglm\glmc_ease_bounce_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -620,10 +620,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L16507)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L16507):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_bounce_inout(t := input_t)
+  math\linear\cglm\glmc_ease_bounce_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -634,10 +634,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L16512)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L16512):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_bounce_out(t := input_t)
+  math\linear\cglm\glmc_ease_bounce_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -648,10 +648,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L16517)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L16517):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_circ_in(t := input_t)
+  math\linear\cglm\glmc_ease_circ_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -662,10 +662,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L16522)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L16522):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_circ_inout(t := input_t)
+  math\linear\cglm\glmc_ease_circ_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -676,10 +676,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L16527)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L16527):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_circ_out(t := input_t)
+  math\linear\cglm\glmc_ease_circ_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -690,10 +690,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L16532)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L16532):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_cubic_in(t := input_t)
+  math\linear\cglm\glmc_ease_cubic_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -704,10 +704,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L16537)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L16537):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_cubic_inout(t := input_t)
+  math\linear\cglm\glmc_ease_cubic_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -718,10 +718,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L16542)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L16542):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_cubic_out(t := input_t)
+  math\linear\cglm\glmc_ease_cubic_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -732,10 +732,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L16547)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L16547):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_elast_in(t := input_t)
+  math\linear\cglm\glmc_ease_elast_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,10 +746,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L16552)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L16552):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_elast_inout(t := input_t)
+  math\linear\cglm\glmc_ease_elast_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -760,10 +760,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L16557)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L16557):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_elast_out(t := input_t)
+  math\linear\cglm\glmc_ease_elast_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,10 +774,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L16562)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L16562):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_exp_in(t := input_t)
+  math\linear\cglm\glmc_ease_exp_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -788,10 +788,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L16567)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L16567):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_exp_inout(t := input_t)
+  math\linear\cglm\glmc_ease_exp_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -802,10 +802,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L16572)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L16572):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_exp_out(t := input_t)
+  math\linear\cglm\glmc_ease_exp_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -816,10 +816,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L16577)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L16577):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_linear(t := input_t)
+  math\linear\cglm\glmc_ease_linear(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -838,16 +838,24 @@ Interpolation computes a value between specified points or states. Linear varian
 
   Source-grounded example from the component help. Expected result: 0.0. Execution: NOT_RUN.
 
+  **Call shape [`glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L16582):**
+
+  ```lm2
+  math\linear\cglm\glmc_ease_quad_in(input_t)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [ease.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/ease.h#L34)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_849d06d403a165fa).
 
 - [`math\linear\glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L16587)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L16587):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quad_inout(t := input_t)
+  math\linear\cglm\glmc_ease_quad_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -858,10 +866,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L16592)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L16592):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quad_out(t := input_t)
+  math\linear\cglm\glmc_ease_quad_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -872,10 +880,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L16597)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L16597):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quart_in(t := input_t)
+  math\linear\cglm\glmc_ease_quart_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,10 +894,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L16602)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L16602):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quart_inout(t := input_t)
+  math\linear\cglm\glmc_ease_quart_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -900,10 +908,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L16607)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L16607):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quart_out(t := input_t)
+  math\linear\cglm\glmc_ease_quart_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -914,10 +922,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L16612)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L16612):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quint_in(t := input_t)
+  math\linear\cglm\glmc_ease_quint_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -928,10 +936,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L16617)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L16617):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quint_inout(t := input_t)
+  math\linear\cglm\glmc_ease_quint_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -942,10 +950,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L16622)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L16622):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_quint_out(t := input_t)
+  math\linear\cglm\glmc_ease_quint_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -956,10 +964,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L16627)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L16627):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_sine_in(t := input_t)
+  math\linear\cglm\glmc_ease_sine_in(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -970,10 +978,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L16632)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L16632):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_sine_inout(t := input_t)
+  math\linear\cglm\glmc_ease_sine_inout(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -984,10 +992,10 @@ Interpolation computes a value between specified points or states. Linear varian
 
 - [`math\linear\glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L16637)
 
-  **Call shape:**
+  **Call shape [`glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L16637):**
 
   ```lm2
-  math\linear\cglm\glmc_ease_sine_out(t := input_t)
+  math\linear\cglm\glmc_ease_sine_out(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1007,7 +1015,7 @@ Examples:
         float: t 0.5
         return: float
         run:
-            return: math\linear\glmc_ease_quad_in(t := t)
+            return: math\linear\glmc_ease_quad_in(t)
 ```
 
 With these initialized values, the call in CODE is:
@@ -1032,9 +1040,9 @@ The source checks cover these cases:
 
 | Arguments | Result |
 | --- | --- |
-| `t := 0.0` | `0.0` |
-| `t := 0.5` | `0.25` |
-| `t := 1.0` | `1.0` |
+| `0.0` | `0.0` |
+| `0.5` | `0.25` |
+| `1.0` | `1.0` |
 
 <a id="family-interpolate"></a>
 ### Interpolation
@@ -1049,10 +1057,10 @@ The source checks cover these cases:
 
   linear interpolation between two numbers
 
-  **Call shape:**
+  **Call shape [`glm_lerp`](../../docs/core_catalog/bindings/math.lm2#L16033):**
 
   ```lm2
-  math\linear\cglm\lerp(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\lerp(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1065,10 +1073,10 @@ The source checks cover these cases:
 
   clamped linear interpolation between two numbers
 
-  **Call shape:**
+  **Call shape [`glm_lerpc`](../../docs/core_catalog/bindings/math.lm2#L16041):**
 
   ```lm2
-  math\linear\cglm\lerpc(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\lerpc(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1083,10 +1091,10 @@ The source checks cover these cases:
 
   **Result:** B(s)
 
-  **Call shape:**
+  **Call shape [`glm_smc`](../../docs/core_catalog/bindings/math.lm2#L26805):**
 
   ```lm2
-  math\linear\cglm\smc(s := input_s; m := input_m; c := input_c)
+  math\linear\cglm\smc(input_s input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1099,10 +1107,10 @@ The source checks cover these cases:
 
   smooth Hermite interpolation
 
-  **Call shape:**
+  **Call shape [`glm_smooth`](../../docs/core_catalog/bindings/math.lm2#L16643):**
 
   ```lm2
-  math\linear\cglm\smooth(t := input_t)
+  math\linear\cglm\smooth(input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1115,10 +1123,10 @@ The source checks cover these cases:
 
   smoothstep interpolation between two numbers
 
-  **Call shape:**
+  **Call shape [`glm_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L16049):**
 
   ```lm2
-  math\linear\cglm\smoothinterp(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\smoothinterp(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1131,10 +1139,10 @@ The source checks cover these cases:
 
   clamped smoothstep interpolation between two numbers
 
-  **Call shape:**
+  **Call shape [`glm_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L16057):**
 
   ```lm2
-  math\linear\cglm\smoothinterpc(from := input_from; to := input_to; t := input_t)
+  math\linear\cglm\smoothinterpc(input_from input_to input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1147,10 +1155,10 @@ The source checks cover these cases:
 
   threshold function with a smooth transition (according to OpenCL specs)
 
-  **Call shape:**
+  **Call shape [`glm_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L15927):**
 
   ```lm2
-  math\linear\cglm\smoothstep(edge0 := input_edge0; edge1 := input_edge1; x := input_x)
+  math\linear\cglm\smoothstep(input_edge0 input_edge1 input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1161,15 +1169,15 @@ The source checks cover these cases:
 
 - [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L26796)
 
-  **Call shape:**
+  **Call shape [`glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L26796):**
 
   ```lm2
-  math\linear\cglm\glmc_smc(s := input_s; m := input_m; c := input_c)
+  math\linear\cglm\glmc_smc(input_s input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [curve.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/curve.h#L18)
+  Source: [curve.h:18](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/call/curve.h#L18) · [curve.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/src/curve.c#L13)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_35b0e2bfa006d019).
 
@@ -1179,10 +1187,10 @@ The source checks cover these cases:
 
   **Result:** B(s)
 
-  **Call shape:**
+  **Call shape [`glms_smc`](../../docs/core_catalog/bindings/math.lm2#L26821):**
 
   ```lm2
-  math\linear\cglm\glms_smc(s := input_s; m := input_m; c := input_c)
+  math\linear\cglm\glms_smc(input_s input_m input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -32,10 +32,10 @@
 
   Опрос descriptor в structure опроса. Число сигнализированных descriptor возвращается в третьем argument. Это блокирующий вызов, и он не вернется до тех пор, пока не будет сигнализирован descriptor или не истечет timeout. field rtnevents в array apr_pollfd_t будет заполнено только в том случае, если return value равно APR_SUCCESS.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_poll`](../../docs/core_catalog/bindings/net.lm2#L7533):**
 
   ```lm2
-  net\event\apr\poll(aprset := input_aprset; numsock := input_numsock; nsds := input_nsds; timeout := input_timeout)
+  net\event\apr\poll(input_aprset input_numsock input_nsds input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -48,7 +48,7 @@
 
   Верните печатное представление method опроса по умолчанию (APR_POLLSET_DEFAULT).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L7676):**
 
   ```lm2
   net\event\apr\poll_method_defname()
@@ -64,10 +64,10 @@
 
   Добавьте descriptor socket или файла в pollcb. Если вы установили client_data в descriptor, это значение будет возвращаться в field client_data всякий раз, когда этот descriptor сигнализируется в apr_pollcb_poll(). В отличие от apr_pollset API, , descriptor не копируется, и пользователи должны сохранить memory, используемую descriptor, так как из apr_pollcb_poll им будет возвращен тот же pointer. Не добавляйте один и тот же descriptor socket или файла в один и тот же pollcb несколько раз, даже если запрошенные события различаются для разных вызовов apr_pollcb_add(). Если события, представляющие интерес для descriptor, изменяются, необходимо сначала удалить descriptor из pollcb с помощью apr_pollcb_remove(), а затем добавить его снова, указав все запрошенные события.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L7502):**
 
   ```lm2
-  net\event\apr\pollcb_add(pollcb := input_pollcb; descriptor := input_descriptor)
+  net\event\apr\pollcb_add(input_pollcb input_descriptor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -80,10 +80,10 @@
 
   Настройка object pollcb Если flags содержит APR_POLLSET_WAKEABLE, тогда создается pollcb с дополнительным внутренним object канала, используемым для вызова apr_pollcb_wakeup(). Фактический размер pollcb в этом случае равен `size` + 1. Pollcb и поддерживается только на некоторых платформах; вызов apr_pollcb_create() завершится с ошибкой APR_ENOTIMPL на платформах, где он не поддерживается.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L7623):**
 
   ```lm2
-  net\event\apr\pollcb_create(pollcb := input_pollcb; size := input_size; p := input_p; flags := input_flags)
+  net\event\apr\pollcb_create(input_pollcb input_size input_p input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,10 +96,10 @@
 
   Настройка object pollcb Если flags содержит APR_POLLSET_WAKEABLE, тогда создается pollcb с дополнительным внутренним object канала, используемым для вызова apr_pollcb_wakeup(). Фактический размер pollcb в этом случае равен `size` + 1. Pollcb и поддерживается только на некоторых платформах; вызов apr_pollcb_create_ex() завершится с ошибкой APR_ENOTIMPL на платформах, где он не поддерживается.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L7603):**
 
   ```lm2
-  net\event\apr\pollcb_create_ex(pollcb := input_pollcb; size := input_size; p := input_p; flags := input_flags; method := input_method)
+  net\event\apr\pollcb_create_ex(input_pollcb input_size input_p input_flags input_method)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -112,10 +112,10 @@
 
   Верните печатное представление method pollcb.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L7698):**
 
   ```lm2
-  net\event\apr\pollcb_method_name(pollcb := input_pollcb)
+  net\event\apr\pollcb_method_name(input_pollcb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,10 +128,10 @@
 
   Блокировка активности descriptor(ов) в pollcb. О нескольких сигнализированных условиях для одного и того же descriptor можно сообщить в одном или нескольких вызовах callback, в зависимости от реализации. APR_EINTR будет возвращен, если набор опросов был создан с помощью APR_POLLSET_WAKEABLE и apr_pollcb_wakeup() был вызван во время ожидания активности.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L7486):**
 
   ```lm2
-  net\event\apr\pollcb_poll(pollcb := input_pollcb; timeout := input_timeout; func := input_func; baton := input_baton)
+  net\event\apr\pollcb_poll(input_pollcb input_timeout input_func input_baton)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -144,10 +144,10 @@
 
   Удалить descriptor из pollcb. Если descriptor не найден, возвращается APR_NOTFOUND. apr_pollcb_remove() нельзя использовать для удаления подмножества запрошенных событий для descriptor. field reqevents в parameter apr_pollfd_t должно содержать то же значение при удалении, что и при добавлении.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L7511):**
 
   ```lm2
-  net\event\apr\pollcb_remove(pollcb := input_pollcb; descriptor := input_descriptor)
+  net\event\apr\pollcb_remove(input_pollcb input_descriptor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -160,10 +160,10 @@
 
   Прервите заблокированный вызов apr_pollcb_poll(). Если pollcb не был создан с помощью APR_POLLSET_WAKEABLE, return value — APR_EINIT.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L7688):**
 
   ```lm2
-  net\event\apr\pollcb_wakeup(pollcb := input_pollcb)
+  net\event\apr\pollcb_wakeup(input_pollcb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,10 +176,10 @@
 
   Добавьте descriptor socket или файла в набор опросов. Если вы установили client_data в descriptor, это значение будет возвращаться в field client_data каждый раз, когда этот descriptor сигнализируется в apr_pollset_poll(). Если набор опросов был создан с помощью APR_POLLSET_THREADSAFE и thread T1 заблокирован при вызове apr_pollset_poll() для этого же набора опросов, который модифицируется с помощью apr_pollset_add() в thread T2, текущий выполняющийся вызов apr_pollset_poll() в T1 либо: (1) автоматически включит вновь добавленный descriptor в набор просматриваемых descriptor, либо (2) немедленно вернется с APR_EINTR. Опция (1) рекомендуется, но опция (2) разрешена для реализаций, где опция (1) невозможна или непрактична. Если набор опросов был создан с помощью APR_POLLSET_NOCOPY, structure apr_pollfd_t, на которую ссылается descriptor, не будет скопирована и должна иметь lifetime, по крайней мере, такое же, как и набор опросов. Не добавляйте один и тот же descriptor socket или файла в один и тот же набор опросов несколько раз, даже если запрошенные события различаются для разных вызовов apr_pollset_add(). Если события, представляющие интерес для descriptor, изменяются, необходимо сначала удалить descriptor из набора опросов с помощью apr_pollset_remove(), а затем добавить его снова, указав все запрошенные события.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollset_add`](../../docs/core_catalog/bindings/net.lm2#L7571):**
 
   ```lm2
-  net\event\apr\pollset_add(pollset := input_pollset; descriptor := input_descriptor)
+  net\event\apr\pollset_add(input_pollset input_descriptor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -192,10 +192,10 @@
 
   Настройка object набора опросов. Если flags содержит APR_POLLSET_THREADSAFE, то создается набор опросов, в котором можно безопасно выполнять одновременные вызовы apr_pollset_add(), apr_pollset_remove()  и apr_pollset_poll() из отдельных thread. Эта функция поддерживается только на некоторых платформах; вызов apr_pollset_create() завершится с ошибкой APR_ENOTIMPL на платформах, где он не поддерживается. Если flags содержит APR_POLLSET_WAKEABLE, то создается набор опросов с дополнительным внутренним object канала, используемым для вызова apr_pollset_wakeup(). Фактический размер набора опросов в этом случае равен `size` + 1. . Эта функция поддерживается только на некоторых платформах; вызов apr_pollset_create() завершится ошибкой с APR_ENOTIMPL на платформах, где он не поддерживается. Если flags содержит APR_POLLSET_NOCOPY, то structure apr_pollfd_t, переданные в apr_pollset_add(), не копируются и должны иметь lifetime, по крайней мере, такое же, как и набор опросов. Некоторые method опроса (включая APR_POLLSET_KQUEUE, APR_POLLSET_PORT,  и APR_POLLSET_EPOLL) не имеют фиксированного ограничения на размер набора опросов. Для этих method parameter size управляет максимальным количеством descriptor, которые будут возвращены одним вызовом apr_pollset_poll().
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollset_create`](../../docs/core_catalog/bindings/net.lm2#L7666):**
 
   ```lm2
-  net\event\apr\pollset_create(pollset := input_pollset; size := input_size; p := input_p; flags := input_flags)
+  net\event\apr\pollset_create(input_pollset input_size input_p input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -208,10 +208,10 @@
 
   Настройка object набора опросов. Если flags содержит APR_POLLSET_THREADSAFE, то создается набор опросов, в котором можно безопасно выполнять одновременные вызовы apr_pollset_add(), apr_pollset_remove()  и apr_pollset_poll() из отдельных thread. Эта функция поддерживается только на некоторых платформах; вызов apr_pollset_create_ex() завершится с ошибкой APR_ENOTIMPL на платформах, где он не поддерживается. Если flags содержит APR_POLLSET_WAKEABLE, то создается набор опросов с дополнительным внутренним object канала, используемым для вызова apr_pollset_wakeup(). Фактический размер набора опросов в этом случае равен размеру + 1. Эта функция поддерживается только на некоторых платформах; вызов apr_pollset_create_ex() завершится ошибкой с APR_ENOTIMPL на платформах, где он не поддерживается. Если flags содержит APR_POLLSET_NOCOPY, то structure apr_pollfd_t, переданные в apr_pollset_add(), не копируются и должны иметь lifetime, по крайней мере, такое же, как и набор опросов. Некоторые method опроса (включая APR_POLLSET_KQUEUE, APR_POLLSET_PORT,  и APR_POLLSET_EPOLL) не имеют фиксированного ограничения на размер набора опросов. Для этих method parameter размера контролирует максимальное количество descriptor, которые будут возвращены одним вызовом apr_pollset_poll().
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L7646):**
 
   ```lm2
-  net\event\apr\pollset_create_ex(pollset := input_pollset; size := input_size; p := input_p; flags := input_flags; method := input_method)
+  net\event\apr\pollset_create_ex(input_pollset input_size input_p input_flags input_method)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -224,10 +224,10 @@
 
   Уничтожить object опроса
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L7709):**
 
   ```lm2
-  net\event\apr\pollset_destroy(pollset := input_pollset)
+  net\event\apr\pollset_destroy(input_pollset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -240,10 +240,10 @@
 
   Возвращает печатное представление method опроса.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L7726):**
 
   ```lm2
-  net\event\apr\pollset_method_name(pollset := input_pollset)
+  net\event\apr\pollset_method_name(input_pollset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -256,10 +256,10 @@
 
   Блокировка активности descriptor(ов) в наборе опросов APR_EINTR будет возвращена, если набор опросов был создан с помощью APR_POLLSET_WAKEABLE, apr_pollset_wakeup() , был вызван во время ожидания активности, и во время пробуждающего вызова не было никаких сигнальных descriptor. О нескольких сигнализированных условиях для одного и того же descriptor можно сообщить в одной или нескольких возвращаемых structure apr_pollfd_t, в зависимости от реализации.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L7555):**
 
   ```lm2
-  net\event\apr\pollset_poll(pollset := input_pollset; timeout := input_timeout; num := input_num; descriptors := input_descriptors)
+  net\event\apr\pollset_poll(input_pollset input_timeout input_num input_descriptors)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -272,10 +272,10 @@
 
   Удаление descriptor из набора опросов. Если descriptor не найден, возвращается APR_NOTFOUND. Если набор опросов был создан с помощью APR_POLLSET_THREADSAFE и thread T1 заблокирован при вызове apr_pollset_poll() для этого же набора опросов, который модифицируется с помощью apr_pollset_remove() в thread T2, текущий выполняющийся вызов apr_pollset_poll() в T1 либо: (1) автоматически исключит вновь добавленный descriptor из набора descriptor, которые он просматривает, либо (2) немедленно вернется с APR_EINTR. Опция (1) рекомендуется, но опция (2) разрешена для реализаций, где опция (1) невозможна или непрактична. apr_pollset_remove() нельзя использовать для удаления подмножества запрошенных событий для descriptor. field reqevents в parameter apr_pollfd_t должно содержать то же значение при удалении, что и при добавлении.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L7581):**
 
   ```lm2
-  net\event\apr\pollset_remove(pollset := input_pollset; descriptor := input_descriptor)
+  net\event\apr\pollset_remove(input_pollset input_descriptor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,10 +288,10 @@
 
   Прервите заблокированный вызов apr_pollset_poll(). Если набор опросов не был создан с помощью APR_POLLSET_WAKEABLE, return value — APR_EINIT.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L7716):**
 
   ```lm2
-  net\event\apr\pollset_wakeup(pollset := input_pollset)
+  net\event\apr\pollset_wakeup(input_pollset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -316,10 +316,10 @@
 
   Сделайте событие активным.
 
-  **Форма вызова:**
+  **Форма вызова [`event_active`](../../docs/core_catalog/bindings/net.lm2#L11469):**
 
   ```lm2
-  net\event\libevent\active(ev := input_ev; res := input_res; ncalls := input_ncalls)
+  net\event\libevent\active(input_ev input_res input_ncalls)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -334,10 +334,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`event_add`](../../docs/core_catalog/bindings/net.lm2#L11441):**
 
   ```lm2
-  net\event\libevent\add(ev := input_ev; timeout := input_timeout)
+  net\event\libevent\add(input_ev input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -352,10 +352,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае недопустимых argument.
 
-  **Форма вызова:**
+  **Форма вызова [`event_assign`](../../docs/core_catalog/bindings/net.lm2#L11427):**
 
   ```lm2
-  net\event\libevent\assign(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -370,10 +370,10 @@
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`event_config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L11931):**
 
   ```lm2
-  net\event\libevent\config_avoid_method(cfg := input_cfg; method := input_method)
+  net\event\libevent\config_avoid_method(input_cfg input_method)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -386,10 +386,10 @@
 
   Освобождает всю memory, связанную с object конфигурации события.
 
-  **Форма вызова:**
+  **Форма вызова [`event_config_free`](../../docs/core_catalog/bindings/net.lm2#L8899):**
 
   ```lm2
-  net\event\libevent\config_free(cfg := input_cfg)
+  net\event\libevent\config_free(input_cfg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -404,7 +404,7 @@
 
   **Результат:** object event_config, который можно использовать для хранения конфигурации, или NULL, если возникла ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`event_config_new`](../../docs/core_catalog/bindings/net.lm2#L13328):**
 
   ```lm2
   net\event\libevent\config_new()
@@ -422,10 +422,10 @@
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`event_config_require_features`](../../docs/core_catalog/bindings/net.lm2#L11985):**
 
   ```lm2
-  net\event\libevent\config_require_features(cfg := input_cfg; feature := input_feature)
+  net\event\libevent\config_require_features(input_cfg input_feature)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -438,10 +438,10 @@
 
   Устанавливает один или несколько flag для настройки того, какие части конечного event_base будут инициализированы и как они будут работать.
 
-  **Форма вызова:**
+  **Форма вызова [`event_config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L11998):**
 
   ```lm2
-  net\event\libevent\config_set_flag(cfg := input_cfg; flag := input_flag)
+  net\event\libevent\config_set_flag(input_cfg input_flag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -456,10 +456,10 @@
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`event_config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L11956):**
 
   ```lm2
-  net\event\libevent\config_set_max_dispatch_interval(cfg := input_cfg; max_interval := input_max_interval; max_callbacks := input_max_callbacks; min_priority := input_min_priority)
+  net\event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -474,10 +474,10 @@
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`event_config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L11971):**
 
   ```lm2
-  net\event\libevent\config_set_num_cpus_hint(cfg := input_cfg; cpus := input_cpus)
+  net\event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -490,10 +490,10 @@
 
   Когда режим отладки включен, сообщает Libevent, что событие больше не следует считать назначенным. Когда режим отладки не включен, ничего не делает.
 
-  **Форма вызова:**
+  **Форма вызова [`event_debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L8734):**
 
   ```lm2
-  net\event\libevent\debug_unassign(arg1 := input_arg1)
+  net\event\libevent\debug_unassign(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -508,10 +508,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`event_del`](../../docs/core_catalog/bindings/net.lm2#L8724):**
 
   ```lm2
-  net\event\libevent\del(arg1 := input_arg1)
+  net\event\libevent\del(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -524,10 +524,10 @@
 
   Аналогично event_del(), но всегда блокируется, пока callback события выполняется в другом thread, даже если событие было создано с flag EV_FINALIZE.
 
-  **Форма вызова:**
+  **Форма вызова [`event_del_block`](../../docs/core_catalog/bindings/net.lm2#L8751):**
 
   ```lm2
-  net\event\libevent\del_block(ev := input_ev)
+  net\event\libevent\del_block(input_ev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -540,10 +540,10 @@
 
   Как event_del(), но никогда не блокируется, пока callback события выполняется в другом thread, даже если событие было создано без flag EV_FINALIZE.
 
-  **Форма вызова:**
+  **Форма вызова [`event_del_noblock`](../../docs/core_catalog/bindings/net.lm2#L8758):**
 
   ```lm2
-  net\event\libevent\del_noblock(ev := input_ev)
+  net\event\libevent\del_noblock(input_ev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -556,7 +556,7 @@
 
   Цикл обработки событий.
 
-  **Форма вызова:**
+  **Форма вызова [`event_dispatch`](../../docs/core_catalog/bindings/net.lm2#L13357):**
 
   ```lm2
   net\event\libevent\dispatch()
@@ -572,10 +572,10 @@
 
   Включите журналы отладки и отправьте их обработчику журналов по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`event_enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L7772):**
 
   ```lm2
-  net\event\libevent\enable_debug_logging(which := input_which)
+  net\event\libevent\enable_debug_logging(input_which)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -588,7 +588,7 @@
 
   Включите в Libevent некоторые относительно дорогостоящие проверки отладки, которые обычно отключаются. Как правило, эти проверки приводят к тому, что код, который в противном случае загадочным образом вышел бы из строя, раньше терпит неудачу с ошибкой утверждения. Обратите внимание, что этот method необходимо вызывать до создания каких-либо событий или event_bases.
 
-  **Форма вызова:**
+  **Форма вызова [`event_enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L13447):**
 
   ```lm2
   net\event\libevent\enable_debug_mode()
@@ -602,10 +602,10 @@
 
 - [`net\event\finalize`](../../docs/core_catalog/bindings/net.lm2#L13239)
 
-  **Форма вызова:**
+  **Форма вызова [`event_finalize`](../../docs/core_catalog/bindings/net.lm2#L13239):**
 
   ```lm2
-  net\event\libevent\finalize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\event\libevent\finalize(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -618,10 +618,10 @@
 
   Освободить событие структуры, * возвращенное функцией event_new().
 
-  **Форма вызова:**
+  **Форма вызова [`event_free`](../../docs/core_catalog/bindings/net.lm2#L8740):**
 
   ```lm2
-  net\event\libevent\free(arg1 := input_arg1)
+  net\event\libevent\free(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -632,10 +632,10 @@
 
 - [`net\event\free_finalize`](../../docs/core_catalog/bindings/net.lm2#L13246)
 
-  **Форма вызова:**
+  **Форма вызова [`event_free_finalize`](../../docs/core_catalog/bindings/net.lm2#L13246):**
 
   ```lm2
-  net\event\libevent\free_finalize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -648,10 +648,10 @@
 
   Извлеките _all_ argument, данных для создания данного события. event_base копируется в *base_out, fd копируется в *fd_out и так далее.
 
-  **Форма вызова:**
+  **Форма вызова [`event_get_assignment`](../../docs/core_catalog/bindings/net.lm2#L9598):**
 
   ```lm2
-  net\event\libevent\get_assignment(event := input_event; base_out := input_base_out; fd_out := input_fd_out; events_out := input_events_out; callback_out := input_callback_out; arg_out := input_arg_out)
+  net\event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -664,10 +664,10 @@
 
   Получите event_base, связанный с событием.
 
-  **Форма вызова:**
+  **Форма вызова [`event_get_base`](../../docs/core_catalog/bindings/net.lm2#L8040):**
 
   ```lm2
-  net\event\libevent\get_base(ev := input_ev)
+  net\event\libevent\get_base(input_ev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -680,10 +680,10 @@
 
   Верните callback, назначенный событию.
 
-  **Форма вызова:**
+  **Форма вызова [`event_get_callback`](../../docs/core_catalog/bindings/net.lm2#L8020):**
 
   ```lm2
-  net\event\libevent\get_callback(ev := input_ev)
+  net\event\libevent\get_callback(input_ev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -696,10 +696,10 @@
 
   Верните argument callback, назначенный событию.
 
-  **Форма вызова:**
+  **Форма вызова [`event_get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L8077):**
 
   ```lm2
-  net\event\libevent\get_callback_arg(ev := input_ev)
+  net\event\libevent\get_callback_arg(input_ev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -712,10 +712,10 @@
 
   Возвращает события (EV_READ, EV_WRITE, etc), назначенные событию.
 
-  **Форма вызова:**
+  **Форма вызова [`event_get_events`](../../docs/core_catalog/bindings/net.lm2#L8050):**
 
   ```lm2
-  net\event\libevent\get_events(ev := input_ev)
+  net\event\libevent\get_events(input_ev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -728,10 +728,10 @@
 
   Получите socket или сигнал, назначенный событию, или -1, если у события нет socket.
 
-  **Форма вызова:**
+  **Форма вызова [`event_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8030):**
 
   ```lm2
-  net\event\libevent\get_fd(ev := input_ev)
+  net\event\libevent\get_fd(input_ev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -744,7 +744,7 @@
 
   Получите механизм уведомления о событиях ядра, используемый Libevent.
 
-  **Форма вызова:**
+  **Форма вызова [`event_get_method`](../../docs/core_catalog/bindings/net.lm2#L13265):**
 
   ```lm2
   net\event\libevent\get_method()
@@ -760,10 +760,10 @@
 
   Возвращает приоритет события.
 
-  **Форма вызова:**
+  **Форма вызова [`event_get_priority`](../../docs/core_catalog/bindings/net.lm2#L8060):**
 
   ```lm2
-  net\event\libevent\get_priority(ev := input_ev)
+  net\event\libevent\get_priority(input_ev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,7 +776,7 @@
 
   Возвращает размер события структуры, с которым была скомпилирована библиотека Libevent.
 
-  **Форма вызова:**
+  **Форма вызова [`event_get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L13437):**
 
   ```lm2
   net\event\libevent\get_struct_event_size()
@@ -795,7 +795,7 @@
   **Результат:** array с pointer на имена method поддержки.
   Конец array обозначается pointer NULL.  При возникновении ошибки возвращается NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`event_get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L13283):**
 
   ```lm2
   net\event\libevent\get_supported_methods()
@@ -813,7 +813,7 @@
 
   **Результат:** string, содержащая номер версии Libevent
 
-  **Форма вызова:**
+  **Форма вызова [`event_get_version`](../../docs/core_catalog/bindings/net.lm2#L13272):**
 
   ```lm2
   net\event\libevent\get_version()
@@ -829,7 +829,7 @@
 
   Возвращает числовое представление версии Либевента.
 
-  **Форма вызова:**
+  **Форма вызова [`event_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L13256):**
 
   ```lm2
   net\event\libevent\get_version_number()
@@ -845,7 +845,7 @@
 
   Инициализируйте событие API.
 
-  **Форма вызова:**
+  **Форма вызова [`event_init`](../../docs/core_catalog/bindings/net.lm2#L13318):**
 
   ```lm2
   net\event\libevent\init()
@@ -863,10 +863,10 @@
 
   **Результат:** 1, если structure может быть инициализирована, или 0, если она не была инициализирована.
 
-  **Форма вызова:**
+  **Форма вызова [`event_initialized`](../../docs/core_catalog/bindings/net.lm2#L8067):**
 
   ```lm2
-  net\event\libevent\initialized(ev := input_ev)
+  net\event\libevent\initialized(input_ev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -879,10 +879,10 @@
 
   Обрабатывать события.
 
-  **Форма вызова:**
+  **Форма вызова [`event_loop`](../../docs/core_catalog/bindings/net.lm2#L9258):**
 
   ```lm2
-  net\event\libevent\loop(arg1 := input_arg1)
+  net\event\libevent\loop(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -895,7 +895,7 @@
 
   Немедленно прервите активную функцию event_loop().
 
-  **Форма вызова:**
+  **Форма вызова [`event_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L13418):**
 
   ```lm2
   net\event\libevent\loopbreak()
@@ -911,10 +911,10 @@
 
   Выйдите из event loop по истечении указанного времени.
 
-  **Форма вызова:**
+  **Форма вызова [`event_loopexit`](../../docs/core_catalog/bindings/net.lm2#L8247):**
 
   ```lm2
-  net\event\libevent\loopexit(arg1 := input_arg1)
+  net\event\libevent\loopexit(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -929,10 +929,10 @@
 
   **Результат:** вновь выделенное событие структуры, которое позже должно быть освобождено с помощью event_free() или NULL, если произошла ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`event_new`](../../docs/core_catalog/bindings/net.lm2#L11553):**
 
   ```lm2
-  net\event\libevent\new(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -945,10 +945,10 @@
 
   Запланируйте одноразовое событие.
 
-  **Форма вызова:**
+  **Форма вызова [`event_once`](../../docs/core_catalog/bindings/net.lm2#L9341):**
 
   ```lm2
-  net\event\libevent\once(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -963,10 +963,10 @@
 
   **Результат:** true, если событие ожидает какого-либо события в 'what' (то есть оно было добавлено) или 0, если событие не добавлено.
 
-  **Форма вызова:**
+  **Форма вызова [`event_pending`](../../docs/core_catalog/bindings/net.lm2#L9616):**
 
   ```lm2
-  net\event\libevent\pending(ev := input_ev; events := input_events; tv := input_tv)
+  net\event\libevent\pending(input_ev input_events input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -979,10 +979,10 @@
 
   Установите количество различных приоритетов событий.
 
-  **Форма вызова:**
+  **Форма вызова [`event_priority_init`](../../docs/core_catalog/bindings/net.lm2#L9264):**
 
   ```lm2
-  net\event\libevent\priority_init(arg1 := input_arg1)
+  net\event\libevent\priority_init(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -997,10 +997,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`event_priority_set`](../../docs/core_catalog/bindings/net.lm2#L11455):**
 
   ```lm2
-  net\event\libevent\priority_set(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\priority_set(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1015,10 +1015,10 @@
 
   **Результат:** 0 в случае успеха или -1, если некоторые события не удалось добавить повторно.
 
-  **Форма вызова:**
+  **Форма вызова [`event_reinit`](../../docs/core_catalog/bindings/net.lm2#L8878):**
 
   ```lm2
-  net\event\libevent\reinit(base := input_base)
+  net\event\libevent\reinit(input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1033,7 +1033,7 @@
 
   **Результат:** значение, которое будет передано в качестве argument callback в event_new() или event_assign().
 
-  **Форма вызова:**
+  **Форма вызова [`event_self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L13428):**
 
   ```lm2
   net\event\libevent\self_cbarg()
@@ -1049,10 +1049,10 @@
 
   Подготовьте structure события для добавления.
 
-  **Форма вызова:**
+  **Форма вызова [`event_set`](../../docs/core_catalog/bindings/net.lm2#L11405):**
 
   ```lm2
-  net\event\libevent\set(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1065,10 +1065,10 @@
 
   Переопределить поведение Libevent в случае фатальной внутренней ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`event_set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L7793):**
 
   ```lm2
-  net\event\libevent\set_fatal_callback(cb := input_cb)
+  net\event\libevent\set_fatal_callback(input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1081,10 +1081,10 @@
 
   Перенаправить сообщения журнала Libevent.
 
-  **Форма вызова:**
+  **Форма вызова [`event_set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L7805):**
 
   ```lm2
-  net\event\libevent\set_log_callback(cb := input_cb)
+  net\event\libevent\set_log_callback(input_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1097,10 +1097,10 @@
 
   Переопределить function, которые Libevent использует для управления memory.
 
-  **Форма вызова:**
+  **Форма вызова [`event_set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L12960):**
 
   ```lm2
-  net\event\libevent\set_mem_functions(malloc_fn := input_malloc_fn; realloc_fn := input_realloc_fn; free_fn := input_free_fn)
+  net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1113,7 +1113,7 @@
 
   Освободите все глобально распределенные ресурсы, выделенные Libevent.
 
-  **Форма вызова:**
+  **Форма вызова [`libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L13479):**
 
   ```lm2
   net\event\libevent\libevent_global_shutdown()
@@ -1139,10 +1139,10 @@
 
   Активирует все ожидающие события для данного fd и mask событий.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_active_by_fd`](../../docs/core_catalog/bindings/net.lm2#L11567):**
 
   ```lm2
-  net\event\libevent\base_active_by_fd(base := input_base; fd := input_fd; events := input_events)
+  net\event\libevent\base_active_by_fd(input_base input_fd input_events)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1157,10 +1157,10 @@
 
   **Результат:** 0 в случае успеха, -1, если произошла ошибка, или 1, если мы вышли из-за отсутствия ожидающих или активных событий.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L8777):**
 
   ```lm2
-  net\event\libevent\base_dispatch(arg1 := input_arg1)
+  net\event\libevent\base_dispatch(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1173,10 +1173,10 @@
 
   Записывает удобочитаемое описание всех вставленных и/или активных событий в предоставленный stream stdio.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L11887):**
 
   ```lm2
-  net\event\libevent\base_dump_events(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\base_dump_events(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1191,10 +1191,10 @@
 
   **Результат:** 0, если мы перебирали каждое событие, или значение, возвращаемое callback, если цикл завершился досрочно.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L11533):**
 
   ```lm2
-  net\event\libevent\base_foreach_event(base := input_base; fn := input_fn; arg := input_arg)
+  net\event\libevent\base_foreach_event(input_base input_fn input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1207,10 +1207,10 @@
 
   Освободите всю memory, связанную с event_base, и освободите базу.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_free`](../../docs/core_catalog/bindings/net.lm2#L8814):**
 
   ```lm2
-  net\event\libevent\base_free(arg1 := input_arg1)
+  net\event\libevent\base_free(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1223,10 +1223,10 @@
 
   Как event_base_free, но не запускать финализаторы.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L8820):**
 
   ```lm2
-  net\event\libevent\base_free_nofinalize(arg1 := input_arg1)
+  net\event\libevent\base_free_nofinalize(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1239,10 +1239,10 @@
 
   Возвращает bitmask функций, реализованных базой событий. Это будет побитовое OR одного или нескольких значений event_method_feature.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_get_features`](../../docs/core_catalog/bindings/net.lm2#L8100):**
 
   ```lm2
-  net\event\libevent\base_get_features(base := input_base)
+  net\event\libevent\base_get_features(input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1257,10 +1257,10 @@
 
   **Результат:** количество событий, указанное во flag
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L11917):**
 
   ```lm2
-  net\event\libevent\base_get_max_events(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1275,10 +1275,10 @@
 
   **Результат:** string, идентифицирующая механизм событий ядра (kqueue, epoll и т. д.).
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_get_method`](../../docs/core_catalog/bindings/net.lm2#L8089):**
 
   ```lm2
-  net\event\libevent\base_get_method(arg1 := input_arg1)
+  net\event\libevent\base_get_method(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1293,10 +1293,10 @@
 
   **Результат:** Количество различных приоритетов событий
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L8889):**
 
   ```lm2
-  net\event\libevent\base_get_npriorities(eb := input_eb)
+  net\event\libevent\base_get_npriorities(input_eb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1311,10 +1311,10 @@
 
   **Результат:** количество событий, указанное во flag
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L11901):**
 
   ```lm2
-  net\event\libevent\base_get_num_events(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\base_get_num_events(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1327,10 +1327,10 @@
 
   Если вызывается из callback для события, возвращает это событие.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L8830):**
 
   ```lm2
-  net\event\libevent\base_get_running_event(base := input_base)
+  net\event\libevent\base_get_running_event(input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1343,10 +1343,10 @@
 
   Устанавливает 'tv' в текущее время (возвращенное функцией gettimeofday()), просматривая кэшированное значение в 'base', если это возможно, и вызывая gettimeofday() или clock_gettime() в зависимости от ситуации, если кэшированного времени нет.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L11780):**
 
   ```lm2
-  net\event\libevent\base_gettimeofday_cached(base := input_base; tv := input_tv)
+  net\event\libevent\base_gettimeofday_cached(input_base input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1361,10 +1361,10 @@
 
   **Результат:** true, если event_base_loopbreak() был вызван в этой базе событий, или 0 в противном случае
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_got_break`](../../docs/core_catalog/bindings/net.lm2#L8784):**
 
   ```lm2
-  net\event\libevent\base_got_break(arg1 := input_arg1)
+  net\event\libevent\base_got_break(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1379,10 +1379,10 @@
 
   **Результат:** true, если event_base_loopexit() был вызван в этой базе событий, или 0 в противном случае
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L8791):**
 
   ```lm2
-  net\event\libevent\base_got_exit(arg1 := input_arg1)
+  net\event\libevent\base_got_exit(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1397,10 +1397,10 @@
 
   **Результат:** 0 в случае успеха, -1, если произошла ошибка, или 1, если мы вышли из-за отсутствия ожидающих или активных событий.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_loop`](../../docs/core_catalog/bindings/net.lm2#L11826):**
 
   ```lm2
-  net\event\libevent\base_loop(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\base_loop(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1415,10 +1415,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L8798):**
 
   ```lm2
-  net\event\libevent\base_loopbreak(arg1 := input_arg1)
+  net\event\libevent\base_loopbreak(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1433,10 +1433,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L8805):**
 
   ```lm2
-  net\event\libevent\base_loopcontinue(arg1 := input_arg1)
+  net\event\libevent\base_loopcontinue(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1451,10 +1451,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L11684):**
 
   ```lm2
-  net\event\libevent\base_loopexit(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\base_loopexit(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1469,7 +1469,7 @@
 
   **Результат:** новый event_base в случае успеха или NULL в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_new`](../../docs/core_catalog/bindings/net.lm2#L13312):**
 
   ```lm2
   net\event\libevent\base_new()
@@ -1487,10 +1487,10 @@
 
   **Результат:** инициализированный event_base, который можно использовать для регистрации событий, или NULL, если с помощью запрошенного event_config невозможно создать базу событий.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L8113):**
 
   ```lm2
-  net\event\libevent\base_new_with_config(arg1 := input_arg1)
+  net\event\libevent\base_new_with_config(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1505,10 +1505,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_once`](../../docs/core_catalog/bindings/net.lm2#L11516):**
 
   ```lm2
-  net\event\libevent\base_once(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1523,10 +1523,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L11834):**
 
   ```lm2
-  net\event\libevent\base_priority_init(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\base_priority_init(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1541,10 +1541,10 @@
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_set`](../../docs/core_catalog/bindings/net.lm2#L11794):**
 
   ```lm2
-  net\event\libevent\base_set(arg1 := input_arg1; arg2 := input_arg2)
+  net\event\libevent\base_set(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1559,10 +1559,10 @@
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`event_base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L8864):**
 
   ```lm2
-  net\event\libevent\base_update_cache_time(base := input_base)
+  net\event\libevent\base_update_cache_time(input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1585,10 +1585,10 @@
 
 - [`net\event\evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L8550)
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L8550):**
 
   ```lm2
-  net\event\libevent\evtag_consume(evbuf := input_evbuf)
+  net\event\libevent\evtag_consume(input_evbuf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1601,10 +1601,10 @@
 
   Закодируйте integer и сохраните его в evbuffer.
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L10325):**
 
   ```lm2
-  net\event\libevent\evtag_encode_int(evbuf := input_evbuf; number := input_number)
+  net\event\libevent\evtag_encode_int(input_evbuf input_number)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1615,10 +1615,10 @@
 
 - [`net\event\evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L10388)
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L10388):**
 
   ```lm2
-  net\event\libevent\evtag_encode_int64(evbuf := input_evbuf; number := input_number)
+  net\event\libevent\evtag_encode_int64(input_evbuf input_number)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1631,7 +1631,7 @@
 
   Маршалинг тегированных данных. Мы предполагаем, что все теги вставляются в их числовом порядке, так что неизвестные теги всегда будут выше известных, и мы можем просто игнорировать конец buffer событий.
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_init`](../../docs/core_catalog/bindings/net.lm2#L13460):**
 
   ```lm2
   net\event\libevent\evtag_init()
@@ -1647,10 +1647,10 @@
 
   Маршалируйте datatype, общий format следующий:
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L10233):**
 
   ```lm2
-  net\event\libevent\evtag_marshal(evbuf := input_evbuf; tag := input_tag; data := input_data; len := input_len)
+  net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1663,10 +1663,10 @@
 
   Маршалинг для целых чисел
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L10287):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_int(evbuf := input_evbuf; tag := input_tag; integer := input_integer)
+  net\event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1677,10 +1677,10 @@
 
 - [`net\event\evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10217)
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10217):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_int64(evbuf := input_evbuf; tag := input_tag; integer := input_integer)
+  net\event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1691,10 +1691,10 @@
 
 - [`net\event\evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L10300)
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L10300):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_string(buf := input_buf; tag := input_tag; string := input_string)
+  net\event\libevent\evtag_marshal_string(input_buf input_tag input_string)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1705,10 +1705,10 @@
 
 - [`net\event\evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L10898)
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L10898):**
 
   ```lm2
-  net\event\libevent\evtag_payload_length(evbuf := input_evbuf; plength := input_plength)
+  net\event\libevent\evtag_payload_length(input_evbuf input_plength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1719,10 +1719,10 @@
 
 - [`net\event\evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L10915)
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L10915):**
 
   ```lm2
-  net\event\libevent\evtag_peek(evbuf := input_evbuf; ptag := input_ptag)
+  net\event\libevent\evtag_peek(input_evbuf input_ptag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1733,10 +1733,10 @@
 
 - [`net\event\evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L10904)
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L10904):**
 
   ```lm2
-  net\event\libevent\evtag_peek_length(evbuf := input_evbuf; plength := input_plength)
+  net\event\libevent\evtag_peek_length(input_evbuf input_plength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1749,10 +1749,10 @@
 
   Считывает datatype из buffer событий.
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L10886):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal(src := input_src; ptag := input_ptag; dst := input_dst)
+  net\event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1765,10 +1765,10 @@
 
   Демаршалирование тега фиксированной длины
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L10342):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_fixed(src := input_src; need_tag := input_need_tag; data := input_data; len := input_len)
+  net\event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1783,10 +1783,10 @@
 
   **Результат:** -1 в случае сбоя или количество byte в оставшейся payload.
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L10923):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_header(evbuf := input_evbuf; ptag := input_ptag)
+  net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1799,10 +1799,10 @@
 
   Маршалинг для целых чисел
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L10204):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_int(evbuf := input_evbuf; need_tag := input_need_tag; pinteger := input_pinteger)
+  net\event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1813,10 +1813,10 @@
 
 - [`net\event\evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10247)
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10247):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_int64(evbuf := input_evbuf; need_tag := input_need_tag; pinteger := input_pinteger)
+  net\event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1827,10 +1827,10 @@
 
 - [`net\event\evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L10356)
 
-  **Форма вызова:**
+  **Форма вызова [`evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L10356):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_string(evbuf := input_evbuf; need_tag := input_need_tag; pstring := input_pstring)
+  net\event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1843,7 +1843,7 @@
 
   Включите отладочные оболочки вокруг текущих callback lock. Если Libevent совершает одну из нескольких распространенных ошибок lock, завершите работу с ошибкой утверждения.
 
-  **Форма вызова:**
+  **Форма вызова [`evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L13467):**
 
   ```lm2
   net\event\libevent\evthread_enable_lock_debugging()
@@ -1859,7 +1859,7 @@
 
   Старая версия (с ошибкой): она устарела; вместо этого используйте evthread_enable_log_debugging.
 
-  **Форма вызова:**
+  **Форма вызова [`evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L13473):**
 
   ```lm2
   net\event\libevent\evthread_enable_lock_debuging()
@@ -1877,10 +1877,10 @@
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L8871):**
 
   ```lm2
-  net\event\libevent\evthread_make_base_notifiable(base := input_base)
+  net\event\libevent\evthread_make_base_notifiable(input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1893,10 +1893,10 @@
 
   Устанавливает группу function, которые Libevent должен использовать для условных переменных. Полную информацию о требуемом callback API см. в документации для отдельных member evthread_condition_callbacks.
 
-  **Форма вызова:**
+  **Форма вызова [`evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8224):**
 
   ```lm2
-  net\event\libevent\evthread_set_condition_callbacks(arg1 := input_arg1)
+  net\event\libevent\evthread_set_condition_callbacks(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1909,10 +1909,10 @@
 
   Устанавливает function для определения идентификатора thread.
 
-  **Форма вызова:**
+  **Форма вызова [`evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L9235):**
 
   ```lm2
-  net\event\libevent\evthread_set_id_callback(id_fn := input_id_fn)
+  net\event\libevent\evthread_set_id_callback(input_id_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1925,10 +1925,10 @@
 
   Устанавливает группу function, которые Libevent должен использовать для блокировки. Полную информацию о требуемом callback API см. в документации для отдельных member evthread_lock_callbacks.
 
-  **Форма вызова:**
+  **Форма вызова [`evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8236):**
 
   ```lm2
-  net\event\libevent\evthread_set_lock_callbacks(arg1 := input_arg1)
+  net\event\libevent\evthread_set_lock_callbacks(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1943,7 +1943,7 @@
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L13398):**
 
   ```lm2
   net\event\libevent\evthread_use_pthreads()
@@ -1961,7 +1961,7 @@
 
   **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L13406):**
 
   ```lm2
   net\event\libevent\evthread_use_windows_threads()
@@ -1977,10 +1977,10 @@
 
   Как strcasecmp, но всегда сравнивает символы в независимом от локали ASCII. Это полезно, если вы обрабатываете данные в протоколах на основе ASCII.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L7934):**
 
   ```lm2
-  net\event\libevent\evutil_ascii_strcasecmp(str1 := input_str1; str2 := input_str2)
+  net\event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1993,10 +1993,10 @@
 
   Как и strncasecmp, но всегда сравнивает символы в независимом от локали ASCII. Это полезно, если вы обрабатываете данные в протоколах на основе ASCII.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L9473):**
 
   ```lm2
-  net\event\libevent\evutil_ascii_strncasecmp(str1 := input_str1; str2 := input_str2; n := input_n)
+  net\event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2009,10 +2009,10 @@
 
   Отформатируйте string даты, используя format RFC 1123  (используется в HTTP). Если `tm` равен NULL, будет использоваться текущее системное время. Будет возвращено количество записанных символов. Следует проверить, меньше ли return value, чем `datelen`, чтобы проверить, усечен ли результат или нет.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L13186):**
 
   ```lm2
-  net\event\libevent\evutil_date_rfc1123(date := input_date; datelen := input_datelen; tm := input_tm)
+  net\event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2023,10 +2023,10 @@
 
 - [`net\event\evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L9280)
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L9280):**
 
   ```lm2
-  net\event\libevent\evutil_gai_strerror(err := input_err)
+  net\event\libevent\evutil_gai_strerror(input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2039,7 +2039,7 @@
 
   Замена snprintf для обеспечения согласованного поведения на платформах, для которых return value snprintf не соответствует C99.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `evutil_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [util.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L593) · [util.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L597)
 
@@ -2049,10 +2049,10 @@
 
   Анализируйте битовое значение 64 из string. argument такие же, как и для стртола.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L9551):**
 
   ```lm2
-  net\event\libevent\evutil_strtoll(s := input_s; endptr := input_endptr; base := input_base)
+  net\event\libevent\evutil_strtoll(input_s input_endptr input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2065,10 +2065,10 @@
 
   Замена vsnprintf для обеспечения согласованного поведения на платформах, для которых return value snprintf не соответствует C99.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L13204):**
 
   ```lm2
-  net\event\libevent\evutil_vsnprintf(buf := input_buf; buflen := input_buflen; format := input_format; ap := input_ap)
+  net\event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2090,10 +2090,10 @@
 
   Настройте структуру evutil_monotonic_timer; flag могут включать EV_MONOT_PRECISE и EV_MONOT_FALLBACK.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_configure_monotonic_time`](../../docs/core_catalog/bindings/net.lm2#L12918):**
 
   ```lm2
-  net\event\libevent\evutil_configure_monotonic_time(timer := input_timer; flags := input_flags)
+  net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2104,10 +2104,10 @@
 
 - [`net\event\evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L12946)
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L12946):**
 
   ```lm2
-  net\event\libevent\evutil_gettimeofday(tv := input_tv; tz := input_tz)
+  net\event\libevent\evutil_gettimeofday(input_tv input_tz)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2129,10 +2129,10 @@
 
   Замена inet_ntop для платформ, на которых он отсутствует.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L13056):**
 
   ```lm2
-  net\event\libevent\evutil_inet_ntop(af := input_af; src := input_src; dst := input_dst; len := input_len)
+  net\event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2145,10 +2145,10 @@
 
   Замена inet_pton для платформ, на которых он отсутствует.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L13008):**
 
   ```lm2
-  net\event\libevent\evutil_inet_pton(af := input_af; src := input_src; dst := input_dst)
+  net\event\libevent\evutil_inet_pton(input_af input_src input_dst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2161,10 +2161,10 @@
 
   Вариант inet_pton, который также анализирует области IPv6. Публичный для модульных тестов. Нет причин звонить сюда напрямую.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L13025):**
 
   ```lm2
-  net\event\libevent\evutil_inet_pton_scope(af := input_af; src := input_src; dst := input_dst; indexp := input_indexp)
+  net\event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2179,10 +2179,10 @@
 
   **Результат:** -1, если адрес сформирован неправильно, если порт находится вне диапазона или если out недостаточно велик для хранения результата.  В противном случае в случае успеха возвращается 0.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L9492):**
 
   ```lm2
-  net\event\libevent\evutil_parse_sockaddr_port(str := input_str; out := input_out; outlen := input_outlen)
+  net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2195,10 +2195,10 @@
 
   Сравните два sockaddr; верните 0, если они равны, или меньше 0, если sa1 предшествует sa2, или больше 0, если sa1 следует за sa2. Если include_port соответствует истине, учитывайте не только address, но и порт. Реализовано только для address AF_INET и AF_INET6. Не гарантируется, что порядок будет оставаться одинаковым в разных версиях Libevent.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L9683):**
 
   ```lm2
-  net\event\libevent\evutil_sockaddr_cmp(sa1 := input_sa1; sa2 := input_sa2; include_port := input_include_port)
+  net\event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2217,10 +2217,10 @@
 
   Заполните генератор случайных чисел дополнительными случайными byte.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_secure_rng_add_bytes`](../../docs/core_catalog/bindings/net.lm2#L9563):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_add_bytes(dat := input_dat; datlen := input_datlen)
+  net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2233,10 +2233,10 @@
 
   Сгенерируйте n byte защищенных псевдослучайных данных и сохраните их в buf.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L13169):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_get_bytes(buf := input_buf; n := input_n)
+  net\event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2249,7 +2249,7 @@
 
   При необходимости заполните безопасный генератор случайных чисел и верните 0 в случае успеха или -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L13412):**
 
   ```lm2
   net\event\libevent\evutil_secure_rng_init()
@@ -2265,10 +2265,10 @@
 
   Задайте имя файла, которое будет использоваться вместо /dev/urandom для заполнения безопасного PRNG. Возвращает 0 в случае успеха и -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L13502):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_set_urandom_device_file(fname := input_fname)
+  net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -40,7 +40,7 @@ io:
                     # SDL_hid_free_enumeration().
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_1951b67f3cebbbd8
                     hid_enumerate:
-                        return: c.SDL_hid_enumerate(vendor_id; product_id)
+                        return: c.SDL_hid_enumerate(vendor_id product_id)
             ---
             mixed_c_lmx_platform_extra_sdl3_unsigned_short_ed040d9ac2_c_lmx_plat_490b993d3593:
                 vendor_id_product_id_serial_number_to_ref_c_SDL_hid_device:
@@ -57,7 +57,7 @@ io:
                     # information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_66a104d18d2902a3
                     hid_open:
-                        return: c.SDL_hid_open(vendor_id; product_id; serial_number)
+                        return: c.SDL_hid_open(vendor_id product_id serial_number)
             ---
             mixed_ref_c_SDL_hid_device_c_lmx_platform_extra_sdl3_readonly_unsign_15788591e39e:
                 dev_data_length_to_int:
@@ -73,7 +73,7 @@ io:
                     # Result: the actual number of bytes written and -1 on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_03559425693b43f5
                     hid_send_feature_report:
-                        return: c.SDL_hid_send_feature_report(dev; data; length)
+                        return: c.SDL_hid_send_feature_report(dev data length)
                     # Arguments:
                     #   dev (SDL_hid_device *): a device handle returned from SDL_hid_open().
                     #   data (const unsigned char *): the data to send, including the report number as the first byte.
@@ -82,7 +82,7 @@ io:
                     # Result: the actual number of bytes written and -1 on on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_8fbd36be6838c0d6
                     hid_write:
-                        return: c.SDL_hid_write(dev; data; length)
+                        return: c.SDL_hid_write(dev data length)
             ---
             mixed_ref_c_SDL_hid_device_c_lmx_platform_extra_sdl3_unsigned_char_3d4c9c2ace_size_t:
                 dev_buf_buf_size_to_int:
@@ -98,7 +98,7 @@ io:
                     # Result: the number of bytes actually copied or -1 on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_02e93c1250e57912
                     hid_get_report_descriptor:
-                        return: c.SDL_hid_get_report_descriptor(dev; buf; buf_size)
+                        return: c.SDL_hid_get_report_descriptor(dev buf buf_size)
                 ---
                 dev_data_length_to_int:
                     @c.SDL_hid_device: dev
@@ -117,7 +117,7 @@ io:
                     # failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_efc010c3e4ba20dc
                     hid_get_feature_report:
-                        return: c.SDL_hid_get_feature_report(dev; data; length)
+                        return: c.SDL_hid_get_feature_report(dev data length)
                     # Arguments:
                     #   dev (SDL_hid_device *): a device handle returned from SDL_hid_open().
                     #   data (unsigned char *): a buffer to put the read data into, including the Report ID. Set the first byte of
@@ -130,7 +130,7 @@ io:
                     # failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_52c8bc95baeec7cc
                     hid_get_input_report:
-                        return: c.SDL_hid_get_input_report(dev; data; length)
+                        return: c.SDL_hid_get_input_report(dev data length)
                     # Arguments:
                     #   dev (SDL_hid_device *): a device handle returned from SDL_hid_open().
                     #   data (unsigned char *): a buffer to put the read data into.
@@ -141,7 +141,7 @@ io:
                     # packet was available to be read and the handle is in non-blocking mode, this function returns 0.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_f0c71d80cac7b5db
                     hid_read:
-                        return: c.SDL_hid_read(dev; data; length)
+                        return: c.SDL_hid_read(dev data length)
             ---
             mixed_ref_c_SDL_hid_device_c_lmx_platform_extra_sdl3_unsigned_char_3d4c9c2ace_size_t_int:
                 dev_data_length_milliseconds_to_int:
@@ -161,7 +161,7 @@ io:
                     # packet was available to be read within the timeout period, this function returns 0.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_1ba930e6a7821a3a
                     hid_read_timeout:
-                        return: c.SDL_hid_read_timeout(dev; data; length; milliseconds)
+                        return: c.SDL_hid_read_timeout(dev data length milliseconds)
             ---
             mixed_ref_c_SDL_hid_device_int:
                 dev_nonblock_to_int:
@@ -175,7 +175,7 @@ io:
                     # Result: 0 on success or a negative error code on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_eed71aaba108679e
                     hid_set_nonblocking:
-                        return: c.SDL_hid_set_nonblocking(dev; nonblock)
+                        return: c.SDL_hid_set_nonblocking(dev nonblock)
             ---
             mixed_ref_c_SDL_hid_device_int_ref_c_wchar_t_size_t:
                 dev_string_index_string_maxlen_to_int:
@@ -193,7 +193,7 @@ io:
                     # Result: 0 on success or a negative error code on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_97adcbe6ce69b39b
                     hid_get_indexed_string:
-                        return: c.SDL_hid_get_indexed_string(dev; string_index; string; maxlen)
+                        return: c.SDL_hid_get_indexed_string(dev string_index string maxlen)
             ---
             mixed_ref_c_SDL_hid_device_ref_c_wchar_t_size_t:
                 dev_string_maxlen_to_int:
@@ -209,7 +209,7 @@ io:
                     # Result: 0 on success or a negative error code on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_9b67b2a31ff5a56a
                     hid_get_manufacturer_string:
-                        return: c.SDL_hid_get_manufacturer_string(dev; string; maxlen)
+                        return: c.SDL_hid_get_manufacturer_string(dev string maxlen)
                     # Arguments:
                     #   dev (SDL_hid_device *): a device handle returned from SDL_hid_open().
                     #   string (wchar_t *): a wide string buffer to put the data into.
@@ -218,7 +218,7 @@ io:
                     # Result: 0 on success or a negative error code on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_57f8d82559a34ec9
                     hid_get_product_string:
-                        return: c.SDL_hid_get_product_string(dev; string; maxlen)
+                        return: c.SDL_hid_get_product_string(dev string maxlen)
                     # Arguments:
                     #   dev (SDL_hid_device *): a device handle returned from SDL_hid_open().
                     #   string (wchar_t *): a wide string buffer to put the data into.
@@ -227,7 +227,7 @@ io:
                     # Result: 0 on success or a negative error code on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_2a2aded1b6ed32a8
                     hid_get_serial_number_string:
-                        return: c.SDL_hid_get_serial_number_string(dev; string; maxlen)
+                        return: c.SDL_hid_get_serial_number_string(dev string maxlen)
             ---
             none:
                 empty_to_c_Uint32:
@@ -800,7 +800,7 @@ io:
                     # Result: true if events with type >= `minType` and <= `maxType` are present, or false if not.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_6d1fe25aee6f86df
                     HasEvents:
-                        return: c.SDL_HasEvents(minType; maxType)
+                        return: c.SDL_HasEvents(minType maxType)
                 ---
                 minType_maxType_to_void:
                     c.Uint32: minType
@@ -811,7 +811,7 @@ io:
                     # Clear events of a range of types from the event queue.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_cf51a0522001531f
                     FlushEvents:
-                        c.SDL_FlushEvents(minType; maxType)
+                        c.SDL_FlushEvents(minType maxType)
                 ---
                 type_to_c_bool:
                     c.Uint32: type
@@ -986,7 +986,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_c8ed05408431e634
                     WarpMouseGlobal:
-                        return: c.SDL_WarpMouseGlobal(x; y)
+                        return: c.SDL_WarpMouseGlobal(x y)
             ---
             int:
                 numevents_to_c_Uint32:
@@ -1035,7 +1035,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_1ae8a6736044ea35
                     AddEventWatch:
-                        return: c.SDL_AddEventWatch(filter; userdata)
+                        return: c.SDL_AddEventWatch(filter userdata)
                 ---
                 filter_userdata_to_void:
                     c.SDL_EventFilter: filter
@@ -1047,21 +1047,21 @@ io:
                     # false.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_54c37e9e35951ec0
                     FilterEvents:
-                        c.SDL_FilterEvents(filter; userdata)
+                        c.SDL_FilterEvents(filter userdata)
                     # Arguments:
                     #   filter (SDL_EventFilter): the function originally passed to SDL_AddEventWatch().
                     #   userdata (void *): the pointer originally passed to SDL_AddEventWatch().
                     # Remove an event watch callback added with SDL_AddEventWatch().
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_5ea16714a2a148ef
                     RemoveEventWatch:
-                        c.SDL_RemoveEventWatch(filter; userdata)
+                        c.SDL_RemoveEventWatch(filter userdata)
                     # Arguments:
                     #   filter (SDL_EventFilter): a function to call when an event happens.
                     #   userdata (void *): a pointer that is passed to `filter`.
                     # Set up a filter to process all events before they are added to the internal event queue.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_9a2221456648e6dd
                     SetEventFilter:
-                        c.SDL_SetEventFilter(filter; userdata)
+                        c.SDL_SetEventFilter(filter userdata)
             ---
             mixed_c_SDL_GUID_ref_c_Uint16_ref_c_Uint16_ref_c_Uint16_ref_c_Uint16:
                 guid_vendor_product_version_crc16_to_void:
@@ -1080,7 +1080,7 @@ io:
                     # Get the device information encoded in a SDL_GUID structure.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_ad3fd57330e52007
                     GetJoystickGUIDInfo:
-                        c.SDL_GetJoystickGUIDInfo(guid; vendor; product; version; crc16)
+                        c.SDL_GetJoystickGUIDInfo(guid vendor product version crc16)
             ---
             mixed_c_SDL_GamepadType_c_SDL_GamepadButton:
                 type_button_to_c_SDL_GamepadButtonLabel:
@@ -1094,7 +1094,7 @@ io:
                     # Result: the SDL_GamepadButtonLabel enum corresponding to the button label.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_2483587abd475b42
                     GetGamepadButtonLabelForType:
-                        return: c.SDL_GetGamepadButtonLabelForType(type; button)
+                        return: c.SDL_GetGamepadButtonLabelForType(type button)
             ---
             mixed_c_SDL_JoystickID_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116:
                 instance_id_mapping_to_c_bool:
@@ -1108,7 +1108,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_47b98ec99688f664
                     SetGamepadMapping:
-                        return: c.SDL_SetGamepadMapping(instance_id; mapping)
+                        return: c.SDL_SetGamepadMapping(instance_id mapping)
             ---
             mixed_c_SDL_Keycode_ref_c_SDL_Keymod:
                 key_modstate_to_c_SDL_Scancode:
@@ -1123,7 +1123,7 @@ io:
                     # Result: the SDL_Scancode that corresponds to the given SDL_Keycode.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_a6f244090084ffa0
                     GetScancodeFromKey:
-                        return: c.SDL_GetScancodeFromKey(key; modstate)
+                        return: c.SDL_GetScancodeFromKey(key modstate)
             ---
             mixed_c_SDL_MouseMotionTransformCallback_ref_:
                 callback_userdata_to_c_bool:
@@ -1138,7 +1138,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_5958eb8d683252e0
                     SetRelativeMouseTransform:
-                        return: c.SDL_SetRelativeMouseTransform(callback; userdata)
+                        return: c.SDL_SetRelativeMouseTransform(callback userdata)
             ---
             mixed_c_SDL_Scancode_c_SDL_Keymod_c_bool:
                 scancode_modstate_key_event_to_c_SDL_Keycode:
@@ -1154,7 +1154,7 @@ io:
                     # Result: the SDL_Keycode that corresponds to the given SDL_Scancode.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_7ac0a8507096d5ca
                     GetKeyFromScancode:
-                        return: c.SDL_GetKeyFromScancode(scancode; modstate; key_event)
+                        return: c.SDL_GetKeyFromScancode(scancode modstate key_event)
             ---
             mixed_c_SDL_Scancode_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116:
                 scancode_name_to_c_bool:
@@ -1169,7 +1169,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_3a09aeab3a81af3c
                     SetScancodeName:
-                        return: c.SDL_SetScancodeName(scancode; name)
+                        return: c.SDL_SetScancodeName(scancode name)
             ---
             mixed_c_SDL_TouchID_ref_int:
                 touchID_count_to_ref_ref_c_SDL_Finger:
@@ -1184,7 +1184,7 @@ io:
                     # information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_dea12a31209940d8
                     GetTouchFingers:
-                        return: c.SDL_GetTouchFingers(touchID; count)
+                        return: c.SDL_GetTouchFingers(touchID count)
             ---
             mixed_c_Uint32_c_bool:
                 type_enabled_to_void:
@@ -1196,7 +1196,7 @@ io:
                     # Set the state of processing events by type.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_c7996478c1d2a781
                     SetEventEnabled:
-                        c.SDL_SetEventEnabled(type; enabled)
+                        c.SDL_SetEventEnabled(type enabled)
             ---
             mixed_c_lmx_platform_extra_sdl3_readonly_SDL_Event_ffb89260c0_ref_char_int:
                 event_buf_buflen_to_int:
@@ -1212,7 +1212,7 @@ io:
                     # Result: number of bytes needed for the full string, not counting the null-terminator byte.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_81d73f4e47f0f154
                     GetEventDescription:
-                        return: c.SDL_GetEventDescription(event; buf; buflen)
+                        return: c.SDL_GetEventDescription(event buf buflen)
             ---
             mixed_c_lmx_platform_extra_sdl3_readonly_Uint8_7984ffcd43_c_lmx_plat_9ef101e2d479:
                 data_mask_w_h_hot_x_hot_y_to_ref_c_SDL_Cursor:
@@ -1237,7 +1237,7 @@ io:
                     # information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_9745ec2ea8f15b9a
                     CreateCursor:
-                        return: c.SDL_CreateCursor(data; mask; w; h; hot_x; hot_y)
+                        return: c.SDL_CreateCursor(data mask w h hot_x hot_y)
             ---
             mixed_ref_c_SDL_CursorFrameInfo_int_int_int:
                 frames_frame_count_hot_x_hot_y_to_ref_c_SDL_Cursor:
@@ -1255,7 +1255,7 @@ io:
                     # Result: the new cursor on success or NULL on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_cbc68503925a1364
                     CreateAnimatedCursor:
-                        return: c.SDL_CreateAnimatedCursor(frames; frame_count; hot_x; hot_y)
+                        return: c.SDL_CreateAnimatedCursor(frames frame_count hot_x hot_y)
             ---
             mixed_ref_c_SDL_EventFilter_ref_ref_:
                 filter_userdata_to_c_bool:
@@ -1269,7 +1269,7 @@ io:
                     # Result: true on success or false if there is no event filter set.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_3c9c003237eaa239
                     GetEventFilter:
-                        return: c.SDL_GetEventFilter(filter; userdata)
+                        return: c.SDL_GetEventFilter(filter userdata)
             ---
             mixed_ref_c_SDL_Event_c_Sint32:
                 event_timeoutMS_to_c_bool:
@@ -1283,7 +1283,7 @@ io:
                     # Result: true if this got an event or false if the timeout elapsed without any events available.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_063d8839948c4b71
                     WaitEventTimeout:
-                        return: c.SDL_WaitEventTimeout(event; timeoutMS)
+                        return: c.SDL_WaitEventTimeout(event timeoutMS)
             ---
             mixed_ref_c_SDL_Event_int_c_SDL_EventAction_c_Uint32_c_Uint32:
                 events_numevents_action_minType_maxType_to_int:
@@ -1305,7 +1305,7 @@ io:
                     # Result: the number of events actually stored or -1 on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_e16c1015b65b7daa
                     PeepEvents:
-                        return: c.SDL_PeepEvents(events; numevents; action; minType; maxType)
+                        return: c.SDL_PeepEvents(events numevents action minType maxType)
             ---
             mixed_ref_c_SDL_Gamepad_c_SDL_GamepadAxis:
                 gamepad_axis_to_c_Sint16:
@@ -1319,7 +1319,7 @@ io:
                     # Result: axis state.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_7f3602766e462e9b
                     GetGamepadAxis:
-                        return: c.SDL_GetGamepadAxis(gamepad; axis)
+                        return: c.SDL_GetGamepadAxis(gamepad axis)
                 ---
                 gamepad_axis_to_c_bool:
                     @c.SDL_Gamepad: gamepad
@@ -1332,7 +1332,7 @@ io:
                     # Result: true if the gamepad has this axis, false otherwise.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_9702b01ab60dcc28
                     GamepadHasAxis:
-                        return: c.SDL_GamepadHasAxis(gamepad; axis)
+                        return: c.SDL_GamepadHasAxis(gamepad axis)
                 ---
                 gamepad_axis_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b:
                     @c.SDL_Gamepad: gamepad
@@ -1345,7 +1345,7 @@ io:
                     # Result: the sfSymbolsName or NULL if the name can't be found.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_650fbe8c8c54c1df
                     GetGamepadAppleSFSymbolsNameForAxis:
-                        return: c.SDL_GetGamepadAppleSFSymbolsNameForAxis(gamepad; axis)
+                        return: c.SDL_GetGamepadAppleSFSymbolsNameForAxis(gamepad axis)
             ---
             mixed_ref_c_SDL_Gamepad_c_SDL_GamepadButton:
                 gamepad_button_to_c_SDL_GamepadButtonLabel:
@@ -1359,7 +1359,7 @@ io:
                     # Result: the SDL_GamepadButtonLabel enum corresponding to the button label.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_76d6664bd3d1b885
                     GetGamepadButtonLabel:
-                        return: c.SDL_GetGamepadButtonLabel(gamepad; button)
+                        return: c.SDL_GetGamepadButtonLabel(gamepad button)
                 ---
                 gamepad_button_to_c_bool:
                     @c.SDL_Gamepad: gamepad
@@ -1372,7 +1372,7 @@ io:
                     # Result: true if the gamepad has this button, false otherwise.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_aaa8c3d807ac9930
                     GamepadHasButton:
-                        return: c.SDL_GamepadHasButton(gamepad; button)
+                        return: c.SDL_GamepadHasButton(gamepad button)
                     # Arguments:
                     #   gamepad (SDL_Gamepad *): a gamepad.
                     #   button (SDL_GamepadButton): a button index (one of the SDL_GamepadButton values).
@@ -1380,7 +1380,7 @@ io:
                     # Result: true if the button is pressed, false otherwise.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_905dba56ea6348ae
                     GetGamepadButton:
-                        return: c.SDL_GetGamepadButton(gamepad; button)
+                        return: c.SDL_GetGamepadButton(gamepad button)
                 ---
                 gamepad_button_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b:
                     @c.SDL_Gamepad: gamepad
@@ -1393,7 +1393,7 @@ io:
                     # Result: the sfSymbolsName or NULL if the name can't be found.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_6c031962e4f6a149
                     GetGamepadAppleSFSymbolsNameForButton:
-                        return: c.SDL_GetGamepadAppleSFSymbolsNameForButton(gamepad; button)
+                        return: c.SDL_GetGamepadAppleSFSymbolsNameForButton(gamepad button)
             ---
             mixed_ref_c_SDL_Gamepad_c_SDL_SensorType:
                 gamepad_type_to_c_bool:
@@ -1407,7 +1407,7 @@ io:
                     # Result: true if the sensor exists, false otherwise.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_28e4de42b1d165a9
                     GamepadHasSensor:
-                        return: c.SDL_GamepadHasSensor(gamepad; type)
+                        return: c.SDL_GamepadHasSensor(gamepad type)
                     # Arguments:
                     #   gamepad (SDL_Gamepad *): the gamepad to query.
                     #   type (SDL_SensorType): the type of sensor to query.
@@ -1415,7 +1415,7 @@ io:
                     # Result: true if the sensor is enabled, false otherwise.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_c79ba8743591248f
                     GamepadSensorEnabled:
-                        return: c.SDL_GamepadSensorEnabled(gamepad; type)
+                        return: c.SDL_GamepadSensorEnabled(gamepad type)
                 ---
                 gamepad_type_to_float:
                     @c.SDL_Gamepad: gamepad
@@ -1428,7 +1428,7 @@ io:
                     # Result: the data rate, or 0.0f if the data rate is not available.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_b15bf194634cb1fb
                     GetGamepadSensorDataRate:
-                        return: c.SDL_GetGamepadSensorDataRate(gamepad; type)
+                        return: c.SDL_GetGamepadSensorDataRate(gamepad type)
             ---
             mixed_ref_c_SDL_Gamepad_c_SDL_SensorType_c_bool:
                 gamepad_type_enabled_to_c_bool:
@@ -1444,7 +1444,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_788329deab311638
                     SetGamepadSensorEnabled:
-                        return: c.SDL_SetGamepadSensorEnabled(gamepad; type; enabled)
+                        return: c.SDL_SetGamepadSensorEnabled(gamepad type enabled)
             ---
             mixed_ref_c_SDL_Gamepad_c_SDL_SensorType_ref_float_int:
                 gamepad_type_data_num_values_to_c_bool:
@@ -1462,7 +1462,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_054e581a0c38a1e2
                     GetGamepadSensorData:
-                        return: c.SDL_GetGamepadSensorData(gamepad; type; data; num_values)
+                        return: c.SDL_GetGamepadSensorData(gamepad type data num_values)
             ---
             mixed_ref_c_SDL_Gamepad_c_Uint16_c_Uint16_c_Uint32:
                 gamepad_left_rumble_right_rumble_duration_ms_to_c_bool:
@@ -1480,7 +1480,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_ff5f82670245eaa3
                     RumbleGamepadTriggers:
-                        return: c.SDL_RumbleGamepadTriggers(gamepad; left_rumble; right_rumble; duration_ms)
+                        return: c.SDL_RumbleGamepadTriggers(gamepad left_rumble right_rumble duration_ms)
                 ---
                 gamepad_low_frequency_rumble_high_frequency_rumble_duration_ms_to_c_bool:
                     @c.SDL_Gamepad: gamepad
@@ -1497,7 +1497,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_133c339339da6643
                     RumbleGamepad:
-                        return: c.SDL_RumbleGamepad(gamepad; low_frequency_rumble; high_frequency_rumble; duration_ms)
+                        return: c.SDL_RumbleGamepad(gamepad low_frequency_rumble high_frequency_rumble duration_ms)
             ---
             mixed_ref_c_SDL_Gamepad_c_Uint8_c_Uint8_c_Uint8:
                 gamepad_red_green_blue_to_c_bool:
@@ -1515,7 +1515,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_5bc03635a40680af
                     SetGamepadLED:
-                        return: c.SDL_SetGamepadLED(gamepad; red; green; blue)
+                        return: c.SDL_SetGamepadLED(gamepad red green blue)
             ---
             mixed_ref_c_SDL_Gamepad_c_lmx_platform_extra_sdl3_readonly_void_5af3955e71_int:
                 gamepad_data_size_to_c_bool:
@@ -1531,7 +1531,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_f422bde2c52a61ce
                     SendGamepadEffect:
-                        return: c.SDL_SendGamepadEffect(gamepad; data; size)
+                        return: c.SDL_SendGamepadEffect(gamepad data size)
             ---
             mixed_ref_c_SDL_Gamepad_int:
                 gamepad_player_index_to_c_bool:
@@ -1546,7 +1546,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_3780d3a1e7ef9100
                     SetGamepadPlayerIndex:
-                        return: c.SDL_SetGamepadPlayerIndex(gamepad; player_index)
+                        return: c.SDL_SetGamepadPlayerIndex(gamepad player_index)
                 ---
                 gamepad_touchpad_to_int:
                     @c.SDL_Gamepad: gamepad
@@ -1559,7 +1559,7 @@ io:
                     # Result: number of supported simultaneous fingers.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_242532cbb9cd3955
                     GetNumGamepadTouchpadFingers:
-                        return: c.SDL_GetNumGamepadTouchpadFingers(gamepad; touchpad)
+                        return: c.SDL_GetNumGamepadTouchpadFingers(gamepad touchpad)
             ---
             mixed_ref_c_SDL_Gamepad_int_int_ref_c_bool_ref_float_ref_float_ref_float:
                 gamepad_touchpad_finger_down_x_y_pressure_to_c_bool:
@@ -1585,7 +1585,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_244404d7a8e73e94
                     GetGamepadTouchpadFinger:
-                        return: c.SDL_GetGamepadTouchpadFinger(gamepad; touchpad; finger; down; x; y; pressure)
+                        return: c.SDL_GetGamepadTouchpadFinger(gamepad touchpad finger down x y pressure)
             ---
             mixed_ref_c_SDL_Gamepad_ref_int:
                 gamepad_count_to_ref_ref_c_SDL_GamepadBinding:
@@ -1600,7 +1600,7 @@ io:
                     # information. This is a single allocation that should be freed with SDL_free() when it is no longer needed.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_1b797b0b7f493e5a
                     GetGamepadBindings:
-                        return: c.SDL_GetGamepadBindings(gamepad; count)
+                        return: c.SDL_GetGamepadBindings(gamepad count)
                 ---
                 gamepad_percent_to_c_SDL_PowerState:
                     @c.SDL_Gamepad: gamepad
@@ -1614,7 +1614,7 @@ io:
                     # Result: the current battery state.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_765b74291461a701
                     GetGamepadPowerInfo:
-                        return: c.SDL_GetGamepadPowerInfo(gamepad; percent)
+                        return: c.SDL_GetGamepadPowerInfo(gamepad percent)
             ---
             mixed_ref_c_SDL_Haptic_c_SDL_HapticEffectID:
                 haptic_effect_to_c_bool:
@@ -1628,7 +1628,7 @@ io:
                     # Result: true if it is playing, false if it isn't playing or haptic status isn't supported.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_d7d2ea2a93ab7a06
                     GetHapticEffectStatus:
-                        return: c.SDL_GetHapticEffectStatus(haptic; effect)
+                        return: c.SDL_GetHapticEffectStatus(haptic effect)
                     # Arguments:
                     #   haptic (SDL_Haptic *): the SDL_Haptic device to stop the effect on.
                     #   effect (SDL_HapticEffectID): the ID of the haptic effect to stop.
@@ -1636,7 +1636,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_ea0dbd71c3b9a824
                     StopHapticEffect:
-                        return: c.SDL_StopHapticEffect(haptic; effect)
+                        return: c.SDL_StopHapticEffect(haptic effect)
                 ---
                 haptic_effect_to_void:
                     @c.SDL_Haptic: haptic
@@ -1647,7 +1647,7 @@ io:
                     # Destroy a haptic effect on the device.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_67711fe8d7e2826f
                     DestroyHapticEffect:
-                        c.SDL_DestroyHapticEffect(haptic; effect)
+                        c.SDL_DestroyHapticEffect(haptic effect)
             ---
             mixed_ref_c_SDL_Haptic_c_SDL_HapticEffectID_c_Uint32:
                 haptic_effect_iterations_to_c_bool:
@@ -1663,7 +1663,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_8da82d7fdebffd84
                     RunHapticEffect:
-                        return: c.SDL_RunHapticEffect(haptic; effect; iterations)
+                        return: c.SDL_RunHapticEffect(haptic effect iterations)
             ---
             mixed_ref_c_SDL_Haptic_c_SDL_HapticEffectID_c_lmx_platform_extra_sdl_37a8756c1a2e:
                 haptic_effect_data_to_c_bool:
@@ -1679,7 +1679,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_d5648ddc92eeccdf
                     UpdateHapticEffect:
-                        return: c.SDL_UpdateHapticEffect(haptic; effect; data)
+                        return: c.SDL_UpdateHapticEffect(haptic effect data)
             ---
             mixed_ref_c_SDL_Haptic_c_lmx_platform_extra_sdl3_readonly_SDL_HapticEffect_b0fa7570c6:
                 haptic_effect_to_c_SDL_HapticEffectID:
@@ -1694,7 +1694,7 @@ io:
                     # Result: the ID of the effect on success or -1 on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_a75d9d2771bfaf47
                     CreateHapticEffect:
-                        return: c.SDL_CreateHapticEffect(haptic; effect)
+                        return: c.SDL_CreateHapticEffect(haptic effect)
                 ---
                 haptic_effect_to_c_bool:
                     @c.SDL_Haptic: haptic
@@ -1707,7 +1707,7 @@ io:
                     # Result: true if the effect is supported or false if it isn't.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_3f23f865b408f231
                     HapticEffectSupported:
-                        return: c.SDL_HapticEffectSupported(haptic; effect)
+                        return: c.SDL_HapticEffectSupported(haptic effect)
             ---
             mixed_ref_c_SDL_Haptic_float_c_Uint32:
                 haptic_strength_length_to_c_bool:
@@ -1723,7 +1723,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_10761a15d4011f6a
                     PlayHapticRumble:
-                        return: c.SDL_PlayHapticRumble(haptic; strength; length)
+                        return: c.SDL_PlayHapticRumble(haptic strength length)
             ---
             mixed_ref_c_SDL_Haptic_int:
                 haptic_autocenter_to_c_bool:
@@ -1737,7 +1737,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_9b7bf5611f1e56ab
                     SetHapticAutocenter:
-                        return: c.SDL_SetHapticAutocenter(haptic; autocenter)
+                        return: c.SDL_SetHapticAutocenter(haptic autocenter)
                 ---
                 haptic_gain_to_c_bool:
                     @c.SDL_Haptic: haptic
@@ -1750,7 +1750,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_c68448b042a02dca
                     SetHapticGain:
-                        return: c.SDL_SetHapticGain(haptic; gain)
+                        return: c.SDL_SetHapticGain(haptic gain)
             ---
             mixed_ref_c_SDL_IOStream_c_bool:
                 src_closeio_to_int:
@@ -1764,7 +1764,7 @@ io:
                     # Result: the number of mappings added or -1 on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_56e7fb9e58c47b1d
                     AddGamepadMappingsFromIO:
-                        return: c.SDL_AddGamepadMappingsFromIO(src; closeio)
+                        return: c.SDL_AddGamepadMappingsFromIO(src closeio)
             ---
             mixed_ref_c_SDL_Joystick_c_SDL_SensorType_c_Uint64_c_lmx_platform_ex_49a091abae36:
                 joystick_type_sensor_timestamp_data_num_values_to_c_bool:
@@ -1784,7 +1784,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_9c14e2897ae4777e
                     SendJoystickVirtualSensorData:
-                        return: c.SDL_SendJoystickVirtualSensorData(joystick; type; sensor_timestamp; data; num_values)
+                        return: c.SDL_SendJoystickVirtualSensorData(joystick type sensor_timestamp data num_values)
             ---
             mixed_ref_c_SDL_Joystick_c_Uint16_c_Uint16_c_Uint32:
                 joystick_left_rumble_right_rumble_duration_ms_to_c_bool:
@@ -1802,7 +1802,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_13974f2aa8917344
                     RumbleJoystickTriggers:
-                        return: c.SDL_RumbleJoystickTriggers(joystick; left_rumble; right_rumble; duration_ms)
+                        return: c.SDL_RumbleJoystickTriggers(joystick left_rumble right_rumble duration_ms)
                 ---
                 joystick_low_frequency_rumble_high_frequency_rumble_duration_ms_to_c_bool:
                     @c.SDL_Joystick: joystick
@@ -1819,7 +1819,7 @@ io:
                     # Result: true, or false if rumble isn't supported on this joystick.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_a0975cf82240c5c7
                     RumbleJoystick:
-                        return: c.SDL_RumbleJoystick(joystick; low_frequency_rumble; high_frequency_rumble; duration_ms)
+                        return: c.SDL_RumbleJoystick(joystick low_frequency_rumble high_frequency_rumble duration_ms)
             ---
             mixed_ref_c_SDL_Joystick_c_Uint8_c_Uint8_c_Uint8:
                 joystick_red_green_blue_to_c_bool:
@@ -1837,7 +1837,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_81e79a5898f90c5d
                     SetJoystickLED:
-                        return: c.SDL_SetJoystickLED(joystick; red; green; blue)
+                        return: c.SDL_SetJoystickLED(joystick red green blue)
             ---
             mixed_ref_c_SDL_Joystick_c_lmx_platform_extra_sdl3_readonly_void_5af3955e71_int:
                 joystick_data_size_to_c_bool:
@@ -1853,7 +1853,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_e5c220499288a176
                     SendJoystickEffect:
-                        return: c.SDL_SendJoystickEffect(joystick; data; size)
+                        return: c.SDL_SendJoystickEffect(joystick data size)
             ---
             mixed_ref_c_SDL_Joystick_int:
                 joystick_axis_to_c_Sint16:
@@ -1868,7 +1868,7 @@ io:
                     # SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_d3647f0463996ebc
                     GetJoystickAxis:
-                        return: c.SDL_GetJoystickAxis(joystick; axis)
+                        return: c.SDL_GetJoystickAxis(joystick axis)
                 ---
                 joystick_button_to_c_bool:
                     @c.SDL_Joystick: joystick
@@ -1881,7 +1881,7 @@ io:
                     # Result: true if the button is pressed, false otherwise.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_58b8d4aa4c4e2781
                     GetJoystickButton:
-                        return: c.SDL_GetJoystickButton(joystick; button)
+                        return: c.SDL_GetJoystickButton(joystick button)
                 ---
                 joystick_hat_to_c_Uint8:
                     @c.SDL_Joystick: joystick
@@ -1894,7 +1894,7 @@ io:
                     # Result: the current hat position.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_8d3c553fc93b2d9a
                     GetJoystickHat:
-                        return: c.SDL_GetJoystickHat(joystick; hat)
+                        return: c.SDL_GetJoystickHat(joystick hat)
                 ---
                 joystick_player_index_to_c_bool:
                     @c.SDL_Joystick: joystick
@@ -1908,7 +1908,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_600927a9c87561df
                     SetJoystickPlayerIndex:
-                        return: c.SDL_SetJoystickPlayerIndex(joystick; player_index)
+                        return: c.SDL_SetJoystickPlayerIndex(joystick player_index)
             ---
             mixed_ref_c_SDL_Joystick_int_c_Sint16:
                 joystick_axis_value_to_c_bool:
@@ -1924,7 +1924,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_ae029f542c4c782c
                     SetJoystickVirtualAxis:
-                        return: c.SDL_SetJoystickVirtualAxis(joystick; axis; value)
+                        return: c.SDL_SetJoystickVirtualAxis(joystick axis value)
             ---
             mixed_ref_c_SDL_Joystick_int_c_Sint16_c_Sint16:
                 joystick_ball_xrel_yrel_to_c_bool:
@@ -1942,7 +1942,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_42603187bc387f01
                     SetJoystickVirtualBall:
-                        return: c.SDL_SetJoystickVirtualBall(joystick; ball; xrel; yrel)
+                        return: c.SDL_SetJoystickVirtualBall(joystick ball xrel yrel)
             ---
             mixed_ref_c_SDL_Joystick_int_c_Uint8:
                 joystick_hat_value_to_c_bool:
@@ -1958,7 +1958,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_f5588856a84a6fd3
                     SetJoystickVirtualHat:
-                        return: c.SDL_SetJoystickVirtualHat(joystick; hat; value)
+                        return: c.SDL_SetJoystickVirtualHat(joystick hat value)
             ---
             mixed_ref_c_SDL_Joystick_int_c_bool:
                 joystick_button_down_to_c_bool:
@@ -1974,7 +1974,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_da1440fa7a465195
                     SetJoystickVirtualButton:
-                        return: c.SDL_SetJoystickVirtualButton(joystick; button; down)
+                        return: c.SDL_SetJoystickVirtualButton(joystick button down)
             ---
             mixed_ref_c_SDL_Joystick_int_int_c_bool_float_float_float:
                 joystick_touchpad_finger_down_x_y_pressure_to_c_bool:
@@ -2000,7 +2000,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_3366d9eb5f114afc
                     SetJoystickVirtualTouchpad:
-                        return: c.SDL_SetJoystickVirtualTouchpad(joystick; touchpad; finger; down; x; y; pressure)
+                        return: c.SDL_SetJoystickVirtualTouchpad(joystick touchpad finger down x y pressure)
             ---
             mixed_ref_c_SDL_Joystick_int_ref_c_Sint16:
                 joystick_axis_state_to_c_bool:
@@ -2016,7 +2016,7 @@ io:
                     # Result: true if this axis has any initial value, or false if not.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_c5e0a4d9d621aa86
                     GetJoystickAxisInitialState:
-                        return: c.SDL_GetJoystickAxisInitialState(joystick; axis; state)
+                        return: c.SDL_GetJoystickAxisInitialState(joystick axis state)
             ---
             mixed_ref_c_SDL_Joystick_int_ref_int_ref_int:
                 joystick_ball_dx_dy_to_c_bool:
@@ -2034,7 +2034,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_f06f14dbf961ea09
                     GetJoystickBall:
-                        return: c.SDL_GetJoystickBall(joystick; ball; dx; dy)
+                        return: c.SDL_GetJoystickBall(joystick ball dx dy)
             ---
             mixed_ref_c_SDL_Joystick_ref_int:
                 joystick_percent_to_c_SDL_PowerState:
@@ -2050,7 +2050,7 @@ io:
                     # information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_29eb16cc07134a52
                     GetJoystickPowerInfo:
-                        return: c.SDL_GetJoystickPowerInfo(joystick; percent)
+                        return: c.SDL_GetJoystickPowerInfo(joystick percent)
             ---
             mixed_ref_c_SDL_Surface_int_int:
                 surface_hot_x_hot_y_to_ref_c_SDL_Cursor:
@@ -2066,7 +2066,7 @@ io:
                     # Result: the new cursor on success or NULL on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_6af18f3e93d96b93
                     CreateColorCursor:
-                        return: c.SDL_CreateColorCursor(surface; hot_x; hot_y)
+                        return: c.SDL_CreateColorCursor(surface hot_x hot_y)
             ---
             mixed_ref_c_SDL_Window_c_SDL_PropertiesID:
                 window_props_to_c_bool:
@@ -2080,7 +2080,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_918091dbb44f9e57
                     StartTextInputWithProperties:
-                        return: c.SDL_StartTextInputWithProperties(window; props)
+                        return: c.SDL_StartTextInputWithProperties(window props)
             ---
             mixed_ref_c_SDL_Window_c_bool:
                 window_enabled_to_c_bool:
@@ -2094,7 +2094,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_8b53cc282b2de6a2
                     SetWindowRelativeMouseMode:
-                        return: c.SDL_SetWindowRelativeMouseMode(window; enabled)
+                        return: c.SDL_SetWindowRelativeMouseMode(window enabled)
             ---
             mixed_ref_c_SDL_Window_c_lmx_platform_extra_sdl3_readonly_SDL_Rect_12fe65222f_int:
                 window_rect_cursor_to_c_bool:
@@ -2111,7 +2111,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_9c8d853dc1163a97
                     SetTextInputArea:
-                        return: c.SDL_SetTextInputArea(window; rect; cursor)
+                        return: c.SDL_SetTextInputArea(window rect cursor)
             ---
             mixed_ref_c_SDL_Window_float_float:
                 window_x_y_to_void:
@@ -2125,7 +2125,7 @@ io:
                     # Move the mouse cursor to the given position within the window.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_a101f5e59286f219
                     WarpMouseInWindow:
-                        c.SDL_WarpMouseInWindow(window; x; y)
+                        c.SDL_WarpMouseInWindow(window x y)
             ---
             mixed_ref_c_SDL_Window_ref_c_SDL_Rect_ref_int:
                 window_rect_cursor_to_c_bool:
@@ -2141,7 +2141,7 @@ io:
                     # Result: true on success or false on failure; call SDL_GetError() for more information.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_840d8d2c71697fc3
                     GetTextInputArea:
-                        return: c.SDL_GetTextInputArea(window; rect; cursor)
+                        return: c.SDL_GetTextInputArea(window rect cursor)
             ---
             none:
                 empty_to_c_SDL_Keymod:
@@ -2936,7 +2936,7 @@ io:
                     # Result: a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_b3ba5e3dcfcea516
                     GetGlobalMouseState:
-                        return: c.SDL_GetGlobalMouseState(x; y)
+                        return: c.SDL_GetGlobalMouseState(x y)
                     # Arguments:
                     #   x (float *): a pointer to receive the SDL-cursor's x-position from the focused window's top left corner, can
                     #   be NULL if unused.
@@ -2946,7 +2946,7 @@ io:
                     # Result: a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_5860432ed39cff35
                     GetMouseState:
-                        return: c.SDL_GetMouseState(x; y)
+                        return: c.SDL_GetMouseState(x y)
                     # Arguments:
                     #   x (float *): a pointer to receive the x mouse delta accumulated since last call, can be NULL if unused.
                     #   y (float *): a pointer to receive the y mouse delta accumulated since last call, can be NULL if unused.
@@ -2954,7 +2954,7 @@ io:
                     # Result: a 32-bit bitmask of the button state that can be bitwise-compared against the SDL_BUTTON_MASK(X) macro.
                     # Usage and sources: help/platform_extra_sdl3.md#method-capi_4287e808bf873bf0
                     GetRelativeMouseState:
-                        return: c.SDL_GetRelativeMouseState(x; y)
+                        return: c.SDL_GetRelativeMouseState(x y)
             ---
             ref_int:
                 count_to_ref_c_SDL_HapticID:
@@ -3692,7 +3692,7 @@ io:
                 # information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_57c4c4a7748c39e1
                 AsyncIOFromFile:
-                    return: c.SDL_AsyncIOFromFile(file; mode)
+                    return: c.SDL_AsyncIOFromFile(file mode)
             ---
             file_mode_to_ref_c_SDL_IOStream:
                 c.lmx_platform_extra_sdl3_readonly_char_4145bd7116: file
@@ -3706,7 +3706,7 @@ io:
                 # information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_32e1add7349b3f3d
                 IOFromFile:
-                    return: c.SDL_IOFromFile(file; mode)
+                    return: c.SDL_IOFromFile(file mode)
         ---
         mixed_c_lmx_platform_extra_sdl3_readonly_SDL_IOStreamInterface_3704138624_ref_:
             iface_userdata_to_ref_c_SDL_IOStream:
@@ -3722,7 +3722,7 @@ io:
                 # information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_8d90f2b80ca07355
                 OpenIO:
-                    return: c.SDL_OpenIO(iface; userdata)
+                    return: c.SDL_OpenIO(iface userdata)
         ---
         mixed_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_c_lmx_platf_fef95694eb82:
             file_data_datasize_to_c_bool:
@@ -3738,7 +3738,7 @@ io:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_e68a64e18b96cb39
                 SaveFile:
-                    return: c.SDL_SaveFile(file; data; datasize)
+                    return: c.SDL_SaveFile(file data datasize)
         ---
         mixed_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_ref_c_SDL_AsyncIOQueue_ref_:
             file_queue_userdata_to_c_bool:
@@ -3754,7 +3754,7 @@ io:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_427e13d6d7ec9b70
                 LoadFileAsync:
-                    return: c.SDL_LoadFileAsync(file; queue; userdata)
+                    return: c.SDL_LoadFileAsync(file queue userdata)
         ---
         mixed_c_lmx_platform_extra_sdl3_readonly_char_4145bd7116_ref_size_t:
             file_datasize_to_ref_:
@@ -3768,7 +3768,7 @@ io:
                 # Result: the data or NULL on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_d06c86e278006736
                 LoadFile:
-                    return: c.SDL_LoadFile(file; datasize)
+                    return: c.SDL_LoadFile(file datasize)
         ---
         mixed_c_lmx_platform_extra_sdl3_readonly_void_5af3955e71_size_t:
             mem_size_to_ref_c_SDL_IOStream:
@@ -3782,7 +3782,7 @@ io:
                 # Result: a pointer to a new SDL_IOStream structure or NULL on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_17c9c5cb28f93785
                 IOFromConstMem:
-                    return: c.SDL_IOFromConstMem(mem; size)
+                    return: c.SDL_IOFromConstMem(mem size)
         ---
         mixed_ref__size_t:
             mem_size_to_ref_c_SDL_IOStream:
@@ -3796,7 +3796,7 @@ io:
                 # Result: a pointer to a new SDL_IOStream structure or NULL on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_42dcd98a93f814d5
                 IOFromMem:
-                    return: c.SDL_IOFromMem(mem; size)
+                    return: c.SDL_IOFromMem(mem size)
         ---
         mixed_ref_c_SDL_AsyncIOQueue_ref_c_SDL_AsyncIOOutcome:
             queue_outcome_to_c_bool:
@@ -3810,7 +3810,7 @@ io:
                 # Result: true if a task has completed, false otherwise.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_518a57dd33e01ea1
                 GetAsyncIOResult:
-                    return: c.SDL_GetAsyncIOResult(queue; outcome)
+                    return: c.SDL_GetAsyncIOResult(queue outcome)
         ---
         mixed_ref_c_SDL_AsyncIOQueue_ref_c_SDL_AsyncIOOutcome_c_Sint32:
             queue_outcome_timeoutMS_to_c_bool:
@@ -3826,7 +3826,7 @@ io:
                 # Result: true if task has completed, false otherwise.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_cdfb6343e805a832
                 WaitAsyncIOResult:
-                    return: c.SDL_WaitAsyncIOResult(queue; outcome; timeoutMS)
+                    return: c.SDL_WaitAsyncIOResult(queue outcome timeoutMS)
         ---
         mixed_ref_c_SDL_AsyncIO_c_bool_ref_c_SDL_AsyncIOQueue_ref_:
             asyncio_flush_queue_userdata_to_c_bool:
@@ -3844,7 +3844,7 @@ io:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_ad3e9ba91043c221
                 CloseAsyncIO:
-                    return: c.SDL_CloseAsyncIO(asyncio; flush; queue; userdata)
+                    return: c.SDL_CloseAsyncIO(asyncio flush queue userdata)
         ---
         mixed_ref_c_SDL_AsyncIO_ref__c_Uint64_c_Uint64_ref_c_SDL_AsyncIOQueue_ref_:
             asyncio_ptr_offset_size_queue_userdata_to_c_bool:
@@ -3866,7 +3866,7 @@ io:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_11cc620499327d45
                 ReadAsyncIO:
-                    return: c.SDL_ReadAsyncIO(asyncio; ptr; offset; size; queue; userdata)
+                    return: c.SDL_ReadAsyncIO(asyncio ptr offset size queue userdata)
                 # Arguments:
                 #   asyncio (SDL_AsyncIO *): a pointer to an SDL_AsyncIO structure.
                 #   ptr (void *): a pointer to a buffer to write data from.
@@ -3878,7 +3878,7 @@ io:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_52b4af241f4bee64
                 WriteAsyncIO:
-                    return: c.SDL_WriteAsyncIO(asyncio; ptr; offset; size; queue; userdata)
+                    return: c.SDL_WriteAsyncIO(asyncio ptr offset size queue userdata)
         ---
         mixed_ref_c_SDL_IOStream_c_Sint16:
             dst_value_to_c_bool:
@@ -3892,7 +3892,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_8518e7b86c48efd8
                 WriteS16BE:
-                    return: c.SDL_WriteS16BE(dst; value)
+                    return: c.SDL_WriteS16BE(dst value)
                 # Arguments:
                 #   dst (SDL_IOStream *): the stream to which data will be written.
                 #   value (Sint16): the data to be written, in native format.
@@ -3900,7 +3900,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_87fa3289010eeea2
                 WriteS16LE:
-                    return: c.SDL_WriteS16LE(dst; value)
+                    return: c.SDL_WriteS16LE(dst value)
         ---
         mixed_ref_c_SDL_IOStream_c_Sint32:
             dst_value_to_c_bool:
@@ -3914,7 +3914,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_46c12011a1ad195d
                 WriteS32BE:
-                    return: c.SDL_WriteS32BE(dst; value)
+                    return: c.SDL_WriteS32BE(dst value)
                 # Arguments:
                 #   dst (SDL_IOStream *): the stream to which data will be written.
                 #   value (Sint32): the data to be written, in native format.
@@ -3922,7 +3922,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_0b53546b00ac1af6
                 WriteS32LE:
-                    return: c.SDL_WriteS32LE(dst; value)
+                    return: c.SDL_WriteS32LE(dst value)
         ---
         mixed_ref_c_SDL_IOStream_c_Sint64:
             dst_value_to_c_bool:
@@ -3936,7 +3936,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_7afe0cb5cb3b31f8
                 WriteS64BE:
-                    return: c.SDL_WriteS64BE(dst; value)
+                    return: c.SDL_WriteS64BE(dst value)
                 # Arguments:
                 #   dst (SDL_IOStream *): the stream to which data will be written.
                 #   value (Sint64): the data to be written, in native format.
@@ -3944,7 +3944,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_80c80556ccff45f8
                 WriteS64LE:
-                    return: c.SDL_WriteS64LE(dst; value)
+                    return: c.SDL_WriteS64LE(dst value)
         ---
         mixed_ref_c_SDL_IOStream_c_Sint64_c_SDL_IOWhence:
             context_offset_whence_to_c_Sint64:
@@ -3961,7 +3961,7 @@ io:
                 # information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_fee001105d4a0842
                 SeekIO:
-                    return: c.SDL_SeekIO(context; offset; whence)
+                    return: c.SDL_SeekIO(context offset whence)
         ---
         mixed_ref_c_SDL_IOStream_c_Sint8:
             dst_value_to_c_bool:
@@ -3975,7 +3975,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_c919777218a34b19
                 WriteS8:
-                    return: c.SDL_WriteS8(dst; value)
+                    return: c.SDL_WriteS8(dst value)
         ---
         mixed_ref_c_SDL_IOStream_c_Uint16:
             dst_value_to_c_bool:
@@ -3989,7 +3989,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_454dd80b3b660f6c
                 WriteU16BE:
-                    return: c.SDL_WriteU16BE(dst; value)
+                    return: c.SDL_WriteU16BE(dst value)
                 # Arguments:
                 #   dst (SDL_IOStream *): the stream to which data will be written.
                 #   value (Uint16): the data to be written, in native format.
@@ -3997,7 +3997,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_3099b9412f0c01f5
                 WriteU16LE:
-                    return: c.SDL_WriteU16LE(dst; value)
+                    return: c.SDL_WriteU16LE(dst value)
         ---
         mixed_ref_c_SDL_IOStream_c_Uint32:
             dst_value_to_c_bool:
@@ -4011,7 +4011,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_f65ea4d2c6d3d241
                 WriteU32BE:
-                    return: c.SDL_WriteU32BE(dst; value)
+                    return: c.SDL_WriteU32BE(dst value)
                 # Arguments:
                 #   dst (SDL_IOStream *): the stream to which data will be written.
                 #   value (Uint32): the data to be written, in native format.
@@ -4019,7 +4019,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_57eb469431f940ad
                 WriteU32LE:
-                    return: c.SDL_WriteU32LE(dst; value)
+                    return: c.SDL_WriteU32LE(dst value)
         ---
         mixed_ref_c_SDL_IOStream_c_Uint64:
             dst_value_to_c_bool:
@@ -4033,7 +4033,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_e6010b3f05944bf7
                 WriteU64BE:
-                    return: c.SDL_WriteU64BE(dst; value)
+                    return: c.SDL_WriteU64BE(dst value)
                 # Arguments:
                 #   dst (SDL_IOStream *): the stream to which data will be written.
                 #   value (Uint64): the data to be written, in native format.
@@ -4041,7 +4041,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_90d504700062861e
                 WriteU64LE:
-                    return: c.SDL_WriteU64LE(dst; value)
+                    return: c.SDL_WriteU64LE(dst value)
         ---
         mixed_ref_c_SDL_IOStream_c_Uint8:
             dst_value_to_c_bool:
@@ -4055,7 +4055,7 @@ io:
                 # Result: true on successful write or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_76f33f7d79d038c0
                 WriteU8:
-                    return: c.SDL_WriteU8(dst; value)
+                    return: c.SDL_WriteU8(dst value)
         ---
         mixed_ref_c_SDL_IOStream_c_lmx_platform_extra_sdl3_SDL_PRINTF_FORMAT_99164c73a211:
             context_fmt_ap_to_size_t:
@@ -4071,7 +4071,7 @@ io:
                 # Result: the number of bytes written or 0 on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_4e52326aac0c4136
                 IOvprintf:
-                    return: c.SDL_IOvprintf(context; fmt; ap)
+                    return: c.SDL_IOvprintf(context fmt ap)
         ---
         mixed_ref_c_SDL_IOStream_c_lmx_platform_extra_sdl3_readonly_void_5af3955e71_size_t:
             context_ptr_size_to_size_t:
@@ -4088,7 +4088,7 @@ io:
                 # information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_a7a2c024a8dd7a77
                 WriteIO:
-                    return: c.SDL_WriteIO(context; ptr; size)
+                    return: c.SDL_WriteIO(context ptr size)
         ---
         mixed_ref_c_SDL_IOStream_c_lmx_platform_extra_sdl3_readonly_void_5af_b64211f7ed25:
             src_data_datasize_closeio_to_c_bool:
@@ -4106,7 +4106,7 @@ io:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_f3bde34c37628f5b
                 SaveFile_IO:
-                    return: c.SDL_SaveFile_IO(src; data; datasize; closeio)
+                    return: c.SDL_SaveFile_IO(src data datasize closeio)
         ---
         mixed_ref_c_SDL_IOStream_ref__size_t:
             context_ptr_size_to_size_t:
@@ -4123,7 +4123,7 @@ io:
                 # information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_dedba7e0bab4929f
                 ReadIO:
-                    return: c.SDL_ReadIO(context; ptr; size)
+                    return: c.SDL_ReadIO(context ptr size)
         ---
         mixed_ref_c_SDL_IOStream_ref_c_Sint16:
             src_value_to_c_bool:
@@ -4137,7 +4137,7 @@ io:
                 # Result: true on successful read or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_fd037440135c9859
                 ReadS16BE:
-                    return: c.SDL_ReadS16BE(src; value)
+                    return: c.SDL_ReadS16BE(src value)
                 # Arguments:
                 #   src (SDL_IOStream *): the stream from which to read data.
                 #   value (Sint16 *): a pointer filled in with the data read.
@@ -4145,7 +4145,7 @@ io:
                 # Result: true on successful read or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_d68c60bf8f91db9c
                 ReadS16LE:
-                    return: c.SDL_ReadS16LE(src; value)
+                    return: c.SDL_ReadS16LE(src value)
         ---
         mixed_ref_c_SDL_IOStream_ref_c_Sint32:
             src_value_to_c_bool:
@@ -4159,7 +4159,7 @@ io:
                 # Result: true on successful read or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_5c720c815ef896f8
                 ReadS32BE:
-                    return: c.SDL_ReadS32BE(src; value)
+                    return: c.SDL_ReadS32BE(src value)
                 # Arguments:
                 #   src (SDL_IOStream *): the stream from which to read data.
                 #   value (Sint32 *): a pointer filled in with the data read.
@@ -4167,7 +4167,7 @@ io:
                 # Result: true on successful read or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_86b992e9f88aa2de
                 ReadS32LE:
-                    return: c.SDL_ReadS32LE(src; value)
+                    return: c.SDL_ReadS32LE(src value)
         ---
         mixed_ref_c_SDL_IOStream_ref_c_Sint64:
             src_value_to_c_bool:
@@ -4181,7 +4181,7 @@ io:
                 # Result: true on successful read or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_c1f3ddc584bb9621
                 ReadS64BE:
-                    return: c.SDL_ReadS64BE(src; value)
+                    return: c.SDL_ReadS64BE(src value)
                 # Arguments:
                 #   src (SDL_IOStream *): the stream from which to read data.
                 #   value (Sint64 *): a pointer filled in with the data read.
@@ -4189,7 +4189,7 @@ io:
                 # Result: true on successful read or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_649f94bfa68e4eac
                 ReadS64LE:
-                    return: c.SDL_ReadS64LE(src; value)
+                    return: c.SDL_ReadS64LE(src value)
         ---
         mixed_ref_c_SDL_IOStream_ref_c_Sint8:
             src_value_to_c_bool:
@@ -4203,7 +4203,7 @@ io:
                 # Result: true on success or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_88633d986700ea3c
                 ReadS8:
-                    return: c.SDL_ReadS8(src; value)
+                    return: c.SDL_ReadS8(src value)
         ---
         mixed_ref_c_SDL_IOStream_ref_c_Uint16:
             src_value_to_c_bool:
@@ -4217,7 +4217,7 @@ io:
                 # Result: true on successful read or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_94624282ec7bc239
                 ReadU16BE:
-                    return: c.SDL_ReadU16BE(src; value)
+                    return: c.SDL_ReadU16BE(src value)
                 # Arguments:
                 #   src (SDL_IOStream *): the stream from which to read data.
                 #   value (Uint16 *): a pointer filled in with the data read.
@@ -4225,7 +4225,7 @@ io:
                 # Result: true on successful read or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_4bbed713f68a7d61
                 ReadU16LE:
-                    return: c.SDL_ReadU16LE(src; value)
+                    return: c.SDL_ReadU16LE(src value)
         ---
         mixed_ref_c_SDL_IOStream_ref_c_Uint32:
             src_value_to_c_bool:
@@ -4239,7 +4239,7 @@ io:
                 # Result: true on successful read or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_8c0d467cfcd67a76
                 ReadU32BE:
-                    return: c.SDL_ReadU32BE(src; value)
+                    return: c.SDL_ReadU32BE(src value)
                 # Arguments:
                 #   src (SDL_IOStream *): the stream from which to read data.
                 #   value (Uint32 *): a pointer filled in with the data read.
@@ -4247,7 +4247,7 @@ io:
                 # Result: true on successful read or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_37193cbd9f7fc12c
                 ReadU32LE:
-                    return: c.SDL_ReadU32LE(src; value)
+                    return: c.SDL_ReadU32LE(src value)
         ---
         mixed_ref_c_SDL_IOStream_ref_c_Uint64:
             src_value_to_c_bool:
@@ -4261,7 +4261,7 @@ io:
                 # Result: true on successful read or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_43b21d739d06e989
                 ReadU64BE:
-                    return: c.SDL_ReadU64BE(src; value)
+                    return: c.SDL_ReadU64BE(src value)
                 # Arguments:
                 #   src (SDL_IOStream *): the stream from which to read data.
                 #   value (Uint64 *): a pointer filled in with the data read.
@@ -4269,7 +4269,7 @@ io:
                 # Result: true on successful read or false on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_2caa22f9a1394211
                 ReadU64LE:
-                    return: c.SDL_ReadU64LE(src; value)
+                    return: c.SDL_ReadU64LE(src value)
         ---
         mixed_ref_c_SDL_IOStream_ref_c_Uint8:
             src_value_to_c_bool:
@@ -4283,7 +4283,7 @@ io:
                 # Result: true on success or false on failure or EOF; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_6ecd003aa03a96df
                 ReadU8:
-                    return: c.SDL_ReadU8(src; value)
+                    return: c.SDL_ReadU8(src value)
         ---
         mixed_ref_c_SDL_IOStream_ref_size_t_c_bool:
             src_datasize_closeio_to_ref_:
@@ -4299,7 +4299,7 @@ io:
                 # Result: the data or NULL on failure; call SDL_GetError() for more information.
                 # Usage and sources: help/platform_extra_sdl3.md#method-capi_9f5f4773057cae72
                 LoadFile_IO:
-                    return: c.SDL_LoadFile_IO(src; datasize; closeio)
+                    return: c.SDL_LoadFile_IO(src datasize closeio)
         ---
         none:
             empty_to_ref_c_SDL_AsyncIOQueue:

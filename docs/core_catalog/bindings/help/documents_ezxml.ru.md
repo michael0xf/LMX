@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_5e5993d402406093"></a>
 ## `ezxml_add_child`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `off` | `size_t` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
+| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `off` | `size_t` | — |
 
 ```c
 ezxml_t ezxml_add_child ( ezxml_t xml , const char * name , size_t off )
@@ -23,10 +25,10 @@ ezxml_t ezxml_add_child ( ezxml_t xml , const char * name , size_t off )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_add_child`](../document.lm2#L62034):**
 
 ```lm2
-document\markup\ezxml\ezxml_add_child(xml := input_xml; name := input_name; off := input_off)
+document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,10 +41,10 @@ document\markup\ezxml\ezxml_add_child(xml := input_xml; name := input_name; off 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
-| `attr` | `const char *` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
+| `attr` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 const char * ezxml_attr ( ezxml_t xml , const char * attr )
@@ -54,10 +56,10 @@ const char * ezxml_attr ( ezxml_t xml , const char * attr )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_attr`](../document.lm2#L61966):**
 
 ```lm2
-document\markup\ezxml\ezxml_attr(xml := input_xml; attr := input_attr)
+document\markup\ezxml\ezxml_attr(input_xml input_attr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -70,10 +72,10 @@ document\markup\ezxml\ezxml_attr(xml := input_xml; attr := input_attr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
+| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 ezxml_t ezxml_child ( ezxml_t xml , const char * name )
@@ -83,10 +85,10 @@ ezxml_t ezxml_child ( ezxml_t xml , const char * name )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_child`](../document.lm2#L61978):**
 
 ```lm2
-document\markup\ezxml\ezxml_child(xml := input_xml; name := input_name)
+document\markup\ezxml\ezxml_child(input_xml input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -99,9 +101,9 @@ document\markup\ezxml\ezxml_child(xml := input_xml; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
 
 ```c
 ezxml_t ezxml_cut ( ezxml_t xml )
@@ -111,10 +113,10 @@ ezxml_t ezxml_cut ( ezxml_t xml )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_cut`](../document.lm2#L61876):**
 
 ```lm2
-document\markup\ezxml\ezxml_cut(xml := input_xml)
+document\markup\ezxml\ezxml_cut(input_xml)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,9 +129,9 @@ document\markup\ezxml\ezxml_cut(xml := input_xml)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
 
 ```c
 const char * ezxml_error ( ezxml_t xml )
@@ -141,10 +143,10 @@ const char * ezxml_error ( ezxml_t xml )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_error`](../document.lm2#L61886):**
 
 ```lm2
-document\markup\ezxml\ezxml_error(xml := input_xml)
+document\markup\ezxml\ezxml_error(input_xml)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,9 +159,9 @@ document\markup\ezxml\ezxml_error(xml := input_xml)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
 
 ```c
 void ezxml_free ( ezxml_t xml )
@@ -171,10 +173,10 @@ void ezxml_free ( ezxml_t xml )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_free`](../document.lm2#L61905):**
 
 ```lm2
-document\markup\ezxml\ezxml_free(xml := input_xml)
+document\markup\ezxml\ezxml_free(input_xml)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -187,12 +189,12 @@ document\markup\ezxml\ezxml_free(xml := input_xml)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 ezxml_t ezxml_get ( ezxml_t xml , ... )
@@ -202,7 +204,7 @@ ezxml_t ezxml_get ( ezxml_t xml , ... )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `ezxml_get`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [ezxml.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L96) · [ezxml.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L102)
 
@@ -212,10 +214,10 @@ ezxml_t ezxml_get ( ezxml_t xml , ... )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
-| `idx` | `int` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
+| `idx` | `int` | — |
 
 ```c
 ezxml_t ezxml_idx ( ezxml_t xml , int idx )
@@ -227,10 +229,10 @@ ezxml_t ezxml_idx ( ezxml_t xml , int idx )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_idx`](../document.lm2#L62061):**
 
 ```lm2
-document\markup\ezxml\ezxml_idx(xml := input_xml; idx := input_idx)
+document\markup\ezxml\ezxml_idx(input_xml input_idx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,11 +245,11 @@ document\markup\ezxml\ezxml_idx(xml := input_xml; idx := input_idx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
-| `dest` | `ezxml_t` | Параметр исходного C-объявления. |
-| `off` | `size_t` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
+| `dest` | `c.ezxml_t` | — |
+| `off` | `size_t` | — |
 
 ```c
 ezxml_t ezxml_insert ( ezxml_t xml , ezxml_t dest , size_t off )
@@ -257,10 +259,10 @@ ezxml_t ezxml_insert ( ezxml_t xml , ezxml_t dest , size_t off )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_insert`](../document.lm2#L61953):**
 
 ```lm2
-document\markup\ezxml\ezxml_insert(xml := input_xml; dest := input_dest; off := input_off)
+document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -273,9 +275,9 @@ document\markup\ezxml\ezxml_insert(xml := input_xml; dest := input_dest; off := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | Параметр исходного C-объявления. |
+| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 ezxml_t ezxml_new ( const char * name )
@@ -285,10 +287,10 @@ ezxml_t ezxml_new ( const char * name )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_new`](../document.lm2#L61926):**
 
 ```lm2
-document\markup\ezxml\ezxml_new(name := input_name)
+document\markup\ezxml\ezxml_new(input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -301,9 +303,9 @@ document\markup\ezxml\ezxml_new(name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `int` | Параметр исходного C-объявления. |
+| `fd` | `int` | — |
 
 ```c
 ezxml_t ezxml_parse_fd ( int fd )
@@ -313,10 +315,10 @@ ezxml_t ezxml_parse_fd ( int fd )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_parse_fd`](../document.lm2#L61938):**
 
 ```lm2
-document\markup\ezxml\ezxml_parse_fd(fd := input_fd)
+document\markup\ezxml\ezxml_parse_fd(input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -329,9 +331,9 @@ document\markup\ezxml\ezxml_parse_fd(fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `const char *` | Параметр исходного C-объявления. |
+| `file` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 ezxml_t ezxml_parse_file ( const char * file )
@@ -343,10 +345,10 @@ ezxml_t ezxml_parse_file ( const char * file )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_parse_file`](../document.lm2#L61916):**
 
 ```lm2
-document\markup\ezxml\ezxml_parse_file(file := input_file)
+document\markup\ezxml\ezxml_parse_file(input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -359,9 +361,9 @@ document\markup\ezxml\ezxml_parse_file(file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `FILE *` | Параметр исходного C-объявления. |
+| `fp` | `@c.FILE` | — |
 
 ```c
 ezxml_t ezxml_parse_fp ( FILE * fp )
@@ -371,10 +373,10 @@ ezxml_t ezxml_parse_fp ( FILE * fp )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_parse_fp`](../document.lm2#L62088):**
 
 ```lm2
-document\markup\ezxml\ezxml_parse_fp(fp := input_fp)
+document\markup\ezxml\ezxml_parse_fp(input_fp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -387,10 +389,10 @@ document\markup\ezxml\ezxml_parse_fp(fp := input_fp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `@char` | — |
+| `len` | `size_t` | — |
 
 ```c
 ezxml_t ezxml_parse_str ( char * s , size_t len )
@@ -402,10 +404,10 @@ ezxml_t ezxml_parse_str ( char * s , size_t len )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_parse_str`](../document.lm2#L62076):**
 
 ```lm2
-document\markup\ezxml\ezxml_parse_str(s := input_s; len := input_len)
+document\markup\ezxml\ezxml_parse_str(input_s input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -418,10 +420,10 @@ document\markup\ezxml\ezxml_parse_str(s := input_s; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
-| `target` | `const char *` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
+| `target` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 const char * * ezxml_pi ( ezxml_t xml , const char * target )
@@ -433,10 +435,10 @@ const char * * ezxml_pi ( ezxml_t xml , const char * target )
 
 **Native result:** `const char * *`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_pi`](../document.lm2#L61990):**
 
 ```lm2
-document\markup\ezxml\ezxml_pi(xml := input_xml; target := input_target)
+document\markup\ezxml\ezxml_pi(input_xml input_target)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -449,11 +451,11 @@ document\markup\ezxml\ezxml_pi(xml := input_xml; target := input_target)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
+| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `value` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 ezxml_t ezxml_set_attr ( ezxml_t xml , const char * name , const char * value )
@@ -463,10 +465,10 @@ ezxml_t ezxml_set_attr ( ezxml_t xml , const char * name , const char * value )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_set_attr`](../document.lm2#L62018):**
 
 ```lm2
-document\markup\ezxml\ezxml_set_attr(xml := input_xml; name := input_name; value := input_value)
+document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -479,10 +481,10 @@ document\markup\ezxml\ezxml_set_attr(xml := input_xml; name := input_name; value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
-| `flag` | `short` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
+| `flag` | `c.short` | — |
 
 ```c
 ezxml_t ezxml_set_flag ( ezxml_t xml , short flag )
@@ -492,10 +494,10 @@ ezxml_t ezxml_set_flag ( ezxml_t xml , short flag )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_set_flag`](../document.lm2#L62047):**
 
 ```lm2
-document\markup\ezxml\ezxml_set_flag(xml := input_xml; flag := input_flag)
+document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -508,10 +510,10 @@ document\markup\ezxml\ezxml_set_flag(xml := input_xml; flag := input_flag)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
-| `txt` | `const char *` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
+| `txt` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
 
 ```c
 ezxml_t ezxml_set_txt ( ezxml_t xml , const char * txt )
@@ -521,10 +523,10 @@ ezxml_t ezxml_set_txt ( ezxml_t xml , const char * txt )
 
 **Native result:** `ezxml_t`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_set_txt`](../document.lm2#L62002):**
 
 ```lm2
-document\markup\ezxml\ezxml_set_txt(xml := input_xml; txt := input_txt)
+document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -537,9 +539,9 @@ document\markup\ezxml\ezxml_set_txt(xml := input_xml; txt := input_txt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `ezxml_t` | Параметр исходного C-объявления. |
+| `xml` | `c.ezxml_t` | — |
 
 ```c
 char * ezxml_toxml ( ezxml_t xml )
@@ -549,10 +551,10 @@ char * ezxml_toxml ( ezxml_t xml )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`ezxml_toxml`](../document.lm2#L61896):**
 
 ```lm2
-document\markup\ezxml\ezxml_toxml(xml := input_xml)
+document\markup\ezxml\ezxml_toxml(input_xml)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

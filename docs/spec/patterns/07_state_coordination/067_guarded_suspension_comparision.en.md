@@ -21,7 +21,7 @@ ReadyMessage:
     @: waiters
     @: replies
     reply:
-        replies\send(requestId; node\value)
+        replies\send(requestId node\value)
     awaitValue:
         if: node\ready = 1
             reply()
@@ -101,7 +101,7 @@ The application protocol runs in ordinary Message turns. post already provides a
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 253 | 19 |
+| LMX | 252 | 19 |
 | Java | 208 | 11 |
 | Rust | 386 | 14 |
 

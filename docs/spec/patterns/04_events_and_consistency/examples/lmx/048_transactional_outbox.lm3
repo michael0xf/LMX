@@ -4,11 +4,11 @@ OutboxMessage:
     int: cents
     int: eventId
     write:
-        db\updateAccount(accountId; cents)
-        db\insertOutbox(eventId; accountId; cents)
+        db\updateAccount(accountId cents)
+        db\insertOutbox(eventId accountId cents)
     execute:
         throws: copy(@partial\throws)
-        db\atomic(body := partial(@write; (db; accountId; cents; eventId)))
+        db\atomic(body := partial(@write, (db; accountId; cents; eventId)))
 
 RelayMessage:
     @: db

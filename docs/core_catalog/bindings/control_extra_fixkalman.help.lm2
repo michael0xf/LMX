@@ -54,7 +54,7 @@ C99Help_control_extra_fixkalman:
             @c.kalman16_t: kf
             return: c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540
             run:
-                return: math\filter\kalman_get_state_vector(kf := kf)
+                return: math\filter\kalman_get_state_vector(kf)
     ---
     Tests:
         []char: file "control_extra_fixkalman.help.lm2"
@@ -111,23 +111,23 @@ C99Help_control_extra_fixkalman:
                 @C99Help_control_extra_fixkalman\Contracts\ObserveFirstRawFixedValue: savedFirstRawFixedValue observeFirstRawFixedValue
                 @C99Help_control_extra_fixkalman\Contracts\ObserveSecondRawFixedValue: savedSecondRawFixedValue observeSecondRawFixedValue
                 @c.kalman16_t: input00_00 kf
-                c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540: actual00 C99Help_control_extra_fixkalman\Examples\usage\run(kf := input00_00)
-                int: observed0AliasesStateVector savedAliasesStateVector(input0 := input00_00; nativeResult := actual00)
+                c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540: actual00 C99Help_control_extra_fixkalman\Examples\usage\run(input00_00)
+                int: observed0AliasesStateVector savedAliasesStateVector(input00_00 actual00)
                 if: observed0AliasesStateVector != (1)
                     return: 0
-                unsigned: observed0MatrixRows savedMatrixRows(input0 := input00_00; nativeResult := actual00)
+                unsigned: observed0MatrixRows savedMatrixRows(input00_00 actual00)
                 if: observed0MatrixRows != (2)
                     return: 0
-                unsigned: observed0MatrixColumns savedMatrixColumns(input0 := input00_00; nativeResult := actual00)
+                unsigned: observed0MatrixColumns savedMatrixColumns(input00_00 actual00)
                 if: observed0MatrixColumns != (1)
                     return: 0
-                unsigned: observed0MatrixErrors savedMatrixErrors(input0 := input00_00; nativeResult := actual00)
+                unsigned: observed0MatrixErrors savedMatrixErrors(input00_00 actual00)
                 if: observed0MatrixErrors != (0)
                     return: 0
-                i32: observed0FirstRawFixedValue savedFirstRawFixedValue(input0 := input00_00; nativeResult := actual00)
+                i32: observed0FirstRawFixedValue savedFirstRawFixedValue(input00_00 actual00)
                 if: observed0FirstRawFixedValue != (0)
                     return: 0
-                i32: observed0SecondRawFixedValue savedSecondRawFixedValue(input0 := input00_00; nativeResult := actual00)
+                i32: observed0SecondRawFixedValue savedSecondRawFixedValue(input00_00 actual00)
                 if: observed0SecondRawFixedValue != (0)
                     return: 0
                 return: 1

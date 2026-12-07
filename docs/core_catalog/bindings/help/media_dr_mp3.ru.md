@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_ffb82c47e638cc0a"></a>
 ## `drmp3_bind_seek_table`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
-| `seekPointCount` | `drmp3_uint32` | Параметр исходного C-объявления. |
-| `pSeekPoints` | `drmp3_seek_point *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
+| `seekPointCount` | `c.drmp3_uint32` | — |
+| `pSeekPoints` | `@c.drmp3_seek_point` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_bind_seek_table ( drmp3 * pMP3 , drmp3_uint32 seekPointCount , drmp3_seek_point * pSeekPoints )
@@ -27,10 +29,10 @@ DRMP3_API drmp3_bool32 drmp3_bind_seek_table ( drmp3 * pMP3 , drmp3_uint32 seekP
 
 **Native result:** `drmp3_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_bind_seek_table`](../audio.lm2#L1995):**
 
 ```lm2
-audio\dr_mp3\drmp3_bind_seek_table(pMP3 := input_pMP3; seekPointCount := input_seekPointCount; pSeekPoints := input_pSeekPoints)
+audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -43,11 +45,11 @@ audio\dr_mp3\drmp3_bind_seek_table(pMP3 := input_pMP3; seekPointCount := input_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
-| `pSeekPointCount` | `drmp3_uint32 *` | Параметр исходного C-объявления. |
-| `pSeekPoints` | `drmp3_seek_point *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
+| `pSeekPointCount` | `@c.drmp3_uint32` | — |
+| `pSeekPoints` | `@c.drmp3_seek_point` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_calculate_seek_points ( drmp3 * pMP3 , drmp3_uint32 * pSeekPointCount , drmp3_seek_point * pSeekPoints )
@@ -62,10 +64,10 @@ pSeekpoint count — это pointer на uint32, содержащий колич
 
 **Native result:** `drmp3_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_calculate_seek_points`](../audio.lm2#L2155):**
 
 ```lm2
-audio\dr_mp3\drmp3_calculate_seek_points(pMP3 := input_pMP3; pSeekPointCount := input_pSeekPointCount; pSeekPoints := input_pSeekPoints)
+audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -78,10 +80,10 @@ audio\dr_mp3\drmp3_calculate_seek_points(pMP3 := input_pMP3; pSeekPointCount := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `p` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API void drmp3_free ( void * p , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -91,10 +93,10 @@ DRMP3_API void drmp3_free ( void * p , const drmp3_allocation_callbacks * pAlloc
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_free`](../audio.lm2#L1957):**
 
 ```lm2
-audio\dr_mp3\drmp3_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -107,11 +109,11 @@ audio\dr_mp3\drmp3_free(p := input_p; pAllocationCallbacks := input_pAllocationC
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
-| `pMP3FrameCount` | `drmp3_uint64 *` | Параметр исходного C-объявления. |
-| `pPCMFrameCount` | `drmp3_uint64 *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
+| `pMP3FrameCount` | `@c.drmp3_uint64` | — |
+| `pPCMFrameCount` | `@c.drmp3_uint64` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_get_mp3_and_pcm_frame_count ( drmp3 * pMP3 , drmp3_uint64 * pMP3FrameCount , drmp3_uint64 * pPCMFrameCount )
@@ -123,10 +125,10 @@ DRMP3_API drmp3_bool32 drmp3_get_mp3_and_pcm_frame_count ( drmp3 * pMP3 , drmp3_
 
 **Native result:** `drmp3_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_get_mp3_and_pcm_frame_count`](../audio.lm2#L2171):**
 
 ```lm2
-audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(pMP3 := input_pMP3; pMP3FrameCount := input_pMP3FrameCount; pPCMFrameCount := input_pPCMFrameCount)
+audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -139,9 +141,9 @@ audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(pMP3 := input_pMP3; pMP3FrameCoun
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_get_mp3_frame_count ( drmp3 * pMP3 )
@@ -151,10 +153,10 @@ DRMP3_API drmp3_uint64 drmp3_get_mp3_frame_count ( drmp3 * pMP3 )
 
 **Native result:** `drmp3_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_get_mp3_frame_count`](../audio.lm2#L2224):**
 
 ```lm2
-audio\dr_mp3\drmp3_get_mp3_frame_count(pMP3 := input_pMP3)
+audio\dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -167,9 +169,9 @@ audio\dr_mp3\drmp3_get_mp3_frame_count(pMP3 := input_pMP3)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_get_pcm_frame_count ( drmp3 * pMP3 )
@@ -179,10 +181,10 @@ DRMP3_API drmp3_uint64 drmp3_get_pcm_frame_count ( drmp3 * pMP3 )
 
 **Native result:** `drmp3_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_get_pcm_frame_count`](../audio.lm2#L2232):**
 
 ```lm2
-audio\dr_mp3\drmp3_get_pcm_frame_count(pMP3 := input_pMP3)
+audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,15 +197,15 @@ audio\dr_mp3\drmp3_get_pcm_frame_count(pMP3 := input_pMP3)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
-| `onRead` | `drmp3_read_proc` | Параметр исходного C-объявления. |
-| `onSeek` | `drmp3_seek_proc` | Параметр исходного C-объявления. |
-| `onTell` | `drmp3_tell_proc` | Параметр исходного C-объявления. |
-| `onMeta` | `drmp3_meta_proc` | Параметр исходного C-объявления. |
-| `pUserData` | `void *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
+| `onRead` | `c.drmp3_read_proc` | — |
+| `onSeek` | `c.drmp3_seek_proc` | — |
+| `onTell` | `c.drmp3_tell_proc` | — |
+| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init ( drmp3 * pMP3 , drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , drmp3_meta_proc onMeta , void * pUserData , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -224,10 +226,10 @@ pUserData [in, необязательно] pointer на данные, опред
 
 **Native result:** `drmp3_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_init`](../audio.lm2#L1980):**
 
 ```lm2
-audio\dr_mp3\drmp3_init(pMP3 := input_pMP3; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; onMeta := input_onMeta; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -240,11 +242,11 @@ audio\dr_mp3\drmp3_init(pMP3 := input_pMP3; onRead := input_onRead; onSeek := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
-| `pFilePath` | `const char *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
+| `pFilePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file ( drmp3 * pMP3 , const char * pFilePath , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -252,10 +254,10 @@ DRMP3_API drmp3_bool32 drmp3_init_file ( drmp3 * pMP3 , const char * pFilePath ,
 
 **Native result:** `drmp3_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_init_file`](../audio.lm2#L2071):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_file(pMP3 := input_pMP3; pFilePath := input_pFilePath; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -270,11 +272,11 @@ audio\dr_mp3\drmp3_init_file(pMP3 := input_pMP3; pFilePath := input_pFilePath; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
-| `pFilePath` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
+| `pFilePath` | `c.lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file_w ( drmp3 * pMP3 , const wchar_t * pFilePath , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -282,10 +284,10 @@ DRMP3_API drmp3_bool32 drmp3_init_file_w ( drmp3 * pMP3 , const wchar_t * pFileP
 
 **Native result:** `drmp3_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_init_file_w`](../audio.lm2#L2140):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_file_w(pMP3 := input_pMP3; pFilePath := input_pFilePath; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -300,13 +302,13 @@ audio\dr_mp3\drmp3_init_file_w(pMP3 := input_pMP3; pFilePath := input_pFilePath;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
-| `pFilePath` | `const char *` | Параметр исходного C-объявления. |
-| `onMeta` | `drmp3_meta_proc` | Параметр исходного C-объявления. |
-| `pUserDataMeta` | `void *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
+| `pFilePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
+| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pUserDataMeta` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata ( drmp3 * pMP3 , const char * pFilePath , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -318,10 +320,10 @@ DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata ( drmp3 * pMP3 , const char
 
 **Native result:** `drmp3_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_init_file_with_metadata`](../audio.lm2#L2057):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_file_with_metadata(pMP3 := input_pMP3; pFilePath := input_pFilePath; onMeta := input_onMeta; pUserDataMeta := input_pUserDataMeta; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -334,13 +336,13 @@ audio\dr_mp3\drmp3_init_file_with_metadata(pMP3 := input_pMP3; pFilePath := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
-| `pFilePath` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `onMeta` | `drmp3_meta_proc` | Параметр исходного C-объявления. |
-| `pUserDataMeta` | `void *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
+| `pFilePath` | `c.lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56` | — |
+| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pUserDataMeta` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata_w ( drmp3 * pMP3 , const wchar_t * pFilePath , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -348,10 +350,10 @@ DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata_w ( drmp3 * pMP3 , const wc
 
 **Native result:** `drmp3_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_init_file_with_metadata_w`](../audio.lm2#L2126):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_file_with_metadata_w(pMP3 := input_pMP3; pFilePath := input_pFilePath; onMeta := input_onMeta; pUserDataMeta := input_pUserDataMeta; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -366,12 +368,12 @@ audio\dr_mp3\drmp3_init_file_with_metadata_w(pMP3 := input_pMP3; pFilePath := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
-| `pData` | `const void *` | Параметр исходного C-объявления. |
-| `dataSize` | `size_t` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
+| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `dataSize` | `size_t` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_memory ( drmp3 * pMP3 , const void * pData , size_t dataSize , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -379,10 +381,10 @@ DRMP3_API drmp3_bool32 drmp3_init_memory ( drmp3 * pMP3 , const void * pData , s
 
 **Native result:** `drmp3_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_init_memory`](../audio.lm2#L2108):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_memory(pMP3 := input_pMP3; pData := input_pData; dataSize := input_dataSize; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -397,14 +399,14 @@ audio\dr_mp3\drmp3_init_memory(pMP3 := input_pMP3; pData := input_pData; dataSiz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
-| `pData` | `const void *` | Параметр исходного C-объявления. |
-| `dataSize` | `size_t` | Параметр исходного C-объявления. |
-| `onMeta` | `drmp3_meta_proc` | Параметр исходного C-объявления. |
-| `pUserDataMeta` | `void *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
+| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `dataSize` | `size_t` | — |
+| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pUserDataMeta` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_memory_with_metadata ( drmp3 * pMP3 , const void * pData , size_t dataSize , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -418,10 +420,10 @@ buffer должен содержать содержимое всего файл�
 
 **Native result:** `drmp3_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_init_memory_with_metadata`](../audio.lm2#L2092):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_memory_with_metadata(pMP3 := input_pMP3; pData := input_pData; dataSize := input_dataSize; onMeta := input_onMeta; pUserDataMeta := input_pUserDataMeta; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -434,10 +436,10 @@ audio\dr_mp3\drmp3_init_memory_with_metadata(pMP3 := input_pMP3; pData := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sz` | `size_t` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `sz` | `size_t` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API void * drmp3_malloc ( size_t sz , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -447,10 +449,10 @@ DRMP3_API void * drmp3_malloc ( size_t sz , const drmp3_allocation_callbacks * p
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_malloc`](../audio.lm2#L2203):**
 
 ```lm2
-audio\dr_mp3\drmp3_malloc(sz := input_sz; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -463,15 +465,15 @@ audio\dr_mp3\drmp3_malloc(sz := input_sz; pAllocationCallbacks := input_pAllocat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drmp3_read_proc` | Параметр исходного C-объявления. |
-| `onSeek` | `drmp3_seek_proc` | Параметр исходного C-объявления. |
-| `onTell` | `drmp3_tell_proc` | Параметр исходного C-объявления. |
-| `pUserData` | `void *` | Параметр исходного C-объявления. |
-| `pConfig` | `drmp3_config *` | Параметр исходного C-объявления. |
-| `pTotalFrameCount` | `drmp3_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `onRead` | `c.drmp3_read_proc` | — |
+| `onSeek` | `c.drmp3_seek_proc` | — |
+| `onTell` | `c.drmp3_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `pConfig` | `@c.drmp3_config` | — |
+| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API float * drmp3_open_and_read_pcm_frames_f32 ( drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , void * pUserData , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -485,10 +487,10 @@ DRMP3_API float * drmp3_open_and_read_pcm_frames_f32 ( drmp3_read_proc onRead , 
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_open_and_read_pcm_frames_f32`](../audio.lm2#L1865):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -501,15 +503,15 @@ audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(onRead := input_onRead; onSeek :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drmp3_read_proc` | Параметр исходного C-объявления. |
-| `onSeek` | `drmp3_seek_proc` | Параметр исходного C-объявления. |
-| `onTell` | `drmp3_tell_proc` | Параметр исходного C-объявления. |
-| `pUserData` | `void *` | Параметр исходного C-объявления. |
-| `pConfig` | `drmp3_config *` | Параметр исходного C-объявления. |
-| `pTotalFrameCount` | `drmp3_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `onRead` | `c.drmp3_read_proc` | — |
+| `onSeek` | `c.drmp3_seek_proc` | — |
+| `onTell` | `c.drmp3_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `pConfig` | `@c.drmp3_config` | — |
+| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_int16 * drmp3_open_and_read_pcm_frames_s16 ( drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , void * pUserData , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -517,10 +519,10 @@ DRMP3_API drmp3_int16 * drmp3_open_and_read_pcm_frames_s16 ( drmp3_read_proc onR
 
 **Native result:** `drmp3_int16 *`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_open_and_read_pcm_frames_s16`](../audio.lm2#L1843):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -535,12 +537,12 @@ audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(onRead := input_onRead; onSeek :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filePath` | `const char *` | Параметр исходного C-объявления. |
-| `pConfig` | `drmp3_config *` | Параметр исходного C-объявления. |
-| `pTotalFrameCount` | `drmp3_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `filePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
+| `pConfig` | `@c.drmp3_config` | — |
+| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API float * drmp3_open_file_and_read_pcm_frames_f32 ( const char * filePath , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -548,10 +550,10 @@ DRMP3_API float * drmp3_open_file_and_read_pcm_frames_f32 ( const char * filePat
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_open_file_and_read_pcm_frames_f32`](../audio.lm2#L1896):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(filePath := input_filePath; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -566,12 +568,12 @@ audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(filePath := input_filePath;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filePath` | `const char *` | Параметр исходного C-объявления. |
-| `pConfig` | `drmp3_config *` | Параметр исходного C-объявления. |
-| `pTotalFrameCount` | `drmp3_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `filePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
+| `pConfig` | `@c.drmp3_config` | — |
+| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_int16 * drmp3_open_file_and_read_pcm_frames_s16 ( const char * filePath , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -579,10 +581,10 @@ DRMP3_API drmp3_int16 * drmp3_open_file_and_read_pcm_frames_s16 ( const char * f
 
 **Native result:** `drmp3_int16 *`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_open_file_and_read_pcm_frames_s16`](../audio.lm2#L1881):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(filePath := input_filePath; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -597,13 +599,13 @@ audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(filePath := input_filePath;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pData` | `const void *` | Параметр исходного C-объявления. |
-| `dataSize` | `size_t` | Параметр исходного C-объявления. |
-| `pConfig` | `drmp3_config *` | Параметр исходного C-объявления. |
-| `pTotalFrameCount` | `drmp3_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `dataSize` | `size_t` | — |
+| `pConfig` | `@c.drmp3_config` | — |
+| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API float * drmp3_open_memory_and_read_pcm_frames_f32 ( const void * pData , size_t dataSize , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -611,10 +613,10 @@ DRMP3_API float * drmp3_open_memory_and_read_pcm_frames_f32 ( const void * pData
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L1945):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(pData := input_pData; dataSize := input_dataSize; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -629,13 +631,13 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(pData := input_pData; dat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pData` | `const void *` | Параметр исходного C-объявления. |
-| `dataSize` | `size_t` | Параметр исходного C-объявления. |
-| `pConfig` | `drmp3_config *` | Параметр исходного C-объявления. |
-| `pTotalFrameCount` | `drmp3_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drmp3_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `dataSize` | `size_t` | — |
+| `pConfig` | `@c.drmp3_config` | — |
+| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
 
 ```c
 DRMP3_API drmp3_int16 * drmp3_open_memory_and_read_pcm_frames_s16 ( const void * pData , size_t dataSize , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -643,10 +645,10 @@ DRMP3_API drmp3_int16 * drmp3_open_memory_and_read_pcm_frames_s16 ( const void *
 
 **Native result:** `drmp3_int16 *`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L1928):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(pData := input_pData; dataSize := input_dataSize; pConfig := input_pConfig; pTotalFrameCount := input_pTotalFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -661,11 +663,11 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(pData := input_pData; dat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drmp3_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `float *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
+| `framesToRead` | `c.drmp3_uint64` | — |
+| `pBufferOut` | `@float` | — |
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_f32 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , float * pBufferOut )
@@ -677,10 +679,10 @@ DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_f32 ( drmp3 * pMP3 , drmp3_uint64 f
 
 **Native result:** `drmp3_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_read_pcm_frames_f32`](../audio.lm2#L2038):**
 
 ```lm2
-audio\dr_mp3\drmp3_read_pcm_frames_f32(pMP3 := input_pMP3; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -693,11 +695,11 @@ audio\dr_mp3\drmp3_read_pcm_frames_f32(pMP3 := input_pMP3; framesToRead := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drmp3_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `drmp3_int16 *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
+| `framesToRead` | `c.drmp3_uint64` | — |
+| `pBufferOut` | `@c.drmp3_int16` | — |
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_s16 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , drmp3_int16 * pBufferOut )
@@ -709,10 +711,10 @@ DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_s16 ( drmp3 * pMP3 , drmp3_uint64 f
 
 **Native result:** `drmp3_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_read_pcm_frames_s16`](../audio.lm2#L2023):**
 
 ```lm2
-audio\dr_mp3\drmp3_read_pcm_frames_s16(pMP3 := input_pMP3; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -725,10 +727,10 @@ audio\dr_mp3\drmp3_read_pcm_frames_s16(pMP3 := input_pMP3; framesToRead := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
-| `frameIndex` | `drmp3_uint64` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
+| `frameIndex` | `c.drmp3_uint64` | — |
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame ( drmp3 * pMP3 , drmp3_uint64 frameIndex )
@@ -740,10 +742,10 @@ DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame ( drmp3 * pMP3 , drmp3_uint64 fra
 
 **Native result:** `drmp3_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_seek_to_pcm_frame`](../audio.lm2#L2008):**
 
 ```lm2
-audio\dr_mp3\drmp3_seek_to_pcm_frame(pMP3 := input_pMP3; frameIndex := input_frameIndex)
+audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -756,9 +758,9 @@ audio\dr_mp3\drmp3_seek_to_pcm_frame(pMP3 := input_pMP3; frameIndex := input_fra
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `drmp3 *` | Параметр исходного C-объявления. |
+| `pMP3` | `@c.drmp3` | — |
 
 ```c
 DRMP3_API void drmp3_uninit ( drmp3 * pMP3 )
@@ -768,10 +770,10 @@ DRMP3_API void drmp3_uninit ( drmp3 * pMP3 )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_uninit`](../audio.lm2#L2241):**
 
 ```lm2
-audio\dr_mp3\drmp3_uninit(pMP3 := input_pMP3)
+audio\dr_mp3\drmp3_uninit(input_pMP3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -784,11 +786,11 @@ audio\dr_mp3\drmp3_uninit(pMP3 := input_pMP3)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMajor` | `drmp3_uint32 *` | Параметр исходного C-объявления. |
-| `pMinor` | `drmp3_uint32 *` | Параметр исходного C-объявления. |
-| `pRevision` | `drmp3_uint32 *` | Параметр исходного C-объявления. |
+| `pMajor` | `@c.drmp3_uint32` | — |
+| `pMinor` | `@c.drmp3_uint32` | — |
+| `pRevision` | `@c.drmp3_uint32` | — |
 
 ```c
 DRMP3_API void drmp3_version ( drmp3_uint32 * pMajor , drmp3_uint32 * pMinor , drmp3_uint32 * pRevision )
@@ -798,10 +800,10 @@ DRMP3_API void drmp3_version ( drmp3_uint32 * pMajor , drmp3_uint32 * pMinor , d
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_version`](../audio.lm2#L2255):**
 
 ```lm2
-audio\dr_mp3\drmp3_version(pMajor := input_pMajor; pMinor := input_pMinor; pRevision := input_pRevision)
+audio\dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -822,7 +824,7 @@ DRMP3_API const char * drmp3_version_string ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3_version_string`](../audio.lm2#L2212):**
 
 ```lm2
 audio\dr_mp3\drmp3_version_string()
@@ -840,13 +842,13 @@ audio\dr_mp3\drmp3_version_string()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `drmp3dec *` | Параметр исходного C-объявления. |
-| `mp3` | `const drmp3_uint8 *` | Параметр исходного C-объявления. |
-| `mp3_bytes` | `int` | Параметр исходного C-объявления. |
-| `pcm` | `void *` | Параметр исходного C-объявления. |
-| `info` | `drmp3dec_frame_info *` | Параметр исходного C-объявления. |
+| `dec` | `@c.drmp3dec` | — |
+| `mp3` | `c.lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593` | — |
+| `mp3_bytes` | `int` | — |
+| `pcm` | `@` | — |
+| `info` | `@c.drmp3dec_frame_info` | — |
 
 ```c
 DRMP3_API int drmp3dec_decode_frame ( drmp3dec * dec , const drmp3_uint8 * mp3 , int mp3_bytes , void * pcm , drmp3dec_frame_info * info )
@@ -856,10 +858,10 @@ DRMP3_API int drmp3dec_decode_frame ( drmp3dec * dec , const drmp3_uint8 * mp3 ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3dec_decode_frame`](../audio.lm2#L2190):**
 
 ```lm2
-audio\dr_mp3\drmp3dec_decode_frame(dec := input_dec; mp3 := input_mp3; mp3_bytes := input_mp3_bytes; pcm := input_pcm; info := input_info)
+audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -872,11 +874,11 @@ audio\dr_mp3\drmp3dec_decode_frame(dec := input_dec; mp3 := input_mp3; mp3_bytes
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `const float *` | Параметр исходного C-объявления. |
-| `out` | `drmp3_int16 *` | Параметр исходного C-объявления. |
-| `num_samples` | `size_t` | Параметр исходного C-объявления. |
+| `in` | `c.lmx_media_dr_mp3_readonly_float_c182ccf8ae` | — |
+| `out` | `@c.drmp3_int16` | — |
+| `num_samples` | `size_t` | — |
 
 ```c
 DRMP3_API void drmp3dec_f32_to_s16 ( const float * in , drmp3_int16 * out , size_t num_samples )
@@ -886,10 +888,10 @@ DRMP3_API void drmp3dec_f32_to_s16 ( const float * in , drmp3_int16 * out , size
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3dec_f32_to_s16`](../audio.lm2#L1910):**
 
 ```lm2
-audio\dr_mp3\drmp3dec_f32_to_s16(in := input_in; out := input_out; num_samples := input_num_samples)
+audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -902,9 +904,9 @@ audio\dr_mp3\drmp3dec_f32_to_s16(in := input_in; out := input_out; num_samples :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `drmp3dec *` | Параметр исходного C-объявления. |
+| `dec` | `@c.drmp3dec` | — |
 
 ```c
 DRMP3_API void drmp3dec_init ( drmp3dec * dec )
@@ -914,10 +916,10 @@ DRMP3_API void drmp3dec_init ( drmp3dec * dec )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drmp3dec_init`](../audio.lm2#L2265):**
 
 ```lm2
-audio\dr_mp3\drmp3dec_init(dec := input_dec)
+audio\dr_mp3\drmp3dec_init(input_dec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -50,7 +50,7 @@ SimulationMake:
                 throw: TimeOverflow()
             total += elapsed
             i += 1
-        @: state (merge(@SimulationState; ()))
+        @: state (merge(@SimulationState, ()))
         state\step := step
         return: state
 
@@ -76,15 +76,15 @@ Frames:
     return: @
     run:
         throws: copy(@SimulationMake\make\throws) copy(@sys\resize\throws)
-        @: state SimulationMake\make(step; deltas)
+        @: state SimulationMake\make(step deltas)
         []@: output []
-        sys\resize(output; length(deltas))
+        sys\resize(output, length(deltas))
         int: frame 0
         while: frame < length(deltas)
             state\lag += deltas[frame]
             while: state\lag >= step
                 Tick\update(state)
-            @: snapshot (merge(state; ()))
+            @: snapshot (merge(state, ()))
             output[frame] := snapshot
             frame += 1
         return: output
@@ -108,10 +108,10 @@ Frame:
     return: @
     advance:
         throws: copy(@foldl\throws) copy(@range\throws)
-        @: next (merge(state; ()))
+        @: next (merge(state, ()))
         next\lag += elapsed
-        foldl(range(0; next\lag / next\step); next; @TickFold\advance)
-        return: FxStdPair\make(next; next)
+        foldl(range(0, next\lag / next\step), next, @TickFold\advance)
+        return: FxStdPair\make(next next)
 
 Frames:
     int: step
@@ -119,8 +119,8 @@ Frames:
     return: @
     run:
         throws: copy(@SimulationMake\make\throws) copy(@mapAccumL\throws)
-        @: initial SimulationMake\make(step; deltas)
-        @: result mapAccumL(deltas; initial; @Frame\advance)
+        @: initial SimulationMake\make(step deltas)
+        @: result mapAccumL(deltas, initial, @Frame\advance)
         return: result\second
 ```
 
@@ -130,9 +130,9 @@ Frames:
 
 Общая часть задаёт проверку входа и один настоящий `Tick\update`. Процедурный код явно ведёт два цикла и сохраняет копию состояния после кадра. Функциональная форма использует существующие `mapAccumL`, `foldl` и `range`: накопитель переносится между кадрами, а каждый индекс диапазона вызывает тот же `Tick\update` ровно один раз.
 
-`Frame\advance` сначала копирует числовое состояние; поэтому вывод предыдущего кадра не меняется. Его результат `FxStdPair\make(next; next)` — существующая пара `(новый аккумулятор, результат кадра)`, которую ожидает `mapAccumL`; это не новая встроенная функция. Следующий callback снова работает с копией. При положительных целых `next\lag / next\step` задаёт число целых update; результат и порядок переходов сохраняются.
+`Frame\advance` сначала копирует числовое состояние; поэтому вывод предыдущего кадра не меняется. Его результат `FxStdPair\make(next next)` — существующая пара `(новый аккумулятор, результат кадра)`, которую ожидает `mapAccumL`; это не новая встроенная функция. Следующий callback снова работает с копией. При положительных целых `next\lag / next\step` задаёт число целых update; результат и порядок переходов сохраняются.
 
-Операционный вызов после запуска корня: `Frames\run(10; [6 4 25 0 5])`. Отдельный `Main` не вводится. Функциональная форма не сокращает шаги до закрытой формулы: формула используется только независимым тестовым оракулом.
+Операционный вызов после запуска корня: `Frames\run(10, [6 4 25 0 5])`. Отдельный `Main` не вводится. Функциональная форма не сокращает шаги до закрытой формулы: формула используется только независимым тестовым оракулом.
 
 ## C++
 
@@ -229,8 +229,8 @@ A finite delta stream feeds a fixed-step accumulator. Each whole step performs a
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 942 | 54 |
-| LMX — функциональный | 1106 | 61 |
+| LMX — процедурный | 941 | 54 |
+| LMX — функциональный | 1104 | 61 |
 | C++ | 713 | 28 |
 | JavaScript | <span style="color:#176233"><u>501</u></span> | 20 |
 

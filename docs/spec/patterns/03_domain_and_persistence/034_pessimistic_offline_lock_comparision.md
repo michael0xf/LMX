@@ -22,11 +22,11 @@ Edit:
     int: cents
     return: int
     acquire:
-        return: locks\reserve(id; session)
+        return: locks\reserve(id session)
     save:
-        return: db\writeWithLease(id; session; token; cents)
+        return: db\writeWithLease(id session token cents)
     release:
-        return: locks\release(id; session; token)
+        return: locks\release(id session token)
 ```
 
 locks.reserve/renew/release и db.writeWithLease — явные инфраструктурные порты. writeWithLease атомарно проверяет действующий lease и fencing token при записи; one Message serial lane этого не заменяет.
@@ -81,7 +81,7 @@ locks.reserve/renew/release и db.writeWithLease — явные инфрастр
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 200 | 14 |
+| LMX | 194 | 14 |
 | Python | 295 | 8 |
 | C# | 438 | 10 |
 

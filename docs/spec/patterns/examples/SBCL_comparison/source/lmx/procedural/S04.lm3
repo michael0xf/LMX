@@ -8,7 +8,7 @@ Example:
         if: length(prices) < count
             count := length(prices)
         []int: totals []
-        sys\resize(totals; count)
+        sys\resize(totals count)
         int: total 0
         int: i 0
         while: i < count

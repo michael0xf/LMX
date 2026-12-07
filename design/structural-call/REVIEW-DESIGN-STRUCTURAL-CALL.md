@@ -47,7 +47,7 @@
 
 Контроли по Astra:
 - первый: под `const:` объявить `first`, `second`, `return` и `sum`; прямой
-  `SumContext\sum(first := 2; second := 3)`; наблюдать выход 5;
+  `SumContext\sum(first := 2, second := 3)`; наблюдать выход 5;
 - второй, отдельный: `C:` под `independent:`; обычный `C()` без входов; локальные `a = 8` и `b = 3`;
   тело само отправляет выход 11;
 - по желанию дополнительная проба с `parent(C) = 0` у вызывающего. Две обязательные расписки остаются отдельными.
@@ -170,7 +170,7 @@
 
 ### З8. Текст программы в разделе 2
 
-- `send: exit SumContext\sum(first := 2; second := 3)` — форма, которую никто не запускал.
+- `send: exit SumContext\sum(first := 2, second := 3)` — форма, которую никто не запускал.
   Проходили формы `send: exit(exit_code: 7; stdout: ""; stderr: "")` и с выражением (`ROUTE-B.md`, f1 и f6).
 - Нормы формы письма выхода я не нашёл: поиск слов `send: exit` и `exit_code` в `LMX_semantics.ru.md`,
   `L2_spec_ru.md` и `CORE.md` пуст. Контроль должен сослаться на норму или на принятую строку набора.
@@ -891,7 +891,7 @@ of name". Ею пользуются `lmx_graph_call_selects` (`:7534`; её сп
 Внутренность одной `D` — настоящие DATA.
 
 1. `SumContext`. В DATA `D`: `return: int`; дочернее `Before` с прямым
-   `return: SumContext\sum(first := 2; second := 3)`; запись `const: SumContext: …`; дочернее `After` с тем же
+   `return: SumContext\sum(first := 2, second := 3)`; запись `const: SumContext: …`; дочернее `After` с тем же
    вызовом. DATA у `sum` — `SumContext`, у `Before` и `After` — `D`. R0 после получения `D` вызывает `D\Before()`
    и `D\After()`. Первый вызов стоит в тексте выше `const:`. Ожидание: 5 в обоих и один живой адрес
    `SumContext`, в одном штатном бинарнике из `.lm2`.
@@ -1673,7 +1673,7 @@ data --parent вызываемого, namespace заполняет объявл�
 
 Не измерено и заказано у Opus двумя пробами, исходы вычислены из правила:
 - ссылка вперёд через себя: `a2` без входа `base`, тело `Before` выше `const:` пишет
-  `D\const\SumContext\sum(first := 2; second := 3)`; ожидание 5;
+  `D\const\SumContext\sum(first := 2, second := 3)`; ожидание 5;
 - рекурсия по своему голому имени с условием остановки; ожидание — посчитанное значение.
 
 Прогоны Opus (письмо -12, interp; исходники `dev/structural_call/opus/s1-controls/h1_self_forward.lm2` и

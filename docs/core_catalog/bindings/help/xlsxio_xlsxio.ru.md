@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_11a525c6caed3e82"></a>
 ## `xlsxioread_close`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxioreader` | прочитать handle object .xlsx |
+| `handle` | `c.xlsxioreader` | прочитать handle object .xlsx |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_close ( xlsxioreader handle )
@@ -23,10 +25,10 @@ DLL_EXPORT_XLSXIO void xlsxioread_close ( xlsxioreader handle )
 
 са: xlsxioread_open()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_close`](../document.lm2#L95013):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_close(handle := input_handle)
+document\sheet\xlsxio\xlsxioread_close(input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,9 +41,9 @@ document\sheet\xlsxio\xlsxioread_close(handle := input_handle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `XLSXIOCHAR *` | memory, которую нужно освободить |
+| `data` | `@c.XLSXIOCHAR` | memory, которую нужно освободить |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_free ( XLSXIOCHAR * data )
@@ -54,10 +56,10 @@ DLL_EXPORT_XLSXIO void xlsxioread_free ( XLSXIOCHAR * data )
 са: xlsxioread_sheet_next_cell()
 са: xlsxioread_sheet_next_cell_string()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_free`](../document.lm2#L95373):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_free(data := input_data)
+document\sheet\xlsxio\xlsxioread_free(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -70,11 +72,11 @@ document\sheet\xlsxio\xlsxioread_free(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pmajor` | `int *` | pointer на integer, которое получит основной номер версии |
-| `pminor` | `int *` | pointer на integer, которое получит дополнительный номер версии |
-| `pmicro` | `int *` | pointer на integer, которое получит номер микроверсии |
+| `pmajor` | `@int` | pointer на integer, которое получит основной номер версии |
+| `pminor` | `@int` | pointer на integer, которое получит дополнительный номер версии |
+| `pmicro` | `@int` | pointer на integer, которое получит номер микроверсии |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_get_version ( int * pmajor , int * pminor , int * pmicro )
@@ -86,10 +88,10 @@ DLL_EXPORT_XLSXIO void xlsxioread_get_version ( int * pmajor , int * pminor , in
 
 са: xlsxiowrite_get_version_string()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_get_version`](../document.lm2#L95388):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_get_version(pmajor := input_pmajor; pminor := input_pminor; pmicro := input_pmicro)
+document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -114,7 +116,7 @@ DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_get_version_string ( )
 
 са: xlsxiowrite_get_version()
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `xlsxioread_get_version_string`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [xlsxio_read.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L88) · [xlsxio_read.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L92)
 
@@ -124,11 +126,11 @@ DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_get_version_string ( )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxioreader` | прочитать handle object .xlsx |
-| `callback` | `xlsxioread_list_sheets_callback_fn` | callback, вызываемая для каждого листа |
-| `callbackdata` | `void *` | пользовательские данные, переданные в quickmail_add_body_custom/quickmail_add_attachment_custom |
+| `handle` | `c.xlsxioreader` | прочитать handle object .xlsx |
+| `callback` | `c.xlsxioread_list_sheets_callback_fn` | callback, вызываемая для каждого листа |
+| `callbackdata` | `@` | пользовательские данные, переданные в quickmail_add_body_custom/quickmail_add_attachment_custom |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_list_sheets ( xlsxioreader handle , xlsxioread_list_sheets_callback_fn callback , void * callbackdata )
@@ -142,10 +144,10 @@ DLL_EXPORT_XLSXIO void xlsxioread_list_sheets ( xlsxioreader handle , xlsxioread
 
 са: xlsxioread_list_sheets_callback_fn
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_list_sheets`](../document.lm2#L95192):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_list_sheets(handle := input_handle; callback := input_callback; callbackdata := input_callbackdata)
+document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -158,9 +160,9 @@ document\sheet\xlsxio\xlsxioread_list_sheets(handle := input_handle; callback :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | путь к файлу .xlsx, который нужно открыть |
+| `filename` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | путь к файлу .xlsx, который нужно открыть |
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open ( const char * filename )
@@ -172,10 +174,10 @@ DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open ( const char * filename )
 
 са: xlsxioread_close()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_open`](../document.lm2#L95002):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_open(filename := input_filename)
+document\sheet\xlsxio\xlsxioread_open(input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -188,7 +190,7 @@ document\sheet\xlsxio\xlsxioread_open(filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `filehandle` | `int` | file handle .xlsx, открытого с доступом на чтение в двоичном режиме |
 
@@ -202,10 +204,10 @@ DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_filehandle ( int filehandle )
 
 са: xlsxioread_close()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_open_filehandle`](../document.lm2#L95139):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_open_filehandle(filehandle := input_filehandle)
+document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,10 +220,10 @@ document\sheet\xlsxio\xlsxioread_open_filehandle(filehandle := input_filehandle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `void *` | buffer memory, содержащий файл .xlsx (данные должны оставаться действительными до тех пор, пока вызываются любые function xlsxioread_) |
-| `datalen` | `uint64_t` | размер buffer memory, содержащего файл .xlsx |
+| `data` | `@` | buffer memory, содержащий файл .xlsx (данные должны оставаться действительными до тех пор, пока вызываются любые function xlsxioread_) |
+| `datalen` | `c.uint64_t` | размер buffer memory, содержащего файл .xlsx |
 | `freedata` | `int` | если ненулевые данные будут освобождены xlsxioread_close() |
 
 ```c
@@ -234,10 +236,10 @@ DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_memory ( void * data , uint64_t d
 
 са: xlsxioread_close()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_open_memory`](../document.lm2#L95362):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_open_memory(data := input_data; datalen := input_datalen; freedata := input_freedata)
+document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -250,14 +252,14 @@ document\sheet\xlsxio\xlsxioread_open_memory(data := input_data; datalen := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxioreader` | прочитать handle object .xlsx |
-| `sheetname` | `const XLSXIOCHAR *` | имя рабочего листа (NULL для первого листа) |
-| `flags` | `unsigned int` | flag(и) XLSXIOREAD_SKIP_, определяющий способ обработки данных. |
-| `cell_callback` | `xlsxioread_process_cell_callback_fn` | callback, вызываемая для каждой ячейки |
-| `row_callback` | `xlsxioread_process_row_callback_fn` | callback, вызываемая после каждой строки |
-| `callbackdata` | `void *` | данные callback передаются в xlsxioread_process |
+| `handle` | `c.xlsxioreader` | прочитать handle object .xlsx |
+| `sheetname` | `c.lmx_xlsxio_xlsxio_readonly_XLSXIOCHAR_5c804486cf` | имя рабочего листа (NULL для первого листа) |
+| `flags` | `unsigned` | flag(и) XLSXIOREAD_SKIP_, определяющий способ обработки данных. |
+| `cell_callback` | `c.xlsxioread_process_cell_callback_fn` | callback, вызываемая для каждой ячейки |
+| `row_callback` | `c.xlsxioread_process_row_callback_fn` | callback, вызываемая после каждой строки |
+| `callbackdata` | `@` | данные callback передаются в xlsxioread_process |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_process ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags , xlsxioread_process_cell_callback_fn cell_callback , xlsxioread_process_row_callback_fn row_callback , void * callbackdata )
@@ -270,10 +272,10 @@ DLL_EXPORT_XLSXIO int xlsxioread_process ( xlsxioreader handle , const XLSXIOCHA
 са: xlsxioread_process_row_callback_fn
 са: xlsxioread_process_cell_callback_fn
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_process`](../document.lm2#L95177):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_process(handle := input_handle; sheetname := input_sheetname; flags := input_flags; cell_callback := input_cell_callback; row_callback := input_row_callback; callbackdata := input_callbackdata)
+document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -286,9 +288,9 @@ document\sheet\xlsxio\xlsxioread_process(handle := input_handle; sheetname := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_sheet_close ( xlsxioreadersheet sheethandle )
@@ -300,10 +302,10 @@ DLL_EXPORT_XLSXIO void xlsxioread_sheet_close ( xlsxioreadersheet sheethandle )
 
 са: xlsxioread_sheet_open()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheet_close`](../document.lm2#L95083):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_close(sheethandle := input_sheethandle)
+document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -316,9 +318,9 @@ document\sheet\xlsxio\xlsxioread_sheet_close(sheethandle := input_sheethandle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
 
 ```c
 DLL_EXPORT_XLSXIO unsigned int xlsxioread_sheet_flags ( xlsxioreadersheet sheethandle )
@@ -330,10 +332,10 @@ DLL_EXPORT_XLSXIO unsigned int xlsxioread_sheet_flags ( xlsxioreadersheet sheeth
 
 са: xlsxioread_sheet_open()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheet_flags`](../document.lm2#L95073):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_flags(sheethandle := input_sheethandle)
+document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -346,9 +348,9 @@ document\sheet\xlsxio\xlsxioread_sheet_flags(sheethandle := input_sheethandle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
 
 ```c
 DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_column_index ( xlsxioreadersheet sheethandle )
@@ -360,10 +362,10 @@ DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_column_index ( xlsxioreadersheet 
 
 са: xlsxioread_sheet_open()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheet_last_column_index`](../document.lm2#L95057):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_last_column_index(sheethandle := input_sheethandle)
+document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -376,9 +378,9 @@ document\sheet\xlsxio\xlsxioread_sheet_last_column_index(sheethandle := input_sh
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
 
 ```c
 DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_row_index ( xlsxioreadersheet sheethandle )
@@ -390,10 +392,10 @@ DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_row_index ( xlsxioreadersheet she
 
 са: xlsxioread_sheet_open()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheet_last_row_index`](../document.lm2#L95063):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_last_row_index(sheethandle := input_sheethandle)
+document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -406,9 +408,9 @@ document\sheet\xlsxio\xlsxioread_sheet_last_row_index(sheethandle := input_sheet
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
 
 ```c
 DLL_EXPORT_XLSXIO XLSXIOCHAR * xlsxioread_sheet_next_cell ( xlsxioreadersheet sheethandle )
@@ -421,10 +423,10 @@ DLL_EXPORT_XLSXIO XLSXIOCHAR * xlsxioread_sheet_next_cell ( xlsxioreadersheet sh
 са: xlsxioread_sheet_open()
 са: xlsxioread_free()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheet_next_cell`](../document.lm2#L95036):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell(sheethandle := input_sheethandle)
+document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -437,10 +439,10 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell(sheethandle := input_sheethandl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
-| `pvalue` | `time_t *` | pointer, в котором будут храниться данные даты и времени, если данные доступны |
+| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `pvalue` | `@c.time_t` | pointer, в котором будут храниться данные даты и времени, если данные доступны |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_datetime ( xlsxioreadersheet sheethandle , time_t * pvalue )
@@ -453,10 +455,10 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_datetime ( xlsxioreadersheet sh
 са: xlsxioread_sheet_open()
 са: xlsxioread_sheet_next_cell()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheet_next_cell_datetime`](../document.lm2#L95220):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(sheethandle := input_sheethandle; pvalue := input_pvalue)
+document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -469,10 +471,10 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(sheethandle := input_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
-| `pvalue` | `double *` | pointer, в котором будет храниться значение с плавающей запятой, если данные доступны |
+| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `pvalue` | `@double` | pointer, в котором будет храниться значение с плавающей запятой, если данные доступны |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_float ( xlsxioreadersheet sheethandle , double * pvalue )
@@ -485,10 +487,10 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_float ( xlsxioreadersheet sheet
 са: xlsxioread_sheet_open()
 са: xlsxioread_sheet_next_cell()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheet_next_cell_float`](../document.lm2#L95234):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(sheethandle := input_sheethandle; pvalue := input_pvalue)
+document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -501,10 +503,10 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(sheethandle := input_shee
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
-| `pvalue` | `int64_t *` | pointer, в котором будет храниться integer, если данные доступны |
+| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `pvalue` | `@c.int64_t` | pointer, в котором будет храниться integer, если данные доступны |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_int ( xlsxioreadersheet sheethandle , int64_t * pvalue )
@@ -517,10 +519,10 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_int ( xlsxioreadersheet sheetha
 са: xlsxioread_sheet_open()
 са: xlsxioread_sheet_next_cell()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheet_next_cell_int`](../document.lm2#L95206):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheethandle := input_sheethandle; pvalue := input_pvalue)
+document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -533,10 +535,10 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheethandle := input_sheeth
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
-| `pvalue` | `XLSXIOCHAR * *` | pointer, в котором будет храниться string, если данные доступны (вызывающий должен освободить результат с помощью xlsxioread_free()) |
+| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `pvalue` | `@@c.XLSXIOCHAR` | pointer, в котором будет храниться string, если данные доступны (вызывающий должен освободить результат с помощью xlsxioread_free()) |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_string ( xlsxioreadersheet sheethandle , XLSXIOCHAR * * pvalue )
@@ -550,10 +552,10 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_string ( xlsxioreadersheet shee
 са: xlsxioread_sheet_next_cell()
 са: xlsxioread_free()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheet_next_cell_string`](../document.lm2#L95249):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(sheethandle := input_sheethandle; pvalue := input_pvalue)
+document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -566,9 +568,9 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(sheethandle := input_she
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheethandle` | `xlsxioreadersheet` | прочитать handle object рабочего листа |
+| `sheethandle` | `c.xlsxioreadersheet` | прочитать handle object рабочего листа |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_row ( xlsxioreadersheet sheethandle )
@@ -580,10 +582,10 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_row ( xlsxioreadersheet sheethandle 
 
 са: xlsxioread_sheet_open()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheet_next_row`](../document.lm2#L95047):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_row(sheethandle := input_sheethandle)
+document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -596,11 +598,11 @@ document\sheet\xlsxio\xlsxioread_sheet_next_row(sheethandle := input_sheethandle
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxioreader` | прочитать handle object .xlsx |
-| `sheetname` | `const XLSXIOCHAR *` | имя рабочего листа (NULL для первого листа) |
-| `flags` | `unsigned int` | flag(и) XLSXIOREAD_SKIP_, определяющий способ обработки данных. |
+| `handle` | `c.xlsxioreader` | прочитать handle object .xlsx |
+| `sheetname` | `c.lmx_xlsxio_xlsxio_readonly_XLSXIOCHAR_5c804486cf` | имя рабочего листа (NULL для первого листа) |
+| `flags` | `unsigned` | flag(и) XLSXIOREAD_SKIP_, определяющий способ обработки данных. |
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreadersheet xlsxioread_sheet_open ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags )
@@ -613,10 +615,10 @@ DLL_EXPORT_XLSXIO xlsxioreadersheet xlsxioread_sheet_open ( xlsxioreader handle 
 са: xlsxioread_sheet_close()
 са: xlsxioread_open()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheet_open`](../document.lm2#L95155):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_open(handle := input_handle; sheetname := input_sheetname; flags := input_flags)
+document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -629,9 +631,9 @@ document\sheet\xlsxio\xlsxioread_sheet_open(handle := input_handle; sheetname :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheetlisthandle` | `xlsxioreadersheetlist` | прочитать handle object рабочего листа |
+| `sheetlisthandle` | `c.xlsxioreadersheetlist` | прочитать handle object рабочего листа |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_sheetlist_close ( xlsxioreadersheetlist sheetlisthandle )
@@ -643,10 +645,10 @@ DLL_EXPORT_XLSXIO void xlsxioread_sheetlist_close ( xlsxioreadersheetlist sheetl
 
 са: xlsxioread_sheetlist_open()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheetlist_close`](../document.lm2#L95105):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheetlist_close(sheetlisthandle := input_sheetlisthandle)
+document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -659,9 +661,9 @@ document\sheet\xlsxio\xlsxioread_sheetlist_close(sheetlisthandle := input_sheetl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sheetlisthandle` | `xlsxioreadersheetlist` | прочитать handle object рабочего листа |
+| `sheetlisthandle` | `c.xlsxioreadersheetlist` | прочитать handle object рабочего листа |
 
 ```c
 DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_sheetlist_next ( xlsxioreadersheetlist sheetlisthandle )
@@ -673,10 +675,10 @@ DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_sheetlist_next ( xlsxioreadershe
 
 са: xlsxioread_sheetlist_open()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheetlist_next`](../document.lm2#L95095):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle := input_sheetlisthandle)
+document\sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -689,9 +691,9 @@ document\sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle := input_sheetli
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxioreader` | прочитать handle object .xlsx |
+| `handle` | `c.xlsxioreader` | прочитать handle object .xlsx |
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreadersheetlist xlsxioread_sheetlist_open ( xlsxioreader handle )
@@ -704,10 +706,10 @@ DLL_EXPORT_XLSXIO xlsxioreadersheetlist xlsxioread_sheetlist_open ( xlsxioreader
 са: xlsxioread_sheetlist_close()
 са: xlsxioread_open()
 
-**Форма вызова:**
+**Форма вызова [`xlsxioread_sheetlist_open`](../document.lm2#L95023):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheetlist_open(handle := input_handle)
+document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -720,10 +722,10 @@ document\sheet\xlsxio\xlsxioread_sheetlist_open(handle := input_handle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxiowriter` | записать handle object .xlsx |
-| `value` | `time_t` | значение даты и времени |
+| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
+| `value` | `c.time_t` | значение даты и времени |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_datetime ( xlsxiowriter handle , time_t value )
@@ -735,10 +737,10 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_datetime ( xlsxiowriter handle , tim
 
 са: xlsxiowrite_next_row()
 
-**Форма вызова:**
+**Форма вызова [`xlsxiowrite_add_cell_datetime`](../document.lm2#L95305):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(handle := input_handle; value := input_value)
+document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -751,9 +753,9 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(handle := input_handle; valu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxiowriter` | записать handle object .xlsx |
+| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
 | `value` | `double` | значение с плавающей запятой |
 
 ```c
@@ -766,10 +768,10 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_float ( xlsxiowriter handle , double
 
 са: xlsxiowrite_next_row()
 
-**Форма вызова:**
+**Форма вызова [`xlsxiowrite_add_cell_float`](../document.lm2#L95318):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_cell_float(handle := input_handle; value := input_value)
+document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -782,10 +784,10 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_float(handle := input_handle; value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxiowriter` | записать handle object .xlsx |
-| `value` | `int64_t` | целое значение |
+| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
+| `value` | `c.int64_t` | целое значение |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_int ( xlsxiowriter handle , int64_t value )
@@ -797,10 +799,10 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_int ( xlsxiowriter handle , int64_t 
 
 са: xlsxiowrite_next_row()
 
-**Форма вызова:**
+**Форма вызова [`xlsxiowrite_add_cell_int`](../document.lm2#L95262):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_cell_int(handle := input_handle; value := input_value)
+document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -813,10 +815,10 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_int(handle := input_handle; value := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxiowriter` | записать handle object .xlsx |
-| `value` | `const char *` | строковое значение |
+| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
+| `value` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | строковое значение |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_string ( xlsxiowriter handle , const char * value )
@@ -828,10 +830,10 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_string ( xlsxiowriter handle , const
 
 са: xlsxiowrite_next_row()
 
-**Форма вызова:**
+**Форма вызова [`xlsxiowrite_add_cell_string`](../document.lm2#L95275):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_cell_string(handle := input_handle; value := input_value)
+document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -844,10 +846,10 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_string(handle := input_handle; value 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxiowriter` | записать handle object .xlsx |
-| `name` | `const char *` | имя столбца |
+| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
+| `name` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | имя столбца |
 | `width` | `int` | ширина столбца (в символах). Поддерживается только одна строка имен столбцов или нет. Вызовите для каждого столбца и завершите строку столбца, вызвав xlsxiowrite_next_row(). Должен вызываться перед любой function xlsxiowrite_next_row() или xlsxiowrite_add_cell_. |
 
 ```c
@@ -861,10 +863,10 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_column ( xlsxiowriter handle , const char
 са: xlsxiowrite_next_row()
 са: xlsxiowrite_set_detection_rows()
 
-**Форма вызова:**
+**Форма вызова [`xlsxiowrite_add_column`](../document.lm2#L95292):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_column(handle := input_handle; name := input_name; width := input_width)
+document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -877,9 +879,9 @@ document\sheet\xlsxio\xlsxiowrite_add_column(handle := input_handle; name := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxiowriter` | записать handle object .xlsx |
+| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxiowrite_close ( xlsxiowriter handle )
@@ -891,10 +893,10 @@ DLL_EXPORT_XLSXIO int xlsxiowrite_close ( xlsxiowriter handle )
 
 са: xlsxiowrite_open()
 
-**Форма вызова:**
+**Форма вызова [`xlsxiowrite_close`](../document.lm2#L95117):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_close(handle := input_handle)
+document\sheet\xlsxio\xlsxiowrite_close(input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -907,11 +909,11 @@ document\sheet\xlsxio\xlsxiowrite_close(handle := input_handle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pmajor` | `int *` | pointer на integer, которое получит основной номер версии |
-| `pminor` | `int *` | pointer на integer, которое получит дополнительный номер версии |
-| `pmicro` | `int *` | pointer на integer, которое получит номер микроверсии |
+| `pmajor` | `@int` | pointer на integer, которое получит основной номер версии |
+| `pminor` | `@int` | pointer на integer, которое получит дополнительный номер версии |
+| `pmicro` | `@int` | pointer на integer, которое получит номер микроверсии |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_get_version ( int * pmajor , int * pminor , int * pmicro )
@@ -925,10 +927,10 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_get_version ( int * pmajor , int * pminor , i
 
 са: xlsxiowrite_get_version_string()
 
-**Форма вызова:**
+**Форма вызова [`xlsxiowrite_get_version`](../document.lm2#L95396):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_get_version(pmajor := input_pmajor; pminor := input_pminor; pmicro := input_pmicro)
+document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -953,7 +955,7 @@ DLL_EXPORT_XLSXIO const char * xlsxiowrite_get_version_string ( )
 
 са: xlsxiowrite_get_version()
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `xlsxiowrite_get_version_string`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [xlsxio_write.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L73) · [xlsxio_write.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L77)
 
@@ -963,9 +965,9 @@ DLL_EXPORT_XLSXIO const char * xlsxiowrite_get_version_string ( )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxiowriter` | записать handle object .xlsx |
+| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_next_row ( xlsxiowriter handle )
@@ -987,10 +989,10 @@ timestamp Excel = (timestamp Unix / 86400) + 24107
 
 са: xlsxiowrite_add_cell_string()
 
-**Форма вызова:**
+**Форма вызова [`xlsxiowrite_next_row`](../document.lm2#L95127):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_next_row(handle := input_handle)
+document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1003,10 +1005,10 @@ document\sheet\xlsxio\xlsxiowrite_next_row(handle := input_handle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | путь к файлу .xlsx, который нужно открыть |
-| `sheetname` | `const char *` | имя рабочего листа |
+| `filename` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | путь к файлу .xlsx, который нужно открыть |
+| `sheetname` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | имя рабочего листа |
 
 ```c
 DLL_EXPORT_XLSXIO xlsxiowriter xlsxiowrite_open ( const char * filename , const char * sheetname )
@@ -1018,10 +1020,10 @@ DLL_EXPORT_XLSXIO xlsxiowriter xlsxiowrite_open ( const char * filename , const 
 
 са: xlsxiowrite_close()
 
-**Форма вызова:**
+**Форма вызова [`xlsxiowrite_open`](../document.lm2#L94991):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_open(filename := input_filename; sheetname := input_sheetname)
+document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1034,9 +1036,9 @@ document\sheet\xlsxio\xlsxiowrite_open(filename := input_filename; sheetname := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxiowriter` | записать handle object .xlsx |
+| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
 | `rows` | `size_t` | количество строк для буферизации в memory, ноль при отсутствии. Должен вызываться перед первым вызовом xlsxiowrite_next_row(). |
 
 ```c
@@ -1050,10 +1052,10 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_set_detection_rows ( xlsxiowriter handle , si
 са: xlsxiowrite_add_column()
 са: xlsxiowrite_next_row()
 
-**Форма вызова:**
+**Форма вызова [`xlsxiowrite_set_detection_rows`](../document.lm2#L95345):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_set_detection_rows(handle := input_handle; rows := input_rows)
+document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1066,9 +1068,9 @@ document\sheet\xlsxio\xlsxiowrite_set_detection_rows(handle := input_handle; row
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `xlsxiowriter` | записать handle object .xlsx |
+| `handle` | `c.xlsxiowriter` | записать handle object .xlsx |
 | `height` | `size_t` | высота строки (в текстовых строках), ноль, если не указано. Должен вызываться перед первым вызовом любой function xlsxiowrite_add_ текущей строки. |
 
 ```c
@@ -1081,10 +1083,10 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_set_row_height ( xlsxiowriter handle , size_t
 
 са: xlsxiowrite_next_row()
 
-**Форма вызова:**
+**Форма вызова [`xlsxiowrite_set_row_height`](../document.lm2#L95332):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_set_row_height(handle := input_handle; height := input_height)
+document\sheet\xlsxio\xlsxiowrite_set_row_height(input_handle input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

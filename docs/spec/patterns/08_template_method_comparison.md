@@ -55,14 +55,14 @@ pipeline:
         value := prepare(value)
         return: finish(value)
     demo:
-        int: first execute(4; @increment; @twice)
-        return: first + execute(4; @increment; @square)
+        int: first execute(4, @increment, @twice)
+        return: first + execute(4, @increment, @square)
 ```
 Внешний вызов: `pipeline\demo()`. Он не входит в подсчёт.
 
-demo вызывает execute(4; @increment; @twice), затем execute(4; @increment; @square). В DATA группы объявлены value, prepare и finish, поэтому ссылки на шаги являются обычными входами. prepare(value) получает 4 и возвращает 5; результат присваивается общему value активного DATA. finish(value) получает 5 и возвращает 10 либо 25. Общий исходный граф value не меняется. Методы DATA не обязаны пользоваться всеми его полями; отдельная Demo не нужна.
+demo вызывает execute(4, @increment, @twice), затем execute(4, @increment, @square). В DATA группы объявлены value, prepare и finish, поэтому ссылки на шаги являются обычными входами. prepare(value) получает 4 и возвращает 5; результат присваивается общему value активного DATA. finish(value) получает 5 и возвращает 10 либо 25. Общий исходный граф value не меняется. Методы DATA не обязаны пользоваться всеми его полями; отдельная Demo не нужна.
 
-execute(4; @increment; @twice) передаёт 4 в prepare и получает 5. После локального присваивания finish получает 5 и возвращает 10. Во втором проходе выбран square, поэтому получается 25. Итоговая сумма — 35.
+execute(4, @increment, @twice) передаёт 4 в prepare и получает 5. После локального присваивания finish получает 5 и возвращает 10. Во втором проходе выбран square, поэтому получается 25. Итоговая сумма — 35.
 
 ## 2. Python
 

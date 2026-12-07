@@ -124,8 +124,8 @@ SqlCatalogFactsBind:
     @SqlCatalogFactProjectAPI: project
     return: @SqlCatalogFactsPort
     bind:
-        @: result (merge(@SqlCatalogFactsPort; ()))
-        @: projection (merge(@SqlCatalogProjectFacts; ()))
+        @: result (merge(@SqlCatalogFactsPort, ()))
+        @: projection (merge(@SqlCatalogProjectFacts, ()))
         @: owner parent(@projection\Next)
         owner\source := catalogue\nextFact
         owner\project := project

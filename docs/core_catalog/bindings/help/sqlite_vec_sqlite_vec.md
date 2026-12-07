@@ -4,16 +4,18 @@ Pinned source version: `v0.1.9`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_ed587c8c4b279f1f"></a>
 ## `sqlite3_vec_init`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `sqlite3 *` | Parameter of the source C declaration. |
-| `pzErrMsg` | `char * *` | Parameter of the source C declaration. |
-| `pApi` | `const sqlite3_api_routines *` | Parameter of the source C declaration. |
+| `db` | `@c.sqlite3` | — |
+| `pzErrMsg` | `@@char` | — |
+| `pApi` | `c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2` | — |
 
 ```c
 SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )
@@ -21,10 +23,10 @@ SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const s
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sqlite3_vec_init`](../db.lm2#L26082):**
 
 ```lm2
-db\sql\vector\sqlite_vec\sqlite3_vec_init(db := input_db; pzErrMsg := input_pzErrMsg; pApi := input_pApi)
+db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,11 +41,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `sqlite3 *` | Parameter of the source C declaration. |
-| `pzErrMsg` | `char * *` | Parameter of the source C declaration. |
-| `pApi` | `const sqlite3_api_routines *` | Parameter of the source C declaration. |
+| `db` | `@c.sqlite3` | — |
+| `pzErrMsg` | `@@char` | — |
+| `pApi` | `c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2` | — |
 
 ```c
 SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )
@@ -51,10 +53,10 @@ SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , c
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sqlite3_vec_numpy_init`](../db.lm2#L26089):**
 
 ```lm2
-db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(db := input_db; pzErrMsg := input_pzErrMsg; pApi := input_pApi)
+db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,11 +71,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `sqlite3 *` | Parameter of the source C declaration. |
-| `pzErrMsg` | `char * *` | Parameter of the source C declaration. |
-| `pApi` | `const sqlite3_api_routines *` | Parameter of the source C declaration. |
+| `db` | `@c.sqlite3` | — |
+| `pzErrMsg` | `@@char` | — |
+| `pApi` | `c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2` | — |
 
 ```c
 SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )
@@ -81,10 +83,10 @@ SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErr
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`sqlite3_vec_static_blobs_init`](../db.lm2#L26096):**
 
 ```lm2
-db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(db := input_db; pzErrMsg := input_pzErrMsg; pApi := input_pApi)
+db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

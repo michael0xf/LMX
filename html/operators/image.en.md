@@ -81,10 +81,10 @@ Pixels:
   **Result:** the new SDL_Surface structure that is created or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L66527):**
 
   ```lm2
-  image\sdl\CreateSurface(width := input_width; height := input_height; format := input_format)
+  image\sdl\CreateSurface(input_width input_height input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -100,10 +100,10 @@ Pixels:
   **Result:** the new SDL_Surface structure that is created or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L66637):**
 
   ```lm2
-  image\sdl\CreateSurfaceFrom(width := input_width; height := input_height; format := input_format; pixels := input_pixels; pitch := input_pitch)
+  image\sdl\CreateSurfaceFrom(input_width input_height input_format input_pixels input_pitch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -116,10 +116,10 @@ Pixels:
 
   Free a surface.
 
-  **Call shape:**
+  **Call shape [`SDL_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L67494):**
 
   ```lm2
-  image\sdl\DestroySurface(surface := input_surface)
+  image\sdl\DestroySurface(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -135,10 +135,10 @@ Pixels:
   **Result:** a copy of the surface or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L67399):**
 
   ```lm2
-  image\sdl\DuplicateSurface(surface := input_surface)
+  image\sdl\DuplicateSurface(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -168,10 +168,10 @@ Pixels:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L66987):**
 
   ```lm2
-  image\sdl\BlitSurface(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect)
+  image\sdl\BlitSurface(input_src input_srcrect input_dst input_dstrect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -187,10 +187,10 @@ Pixels:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L66966):**
 
   ```lm2
-  image\sdl\BlitSurface9Grid(src := input_src; srcrect := input_srcrect; left_width := input_left_width; right_width := input_right_width; top_height := input_top_height; bottom_height := input_bottom_height; scale := input_scale; scaleMode := input_scaleMode; dst := input_dst; dstrect := input_dstrect)
+  image\sdl\BlitSurface9Grid(input_src input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_scaleMode input_dst input_dstrect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -206,10 +206,10 @@ Pixels:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L66999):**
 
   ```lm2
-  image\sdl\BlitSurfaceTiled(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect)
+  image\sdl\BlitSurfaceTiled(input_src input_srcrect input_dst input_dstrect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -225,10 +225,10 @@ Pixels:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L67010):**
 
   ```lm2
-  image\sdl\BlitSurfaceUnchecked(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect)
+  image\sdl\BlitSurfaceUnchecked(input_src input_srcrect input_dst input_dstrect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -244,10 +244,10 @@ Pixels:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L67131):**
 
   ```lm2
-  image\sdl\ClearSurface(surface := input_surface; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\sdl\ClearSurface(input_surface input_r input_g input_b input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -263,10 +263,10 @@ Pixels:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L66727):**
 
   ```lm2
-  image\sdl\FlipSurface(surface := input_surface; flip := input_flip)
+  image\sdl\FlipSurface(input_surface input_flip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -282,10 +282,10 @@ Pixels:
   **Result:** a rotated copy of the surface or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L67111):**
 
   ```lm2
-  image\sdl\RotateSurface(surface := input_surface; angle := input_angle)
+  image\sdl\RotateSurface(input_surface input_angle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -296,10 +296,10 @@ Pixels:
 
 - [`image\cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2143)
 
-  **Call shape:**
+  **Call shape [`cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2143):**
 
   ```lm2
-  image\cute_png\cp_flip_image_horizontal(img := input_img)
+  image\cute_png\cp_flip_image_horizontal(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -312,10 +312,10 @@ Pixels:
 
   return value is error code (0 means no error)
 
-  **Call shape:**
+  **Call shape [`lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L64210):**
 
   ```lm2
-  image\lodepng\lodepng_info_copy(dest := input_dest; source := input_source)
+  image\lodepng\lodepng_info_copy(input_dest input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -328,10 +328,10 @@ Pixels:
 
   return value is error code (0 means no error)
 
-  **Call shape:**
+  **Call shape [`lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L64289):**
 
   ```lm2
-  image\lodepng\lodepng_state_copy(dest := input_dest; source := input_source)
+  image\lodepng\lodepng_state_copy(input_dest input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -362,16 +362,24 @@ Pixels:
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
+  **Call shape [`olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L64861):**
+
+  ```lm2
+  image\olive\olivec_fill(input_oc input_color)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [olive.c:419](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L419) · [dots3d.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_df883c9ef71b0a37).
 
 - [`image\olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L64958)
 
-  **Call shape:**
+  **Call shape [`olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L64958):**
 
   ```lm2
-  image\olive\olivec_sprite_copy(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; sprite := input_sprite)
+  image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sprite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -396,10 +404,10 @@ Pixels:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_LockSurface`](../../docs/core_catalog/bindings/image.lm2#L67445):**
 
   ```lm2
-  image\sdl\LockSurface(surface := input_surface)
+  image\sdl\LockSurface(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -412,10 +420,10 @@ Pixels:
 
   Release a surface after directly accessing the pixels.
 
-  **Call shape:**
+  **Call shape [`SDL_UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L67506):**
 
   ```lm2
-  image\sdl\UnlockSurface(surface := input_surface)
+  image\sdl\UnlockSurface(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,10 +450,10 @@ Pixels:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L67412):**
 
   ```lm2
-  image\sdl\AddSurfaceAlternateImage(surface := input_surface; image := input_image)
+  image\sdl\AddSurfaceAlternateImage(input_surface input_image)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -461,10 +469,10 @@ Pixels:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L67263):**
 
   ```lm2
-  image\sdl\GetSurfaceBlendMode(surface := input_surface; blendMode := input_blendMode)
+  image\sdl\GetSurfaceBlendMode(input_surface input_blendMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -481,10 +489,10 @@ Pixels:
   failure; call SDL_GetError() for more information. This should be
   freed with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L67377):**
 
   ```lm2
-  image\sdl\GetSurfaceImages(surface := input_surface; count := input_count)
+  image\sdl\GetSurfaceImages(input_surface input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -500,10 +508,10 @@ Pixels:
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L67434):**
 
   ```lm2
-  image\sdl\GetSurfaceProperties(surface := input_surface)
+  image\sdl\GetSurfaceProperties(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -516,10 +524,10 @@ Pixels:
 
   Remove all alternate versions of a surface.
 
-  **Call shape:**
+  **Call shape [`SDL_RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67500):**
 
   ```lm2
-  image\sdl\RemoveSurfaceAlternateImages(surface := input_surface)
+  image\sdl\RemoveSurfaceAlternateImages(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,10 +543,10 @@ Pixels:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L66699):**
 
   ```lm2
-  image\sdl\SetSurfaceBlendMode(surface := input_surface; blendMode := input_blendMode)
+  image\sdl\SetSurfaceBlendMode(input_surface input_blendMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -554,10 +562,10 @@ Pixels:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L66846):**
 
   ```lm2
-  image\sdl\SetSurfaceRLE(surface := input_surface; enabled := input_enabled)
+  image\sdl\SetSurfaceRLE(input_surface input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -572,10 +580,10 @@ Pixels:
 
   **Result:** true if alternate versions are available or false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67452):**
 
   ```lm2
-  image\sdl\SurfaceHasAlternateImages(surface := input_surface)
+  image\sdl\SurfaceHasAlternateImages(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -590,10 +598,10 @@ Pixels:
 
   **Result:** true if the surface is RLE enabled, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L67466):**
 
   ```lm2
-  image\sdl\SurfaceHasRLE(surface := input_surface)
+  image\sdl\SurfaceHasRLE(input_surface)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -606,7 +614,7 @@ Pixels:
 
   njGetImageSize: Returns the size (in bytes) of the image data returned by njGetImage(). If njDecode() failed, the result of njGetImageSize() is undefined.
 
-  **Call shape:**
+  **Call shape [`njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L64786):**
 
   ```lm2
   image\nanojpeg\njGetImageSize()
@@ -654,16 +662,24 @@ Pixels:
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
+  **Call shape [`olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L65268):**
+
+  ```lm2
+  image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [olive.c:415](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415) · [dots3d.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_4d08bfbc3e4edc02).
 
 - [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L64948)
 
-  **Call shape:**
+  **Call shape [`olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L64948):**
 
   ```lm2
-  image\olive\olivec_sprite_blend(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; sprite := input_sprite)
+  image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_sprite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -694,6 +710,14 @@ Pixels:
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
+  **Call shape [`olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L64910):**
+
+  ```lm2
+  image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [olive.c:416](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L416) · [vc.c:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/vc.c#L528)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_7b79d42358deb4c8).
@@ -716,10 +740,10 @@ Pixels:
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L67075):**
 
   ```lm2
-  image\sdl\StretchSurface(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect; scaleMode := input_scaleMode)
+  image\sdl\StretchSurface(input_src input_srcrect input_dst input_dstrect input_scaleMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -757,10 +781,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L66908):**
 
   ```lm2
-  image\sdl\FillSurfaceRect(dst := input_dst; rect := input_rect; color := input_color)
+  image\sdl\FillSurfaceRect(input_dst input_rect input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -776,10 +800,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L67028):**
 
   ```lm2
-  image\sdl\FillSurfaceRects(dst := input_dst; rects := input_rects; count := input_count; color := input_color)
+  image\sdl\FillSurfaceRects(input_dst input_rects input_count input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -794,10 +818,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L66489):**
 
   ```lm2
-  image\sdl\GetRectAndLineIntersection(rect := input_rect; X1 := input_X1; Y1 := input_Y1; X2 := input_X2; Y2 := input_Y2)
+  image\sdl\GetRectAndLineIntersection(input_rect input_X1 input_Y1 input_X2 input_Y2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,10 +836,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66358):**
 
   ```lm2
-  image\sdl\GetRectAndLineIntersectionFloat(rect := input_rect; X1 := input_X1; Y1 := input_Y1; X2 := input_X2; Y2 := input_Y2)
+  image\sdl\GetRectAndLineIntersectionFloat(input_rect input_X1 input_Y1 input_X2 input_Y2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -831,10 +855,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   **Result:** true if any points were enclosed or false if all the points were
   outside of the clipping rectangle.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L66432):**
 
   ```lm2
-  image\sdl\GetRectEnclosingPoints(points := input_points; count := input_count; clip := input_clip; result := input_result)
+  image\sdl\GetRectEnclosingPoints(input_points input_count input_clip input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -850,10 +874,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   **Result:** true if any points were enclosed or false if all the points were
   outside of the clipping rectangle.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L66297):**
 
   ```lm2
-  image\sdl\GetRectEnclosingPointsFloat(points := input_points; count := input_count; clip := input_clip; result := input_result)
+  image\sdl\GetRectEnclosingPointsFloat(input_points input_count input_clip input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -868,10 +892,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66448):**
 
   ```lm2
-  image\sdl\GetRectIntersection(A := input_A; B := input_B; result := input_result)
+  image\sdl\GetRectIntersection(input_A input_B input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,10 +910,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66313):**
 
   ```lm2
-  image\sdl\GetRectIntersectionFloat(A := input_A; B := input_B; result := input_result)
+  image\sdl\GetRectIntersectionFloat(input_A input_B input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -905,10 +929,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L66457):**
 
   ```lm2
-  image\sdl\GetRectUnion(A := input_A; B := input_B; result := input_result)
+  image\sdl\GetRectUnion(input_A input_B input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -924,10 +948,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L66322):**
 
   ```lm2
-  image\sdl\GetRectUnionFloat(A := input_A; B := input_B; result := input_result)
+  image\sdl\GetRectUnionFloat(input_A input_B input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -943,10 +967,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L67316):**
 
   ```lm2
-  image\sdl\GetSurfaceClipRect(surface := input_surface; rect := input_rect)
+  image\sdl\GetSurfaceClipRect(input_surface input_rect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -961,10 +985,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66138):**
 
   ```lm2
-  image\sdl\HasRectIntersection(A := input_A; B := input_B)
+  image\sdl\HasRectIntersection(input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -979,10 +1003,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Result:** true if there is an intersection, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66100):**
 
   ```lm2
-  image\sdl\HasRectIntersectionFloat(A := input_A; B := input_B)
+  image\sdl\HasRectIntersectionFloat(input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -997,10 +1021,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Result:** true if `p` is contained by `r`, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_PointInRect`](../../docs/core_catalog/bindings/image.lm2#L66414):**
 
   ```lm2
-  image\sdl\PointInRect(p := input_p; r := input_r)
+  image\sdl\PointInRect(input_p input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1015,10 +1039,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Result:** true if `p` is contained by `r`, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L66279):**
 
   ```lm2
-  image\sdl\PointInRectFloat(p := input_p; r := input_r)
+  image\sdl\PointInRectFloat(input_p input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1033,10 +1057,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Result:** true if the rectangle is "empty", false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L66162):**
 
   ```lm2
-  image\sdl\RectEmpty(r := input_r)
+  image\sdl\RectEmpty(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1051,10 +1075,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Result:** true if the rectangle is "empty", false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L66124):**
 
   ```lm2
-  image\sdl\RectEmptyFloat(r := input_r)
+  image\sdl\RectEmptyFloat(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1067,10 +1091,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Convert an SDL_Rect to SDL_FRect
 
-  **Call shape:**
+  **Call shape [`SDL_RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L66469):**
 
   ```lm2
-  image\sdl\RectToFRect(rect := input_rect; frect := input_frect)
+  image\sdl\RectToFRect(input_rect input_frect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1085,10 +1109,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Result:** true if the rectangles are equal, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L66151):**
 
   ```lm2
-  image\sdl\RectsEqual(a := input_a; b := input_b)
+  image\sdl\RectsEqual(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1103,10 +1127,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Result:** true if the rectangles are equal, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L66338):**
 
   ```lm2
-  image\sdl\RectsEqualEpsilon(a := input_a; b := input_b; epsilon := input_epsilon)
+  image\sdl\RectsEqualEpsilon(input_a input_b input_epsilon)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1121,10 +1145,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Result:** true if the rectangles are equal, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L66113):**
 
   ```lm2
-  image\sdl\RectsEqualFloat(a := input_a; b := input_b)
+  image\sdl\RectsEqualFloat(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1140,10 +1164,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   **Result:** true if the rectangle intersects the surface, otherwise false and
   blits will be completely clipped.
 
-  **Call shape:**
+  **Call shape [`SDL_SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L66891):**
 
   ```lm2
-  image\sdl\SetSurfaceClipRect(surface := input_surface; rect := input_rect)
+  image\sdl\SetSurfaceClipRect(input_surface input_rect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1156,10 +1180,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   The point of this function is to produce two ranges x1..x2 and y1..y2 that are guaranteed to be safe to iterate over the canvas of size pixels_width by pixels_height without any boundary checks.
 
-  **Call shape:**
+  **Call shape [`olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L65240):**
 
   ```lm2
-  image\olive\olivec_normalize_rect(x := input_x; y := input_y; w := input_w; h := input_h; canvas_width := input_canvas_width; canvas_height := input_canvas_height; nr := input_nr)
+  image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1170,10 +1194,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
 - [`image\olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L65024)
 
-  **Call shape:**
+  **Call shape [`olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L65024):**
 
   ```lm2
-  image\olive\olivec_rect(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; color := input_color)
+  image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1186,10 +1210,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Mostly for internal use, but this is the maximum supported coordinate value.
 
-  **Call shape:**
+  **Call shape [`stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L69675):**
 
   ```lm2
-  image\stb\stbrp_pack_rects(context := input_context; rects := input_rects; num_rects := input_num_rects)
+  image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1236,16 +1260,24 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
+  **Call shape [`olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L64892):**
+
+  ```lm2
+  image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [olive.c:422](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L422) · [dots3d.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L59)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_34da2eadac15f32b).
 
 - [`image\olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L64987)
 
-  **Call shape:**
+  **Call shape [`olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L64987):**
 
   ```lm2
-  image\olive\olivec_ellipse(oc := input_oc; cx := input_cx; cy := input_cy; rx := input_rx; ry := input_ry; color := input_color)
+  image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1258,10 +1290,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   TODO: lines with different thiccness
 
-  **Call shape:**
+  **Call shape [`olivec_line`](../../docs/core_catalog/bindings/image.lm2#L65006):**
 
   ```lm2
-  image\olive\olivec_line(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; color := input_color)
+  image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1272,10 +1304,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
 - [`image\olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L65300)
 
-  **Call shape:**
+  **Call shape [`olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L65300):**
 
   ```lm2
-  image\olive\olivec_normalize_triangle(width := input_width; height := input_height; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; lx := input_lx; hx := input_hx; ly := input_ly; hy := input_hy)
+  image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_lx input_hx input_ly input_hy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,10 +1320,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   TODO: olivec_pixel_bilinear does not check for out-of-bounds But maybe it shouldn't. Maybe it's a responsibility of the caller of the function.
 
-  **Call shape:**
+  **Call shape [`olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64929):**
 
   ```lm2
-  image\olive\olivec_pixel_bilinear(sprite := input_sprite; nx := input_nx; ny := input_ny; w := input_w; h := input_h)
+  image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1302,10 +1334,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
 - [`image\olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64968)
 
-  **Call shape:**
+  **Call shape [`olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64968):**
 
   ```lm2
-  image\olive\olivec_sprite_copy_bilinear(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; sprite := input_sprite)
+  image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h input_sprite)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1318,10 +1350,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   TODO: AA for triangle
 
-  **Call shape:**
+  **Call shape [`olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L65048):**
 
   ```lm2
-  image\olive\olivec_triangle(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; color := input_color)
+  image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_color)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1352,16 +1384,24 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
+  **Call shape [`olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L65075):**
+
+  ```lm2
+  image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_c1 input_c2 input_c3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [olive.c:429](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L429) · [triangle.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_67b1a70f34528390).
 
 - [`image\olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L65143)
 
-  **Call shape:**
+  **Call shape [`olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L65143):**
 
   ```lm2
-  image\olive\olivec_triangle3uv(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; tx1 := input_tx1; ty1 := input_ty1; tx2 := input_tx2; ty2 := input_ty2; tx3 := input_tx3; ty3 := input_ty3; z1 := input_z1; z2 := input_z2; z3 := input_z3; texture := input_texture)
+  image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1372,10 +1412,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
 - [`image\olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L65164)
 
-  **Call shape:**
+  **Call shape [`olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L65164):**
 
   ```lm2
-  image\olive\olivec_triangle3uv_bilinear(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; tx1 := input_tx1; ty1 := input_ty1; tx2 := input_tx2; ty2 := input_ty2; tx3 := input_tx3; ty3 := input_ty3; z1 := input_z1; z2 := input_z2; z3 := input_z3; texture := input_texture)
+  image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1406,6 +1446,14 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Интерактивный терминал с ANSI-последовательностями.
 
+  **Call shape [`olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L65102):**
+
+  ```lm2
+  image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_z1 input_z2 input_z3)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [olive.c:430](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L430) · [triangle3d.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle3d.c#L73)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_olive.md#method-capi_e6b34a0c406fae41).
@@ -1422,10 +1470,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
 - [`image\olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L64875)
 
-  **Call shape:**
+  **Call shape [`olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L64875):**
 
   ```lm2
-  image\olive\olivec_in_bounds(oc := input_oc; x := input_x; y := input_y)
+  image\olive\olivec_in_bounds(input_oc input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1438,10 +1486,10 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   Sets the global coordinates for this chunk, such that (0,0,0) relative coordinates will be at (x,y,z) in global coordinates.
 
-  **Call shape:**
+  **Call shape [`stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L69979):**
 
   ```lm2
-  image\stb\stbvox_get_bounds(mm := input_mm; bounds := input_bounds)
+  image\stb\stbvox_get_bounds(input_mm input_bounds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1465,7 +1513,7 @@ Examples:
         int: y
         return: c.bool
         run:
-            return: image\olivec_in_bounds(oc := oc; x := x; y := y)
+            return: image\olivec_in_bounds(oc x y)
 ```
 
 Native inputs of this example:
@@ -1495,10 +1543,10 @@ Test execution status: `NOT_RUN`.
 
 - [`image\stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L69660)
 
-  **Call shape:**
+  **Call shape [`stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L69660):**
 
   ```lm2
-  image\stb\stbrp_init_target(context := input_context; width := input_width; height := input_height; nodes := input_nodes; num_nodes := input_num_nodes)
+  image\stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1511,10 +1559,10 @@ Test execution status: `NOT_RUN`.
 
   Initialize a rectangle packer to: pack a rectangle that is 'width' by 'height' in dimensions using temporary storage provided by the array 'nodes', which is 'num_nodes' long
 
-  **Call shape:**
+  **Call shape [`stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L69631):**
 
   ```lm2
-  image\stb\stbrp_setup_allow_out_of_mem(context := input_context; allow_out_of_mem := input_allow_out_of_mem)
+  image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1527,10 +1575,10 @@ Test execution status: `NOT_RUN`.
 
   Optionally call this function after init but before doing any packing to change the handling of the out-of-temp-memory scenario, described above. If you call init again, this will be reset to the default (false).
 
-  **Call shape:**
+  **Call shape [`stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L69643):**
 
   ```lm2
-  image\stb\stbrp_setup_heuristic(context := input_context; heuristic := input_heuristic)
+  image\stb\stbrp_setup_heuristic(input_context input_heuristic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1553,10 +1601,10 @@ Test execution status: `NOT_RUN`.
 
   NOTE: we imply u3 = det - u1 - u2
 
-  **Call shape:**
+  **Call shape [`olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L65216):**
 
   ```lm2
-  image\olive\olivec_barycentric(x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; xp := input_xp; yp := input_yp; u1 := input_u1; u2 := input_u2; det := input_det)
+  image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_xp input_yp input_u1 input_u2 input_det)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1590,10 +1638,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   ===============================================================
 
-  **Call shape:**
+  **Call shape [`stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L70328):**
 
   ```lm2
-  image\stb\stbir_build_samplers(resize := input_resize)
+  image\stb\stbir_build_samplers(input_resize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1606,10 +1654,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   =============================================================== Use these functions for multithreading. 1) You call stbir_build_samplers_with_splits first on the main thread 2) Then stbir_resize_extended_split on each thread 3) stbir_free_samplers when done on the main thread --------------------------------
 
-  **Call shape:**
+  **Call shape [`stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L69171):**
 
   ```lm2
-  image\stb\stbir_build_samplers_with_splits(resize := input_resize; try_splits := input_try_splits)
+  image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1622,10 +1670,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   You MUST call this, if you call stbir_build_samplers or stbir_build_samplers_with_splits
 
-  **Call shape:**
+  **Call shape [`stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L70342):**
 
   ```lm2
-  image\stb\stbir_free_samplers(resize := input_resize)
+  image\stb\stbir_free_samplers(input_resize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1638,10 +1686,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   extended complexity api
 
-  **Call shape:**
+  **Call shape [`stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L69072):**
 
   ```lm2
-  image\stb\stbir_resize_init(resize := input_resize; input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_layout := input_pixel_layout; data_type := input_data_type)
+  image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1652,10 +1700,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L69042)
 
-  **Call shape:**
+  **Call shape [`stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L69042):**
 
   ```lm2
-  image\stb\stbir_set_buffer_ptrs(resize := input_resize; input_pixels := input_input_pixels; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_stride_in_bytes := input_output_stride_in_bytes)
+  image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1666,10 +1714,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L69085)
 
-  **Call shape:**
+  **Call shape [`stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L69085):**
 
   ```lm2
-  image\stb\stbir_set_datatypes(resize := input_resize; input_type := input_input_type; output_type := input_output_type)
+  image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1680,10 +1728,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L69099)
 
-  **Call shape:**
+  **Call shape [`stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L69099):**
 
   ```lm2
-  image\stb\stbir_set_edgemodes(resize := input_resize; horizontal_edge := input_horizontal_edge; vertical_edge := input_vertical_edge)
+  image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1696,10 +1744,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   Old version of the filter callbacks (for backwards compatibility) - please use stbir_set_filter_callbacks_new for new code.
 
-  **Call shape:**
+  **Call shape [`stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69267):**
 
   ```lm2
-  image\stb\stbir_set_filter_callbacks(resize := input_resize; horizontal_filter := input_horizontal_filter; horizontal_support := input_horizontal_support; vertical_filter := input_vertical_filter; vertical_support := input_vertical_support)
+  image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1710,10 +1758,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L69247)
 
-  **Call shape:**
+  **Call shape [`stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L69247):**
 
   ```lm2
-  image\stb\stbir_set_filter_callbacks_new(resize := input_resize; horizontal_filter := input_horizontal_filter; horizontal_support := input_horizontal_support; horizontal_radius := input_horizontal_radius; vertical_filter := input_vertical_filter; vertical_support := input_vertical_support; vertical_radius := input_vertical_radius)
+  image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1724,10 +1772,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L69113)
 
-  **Call shape:**
+  **Call shape [`stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L69113):**
 
   ```lm2
-  image\stb\stbir_set_filters(resize := input_resize; horizontal_filter := input_horizontal_filter; vertical_filter := input_vertical_filter)
+  image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1738,10 +1786,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L69145)
 
-  **Call shape:**
+  **Call shape [`stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L69145):**
 
   ```lm2
-  image\stb\stbir_set_input_subrect(resize := input_resize; s0 := input_s0; t0 := input_t0; s1 := input_s1; t1 := input_t1)
+  image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1752,10 +1800,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L69157)
 
-  **Call shape:**
+  **Call shape [`stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L69157):**
 
   ```lm2
-  image\stb\stbir_set_non_pm_alpha_speed_over_quality(resize := input_resize; non_pma_alpha_speed_over_quality := input_non_pma_alpha_speed_over_quality)
+  image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1766,10 +1814,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69205)
 
-  **Call shape:**
+  **Call shape [`stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69205):**
 
   ```lm2
-  image\stb\stbir_set_output_pixel_subrect(resize := input_resize; subx := input_subx; suby := input_suby; subw := input_subw; subh := input_subh)
+  image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1780,10 +1828,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69280)
 
-  **Call shape:**
+  **Call shape [`stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69280):**
 
   ```lm2
-  image\stb\stbir_set_pixel_callbacks(resize := input_resize; input_cb := input_input_cb; output_cb := input_output_cb)
+  image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1794,10 +1842,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L69127)
 
-  **Call shape:**
+  **Call shape [`stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L69127):**
 
   ```lm2
-  image\stb\stbir_set_pixel_layouts(resize := input_resize; input_pixel_layout := input_input_pixel_layout; output_pixel_layout := input_output_pixel_layout)
+  image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1808,10 +1856,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69214)
 
-  **Call shape:**
+  **Call shape [`stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69214):**
 
   ```lm2
-  image\stb\stbir_set_pixel_subrect(resize := input_resize; subx := input_subx; suby := input_suby; subw := input_subw; subh := input_subh)
+  image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1822,10 +1870,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L69225)
 
-  **Call shape:**
+  **Call shape [`stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L69225):**
 
   ```lm2
-  image\stb\stbir_set_user_data(resize := input_resize; user_data := input_user_data)
+  image\stb\stbir_set_user_data(input_resize input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1857,10 +1905,10 @@ Resizing produces an image with different dimensions. The filter determines how 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L67050):**
 
   ```lm2
-  image\sdl\BlitSurfaceScaled(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect; scaleMode := input_scaleMode)
+  image\sdl\BlitSurfaceScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1876,10 +1924,10 @@ Resizing produces an image with different dimensions. The filter determines how 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L66933):**
 
   ```lm2
-  image\sdl\BlitSurfaceTiledWithScale(src := input_src; srcrect := input_srcrect; scale := input_scale; scaleMode := input_scaleMode; dst := input_dst; dstrect := input_dstrect)
+  image\sdl\BlitSurfaceTiledWithScale(input_src input_srcrect input_scale input_scaleMode input_dst input_dstrect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1895,10 +1943,10 @@ Resizing produces an image with different dimensions. The filter determines how 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L67062):**
 
   ```lm2
-  image\sdl\BlitSurfaceUncheckedScaled(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect; scaleMode := input_scaleMode)
+  image\sdl\BlitSurfaceUncheckedScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1914,10 +1962,10 @@ Resizing produces an image with different dimensions. The filter determines how 
   **Result:** a copy of the surface or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L67149):**
 
   ```lm2
-  image\sdl\ScaleSurface(surface := input_surface; width := input_width; height := input_height; scaleMode := input_scaleMode)
+  image\sdl\ScaleSurface(input_surface input_width input_height input_scaleMode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1928,10 +1976,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L67979)
 
-  **Call shape:**
+  **Call shape [`stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L67979):**
 
   ```lm2
-  image\stb\stbi_hdr_to_ldr_scale(scale := input_scale)
+  image\stb\stbi_hdr_to_ldr_scale(input_scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1942,10 +1990,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L67984)
 
-  **Call shape:**
+  **Call shape [`stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L67984):**
 
   ```lm2
-  image\stb\stbi_ldr_to_hdr_scale(scale := input_scale)
+  image\stb\stbi_ldr_to_hdr_scale(input_scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1958,10 +2006,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   medium api
 
-  **Call shape:**
+  **Call shape [`stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L68584):**
 
   ```lm2
-  image\stb\stbir_resize(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_layout := input_pixel_layout; data_type := input_data_type; edge := input_edge; filter := input_filter)
+  image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1974,10 +2022,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   use after calling stbir_resize_extended (or stbir_build_samplers or stbir_build_samplers_with_splits)
 
-  **Call shape:**
+  **Call shape [`stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69002):**
 
   ```lm2
-  image\stb\stbir_resize_build_profile_info(out_info := input_out_info; resize := input_resize)
+  image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1988,10 +2036,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L70333)
 
-  **Call shape:**
+  **Call shape [`stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L70333):**
 
   ```lm2
-  image\stb\stbir_resize_extended(resize := input_resize)
+  image\stb\stbir_resize_extended(input_resize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2004,10 +2052,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   use after calling stbir_resize_extended
 
-  **Call shape:**
+  **Call shape [`stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69009):**
 
   ```lm2
-  image\stb\stbir_resize_extended_profile_info(out_info := input_out_info; resize := input_resize)
+  image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2020,10 +2068,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   This function does a split of the resizing (you call this fuction for each split, on multiple threads). A split is a piece of the output resize pixel space.
 
-  **Call shape:**
+  **Call shape [`stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L69187):**
 
   ```lm2
-  image\stb\stbir_resize_extended_split(resize := input_resize; split_start := input_split_start; split_count := input_split_count)
+  image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2034,10 +2082,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L68494)
 
-  **Call shape:**
+  **Call shape [`stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L68494):**
 
   ```lm2
-  image\stb\stbir_resize_float_linear(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+  image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2050,10 +2098,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   use after calling stbir_resize_extended_split
 
-  **Call shape:**
+  **Call shape [`stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69025):**
 
   ```lm2
-  image\stb\stbir_resize_split_profile_info(out_info := input_out_info; resize := input_resize; split_start := input_split_start; split_num := input_split_num)
+  image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2064,10 +2112,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
 - [`image\stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L68537)
 
-  **Call shape:**
+  **Call shape [`stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L68537):**
 
   ```lm2
-  image\stb\stbir_resize_uint8_linear(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+  image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2080,10 +2128,10 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   =============================================================== Simple-complexity API
 
-  **Call shape:**
+  **Call shape [`stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L68551):**
 
   ```lm2
-  image\stb\stbir_resize_uint8_srgb(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+  image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

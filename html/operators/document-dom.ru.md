@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L24447) | Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов. |
+| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L24451) | Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов. |
 
 ## Операции по назначению
 
@@ -40,16 +40,16 @@
 | `data` | Имя, пространство имён, текст или значение свойства. Get-методы записывают полученное свойство через параметр результата; set-методы принимают новое значение. |
 | `parser`, `data`, `params`, `len`, `source`, `length`, `fragment`, `pause` | Парсер и порция входного текста с длиной в байтах; params/enc задают настройки и кодировку, fragment выбирает создание фрагмента документа. |
 
-- [`document\dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33257)
+- [`document\dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33261)
 
   Создайте instance parser Hubbub для фрагмента документа.
 
   **Результат:** error code
 
-  **Форма вызова:**
+  **Форма вызова [`dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33261):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_fragment_parser_create(params := input_params; document := input_document; parser := input_parser; fragment := input_fragment)
+  document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -58,16 +58,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3c8fe2ca89d9eb33).
 
-- [`document\dom\dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33695)
+- [`document\dom\dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33699)
 
   Сообщите parser, что поток данных пуст.
 
   **Результат:** DOM_HUBBUB_OK в случае успеха, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on сбой базового parser DOMHUBBUB_UNKNOWN | <lwc_error>        on сбой libwapcaplet
 
-  **Форма вызова:**
+  **Форма вызова [`dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33699):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_completed(parser := input_parser)
+  document\dom\libdom\dom_hubbub_parser_completed(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -76,16 +76,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ab9d6a0f807683ea).
 
-- [`document\dom\dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33273)
+- [`document\dom\dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33277)
 
   Создайте instance parser Hubbub
 
   **Результат:** error code
 
-  **Форма вызова:**
+  **Форма вызова [`dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33277):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_create(params := input_params; parser := input_parser; document := input_document)
+  document\dom\libdom\dom_hubbub_parser_create(input_params input_parser input_document)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -94,14 +94,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_22dd82d4acca2ccb).
 
-- [`document\dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33704)
+- [`document\dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33708)
 
   Уничтожить instance parser Hubbub
 
-  **Форма вызова:**
+  **Форма вызова [`dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33708):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_destroy(parser := input_parser)
+  document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -110,16 +110,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0df3eae5fc69d9d3).
 
-- [`document\dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33287)
+- [`document\dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33291)
 
   Получить кодировку документа
 
   **Результат:** имя кодировки
 
-  **Форма вызова:**
+  **Форма вызова [`dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33291):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_get_encoding(parser := input_parser; source := input_source)
+  document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,14 +128,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bf9fbe7b242b8392).
 
-- [`document\dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33239)
+- [`document\dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33243)
 
   вставить данные в stream анализа, но не анализировать его
 
-  **Форма вызова:**
+  **Форма вызова [`dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33243):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_insert_chunk(parser := input_parser; data := input_data; length := input_length)
+  document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -144,16 +144,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c371a6fadd00e001).
 
-- [`document\dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33225)
+- [`document\dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33229)
 
   Разобрать фрагмент данных
 
   **Результат:** DOM_HUBBUB_OK при успехе, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error>  при сбое
 
-  **Форма вызова:**
+  **Форма вызова [`dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33229):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_parse_chunk(parser := input_parser; data := input_data; len := input_len)
+  document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -162,16 +162,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b50c667beada9fea).
 
-- [`document\dom\dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33209)
+- [`document\dom\dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33213)
 
   Установите состояние паузы анализа.
 
   **Результат:** DOM_HUBBUB_OK при успехе, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error>  при сбое
 
-  **Форма вызова:**
+  **Форма вызова [`dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33213):**
 
   ```lm2
-  document\dom\libdom\dom_hubbub_parser_pause(parser := input_parser; pause := input_pause)
+  document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -180,7 +180,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_20f78fe091e31cbc).
 
-- [`document\dom\dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33789)
+- [`document\dom\dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33793)
 
   Сообщите parser, что поток данных пуст.
 
@@ -188,10 +188,10 @@
 
   Это заставит все оставшиеся данные пройти через parser.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33793):**
 
   ```lm2
-  document\dom\libdom\dom_xml_parser_completed(parser := input_parser)
+  document\dom\libdom\dom_xml_parser_completed(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -200,7 +200,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_76fc9df448c63c6b).
 
-- [`document\dom\dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L24644)
+- [`document\dom\dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L24648)
 
   Создайте instance parser XML.
 
@@ -208,10 +208,10 @@
 
   int_enc игнорируется, поскольку он сделан из пчел.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L24648):**
 
   ```lm2
-  document\dom\libdom\dom_xml_parser_create(enc := input_enc; int_enc := input_int_enc; msg := input_msg; mctx := input_mctx; document := input_document)
+  document\dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg input_mctx input_document)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -220,14 +220,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0540ac296697a9b0).
 
-- [`document\dom\dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33798)
+- [`document\dom\dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33802)
 
   Уничтожить instance parser XML.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33802):**
 
   ```lm2
-  document\dom\libdom\dom_xml_parser_destroy(parser := input_parser)
+  document\dom\libdom\dom_xml_parser_destroy(input_parser)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -236,16 +236,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0b769c88be061e49).
 
-- [`document\dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33464)
+- [`document\dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33468)
 
   Разобрать фрагмент данных
 
   **Результат:** DOM_XML_OK об успехе, DOM_XML_EXTERNAL_ERR | ошибка экспата при сбое
 
-  **Форма вызова:**
+  **Форма вызова [`dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33468):**
 
   ```lm2
-  document\dom\libdom\dom_xml_parser_parse_chunk(parser := input_parser; data := input_data; len := input_len)
+  document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -264,16 +264,16 @@
 | `a`, `attr` | Документ, узел или специализированный элемент DOM, чьё содержимое/свойство обрабатывается. Объект определяет доступный набор операций. |
 | `value`, `result` | Имя, пространство имён, текст или значение свойства. Get-методы записывают полученное свойство через параметр результата; set-методы принимают новое значение. |
 
-- [`document\dom\dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26451)
+- [`document\dom\dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26455)
 
   Получите значение bool этого атрибута.
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является атрибутом bool.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26455):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_bool(a := input_a; value := input_value)
+  document\dom\libdom\dom_attr_get_bool(input_a input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -282,16 +282,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_26eda91c0dfe246a).
 
-- [`document\dom\dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26465)
+- [`document\dom\dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26469)
 
   Получить integer значение этого атрибута
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является integer атрибутом.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26469):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_integer(a := input_a; value := input_value)
+  document\dom\libdom\dom_attr_get_integer(input_a input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -300,12 +300,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3d8a68f74dfa1983).
 
-- [`document\dom\dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L24820)
+- [`document\dom\dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L24824)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L24824):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_name(attr := input_attr; result := input_result)
+  document\dom\libdom\dom_attr_get_name(input_attr input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -314,12 +314,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e566f430eee3ffd6).
 
-- [`document\dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L24778)
+- [`document\dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L24782)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L24782):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_schema_type_info(attr := input_attr; result := input_result)
+  document\dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -328,16 +328,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_95c13a912ab02a0f).
 
-- [`document\dom\dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26407)
+- [`document\dom\dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26411)
 
   Получить короткое значение этого атрибута
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является коротким атрибутом.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26411):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_short(a := input_a; value := input_value)
+  document\dom\libdom\dom_attr_get_short(input_a input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -346,12 +346,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3c5182171d499ee1).
 
-- [`document\dom\dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L24790)
+- [`document\dom\dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L24794)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L24794):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_specified(attr := input_attr; result := input_result)
+  document\dom\libdom\dom_attr_get_specified(input_attr input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -360,16 +360,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6862d2f09e1f662a).
 
-- [`document\dom\dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L33487)
+- [`document\dom\dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L33491)
 
   Ниже приведены API-интерфейсы нашей реализации.
 
   **Результат:** type
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L33491):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_type(a := input_a)
+  document\dom\libdom\dom_attr_get_type(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -378,12 +378,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_122ba09db486eb7e).
 
-- [`document\dom\dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L24826)
+- [`document\dom\dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L24830)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L24830):**
 
   ```lm2
-  document\dom\libdom\dom_attr_get_value(attr := input_attr; result := input_result)
+  document\dom\libdom\dom_attr_get_value(input_attr input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -392,12 +392,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_db536aeacf2af203).
 
-- [`document\dom\dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L24796)
+- [`document\dom\dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L24800)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L24800):**
 
   ```lm2
-  document\dom\libdom\dom_attr_is_id(attr := input_attr; result := input_result)
+  document\dom\libdom\dom_attr_is_id(input_attr input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -406,14 +406,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_091c9d78e3d5f3a2).
 
-- [`document\dom\dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L33496)
+- [`document\dom\dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L33500)
 
   Сделать узел атрибута доступным только для чтения
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L33500):**
 
   ```lm2
-  document\dom\libdom\dom_attr_mark_readonly(a := input_a)
+  document\dom\libdom\dom_attr_mark_readonly(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,16 +422,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1845c03f8e4e9029).
 
-- [`document\dom\dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26393)
+- [`document\dom\dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26397)
 
   Установите значение bool этого атрибута.
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является атрибутом bool, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26397):**
 
   ```lm2
-  document\dom\libdom\dom_attr_set_bool(a := input_a; value := input_value)
+  document\dom\libdom\dom_attr_set_bool(input_a input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -440,16 +440,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9769bedb3c881030).
 
-- [`document\dom\dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26437)
+- [`document\dom\dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26441)
 
   Установите integer значение этого атрибута
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является integer атрибутом, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26441):**
 
   ```lm2
-  document\dom\libdom\dom_attr_set_integer(a := input_a; value := input_value)
+  document\dom\libdom\dom_attr_set_integer(input_a input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -458,16 +458,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_492120e30e7467f5).
 
-- [`document\dom\dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26422)
+- [`document\dom\dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26426)
 
   Установите короткое значение этого атрибута
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является коротким атрибутом, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26426):**
 
   ```lm2
-  document\dom\libdom\dom_attr_set_short(a := input_a; value := input_value)
+  document\dom\libdom\dom_attr_set_short(input_a input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -476,12 +476,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_06a654ef9aee50c1).
 
-- [`document\dom\dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L24808)
+- [`document\dom\dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L24812)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L24812):**
 
   ```lm2
-  document\dom\libdom\dom_attr_set_value(attr := input_attr; value := input_value)
+  document\dom\libdom\dom_attr_set_value(input_attr input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -490,13 +490,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c632eba367b2900d).
 
-- [`document\dom\dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L33475)
+- [`document\dom\dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L33479)
 
   Дополнительная function очистки namespace, вызываемая клиентом
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L33479):**
 
   ```lm2
   document\dom\libdom\dom_namespace_finalise()
@@ -520,16 +520,16 @@
 | `str`, `s1`, `s2`, `source`, `len`, `ptr`, `chr`, `i1` | DOM-строки и диапазоны сравнения/копирования. Операции utf8 и substring используют единицы, заданные конкретным строковым методом; ascii_only ограничивает преобразование регистра ASCII. |
 | `list`, `col`, `index`, `name`, `length` | Коллекция, индекс/имя элемента и место для её длины. Classes с n_classes представляет массив имён классов элемента. |
 
-- [`document\dom\dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L27817)
+- [`document\dom\dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L27821)
 
   Получите длину этого dom_html_collection
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L27821):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_get_length(col := input_col; len := input_len)
+  document\dom\libdom\dom_html_collection_get_length(input_col input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -538,16 +538,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e5ac8d8709e7ed8b).
 
-- [`document\dom\dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L27787)
+- [`document\dom\dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L27791)
 
   Получить узел с определенным index
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L27791):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_item(col := input_col; index := input_index; node := input_node)
+  document\dom\libdom\dom_html_collection_item(input_col input_index input_node)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -556,16 +556,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8b80a3f693bf0f14).
 
-- [`document\dom\dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L27803)
+- [`document\dom\dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L27807)
 
   Получить узел в коллекции по имени
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L27807):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_named_item(col := input_col; name := input_name; node := input_node)
+  document\dom\libdom\dom_html_collection_named_item(input_col input_name input_node)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -574,14 +574,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5771697c4bcef093).
 
-- [`document\dom\dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33541)
+- [`document\dom\dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33545)
 
   Запросить ссылку на эту коллекцию
 
-  **Форма вызова:**
+  **Форма вызова [`dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33545):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_ref(col := input_col)
+  document\dom\libdom\dom_html_collection_ref(input_col)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -590,14 +590,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a7deca7081003c9e).
 
-- [`document\dom\dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33547)
+- [`document\dom\dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33551)
 
   Выпустите ссылку на эту коллекцию
 
-  **Форма вызова:**
+  **Форма вызова [`dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33551):**
 
   ```lm2
-  document\dom\libdom\dom_html_collection_unref(col := input_col)
+  document\dom\libdom\dom_html_collection_unref(input_col)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -606,16 +606,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_be6f5ab1bcc698e1).
 
-- [`document\dom\dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33390)
+- [`document\dom\dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33394)
 
   Получите символ UCS-4  по index позиции, index должен быть в [0, длина), а длину можно получить, вызвав dom_string_length.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33394):**
 
   ```lm2
-  document\dom\libdom\dom_string_at(str := input_str; index := input_index; ch := input_ch)
+  document\dom\libdom\dom_string_at(input_str input_index input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -624,14 +624,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d1441c5225c1e03f).
 
-- [`document\dom\dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L24488)
+- [`document\dom\dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L24492)
 
   Получите длину этого dom_string в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L24492):**
 
   ```lm2
-  document\dom\libdom\dom_string_byte_length(str := input_str)
+  document\dom\libdom\dom_string_byte_length(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -640,16 +640,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_faf6f2a2f9a6c60e).
 
-- [`document\dom\dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L24459)
+- [`document\dom\dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L24463)
 
   Без учета регистра сравнить две string DOM
 
   **Результат:** true, если string совпадают, в противном случае — false
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L24463):**
 
   ```lm2
-  document\dom\libdom\dom_string_caseless_isequal(s1 := input_s1; s2 := input_s2)
+  document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -658,7 +658,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f84968ec22e590a1).
 
-- [`document\dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24691)
+- [`document\dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24695)
 
   Сравнение string DOM и lwc_string без учета регистра
 
@@ -666,10 +666,10 @@
 
   Возвращает false, если любой из них равен NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24695):**
 
   ```lm2
-  document\dom\libdom\dom_string_caseless_lwc_isequal(s1 := input_s1; s2 := input_s2)
+  document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -678,7 +678,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d6c081f872517652).
 
-- [`document\dom\dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33448)
+- [`document\dom\dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33452)
 
   Объединить две string dom
 
@@ -686,10 +686,10 @@
 
   На возвращенную string будет сделана ссылка. Клиент должен разыменовать его, как только закончит с ним.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33452):**
 
   ```lm2
-  document\dom\libdom\dom_string_concat(s1 := input_s1; s2 := input_s2; result := input_result)
+  document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -698,7 +698,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_af30744b5e0f119f).
 
-- [`document\dom\dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L24743)
+- [`document\dom\dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L24747)
 
   Создайте string DOM из string символов.
 
@@ -708,10 +708,10 @@
 
   Переданная string символов будет скопирована для использования возвращенной string DOM.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L24747):**
 
   ```lm2
-  document\dom\libdom\dom_string_create(ptr := input_ptr; len := input_len; str := input_str)
+  document\dom\libdom\dom_string_create(input_ptr input_len input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -720,7 +720,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cc2e0c17fd035f7c).
 
-- [`document\dom\dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L24754)
+- [`document\dom\dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L24758)
 
   Создайте внутреннюю string DOM из string символов.
 
@@ -730,10 +730,10 @@
 
   Переданная string символов будет скопирована для использования возвращенной string DOM.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L24758):**
 
   ```lm2
-  document\dom\libdom\dom_string_create_interned(ptr := input_ptr; len := input_len; str := input_str)
+  document\dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,16 +742,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cdab38d0e4071443).
 
-- [`document\dom\dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L24478)
+- [`document\dom\dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L24482)
 
   Получите необработанные данные символов dom_string.
 
   **Результат:** pointer string C
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L24482):**
 
   ```lm2
-  document\dom\libdom\dom_string_data(str := input_str)
+  document\dom\libdom\dom_string_data(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -760,14 +760,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e3d8eec69efbb889).
 
-- [`document\dom\dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L33770)
+- [`document\dom\dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L33774)
 
   Уничтожить string DOM.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L33774):**
 
   ```lm2
-  document\dom\libdom\dom_string_destroy(str := input_str)
+  document\dom\libdom\dom_string_destroy(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,16 +776,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bc4cc39fb54a9833).
 
-- [`document\dom\dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L33754)
+- [`document\dom\dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L33758)
 
   Вычислить хеш-значение из string dom
 
   **Результат:** Хэш-значение, связанное со string
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L33758):**
 
   ```lm2
-  document\dom\libdom\dom_string_hash(str := input_str)
+  document\dom\libdom\dom_string_hash(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -794,16 +794,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d7c906152f506317).
 
-- [`document\dom\dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33346)
+- [`document\dom\dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33350)
 
   Получить index первого вхождения символа в string dom
 
   **Результат:** index найденного символа или -1, если он не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33350):**
 
   ```lm2
-  document\dom\libdom\dom_string_index(str := input_str; chr := input_chr)
+  document\dom\libdom\dom_string_index(input_str input_chr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -812,7 +812,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_07ca2307c14f2321).
 
-- [`document\dom\dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33431)
+- [`document\dom\dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33435)
 
   Вставьте данные в string dom в заданном месте.
 
@@ -820,10 +820,10 @@
 
   У возвращаемой string будет увеличено количество ссылок. Клиент должен разыменовать его, как только закончит с ним.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33435):**
 
   ```lm2
-  document\dom\libdom\dom_string_insert(target := input_target; source := input_source; offset := input_offset; result := input_result)
+  document\dom\libdom\dom_string_insert(input_target input_source input_offset input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -832,16 +832,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_113604229fad01e0).
 
-- [`document\dom\dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33332)
+- [`document\dom\dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33336)
 
   Получить внутреннее представление string dom
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33336):**
 
   ```lm2
-  document\dom\libdom\dom_string_intern(str := input_str; lwcstr := input_lwcstr)
+  document\dom\libdom\dom_string_intern(input_str input_lwcstr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -850,16 +850,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_95246c1e7b569256).
 
-- [`document\dom\dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L24467)
+- [`document\dom\dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L24471)
 
   Чувствительно к регистру сравнить две string DOM
 
   **Результат:** true, если string совпадают, в противном случае — false
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L24471):**
 
   ```lm2
-  document\dom\libdom\dom_string_isequal(s1 := input_s1; s2 := input_s2)
+  document\dom\libdom\dom_string_isequal(input_s1 input_s2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -868,16 +868,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_456e4765f59dd6fd).
 
-- [`document\dom\dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L33761)
+- [`document\dom\dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L33765)
 
   Получить длину в символах string dom
 
   **Результат:** Длина string, в символах
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L33765):**
 
   ```lm2
-  document\dom\libdom\dom_string_length(str := input_str)
+  document\dom\libdom\dom_string_length(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -886,7 +886,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5d0f532024de640c).
 
-- [`document\dom\dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24699)
+- [`document\dom\dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24703)
 
   Чувствительно к регистру сравнивайте string DOM и lwc_string.
 
@@ -894,10 +894,10 @@
 
   Возвращает false, если любой из них равен NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24703):**
 
   ```lm2
-  document\dom\libdom\dom_string_lwc_isequal(s1 := input_s1; s2 := input_s2)
+  document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -906,14 +906,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f696c731d25c8f1e).
 
-- [`document\dom\dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L33743)
+- [`document\dom\dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L33747)
 
   Заявить ссылку на string DOM
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L33747):**
 
   ```lm2
-  document\dom\libdom\dom_string_ref(str := input_str)
+  document\dom\libdom\dom_string_ref(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -922,7 +922,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_00e39f5757f8ffa0).
 
-- [`document\dom\dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33411)
+- [`document\dom\dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33415)
 
   Заменить часть string dom
 
@@ -930,10 +930,10 @@
 
   У возвращаемой string будет увеличено количество ссылок. Клиент должен разыменовать его, как только закончит с ним.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33415):**
 
   ```lm2
-  document\dom\libdom\dom_string_replace(target := input_target; source := input_source; i1 := input_i1; i2 := input_i2; result := input_result)
+  document\dom\libdom\dom_string_replace(input_target input_source input_i1 input_i2 input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -942,16 +942,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e879e4f0e423a822).
 
-- [`document\dom\dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33354)
+- [`document\dom\dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33358)
 
   Получить index последнего вхождения символа в string dom
 
   **Результат:** index найденного символа или -1, если он не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33358):**
 
   ```lm2
-  document\dom\libdom\dom_string_rindex(str := input_str; chr := input_chr)
+  document\dom\libdom\dom_string_rindex(input_str input_chr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -960,7 +960,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2777e29a91c328b2).
 
-- [`document\dom\dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33373)
+- [`document\dom\dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33377)
 
   Извлечь подстроку из string dom
 
@@ -968,10 +968,10 @@
 
   У возвращаемой string будет увеличено количество ссылок. Клиент должен разыменовать его, как только закончит с ним.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33377):**
 
   ```lm2
-  document\dom\libdom\dom_string_substr(str := input_str; i1 := input_i1; i2 := input_i2; result := input_result)
+  document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -980,16 +980,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_02a86612b8add1fc).
 
-- [`document\dom\dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33303)
+- [`document\dom\dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33307)
 
   Создать строчную версию данной string
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33307):**
 
   ```lm2
-  document\dom\libdom\dom_string_tolower(source := input_source; ascii_only := input_ascii_only; lower := input_lower)
+  document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -998,16 +998,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0f06760317d0337b).
 
-- [`document\dom\dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33318)
+- [`document\dom\dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33322)
 
   Создать версию заданной string в верхнем регистре
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33322):**
 
   ```lm2
-  document\dom\libdom\dom_string_toupper(source := input_source; ascii_only := input_ascii_only; upper := input_upper)
+  document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1016,14 +1016,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_48bd23621b97dfda).
 
-- [`document\dom\dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L33776)
+- [`document\dom\dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L33780)
 
   Освободите ссылку на string DOM.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L33780):**
 
   ```lm2
-  document\dom\libdom\dom_string_unref(str := input_str)
+  document\dom\libdom\dom_string_unref(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1032,12 +1032,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_fa4f38dd0dab1857).
 
-- [`document\dom\dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L26323)
+- [`document\dom\dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L26327)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L26327):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_add(list := input_list; value := input_value)
+  document\dom\libdom\dom_tokenlist_add(input_list input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1046,12 +1046,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f3345fb6d84dfe3b).
 
-- [`document\dom\dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L26311)
+- [`document\dom\dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L26315)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L26315):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_contains(list := input_list; value := input_value; contains := input_contains)
+  document\dom\libdom\dom_tokenlist_contains(input_list input_value input_contains)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1060,12 +1060,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3e428d7161f9f2d4).
 
-- [`document\dom\dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L25367)
+- [`document\dom\dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L25371)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L25371):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_create(ele := input_ele; attr := input_attr; list := input_list)
+  document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1074,12 +1074,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9686a29f5088d874).
 
-- [`document\dom\dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L26347)
+- [`document\dom\dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L26351)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L26351):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_get_length(list := input_list; length := input_length)
+  document\dom\libdom\dom_tokenlist_get_length(input_list input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1088,12 +1088,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_83bfb8584b05765b).
 
-- [`document\dom\dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L26297)
+- [`document\dom\dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L26301)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L26301):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_get_value(list := input_list; value := input_value)
+  document\dom\libdom\dom_tokenlist_get_value(input_list input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1102,12 +1102,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b730f70316d7ff2d).
 
-- [`document\dom\dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L24564)
+- [`document\dom\dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L24568)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L24568):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_ref(list := input_list)
+  document\dom\libdom\dom_tokenlist_ref(input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1116,12 +1116,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_530eef5206da1e52).
 
-- [`document\dom\dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L26329)
+- [`document\dom\dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L26333)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L26333):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_remove(list := input_list; value := input_value)
+  document\dom\libdom\dom_tokenlist_remove(input_list input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1130,12 +1130,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ac9ab0a116bb9364).
 
-- [`document\dom\dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L26335)
+- [`document\dom\dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L26339)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L26339):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_set_value(list := input_list; value := input_value)
+  document\dom\libdom\dom_tokenlist_set_value(input_list input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1144,12 +1144,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d5388a42dd20bc23).
 
-- [`document\dom\dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L24569)
+- [`document\dom\dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L24573)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L24573):**
 
   ```lm2
-  document\dom\libdom\dom_tokenlist_unref(list := input_list)
+  document\dom\libdom\dom_tokenlist_unref(input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1171,7 +1171,7 @@ Examples:
         c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607: str
         return: size_t
         run:
-            return: document\dom\dom_string_byte_length(str := str)
+            return: document\dom\dom_string_byte_length(str)
 ```
 
 Нативные входы этого примера:
@@ -1201,16 +1201,16 @@ Listener хранит обработчик события. Его регистр
 | `namespace` | Имя, пространство имён, текст или значение свойства. Get-методы записывают полученное свойство через параметр результата; set-методы принимают новое значение. |
 | `listener`, `et`, `type`, `capture`, `event`, `namespace`, `evt`, `handler` | Event target, listener и тип события. Capture выбирает фазу; handler получает событие и pw, success принимает результат dispatch. |
 
-- [`document\dom\dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L24585)
+- [`document\dom\dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L24589)
 
   Создать EventListener.
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_NO_MEM_ERR в случае исчерпания memory.
 
-  **Форма вызова:**
+  **Форма вызова [`dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L24589):**
 
   ```lm2
-  document\dom\libdom\dom_event_listener_create(handler := input_handler; pw := input_pw; listener := input_listener)
+  document\dom\libdom\dom_event_listener_create(input_handler input_pw input_listener)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1219,14 +1219,14 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_536dc7fd13111ce2).
 
-- [`document\dom\dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L33506)
+- [`document\dom\dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L33510)
 
   Заявить новую ссылку на object прослушивателя
 
-  **Форма вызова:**
+  **Форма вызова [`dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L33510):**
 
   ```lm2
-  document\dom\libdom\dom_event_listener_ref(listener := input_listener)
+  document\dom\libdom\dom_event_listener_ref(input_listener)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1235,14 +1235,14 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c9fc7253b6267b89).
 
-- [`document\dom\dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L33512)
+- [`document\dom\dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L33516)
 
   Освободите ссылку на object прослушивателя
 
-  **Форма вызова:**
+  **Форма вызова [`dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L33516):**
 
   ```lm2
-  document\dom\libdom\dom_event_listener_unref(listener := input_listener)
+  document\dom\libdom\dom_event_listener_unref(input_listener)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1251,12 +1251,12 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_37f3be83ffb6c985).
 
-- [`document\dom\dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26566)
+- [`document\dom\dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26570)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26570):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_add_event_listener(et := input_et; type := input_type; listener := input_listener; capture := input_capture)
+  document\dom\libdom\dom_event_target_add_event_listener(input_et input_type input_listener input_capture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1265,12 +1265,12 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cd975816a48092a8).
 
-- [`document\dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26592)
+- [`document\dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26596)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26596):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_add_event_listener_ns(et := input_et; namespace := input_namespace; type := input_type; listener := input_listener; capture := input_capture)
+  document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1279,12 +1279,12 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e055b1cdb3d84e96).
 
-- [`document\dom\dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26550)
+- [`document\dom\dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26554)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26554):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_dispatch_event(et := input_et; evt := input_evt; success := input_success)
+  document\dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_success)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1293,12 +1293,12 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_96ff3a9d04ae7e04).
 
-- [`document\dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26574)
+- [`document\dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26578)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26578):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_remove_event_listener(et := input_et; type := input_type; listener := input_listener; capture := input_capture)
+  document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type input_listener input_capture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1307,12 +1307,12 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_292c257040ea58cb).
 
-- [`document\dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26601)
+- [`document\dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26605)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26605):**
 
   ```lm2
-  document\dom\libdom\dom_event_target_remove_event_listener_ns(et := input_et; namespace := input_namespace; type := input_type; listener := input_listener; capture := input_capture)
+  document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1321,12 +1321,12 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_34c6d13115e62a69).
 
-- [`document\dom\dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31306)
+- [`document\dom\dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31310)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31310):**
 
   ```lm2
-  document\dom\libdom\dom_html_script_element_get_event(element := input_element; event := input_event)
+  document\dom\libdom\dom_html_script_element_get_event(input_element input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1335,12 +1335,12 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_50e8ebaebb4186e0).
 
-- [`document\dom\dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31215)
+- [`document\dom\dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31219)
 
-  **Форма вызова:**
+  **Форма вызова [`dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31219):**
 
   ```lm2
-  document\dom\libdom\dom_html_script_element_set_event(ele := input_ele; event := input_event)
+  document\dom\libdom\dom_html_script_element_set_event(input_ele input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

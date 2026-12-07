@@ -12,6 +12,74 @@
 [разбор состояния C-типов ядра](../../spec/C_ABI_TYPES_2026-11-29.md).
 Обычный C typedef не становится новым фундаментальным типом LMX.
 
+[English type reference](README.en.md).
+
+<a id="type-registry"></a>
+## Типы, преобразования и код реализации
+
+Реестр использует обычную систему типов Lingvamyxa (LMX): полный TYPE имеет
+канонический TypeRef, а описание, конвертер и числовой контекст доступны как
+обычные данные и методы. Имя библиотеки выбирает реализацию общего договора.
+Одинаковый размер двух native-типов не разрешает подменить один другим.
+[Тип и допуск](../../spec/TYPE_REFERENCES.md) ·
+[Контекст преобразований](../../spec/LMX_semantics.ru.md#conversion-context) ·
+[C-граница L2](../../spec/L2_spec_ru.md#c-argument-types).
+
+| LMX-тип или форма | Что передаёт | Код реализации и преобразование |
+| --- | --- | --- |
+| `char`, `int`, `unsigned`, `size_t`, `float`, `double` | Значение соответствующего машинного типа C99 выбранной цели. | Таблица `SCALARS` и `type_requirement` в [native_bindings.py](../tools/native_bindings.py); C-компилятор выбранной цели. Для `unsigned int` генерируется `unsigned`. |
+| `c.T`, `@c.T` и сгенерированный `c.lmx_…` | Внешний typedef, запись, enum, указатель или составной declarator с исходными qualifiers. | Заголовок конкретной библиотеки; `type_requirement`, `alias_declaration` и `emit_header` в [native_bindings.py](../tools/native_bindings.py) сохраняют точное объявление в generated native header. |
+| Типизированный native callback | Указатель на функцию с точными аргументами, результатом и calling convention. | Callback typedef либо declaration macro в исходном header; native alias выпускается тем же [генератором](../tools/native_bindings.py). Связь с LMX callable описана в [signature_adapters.lm2](../bridge/signature_adapters.lm2). |
+| `[]lmx` для C `...` | Один обычный аргумент-массив lmx-ссылок на типизированные Structures с дополнительными значениями. | Native-специализация читает элементы и формирует C actuals; обычный вывод C-вызова — `Emitter.door` в [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py). [Массив аргументов](#c-varargs). |
+| `c.va_list` | Состояние обхода native variadic-аргументов внутри действующей native activation. | `<stdarg.h>` выбранного C ABI, `va_start`/`va_copy`/`va_end`. Для удержания на высокой границе служит обычная модель `BridgeAbi\VaList` из [abi_types.lmx](abi_types.lmx), с явным владельцем и активацией. |
+| `bigint` | Целое произвольной поддерживаемой точности. | `base:libtommath`, target `LMX::tommath`; `lmx_ref_bigint_parse/add/text` в [numeric_provider.c](../new_primitives/numeric_provider.c), native `mp_int` из [LibTomMath](https://github.com/michael0xf/LMX/tree/main/third_party/lmx_c99_compact/vendor/libtommath). |
+| `decimal` | Десятичное значение с явной точностью, округлением, exponent profile и quantum. | `base:mpdecimal`, target `LMX::mpdec`; `lmx_ref_decimal_parse/add/text` в [numeric_provider.c](../new_primitives/numeric_provider.c), native `mpd_t` и [MPDecimal](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c). |
+| `real` | Двоичное число с выбранной точностью, округлением и пределами экспоненты. | `numeric_extra:libbf`, target `LMX::real`; `lmx_ref_real_parse/add/sqrt/text` в [real_provider.c](../new_primitives/real_provider.c), native `bf_t` и [LibBF](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/libbf/libbf.c). |
+
+В [типовых планах C ABI](abi_registry.lmx) машинный профиль также использует
+имена `schar`, `uchar`, `ushort`, `ulong`, `llong`, `ullong` и `flong`;
+например, `llong` описывает `long long`, а `flong` — `long double`.
+Их сопоставления заданы в `BASE_TYPES` [c_abi_types.py](c_abi_types.py).
+Таблица конкретного адаптера берёт тип из его DATA: native-генератор может
+сохранить тот же C-контракт через `c.T` или точный generated alias, а не
+использовать имя из плана преобразования.
+
+Числовые привязки и их контексты записаны в
+[new_primitives/profiles.lmx](../new_primitives/profiles.lmx). `decimal` имеет
+явные альтернативные преобразования MPDecimal ↔ decNumber; LibBF `bfdec_t`
+требует своего согласованного профиля. `real` не сужается через `double`:
+сужение выполняет отдельный `lmx_ref_real_to_binary64`. Reference-код provider
+задаёт конкретную библиотеку и операции; его подключение к текущему TypeRef ABI
+и выбранной сборке проверяется отдельно, как описано в
+[руководстве интеграции](../new_primitives/README.ru.md).
+
+Аннотация длины или направления не становится типом. Например,
+`SDL_OUT_Z_CAP(maxlen) char *` сохраняет `char *`, а `maxlen` и разрешение
+записи входят в договор аргумента. Макрос `LIBSSH2_ALLOC_FUNC((*callback))`
+разворачивается по [libssh2.h](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h)
+в конкретный указатель на функцию. Исходные annotations, qualifiers, порядок
+аргументов и header остаются доступными в native-фактах.
+
+<a id="c-varargs"></a>
+## Один массив аргументов для C `...`
+
+В DATA адаптера записывается `[]lmx: varargs` — один обычный аргумент-массив
+lmx-ссылок на типизированные Structures. Эта форма уже определена в
+[таблице типов](../../spec/TYPE_DECLARATION_FORMS.md#2-composed-types-retain-their-order); отдельного
+variadic-типа нет. Native-специализация читает элементы по порядку и
+формирует конечный список C actuals с default argument promotions.
+Подготовленный вызов выводит обычный `Emitter.door` в
+[compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py).
+Массив остаётся одним LMX actual, без изменения [границ групп](../../spec/LMX_semantics.en.md#whole-arguments).
+[Классификатор](c_abi_types.py) сохраняет `REQUIRES_VARARGS_SPECIALIZATION`
+до появления исполняемой специализации; динамическая распаковка массива
+не объявляется готовой одним описанием типа.
+
+`c.va_list` — отдельное native-состояние `<stdarg.h>` с действующей активацией
+и lifecycle `va_start`/`va_copy`/`va_end`. Приведение массива его не создаёт.
+Модель `BridgeAbi\VaList` в [abi_types.lmx](abi_types.lmx) удерживает явные
+`state` и `activation` по этому native-договору.
+
 ## Объявление требования и выделенное хранилище
 
 Объявление Array сразу создаёт его дескриптор в `value`, в том числе без
@@ -36,7 +104,7 @@ TYPE, parent, length и адрес storage. Когда конструктор з
 присваивает содержимое. Fixed Array сразу имеет полную длину, capacity нет,
 resize запрещён. `copy(@Model)` сохраняет адреса записей полей и потому не
 создаёт независимый изменяемый экземпляр. Для такого экземпляра используют
-`merge(@Model; ())` с общей картой глубокого копирования графа. Передачу уже
+`merge(@Model, ())` с общей картой глубокого копирования графа. Передачу уже
 существующего Resource/Callback делают указателем по его договору владения;
 никакой из этих конструкторов не клонирует внешний native-ресурс автоматически.
 Допуск native-выхода отдельно проверяет
@@ -90,7 +158,7 @@ LMX Array уже несёт фактический TYPE и длину; storage S
 | `CallRequest` | `arguments:[]@`, явный context | Служебная DATA-модель конкретной обёртки. Она не разрешает универсальный вызов C по строковому имени и не заменяет типизированную сигнатуру. |
 
 Имена `i64`, `size_t`, `double` и `unsigned` опираются на существующий
-[primitive profile](../../../selfbuild/src/l2src/primitive.lm2), строки 19–50.
+[primitive profile](https://github.com/michael0xf/LMX/blob/main/selfbuild/src/l2src/primitive.lm2), строки 19–50.
 Здесь не вводится отсутствующее имя `longlong`.
 
 ## Где нужен конвертер, а где достаточно заимствования
@@ -109,14 +177,14 @@ Array, когда совпадают тип, выравнивание, layout и
 - cglm/linmath float matrices и обычный double Tensor требуют численного
   преобразования и согласования порядка элементов; `float*` не получается
   приведением `double*`.
-- [Mint mt_tensor](../../../third_party/lmx_c99_compact/vendor/mint/mint.h),
+- [Mint mt_tensor](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/mint/mint.h),
   строки 461–466, содержит массив фиксированного предельного ранга и `mt_float*`;
-  [Utensil ut_tensor](../../../third_party/lmx_c99_compact/vendor/utensil/utensil.h),
+  [Utensil ut_tensor](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/utensil/utensil.h),
   строки 14–30, дополнительно имеет strides, owner, refcount и состояние CPU/GPU.
   Один `BridgeData\Tensor` подходит обеим библиотекам, но их native structs
   не взаимозаменяемы. GPU-состояние не объявляется CPU-совместимым лишь из-за
   наличия поля `data`.
-- [Embeddings table](../../../third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h)
+- [Embeddings table](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h)
   использует row-major float32 и отдельные token IDs; размер, повторение IDs,
   nonfinite и запрет overlap берутся из его действующего договора, строки 13–50.
 - NNoM q7/q15 требует отдельного `Quantization`: scale/zeroPoint, rounding и

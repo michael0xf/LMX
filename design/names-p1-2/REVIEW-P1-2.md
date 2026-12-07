@@ -180,7 +180,7 @@ Rows to add. Each one separates the mechanism from a wrong one. Measure today's 
   `by([2]int: a)` returns 2 and `by([3]int: a)` returns 3; `by(Sizes\sizes)` is 3, a value of length 2 gives 2,
   a value of length 4 is refused. This is the real use of the relation by the choice of a declaration.
 - **D. Not retagged.** `same_type([]int: a; []int: b)` returns `typeof(a) = typeof(b)`.
-  `same_type(Fixed\a; Sizes\sizes)` is 0 and `same_type(Fixed\a; Fixed\a)` is 1. An implementation that retags
+  `same_type(Fixed\a Sizes\sizes)` is 0 and `same_type(Fixed\a Fixed\a)` is 1. An implementation that retags
   to the formal's `[]int`, or reads the formal's declared type, answers 1 for the first. The book: the query
   "reads the target Array's full normalized constructor requirement; another receiving place does not
   substitute its own weaker requirement" (`LMX_semantics.en.md:3011-3013`).

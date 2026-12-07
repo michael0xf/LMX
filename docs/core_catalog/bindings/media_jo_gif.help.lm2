@@ -75,7 +75,7 @@ C99Help_media_jo_gif:
             int: palSize
             return: c.jo_gif_t
             run:
-                return: image\jo_gif_start(filename := filename; width := width; height := height; repeat := repeat; palSize := palSize)
+                return: image\jo_gif_start(filename width height repeat palSize)
     ---
     Tests:
         []char: file "media_jo_gif.help.lm2"
@@ -126,11 +126,11 @@ C99Help_media_jo_gif:
                 c.short: input00_02 height
                 c.short: input00_03 repeat
                 int: input00_04 palSize
-                c.jo_gif_t: actual00 C99Help_media_jo_gif\Examples\usage\run(filename := input00_00; width := input00_01; height := input00_02; repeat := input00_03; palSize := input00_04)
-                int: observed0Width savedWidth(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                c.jo_gif_t: actual00 C99Help_media_jo_gif\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
+                int: observed0Width savedWidth(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Width != (16)
                     return: 0
-                []u8: observed0HeaderBytes savedHeaderBytes(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                []u8: observed0HeaderBytes savedHeaderBytes(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: length(observed0HeaderBytes) != 6
                     return: 0
                 if: observed0HeaderBytes[0] != 71
@@ -145,10 +145,10 @@ C99Help_media_jo_gif:
                     return: 0
                 if: observed0HeaderBytes[5] != 97
                     return: 0
-                int: observed0Height savedHeight(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                int: observed0Height savedHeight(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Height != (16)
                     return: 0
-                u8: observed0Trailer savedTrailer(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; nativeResult := actual00)
+                u8: observed0Trailer savedTrailer(input00_00 input00_01 input00_02 input00_03 input00_04 actual00)
                 if: observed0Trailer != (59)
                     return: 0
                 return: 1

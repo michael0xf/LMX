@@ -54,7 +54,7 @@ C99Help_documents_fast_obj:
             @: user_data
             return: @c.fastObjMesh
             run:
-                return: image\scene\fast_obj_read_with_callbacks(path := path; callbacks := callbacks; user_data := user_data)
+                return: image\scene\fast_obj_read_with_callbacks(path callbacks user_data)
     ---
     Tests:
         []char: file "documents_fast_obj.help.lm2"
@@ -72,7 +72,7 @@ C99Help_documents_fast_obj:
                 c.lmx_documents_fast_obj_readonly_char_e97410b82a: input00_00 path
                 c.lmx_documents_fast_obj_readonly_fastObjCallbacks_8af222888f: input00_01 callbacks
                 @: input00_02 user_data
-                @c.fastObjMesh: actual00 C99Help_documents_fast_obj\Examples\usage\run(path := input00_00; callbacks := input00_01; user_data := input00_02)
+                @c.fastObjMesh: actual00 C99Help_documents_fast_obj\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != 0
                     return: 0
                 return: 1

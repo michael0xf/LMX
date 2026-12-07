@@ -4,23 +4,25 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_7774c65c31c0e1dd"></a>
 ## `chkder`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `const double *` | Параметр исходного C-объявления. |
-| `fvec` | `double *` | Параметр исходного C-объявления. |
-| `fjac` | `double *` | Параметр исходного C-объявления. |
-| `ldfjac` | `int` | Параметр исходного C-объявления. |
-| `xp` | `double *` | Параметр исходного C-объявления. |
-| `fvecp` | `double *` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
-| `err` | `double *` | Параметр исходного C-объявления. |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `x` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `fvec` | `@double` | — |
+| `fjac` | `@double` | — |
+| `ldfjac` | `int` | — |
+| `xp` | `@double` | — |
+| `fvecp` | `@double` | — |
+| `mode` | `int` | — |
+| `err` | `@double` | — |
 
 ```c
 void chkder ( int m , int n , const double * x , double * fvec , double * fjac , int ldfjac , double * xp , double * fvecp , int mode , double * err )
@@ -28,10 +30,10 @@ void chkder ( int m , int n , const double * x , double * fvec , double * fjac ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`chkder`](../math.lm2#L2388):**
 
 ```lm2
-math\fit\cminpack\chkder(m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; xp := input_xp; fvecp := input_fvecp; mode := input_mode; err := input_err)
+math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -46,14 +48,14 @@ math\fit\cminpack\chkder(m := input_m; n := input_n; x := input_x; fvec := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | Параметр исходного C-объявления. |
-| `r` | `double *` | Параметр исходного C-объявления. |
-| `ldr` | `int` | Параметр исходного C-объявления. |
-| `ipvt` | `const int *` | Параметр исходного C-объявления. |
-| `tol` | `double` | Параметр исходного C-объявления. |
-| `wa` | `double *` | Параметр исходного C-объявления. |
+| `n` | `int` | — |
+| `r` | `@double` | — |
+| `ldr` | `int` | — |
+| `ipvt` | `c.lmx_numeric_extra_cminpack_readonly_int_ea10642047` | — |
+| `tol` | `double` | — |
+| `wa` | `@double` | — |
 
 ```c
 void covar ( int n , double * r , int ldr , const int * ipvt , double tol , double * wa )
@@ -61,10 +63,10 @@ void covar ( int n , double * r , int ldr , const int * ipvt , double tol , doub
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`covar`](../math.lm2#L2596):**
 
 ```lm2
-math\fit\cminpack\covar(n := input_n; r := input_r; ldr := input_ldr; ipvt := input_ipvt; tol := input_tol; wa := input_wa)
+math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -79,16 +81,16 @@ math\fit\cminpack\covar(n := input_n; r := input_r; ldr := input_ldr; ipvt := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `fsumsq` | `double` | Параметр исходного C-объявления. |
-| `r` | `double *` | Параметр исходного C-объявления. |
-| `ldr` | `int` | Параметр исходного C-объявления. |
-| `ipvt` | `const int *` | Параметр исходного C-объявления. |
-| `tol` | `double` | Параметр исходного C-объявления. |
-| `wa` | `double *` | Параметр исходного C-объявления. |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `fsumsq` | `double` | — |
+| `r` | `@double` | — |
+| `ldr` | `int` | — |
+| `ipvt` | `c.lmx_numeric_extra_cminpack_readonly_int_ea10642047` | — |
+| `tol` | `double` | — |
+| `wa` | `@double` | — |
 
 ```c
 int covar1 ( int m , int n , double fsumsq , double * r , int ldr , const int * ipvt , double tol , double * wa )
@@ -96,10 +98,10 @@ int covar1 ( int m , int n , double fsumsq , double * r , int ldr , const int * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`covar1`](../math.lm2#L2412):**
 
 ```lm2
-math\fit\cminpack\covar1(m := input_m; n := input_n; fsumsq := input_fsumsq; r := input_r; ldr := input_ldr; ipvt := input_ipvt; tol := input_tol; wa := input_wa)
+math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -114,17 +116,17 @@ math\fit\cminpack\covar1(m := input_m; n := input_n; fsumsq := input_fsumsq; r :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | Параметр исходного C-объявления. |
-| `r` | `const double *` | Параметр исходного C-объявления. |
-| `lr` | `int` | Параметр исходного C-объявления. |
-| `diag` | `const double *` | Параметр исходного C-объявления. |
-| `qtb` | `const double *` | Параметр исходного C-объявления. |
-| `delta` | `double` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `wa1` | `double *` | Параметр исходного C-объявления. |
-| `wa2` | `double *` | Параметр исходного C-объявления. |
+| `n` | `int` | — |
+| `r` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `lr` | `int` | — |
+| `diag` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `qtb` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `delta` | `double` | — |
+| `x` | `@double` | — |
+| `wa1` | `@double` | — |
+| `wa2` | `@double` | — |
 
 ```c
 void dogleg ( int n , const double * r , int lr , const double * diag , const double * qtb , double delta , double * x , double * wa1 , double * wa2 )
@@ -132,10 +134,10 @@ void dogleg ( int n , const double * r , int lr , const double * diag , const do
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`dogleg`](../math.lm2#L2361):**
 
 ```lm2
-math\fit\cminpack\dogleg(n := input_n; r := input_r; lr := input_lr; diag := input_diag; qtb := input_qtb; delta := input_delta; x := input_x; wa1 := input_wa1; wa2 := input_wa2)
+math\fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -150,9 +152,9 @@ math\fit\cminpack\dogleg(n := input_n; r := input_r; lr := input_lr; diag := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `i` | `int` | Параметр исходного C-объявления. |
+| `i` | `int` | — |
 
 ```c
 double dpmpar ( int i )
@@ -160,10 +162,10 @@ double dpmpar ( int i )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`dpmpar`](../math.lm2#L1844):**
 
 ```lm2
-math\fit\cminpack\dpmpar(i := input_i)
+math\fit\cminpack\dpmpar(input_i)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -178,10 +180,10 @@ math\fit\cminpack\dpmpar(i := input_i)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `const double *` | Параметр исходного C-объявления. |
+| `n` | `int` | — |
+| `x` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
 
 ```c
 double enorm ( int n , const double * x )
@@ -189,10 +191,10 @@ double enorm ( int n , const double * x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`enorm`](../math.lm2#L2336):**
 
 ```lm2
-math\fit\cminpack\enorm(n := input_n; x := input_x)
+math\fit\cminpack\enorm(input_n input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -207,20 +209,20 @@ math\fit\cminpack\enorm(n := input_n; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_nn` | `cminpack_func_nn` | Параметр исходного C-объявления. |
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `fvec` | `const double *` | Параметр исходного C-объявления. |
-| `fjac` | `double *` | Параметр исходного C-объявления. |
-| `ldfjac` | `int` | Параметр исходного C-объявления. |
-| `ml` | `int` | Параметр исходного C-объявления. |
-| `mu` | `int` | Параметр исходного C-объявления. |
-| `epsfcn` | `double` | Параметр исходного C-объявления. |
-| `wa1` | `double *` | Параметр исходного C-объявления. |
-| `wa2` | `double *` | Параметр исходного C-объявления. |
+| `fcn_nn` | `c.cminpack_func_nn` | — |
+| `p` | `@` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `fvec` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `fjac` | `@double` | — |
+| `ldfjac` | `int` | — |
+| `ml` | `int` | — |
+| `mu` | `int` | — |
+| `epsfcn` | `double` | — |
+| `wa1` | `@double` | — |
+| `wa2` | `@double` | — |
 
 ```c
 int fdjac1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , const double * fvec , double * fjac , int ldfjac , int ml , int mu , double epsfcn , double * wa1 , double * wa2 )
@@ -228,10 +230,10 @@ int fdjac1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , const dou
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`fdjac1`](../math.lm2#L1988):**
 
 ```lm2
-math\fit\cminpack\fdjac1(fcn_nn := input_fcn_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; ml := input_ml; mu := input_mu; epsfcn := input_epsfcn; wa1 := input_wa1; wa2 := input_wa2)
+math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -246,18 +248,18 @@ math\fit\cminpack\fdjac1(fcn_nn := input_fcn_nn; p := input_p; n := input_n; x :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_mn` | `cminpack_func_mn` | Параметр исходного C-объявления. |
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `fvec` | `const double *` | Параметр исходного C-объявления. |
-| `fjac` | `double *` | Параметр исходного C-объявления. |
-| `ldfjac` | `int` | Параметр исходного C-объявления. |
-| `epsfcn` | `double` | Параметр исходного C-объявления. |
-| `wa` | `double *` | Параметр исходного C-объявления. |
+| `fcn_mn` | `c.cminpack_func_mn` | — |
+| `p` | `@` | — |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `fvec` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `fjac` | `@double` | — |
+| `ldfjac` | `int` | — |
+| `epsfcn` | `double` | — |
+| `wa` | `@double` | — |
 
 ```c
 int fdjac2 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , const double * fvec , double * fjac , int ldfjac , double epsfcn , double * wa )
@@ -265,10 +267,10 @@ int fdjac2 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`fdjac2`](../math.lm2#L1872):**
 
 ```lm2
-math\fit\cminpack\fdjac2(fcn_mn := input_fcn_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; epsfcn := input_epsfcn; wa := input_wa)
+math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -283,32 +285,32 @@ math\fit\cminpack\fdjac2(fcn_mn := input_fcn_mn; p := input_p; m := input_m; n :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_nn` | `cminpack_func_nn` | Параметр исходного C-объявления. |
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `fvec` | `double *` | Параметр исходного C-объявления. |
-| `xtol` | `double` | Параметр исходного C-объявления. |
-| `maxfev` | `int` | Параметр исходного C-объявления. |
-| `ml` | `int` | Параметр исходного C-объявления. |
-| `mu` | `int` | Параметр исходного C-объявления. |
-| `epsfcn` | `double` | Параметр исходного C-объявления. |
-| `diag` | `double *` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
-| `factor` | `double` | Параметр исходного C-объявления. |
-| `nprint` | `int` | Параметр исходного C-объявления. |
-| `nfev` | `int *` | Параметр исходного C-объявления. |
-| `fjac` | `double *` | Параметр исходного C-объявления. |
-| `ldfjac` | `int` | Параметр исходного C-объявления. |
-| `r` | `double *` | Параметр исходного C-объявления. |
-| `lr` | `int` | Параметр исходного C-объявления. |
-| `qtf` | `double *` | Параметр исходного C-объявления. |
-| `wa1` | `double *` | Параметр исходного C-объявления. |
-| `wa2` | `double *` | Параметр исходного C-объявления. |
-| `wa3` | `double *` | Параметр исходного C-объявления. |
-| `wa4` | `double *` | Параметр исходного C-объявления. |
+| `fcn_nn` | `c.cminpack_func_nn` | — |
+| `p` | `@` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `fvec` | `@double` | — |
+| `xtol` | `double` | — |
+| `maxfev` | `int` | — |
+| `ml` | `int` | — |
+| `mu` | `int` | — |
+| `epsfcn` | `double` | — |
+| `diag` | `@double` | — |
+| `mode` | `int` | — |
+| `factor` | `double` | — |
+| `nprint` | `int` | — |
+| `nfev` | `@int` | — |
+| `fjac` | `@double` | — |
+| `ldfjac` | `int` | — |
+| `r` | `@double` | — |
+| `lr` | `int` | — |
+| `qtf` | `@double` | — |
+| `wa1` | `@double` | — |
+| `wa2` | `@double` | — |
+| `wa3` | `@double` | — |
+| `wa4` | `@double` | — |
 
 ```c
 int hybrd ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * fvec , double xtol , int maxfev , int ml , int mu , double epsfcn , double * diag , int mode , double factor , int nprint , int * nfev , double * fjac , int ldfjac , double * r , int lr , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )
@@ -316,10 +318,10 @@ int hybrd ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * f
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`hybrd`](../math.lm2#L2044):**
 
 ```lm2
-math\fit\cminpack\hybrd(fcn_nn := input_fcn_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; xtol := input_xtol; maxfev := input_maxfev; ml := input_ml; mu := input_mu; epsfcn := input_epsfcn; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; fjac := input_fjac; ldfjac := input_ldfjac; r := input_r; lr := input_lr; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
+math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -334,16 +336,16 @@ math\fit\cminpack\hybrd(fcn_nn := input_fcn_nn; p := input_p; n := input_n; x :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_nn` | `cminpack_func_nn` | Параметр исходного C-объявления. |
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `fvec` | `double *` | Параметр исходного C-объявления. |
-| `tol` | `double` | Параметр исходного C-объявления. |
-| `wa` | `double *` | Параметр исходного C-объявления. |
-| `lwa` | `int` | Параметр исходного C-объявления. |
+| `fcn_nn` | `c.cminpack_func_nn` | — |
+| `p` | `@` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `fvec` | `@double` | — |
+| `tol` | `double` | — |
+| `wa` | `@double` | — |
+| `lwa` | `int` | — |
 
 ```c
 int hybrd1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * fvec , double tol , double * wa , int lwa )
@@ -351,10 +353,10 @@ int hybrd1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`hybrd1`](../math.lm2#L2068):**
 
 ```lm2
-math\fit\cminpack\hybrd1(fcn_nn := input_fcn_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; tol := input_tol; wa := input_wa; lwa := input_lwa)
+math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -369,30 +371,30 @@ math\fit\cminpack\hybrd1(fcn_nn := input_fcn_nn; p := input_p; n := input_n; x :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnder_nn` | `cminpack_funcder_nn` | Параметр исходного C-объявления. |
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `fvec` | `double *` | Параметр исходного C-объявления. |
-| `fjac` | `double *` | Параметр исходного C-объявления. |
-| `ldfjac` | `int` | Параметр исходного C-объявления. |
-| `xtol` | `double` | Параметр исходного C-объявления. |
-| `maxfev` | `int` | Параметр исходного C-объявления. |
-| `diag` | `double *` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
-| `factor` | `double` | Параметр исходного C-объявления. |
-| `nprint` | `int` | Параметр исходного C-объявления. |
-| `nfev` | `int *` | Параметр исходного C-объявления. |
-| `njev` | `int *` | Параметр исходного C-объявления. |
-| `r` | `double *` | Параметр исходного C-объявления. |
-| `lr` | `int` | Параметр исходного C-объявления. |
-| `qtf` | `double *` | Параметр исходного C-объявления. |
-| `wa1` | `double *` | Параметр исходного C-объявления. |
-| `wa2` | `double *` | Параметр исходного C-объявления. |
-| `wa3` | `double *` | Параметр исходного C-объявления. |
-| `wa4` | `double *` | Параметр исходного C-объявления. |
+| `fcnder_nn` | `c.cminpack_funcder_nn` | — |
+| `p` | `@` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `fvec` | `@double` | — |
+| `fjac` | `@double` | — |
+| `ldfjac` | `int` | — |
+| `xtol` | `double` | — |
+| `maxfev` | `int` | — |
+| `diag` | `@double` | — |
+| `mode` | `int` | — |
+| `factor` | `double` | — |
+| `nprint` | `int` | — |
+| `nfev` | `@int` | — |
+| `njev` | `@int` | — |
+| `r` | `@double` | — |
+| `lr` | `int` | — |
+| `qtf` | `@double` | — |
+| `wa1` | `@double` | — |
+| `wa2` | `@double` | — |
+| `wa3` | `@double` | — |
+| `wa4` | `@double` | — |
 
 ```c
 int hybrj ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , double * fvec , double * fjac , int ldfjac , double xtol , int maxfev , double * diag , int mode , double factor , int nprint , int * nfev , int * njev , double * r , int lr , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )
@@ -400,10 +402,10 @@ int hybrj ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , doub
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`hybrj`](../math.lm2#L2208):**
 
 ```lm2
-math\fit\cminpack\hybrj(fcnder_nn := input_fcnder_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; xtol := input_xtol; maxfev := input_maxfev; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; njev := input_njev; r := input_r; lr := input_lr; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
+math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -418,18 +420,18 @@ math\fit\cminpack\hybrj(fcnder_nn := input_fcnder_nn; p := input_p; n := input_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnder_nn` | `cminpack_funcder_nn` | Параметр исходного C-объявления. |
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `fvec` | `double *` | Параметр исходного C-объявления. |
-| `fjac` | `double *` | Параметр исходного C-объявления. |
-| `ldfjac` | `int` | Параметр исходного C-объявления. |
-| `tol` | `double` | Параметр исходного C-объявления. |
-| `wa` | `double *` | Параметр исходного C-объявления. |
-| `lwa` | `int` | Параметр исходного C-объявления. |
+| `fcnder_nn` | `c.cminpack_funcder_nn` | — |
+| `p` | `@` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `fvec` | `@double` | — |
+| `fjac` | `@double` | — |
+| `ldfjac` | `int` | — |
+| `tol` | `double` | — |
+| `wa` | `@double` | — |
+| `lwa` | `int` | — |
 
 ```c
 int hybrj1 ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , double * fvec , double * fjac , int ldfjac , double tol , double * wa , int lwa )
@@ -437,10 +439,10 @@ int hybrj1 ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , dou
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`hybrj1`](../math.lm2#L2236):**
 
 ```lm2
-math\fit\cminpack\hybrj1(fcnder_nn := input_fcnder_nn; p := input_p; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; tol := input_tol; wa := input_wa; lwa := input_lwa)
+math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -455,32 +457,32 @@ math\fit\cminpack\hybrj1(fcnder_nn := input_fcnder_nn; p := input_p; n := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnder_mn` | `cminpack_funcder_mn` | Параметр исходного C-объявления. |
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `fvec` | `double *` | Параметр исходного C-объявления. |
-| `fjac` | `double *` | Параметр исходного C-объявления. |
-| `ldfjac` | `int` | Параметр исходного C-объявления. |
-| `ftol` | `double` | Параметр исходного C-объявления. |
-| `xtol` | `double` | Параметр исходного C-объявления. |
-| `gtol` | `double` | Параметр исходного C-объявления. |
-| `maxfev` | `int` | Параметр исходного C-объявления. |
-| `diag` | `double *` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
-| `factor` | `double` | Параметр исходного C-объявления. |
-| `nprint` | `int` | Параметр исходного C-объявления. |
-| `nfev` | `int *` | Параметр исходного C-объявления. |
-| `njev` | `int *` | Параметр исходного C-объявления. |
-| `ipvt` | `int *` | Параметр исходного C-объявления. |
-| `qtf` | `double *` | Параметр исходного C-объявления. |
-| `wa1` | `double *` | Параметр исходного C-объявления. |
-| `wa2` | `double *` | Параметр исходного C-объявления. |
-| `wa3` | `double *` | Параметр исходного C-объявления. |
-| `wa4` | `double *` | Параметр исходного C-объявления. |
+| `fcnder_mn` | `c.cminpack_funcder_mn` | — |
+| `p` | `@` | — |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `fvec` | `@double` | — |
+| `fjac` | `@double` | — |
+| `ldfjac` | `int` | — |
+| `ftol` | `double` | — |
+| `xtol` | `double` | — |
+| `gtol` | `double` | — |
+| `maxfev` | `int` | — |
+| `diag` | `@double` | — |
+| `mode` | `int` | — |
+| `factor` | `double` | — |
+| `nprint` | `int` | — |
+| `nfev` | `@int` | — |
+| `njev` | `@int` | — |
+| `ipvt` | `@int` | — |
+| `qtf` | `@double` | — |
+| `wa1` | `@double` | — |
+| `wa2` | `@double` | — |
+| `wa3` | `@double` | — |
+| `wa4` | `@double` | — |
 
 ```c
 int lmder ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double ftol , double xtol , double gtol , int maxfev , double * diag , int mode , double factor , int nprint , int * nfev , int * njev , int * ipvt , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )
@@ -488,10 +490,10 @@ int lmder ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lmder`](../math.lm2#L2156):**
 
 ```lm2
-math\fit\cminpack\lmder(fcnder_mn := input_fcnder_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; ftol := input_ftol; xtol := input_xtol; gtol := input_gtol; maxfev := input_maxfev; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; njev := input_njev; ipvt := input_ipvt; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
+math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -506,20 +508,20 @@ math\fit\cminpack\lmder(fcnder_mn := input_fcnder_mn; p := input_p; m := input_m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnder_mn` | `cminpack_funcder_mn` | Параметр исходного C-объявления. |
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `fvec` | `double *` | Параметр исходного C-объявления. |
-| `fjac` | `double *` | Параметр исходного C-объявления. |
-| `ldfjac` | `int` | Параметр исходного C-объявления. |
-| `tol` | `double` | Параметр исходного C-объявления. |
-| `ipvt` | `int *` | Параметр исходного C-объявления. |
-| `wa` | `double *` | Параметр исходного C-объявления. |
-| `lwa` | `int` | Параметр исходного C-объявления. |
+| `fcnder_mn` | `c.cminpack_funcder_mn` | — |
+| `p` | `@` | — |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `fvec` | `@double` | — |
+| `fjac` | `@double` | — |
+| `ldfjac` | `int` | — |
+| `tol` | `double` | — |
+| `ipvt` | `@int` | — |
+| `wa` | `@double` | — |
+| `lwa` | `int` | — |
 
 ```c
 int lmder1 ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double tol , int * ipvt , double * wa , int lwa )
@@ -527,10 +529,10 @@ int lmder1 ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lmder1`](../math.lm2#L2100):**
 
 ```lm2
-math\fit\cminpack\lmder1(fcnder_mn := input_fcnder_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; tol := input_tol; ipvt := input_ipvt; wa := input_wa; lwa := input_lwa)
+math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -545,32 +547,32 @@ math\fit\cminpack\lmder1(fcnder_mn := input_fcnder_mn; p := input_p; m := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_mn` | `cminpack_func_mn` | Параметр исходного C-объявления. |
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `fvec` | `double *` | Параметр исходного C-объявления. |
-| `ftol` | `double` | Параметр исходного C-объявления. |
-| `xtol` | `double` | Параметр исходного C-объявления. |
-| `gtol` | `double` | Параметр исходного C-объявления. |
-| `maxfev` | `int` | Параметр исходного C-объявления. |
-| `epsfcn` | `double` | Параметр исходного C-объявления. |
-| `diag` | `double *` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
-| `factor` | `double` | Параметр исходного C-объявления. |
-| `nprint` | `int` | Параметр исходного C-объявления. |
-| `nfev` | `int *` | Параметр исходного C-объявления. |
-| `fjac` | `double *` | Параметр исходного C-объявления. |
-| `ldfjac` | `int` | Параметр исходного C-объявления. |
-| `ipvt` | `int *` | Параметр исходного C-объявления. |
-| `qtf` | `double *` | Параметр исходного C-объявления. |
-| `wa1` | `double *` | Параметр исходного C-объявления. |
-| `wa2` | `double *` | Параметр исходного C-объявления. |
-| `wa3` | `double *` | Параметр исходного C-объявления. |
-| `wa4` | `double *` | Параметр исходного C-объявления. |
+| `fcn_mn` | `c.cminpack_func_mn` | — |
+| `p` | `@` | — |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `fvec` | `@double` | — |
+| `ftol` | `double` | — |
+| `xtol` | `double` | — |
+| `gtol` | `double` | — |
+| `maxfev` | `int` | — |
+| `epsfcn` | `double` | — |
+| `diag` | `@double` | — |
+| `mode` | `int` | — |
+| `factor` | `double` | — |
+| `nprint` | `int` | — |
+| `nfev` | `@int` | — |
+| `fjac` | `@double` | — |
+| `ldfjac` | `int` | — |
+| `ipvt` | `@int` | — |
+| `qtf` | `@double` | — |
+| `wa1` | `@double` | — |
+| `wa2` | `@double` | — |
+| `wa3` | `@double` | — |
+| `wa4` | `@double` | — |
 
 ```c
 int lmdif ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , double * fvec , double ftol , double xtol , double gtol , int maxfev , double epsfcn , double * diag , int mode , double factor , int nprint , int * nfev , double * fjac , int ldfjac , int * ipvt , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )
@@ -578,10 +580,10 @@ int lmdif ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , do
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lmdif`](../math.lm2#L1928):**
 
 ```lm2
-math\fit\cminpack\lmdif(fcn_mn := input_fcn_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; ftol := input_ftol; xtol := input_xtol; gtol := input_gtol; maxfev := input_maxfev; epsfcn := input_epsfcn; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; fjac := input_fjac; ldfjac := input_ldfjac; ipvt := input_ipvt; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
+math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -596,18 +598,18 @@ math\fit\cminpack\lmdif(fcn_mn := input_fcn_mn; p := input_p; m := input_m; n :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_mn` | `cminpack_func_mn` | Параметр исходного C-объявления. |
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `fvec` | `double *` | Параметр исходного C-объявления. |
-| `tol` | `double` | Параметр исходного C-объявления. |
-| `iwa` | `int *` | Параметр исходного C-объявления. |
-| `wa` | `double *` | Параметр исходного C-объявления. |
-| `lwa` | `int` | Параметр исходного C-объявления. |
+| `fcn_mn` | `c.cminpack_func_mn` | — |
+| `p` | `@` | — |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `fvec` | `@double` | — |
+| `tol` | `double` | — |
+| `iwa` | `@int` | — |
+| `wa` | `@double` | — |
+| `lwa` | `int` | — |
 
 ```c
 int lmdif1 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , double * fvec , double tol , int * iwa , double * wa , int lwa )
@@ -615,10 +617,10 @@ int lmdif1 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , d
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lmdif1`](../math.lm2#L1956):**
 
 ```lm2
-math\fit\cminpack\lmdif1(fcn_mn := input_fcn_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; tol := input_tol; iwa := input_iwa; wa := input_wa; lwa := input_lwa)
+math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -633,20 +635,20 @@ math\fit\cminpack\lmdif1(fcn_mn := input_fcn_mn; p := input_p; m := input_m; n :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | Параметр исходного C-объявления. |
-| `r` | `double *` | Параметр исходного C-объявления. |
-| `ldr` | `int` | Параметр исходного C-объявления. |
-| `ipvt` | `const int *` | Параметр исходного C-объявления. |
-| `diag` | `const double *` | Параметр исходного C-объявления. |
-| `qtb` | `const double *` | Параметр исходного C-объявления. |
-| `delta` | `double` | Параметр исходного C-объявления. |
-| `par` | `double *` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `sdiag` | `double *` | Параметр исходного C-объявления. |
-| `wa1` | `double *` | Параметр исходного C-объявления. |
-| `wa2` | `double *` | Параметр исходного C-объявления. |
+| `n` | `int` | — |
+| `r` | `@double` | — |
+| `ldr` | `int` | — |
+| `ipvt` | `c.lmx_numeric_extra_cminpack_readonly_int_ea10642047` | — |
+| `diag` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `qtb` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `delta` | `double` | — |
+| `par` | `@double` | — |
+| `x` | `@double` | — |
+| `sdiag` | `@double` | — |
+| `wa1` | `@double` | — |
+| `wa2` | `@double` | — |
 
 ```c
 void lmpar ( int n , double * r , int ldr , const int * ipvt , const double * diag , const double * qtb , double delta , double * par , double * x , double * sdiag , double * wa1 , double * wa2 )
@@ -654,10 +656,10 @@ void lmpar ( int n , double * r , int ldr , const int * ipvt , const double * di
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmpar`](../math.lm2#L2552):**
 
 ```lm2
-math\fit\cminpack\lmpar(n := input_n; r := input_r; ldr := input_ldr; ipvt := input_ipvt; diag := input_diag; qtb := input_qtb; delta := input_delta; par := input_par; x := input_x; sdiag := input_sdiag; wa1 := input_wa1; wa2 := input_wa2)
+math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -672,32 +674,32 @@ math\fit\cminpack\lmpar(n := input_n; r := input_r; ldr := input_ldr; ipvt := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnderstr_mn` | `cminpack_funcderstr_mn` | Параметр исходного C-объявления. |
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `fvec` | `double *` | Параметр исходного C-объявления. |
-| `fjac` | `double *` | Параметр исходного C-объявления. |
-| `ldfjac` | `int` | Параметр исходного C-объявления. |
-| `ftol` | `double` | Параметр исходного C-объявления. |
-| `xtol` | `double` | Параметр исходного C-объявления. |
-| `gtol` | `double` | Параметр исходного C-объявления. |
-| `maxfev` | `int` | Параметр исходного C-объявления. |
-| `diag` | `double *` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
-| `factor` | `double` | Параметр исходного C-объявления. |
-| `nprint` | `int` | Параметр исходного C-объявления. |
-| `nfev` | `int *` | Параметр исходного C-объявления. |
-| `njev` | `int *` | Параметр исходного C-объявления. |
-| `ipvt` | `int *` | Параметр исходного C-объявления. |
-| `qtf` | `double *` | Параметр исходного C-объявления. |
-| `wa1` | `double *` | Параметр исходного C-объявления. |
-| `wa2` | `double *` | Параметр исходного C-объявления. |
-| `wa3` | `double *` | Параметр исходного C-объявления. |
-| `wa4` | `double *` | Параметр исходного C-объявления. |
+| `fcnderstr_mn` | `c.cminpack_funcderstr_mn` | — |
+| `p` | `@` | — |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `fvec` | `@double` | — |
+| `fjac` | `@double` | — |
+| `ldfjac` | `int` | — |
+| `ftol` | `double` | — |
+| `xtol` | `double` | — |
+| `gtol` | `double` | — |
+| `maxfev` | `int` | — |
+| `diag` | `@double` | — |
+| `mode` | `int` | — |
+| `factor` | `double` | — |
+| `nprint` | `int` | — |
+| `nfev` | `@int` | — |
+| `njev` | `@int` | — |
+| `ipvt` | `@int` | — |
+| `qtf` | `@double` | — |
+| `wa1` | `@double` | — |
+| `wa2` | `@double` | — |
+| `wa3` | `@double` | — |
+| `wa4` | `@double` | — |
 
 ```c
 int lmstr ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double ftol , double xtol , double gtol , int maxfev , double * diag , int mode , double factor , int nprint , int * nfev , int * njev , int * ipvt , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )
@@ -705,10 +707,10 @@ int lmstr ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , dou
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lmstr`](../math.lm2#L2292):**
 
 ```lm2
-math\fit\cminpack\lmstr(fcnderstr_mn := input_fcnderstr_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; ftol := input_ftol; xtol := input_xtol; gtol := input_gtol; maxfev := input_maxfev; diag := input_diag; mode := input_mode; factor := input_factor; nprint := input_nprint; nfev := input_nfev; njev := input_njev; ipvt := input_ipvt; qtf := input_qtf; wa1 := input_wa1; wa2 := input_wa2; wa3 := input_wa3; wa4 := input_wa4)
+math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -723,20 +725,20 @@ math\fit\cminpack\lmstr(fcnderstr_mn := input_fcnderstr_mn; p := input_p; m := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnderstr_mn` | `cminpack_funcderstr_mn` | Параметр исходного C-объявления. |
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `fvec` | `double *` | Параметр исходного C-объявления. |
-| `fjac` | `double *` | Параметр исходного C-объявления. |
-| `ldfjac` | `int` | Параметр исходного C-объявления. |
-| `tol` | `double` | Параметр исходного C-объявления. |
-| `ipvt` | `int *` | Параметр исходного C-объявления. |
-| `wa` | `double *` | Параметр исходного C-объявления. |
-| `lwa` | `int` | Параметр исходного C-объявления. |
+| `fcnderstr_mn` | `c.cminpack_funcderstr_mn` | — |
+| `p` | `@` | — |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `fvec` | `@double` | — |
+| `fjac` | `@double` | — |
+| `ldfjac` | `int` | — |
+| `tol` | `double` | — |
+| `ipvt` | `@int` | — |
+| `wa` | `@double` | — |
+| `lwa` | `int` | — |
 
 ```c
 int lmstr1 ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double tol , int * ipvt , double * wa , int lwa )
@@ -744,10 +746,10 @@ int lmstr1 ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , do
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lmstr1`](../math.lm2#L2324):**
 
 ```lm2
-math\fit\cminpack\lmstr1(fcnderstr_mn := input_fcnderstr_mn; p := input_p; m := input_m; n := input_n; x := input_x; fvec := input_fvec; fjac := input_fjac; ldfjac := input_ldfjac; tol := input_tol; ipvt := input_ipvt; wa := input_wa; lwa := input_lwa)
+math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -762,13 +764,13 @@ math\fit\cminpack\lmstr1(fcnderstr_mn := input_fcnderstr_mn; p := input_p; m := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `q` | `double *` | Параметр исходного C-объявления. |
-| `ldq` | `int` | Параметр исходного C-объявления. |
-| `wa` | `double *` | Параметр исходного C-объявления. |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `q` | `@double` | — |
+| `ldq` | `int` | — |
+| `wa` | `@double` | — |
 
 ```c
 void qform ( int m , int n , double * q , int ldq , double * wa )
@@ -776,10 +778,10 @@ void qform ( int m , int n , double * q , int ldq , double * wa )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`qform`](../math.lm2#L2498):**
 
 ```lm2
-math\fit\cminpack\qform(m := input_m; n := input_n; q := input_q; ldq := input_ldq; wa := input_wa)
+math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -794,18 +796,18 @@ math\fit\cminpack\qform(m := input_m; n := input_n; q := input_q; ldq := input_l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `a` | `double *` | Параметр исходного C-объявления. |
-| `lda` | `int` | Параметр исходного C-объявления. |
-| `pivot` | `int` | Параметр исходного C-объявления. |
-| `ipvt` | `int *` | Параметр исходного C-объявления. |
-| `lipvt` | `int` | Параметр исходного C-объявления. |
-| `rdiag` | `double *` | Параметр исходного C-объявления. |
-| `acnorm` | `double *` | Параметр исходного C-объявления. |
-| `wa` | `double *` | Параметр исходного C-объявления. |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `a` | `@double` | — |
+| `lda` | `int` | — |
+| `pivot` | `int` | — |
+| `ipvt` | `@int` | — |
+| `lipvt` | `int` | — |
+| `rdiag` | `@double` | — |
+| `acnorm` | `@double` | — |
+| `wa` | `@double` | — |
 
 ```c
 void qrfac ( int m , int n , double * a , int lda , int pivot , int * ipvt , int lipvt , double * rdiag , double * acnorm , double * wa )
@@ -813,10 +815,10 @@ void qrfac ( int m , int n , double * a , int lda , int pivot , int * ipvt , int
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`qrfac`](../math.lm2#L2481):**
 
 ```lm2
-math\fit\cminpack\qrfac(m := input_m; n := input_n; a := input_a; lda := input_lda; pivot := input_pivot; ipvt := input_ipvt; lipvt := input_lipvt; rdiag := input_rdiag; acnorm := input_acnorm; wa := input_wa)
+math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -831,17 +833,17 @@ math\fit\cminpack\qrfac(m := input_m; n := input_n; a := input_a; lda := input_l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | Параметр исходного C-объявления. |
-| `r` | `double *` | Параметр исходного C-объявления. |
-| `ldr` | `int` | Параметр исходного C-объявления. |
-| `ipvt` | `const int *` | Параметр исходного C-объявления. |
-| `diag` | `const double *` | Параметр исходного C-объявления. |
-| `qtb` | `const double *` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `sdiag` | `double *` | Параметр исходного C-объявления. |
-| `wa` | `double *` | Параметр исходного C-объявления. |
+| `n` | `int` | — |
+| `r` | `@double` | — |
+| `ldr` | `int` | — |
+| `ipvt` | `c.lmx_numeric_extra_cminpack_readonly_int_ea10642047` | — |
+| `diag` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `qtb` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `x` | `@double` | — |
+| `sdiag` | `@double` | — |
+| `wa` | `@double` | — |
 
 ```c
 void qrsolv ( int n , double * r , int ldr , const int * ipvt , const double * diag , const double * qtb , double * x , double * sdiag , double * wa )
@@ -849,10 +851,10 @@ void qrsolv ( int n , double * r , int ldr , const int * ipvt , const double * d
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`qrsolv`](../math.lm2#L2577):**
 
 ```lm2
-math\fit\cminpack\qrsolv(n := input_n; r := input_r; ldr := input_ldr; ipvt := input_ipvt; diag := input_diag; qtb := input_qtb; x := input_x; sdiag := input_sdiag; wa := input_wa)
+math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -867,14 +869,14 @@ math\fit\cminpack\qrsolv(n := input_n; r := input_r; ldr := input_ldr; ipvt := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `a` | `double *` | Параметр исходного C-объявления. |
-| `lda` | `int` | Параметр исходного C-объявления. |
-| `v` | `const double *` | Параметр исходного C-объявления. |
-| `w` | `const double *` | Параметр исходного C-объявления. |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `a` | `@double` | — |
+| `lda` | `int` | — |
+| `v` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `w` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
 
 ```c
 void r1mpyq ( int m , int n , double * a , int lda , const double * v , const double * w )
@@ -882,10 +884,10 @@ void r1mpyq ( int m , int n , double * a , int lda , const double * v , const do
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`r1mpyq`](../math.lm2#L2431):**
 
 ```lm2
-math\fit\cminpack\r1mpyq(m := input_m; n := input_n; a := input_a; lda := input_lda; v := input_v; w := input_w)
+math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -900,16 +902,16 @@ math\fit\cminpack\r1mpyq(m := input_m; n := input_n; a := input_a; lda := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `s` | `double *` | Параметр исходного C-объявления. |
-| `ls` | `int` | Параметр исходного C-объявления. |
-| `u` | `const double *` | Параметр исходного C-объявления. |
-| `v` | `double *` | Параметр исходного C-объявления. |
-| `w` | `double *` | Параметр исходного C-объявления. |
-| `sing` | `int *` | Параметр исходного C-объявления. |
+| `m` | `int` | — |
+| `n` | `int` | — |
+| `s` | `@double` | — |
+| `ls` | `int` | — |
+| `u` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `v` | `@double` | — |
+| `w` | `@double` | — |
+| `sing` | `@int` | — |
 
 ```c
 void r1updt ( int m , int n , double * s , int ls , const double * u , double * v , double * w , int * sing )
@@ -917,10 +919,10 @@ void r1updt ( int m , int n , double * s , int ls , const double * u , double * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`r1updt`](../math.lm2#L2454):**
 
 ```lm2
-math\fit\cminpack\r1updt(m := input_m; n := input_n; s := input_s; ls := input_ls; u := input_u; v := input_v; w := input_w; sing := input_sing)
+math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -935,16 +937,16 @@ math\fit\cminpack\r1updt(m := input_m; n := input_n; s := input_s; ls := input_l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | Параметр исходного C-объявления. |
-| `r` | `double *` | Параметр исходного C-объявления. |
-| `ldr` | `int` | Параметр исходного C-объявления. |
-| `w` | `const double *` | Параметр исходного C-объявления. |
-| `b` | `double *` | Параметр исходного C-объявления. |
-| `alpha` | `double *` | Параметр исходного C-объявления. |
-| `cos` | `double *` | Параметр исходного C-объявления. |
-| `sin` | `double *` | Параметр исходного C-объявления. |
+| `n` | `int` | — |
+| `r` | `@double` | — |
+| `ldr` | `int` | — |
+| `w` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `b` | `@double` | — |
+| `alpha` | `@double` | — |
+| `cos` | `@double` | — |
+| `sin` | `@double` | — |
 
 ```c
 void rwupdt ( int n , double * r , int ldr , const double * w , double * b , double * alpha , double * cos , double * sin )
@@ -952,10 +954,10 @@ void rwupdt ( int n , double * r , int ldr , const double * w , double * b , dou
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`rwupdt`](../math.lm2#L2521):**
 
 ```lm2
-math\fit\cminpack\rwupdt(n := input_n; r := input_r; ldr := input_ldr; w := input_w; b := input_b; alpha := input_alpha; cos := input_cos; sin := input_sin)
+math\fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

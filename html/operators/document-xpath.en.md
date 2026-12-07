@@ -10,7 +10,7 @@ Group: `document\xpath`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L112019) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L112023) | XML parsing, creation and editing, XPath queries and document validation. |
 
 ## Contents
 
@@ -29,17 +29,17 @@ XPath evaluates against a document context and current node. Execute an expressi
 | `ctxt`, `ctx`, `node` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `str`, `comp`, `res`, `node` | Expression text/compiled form and result storage. Node/here/origin selects XPath/XPointer context nodes. |
 
-- [`document\xpath\xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L112063)
+- [`document\xpath\xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L112067)
 
   Separate compilation/evaluation entry points.
 
   **Result:** the xmlXPathCompExpr resulting from the compilation or NULL.
   the caller has to free the object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathCompile`](../../docs/core_catalog/bindings/document.lm2#L112067):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompile(str := input_str)
+  document\xpath\libxml2\xmlXPathCompile(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,17 +48,17 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cdde3f736adcc364).
 
-- [`document\xpath\xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L112403)
+- [`document\xpath\xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L112407)
 
   Evaluate the Precompiled XPath expression in the given context.
 
   **Result:** the xmlXPathObject resulting from the evaluation or NULL.
   the caller has to free the object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathCompiledEval`](../../docs/core_catalog/bindings/document.lm2#L112407):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompiledEval(comp := input_comp; ctx := input_ctx)
+  document\xpath\libxml2\xmlXPathCompiledEval(input_comp input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,17 +67,17 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9a911a2a16af39d4).
 
-- [`document\xpath\xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112416)
+- [`document\xpath\xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112420)
 
   Applies the XPath boolean() function on the result of the given compiled expression.
 
   **Result:** 1 if the expression evaluated to true, 0 if to false and
   -1 in API and internal errors.
 
-  **Call shape:**
+  **Call shape [`xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112420):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompiledEvalToBoolean(comp := input_comp; ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathCompiledEvalToBoolean(input_comp input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -86,17 +86,17 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b6beadce387b8b16).
 
-- [`document\xpath\xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L112584)
+- [`document\xpath\xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L112588)
 
   Compile an XPath expression
 
   **Result:** the xmlXPathCompExpr resulting from the compilation or NULL.
   the caller has to free the object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathCtxtCompile`](../../docs/core_catalog/bindings/document.lm2#L112588):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCtxtCompile(ctxt := input_ctxt; str := input_str)
+  document\xpath\libxml2\xmlXPathCtxtCompile(input_ctxt input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -105,17 +105,17 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1cde4a4f540369a4).
 
-- [`document\xpath\xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L112192)
+- [`document\xpath\xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L112196)
 
   Evaluate the XPath Location Path in the given context.
 
   **Result:** the xmlXPathObject resulting from the evaluation or NULL.
   the caller has to free the object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathEval`](../../docs/core_catalog/bindings/document.lm2#L112196):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEval(str := input_str; ctx := input_ctx)
+  document\xpath\libxml2\xmlXPathEval(input_str input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,14 +124,14 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_05f04405e4ef547e).
 
-- [`document\xpath\xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L113539)
+- [`document\xpath\xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L113543)
 
   Parse and evaluate an XPath expression in the given context, then push the result on the context stack
 
-  **Call shape:**
+  **Call shape [`xmlXPathEvalExpr`](../../docs/core_catalog/bindings/document.lm2#L113543):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvalExpr(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathEvalExpr(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -140,17 +140,17 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ccce85227b0a0dff).
 
-- [`document\xpath\xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L112205)
+- [`document\xpath\xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L112209)
 
   Alias for #xmlXPathEval.
 
   **Result:** the xmlXPathObject resulting from the evaluation or NULL.
   the caller has to free the object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathEvalExpression`](../../docs/core_catalog/bindings/document.lm2#L112209):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvalExpression(str := input_str; ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathEvalExpression(input_str input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -159,16 +159,16 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f18f8f8f1b24992a).
 
-- [`document\xpath\xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L112663)
+- [`document\xpath\xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L112667)
 
   Evaluate a predicate result for the current node. A PredicateExpr is evaluated by evaluating the Expr and converting the result to a boolean. If the result is a number, the result will be converted to true if the number is equal to the position of the context node in the context node list (as returned by the position function) and will be converted to false otherwise; if the result is not a number, then the result will be converted as if by a call to the boolean function.
 
   **Result:** 1 if predicate is true, 0 otherwise
 
-  **Call shape:**
+  **Call shape [`xmlXPathEvalPredicate`](../../docs/core_catalog/bindings/document.lm2#L112667):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvalPredicate(ctxt := input_ctxt; res := input_res)
+  document\xpath\libxml2\xmlXPathEvalPredicate(input_ctxt input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -177,16 +177,16 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_877716a89a8a41e1).
 
-- [`document\xpath\xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L113083)
+- [`document\xpath\xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L113087)
 
   Evaluate a predicate result for the current node. A PredicateExpr is evaluated by evaluating the Expr and converting the result to a boolean. If the result is a number, the result will be converted to true if the number is equal to the position of the context node in the context node list (as returned by the position function) and will be converted to false otherwise; if the result is not a number, then the result will be converted as if by a call to the boolean function.
 
   **Result:** 1 if predicate is true, 0 otherwise
 
-  **Call shape:**
+  **Call shape [`xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/bindings/document.lm2#L113087):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEvaluatePredicateResult(ctxt := input_ctxt; res := input_res)
+  document\xpath\libxml2\xmlXPathEvaluatePredicateResult(input_ctxt input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,14 +195,14 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ce46a79b1678cd8d).
 
-- [`document\xpath\xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L113654)
+- [`document\xpath\xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L113658)
 
   Free up an xmlXPathParserContext
 
-  **Call shape:**
+  **Call shape [`xmlXPathFreeParserContext`](../../docs/core_catalog/bindings/document.lm2#L113658):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeParserContext(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathFreeParserContext(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -211,16 +211,16 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f6ffa4c6534c95f1).
 
-- [`document\xpath\xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L112218)
+- [`document\xpath\xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L112222)
 
   Utilities to extend XPath.
 
   **Result:** the xmlXPathParserContext just allocated.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNewParserContext`](../../docs/core_catalog/bindings/document.lm2#L112222):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewParserContext(str := input_str; ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathNewParserContext(input_str input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -229,17 +229,17 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_25e3ec6c863ae240).
 
-- [`document\xpath\xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L112375)
+- [`document\xpath\xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L112379)
 
   Evaluate the XPath Location Path in the given context. The node 'node' is set as the context node. The context node is not restored.
 
   **Result:** the xmlXPathObject resulting from the evaluation or NULL.
   the caller has to free the object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeEval`](../../docs/core_catalog/bindings/document.lm2#L112379):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeEval(node := input_node; str := input_str; ctx := input_ctx)
+  document\xpath\libxml2\xmlXPathNodeEval(input_node input_str input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -248,16 +248,16 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_06f4053e27efa3fa).
 
-- [`document\xpath\xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L113597)
+- [`document\xpath\xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L113601)
 
   Parse an XML non-colonized name.
 
   **Result:** the nc name or NULL
 
-  **Call shape:**
+  **Call shape [`xmlXPathParseNCName`](../../docs/core_catalog/bindings/document.lm2#L113601):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathParseNCName(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathParseNCName(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,16 +266,16 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3e63b02e20dce665).
 
-- [`document\xpath\xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L113604)
+- [`document\xpath\xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L113608)
 
   parse an XML name
 
   **Result:** the name or NULL
 
-  **Call shape:**
+  **Call shape [`xmlXPathParseName`](../../docs/core_catalog/bindings/document.lm2#L113608):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathParseName(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathParseName(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -284,16 +284,16 @@ XPath evaluates against a document context and current node. Execute an expressi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d8ec8d917df5d928).
 
-- [`document\xpath\xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L112052)
+- [`document\xpath\xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L112056)
 
   Existing functions.
 
   **Result:** the double value.
 
-  **Call shape:**
+  **Call shape [`xmlXPathStringEvalNumber`](../../docs/core_catalog/bindings/document.lm2#L112056):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStringEvalNumber(str := input_str)
+  document\xpath\libxml2\xmlXPathStringEvalNumber(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -312,16 +312,16 @@ A node set stores selection results and supports combination, comparison and tra
 | `cur`, `ctxt`, `node`, `ctx` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `val`, `ns`, `nodes`, `obj`, `nodes1`, `nodes2`, `node1`, `node2` | A node set, individual node or two sets to compare/combine. Namespace nodes retain their association with their owning element. |
 
-- [`document\xpath\xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113332)
+- [`document\xpath\xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113336)
 
   Converts a node-set to its boolean value
 
   **Result:** the boolean value
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113336):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeSetToBoolean(ns := input_ns)
+  document\xpath\libxml2\xmlXPathCastNodeSetToBoolean(input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,16 +330,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f3ed04a706cc6cd7).
 
-- [`document\xpath\xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L113321)
+- [`document\xpath\xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L113325)
 
   Converts a node-set to its number value
 
   **Result:** the number value
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/bindings/document.lm2#L113325):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeSetToNumber(ns := input_ns)
+  document\xpath\libxml2\xmlXPathCastNodeSetToNumber(input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -348,16 +348,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_25b561b39584d0f0).
 
-- [`document\xpath\xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L113343)
+- [`document\xpath\xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L113347)
 
   Converts a node-set to its string value.
 
   **Result:** a newly allocated string.
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastNodeSetToString`](../../docs/core_catalog/bindings/document.lm2#L113347):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeSetToString(ns := input_ns)
+  document\xpath\libxml2\xmlXPathCastNodeSetToString(input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,16 +366,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fd6b329b6a767b3c).
 
-- [`document\xpath\xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L113178)
+- [`document\xpath\xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L113182)
 
   Converts a node to its number value
 
   **Result:** the number value
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastNodeToNumber`](../../docs/core_catalog/bindings/document.lm2#L113182):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeToNumber(node := input_node)
+  document\xpath\libxml2\xmlXPathCastNodeToNumber(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -384,16 +384,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a106e1bdb5922f71).
 
-- [`document\xpath\xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L113189)
+- [`document\xpath\xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L113193)
 
   Converts a node to its string value.
 
   **Result:** a newly allocated string.
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastNodeToString`](../../docs/core_catalog/bindings/document.lm2#L113193):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNodeToString(node := input_node)
+  document\xpath\libxml2\xmlXPathCastNodeToString(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -402,17 +402,17 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_116b5d79e91d9071).
 
-- [`document\xpath\xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L113167)
+- [`document\xpath\xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L113171)
 
   Compare two nodes w.r.t document order
 
   **Result:** -2 in case of error 1 if first point < second point, 0 if
   it's the same node, -1 otherwise
 
-  **Call shape:**
+  **Call shape [`xmlXPathCmpNodes`](../../docs/core_catalog/bindings/document.lm2#L113171):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCmpNodes(node1 := input_node1; node2 := input_node2)
+  document\xpath\libxml2\xmlXPathCmpNodes(input_node1 input_node2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,14 +421,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_56129da47233a563).
 
-- [`document\xpath\xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113352)
+- [`document\xpath\xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113356)
 
   Free the NodeSet compound (not the actual nodes !).
 
-  **Call shape:**
+  **Call shape [`xmlXPathFreeNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113356):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeNodeSet(obj := input_obj)
+  document\xpath\libxml2\xmlXPathFreeNodeSet(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -437,14 +437,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_acb145861f2a8318).
 
-- [`document\xpath\xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113456)
+- [`document\xpath\xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113460)
 
   Free up the xmlXPathObject `obj` but don't deallocate the objects in the list contrary to #xmlXPathFreeObject.
 
-  **Call shape:**
+  **Call shape [`xmlXPathFreeNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113460):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeNodeSetList(obj := input_obj)
+  document\xpath\libxml2\xmlXPathFreeNodeSetList(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -453,17 +453,17 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ff00d1e738ce1b1a).
 
-- [`document\xpath\xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L113310)
+- [`document\xpath\xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L113314)
 
   Implements the EXSLT - Sets has-same-nodes function: boolean set:has-same-node(node-set, node-set)
 
   **Result:** true (1) if `nodes1` shares any node with `nodes2`, false (0)
   otherwise
 
-  **Call shape:**
+  **Call shape [`xmlXPathHasSameNodes`](../../docs/core_catalog/bindings/document.lm2#L113314):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathHasSameNodes(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathHasSameNodes(input_nodes1 input_nodes2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,16 +472,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4f6bdd608ed8ea6f).
 
-- [`document\xpath\xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L112041)
+- [`document\xpath\xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L112045)
 
   Is the name given a NodeType one.
 
   **Result:** 1 if true 0 otherwise
 
-  **Call shape:**
+  **Call shape [`xmlXPathIsNodeType`](../../docs/core_catalog/bindings/document.lm2#L112045):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIsNodeType(name := input_name)
+  document\xpath\libxml2\xmlXPathIsNodeType(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -490,16 +490,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2e9f22d3a65b966a).
 
-- [`document\xpath\xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113211)
+- [`document\xpath\xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113215)
 
   Create a new xmlXPathObject of type NodeSet and initialize it with the single Node `val`
 
   **Result:** the newly created object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNewNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113215):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewNodeSet(val := input_val)
+  document\xpath\libxml2\xmlXPathNewNodeSet(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -508,16 +508,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_acd886ae37d91a79).
 
-- [`document\xpath\xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113386)
+- [`document\xpath\xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113390)
 
   Create a new xmlXPathObject of type NodeSet and initialize it with the Nodeset `val`
 
   **Result:** the newly created object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNewNodeSetList`](../../docs/core_catalog/bindings/document.lm2#L113390):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewNodeSetList(val := input_val)
+  document\xpath\libxml2\xmlXPathNewNodeSetList(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -526,16 +526,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e6655b0ffa4d6089).
 
-- [`document\xpath\xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L112954)
+- [`document\xpath\xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L112958)
 
   Traversal function for the "ancestor" direction the ancestor axis contains the ancestors of the context node; the ancestors of the context node consist of the parent of context node and the parent's parent and so on; the nodes are ordered in reverse document order; thus the parent is the first node on the axis, and the parent's parent is the second node on the axis
 
   **Result:** the next element following that axis
 
-  **Call shape:**
+  **Call shape [`xmlXPathNextAncestor`](../../docs/core_catalog/bindings/document.lm2#L112958):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextAncestor(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextAncestor(input_ctxt input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -544,16 +544,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2331c8f066389730).
 
-- [`document\xpath\xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L112964)
+- [`document\xpath\xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L112968)
 
   Traversal function for the "ancestor-or-self" direction he ancestor-or-self axis contains the context node and ancestors of the context node in reverse document order; thus the context node is the first node on the axis, and the context node's parent the second; parent here is defined the same as with the parent axis.
 
   **Result:** the next element following that axis
 
-  **Call shape:**
+  **Call shape [`xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/bindings/document.lm2#L112968):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextAncestorOrSelf(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextAncestorOrSelf(input_ctxt input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -562,16 +562,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_136db254f5501e96).
 
-- [`document\xpath\xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L112972)
+- [`document\xpath\xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L112976)
 
   Traversal function for the "attribute" direction TODO: support DTD inherited default attributes
 
   **Result:** the next element following that axis
 
-  **Call shape:**
+  **Call shape [`xmlXPathNextAttribute`](../../docs/core_catalog/bindings/document.lm2#L112976):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextAttribute(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextAttribute(input_ctxt input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -580,16 +580,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dd9a70a3927f7735).
 
-- [`document\xpath\xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L112981)
+- [`document\xpath\xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L112985)
 
   Traversal function for the "child" direction The child axis contains the children of the context node in document order.
 
   **Result:** the next element following that axis
 
-  **Call shape:**
+  **Call shape [`xmlXPathNextChild`](../../docs/core_catalog/bindings/document.lm2#L112985):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextChild(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextChild(input_ctxt input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -598,16 +598,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1dccd4e627be737).
 
-- [`document\xpath\xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L112990)
+- [`document\xpath\xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L112994)
 
   Traversal function for the "descendant" direction the descendant axis contains the descendants of the context node in document order; a descendant is a child or a child of a child and so on.
 
   **Result:** the next element following that axis
 
-  **Call shape:**
+  **Call shape [`xmlXPathNextDescendant`](../../docs/core_catalog/bindings/document.lm2#L112994):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextDescendant(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextDescendant(input_ctxt input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -616,16 +616,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6c2406e78c225d37).
 
-- [`document\xpath\xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L113000)
+- [`document\xpath\xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L113004)
 
   Traversal function for the "descendant-or-self" direction the descendant-or-self axis contains the context node and the descendants of the context node in document order; thus the context node is the first node on the axis, and the first child of the context node is the second node on the axis
 
   **Result:** the next element following that axis
 
-  **Call shape:**
+  **Call shape [`xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/bindings/document.lm2#L113004):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextDescendantOrSelf(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextDescendantOrSelf(input_ctxt input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -634,16 +634,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6e55cd2b621363fb).
 
-- [`document\xpath\xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L113010)
+- [`document\xpath\xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L113014)
 
   Traversal function for the "following" direction The following axis contains all nodes in the same document as the context node that are after the context node in document order, excluding any descendants and excluding attribute nodes and namespace nodes; the nodes are ordered in document order
 
   **Result:** the next element following that axis
 
-  **Call shape:**
+  **Call shape [`xmlXPathNextFollowing`](../../docs/core_catalog/bindings/document.lm2#L113014):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextFollowing(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextFollowing(input_ctxt input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -652,16 +652,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a473f1ba26ce3eb4).
 
-- [`document\xpath\xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L113019)
+- [`document\xpath\xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L113023)
 
   Traversal function for the "following-sibling" direction The following-sibling axis contains the following siblings of the context node in document order.
 
   **Result:** the next element following that axis
 
-  **Call shape:**
+  **Call shape [`xmlXPathNextFollowingSibling`](../../docs/core_catalog/bindings/document.lm2#L113023):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextFollowingSibling(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextFollowingSibling(input_ctxt input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -670,16 +670,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ce6af3d7716ad6c0).
 
-- [`document\xpath\xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L113029)
+- [`document\xpath\xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L113033)
 
   Traversal function for the "namespace" direction the namespace axis contains the namespace nodes of the context node; the order of nodes on this axis is implementation-defined; the axis will be empty unless the context node is an element
 
   **Result:** the next element following that axis
 
-  **Call shape:**
+  **Call shape [`xmlXPathNextNamespace`](../../docs/core_catalog/bindings/document.lm2#L113033):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextNamespace(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextNamespace(input_ctxt input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -688,16 +688,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4c0179b31e930ceb).
 
-- [`document\xpath\xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L113038)
+- [`document\xpath\xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L113042)
 
   Traversal function for the "parent" direction The parent axis contains the parent of the context node, if there is one.
 
   **Result:** the next element following that axis
 
-  **Call shape:**
+  **Call shape [`xmlXPathNextParent`](../../docs/core_catalog/bindings/document.lm2#L113042):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextParent(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextParent(input_ctxt input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -706,16 +706,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b18b68d3c34a7b6e).
 
-- [`document\xpath\xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L113048)
+- [`document\xpath\xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L113052)
 
   Traversal function for the "preceding" direction the preceding axis contains all nodes in the same document as the context node that are before the context node in document order, excluding any ancestors and excluding attribute nodes and namespace nodes; the nodes are ordered in reverse document order
 
   **Result:** the next element following that axis
 
-  **Call shape:**
+  **Call shape [`xmlXPathNextPreceding`](../../docs/core_catalog/bindings/document.lm2#L113052):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextPreceding(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextPreceding(input_ctxt input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -724,16 +724,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9e53e7962b56187d).
 
-- [`document\xpath\xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L113058)
+- [`document\xpath\xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L113062)
 
   Traversal function for the "preceding-sibling" direction The preceding-sibling axis contains the preceding siblings of the context node in reverse document order; the first preceding sibling is first on the axis; the sibling preceding that node is the second on the axis and so on.
 
   **Result:** the next element following that axis
 
-  **Call shape:**
+  **Call shape [`xmlXPathNextPrecedingSibling`](../../docs/core_catalog/bindings/document.lm2#L113062):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextPrecedingSibling(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextPrecedingSibling(input_ctxt input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -742,16 +742,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_13da1c9cc7da54f3).
 
-- [`document\xpath\xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L113066)
+- [`document\xpath\xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L113070)
 
   Some of the axis navigation routines.
 
   **Result:** the next element following that axis
 
-  **Call shape:**
+  **Call shape [`xmlXPathNextSelf`](../../docs/core_catalog/bindings/document.lm2#L113070):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNextSelf(ctxt := input_ctxt; cur := input_cur)
+  document\xpath\libxml2\xmlXPathNextSelf(input_ctxt input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -760,7 +760,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bbe4a51e2831d3f2).
 
-- [`document\xpath\xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L112314)
+- [`document\xpath\xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L112318)
 
   Implements the EXSLT - Sets leading() function: node-set set:leading (node-set, node-set) `nodes` is sorted by document order, then exslSetsNodeLeadingSorted is called.
 
@@ -768,10 +768,10 @@ A node set stores selection results and supports combination, comparison and tra
   `nodes` if `node` is NULL or an empty node-set if `nodes`
   doesn't contain `node`
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeLeading`](../../docs/core_catalog/bindings/document.lm2#L112318):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeLeading(nodes := input_nodes; node := input_node)
+  document\xpath\libxml2\xmlXPathNodeLeading(input_nodes input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,7 +780,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_39110766223f5863).
 
-- [`document\xpath\xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L112323)
+- [`document\xpath\xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L112327)
 
   Implements the EXSLT - Sets leading() function: node-set set:leading (node-set, node-set)
 
@@ -788,10 +788,10 @@ A node set stores selection results and supports combination, comparison and tra
   `nodes` if `node` is NULL or an empty node-set if `nodes`
   doesn't contain `node`
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L112327):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeLeadingSorted(nodes := input_nodes; node := input_node)
+  document\xpath\libxml2\xmlXPathNodeLeadingSorted(input_nodes input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -800,16 +800,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_be4688766d06f67c).
 
-- [`document\xpath\xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L112272)
+- [`document\xpath\xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L112276)
 
   add a new xmlNode to an existing NodeSet
 
   **Result:** 0 in case of success, and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeSetAdd`](../../docs/core_catalog/bindings/document.lm2#L112276):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetAdd(cur := input_cur; val := input_val)
+  document\xpath\libxml2\xmlXPathNodeSetAdd(input_cur input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -818,16 +818,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_be79368613a74724).
 
-- [`document\xpath\xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L112358)
+- [`document\xpath\xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L112362)
 
   add a new namespace node to an existing NodeSet
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeSetAddNs`](../../docs/core_catalog/bindings/document.lm2#L112362):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetAddNs(cur := input_cur; node := input_node; ns := input_ns)
+  document\xpath\libxml2\xmlXPathNodeSetAddNs(input_cur input_node input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -836,16 +836,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7f45c6352b08c814).
 
-- [`document\xpath\xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L112280)
+- [`document\xpath\xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L112284)
 
   add a new xmlNode to an existing NodeSet, optimized version when we are sure the node is not already in the set.
 
   **Result:** 0 in case of success and -1 in case of failure
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeSetAddUnique`](../../docs/core_catalog/bindings/document.lm2#L112284):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetAddUnique(cur := input_cur; val := input_val)
+  document\xpath\libxml2\xmlXPathNodeSetAddUnique(input_cur input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -854,16 +854,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_df0d656c26476ca5).
 
-- [`document\xpath\xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L112288)
+- [`document\xpath\xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L112292)
 
   NodeSet handling.
 
   **Result:** true (1) if `cur` contains `val`, false (0) otherwise
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeSetContains`](../../docs/core_catalog/bindings/document.lm2#L112292):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetContains(cur := input_cur; val := input_val)
+  document\xpath\libxml2\xmlXPathNodeSetContains(input_cur input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -872,16 +872,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_37a92dca2c59c8d2).
 
-- [`document\xpath\xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L113200)
+- [`document\xpath\xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L113204)
 
   Create a new xmlNodeSet of type double and of value `val`
 
   **Result:** the newly created object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeSetCreate`](../../docs/core_catalog/bindings/document.lm2#L113204):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetCreate(val := input_val)
+  document\xpath\libxml2\xmlXPathNodeSetCreate(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -890,14 +890,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0b55797bd5a7bccb).
 
-- [`document\xpath\xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L112299)
+- [`document\xpath\xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L112303)
 
   Removes an xmlNode from an existing NodeSet
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeSetDel`](../../docs/core_catalog/bindings/document.lm2#L112303):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetDel(cur := input_cur; val := input_val)
+  document\xpath\libxml2\xmlXPathNodeSetDel(input_cur input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -906,14 +906,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_986eea66308cb631).
 
-- [`document\xpath\xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L113403)
+- [`document\xpath\xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L113407)
 
   Really internal functions
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeSetFreeNs`](../../docs/core_catalog/bindings/document.lm2#L113407):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetFreeNs(ns := input_ns)
+  document\xpath\libxml2\xmlXPathNodeSetFreeNs(input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -922,16 +922,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_461a7a5a5683b0ba).
 
-- [`document\xpath\xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L113375)
+- [`document\xpath\xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L113379)
 
   Merges two nodesets, all nodes from `val2` are added to `val1` if `val1` is NULL, a new set is created and copied from `val2`
 
   **Result:** `val1` once extended or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeSetMerge`](../../docs/core_catalog/bindings/document.lm2#L113379):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetMerge(val1 := input_val1; val2 := input_val2)
+  document\xpath\libxml2\xmlXPathNodeSetMerge(input_val1 input_val2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,14 +940,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_24d6dd3e31fdba9b).
 
-- [`document\xpath\xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L112258)
+- [`document\xpath\xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L112262)
 
   Removes an entry from an existing NodeSet list.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeSetRemove`](../../docs/core_catalog/bindings/document.lm2#L112262):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetRemove(cur := input_cur; val := input_val)
+  document\xpath\libxml2\xmlXPathNodeSetRemove(input_cur input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -956,14 +956,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_09695513173c5723).
 
-- [`document\xpath\xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L113361)
+- [`document\xpath\xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L113365)
 
   Sort the node set in document order
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeSetSort`](../../docs/core_catalog/bindings/document.lm2#L113365):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeSetSort(set := input_set)
+  document\xpath\libxml2\xmlXPathNodeSetSort(input_set)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -972,7 +972,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_886b5f1e3dfb4eff).
 
-- [`document\xpath\xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L112333)
+- [`document\xpath\xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L112337)
 
   Implements the EXSLT - Sets trailing() function: node-set set:trailing (node-set, node-set) `nodes` is sorted by document order, then #xmlXPathNodeTrailingSorted is called.
 
@@ -980,10 +980,10 @@ A node set stores selection results and supports combination, comparison and tra
   `nodes` if `node` is NULL or an empty node-set if `nodes`
   doesn't contain `node`
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeTrailing`](../../docs/core_catalog/bindings/document.lm2#L112337):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeTrailing(nodes := input_nodes; node := input_node)
+  document\xpath\libxml2\xmlXPathNodeTrailing(input_nodes input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -992,7 +992,7 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b767a34a8dcc5104).
 
-- [`document\xpath\xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L112342)
+- [`document\xpath\xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L112346)
 
   Implements the EXSLT - Sets trailing() function: node-set set:trailing (node-set, node-set)
 
@@ -1000,10 +1000,10 @@ A node set stores selection results and supports combination, comparison and tra
   `nodes` if `node` is NULL or an empty node-set if `nodes`
   doesn't contain `node`
 
-  **Call shape:**
+  **Call shape [`xmlXPathNodeTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L112346):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNodeTrailingSorted(nodes := input_nodes; node := input_node)
+  document\xpath\libxml2\xmlXPathNodeTrailingSorted(input_nodes input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1012,16 +1012,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ee19794d50863a75).
 
-- [`document\xpath\xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113622)
+- [`document\xpath\xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113626)
 
   Pops a node-set from the stack, handling conversion if needed. Check error with xmlXPathCheckError.
 
   **Result:** the node-set
 
-  **Call shape:**
+  **Call shape [`xmlXPathPopNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113626):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopNodeSet(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathPopNodeSet(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1030,14 +1030,14 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_61bb15b5aec05125).
 
-- [`document\xpath\xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L113674)
+- [`document\xpath\xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L113678)
 
   Initialize the context to the root of the document
 
-  **Call shape:**
+  **Call shape [`xmlXPathRoot`](../../docs/core_catalog/bindings/document.lm2#L113678):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRoot(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathRoot(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1046,16 +1046,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa50f9986cec588a).
 
-- [`document\xpath\xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L112389)
+- [`document\xpath\xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L112393)
 
   Sets 'node' as the context node. The node must be in the same document as that associated with the context.
 
   **Result:** -1 in case of error or 0 if successful
 
-  **Call shape:**
+  **Call shape [`xmlXPathSetContextNode`](../../docs/core_catalog/bindings/document.lm2#L112393):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSetContextNode(node := input_node; ctx := input_ctx)
+  document\xpath\libxml2\xmlXPathSetContextNode(input_node input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1064,16 +1064,16 @@ A node set stores selection results and supports combination, comparison and tra
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_da87d1812cc2e5eb).
 
-- [`document\xpath\xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113393)
+- [`document\xpath\xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113397)
 
   Wrap the Nodeset `val` in a new xmlXPathObject
 
   **Result:** the newly created object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathWrapNodeSet`](../../docs/core_catalog/bindings/document.lm2#L113397):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapNodeSet(val := input_val)
+  document\xpath\libxml2\xmlXPathWrapNodeSet(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1094,16 +1094,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 | `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `val`, `obj`, `doc` | An input scalar or XPath object for value creation, conversion, copying or cleanup. |
 
-- [`document\xpath\xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L112156)
+- [`document\xpath\xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L112160)
 
   Converts a boolean to its number value
 
   **Result:** the number value
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastBooleanToNumber`](../../docs/core_catalog/bindings/document.lm2#L112160):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastBooleanToNumber(val := input_val)
+  document\xpath\libxml2\xmlXPathCastBooleanToNumber(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1112,16 +1112,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a05f83467d7971d8).
 
-- [`document\xpath\xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L112167)
+- [`document\xpath\xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L112171)
 
   Converts a boolean to its string value.
 
   **Result:** a newly allocated string.
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastBooleanToString`](../../docs/core_catalog/bindings/document.lm2#L112171):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastBooleanToString(val := input_val)
+  document\xpath\libxml2\xmlXPathCastBooleanToString(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1130,16 +1130,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b5ae4b443fec12b4).
 
-- [`document\xpath\xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112108)
+- [`document\xpath\xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112112)
 
   Conversion functions to basic types.
 
   **Result:** the boolean value
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastNumberToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112112):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNumberToBoolean(val := input_val)
+  document\xpath\libxml2\xmlXPathCastNumberToBoolean(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1148,16 +1148,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_10e4a52b4b19d563).
 
-- [`document\xpath\xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L112133)
+- [`document\xpath\xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L112137)
 
   Converts a number to its string value.
 
   **Result:** a newly allocated string.
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastNumberToString`](../../docs/core_catalog/bindings/document.lm2#L112137):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastNumberToString(val := input_val)
+  document\xpath\libxml2\xmlXPathCastNumberToString(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1166,16 +1166,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_195a69b43767252b).
 
-- [`document\xpath\xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112085)
+- [`document\xpath\xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112089)
 
   Converts a string to its boolean value
 
   **Result:** the boolean value
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastStringToBoolean`](../../docs/core_catalog/bindings/document.lm2#L112089):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastStringToBoolean(val := input_val)
+  document\xpath\libxml2\xmlXPathCastStringToBoolean(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1184,16 +1184,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4667d218bb4e32c5).
 
-- [`document\xpath\xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L112074)
+- [`document\xpath\xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L112078)
 
   Converts a string to its number value
 
   **Result:** the number value
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastStringToNumber`](../../docs/core_catalog/bindings/document.lm2#L112078):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastStringToNumber(val := input_val)
+  document\xpath\libxml2\xmlXPathCastStringToNumber(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1202,16 +1202,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8fe9af47c9ddcbb9).
 
-- [`document\xpath\xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113516)
+- [`document\xpath\xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113520)
 
   Converts an XPath object to its boolean value
 
   **Result:** the boolean value
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastToBoolean`](../../docs/core_catalog/bindings/document.lm2#L113520):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastToBoolean(val := input_val)
+  document\xpath\libxml2\xmlXPathCastToBoolean(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1220,16 +1220,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f6870f8a049d661b).
 
-- [`document\xpath\xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L113505)
+- [`document\xpath\xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L113509)
 
   Converts an XPath object to its number value
 
   **Result:** the number value
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastToNumber`](../../docs/core_catalog/bindings/document.lm2#L113509):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastToNumber(val := input_val)
+  document\xpath\libxml2\xmlXPathCastToNumber(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1238,17 +1238,17 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e26ae488f0bc4148).
 
-- [`document\xpath\xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L113528)
+- [`document\xpath\xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L113532)
 
   Converts an existing object to its string() equivalent
 
   **Result:** the allocated string value of the object, NULL in case of error.
   It's up to the caller to free the string memory with #xmlFree.
 
-  **Call shape:**
+  **Call shape [`xmlXPathCastToString`](../../docs/core_catalog/bindings/document.lm2#L113532):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCastToString(val := input_val)
+  document\xpath\libxml2\xmlXPathCastToString(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1257,17 +1257,17 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_00236b0e20cce53d).
 
-- [`document\xpath\xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L113473)
+- [`document\xpath\xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L113477)
 
   Converts an existing object to its boolean() equivalent
 
   **Result:** the new object, the old one is freed (or the operation
   is done directly on `val`)
 
-  **Call shape:**
+  **Call shape [`xmlXPathConvertBoolean`](../../docs/core_catalog/bindings/document.lm2#L113477):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConvertBoolean(val := input_val)
+  document\xpath\libxml2\xmlXPathConvertBoolean(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1276,17 +1276,17 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2acaa376cfcc080d).
 
-- [`document\xpath\xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L113480)
+- [`document\xpath\xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L113484)
 
   Converts an existing object to its number() equivalent
 
   **Result:** the new object, the old one is freed (or the operation
   is done directly on `val`)
 
-  **Call shape:**
+  **Call shape [`xmlXPathConvertNumber`](../../docs/core_catalog/bindings/document.lm2#L113484):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConvertNumber(val := input_val)
+  document\xpath\libxml2\xmlXPathConvertNumber(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1295,17 +1295,17 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_df3bff6e94cb740c).
 
-- [`document\xpath\xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L113487)
+- [`document\xpath\xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L113491)
 
   Converts an existing object to its string() equivalent
 
   **Result:** the new object, the old one is freed (or the operation
   is done directly on `val`)
 
-  **Call shape:**
+  **Call shape [`xmlXPathConvertString`](../../docs/core_catalog/bindings/document.lm2#L113491):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConvertString(val := input_val)
+  document\xpath\libxml2\xmlXPathConvertString(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1314,14 +1314,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52745d11ac5d3f19).
 
-- [`document\xpath\xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L113462)
+- [`document\xpath\xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L113466)
 
   Free up an xmlXPathObject object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathFreeObject`](../../docs/core_catalog/bindings/document.lm2#L113466):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeObject(obj := input_obj)
+  document\xpath\libxml2\xmlXPathFreeObject(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1330,16 +1330,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_08781d7b1eb50e03).
 
-- [`document\xpath\xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L112178)
+- [`document\xpath\xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L112182)
 
   Create a new xmlXPathObject of type boolean and of value `val`
 
   **Result:** the newly created object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNewBoolean`](../../docs/core_catalog/bindings/document.lm2#L112182):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewBoolean(val := input_val)
+  document\xpath\libxml2\xmlXPathNewBoolean(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1348,16 +1348,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ddaa744c9a8c0bbc).
 
-- [`document\xpath\xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L112029)
+- [`document\xpath\xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L112033)
 
   Create a new xmlXPathObject of type string and of value `val`
 
   **Result:** the newly created object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNewCString`](../../docs/core_catalog/bindings/document.lm2#L112033):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewCString(val := input_val)
+  document\xpath\libxml2\xmlXPathNewCString(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1366,16 +1366,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_970e87f2db9a8ee6).
 
-- [`document\xpath\xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L113153)
+- [`document\xpath\xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L113157)
 
   Context handling.
 
   **Result:** the xmlXPathContext just allocated. The caller will need to free it.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNewContext`](../../docs/core_catalog/bindings/document.lm2#L113157):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewContext(doc := input_doc)
+  document\xpath\libxml2\xmlXPathNewContext(input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1384,16 +1384,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_62e510159010a5a5).
 
-- [`document\xpath\xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L112144)
+- [`document\xpath\xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L112148)
 
   Create a new xmlXPathObject of type double and of value `val`
 
   **Result:** the newly created object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNewFloat`](../../docs/core_catalog/bindings/document.lm2#L112148):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewFloat(val := input_val)
+  document\xpath\libxml2\xmlXPathNewFloat(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1402,16 +1402,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c8ca06727aabc0a7).
 
-- [`document\xpath\xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L112096)
+- [`document\xpath\xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L112100)
 
   Create a new xmlXPathObject of type string and of value `val`
 
   **Result:** the newly created object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNewString`](../../docs/core_catalog/bindings/document.lm2#L112100):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewString(val := input_val)
+  document\xpath\libxml2\xmlXPathNewString(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1420,16 +1420,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_69c5a9b02645e019).
 
-- [`document\xpath\xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L113218)
+- [`document\xpath\xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L113222)
 
   Create a new xmlXPathObject of type Value Tree (XSLT) and initialize it with the tree root `val`
 
   **Result:** the newly created object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNewValueTree`](../../docs/core_catalog/bindings/document.lm2#L113222):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNewValueTree(val := input_val)
+  document\xpath\libxml2\xmlXPathNewValueTree(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1438,16 +1438,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_916be68c045dea84).
 
-- [`document\xpath\xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L113494)
+- [`document\xpath\xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L113498)
 
   allocate a new copy of a given object
 
   **Result:** the newly created object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathObjectCopy`](../../docs/core_catalog/bindings/document.lm2#L113498):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathObjectCopy(val := input_val)
+  document\xpath\libxml2\xmlXPathObjectCopy(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1456,16 +1456,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7f2f6f65f4a9fc94).
 
-- [`document\xpath\xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L113700)
+- [`document\xpath\xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L113704)
 
   Wraps a string into an XPath object.
 
   **Result:** the newly created object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathWrapCString`](../../docs/core_catalog/bindings/document.lm2#L113704):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapCString(val := input_val)
+  document\xpath\libxml2\xmlXPathWrapCString(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1474,16 +1474,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6d630772d77ab21b).
 
-- [`document\xpath\xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L113118)
+- [`document\xpath\xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L113122)
 
   Wraps the `val` data into an XPath object.
 
   **Result:** the newly created object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathWrapExternal`](../../docs/core_catalog/bindings/document.lm2#L113122):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapExternal(val := input_val)
+  document\xpath\libxml2\xmlXPathWrapExternal(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1492,16 +1492,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_438112e64db2329e).
 
-- [`document\xpath\xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L113130)
+- [`document\xpath\xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L113134)
 
   Wraps the `val` string into an XPath object.
 
   **Result:** the newly created object.
 
-  **Call shape:**
+  **Call shape [`xmlXPathWrapString`](../../docs/core_catalog/bindings/document.lm2#L113134):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathWrapString(val := input_val)
+  document\xpath\libxml2\xmlXPathWrapString(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1517,14 +1517,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 | `ctxt` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `ctxt`, `nargs` | The XPath evaluation context and built-in function argument count. Actual values are taken from that context’s stack. |
 
-- [`document\xpath\xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L112720)
+- [`document\xpath\xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L112724)
 
   Implement the concat() XPath function string concat(string, string, string*) The concat function returns the concatenation of its arguments.
 
-  **Call shape:**
+  **Call shape [`xmlXPathConcatFunction`](../../docs/core_catalog/bindings/document.lm2#L112724):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathConcatFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathConcatFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1533,14 +1533,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_49ff79a23fcc23f2).
 
-- [`document\xpath\xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L112728)
+- [`document\xpath\xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L112732)
 
   Implement the contains() XPath function boolean contains(string, string) The contains function returns true if the first argument string contains the second argument string, and otherwise returns false.
 
-  **Call shape:**
+  **Call shape [`xmlXPathContainsFunction`](../../docs/core_catalog/bindings/document.lm2#L112732):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathContainsFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathContainsFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1549,14 +1549,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f64303b40b0e401).
 
-- [`document\xpath\xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L112806)
+- [`document\xpath\xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L112810)
 
   Implement the normalize-space() XPath function string normalize-space(string?) The normalize-space function returns the argument string with white space normalized by stripping leading and trailing whitespace and replacing sequences of whitespace characters by a single space. Whitespace characters are the same allowed by the S production in XML. If the argument is omitted, it defaults to the context node converted to a string, in other words the value of the context node.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNormalizeFunction`](../../docs/core_catalog/bindings/document.lm2#L112810):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNormalizeFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathNormalizeFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1565,16 +1565,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2cc126567ad30170).
 
-- [`document\xpath\xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L113611)
+- [`document\xpath\xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L113615)
 
   Pops a string from the stack, handling conversion if needed. Check error with xmlXPathCheckError.
 
   **Result:** the string
 
-  **Call shape:**
+  **Call shape [`xmlXPathPopString`](../../docs/core_catalog/bindings/document.lm2#L113615):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopString(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathPopString(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1583,14 +1583,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_81f9709d689c93e5).
 
-- [`document\xpath\xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L112847)
+- [`document\xpath\xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L112851)
 
   Implement the starts-with() XPath function boolean starts-with(string, string) The starts-with function returns true if the first argument string starts with the second argument string, and otherwise returns false.
 
-  **Call shape:**
+  **Call shape [`xmlXPathStartsWithFunction`](../../docs/core_catalog/bindings/document.lm2#L112851):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStartsWithFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathStartsWithFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1599,14 +1599,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3eacab7ca5a47cf6).
 
-- [`document\xpath\xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L112857)
+- [`document\xpath\xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L112861)
 
   Implement the string() XPath function string string(object?) The string function converts an object to a string as follows: - A node-set is converted to a string by returning the value of the node in the node-set that is first in document order. If the node-set is empty, an empty string is returned. - A number is converted to a string as follows + NaN is converted to the string NaN + positive zero is converted to the string 0 + negative zero is converted to the string 0 + positive infinity is converted to the string Infinity + negative infinity is converted to the string -Infinity + if the number is an integer, the number is represented in decimal form as a Number with no decimal point and no leading zeros, preceded by a minus sign (-) if the number is negative + otherwise, the number is represented in decimal form as a Number including a decimal point with at least one digit before the decimal point and at least one digit after the decimal point, preceded by a minus sign (-) if the number is negative; there must be no leading zeros before the decimal point apart possibly from the one required digit immediately before the decimal point; beyond the one required digit after the decimal point there must be as many, but only as many, more digits as are needed to uniquely distinguish the number from all other IEEE 754 numeric values. - The boolean false value is converted to the string false. The boolean true value is converted to the string true.
 
-  **Call shape:**
+  **Call shape [`xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L112861):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStringFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathStringFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1615,14 +1615,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d168a95d067ec269).
 
-- [`document\xpath\xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L112866)
+- [`document\xpath\xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L112870)
 
   Implement the string-length() XPath function number string-length(string?) The string-length returns the number of characters in the string (see [3.6 Strings]). If the argument is omitted, it defaults to the context node converted to a string, in other words the value of the context node.
 
-  **Call shape:**
+  **Call shape [`xmlXPathStringLengthFunction`](../../docs/core_catalog/bindings/document.lm2#L112870):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathStringLengthFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathStringLengthFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1631,14 +1631,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_77616555082f0edb).
 
-- [`document\xpath\xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L112876)
+- [`document\xpath\xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L112880)
 
   Implement the substring-after() XPath function string substring-after(string, string) The substring-after function returns the substring of the first argument string that follows the first occurrence of the second argument string in the first argument string, or the empty string if the first argument string does not contain the second argument string. For example, substring-after("1999/04/01","/") returns 04/01, and substring-after("1999/04/01","19") returns 99/04/01.
 
-  **Call shape:**
+  **Call shape [`xmlXPathSubstringAfterFunction`](../../docs/core_catalog/bindings/document.lm2#L112880):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubstringAfterFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathSubstringAfterFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1647,14 +1647,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_244a98e0817d89e9).
 
-- [`document\xpath\xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L112886)
+- [`document\xpath\xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L112890)
 
   Implement the substring-before() XPath function string substring-before(string, string) The substring-before function returns the substring of the first argument string that precedes the first occurrence of the second argument string in the first argument string, or the empty string if the first argument string does not contain the second argument string. For example, substring-before("1999/04/01","/") returns 1999.
 
-  **Call shape:**
+  **Call shape [`xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/bindings/document.lm2#L112890):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubstringBeforeFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathSubstringBeforeFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1663,14 +1663,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0a58b934577d8299).
 
-- [`document\xpath\xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L112896)
+- [`document\xpath\xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L112900)
 
   Implement the substring() XPath function string substring(string, number, number?) The substring function returns the substring of the first argument starting at the position specified in the second argument with length specified in the third argument. For example, substring("12345",2,3) returns "234". If the third argument is not specified, it returns the substring starting at the position specified in the second argument and continuing to the end of the string. For example, substring("12345",2) returns "2345". More precisely, each character in the string (see [3.6 Strings]) is considered to have a numeric position: the position of the first character is 1, the position of the second character is 2 and so on. The returned substring contains those characters for which the position of the character is greater than or equal to the second argument and, if the third argument is specified, less than the sum of the second and third arguments; the comparisons and addition used for the above follow the standard IEEE 754 rules. Thus: - substring("12345", 1.5, 2.6) returns "234" - substring("12345", 0, 3) returns "12" - substring("12345", 0 div 0, 3) returns "" - substring("12345", 1, 0 div 0) returns "" - substring("12345", -42, 1 div 0) returns "12345" - substring("12345", -1 div 0, 1 div 0) returns ""
 
-  **Call shape:**
+  **Call shape [`xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L112900):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubstringFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathSubstringFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1679,14 +1679,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_05d0c3bfdc5a6f6c).
 
-- [`document\xpath\xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L112913)
+- [`document\xpath\xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L112917)
 
   Implement the translate() XPath function string translate(string, string, string) The translate function returns the first argument string with occurrences of characters in the second argument string replaced by the character at the corresponding position in the third argument string. For example, translate("bar","abc","ABC") returns the string BAr. If there is a character in the second argument string with no character at a corresponding position in the third argument string (because the second argument string is longer than the third argument string), then occurrences of that character in the first argument string are removed. For example, translate("--aaa--","abc-","ABC") returns "AAA". If a character occurs more than once in second argument string, then the first occurrence determines the replacement character. If the third argument string is longer than the second argument string, then excess characters are ignored.
 
-  **Call shape:**
+  **Call shape [`xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L112917):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTranslateFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathTranslateFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1703,14 +1703,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 | `ctxt`, `nargs` | The XPath evaluation context and built-in function argument count. Actual values are taken from that context’s stack. |
 | `name`, `f`, `ns_uri`, `funcCtxt`, `output`, `depth` | A namespace-qualified function/variable name and its value or callback. Prefix registers a namespace, options configures the context, and output/depth controls diagnostic output. |
 
-- [`document\xpath\xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L112704)
+- [`document\xpath\xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L112708)
 
   Implement the boolean() XPath function boolean boolean(object) The boolean function converts its argument to a boolean as follows: - a number is true if and only if it is neither positive or negative zero nor NaN - a node-set is true if and only if it is non-empty - a string is true if and only if its length is non-zero
 
-  **Call shape:**
+  **Call shape [`xmlXPathBooleanFunction`](../../docs/core_catalog/bindings/document.lm2#L112708):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathBooleanFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathBooleanFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1719,14 +1719,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8f7f00ae00512800).
 
-- [`document\xpath\xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L112712)
+- [`document\xpath\xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L112716)
 
   Implement the ceiling() XPath function number ceiling(number) The ceiling function returns the smallest (closest to negative infinity) number that is not less than the argument and that is an integer.
 
-  **Call shape:**
+  **Call shape [`xmlXPathCeilingFunction`](../../docs/core_catalog/bindings/document.lm2#L112716):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCeilingFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathCeilingFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1735,14 +1735,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_daa165285cffb5b4).
 
-- [`document\xpath\xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L112735)
+- [`document\xpath\xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L112739)
 
   Implement the count() XPath function number count(node-set)
 
-  **Call shape:**
+  **Call shape [`xmlXPathCountFunction`](../../docs/core_catalog/bindings/document.lm2#L112739):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCountFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathCountFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1751,14 +1751,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_834d9d0809ec9251).
 
-- [`document\xpath\xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L112246)
+- [`document\xpath\xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L112250)
 
   Dump the content of the object for debugging purposes
 
-  **Call shape:**
+  **Call shape [`xmlXPathDebugDumpObject`](../../docs/core_catalog/bindings/document.lm2#L112250):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDebugDumpObject(output := input_output; cur := input_cur; depth := input_depth)
+  document\xpath\libxml2\xmlXPathDebugDumpObject(input_output input_cur input_depth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1767,14 +1767,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a0750809b71b23cd).
 
-- [`document\xpath\xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L112742)
+- [`document\xpath\xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L112746)
 
   Implement the false() XPath function boolean false()
 
-  **Call shape:**
+  **Call shape [`xmlXPathFalseFunction`](../../docs/core_catalog/bindings/document.lm2#L112746):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFalseFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathFalseFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1783,14 +1783,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4ba0554ab5bdf235).
 
-- [`document\xpath\xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L112750)
+- [`document\xpath\xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L112754)
 
   Implement the floor() XPath function number floor(number) The floor function returns the largest (closest to positive infinity) number that is not greater than the argument and that is an integer.
 
-  **Call shape:**
+  **Call shape [`xmlXPathFloorFunction`](../../docs/core_catalog/bindings/document.lm2#L112754):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFloorFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathFloorFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1799,16 +1799,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c3165c93a8a12102).
 
-- [`document\xpath\xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L112544)
+- [`document\xpath\xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L112548)
 
   Search in the Function array of the context for the given function.
 
   **Result:** the xmlXPathFunction or NULL if not found
 
-  **Call shape:**
+  **Call shape [`xmlXPathFunctionLookup`](../../docs/core_catalog/bindings/document.lm2#L112548):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFunctionLookup(ctxt := input_ctxt; name := input_name)
+  document\xpath\libxml2\xmlXPathFunctionLookup(input_ctxt input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1817,16 +1817,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fd9ec30bb864cc57).
 
-- [`document\xpath\xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112432)
+- [`document\xpath\xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112436)
 
   Search in the Function array of the context for the given function.
 
   **Result:** the xmlXPathFunction or NULL if not found
 
-  **Call shape:**
+  **Call shape [`xmlXPathFunctionLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112436):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFunctionLookupNS(ctxt := input_ctxt; name := input_name; ns_uri := input_ns_uri)
+  document\xpath\libxml2\xmlXPathFunctionLookupNS(input_ctxt input_name input_ns_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1835,14 +1835,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0d0de7de8028571b).
 
-- [`document\xpath\xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L112760)
+- [`document\xpath\xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L112764)
 
   Implement the id() XPath function node-set id(object) The id function selects elements by their unique ID (see [5.2.1 Unique IDs]). When the argument to id is of type node-set, then the result is the union of the result of applying id to the string value of each of the nodes in the argument node-set. When the argument to id is of any other type, the argument is converted to a string as if by a call to the string function; the string is split into a whitespace-separated list of tokens (whitespace is any sequence of characters matching the production S); the result is a node-set containing the elements in the same document as the context node that have a unique ID equal to any of the tokens in the list.
 
-  **Call shape:**
+  **Call shape [`xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L112764):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIdFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathIdFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1851,14 +1851,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4fb4df294a906b5f).
 
-- [`document\xpath\xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L112770)
+- [`document\xpath\xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L112774)
 
   Implement the lang() XPath function boolean lang(string) The lang function returns true or false depending on whether the language of the context node as specified by xml:lang attributes is the same as or is a sublanguage of the language specified by the argument string. The language of the context node is determined by the value of the xml:lang attribute on the context node, or, if the context node has no xml:lang attribute, by the value of the xml:lang attribute on the nearest ancestor of the context node that has an xml:lang attribute. If there is no such attribute, then lang returns false. If there is such an attribute, then lang returns true if the attribute value is equal to the argument ignoring case, or if there is some suffix starting with - such that the attribute value is equal to the argument ignoring that suffix of the attribute value and ignoring case.
 
-  **Call shape:**
+  **Call shape [`xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L112774):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLangFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathLangFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1867,14 +1867,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fa608e8d0606b372).
 
-- [`document\xpath\xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L112777)
+- [`document\xpath\xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L112781)
 
   The official core of XPath functions.
 
-  **Call shape:**
+  **Call shape [`xmlXPathLastFunction`](../../docs/core_catalog/bindings/document.lm2#L112781):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLastFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathLastFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1883,14 +1883,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_76aeed998620556b).
 
-- [`document\xpath\xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L112787)
+- [`document\xpath\xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L112791)
 
   Implement the local-name() XPath function string local-name(node-set?) The local-name function returns a string containing the local part of the name of the node in the argument node-set that is first in document order. If the node-set is empty or the first node has no name, an empty string is returned. If the argument is omitted it defaults to the context node.
 
-  **Call shape:**
+  **Call shape [`xmlXPathLocalNameFunction`](../../docs/core_catalog/bindings/document.lm2#L112791):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLocalNameFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathLocalNameFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1899,14 +1899,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b2b0d15d8f6776da).
 
-- [`document\xpath\xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L112796)
+- [`document\xpath\xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L112800)
 
   Implement the namespace-uri() XPath function string namespace-uri(node-set?) The namespace-uri function returns a string containing the namespace URI of the expanded name of the node in the argument node-set that is first in document order. If the node-set is empty, the first node has no name, or the expanded name has no namespace URI, an empty string is returned. If the argument is omitted it defaults to the context node.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNamespaceURIFunction`](../../docs/core_catalog/bindings/document.lm2#L112800):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNamespaceURIFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathNamespaceURIFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1915,14 +1915,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1661075d068378ba).
 
-- [`document\xpath\xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L112814)
+- [`document\xpath\xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L112818)
 
   Implement the not() XPath function boolean not(boolean) The not function returns true if its argument is false, and false otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNotFunction`](../../docs/core_catalog/bindings/document.lm2#L112818):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNotFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathNotFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1931,14 +1931,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9d29b9e7ef9c3202).
 
-- [`document\xpath\xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L112821)
+- [`document\xpath\xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L112825)
 
   Implement the number() XPath function number number(object?)
 
-  **Call shape:**
+  **Call shape [`xmlXPathNumberFunction`](../../docs/core_catalog/bindings/document.lm2#L112825):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNumberFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathNumberFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1947,7 +1947,7 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fbcb0dbcee036416).
 
-- [`document\xpath\xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L113575)
+- [`document\xpath\xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L113579)
 
   Get the context node of an XPath context.
 
@@ -1955,10 +1955,10 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   the boolean
 
-  **Call shape:**
+  **Call shape [`xmlXPathPopBoolean`](../../docs/core_catalog/bindings/document.lm2#L113579):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopBoolean(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathPopBoolean(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1967,16 +1967,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1e3725aded023d02).
 
-- [`document\xpath\xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L113586)
+- [`document\xpath\xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L113590)
 
   Pops an external object from the stack, handling conversion if needed. Check error with xmlXPathCheckError.
 
   **Result:** the object
 
-  **Call shape:**
+  **Call shape [`xmlXPathPopExternal`](../../docs/core_catalog/bindings/document.lm2#L113590):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopExternal(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathPopExternal(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1985,16 +1985,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_26b350dd73930988).
 
-- [`document\xpath\xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L113550)
+- [`document\xpath\xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L113554)
 
   Pops a number from the stack, handling conversion if needed. Check error with xmlXPathCheckError.
 
   **Result:** the number
 
-  **Call shape:**
+  **Call shape [`xmlXPathPopNumber`](../../docs/core_catalog/bindings/document.lm2#L113554):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPopNumber(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathPopNumber(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2003,14 +2003,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52e00a71d1694920).
 
-- [`document\xpath\xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L112830)
+- [`document\xpath\xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L112834)
 
   Implement the position() XPath function number position() The position function returns the position of the context node in the context node list. The first position is 1, and so the last position will be equal to last().
 
-  **Call shape:**
+  **Call shape [`xmlXPathPositionFunction`](../../docs/core_catalog/bindings/document.lm2#L112834):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathPositionFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathPositionFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2019,12 +2019,12 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5a6efa668ae9d674).
 
-- [`document\xpath\xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L113428)
+- [`document\xpath\xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L113432)
 
-  **Call shape:**
+  **Call shape [`xmlXPathRegisterAllFunctions`](../../docs/core_catalog/bindings/document.lm2#L113432):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterAllFunctions(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathRegisterAllFunctions(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2033,16 +2033,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c14c33b83b1bf2c8).
 
-- [`document\xpath\xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L112478)
+- [`document\xpath\xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L112482)
 
   Register a new function. If `f` is NULL it unregisters the function
 
   **Result:** 0 in case of success, -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlXPathRegisterFunc`](../../docs/core_catalog/bindings/document.lm2#L112482):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterFunc(ctxt := input_ctxt; name := input_name; f := input_f)
+  document\xpath\libxml2\xmlXPathRegisterFunc(input_ctxt input_name input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2051,14 +2051,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_288cdb32cc5dcebd).
 
-- [`document\xpath\xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L112613)
+- [`document\xpath\xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L112617)
 
   Function Lookup forwarding.
 
-  **Call shape:**
+  **Call shape [`xmlXPathRegisterFuncLookup`](../../docs/core_catalog/bindings/document.lm2#L112617):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterFuncLookup(ctxt := input_ctxt; f := input_f; funcCtxt := input_funcCtxt)
+  document\xpath\libxml2\xmlXPathRegisterFuncLookup(input_ctxt input_f input_funcCtxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2067,16 +2067,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_603fcd6b59623764).
 
-- [`document\xpath\xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L112530)
+- [`document\xpath\xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L112534)
 
   Register a new function. If `f` is NULL it unregisters the function
 
   **Result:** 0 in case of success, -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlXPathRegisterFuncNS`](../../docs/core_catalog/bindings/document.lm2#L112534):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterFuncNS(ctxt := input_ctxt; name := input_name; ns_uri := input_ns_uri; f := input_f)
+  document\xpath\libxml2\xmlXPathRegisterFuncNS(input_ctxt input_name input_ns_uri input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2085,14 +2085,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7bedef9adde3b3ba).
 
-- [`document\xpath\xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113434)
+- [`document\xpath\xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113438)
 
   Cleanup the XPath context data associated to registered functions
 
-  **Call shape:**
+  **Call shape [`xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113438):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisteredFuncsCleanup(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathRegisteredFuncsCleanup(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2101,14 +2101,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bd1ac4478c72dc6c).
 
-- [`document\xpath\xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L112839)
+- [`document\xpath\xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L112843)
 
   Implement the round() XPath function number round(number) The round function returns the number that is closest to the argument and that is an integer. If there are two such numbers, then the one that is closest to positive infinity is returned.
 
-  **Call shape:**
+  **Call shape [`xmlXPathRoundFunction`](../../docs/core_catalog/bindings/document.lm2#L112843):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRoundFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathRoundFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2117,14 +2117,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_07551d2f160be7ae).
 
-- [`document\xpath\xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L112904)
+- [`document\xpath\xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L112908)
 
   Implement the sum() XPath function number sum(node-set) The sum function returns the sum of the values of the nodes in the argument node-set.
 
-  **Call shape:**
+  **Call shape [`xmlXPathSumFunction`](../../docs/core_catalog/bindings/document.lm2#L112908):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSumFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathSumFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2133,14 +2133,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e397fa5142837424).
 
-- [`document\xpath\xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L112920)
+- [`document\xpath\xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L112924)
 
   Implement the true() XPath function boolean true()
 
-  **Call shape:**
+  **Call shape [`xmlXPathTrueFunction`](../../docs/core_catalog/bindings/document.lm2#L112924):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTrueFunction(ctxt := input_ctxt; nargs := input_nargs)
+  document\xpath\libxml2\xmlXPathTrueFunction(input_ctxt input_nargs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2149,16 +2149,16 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2a0cdf6e15c96faf).
 
-- [`document\xpath\xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L113633)
+- [`document\xpath\xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L113637)
 
   Pops the top XPath object from the value stack
 
   **Result:** the XPath object just removed
 
-  **Call shape:**
+  **Call shape [`xmlXPathValuePop`](../../docs/core_catalog/bindings/document.lm2#L113637):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathValuePop(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathValuePop(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2177,14 +2177,14 @@ A context holds the current node, namespaces, variables and available functions.
 | `ctxt`, `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `name`, `value`, `ns_uri`, `prefix`, `f`, `data`, `handler`, `error` | A namespace-qualified function/variable name and its value or callback. Prefix registers a namespace, options configures the context, and output/depth controls diagnostic output. |
 
-- [`document\xpath\xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L113643)
+- [`document\xpath\xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L113647)
 
   Implement the add operation on XPath objects: The numeric operators convert their operands to numbers as if by calling the number function.
 
-  **Call shape:**
+  **Call shape [`xmlXPathAddValues`](../../docs/core_catalog/bindings/document.lm2#L113647):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathAddValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathAddValues(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2193,16 +2193,16 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ded10846348ea894).
 
-- [`document\xpath\xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L112937)
+- [`document\xpath\xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L112941)
 
   Implement the compare operation on XPath objects: `arg1` < `arg2` (1, 1, ... `arg1` <= `arg2` (1, 0, ... `arg1` > `arg2` (0, 1, ... `arg1` >= `arg2` (0, 0, ...
 
   **Result:** 1 if the comparison succeeded, 0 if it failed
 
-  **Call shape:**
+  **Call shape [`xmlXPathCompareValues`](../../docs/core_catalog/bindings/document.lm2#L112941):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathCompareValues(ctxt := input_ctxt; inf := input_inf; strict := input_strict)
+  document\xpath\libxml2\xmlXPathCompareValues(input_ctxt input_inf input_strict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2211,16 +2211,16 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e887f11e6c38c685).
 
-- [`document\xpath\xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L112646)
+- [`document\xpath\xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L112650)
 
   Creates/frees an object cache on the XPath context. If activates XPath objects (xmlXPathObject) will be cached internally to be reused.
 
   **Result:** 0 if the setting succeeded, and -1 on API or internal errors.
 
-  **Call shape:**
+  **Call shape [`xmlXPathContextSetCache`](../../docs/core_catalog/bindings/document.lm2#L112650):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathContextSetCache(ctxt := input_ctxt; active := input_active; value := input_value; options := input_options)
+  document\xpath\libxml2\xmlXPathContextSetCache(input_ctxt input_active input_value input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2229,14 +2229,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c73836ce5842dab2).
 
-- [`document\xpath\xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L112232)
+- [`document\xpath\xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L112236)
 
   Dumps the tree of the compiled XPath expression.
 
-  **Call shape:**
+  **Call shape [`xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/bindings/document.lm2#L112236):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDebugDumpCompExpr(output := input_output; comp := input_comp; depth := input_depth)
+  document\xpath\libxml2\xmlXPathDebugDumpCompExpr(input_output input_comp input_depth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2245,17 +2245,17 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_62dd17ecd545ce16).
 
-- [`document\xpath\xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L113251)
+- [`document\xpath\xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L113255)
 
   Implements the EXSLT - Sets difference() function: node-set set:difference (node-set, node-set)
 
   **Result:** the difference between the two node sets, or nodes1 if
   nodes2 is empty
 
-  **Call shape:**
+  **Call shape [`xmlXPathDifference`](../../docs/core_catalog/bindings/document.lm2#L113255):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDifference(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathDifference(input_nodes1 input_nodes2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2264,17 +2264,17 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_550cbb81c199965c).
 
-- [`document\xpath\xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L113231)
+- [`document\xpath\xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L113235)
 
   Implements the EXSLT - Sets distinct() function: node-set set:distinct (node-set) `nodes` is sorted by document order, then exslSetsDistinctSorted is called with the sorted node-set
 
   **Result:** a subset of the nodes contained in `nodes`, or `nodes` if
   it is empty
 
-  **Call shape:**
+  **Call shape [`xmlXPathDistinct`](../../docs/core_catalog/bindings/document.lm2#L113235):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDistinct(nodes := input_nodes)
+  document\xpath\libxml2\xmlXPathDistinct(input_nodes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2283,17 +2283,17 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_26530c2bc76e724a).
 
-- [`document\xpath\xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L113238)
+- [`document\xpath\xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L113242)
 
   Implements the EXSLT - Sets distinct() function: node-set set:distinct (node-set)
 
   **Result:** a subset of the nodes contained in `nodes`, or `nodes` if
   it is empty
 
-  **Call shape:**
+  **Call shape [`xmlXPathDistinctSorted`](../../docs/core_catalog/bindings/document.lm2#L113242):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDistinctSorted(nodes := input_nodes)
+  document\xpath\libxml2\xmlXPathDistinctSorted(input_nodes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2302,30 +2302,30 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8192329edc072cfb).
 
-- [`document\xpath\xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L113648)
+- [`document\xpath\xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L113652)
 
-  **Call shape:**
+  **Call shape [`xmlXPathDivValues`](../../docs/core_catalog/bindings/document.lm2#L113652):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathDivValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathDivValues(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [xpathInternals.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L535)
+  Source: [xpathInternals.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L535) · [xpath.c:6054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L6054)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_43583401e61216e3).
 
-- [`document\xpath\xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113561)
+- [`document\xpath\xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113565)
 
   Implement the equal operation on XPath objects content: `arg1` == `arg2`
 
   **Result:** 0 or 1 depending on the results of the test.
 
-  **Call shape:**
+  **Call shape [`xmlXPathEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113565):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathEqualValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathEqualValues(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2334,14 +2334,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de6fbfff926eb799).
 
-- [`document\xpath\xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L112691)
+- [`document\xpath\xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L112695)
 
   Handle an XPath error
 
-  **Call shape:**
+  **Call shape [`xmlXPathErr`](../../docs/core_catalog/bindings/document.lm2#L112695):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathErr(ctxt := input_ctxt; error := input_error)
+  document\xpath\libxml2\xmlXPathErr(input_ctxt input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2350,14 +2350,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_67d6d0623580e8e8).
 
-- [`document\xpath\xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L113413)
+- [`document\xpath\xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L113417)
 
   Free up the memory allocated by `comp`
 
-  **Call shape:**
+  **Call shape [`xmlXPathFreeCompExpr`](../../docs/core_catalog/bindings/document.lm2#L113417):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeCompExpr(comp := input_comp)
+  document\xpath\libxml2\xmlXPathFreeCompExpr(input_comp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2366,14 +2366,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9ca042a9f564b60e).
 
-- [`document\xpath\xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L113423)
+- [`document\xpath\xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L113427)
 
   Free up an xmlXPathContext
 
-  **Call shape:**
+  **Call shape [`xmlXPathFreeContext`](../../docs/core_catalog/bindings/document.lm2#L113427):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathFreeContext(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathFreeContext(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2382,9 +2382,9 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d93add72941a46ab).
 
-- [`document\xpath\xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L113106)
+- [`document\xpath\xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L113110)
 
-  **Call shape:**
+  **Call shape [`xmlXPathInit`](../../docs/core_catalog/bindings/document.lm2#L113110):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathInit()
@@ -2396,17 +2396,17 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0e43873c1d780808).
 
-- [`document\xpath\xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L113259)
+- [`document\xpath\xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L113263)
 
   Implements the EXSLT - Sets intersection() function: node-set set:intersection (node-set, node-set)
 
   **Result:** a node set comprising the nodes that are within both the
   node sets passed as arguments
 
-  **Call shape:**
+  **Call shape [`xmlXPathIntersection`](../../docs/core_catalog/bindings/document.lm2#L113263):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIntersection(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathIntersection(input_nodes1 input_nodes2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2415,16 +2415,16 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e2fb9f199c992a2c).
 
-- [`document\xpath\xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L112115)
+- [`document\xpath\xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L112119)
 
   Checks whether a double is an infinity.
 
   **Result:** 1 if the value is +Infinite, -1 if -Infinite, 0 otherwise
 
-  **Call shape:**
+  **Call shape [`xmlXPathIsInf`](../../docs/core_catalog/bindings/document.lm2#L112119):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIsInf(val := input_val)
+  document\xpath\libxml2\xmlXPathIsInf(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2433,16 +2433,16 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_650358de62fd89d5).
 
-- [`document\xpath\xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L112122)
+- [`document\xpath\xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L112126)
 
   Checks whether a double is a NaN.
 
   **Result:** 1 if the value is a NaN, 0 otherwise
 
-  **Call shape:**
+  **Call shape [`xmlXPathIsNaN`](../../docs/core_catalog/bindings/document.lm2#L112126):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathIsNaN(val := input_val)
+  document\xpath\libxml2\xmlXPathIsNaN(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2451,7 +2451,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1e13cd6aad20c374).
 
-- [`document\xpath\xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L113269)
+- [`document\xpath\xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L113273)
 
   Implements the EXSLT - Sets leading() function: node-set set:leading (node-set, node-set) `nodes1` and `nodes2` are sorted by document order, then exslSetsLeadingSorted is called.
 
@@ -2459,10 +2459,10 @@ A context holds the current node, namespaces, variables and available functions.
   in document order, `nodes1` if `nodes2` is NULL or empty or
   an empty node-set if `nodes1` doesn't contain `nodes2`
 
-  **Call shape:**
+  **Call shape [`xmlXPathLeading`](../../docs/core_catalog/bindings/document.lm2#L113273):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLeading(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathLeading(input_nodes1 input_nodes2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2471,7 +2471,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_29a54e3673adfec0).
 
-- [`document\xpath\xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L113278)
+- [`document\xpath\xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L113282)
 
   Implements the EXSLT - Sets leading() function: node-set set:leading (node-set, node-set)
 
@@ -2479,10 +2479,10 @@ A context holds the current node, namespaces, variables and available functions.
   in document order, `nodes1` if `nodes2` is NULL or empty or
   an empty node-set if `nodes1` doesn't contain `nodes2`
 
-  **Call shape:**
+  **Call shape [`xmlXPathLeadingSorted`](../../docs/core_catalog/bindings/document.lm2#L113282):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathLeadingSorted(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathLeadingSorted(input_nodes1 input_nodes2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2491,14 +2491,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_815755c60c10519c).
 
-- [`document\xpath\xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L113661)
+- [`document\xpath\xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L113665)
 
   Implement the mod operation on XPath objects: `arg1` / `arg2` The numeric operators convert their operands to numbers as if by calling the number function.
 
-  **Call shape:**
+  **Call shape [`xmlXPathModValues`](../../docs/core_catalog/bindings/document.lm2#L113665):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathModValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathModValues(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2507,14 +2507,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_68d8053e4fd5bed2).
 
-- [`document\xpath\xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L113668)
+- [`document\xpath\xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L113672)
 
   Implement the multiply operation on XPath objects: The numeric operators convert their operands to numbers as if by calling the number function.
 
-  **Call shape:**
+  **Call shape [`xmlXPathMultValues`](../../docs/core_catalog/bindings/document.lm2#L113672):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathMultValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathMultValues(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2523,16 +2523,16 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6defbb6bce188531).
 
-- [`document\xpath\xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113568)
+- [`document\xpath\xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113572)
 
   Implement the equal operation on XPath objects content: `arg1` == `arg2`
 
   **Result:** 0 or 1 depending on the results of the test.
 
-  **Call shape:**
+  **Call shape [`xmlXPathNotEqualValues`](../../docs/core_catalog/bindings/document.lm2#L113572):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNotEqualValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathNotEqualValues(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2541,16 +2541,16 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8dc1073419b8f99c).
 
-- [`document\xpath\xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L112571)
+- [`document\xpath\xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L112575)
 
   Search in the namespace declaration array of the context for the given namespace name associated to the given prefix
 
   **Result:** the value or NULL if not found
 
-  **Call shape:**
+  **Call shape [`xmlXPathNsLookup`](../../docs/core_catalog/bindings/document.lm2#L112575):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathNsLookup(ctxt := input_ctxt; prefix := input_prefix)
+  document\xpath\libxml2\xmlXPathNsLookup(input_ctxt input_prefix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2559,17 +2559,17 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f102ce203be0b41a).
 
-- [`document\xpath\xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L113142)
+- [`document\xpath\xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L113146)
 
   Evaluation functions.
 
   **Result:** the number of elements found in the document or -1 in case
   of error.
 
-  **Call shape:**
+  **Call shape [`xmlXPathOrderDocElems`](../../docs/core_catalog/bindings/document.lm2#L113146):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathOrderDocElems(doc := input_doc)
+  document\xpath\libxml2\xmlXPathOrderDocElems(input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2578,16 +2578,16 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_64a73dd20392b66f).
 
-- [`document\xpath\xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L112462)
+- [`document\xpath\xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L112466)
 
   Extending a context.
 
   **Result:** 0 in case of success, -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlXPathRegisterNs`](../../docs/core_catalog/bindings/document.lm2#L112466):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterNs(ctxt := input_ctxt; prefix := input_prefix; ns_uri := input_ns_uri)
+  document\xpath\libxml2\xmlXPathRegisterNs(input_ctxt input_prefix input_ns_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2596,16 +2596,16 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d7fc1fa7caf3eddc).
 
-- [`document\xpath\xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L112512)
+- [`document\xpath\xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L112516)
 
   Register a new variable value. If `value` is NULL it unregisters the variable
 
   **Result:** 0 in case of success, -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlXPathRegisterVariable`](../../docs/core_catalog/bindings/document.lm2#L112516):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterVariable(ctxt := input_ctxt; name := input_name; value := input_value)
+  document\xpath\libxml2\xmlXPathRegisterVariable(input_ctxt input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2614,14 +2614,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0e48b195741ab30d).
 
-- [`document\xpath\xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112627)
+- [`document\xpath\xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112631)
 
   Variable Lookup forwarding.
 
-  **Call shape:**
+  **Call shape [`xmlXPathRegisterVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112631):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterVariableLookup(ctxt := input_ctxt; f := input_f; data := input_data)
+  document\xpath\libxml2\xmlXPathRegisterVariableLookup(input_ctxt input_f input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2630,16 +2630,16 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d209e18a4ff2d866).
 
-- [`document\xpath\xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L112496)
+- [`document\xpath\xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L112500)
 
   Register a new variable value. If `value` is NULL it unregisters the variable
 
   **Result:** 0 in case of success, -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlXPathRegisterVariableNS`](../../docs/core_catalog/bindings/document.lm2#L112500):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisterVariableNS(ctxt := input_ctxt; name := input_name; ns_uri := input_ns_uri; value := input_value)
+  document\xpath\libxml2\xmlXPathRegisterVariableNS(input_ctxt input_name input_ns_uri input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2648,14 +2648,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_efa0efbdce6428ac).
 
-- [`document\xpath\xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113440)
+- [`document\xpath\xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113444)
 
   Cleanup the XPath context data associated to registered variables
 
-  **Call shape:**
+  **Call shape [`xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/bindings/document.lm2#L113444):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisteredNsCleanup(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathRegisteredNsCleanup(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2664,14 +2664,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0ddd0d2ca819af21).
 
-- [`document\xpath\xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L113446)
+- [`document\xpath\xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L113450)
 
   Cleanup the XPath context data associated to registered variables
 
-  **Call shape:**
+  **Call shape [`xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/bindings/document.lm2#L113450):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathRegisteredVariablesCleanup(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathRegisteredVariablesCleanup(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2680,14 +2680,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4d74acf28d9180dd).
 
-- [`document\xpath\xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112599)
+- [`document\xpath\xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112603)
 
   Register a callback function that will be called on errors and warnings. If handler is NULL, the error handler will be deactivated.
 
-  **Call shape:**
+  **Call shape [`xmlXPathSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L112603):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSetErrorHandler(ctxt := input_ctxt; handler := input_handler; context := input_context)
+  document\xpath\libxml2\xmlXPathSetErrorHandler(input_ctxt input_handler input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2696,14 +2696,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_96c765bb57883456).
 
-- [`document\xpath\xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L113681)
+- [`document\xpath\xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L113685)
 
   Implement the subtraction operation on XPath objects: The numeric operators convert their operands to numbers as if by calling the number function.
 
-  **Call shape:**
+  **Call shape [`xmlXPathSubValues`](../../docs/core_catalog/bindings/document.lm2#L113685):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathSubValues(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathSubValues(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2712,7 +2712,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_838bd8628e29306d).
 
-- [`document\xpath\xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L113288)
+- [`document\xpath\xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L113292)
 
   Implements the EXSLT - Sets trailing() function: node-set set:trailing (node-set, node-set) `nodes1` and `nodes2` are sorted by document order, then #xmlXPathTrailingSorted is called.
 
@@ -2720,10 +2720,10 @@ A context holds the current node, namespaces, variables and available functions.
   in document order, `nodes1` if `nodes2` is NULL or empty or
   an empty node-set if `nodes1` doesn't contain `nodes2`
 
-  **Call shape:**
+  **Call shape [`xmlXPathTrailing`](../../docs/core_catalog/bindings/document.lm2#L113292):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTrailing(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathTrailing(input_nodes1 input_nodes2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2732,7 +2732,7 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6f8da4bbd83f6f52).
 
-- [`document\xpath\xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L113297)
+- [`document\xpath\xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L113301)
 
   Implements the EXSLT - Sets trailing() function: node-set set:trailing (node-set, node-set)
 
@@ -2740,10 +2740,10 @@ A context holds the current node, namespaces, variables and available functions.
   in document order, `nodes1` if `nodes2` is NULL or empty or
   an empty node-set if `nodes1` doesn't contain `nodes2`
 
-  **Call shape:**
+  **Call shape [`xmlXPathTrailingSorted`](../../docs/core_catalog/bindings/document.lm2#L113301):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathTrailingSorted(nodes1 := input_nodes1; nodes2 := input_nodes2)
+  document\xpath\libxml2\xmlXPathTrailingSorted(input_nodes1 input_nodes2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2752,14 +2752,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_68884cd86137e08f).
 
-- [`document\xpath\xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L113688)
+- [`document\xpath\xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L113692)
 
   Implement the unary - operation on an XPath object The numeric operators convert their operands to numbers as if by calling the number function.
 
-  **Call shape:**
+  **Call shape [`xmlXPathValueFlipSign`](../../docs/core_catalog/bindings/document.lm2#L113692):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathValueFlipSign(ctxt := input_ctxt)
+  document\xpath\libxml2\xmlXPathValueFlipSign(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2768,16 +2768,16 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f589ce2097a734f).
 
-- [`document\xpath\xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L113097)
+- [`document\xpath\xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L113101)
 
   Pushes a new XPath object on top of the value stack. If value is NULL, a memory error is recorded in the parser context.
 
   **Result:** the number of items on the value stack, or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlXPathValuePush`](../../docs/core_catalog/bindings/document.lm2#L113101):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathValuePush(ctxt := input_ctxt; value := input_value)
+  document\xpath\libxml2\xmlXPathValuePush(input_ctxt input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2786,16 +2786,16 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0142487b05107d3c).
 
-- [`document\xpath\xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112557)
+- [`document\xpath\xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112561)
 
   Search in the Variable array of the context for the given variable value.
 
   **Result:** a copy of the value or NULL if not found
 
-  **Call shape:**
+  **Call shape [`xmlXPathVariableLookup`](../../docs/core_catalog/bindings/document.lm2#L112561):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathVariableLookup(ctxt := input_ctxt; name := input_name)
+  document\xpath\libxml2\xmlXPathVariableLookup(input_ctxt input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2804,16 +2804,16 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d861b445713c5c93).
 
-- [`document\xpath\xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112447)
+- [`document\xpath\xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112451)
 
   Search in the Variable array of the context for the given variable value.
 
   **Result:** the a copy of the value or NULL if not found
 
-  **Call shape:**
+  **Call shape [`xmlXPathVariableLookupNS`](../../docs/core_catalog/bindings/document.lm2#L112451):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPathVariableLookupNS(ctxt := input_ctxt; name := input_name; ns_uri := input_ns_uri)
+  document\xpath\libxml2\xmlXPathVariableLookupNS(input_ctxt input_name input_ns_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2822,14 +2822,14 @@ A context holds the current node, namespaces, variables and available functions.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_001a0653d1d3ad11).
 
-- [`document\xpath\xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L112679)
+- [`document\xpath\xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L112683)
 
   Error reporting.
 
-  **Call shape:**
+  **Call shape [`xmlXPatherror`](../../docs/core_catalog/bindings/document.lm2#L112683):**
 
   ```lm2
-  document\xpath\libxml2\xmlXPatherror(ctxt := input_ctxt; file := input_file; line := input_line; no := input_no)
+  document\xpath\libxml2\xmlXPatherror(input_ctxt input_file input_line input_no)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

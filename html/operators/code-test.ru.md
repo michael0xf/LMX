@@ -33,7 +33,7 @@
 
   Проверка, которая записывает результат в журнал и прерывает исполнение при неуспехе.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDLTest_Assert`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_test_assert.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L51) · [SDL_test_assert.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L57)
 
@@ -45,7 +45,7 @@
 
   **Результат:** Значение assertCondition; вызывающий код может использовать его, чтобы при необходимости прервать исполнение.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDLTest_AssertCheck`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_test_assert.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L59) · [SDL_test_assert.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L67)
 
@@ -55,7 +55,7 @@
 
   Явно отметить проверку как пройденную без проверки условия. Обновляет счётчик проверок.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDLTest_AssertPass`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_test_assert.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L69) · [SDL_test_assert.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L74)
 
@@ -67,7 +67,7 @@
 
   **Результат:** TEST_RESULT_PASSED, TEST_RESULT_FAILED или TEST_RESULT_NO_ASSERT.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L2981):**
 
   ```lm2
   code\test\sdl\SDLTest_AssertSummaryToTestResult()
@@ -83,7 +83,7 @@
 
   Сводка журналов всех утверждений (всего, успешно, неудачно) с момента последнего сброса как INFO или ERROR.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3019):**
 
   ```lm2
   code\test\sdl\SDLTest_LogAssertSummary()
@@ -99,7 +99,7 @@
 
   Сбрасывает счетчики сводки утверждений в ноль.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3031):**
 
   ```lm2
   code\test\sdl\SDLTest_ResetAssertSummary()
@@ -131,7 +131,7 @@ Runner связывает подготовку, отдельные провер�
 
   Очистка texture, используемых function рисования шрифтов.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3007):**
 
   ```lm2
   code\test\sdl\SDLTest_CleanupTextDrawing()
@@ -147,10 +147,10 @@ Runner связывает подготовку, отдельные провер�
 
   Отрисовывает различную информацию об окне (положение, размер и т. д.) в средство визуализации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L2805):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonDrawWindowInfo(renderer := input_renderer; window := input_window; usedHeight := input_usedHeight)
+  code\test\sdl\SDLTest_CommonDrawWindowInfo(input_renderer input_window input_usedHeight)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -165,10 +165,10 @@ Runner связывает подготовку, отдельные провер�
 
   **Результат:** true в случае успеха, false в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L2773):**
 
   ```lm2
-  code\test\sdl\SDLTest_DrawCharacter(renderer := input_renderer; x := input_x; y := input_y; c := input_c)
+  code\test\sdl\SDLTest_DrawCharacter(input_renderer input_x input_y input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -183,10 +183,10 @@ Runner связывает подготовку, отдельные провер�
 
   **Результат:** true в случае успеха, false в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L2791):**
 
   ```lm2
-  code\test\sdl\SDLTest_DrawString(renderer := input_renderer; x := input_x; y := input_y; s := input_s)
+  code\test\sdl\SDLTest_DrawString(input_renderer input_x input_y input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -199,7 +199,7 @@ Runner связывает подготовку, отдельные провер�
 
   Добавить текст в окно вывода многострочного текста
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDLTest_TextWindowAddText`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_test_font.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L110) · [SDL_test_font.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L123)
 
@@ -209,10 +209,10 @@ Runner связывает подготовку, отдельные провер�
 
   Добавить текст в окно вывода многострочного текста
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L2743):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowAddTextWithLength(textwin := input_textwin; text := input_text; len := input_len)
+  code\test\sdl\SDLTest_TextWindowAddTextWithLength(input_textwin input_text input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -225,10 +225,10 @@ Runner связывает подготовку, отдельные провер�
 
   Очистить текст в окне вывода многострочного текста
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3134):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowClear(textwin := input_textwin)
+  code\test\sdl\SDLTest_TextWindowClear(input_textwin)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -243,10 +243,10 @@ Runner связывает подготовку, отдельные провер�
 
   **Результат:** новое окно или NULL в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2376):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowCreate(x := input_x; y := input_y; w := input_w; h := input_h)
+  code\test\sdl\SDLTest_TextWindowCreate(input_x input_y input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -259,10 +259,10 @@ Runner связывает подготовку, отдельные провер�
 
   Освободите память, связанную с окном вывода многострочного текста.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3140):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowDestroy(textwin := input_textwin)
+  code\test\sdl\SDLTest_TextWindowDestroy(input_textwin)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,10 +275,10 @@ Runner связывает подготовку, отдельные провер�
 
   Отображение окна вывода многострочного текста
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L2755):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowDisplay(textwin := input_textwin; renderer := input_renderer)
+  code\test\sdl\SDLTest_TextWindowDisplay(input_textwin input_renderer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -306,10 +306,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** количество обработанных argument (например, 1 для --fullscreen, 2 для --video [videodriver] или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L2636):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonArg(state := input_state; index := input_index)
+  code\test\sdl\SDLTest_CommonArg(input_state input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -324,10 +324,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** недавно выделенный object общего состояния.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L2860):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonCreateState(argv := input_argv; flags := input_flags)
+  code\test\sdl\SDLTest_CommonCreateState(input_argv input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -342,10 +342,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** false, если приложение должно закрыться, в противном случае — true.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L2652):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonDefaultArgs(state := input_state; argc := input_argc; argv := input_argv)
+  code\test\sdl\SDLTest_CommonDefaultArgs(input_state input_argc input_argv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -358,10 +358,10 @@ Runner задаёт начало, выполнение и завершение �
 
   Освободите общий object состояния.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3058):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonDestroyState(state := input_state)
+  code\test\sdl\SDLTest_CommonDestroyState(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -374,10 +374,10 @@ Runner задаёт начало, выполнение и завершение �
 
   Общий event handler для тестовых окон, если вы используете стандартный SDL_main.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L2666):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonEvent(state := input_state; event := input_event; done := input_done)
+  code\test\sdl\SDLTest_CommonEvent(input_state input_event input_done)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -392,10 +392,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** Значение, подходящее для возврата из SDL_AppEvent().
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L2607):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonEventMainCallbacks(state := input_state; event := input_event)
+  code\test\sdl\SDLTest_CommonEventMainCallbacks(input_state input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -410,10 +410,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** true, если инициализация прошла успешно, в противном случае — false
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3049):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonInit(state := input_state)
+  code\test\sdl\SDLTest_CommonInit(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,10 +426,10 @@ Runner задаёт начало, выполнение и завершение �
 
   Регистрирует информацию об использовании командной строки.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L2622):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonLogUsage(state := input_state; argv0 := input_argv0; options := input_options)
+  code\test\sdl\SDLTest_CommonLogUsage(input_state input_argv0 input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -442,10 +442,10 @@ Runner задаёт начало, выполнение и завершение �
 
   Закройте тестовое окно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3064):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonQuit(state := input_state)
+  code\test\sdl\SDLTest_CommonQuit(input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -460,10 +460,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** 0, если левый и правый блоки memory равны, ненулевой, если они не равны.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L2578):**
 
   ```lm2
-  code\test\sdl\SDLTest_CompareMemory(actual := input_actual; size_actual := input_size_actual; reference := input_reference; size_reference := input_size_reference)
+  code\test\sdl\SDLTest_CompareMemory(input_actual input_size_actual input_reference input_size_reference)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -478,10 +478,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** 0, если сравнение удалось, >0 (=количество пикселей, для которых сравнение не удалось), если сравнение не удалось, -1, если какая-либо из поверхностей была NULL, -2 , если размеры поверхностей различаются.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L2823):**
 
   ```lm2
-  code\test\sdl\SDLTest_CompareSurfaces(surface := input_surface; referenceSurface := input_referenceSurface; allowable_error := input_allowable_error)
+  code\test\sdl\SDLTest_CompareSurfaces(input_surface input_referenceSurface input_allowable_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -492,15 +492,15 @@ Runner задаёт начало, выполнение и завершение �
 
 - [`code\test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L2830)
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L2830):**
 
   ```lm2
-  code\test\sdl\SDLTest_CompareSurfacesIgnoreTransparentPixels(surface := input_surface; referenceSurface := input_referenceSurface; allowable_error := input_allowable_error)
+  code\test\sdl\SDLTest_CompareSurfacesIgnoreTransparentPixels(input_surface input_referenceSurface input_allowable_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_test_compare.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h#L55)
+  Источник: [SDL_test_compare.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h#L55) · [SDL_test_compare.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_compare.c#L199)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5334caecdb104eb2).
 
@@ -510,10 +510,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L2704):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32Calc(crcContext := input_crcContext; inBuf := input_inBuf; inLen := input_inLen; crc32 := input_crc32)
+  code\test\sdl\SDLTest_Crc32Calc(input_crcContext input_inBuf input_inLen input_crc32)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -526,10 +526,10 @@ Runner задаёт начало, выполнение и завершение �
 
   Включить блок memory в crc
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L2713):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32CalcBuffer(crcContext := input_crcContext; inBuf := input_inBuf; inLen := input_inLen; crc32 := input_crc32)
+  code\test\sdl\SDLTest_Crc32CalcBuffer(input_crcContext input_inBuf input_inLen input_crc32)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -542,10 +542,10 @@ Runner задаёт начало, выполнение и завершение �
 
   Завершить расчет CRC
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L2679):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32CalcEnd(crcContext := input_crcContext; crc32 := input_crc32)
+  code\test\sdl\SDLTest_Crc32CalcEnd(input_crcContext input_crc32)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -558,10 +558,10 @@ Runner задаёт начало, выполнение и завершение �
 
   Та же процедура, разбитая на три этапа
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L2686):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32CalcStart(crcContext := input_crcContext; crc32 := input_crc32)
+  code\test\sdl\SDLTest_Crc32CalcStart(input_crcContext input_crc32)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -576,10 +576,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3076):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32Done(crcContext := input_crcContext)
+  code\test\sdl\SDLTest_Crc32Done(input_crcContext)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -594,10 +594,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3083):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32Init(crcContext := input_crcContext)
+  code\test\sdl\SDLTest_Crc32Init(input_crcContext)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -612,10 +612,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** результат тестового запуска: 0, если все тесты пройдены, 1, если какие-либо тесты не пройдены.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L2593):**
 
   ```lm2
-  code\test\sdl\SDLTest_CreateTestSuiteRunner(state := input_state; testSuites := input_testSuites)
+  code\test\sdl\SDLTest_CreateTestSuiteRunner(input_state input_testSuites)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -628,10 +628,10 @@ Runner задаёт начало, выполнение и завершение �
 
   Уничтожьте средство запуска набора тестов. Он отменит регистрацию argument командной строки в общем состоянии SDL.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3124):**
 
   ```lm2
-  code\test\sdl\SDLTest_DestroyTestSuiteRunner(runner := input_runner)
+  code\test\sdl\SDLTest_DestroyTestSuiteRunner(input_runner)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -648,10 +648,10 @@ Runner задаёт начало, выполнение и завершение �
 
   Результат тестового запуска; 0, если все тесты пройдены, 1, если какие-либо тесты не пройдены.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3115):**
 
   ```lm2
-  code\test\sdl\SDLTest_ExecuteTestSuiteRunner(runner := input_runner)
+  code\test\sdl\SDLTest_ExecuteTestSuiteRunner(input_runner)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -666,10 +666,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** Исходная string с нулевым завершением, равная входному buffer в случае успеха, NULL в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L2846):**
 
   ```lm2
-  code\test\sdl\SDLTest_GenerateRunSeed(buffer := input_buffer; length := input_length)
+  code\test\sdl\SDLTest_GenerateRunSeed(input_buffer input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -682,7 +682,7 @@ Runner задаёт начало, выполнение и завершение �
 
   Печатает данное сообщение с отметкой времени в категории TEST и приоритетом INFO.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDLTest_Log`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_test_log.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L53) · [SDL_test_log.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L58)
 
@@ -692,7 +692,7 @@ Runner задаёт начало, выполнение и завершение �
 
   Распечатайте журнал всех невыполненных ассигнований
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3013):**
 
   ```lm2
   code\test\sdl\SDLTest_LogAllocations()
@@ -708,7 +708,7 @@ Runner задаёт начало, выполнение и завершение �
 
   Печатает данное сообщение с отметкой времени в категории TEST и приоритетом ERROR.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDLTest_LogError`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_test_log.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L70) · [SDL_test_log.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L75)
 
@@ -718,10 +718,10 @@ Runner задаёт начало, выполнение и завершение �
 
   Печатает заданный префикс и buffer. Непечатаемые символы в необработанных данных заменяются печатными альтернативами.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L2560):**
 
   ```lm2
-  code\test\sdl\SDLTest_LogEscapedString(prefix := input_prefix; buffer := input_buffer; size := input_size)
+  code\test\sdl\SDLTest_LogEscapedString(input_prefix input_buffer input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -734,7 +734,7 @@ Runner задаёт начало, выполнение и завершение �
 
   Печатает данное сообщение с отметкой времени в категории TEST и заданным приоритетом.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDLTest_LogMessage`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_test_log.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L45) · [SDL_test_log.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L51)
 
@@ -744,10 +744,10 @@ Runner задаёт начало, выполнение и завершение �
 
   полное вычисление дайджеста
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3095):**
 
   ```lm2
-  code\test\sdl\SDLTest_Md5Final(mdContext := input_mdContext)
+  code\test\sdl\SDLTest_Md5Final(input_mdContext)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -760,10 +760,10 @@ Runner задаёт начало, выполнение и завершение �
 
   инициализировать context
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3102):**
 
   ```lm2
-  code\test\sdl\SDLTest_Md5Init(mdContext := input_mdContext)
+  code\test\sdl\SDLTest_Md5Init(input_mdContext)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,10 +776,10 @@ Runner задаёт начало, выполнение и завершение �
 
   обновить дайджест из данных переменной длины
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L2729):**
 
   ```lm2
-  code\test\sdl\SDLTest_Md5Update(mdContext := input_mdContext; inBuf := input_inBuf; inLen := input_inLen)
+  code\test\sdl\SDLTest_Md5Update(input_mdContext input_inBuf input_inLen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -792,10 +792,10 @@ Runner задаёт начало, выполнение и завершение �
 
   Распечатайте подробную информацию о событии.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L2358):**
 
   ```lm2
-  code\test\sdl\SDLTest_PrintEvent(event := input_event)
+  code\test\sdl\SDLTest_PrintEvent(input_event)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -808,7 +808,7 @@ Runner задаёт начало, выполнение и завершение �
 
   Заполните распределения случайными данными
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3025):**
 
   ```lm2
   code\test\sdl\SDLTest_RandFillAllocations()
@@ -824,7 +824,7 @@ Runner задаёт начало, выполнение и завершение �
 
   Начните отслеживать распределение memory SDL
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3037):**
 
   ```lm2
   code\test\sdl\SDLTest_TrackAllocations()
@@ -850,10 +850,10 @@ Runner задаёт начало, выполнение и завершение �
 
   Инициализирует фаззер для теста
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2348):**
 
   ```lm2
-  code\test\sdl\SDLTest_FuzzerInit(execKey := input_execKey)
+  code\test\sdl\SDLTest_FuzzerInit(input_execKey)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -868,7 +868,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** количество вызовов.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L2988):**
 
   ```lm2
   code\test\sdl\SDLTest_GetFuzzerInvocationCount()
@@ -886,7 +886,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** вновь выделенная случайная string; или NULL, если длина недопустима или string невозможно выделить.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L2999):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomAsciiString()
@@ -904,10 +904,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** вновь выделенная случайная string; или NULL, если размер недействителен или string невозможно выделить.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2401):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomAsciiStringOfSize(size := input_size)
+  code\test\sdl\SDLTest_RandomAsciiStringOfSize(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -922,10 +922,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** вновь выделенная случайная string; или NULL, если maxLength недействителен или string невозможно выделить.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2389):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomAsciiStringWithMaximumLength(maxLength := input_maxLength)
+  code\test\sdl\SDLTest_RandomAsciiStringWithMaximumLength(input_maxLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -938,7 +938,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** случайный double.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L2950):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomDouble()
@@ -954,7 +954,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** случайный float.
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L2965):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomFloat()
@@ -972,10 +972,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** сгенерированное случайное integer в диапазоне
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2338):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomIntegerInRange(min := input_min; max := input_max)
+  code\test\sdl\SDLTest_RandomIntegerInRange(input_min input_max)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -990,7 +990,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** сгенерированное integer со знаком
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L2871):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint16()
@@ -1008,10 +1008,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** случайное граничное значение для данного диапазона и домена или SINT16_MIN с набором ошибок
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2419):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint16BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomSint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1026,7 +1026,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L2881):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint32()
@@ -1044,10 +1044,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** случайное граничное значение для данного диапазона и домена или SINT32_MIN с набором ошибок
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2437):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint32BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomSint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1062,7 +1062,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** сгенерированное integer со знаком
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L2891):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint64()
@@ -1080,10 +1080,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** случайное граничное значение для данного диапазона и домена или SINT64_MIN с набором ошибок
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2455):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint64BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomSint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1098,7 +1098,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** сгенерированное integer со знаком
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L2901):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint8()
@@ -1116,10 +1116,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** случайное граничное значение для данного диапазона и домена или SINT8_MIN с набором ошибок
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2473):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint8BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomSint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1134,7 +1134,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L2911):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint16()
@@ -1152,10 +1152,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** случайное граничное значение для данного диапазона и домена или 0 с набором ошибок
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2491):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint16BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomUint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1170,7 +1170,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L2921):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint32()
@@ -1188,10 +1188,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** случайное граничное значение для данного диапазона и домена или 0 с набором ошибок
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2509):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint32BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomUint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1206,7 +1206,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L2931):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint64()
@@ -1224,10 +1224,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** случайное граничное значение для данного диапазона и домена или 0 с набором ошибок
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2527):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint64BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomUint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1242,7 +1242,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** сгенерированное integer
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L2941):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint8()
@@ -1260,10 +1260,10 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** случайное граничное значение для данного диапазона и домена или 0 с набором ошибок
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2545):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint8BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomUint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1276,7 +1276,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** случайный double в диапазоне [0.0 - 1.0]
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L2956):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUnitDouble()
@@ -1292,7 +1292,7 @@ Runner задаёт начало, выполнение и завершение �
 
   **Результат:** случайный float в диапазоне [0.0 - 1.0]
 
-  **Форма вызова:**
+  **Форма вызова [`SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L2971):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUnitFloat()

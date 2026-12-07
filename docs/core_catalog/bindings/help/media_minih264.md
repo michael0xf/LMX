@@ -4,19 +4,21 @@ Pinned source version: `207dee34b6996cc51570ca3b92f2f98c76176749`. License: CC0-
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_dc0749b163baf200"></a>
 ## `H264E_encode`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `H264E_persist_t *` | Parameter of the source C declaration. |
-| `scratch` | `H264E_scratch_t *` | Parameter of the source C declaration. |
-| `run_param` | `const H264E_run_param_t *` | Parameter of the source C declaration. |
-| `frame` | `H264E_io_yuv_t *` | Parameter of the source C declaration. |
-| `coded_data` | `unsigned char * *` | Parameter of the source C declaration. |
-| `sizeof_coded_data` | `int *` | Parameter of the source C declaration. |
+| `enc` | `@c.H264E_persist_t` | < Encoder object |
+| `scratch` | `@c.H264E_scratch_t` | < Scratch memory |
+| `run_param` | `c.lmx_media_minih264_readonly_H264E_run_param_t_68876384ee` | < run-time parameters |
+| `frame` | `@c.H264E_io_yuv_t` | < Input video frame |
+| `coded_data` | `c.lmx_media_minih264_unsigned_char_ac32bcb845` | < [OUT] Pointer to coded data |
+| `sizeof_coded_data` | `@int` | < [OUT] Size of coded data |
 
 ```c
 int H264E_encode ( H264E_persist_t * enc , H264E_scratch_t * scratch , const H264E_run_param_t * run_param , H264E_io_yuv_t * frame , unsigned char * * coded_data , int * sizeof_coded_data )
@@ -29,15 +31,15 @@ Output buffer is in the scratch RAM
 **Result:** -zero in case of success
 -error code (H264E_STATUS_*), if fails
 
-**Call shape:**
+**Call shape [`H264E_encode`](../video.lm2#L2100):**
 
 ```lm2
-video\minih264\H264E_encode(enc := input_enc; scratch := input_scratch; run_param := input_run_param; frame := input_frame; coded_data := input_coded_data; sizeof_coded_data := input_sizeof_coded_data)
+video\minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L282) · [minih264e.h:291](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L291)
+Source: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L282) · [minih264e.h:291](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L291) · [minih264e.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L296) · [minih264e.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L292) · [minih264e.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L295) · [minih264e.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L294) · [minih264e.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L293) · [minih264e.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L297)
 
 
 <a id="method-capi_2f2d699135e1cf63"></a>
@@ -45,10 +47,10 @@ Source: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `H264E_persist_t *` | Parameter of the source C declaration. |
-| `param` | `const H264E_create_param_t *` | Parameter of the source C declaration. |
+| `enc` | `@c.H264E_persist_t` | < Encoder object |
+| `param` | `c.lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8` | < Encoder creation parameters |
 
 ```c
 int H264E_init ( H264E_persist_t * enc , const H264E_create_param_t * param )
@@ -59,15 +61,15 @@ Initialize encoding session
 **Result:** -zero in case of success
 -error code (H264E_STATUS_*), if fails
 
-**Call shape:**
+**Call shape [`H264E_init`](../video.lm2#L2062):**
 
 ```lm2
-video\minih264\H264E_init(enc := input_enc; param := input_param)
+video\minih264\H264E_init(input_enc input_param)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [minih264e.h:270](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L270) · [minih264e.h:277](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L277)
+Source: [minih264e.h:270](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L270) · [minih264e.h:277](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L277) · [minih264e.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L278) · [minih264e.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L279)
 
 
 <a id="method-capi_27a199f78f570bbc"></a>
@@ -75,11 +77,11 @@ Source: [minih264e.h:270](https://github.com/lieff/minih264/blob/207dee34b6996cc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `H264E_persist_t *` | Parameter of the source C declaration. |
-| `vbv_size_bytes` | `int` | Parameter of the source C declaration. |
-| `vbv_fullness_bytes` | `int` | Parameter of the source C declaration. |
+| `enc` | `@c.H264E_persist_t` | < Encoder object |
+| `vbv_size_bytes` | `int` | < New VBV size |
+| `vbv_fullness_bytes` | `int` | < New VBV fulness, -1 = no change |
 
 ```c
 void H264E_set_vbv_state ( H264E_persist_t * enc , int vbv_size_bytes , int vbv_fullness_bytes )
@@ -91,15 +93,15 @@ Note that H.264 level defined by VBV size on initialization.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`H264E_set_vbv_state`](../video.lm2#L2078):**
 
 ```lm2
-video\minih264\H264E_set_vbv_state(enc := input_enc; vbv_size_bytes := input_vbv_size_bytes; vbv_fullness_bytes := input_vbv_fullness_bytes)
+video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [minih264e.h:300](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L300) · [minih264e.h:308](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L308)
+Source: [minih264e.h:300](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L300) · [minih264e.h:308](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L308) · [minih264e.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L309) · [minih264e.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L311) · [minih264e.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L310)
 
 
 <a id="method-capi_456860c95259f83f"></a>
@@ -107,11 +109,11 @@ Source: [minih264e.h:300](https://github.com/lieff/minih264/blob/207dee34b6996cc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `param` | `const H264E_create_param_t *` | Parameter of the source C declaration. |
-| `sizeof_persist` | `int *` | Parameter of the source C declaration. |
-| `sizeof_scratch` | `int *` | Parameter of the source C declaration. |
+| `param` | `c.lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8` | < Encoder creation parameters |
+| `sizeof_persist` | `@int` | < [OUT] Size of persistent RAM |
+| `sizeof_scratch` | `@int` | < [OUT] Size of scratch RAM |
 
 ```c
 int H264E_sizeof ( const H264E_create_param_t * param , int * sizeof_persist , int * sizeof_scratch )
@@ -136,12 +138,12 @@ scratch = malloc(sizeof_scratch);
 error = H264E_init(enc, param);
 }
 
-**Call shape:**
+**Call shape [`H264E_sizeof`](../video.lm2#L2048):**
 
 ```lm2
-video\minih264\H264E_sizeof(param := input_param; sizeof_persist := input_sizeof_persist; sizeof_scratch := input_sizeof_scratch)
+video\minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [minih264e.h:242](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L242) · [minih264e.h:264](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L264)
+Source: [minih264e.h:242](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L242) · [minih264e.h:264](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L264) · [minih264e.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L265) · [minih264e.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L266) · [minih264e.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L267)

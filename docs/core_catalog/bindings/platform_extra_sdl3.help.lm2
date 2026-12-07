@@ -44,7 +44,7 @@ C99Help_platform_extra_sdl3:
             double: x 81.0
             return: double
             run:
-                return: math\sqrt(x := x)
+                return: math\sqrt(x)
     ---
     Tests:
         []char: file "platform_extra_sdl3.help.lm2"
@@ -57,7 +57,7 @@ C99Help_platform_extra_sdl3:
             return: int
             check:
                 double: input00_00 81.0
-                double: actual00 C99Help_platform_extra_sdl3\Examples\usage\run(x := input00_00)
+                double: actual00 C99Help_platform_extra_sdl3\Examples\usage\run(input00_00)
                 if: actual00 != (9.0)
                     return: 0
                 return: 1

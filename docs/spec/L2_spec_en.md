@@ -1056,6 +1056,13 @@ Literal `c.sizeof` has the role of a C operator, not a C-function call: after co
 
 The C door also has the opposite direction: a machine L2 function may be exported with a direct C-compatible entry. C code calls it with the function's explicit arguments, without an `Lmx` instance, root, Message or prepared graph; the state and memory it needs come through its ordinary explicit contract, not through a hidden shared unit, arena or singleton. The function remains the same L2: the existing generator translates it by the common structural parsing, expression resolution and checks, without a separate C-like language, a second parser or resolver, or a route private to List or libraries. Ordinary graph calls of L2/L3 keep their common mechanism; the export does not remove semantics from an arbitrary executable Structure and introduces no new user pointer types: the hidden address of the caller's place is a detail of the native implementation, with the language type `T` unchanged ([executors](#binding-executors)). Maintained sources stay L2/L3 and their L1/C is generated; a ported body replaces the old one without a permanent fallback. This is the required translation contract.
 
+<a id="c-argument-types"></a>
+### 20.1. Native types and additional C arguments
+
+C argument types use the ordinary complete TYPE descriptions. A machine type keeps the selected target's C99 representation; a foreign `c.T` or generated native alias keeps its exact header declaration. Library annotations and callback declaration macros are resolved from that declaration. A non-C99 type names its concrete provider or conversion code in the [type registry](../core_catalog/types/README.en.md#type-registry); `real`, `decimal` and `bigint` retain their stated numeric profiles.
+
+For C `...`, the adapter receives one ordinary Array argument, `[]lmx: varargs`: an Array of lmx-links to typed Structures. Its native specialization reads the elements in order and forms the finite C argument list with C default argument promotions. The Array remains one LMX actual; no new type or implicit group expansion is introduced. The [type guide](../core_catalog/types/README.en.md#c-varargs) links this conversion to the ordinary C-call emitter. Native `c.va_list` is separate `<stdarg.h>` state with its valid native activation and `va_start`/`va_copy`/`va_end` lifecycle; casting the Array does not create it.
+
 <a id="lowlevel-expression"></a>
 ## 21. Machine expressions and ordinary operand methods
 
@@ -1077,7 +1084,7 @@ operation without changing that operation's grouping or truncating its RHS. In
 assignment computes 5, writes the receiving call's v, and provides 5 to multiplication; f receives
 one positional actual 50. An old value of v does not replace the result of this particular
 assignment. In `f(1 + (v := 2) + 3)`, the explicit group instead writes v = 2 and supplies 6.
-A standalone `f(v := 2 + 3; 6)` contains two actuals; it may continue positionally only when v
+A standalone `f(v := 2 + 3, 6)` contains two actuals; it may continue positionally only when v
 occupies that current first position. The embedded assignment itself never creates another actual.
 
 One dynamic evaluation executes a required operation occurrence once. Later traversal of that

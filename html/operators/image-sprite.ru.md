@@ -35,10 +35,10 @@
 
   Регистрирует готовый атлас в дозаторе спрайтов. Эта function представлена ​​здесь в основном для удобства. Иногда у вас уже есть предварительно созданный атлас и вам нужен простой способ отрисовки всех спрайтов с помощью spritebatch.
 
-  **Форма вызова:**
+  **Форма вызова [`spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L67793):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb := input_sb; texture_id := input_texture_id; w := input_w; h := input_h; sprite_count := input_sprite_count; sprites := input_sprites)
+  image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -63,10 +63,10 @@
 
 - [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L67713)
 
-  **Форма вызова:**
+  **Форма вызова [`cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L67713):**
 
   ```lm2
-  image\sprite\cute_aseprite\cute_aseprite_free(aseprite := input_aseprite)
+  image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -77,10 +77,10 @@
 
 - [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L67690)
 
-  **Форма вызова:**
+  **Форма вызова [`cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L67690):**
 
   ```lm2
-  image\sprite\cute_aseprite\cute_aseprite_load_from_file(path := input_path; mem_ctx := input_mem_ctx)
+  image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -91,10 +91,10 @@
 
 - [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L67704)
 
-  **Форма вызова:**
+  **Форма вызова [`cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L67704):**
 
   ```lm2
-  image\sprite\cute_aseprite\cute_aseprite_load_from_memory(memory := input_memory; size := input_size; mem_ctx := input_mem_ctx)
+  image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -107,10 +107,10 @@
 
   Очищает buffer из `spritebatch_flush` на тот случай, если вам нужно отказаться от рендеринга по какой-либо причине, например, при работе с отложенными context.
 
-  **Форма вызова:**
+  **Форма вызова [`spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L67882):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_clear(sb := input_sb)
+  image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -123,10 +123,10 @@
 
   Все texture, созданные на данный момент `spritebatch_flush`, будут рассматриваться как кандидаты для создания новых внутренних атласов texture. Внутренние атласы texture сжимают изображения внутри одной texture, что значительно сокращает количество вызовов отрисовки. При создании атласа приоритет отдается последним использованным instance `image_id`, чтобы обеспечить заполнение атласов изображениями, нарисованными одновременно. Поскольку некоторые texture перестают прорисовываться на экране, они со временем "decay". Как только достаточное количество изображений в атласе распадается, атлас удаляется, а любые изображения "live" в атласе используются для создания новых атласов. Может вызываться каждый 1/N раз, когда вызывается `spritebatch_flush`.
 
-  **Форма вызова:**
+  **Форма вызова [`spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L67863):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_defrag(sb := input_sb)
+  image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -139,10 +139,10 @@
 
   Если совпадение с `image_id` найдено, идентификатор texture и UV-координаты ищутся и возвращаются в виде instance спрайта. Иногда это полезно для рендеринга спрайтов с помощью внешнего механизма, такого как Dear ImGui. Возвращаемый результат будет действителен до следующего вызова `spritebatch_defrag`.
 
-  **Форма вызова:**
+  **Форма вызова [`spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L67753):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_fetch(sb := input_sb; image_id := input_image_id; w := input_w; h := input_h)
+  image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -155,10 +155,10 @@
 
   Сортирует внутренние спрайты и очищает buffer, созданный `spritebatch_push`. Вызовет function `submit_batch_fn` для каждого пакета спрайтов и вернет их в виде array. Любой `image_id` в buffer `spritebatch_push`, который еще не имеет handle texture, будет запрашивать пиксели изображения через `get_pixels_fn` и запрашивать handle texture через `generate_texture_handle_fn`. Возвращает количество созданных и отправленных пакетов.
 
-  **Форма вызова:**
+  **Форма вызова [`spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L67872):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_flush(sb := input_sb)
+  image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -169,10 +169,10 @@
 
 - [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L67819)
 
-  **Форма вызова:**
+  **Форма вызова [`spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L67819):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_init(sb := input_sb; config := input_config; udata := input_udata)
+  image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -185,10 +185,10 @@
 
   Полезно для повторной загрузки пикселей в GPU. Делает недействительным внутренний cache для определенного спрайта. Если этот спрайт находится в атласе texture, весь атлас перекомпилируется. Если спрайт находится в одиночном buffer, воссоздается только отдельная texture. Возможно, вы захотите усилить `lonely_buffer_count_till_flush` в конфигурации `spritebatch_config_t`, если хотите часто делать спрайты недействительными — это может помочь предотвратить постоянное признание недействительными внутренних атласов и их перекомпиляцию, а вместо этого помещать ваши динамические texture в одиночный buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L67734):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_invalidate(sb := input_sb; image_id := input_image_id)
+  image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -201,10 +201,10 @@
 
   Гарантирует, что изображение, связанное с вашим уникальным `image_id`, загружается в пакет спрайтов. Эта function делает вид, что рисует спрайт, ссылающийся на `image_id`, но на самом деле вообще не рисует. Используйте эту function в качестве оптимизации для предварительной загрузки изображений, которые, как вы знаете, будут нарисованы очень скоро, например. выполнить предварительную выборку всех десяти изображений в одной анимации, как только она начнет воспроизводиться.
 
-  **Форма вызова:**
+  **Форма вызова [`spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L67771):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_prefetch(sb := input_sb; image_id := input_image_id; w := input_w; h := input_h)
+  image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -217,10 +217,10 @@
 
   Помещает спрайт во внутренний buffer. Никакой другой логики.
 
-  **Форма вызова:**
+  **Форма вызова [`spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L67805):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_push(sb := input_sb; sprite := input_sprite)
+  image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -233,10 +233,10 @@
 
   Устанавливает все pointer function, первоначально определенные в структуре `config` при вызове `spritebatch_init`. Полезно, если DLL перезагружаются, заменяются местами и т. д.
 
-  **Форма вызова:**
+  **Форма вызова [`spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L67840):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(sb := input_sb; batch_callback := input_batch_callback; get_pixels_callback := input_get_pixels_callback; generate_texture_callback := input_generate_texture_callback; delete_texture_callback := input_delete_texture_callback; sprites_sorter_callback := input_sprites_sorter_callback)
+  image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -249,10 +249,10 @@
 
   Инициализирует набор хороших параметров по умолчанию. Пользователи по-прежнему должны установить четыре callback внутри `config`.
 
-  **Форма вызова:**
+  **Форма вызова [`spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L67850):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_set_default_config(config := input_config)
+  image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -263,10 +263,10 @@
 
 - [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L67887)
 
-  **Форма вызова:**
+  **Форма вызова [`spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L67887):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_term(sb := input_sb)
+  image\sprite\cute_spritebatch\spritebatch_term(input_sb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -279,10 +279,10 @@
 
   Увеличивает внутренние timestamp всех texture для использования в `spritebatch_defrag`.
 
-  **Форма вызова:**
+  **Форма вызова [`spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L67893):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_tick(sb := input_sb)
+  image\sprite\cute_spritebatch\spritebatch_tick(input_sb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -305,7 +305,7 @@ Examples:
         @: mem_ctx
         return: @c.ase_t
         run:
-            return: image\sprite\cute_aseprite_load_from_file(path := path; mem_ctx := mem_ctx)
+            return: image\sprite\cute_aseprite_load_from_file(path mem_ctx)
 ```
 
 Нативные входы этого примера:
@@ -338,7 +338,7 @@ Examples:
         @c.spritebatch_t: sb
         return: int
         run:
-            return: image\sprite\spritebatch_flush(sb := sb)
+            return: image\sprite\spritebatch_flush(sb)
 ```
 
 Нативные входы этого примера:

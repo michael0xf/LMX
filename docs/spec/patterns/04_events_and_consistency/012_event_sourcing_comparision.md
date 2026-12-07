@@ -28,7 +28,7 @@ EventMessage:
         return: result
     append:
         throws: Conflict
-        if: !node\store\append(expected; delta)
+        if: !node\store\append(expected delta)
             throw: Conflict()
         return: balance()
 ```
@@ -97,7 +97,7 @@ EventMessage владеет обработкой команд. store.read() во
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 248 | 18 |
+| LMX | 247 | 18 |
 | Java | 372 | 17 |
 | Go | 366 | 13 |
 

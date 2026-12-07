@@ -32,10 +32,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L28806)
 
-  **Call shape:**
+  **Call shape [`glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L28806):**
 
   ```lm2
-  image\gpu\sdl\glBeginConditionalRender(id := input_id; mode := input_mode)
+  image\gpu\sdl\glBeginConditionalRender(input_id input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -46,10 +46,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L28812)
 
-  **Call shape:**
+  **Call shape [`glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L28812):**
 
   ```lm2
-  image\gpu\sdl\glBeginConditionalRenderNV(id := input_id; mode := input_mode)
+  image\gpu\sdl\glBeginConditionalRenderNV(input_id input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -60,10 +60,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L6693)
 
-  **Call shape:**
+  **Call shape [`glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L6693):**
 
   ```lm2
-  image\gpu\sdl\glBeginConditionalRenderNVX(id := input_id)
+  image\gpu\sdl\glBeginConditionalRenderNVX(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -74,7 +74,7 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L44163)
 
-  **Call shape:**
+  **Call shape [`glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L44163):**
 
   ```lm2
   image\gpu\sdl\glEndConditionalRender()
@@ -88,7 +88,7 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L44168)
 
-  **Call shape:**
+  **Call shape [`glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L44168):**
 
   ```lm2
   image\gpu\sdl\glEndConditionalRenderNV()
@@ -102,7 +102,7 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L44173)
 
-  **Call shape:**
+  **Call shape [`glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L44173):**
 
   ```lm2
   image\gpu\sdl\glEndConditionalRenderNVX()
@@ -125,7 +125,7 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L44228)
 
-  **Call shape:**
+  **Call shape [`glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L44228):**
 
   ```lm2
   image\gpu\sdl\glFrameTerminatorGREMEDY()
@@ -139,29 +139,29 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L28823)
 
-  **Call shape:**
+  **Call shape [`glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L28823):**
 
   ```lm2
-  image\gpu\sdl\glQueryCounter(id := input_id; target := input_target)
+  image\gpu\sdl\glQueryCounter(input_id input_target)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:1884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1884)
+  Source: [SDL_opengl_glext.h:1884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1884) · [glQueryCounter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glQueryCounter.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_09f62fe48ed27379).
 
 - [`image\gpu\glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L28834)
 
-  **Call shape:**
+  **Call shape [`glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L28834):**
 
   ```lm2
-  image\gpu\sdl\glQueryCounterEXT(id := input_id; target := input_target)
+  image\gpu\sdl\glQueryCounterEXT(input_id input_target)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:1301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1301)
+  Source: [SDL_opengles2_gl2ext.h:1301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1301) · [glQueryCounter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glQueryCounter.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_304eabcb064aff79).
 
@@ -181,10 +181,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7009)
 
-  **Call shape:**
+  **Call shape [`glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7009):**
 
   ```lm2
-  image\gpu\sdl\glBeginPerfMonitorAMD(monitor := input_monitor)
+  image\gpu\sdl\glBeginPerfMonitorAMD(input_monitor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,10 +195,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7241)
 
-  **Call shape:**
+  **Call shape [`glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7241):**
 
   ```lm2
-  image\gpu\sdl\glBeginPerfQueryINTEL(queryHandle := input_queryHandle)
+  image\gpu\sdl\glBeginPerfQueryINTEL(input_queryHandle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -209,10 +209,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L41074)
 
-  **Call shape:**
+  **Call shape [`glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L41074):**
 
   ```lm2
-  image\gpu\sdl\glCreatePerfQueryINTEL(queryId := input_queryId; queryHandle := input_queryHandle)
+  image\gpu\sdl\glCreatePerfQueryINTEL(input_queryId input_queryHandle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -223,10 +223,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27860)
 
-  **Call shape:**
+  **Call shape [`glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27860):**
 
   ```lm2
-  image\gpu\sdl\glDeletePerfMonitorsAMD(n := input_n; monitors := input_monitors)
+  image\gpu\sdl\glDeletePerfMonitorsAMD(input_n input_monitors)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -237,10 +237,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7246)
 
-  **Call shape:**
+  **Call shape [`glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7246):**
 
   ```lm2
-  image\gpu\sdl\glDeletePerfQueryINTEL(queryHandle := input_queryHandle)
+  image\gpu\sdl\glDeletePerfQueryINTEL(input_queryHandle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -251,10 +251,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7014)
 
-  **Call shape:**
+  **Call shape [`glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7014):**
 
   ```lm2
-  image\gpu\sdl\glEndPerfMonitorAMD(monitor := input_monitor)
+  image\gpu\sdl\glEndPerfMonitorAMD(input_monitor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -265,10 +265,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7251)
 
-  **Call shape:**
+  **Call shape [`glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7251):**
 
   ```lm2
-  image\gpu\sdl\glEndPerfQueryINTEL(queryHandle := input_queryHandle)
+  image\gpu\sdl\glEndPerfQueryINTEL(input_queryHandle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,10 +279,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27866)
 
-  **Call shape:**
+  **Call shape [`glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27866):**
 
   ```lm2
-  image\gpu\sdl\glGenPerfMonitorsAMD(n := input_n; monitors := input_monitors)
+  image\gpu\sdl\glGenPerfMonitorsAMD(input_n input_monitors)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,10 +293,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L44492)
 
-  **Call shape:**
+  **Call shape [`glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L44492):**
 
   ```lm2
-  image\gpu\sdl\glGetFirstPerfQueryIdINTEL(queryId := input_queryId)
+  image\gpu\sdl\glGetFirstPerfQueryIdINTEL(input_queryId)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -307,7 +307,7 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44117)
 
-  **Call shape:**
+  **Call shape [`glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44117):**
 
   ```lm2
   image\gpu\sdl\glGetInstrumentsSGIX()
@@ -321,10 +321,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L41063)
 
-  **Call shape:**
+  **Call shape [`glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L41063):**
 
   ```lm2
-  image\gpu\sdl\glGetNextPerfQueryIdINTEL(queryId := input_queryId; nextQueryId := input_nextQueryId)
+  image\gpu\sdl\glGetNextPerfQueryIdINTEL(input_queryId input_nextQueryId)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -335,10 +335,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L30836)
 
-  **Call shape:**
+  **Call shape [`glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L30836):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorCounterDataAMD(monitor := input_monitor; pname := input_pname; dataSize := input_dataSize; data := input_data; bytesWritten := input_bytesWritten)
+  image\gpu\sdl\glGetPerfMonitorCounterDataAMD(input_monitor input_pname input_dataSize input_data input_bytesWritten)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -349,10 +349,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L38687)
 
-  **Call shape:**
+  **Call shape [`glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L38687):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorCounterInfoAMD(group := input_group; counter := input_counter; pname := input_pname; data := input_data)
+  image\gpu\sdl\glGetPerfMonitorCounterInfoAMD(input_group input_counter input_pname input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -363,10 +363,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L39447)
 
-  **Call shape:**
+  **Call shape [`glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L39447):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorCounterStringAMD(group := input_group; counter := input_counter; bufSize := input_bufSize; length := input_length; counterString := input_counterString)
+  image\gpu\sdl\glGetPerfMonitorCounterStringAMD(input_group input_counter input_bufSize input_length input_counterString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,10 +377,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L41039)
 
-  **Call shape:**
+  **Call shape [`glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L41039):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorCountersAMD(group := input_group; numCounters := input_numCounters; maxActiveCounters := input_maxActiveCounters; counterSize := input_counterSize; counters := input_counters)
+  image\gpu\sdl\glGetPerfMonitorCountersAMD(input_group input_numCounters input_maxActiveCounters input_counterSize input_counters)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -391,10 +391,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L37898)
 
-  **Call shape:**
+  **Call shape [`glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L37898):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorGroupStringAMD(group := input_group; bufSize := input_bufSize; length := input_length; groupString := input_groupString)
+  image\gpu\sdl\glGetPerfMonitorGroupStringAMD(input_group input_bufSize input_length input_groupString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -405,10 +405,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L41613)
 
-  **Call shape:**
+  **Call shape [`glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L41613):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfMonitorGroupsAMD(numGroups := input_numGroups; groupsSize := input_groupsSize; groups := input_groups)
+  image\gpu\sdl\glGetPerfMonitorGroupsAMD(input_numGroups input_groupsSize input_groups)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -419,10 +419,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L39429)
 
-  **Call shape:**
+  **Call shape [`glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L39429):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfQueryDataINTEL(queryHandle := input_queryHandle; flags := input_flags; dataSize := input_dataSize; data := input_data; bytesWritten := input_bytesWritten)
+  image\gpu\sdl\glGetPerfQueryDataINTEL(input_queryHandle input_flags input_dataSize input_data input_bytesWritten)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -433,10 +433,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L41587)
 
-  **Call shape:**
+  **Call shape [`glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L41587):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfQueryIdByNameINTEL(queryName := input_queryName; queryId := input_queryId)
+  image\gpu\sdl\glGetPerfQueryIdByNameINTEL(input_queryName input_queryId)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -447,10 +447,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L40013)
 
-  **Call shape:**
+  **Call shape [`glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L40013):**
 
   ```lm2
-  image\gpu\sdl\glGetPerfQueryInfoINTEL(queryId := input_queryId; queryNameLength := input_queryNameLength; queryName := input_queryName; dataSize := input_dataSize; noCounters := input_noCounters; noInstances := input_noInstances; capsMask := input_capsMask)
+  image\gpu\sdl\glGetPerfQueryInfoINTEL(input_queryId input_queryNameLength input_queryName input_dataSize input_noCounters input_noInstances input_capsMask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -461,10 +461,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L27648)
 
-  **Call shape:**
+  **Call shape [`glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L27648):**
 
   ```lm2
-  image\gpu\sdl\glInstrumentsBufferSGIX(size := input_size; buffer := input_buffer)
+  image\gpu\sdl\glInstrumentsBufferSGIX(input_size input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -475,10 +475,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44458)
 
-  **Call shape:**
+  **Call shape [`glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44458):**
 
   ```lm2
-  image\gpu\sdl\glPollInstrumentsSGIX(marker_p := input_marker_p)
+  image\gpu\sdl\glPollInstrumentsSGIX(input_marker_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -489,10 +489,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5639)
 
-  **Call shape:**
+  **Call shape [`glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5639):**
 
   ```lm2
-  image\gpu\sdl\glReadInstrumentsSGIX(marker := input_marker)
+  image\gpu\sdl\glReadInstrumentsSGIX(input_marker)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -503,10 +503,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L28434)
 
-  **Call shape:**
+  **Call shape [`glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L28434):**
 
   ```lm2
-  image\gpu\sdl\glSelectPerfMonitorCountersAMD(monitor := input_monitor; enable := input_enable; group := input_group; numCounters := input_numCounters; counterList := input_counterList)
+  image\gpu\sdl\glSelectPerfMonitorCountersAMD(input_monitor input_enable input_group input_numCounters input_counterList)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -517,7 +517,7 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44298)
 
-  **Call shape:**
+  **Call shape [`glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44298):**
 
   ```lm2
   image\gpu\sdl\glStartInstrumentsSGIX()
@@ -531,10 +531,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5644)
 
-  **Call shape:**
+  **Call shape [`glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5644):**
 
   ```lm2
-  image\gpu\sdl\glStopInstrumentsSGIX(marker := input_marker)
+  image\gpu\sdl\glStopInstrumentsSGIX(input_marker)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -555,24 +555,24 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L20554)
 
-  **Call shape:**
+  **Call shape [`glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L20554):**
 
   ```lm2
-  image\gpu\sdl\glCreateQueries(target := input_target; n := input_n; ids := input_ids)
+  image\gpu\sdl\glCreateQueries(input_target input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3110)
+  Source: [SDL_opengl_glext.h:3110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3110) · [glCreateQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCreateQueries.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a676b15b6ec0b4c).
 
 - [`image\gpu\glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27159)
 
-  **Call shape:**
+  **Call shape [`glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27159):**
 
   ```lm2
-  image\gpu\sdl\glDeleteOcclusionQueriesNV(n := input_n; ids := input_ids)
+  image\gpu\sdl\glDeleteOcclusionQueriesNV(input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -583,52 +583,52 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L27165)
 
-  **Call shape:**
+  **Call shape [`glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L27165):**
 
   ```lm2
-  image\gpu\sdl\glDeleteQueries(n := input_n; ids := input_ids)
+  image\gpu\sdl\glDeleteQueries(input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L838)
+  Source: [SDL_opengl_glext.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L838) · [glDeleteQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteQueries.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d23ebc0c56e703b).
 
 - [`image\gpu\glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27171)
 
-  **Call shape:**
+  **Call shape [`glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27171):**
 
   ```lm2
-  image\gpu\sdl\glDeleteQueriesARB(n := input_n; ids := input_ids)
+  image\gpu\sdl\glDeleteQueriesARB(input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:4139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4139)
+  Source: [SDL_opengl_glext.h:4139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4139) · [glDeleteQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDeleteQueries.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67a646feb2528985).
 
 - [`image\gpu\glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27194)
 
-  **Call shape:**
+  **Call shape [`glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27194):**
 
   ```lm2
-  image\gpu\sdl\glDeleteQueriesEXT(n := input_n; ids := input_ids)
+  image\gpu\sdl\glDeleteQueriesEXT(input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1297)
+  Source: [SDL_opengles2_gl2ext.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1297) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ffcff5d31d5ba69).
 
 - [`image\gpu\glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27025)
 
-  **Call shape:**
+  **Call shape [`glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27025):**
 
   ```lm2
-  image\gpu\sdl\glDeleteQueryResourceTagNV(n := input_n; tagIds := input_tagIds)
+  image\gpu\sdl\glDeleteQueryResourceTagNV(input_n input_tagIds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -639,10 +639,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27792)
 
-  **Call shape:**
+  **Call shape [`glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27792):**
 
   ```lm2
-  image\gpu\sdl\glGenOcclusionQueriesNV(n := input_n; ids := input_ids)
+  image\gpu\sdl\glGenOcclusionQueriesNV(input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -653,52 +653,52 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L27798)
 
-  **Call shape:**
+  **Call shape [`glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L27798):**
 
   ```lm2
-  image\gpu\sdl\glGenQueries(n := input_n; ids := input_ids)
+  image\gpu\sdl\glGenQueries(input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L837)
+  Source: [SDL_opengl_glext.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L837) · [glGenQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenQueries.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d43725530f00454).
 
 - [`image\gpu\glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27804)
 
-  **Call shape:**
+  **Call shape [`glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27804):**
 
   ```lm2
-  image\gpu\sdl\glGenQueriesARB(n := input_n; ids := input_ids)
+  image\gpu\sdl\glGenQueriesARB(input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:4138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4138)
+  Source: [SDL_opengl_glext.h:4138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4138) · [glGenQueries.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenQueries.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bf6e8caf375e8163).
 
 - [`image\gpu\glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27827)
 
-  **Call shape:**
+  **Call shape [`glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27827):**
 
   ```lm2
-  image\gpu\sdl\glGenQueriesEXT(n := input_n; ids := input_ids)
+  image\gpu\sdl\glGenQueriesEXT(input_n input_ids)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:1296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1296)
+  Source: [SDL_opengles2_gl2ext.h:1296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1296) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b6afe8164aed4bc6).
 
 - [`image\gpu\glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27637)
 
-  **Call shape:**
+  **Call shape [`glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27637):**
 
   ```lm2
-  image\gpu\sdl\glGenQueryResourceTagNV(n := input_n; tagIds := input_tagIds)
+  image\gpu\sdl\glGenQueryResourceTagNV(input_n input_tagIds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -709,10 +709,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6659)
 
-  **Call shape:**
+  **Call shape [`glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6659):**
 
   ```lm2
-  image\gpu\sdl\glIsOcclusionQueryNV(id := input_id)
+  image\gpu\sdl\glIsOcclusionQueryNV(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -723,43 +723,43 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L6669)
 
-  **Call shape:**
+  **Call shape [`glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L6669):**
 
   ```lm2
-  image\gpu\sdl\glIsQuery(id := input_id)
+  image\gpu\sdl\glIsQuery(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L839)
+  Source: [SDL_opengl_glext.h:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L839) · [glIsQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsQuery.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef89ccb8e442f1e3).
 
 - [`image\gpu\glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L6674)
 
-  **Call shape:**
+  **Call shape [`glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L6674):**
 
   ```lm2
-  image\gpu\sdl\glIsQueryARB(id := input_id)
+  image\gpu\sdl\glIsQueryARB(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4140)
+  Source: [SDL_opengl_glext.h:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4140) · [glIsQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsQuery.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee39751ed2cc461a).
 
 - [`image\gpu\glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L6737)
 
-  **Call shape:**
+  **Call shape [`glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L6737):**
 
   ```lm2
-  image\gpu\sdl\glIsQueryEXT(id := input_id)
+  image\gpu\sdl\glIsQueryEXT(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1298)
+  Source: [SDL_opengles2_gl2ext.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1298) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0291fc5a3a036e6b).
 
@@ -774,10 +774,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6698)
 
-  **Call shape:**
+  **Call shape [`glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6698):**
 
   ```lm2
-  image\gpu\sdl\glBeginOcclusionQueryNV(id := input_id)
+  image\gpu\sdl\glBeginOcclusionQueryNV(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -788,63 +788,63 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L20825)
 
-  **Call shape:**
+  **Call shape [`glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L20825):**
 
   ```lm2
-  image\gpu\sdl\glBeginQuery(target := input_target; id := input_id)
+  image\gpu\sdl\glBeginQuery(input_target input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L840)
+  Source: [SDL_opengl_glext.h:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L840) · [glBeginQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glBeginQuery.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2946a3754956e79d).
 
 - [`image\gpu\glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L20831)
 
-  **Call shape:**
+  **Call shape [`glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L20831):**
 
   ```lm2
-  image\gpu\sdl\glBeginQueryARB(target := input_target; id := input_id)
+  image\gpu\sdl\glBeginQueryARB(input_target input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:4141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4141)
+  Source: [SDL_opengl_glext.h:4141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4141) · [glBeginQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glBeginQuery.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb0d13e81ddd6472).
 
 - [`image\gpu\glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L20860)
 
-  **Call shape:**
+  **Call shape [`glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L20860):**
 
   ```lm2
-  image\gpu\sdl\glBeginQueryEXT(target := input_target; id := input_id)
+  image\gpu\sdl\glBeginQueryEXT(input_target input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:1299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1299)
+  Source: [SDL_opengles2_gl2ext.h:1299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1299) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80130c6187c27098).
 
 - [`image\gpu\glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L21839)
 
-  **Call shape:**
+  **Call shape [`glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L21839):**
 
   ```lm2
-  image\gpu\sdl\glBeginQueryIndexed(target := input_target; index := input_index; id := input_id)
+  image\gpu\sdl\glBeginQueryIndexed(input_target input_index input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2098)
+  Source: [SDL_opengl_glext.h:2098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2098) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87aa265c2f3caee2).
 
 - [`image\gpu\glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L44183)
 
-  **Call shape:**
+  **Call shape [`glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L44183):**
 
   ```lm2
   image\gpu\sdl\glEndOcclusionQueryNV()
@@ -858,57 +858,57 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L3887)
 
-  **Call shape:**
+  **Call shape [`glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L3887):**
 
   ```lm2
-  image\gpu\sdl\glEndQuery(target := input_target)
+  image\gpu\sdl\glEndQuery(input_target)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L841)
+  Source: [SDL_opengl_glext.h:841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L841) · [glBeginQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glBeginQuery.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_148a8f6561adc276).
 
 - [`image\gpu\glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L3892)
 
-  **Call shape:**
+  **Call shape [`glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L3892):**
 
   ```lm2
-  image\gpu\sdl\glEndQueryARB(target := input_target)
+  image\gpu\sdl\glEndQueryARB(input_target)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:4142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4142)
+  Source: [SDL_opengl_glext.h:4142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4142) · [glBeginQuery.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glBeginQuery.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_180c13a707fb34e2).
 
 - [`image\gpu\glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L3959)
 
-  **Call shape:**
+  **Call shape [`glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L3959):**
 
   ```lm2
-  image\gpu\sdl\glEndQueryEXT(target := input_target)
+  image\gpu\sdl\glEndQueryEXT(input_target)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:1300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1300)
+  Source: [SDL_opengles2_gl2ext.h:1300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1300) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe32c7852bb3c8ff).
 
 - [`image\gpu\glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L20912)
 
-  **Call shape:**
+  **Call shape [`glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L20912):**
 
   ```lm2
-  image\gpu\sdl\glEndQueryIndexed(target := input_target; index := input_index)
+  image\gpu\sdl\glEndQueryIndexed(input_target input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2099)
+  Source: [SDL_opengl_glext.h:2099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2099) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2c1caaa0079ccb44).
 
@@ -925,10 +925,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L32315)
 
-  **Call shape:**
+  **Call shape [`glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L32315):**
 
   ```lm2
-  image\gpu\sdl\glGetOcclusionQueryivNV(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetOcclusionQueryivNV(input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -939,10 +939,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L32763)
 
-  **Call shape:**
+  **Call shape [`glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L32763):**
 
   ```lm2
-  image\gpu\sdl\glGetOcclusionQueryuivNV(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetOcclusionQueryuivNV(input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -953,262 +953,262 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L38532)
 
-  **Call shape:**
+  **Call shape [`glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L38532):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryBufferObjecti64v(id := input_id; buffer := input_buffer; pname := input_pname; offset := input_offset)
+  image\gpu\sdl\glGetQueryBufferObjecti64v(input_id input_buffer input_pname input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3111)
+  Source: [SDL_opengl_glext.h:3111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3111) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_958024e94eae7738).
 
 - [`image\gpu\glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L38540)
 
-  **Call shape:**
+  **Call shape [`glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L38540):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryBufferObjectiv(id := input_id; buffer := input_buffer; pname := input_pname; offset := input_offset)
+  image\gpu\sdl\glGetQueryBufferObjectiv(input_id input_buffer input_pname input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3112)
+  Source: [SDL_opengl_glext.h:3112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3112) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0227ae0d0dbeffc4).
 
 - [`image\gpu\glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L38548)
 
-  **Call shape:**
+  **Call shape [`glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L38548):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryBufferObjectui64v(id := input_id; buffer := input_buffer; pname := input_pname; offset := input_offset)
+  image\gpu\sdl\glGetQueryBufferObjectui64v(input_id input_buffer input_pname input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3113)
+  Source: [SDL_opengl_glext.h:3113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3113) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_316c58cf0e239bc1).
 
 - [`image\gpu\glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L38556)
 
-  **Call shape:**
+  **Call shape [`glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L38556):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryBufferObjectuiv(id := input_id; buffer := input_buffer; pname := input_pname; offset := input_offset)
+  image\gpu\sdl\glGetQueryBufferObjectuiv(input_id input_buffer input_pname input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:3114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3114)
+  Source: [SDL_opengl_glext.h:3114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L3114) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a59074fd1577cb8).
 
 - [`image\gpu\glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L21370)
 
-  **Call shape:**
+  **Call shape [`glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L21370):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryIndexediv(target := input_target; index := input_index; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryIndexediv(input_target input_index input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:2100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2100)
+  Source: [SDL_opengl_glext.h:2100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L2100) · [glGetQueryIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryIndexed.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00de9c0818a2502e).
 
 - [`image\gpu\glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L32701)
 
-  **Call shape:**
+  **Call shape [`glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L32701):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjecti64v(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjecti64v(input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:1885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1885)
+  Source: [SDL_opengl_glext.h:1885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1885) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e54387b6650cd83).
 
 - [`image\gpu\glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32708)
 
-  **Call shape:**
+  **Call shape [`glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32708):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjecti64vEXT(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjecti64vEXT(input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:8992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8992)
+  Source: [SDL_opengl_glext.h:8992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8992) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b735fd3d612b107a).
 
 - [`image\gpu\glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L32329)
 
-  **Call shape:**
+  **Call shape [`glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L32329):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectiv(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectiv(input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L843)
+  Source: [SDL_opengl_glext.h:843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L843) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06c78cf87f6cdc85).
 
 - [`image\gpu\glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L32336)
 
-  **Call shape:**
+  **Call shape [`glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L32336):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectivARB(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectivARB(input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:4144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4144)
+  Source: [SDL_opengl_glext.h:4144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4144) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_20985d72d4953a6f).
 
 - [`image\gpu\glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L32356)
 
-  **Call shape:**
+  **Call shape [`glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L32356):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectivEXT(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectivEXT(input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1303)
+  Source: [SDL_opengles2_gl2ext.h:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1303) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b5dd087352404930).
 
 - [`image\gpu\glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L32883)
 
-  **Call shape:**
+  **Call shape [`glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L32883):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectui64v(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectui64v(input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:1886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1886)
+  Source: [SDL_opengl_glext.h:1886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L1886) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dd631c85eb5925f1).
 
 - [`image\gpu\glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32890)
 
-  **Call shape:**
+  **Call shape [`glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32890):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectui64vEXT(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectui64vEXT(input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:8993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8993)
+  Source: [SDL_opengl_glext.h:8993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L8993) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b71f670cf8a62d85).
 
 - [`image\gpu\glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L32770)
 
-  **Call shape:**
+  **Call shape [`glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L32770):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectuiv(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectuiv(input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L844)
+  Source: [SDL_opengl_glext.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L844) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_229ebe16c1d64647).
 
 - [`image\gpu\glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L32777)
 
-  **Call shape:**
+  **Call shape [`glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L32777):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectuivARB(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectuivARB(input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:4145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4145)
+  Source: [SDL_opengl_glext.h:4145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4145) · [glGetQueryObject.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryObject.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38a77883db918d75).
 
 - [`image\gpu\glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L32790)
 
-  **Call shape:**
+  **Call shape [`glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L32790):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryObjectuivEXT(id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryObjectuivEXT(input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:1304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1304)
+  Source: [SDL_opengles2_gl2ext.h:1304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1304) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_695e4a2a7608c60c).
 
 - [`image\gpu\glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L16022)
 
-  **Call shape:**
+  **Call shape [`glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L16022):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryiv(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryiv(input_target input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L842)
+  Source: [SDL_opengl_glext.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L842) · [glGetQueryiv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryiv.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_632c1c680bb0f1b4).
 
 - [`image\gpu\glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L16029)
 
-  **Call shape:**
+  **Call shape [`glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L16029):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryivARB(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryivARB(input_target input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:4143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4143)
+  Source: [SDL_opengl_glext.h:4143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L4143) · [glGetQueryiv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetQueryiv.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a1cca864317faa61).
 
 - [`image\gpu\glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L16118)
 
-  **Call shape:**
+  **Call shape [`glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L16118):**
 
   ```lm2
-  image\gpu\sdl\glGetQueryivEXT(target := input_target; pname := input_pname; params := input_params)
+  image\gpu\sdl\glGetQueryivEXT(input_target input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengles2_gl2ext.h:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1302)
+  Source: [SDL_opengles2_gl2ext.h:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengles2_gl2ext.h#L1302) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a032f9c1334c955a).
 
 - [`image\gpu\glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L38819)
 
-  **Call shape:**
+  **Call shape [`glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L38819):**
 
   ```lm2
-  image\gpu\sdl\glMulticastGetQueryObjecti64vNV(gpu := input_gpu; id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glMulticastGetQueryObjecti64vNV(input_gpu input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1219,10 +1219,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L38735)
 
-  **Call shape:**
+  **Call shape [`glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L38735):**
 
   ```lm2
-  image\gpu\sdl\glMulticastGetQueryObjectivNV(gpu := input_gpu; id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glMulticastGetQueryObjectivNV(input_gpu input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1233,10 +1233,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L38866)
 
-  **Call shape:**
+  **Call shape [`glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L38866):**
 
   ```lm2
-  image\gpu\sdl\glMulticastGetQueryObjectui64vNV(gpu := input_gpu; id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glMulticastGetQueryObjectui64vNV(input_gpu input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1247,10 +1247,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L38850)
 
-  **Call shape:**
+  **Call shape [`glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L38850):**
 
   ```lm2
-  image\gpu\sdl\glMulticastGetQueryObjectuivNV(gpu := input_gpu; id := input_id; pname := input_pname; params := input_params)
+  image\gpu\sdl\glMulticastGetQueryObjectuivNV(input_gpu input_id input_pname input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1274,10 +1274,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   query current command buffer properties
 
-  **Call shape:**
+  **Call shape [`scb_query_cmdbuf_info`](../../docs/core_catalog/bindings/image.lm2#L51317):**
 
   ```lm2
-  image\gpu\sokol\scb_query_cmdbuf_info(cb := input_cb)
+  image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1290,10 +1290,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   query command buffer resource state (valid, failed, invalid)
 
-  **Call shape:**
+  **Call shape [`scb_query_cmdbuf_state`](../../docs/core_catalog/bindings/image.lm2#L51327):**
 
   ```lm2
-  image\gpu\sokol\scb_query_cmdbuf_state(cb := input_cb)
+  image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,10 +1306,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   query the framebuffer desc, with default values patched in
 
-  **Call shape:**
+  **Call shape [`sfb_query_framebuffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51378):**
 
   ```lm2
-  image\gpu\sokol\sfb_query_framebuffer_desc(fb := input_fb)
+  image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1322,10 +1322,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   query current framebuffer properties
 
-  **Call shape:**
+  **Call shape [`sfb_query_framebuffer_info`](../../docs/core_catalog/bindings/image.lm2#L51388):**
 
   ```lm2
-  image\gpu\sokol\sfb_query_framebuffer_info(fb := input_fb)
+  image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1338,10 +1338,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   query framebuffer resource state (valid or failed)
 
-  **Call shape:**
+  **Call shape [`sfb_query_framebuffer_state`](../../docs/core_catalog/bindings/image.lm2#L51398):**
 
   ```lm2
-  image\gpu\sokol\sfb_query_framebuffer_state(fb := input_fb)
+  image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1354,10 +1354,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   D3D11: get internal buffer resource objects
 
-  **Call shape:**
+  **Call shape [`sg_d3d11_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51496):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_buffer_info(buf := input_buf)
+  image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1370,10 +1370,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   D3D11: get internal image resource objects
 
-  **Call shape:**
+  **Call shape [`sg_d3d11_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51600):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_image_info(img := input_img)
+  image\gpu\sokol\sg_d3d11_query_image_info(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1386,10 +1386,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   D3D11: get internal pipeline resource objects
 
-  **Call shape:**
+  **Call shape [`sg_d3d11_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51752):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_pipeline_info(pip := input_pip)
+  image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1402,10 +1402,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   D3D11: get internal sampler resource objects
 
-  **Call shape:**
+  **Call shape [`sg_d3d11_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51848):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_sampler_info(smp := input_smp)
+  image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1418,10 +1418,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   D3D11: get internal shader resource objects
 
-  **Call shape:**
+  **Call shape [`sg_d3d11_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51939):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_shader_info(shd := input_shd)
+  image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1434,10 +1434,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   D3D11: get internal view resource objects
 
-  **Call shape:**
+  **Call shape [`sg_d3d11_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52039):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_query_view_info(view := input_view)
+  image\gpu\sokol\sg_d3d11_query_view_info(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1450,10 +1450,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   GL: get internal buffer resource objects
 
-  **Call shape:**
+  **Call shape [`sg_gl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51506):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_buffer_info(buf := input_buf)
+  image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1466,10 +1466,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   GL: get internal image resource objects
 
-  **Call shape:**
+  **Call shape [`sg_gl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51610):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_image_info(img := input_img)
+  image\gpu\sokol\sg_gl_query_image_info(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1482,10 +1482,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   GL: get internal sampler resource objects
 
-  **Call shape:**
+  **Call shape [`sg_gl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51858):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_sampler_info(smp := input_smp)
+  image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1498,10 +1498,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   GL: get internal shader resource objects
 
-  **Call shape:**
+  **Call shape [`sg_gl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51949):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_shader_info(shd := input_shd)
+  image\gpu\sokol\sg_gl_query_shader_info(input_shd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1514,10 +1514,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   GL: get internal view resource objects
 
-  **Call shape:**
+  **Call shape [`sg_gl_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52049):**
 
   ```lm2
-  image\gpu\sokol\sg_gl_query_view_info(view := input_view)
+  image\gpu\sokol\sg_gl_query_view_info(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1530,10 +1530,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   Metal: get internal __bridge-casted buffer resource objects
 
-  **Call shape:**
+  **Call shape [`sg_mtl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51516):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_buffer_info(buf := input_buf)
+  image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1546,10 +1546,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   Metal: get internal __bridge-casted image resource objects
 
-  **Call shape:**
+  **Call shape [`sg_mtl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51656):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_image_info(img := input_img)
+  image\gpu\sokol\sg_mtl_query_image_info(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1562,10 +1562,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   Metal: get internal __bridge-casted pipeline resource objects
 
-  **Call shape:**
+  **Call shape [`sg_mtl_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51762):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_pipeline_info(pip := input_pip)
+  image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1578,10 +1578,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   Metal: get internal __bridge-casted sampler resource objects
 
-  **Call shape:**
+  **Call shape [`sg_mtl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51868):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_sampler_info(smp := input_smp)
+  image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1594,10 +1594,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   Metal: get internal __bridge-casted shader resource objects
 
-  **Call shape:**
+  **Call shape [`sg_mtl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51959):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_query_shader_info(shd := input_shd)
+  image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1608,7 +1608,7 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L54241)
 
-  **Call shape:**
+  **Call shape [`sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L54241):**
 
   ```lm2
   image\gpu\sokol\sg_query_backend()
@@ -1624,10 +1624,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   get resource creation desc struct with their default values replaced
 
-  **Call shape:**
+  **Call shape [`sg_query_buffer_defaults`](../../docs/core_catalog/bindings/image.lm2#L51009):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_defaults(desc := input_desc)
+  image\gpu\sokol\sg_query_buffer_defaults(input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1640,10 +1640,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   get desc structs matching a specific resource (NOTE that not all creation attributes may be provided)
 
-  **Call shape:**
+  **Call shape [`sg_query_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51467):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_desc(buf := input_buf)
+  image\gpu\sokol\sg_query_buffer_desc(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1656,10 +1656,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   get runtime information about a resource
 
-  **Call shape:**
+  **Call shape [`sg_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51477):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_info(buf := input_buf)
+  image\gpu\sokol\sg_query_buffer_info(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1672,10 +1672,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   assorted query functions
 
-  **Call shape:**
+  **Call shape [`sg_query_buffer_size`](../../docs/core_catalog/bindings/image.lm2#L51546):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_size(buf := input_buf)
+  image\gpu\sokol\sg_query_buffer_size(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1688,10 +1688,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   get current state of a resource (INITIAL, ALLOC, VALID, FAILED, INVALID)
 
-  **Call shape:**
+  **Call shape [`sg_query_buffer_state`](../../docs/core_catalog/bindings/image.lm2#L51526):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_state(buf := input_buf)
+  image\gpu\sokol\sg_query_buffer_state(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1702,10 +1702,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L51486)
 
-  **Call shape:**
+  **Call shape [`sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L51486):**
 
   ```lm2
-  image\gpu\sokol\sg_query_buffer_usage(buf := input_buf)
+  image\gpu\sokol\sg_query_buffer_usage(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1718,7 +1718,7 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   getting information
 
-  **Call shape:**
+  **Call shape [`sg_query_desc`](../../docs/core_catalog/bindings/image.lm2#L54259):**
 
   ```lm2
   image\gpu\sokol\sg_query_desc()
@@ -1732,7 +1732,7 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L54275)
 
-  **Call shape:**
+  **Call shape [`sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L54275):**
 
   ```lm2
   image\gpu\sokol\sg_query_features()
@@ -1746,10 +1746,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L51065)
 
-  **Call shape:**
+  **Call shape [`sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L51065):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_defaults(desc := input_desc)
+  image\gpu\sokol\sg_query_image_defaults(input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1760,10 +1760,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L51619)
 
-  **Call shape:**
+  **Call shape [`sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L51619):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_desc(img := input_img)
+  image\gpu\sokol\sg_query_image_desc(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1774,10 +1774,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L51693)
 
-  **Call shape:**
+  **Call shape [`sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L51693):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_height(img := input_img)
+  image\gpu\sokol\sg_query_image_height(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1788,10 +1788,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51628)
 
-  **Call shape:**
+  **Call shape [`sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51628):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_info(img := input_img)
+  image\gpu\sokol\sg_query_image_info(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1802,10 +1802,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L51698)
 
-  **Call shape:**
+  **Call shape [`sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L51698):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_num_mipmaps(img := input_img)
+  image\gpu\sokol\sg_query_image_num_mipmaps(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1816,10 +1816,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L51703)
 
-  **Call shape:**
+  **Call shape [`sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L51703):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_num_slices(img := input_img)
+  image\gpu\sokol\sg_query_image_num_slices(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1830,10 +1830,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51665)
 
-  **Call shape:**
+  **Call shape [`sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51665):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_pixelformat(img := input_img)
+  image\gpu\sokol\sg_query_image_pixelformat(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1844,10 +1844,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L51708)
 
-  **Call shape:**
+  **Call shape [`sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L51708):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_sample_count(img := input_img)
+  image\gpu\sokol\sg_query_image_sample_count(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1858,10 +1858,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L51674)
 
-  **Call shape:**
+  **Call shape [`sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L51674):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_state(img := input_img)
+  image\gpu\sokol\sg_query_image_state(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1872,10 +1872,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L51637)
 
-  **Call shape:**
+  **Call shape [`sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L51637):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_type(img := input_img)
+  image\gpu\sokol\sg_query_image_type(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1886,10 +1886,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L51646)
 
-  **Call shape:**
+  **Call shape [`sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L51646):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_usage(img := input_img)
+  image\gpu\sokol\sg_query_image_usage(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1900,10 +1900,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L51713)
 
-  **Call shape:**
+  **Call shape [`sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L51713):**
 
   ```lm2
-  image\gpu\sokol\sg_query_image_width(img := input_img)
+  image\gpu\sokol\sg_query_image_width(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1914,7 +1914,7 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L54291)
 
-  **Call shape:**
+  **Call shape [`sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L54291):**
 
   ```lm2
   image\gpu\sokol\sg_query_limits()
@@ -1928,7 +1928,7 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L54299)
 
-  **Call shape:**
+  **Call shape [`sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L54299):**
 
   ```lm2
   image\gpu\sokol\sg_query_pass_state()
@@ -1942,10 +1942,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L51094)
 
-  **Call shape:**
+  **Call shape [`sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L51094):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pipeline_defaults(desc := input_desc)
+  image\gpu\sokol\sg_query_pipeline_defaults(input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1956,10 +1956,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L51771)
 
-  **Call shape:**
+  **Call shape [`sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L51771):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pipeline_desc(pip := input_pip)
+  image\gpu\sokol\sg_query_pipeline_desc(input_pip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1970,10 +1970,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51780)
 
-  **Call shape:**
+  **Call shape [`sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51780):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pipeline_info(pip := input_pip)
+  image\gpu\sokol\sg_query_pipeline_info(input_pip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1984,10 +1984,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L51789)
 
-  **Call shape:**
+  **Call shape [`sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L51789):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pipeline_state(pip := input_pip)
+  image\gpu\sokol\sg_query_pipeline_state(input_pip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1998,10 +1998,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51837)
 
-  **Call shape:**
+  **Call shape [`sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51837):**
 
   ```lm2
-  image\gpu\sokol\sg_query_pixelformat(fmt := input_fmt)
+  image\gpu\sokol\sg_query_pixelformat(input_fmt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2012,10 +2012,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L53327)
 
-  **Call shape:**
+  **Call shape [`sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L53327):**
 
   ```lm2
-  image\gpu\sokol\sg_query_row_pitch(fmt := input_fmt; width := input_width; row_align_bytes := input_row_align_bytes)
+  image\gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2026,10 +2026,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L51123)
 
-  **Call shape:**
+  **Call shape [`sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L51123):**
 
   ```lm2
-  image\gpu\sokol\sg_query_sampler_defaults(desc := input_desc)
+  image\gpu\sokol\sg_query_sampler_defaults(input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2040,10 +2040,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L51886)
 
-  **Call shape:**
+  **Call shape [`sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L51886):**
 
   ```lm2
-  image\gpu\sokol\sg_query_sampler_desc(smp := input_smp)
+  image\gpu\sokol\sg_query_sampler_desc(input_smp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2054,10 +2054,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51895)
 
-  **Call shape:**
+  **Call shape [`sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51895):**
 
   ```lm2
-  image\gpu\sokol\sg_query_sampler_info(smp := input_smp)
+  image\gpu\sokol\sg_query_sampler_info(input_smp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2068,10 +2068,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L51877)
 
-  **Call shape:**
+  **Call shape [`sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L51877):**
 
   ```lm2
-  image\gpu\sokol\sg_query_sampler_state(smp := input_smp)
+  image\gpu\sokol\sg_query_sampler_state(input_smp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2082,10 +2082,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L51142)
 
-  **Call shape:**
+  **Call shape [`sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L51142):**
 
   ```lm2
-  image\gpu\sokol\sg_query_shader_defaults(desc := input_desc)
+  image\gpu\sokol\sg_query_shader_defaults(input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2096,10 +2096,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L51977)
 
-  **Call shape:**
+  **Call shape [`sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L51977):**
 
   ```lm2
-  image\gpu\sokol\sg_query_shader_desc(shd := input_shd)
+  image\gpu\sokol\sg_query_shader_desc(input_shd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2110,10 +2110,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51986)
 
-  **Call shape:**
+  **Call shape [`sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51986):**
 
   ```lm2
-  image\gpu\sokol\sg_query_shader_info(shd := input_shd)
+  image\gpu\sokol\sg_query_shader_info(input_shd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2124,10 +2124,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L51968)
 
-  **Call shape:**
+  **Call shape [`sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L51968):**
 
   ```lm2
-  image\gpu\sokol\sg_query_shader_state(shd := input_shd)
+  image\gpu\sokol\sg_query_shader_state(input_shd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2138,7 +2138,7 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L54331)
 
-  **Call shape:**
+  **Call shape [`sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L54331):**
 
   ```lm2
   image\gpu\sokol\sg_query_stats()
@@ -2152,10 +2152,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L53343)
 
-  **Call shape:**
+  **Call shape [`sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L53343):**
 
   ```lm2
-  image\gpu\sokol\sg_query_surface_pitch(fmt := input_fmt; width := input_width; height := input_height; row_align_bytes := input_row_align_bytes)
+  image\gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_row_align_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2166,10 +2166,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L52029)
 
-  **Call shape:**
+  **Call shape [`sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L52029):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_buffer(view := input_view)
+  image\gpu\sokol\sg_query_view_buffer(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2180,10 +2180,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L51171)
 
-  **Call shape:**
+  **Call shape [`sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L51171):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_defaults(desc := input_desc)
+  image\gpu\sokol\sg_query_view_defaults(input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2194,10 +2194,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L52076)
 
-  **Call shape:**
+  **Call shape [`sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L52076):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_desc(view := input_view)
+  image\gpu\sokol\sg_query_view_desc(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2208,10 +2208,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L52058)
 
-  **Call shape:**
+  **Call shape [`sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L52058):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_image(view := input_view)
+  image\gpu\sokol\sg_query_view_image(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2222,10 +2222,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52085)
 
-  **Call shape:**
+  **Call shape [`sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52085):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_info(view := input_view)
+  image\gpu\sokol\sg_query_view_info(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2236,10 +2236,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L52067)
 
-  **Call shape:**
+  **Call shape [`sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L52067):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_state(view := input_view)
+  image\gpu\sokol\sg_query_view_state(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2250,10 +2250,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L52094)
 
-  **Call shape:**
+  **Call shape [`sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L52094):**
 
   ```lm2
-  image\gpu\sokol\sg_query_view_type(view := input_view)
+  image\gpu\sokol\sg_query_view_type(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2266,10 +2266,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   WebGPU: get internal buffer resource objects
 
-  **Call shape:**
+  **Call shape [`sg_wgpu_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51536):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_buffer_info(buf := input_buf)
+  image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2282,10 +2282,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   WebGPU: get internal image resource objects
 
-  **Call shape:**
+  **Call shape [`sg_wgpu_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51684):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_image_info(img := input_img)
+  image\gpu\sokol\sg_wgpu_query_image_info(input_img)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2298,10 +2298,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   WebGPU: get internal pipeline resource objects
 
-  **Call shape:**
+  **Call shape [`sg_wgpu_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51799):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_pipeline_info(pip := input_pip)
+  image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2314,10 +2314,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   WebGPU: get internal sampler resource objects
 
-  **Call shape:**
+  **Call shape [`sg_wgpu_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51905):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_sampler_info(smp := input_smp)
+  image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2330,10 +2330,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   WebGPU: get internal shader resource objects
 
-  **Call shape:**
+  **Call shape [`sg_wgpu_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51996):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_shader_info(shd := input_shd)
+  image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2346,10 +2346,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   WebGPU: get internal view resource objects
 
-  **Call shape:**
+  **Call shape [`sg_wgpu_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52104):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_query_view_info(view := input_view)
+  image\gpu\sokol\sg_wgpu_query_view_info(input_view)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2371,24 +2371,24 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L21276)
 
-  **Call shape:**
+  **Call shape [`glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L21276):**
 
   ```lm2
-  image\gpu\sdl\glQueryObjectParameteruiAMD(target := input_target; id := input_id; pname := input_pname; param := input_param)
+  image\gpu\sdl\glQueryObjectParameteruiAMD(input_target input_id input_pname input_param)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5949)
+  Source: [SDL_opengl_glext.h:5949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5949) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f0f3c00411d6d55).
 
 - [`image\gpu\glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L18761)
 
-  **Call shape:**
+  **Call shape [`glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L18761):**
 
   ```lm2
-  image\gpu\sdl\glQueryResourceNV(queryType := input_queryType; tagId := input_tagId; count := input_count; buffer := input_buffer)
+  image\gpu\sdl\glQueryResourceNV(input_queryType input_tagId input_count input_buffer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2399,10 +2399,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L26442)
 
-  **Call shape:**
+  **Call shape [`glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L26442):**
 
   ```lm2
-  image\gpu\sdl\glQueryResourceTagNV(tagId := input_tagId; tagString := input_tagString)
+  image\gpu\sdl\glQueryResourceTagNV(input_tagId input_tagString)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2413,10 +2413,10 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 - [`image\gpu\glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20780)
 
-  **Call shape:**
+  **Call shape [`glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20780):**
 
   ```lm2
-  image\gpu\sdl\glTestObjectAPPLE(object := input_object; name := input_name)
+  image\gpu\sdl\glTestObjectAPPLE(input_object input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2434,7 +2434,7 @@ No arguments: these methods enable, disable or query frame-statistics collection
 
 - [`image\gpu\sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L54597)
 
-  **Call shape:**
+  **Call shape [`sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L54597):**
 
   ```lm2
   image\gpu\sokol\sg_disable_stats()
@@ -2450,7 +2450,7 @@ No arguments: these methods enable, disable or query frame-statistics collection
 
   frame and total stats
 
-  **Call shape:**
+  **Call shape [`sg_enable_stats`](../../docs/core_catalog/bindings/image.lm2#L54603):**
 
   ```lm2
   image\gpu\sokol\sg_enable_stats()
@@ -2464,7 +2464,7 @@ No arguments: these methods enable, disable or query frame-statistics collection
 
 - [`image\gpu\sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L53972)
 
-  **Call shape:**
+  **Call shape [`sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L53972):**
 
   ```lm2
   image\gpu\sokol\sg_stats_enabled()

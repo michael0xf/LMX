@@ -14,7 +14,7 @@ probe:
         int: more 0
     run:
         @Work: target @worker\run
-        @c.LmxCallback: packet sys\c\callback(target; 0)
+        @c.LmxCallback: packet sys\c\callback(target 0)
         Seen\status := c.lmx_callback_call(packet)
         Seen\status += c.lmx_callback_call(packet)
         size_t: taken c.lmx_allocations()

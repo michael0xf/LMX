@@ -44,7 +44,7 @@ C99Help_numeric_extra_pcg_c:
             c.uint32_t: state
             return: c.uint32_t
             run:
-                return: random\pcg_output_rxs_m_xs_32_32(state := state)
+                return: random\pcg_output_rxs_m_xs_32_32(state)
     ---
     Tests:
         []char: file "numeric_extra_pcg_c.help.lm2"
@@ -58,7 +58,7 @@ C99Help_numeric_extra_pcg_c:
             return: int
             check:
                 c.uint32_t: input00_00 state
-                c.uint32_t: actual00 C99Help_numeric_extra_pcg_c\Examples\usage\run(state := input00_00)
+                c.uint32_t: actual00 C99Help_numeric_extra_pcg_c\Examples\usage\run(input00_00)
                 if: actual00 != (2522215345)
                     return: 0
                 return: 1

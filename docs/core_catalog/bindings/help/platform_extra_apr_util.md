@@ -4,15 +4,17 @@ Pinned source version: `1.6.6`. License: Apache-2.0; bundled permissive notices 
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_a9549b41b334e9a4"></a>
 ## `apr_base64_decode`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `plain_dst` | `char *` | The destination string for the plain text |
-| `coded_src` | `const char *` | The encoded string |
+| `plain_dst` | `@char` | The destination string for the plain text |
+| `coded_src` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The encoded string |
 
 ```c
 APU_DECLARE ( int ) apr_base64_decode ( char * plain_dst , const char * coded_src )
@@ -22,10 +24,10 @@ Decode a string to plain text
 
 **Result:** the length of the plain text string
 
-**Call shape:**
+**Call shape [`apr_base64_decode`](../document.lm2#L557):**
 
 ```lm2
-document\binary\apr_util\base64_decode(plain_dst := input_plain_dst; coded_src := input_coded_src)
+document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,10 +40,10 @@ Source: [apr_base64.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `plain_dst` | `unsigned char *` | The destination string for the plain text |
-| `coded_src` | `const char *` | The encoded string |
+| `plain_dst` | `c.lmx_platform_extra_apr_util_unsigned_char_f8da26b9d4` | The destination string for the plain text |
+| `coded_src` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The encoded string |
 
 ```c
 APU_DECLARE ( int ) apr_base64_decode_binary ( unsigned char * plain_dst , const char * coded_src )
@@ -51,10 +53,10 @@ Decode an EBCDIC string to plain text
 
 **Result:** the length of the plain text string
 
-**Call shape:**
+**Call shape [`apr_base64_decode_binary`](../document.lm2#L543):**
 
 ```lm2
-document\binary\apr_util\base64_decode_binary(plain_dst := input_plain_dst; coded_src := input_coded_src)
+document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,9 +69,9 @@ Source: [apr_base64.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `coded_src` | `const char *` | The encoded string |
+| `coded_src` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The encoded string |
 
 ```c
 APU_DECLARE ( int ) apr_base64_decode_len ( const char * coded_src )
@@ -79,10 +81,10 @@ Determine the maximum buffer length required to decode the plain text string giv
 
 **Result:** the maximum required buffer length for the plain text string
 
-**Call shape:**
+**Call shape [`apr_base64_decode_len`](../document.lm2#L517):**
 
 ```lm2
-document\binary\apr_util\base64_decode_len(coded_src := input_coded_src)
+document\binary\apr_util\base64_decode_len(input_coded_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,10 +97,10 @@ Source: [apr_base64.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `coded_dst` | `char *` | The destination string for the encoded string. |
-| `plain_src` | `const char *` | The original string in plain text |
+| `coded_dst` | `@char` | The destination string for the encoded string. |
+| `plain_src` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The original string in plain text |
 | `len_plain_src` | `int` | The length of the plain text string |
 
 ```c
@@ -109,10 +111,10 @@ Encode a text string using base64encoding.
 
 **Result:** the length of the encoded string
 
-**Call shape:**
+**Call shape [`apr_base64_encode`](../document.lm2#L573):**
 
 ```lm2
-document\binary\apr_util\base64_encode(coded_dst := input_coded_dst; plain_src := input_plain_src; len_plain_src := input_len_plain_src)
+document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len_plain_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,10 +127,10 @@ Source: [apr_base64.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `coded_dst` | `char *` | The destination string for the encoded string. |
-| `plain_src` | `const unsigned char *` | The original string in plain text |
+| `coded_dst` | `@char` | The destination string for the encoded string. |
+| `plain_src` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | The original string in plain text |
 | `len_plain_src` | `int` | The length of the plain text string |
 
 ```c
@@ -139,10 +141,10 @@ Encode an EBCDIC string using base64encoding.
 
 **Result:** the length of the encoded string
 
-**Call shape:**
+**Call shape [`apr_base64_encode_binary`](../document.lm2#L589):**
 
 ```lm2
-document\binary\apr_util\base64_encode_binary(coded_dst := input_coded_dst; plain_src := input_plain_src; len_plain_src := input_len_plain_src)
+document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src input_len_plain_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,7 +157,7 @@ Source: [apr_base64.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `int` | the length of an unencoded string. |
 
@@ -168,10 +170,10 @@ Given the length of an un-encoded string, get the length of the encoded string.
 **Result:** the length of the string after it is encoded, including the
 trailing \0
 
-**Call shape:**
+**Call shape [`apr_base64_encode_len`](../document.lm2#L529):**
 
 ```lm2
-document\binary\apr_util\base64_encode_len(len := input_len)
+document\binary\apr_util\base64_encode_len(input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,14 +186,14 @@ Source: [apr_base64.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pw` | `const char *` | Parameter of the source C declaration. |
-| `count` | `unsigned int` | The cost of the encoding, possible values are 4 to 31 |
-| `salt` | `const unsigned char *` | Pointer to binary data to be used as salt for the encoding |
-| `salt_len` | `apr_size_t` | The size of the salt data (must be >= 16) |
-| `out` | `char *` | The string to store the encoded password in |
-| `out_len` | `apr_size_t` | The size of the result buffer (must be >= 61) |
+| `pw` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
+| `count` | `unsigned` | The cost of the encoding, possible values are 4 to 31 |
+| `salt` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Pointer to binary data to be used as salt for the encoding |
+| `salt_len` | `c.apr_size_t` | The size of the salt data (must be >= 16) |
+| `out` | `@char` | The string to store the encoded password in |
+| `out_len` | `c.apr_size_t` | The size of the result buffer (must be >= 61) |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_bcrypt_encode ( const char * pw , unsigned int count , const unsigned char * salt , apr_size_t salt_len , char * out , apr_size_t out_len )
@@ -201,10 +203,10 @@ Encode a password using the bcrypt algorithm
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_bcrypt_encode`](../hash.lm2#L74):**
 
 ```lm2
-hash\apr_util\bcrypt_encode(pw := input_pw; count := input_count; salt := input_salt; salt_len := input_salt_len; out := input_out; out_len := input_out_len)
+hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input_out input_out_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -217,9 +219,9 @@ Source: [apr_md5.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | The bucket brigade to clean up |
+| `data` | `@` | The bucket brigade to clean up |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_cleanup ( void * data )
@@ -229,10 +231,10 @@ empty out an entire bucket brigade. This includes destroying all of the buckets 
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_brigade_cleanup`](../seq.lm2#L1615):**
 
 ```lm2
-seq\apr_util\brigade_cleanup(data := input_data)
+seq\apr_util\brigade_cleanup(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,10 +247,10 @@ Source: [apr_buckets.h:670](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | The pool to associate with the brigade.  Data is not allocated out of the pool, but a cleanup is registered. |
-| `list` | `apr_bucket_alloc_t *` | The bucket allocator to use |
+| `p` | `@c.apr_pool_t` | The pool to associate with the brigade.  Data is not allocated out of the pool, but a cleanup is registered. |
+| `list` | `@c.apr_bucket_alloc_t` | The bucket allocator to use |
 
 ```c
 APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_create ( apr_pool_t * p , apr_bucket_alloc_t * list )
@@ -258,10 +260,10 @@ Create a new bucket brigade. The bucket brigade is originally empty.
 
 **Result:** The empty bucket brigade
 
-**Call shape:**
+**Call shape [`apr_brigade_create`](../seq.lm2#L1421):**
 
 ```lm2
-seq\apr_util\brigade_create(p := input_p; list := input_list)
+seq\apr_util\brigade_create(input_p input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,9 +276,9 @@ Source: [apr_buckets.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | The bucket brigade to destroy |
+| `b` | `@c.apr_bucket_brigade` | The bucket brigade to destroy |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_destroy ( apr_bucket_brigade * b )
@@ -286,10 +288,10 @@ destroy an entire bucket brigade. This includes destroying all of the buckets wi
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_brigade_destroy`](../seq.lm2#L1716):**
 
 ```lm2
-seq\apr_util\brigade_destroy(b := input_b)
+seq\apr_util\brigade_destroy(input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -302,11 +304,11 @@ Source: [apr_buckets.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bb` | `apr_bucket_brigade *` | The bucket brigade to create the char* from |
-| `c` | `char *` | The char* to write into |
-| `len` | `apr_size_t *` | The maximum length of the char array. On return, it is the actual length of the char array. |
+| `bb` | `@c.apr_bucket_brigade` | The bucket brigade to create the char* from |
+| `c` | `@char` | The char* to write into |
+| `len` | `@c.apr_size_t` | The maximum length of the char array. On return, it is the actual length of the char array. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_flatten ( apr_bucket_brigade * bb , char * c , apr_size_t * len )
@@ -316,10 +318,10 @@ Take a bucket brigade and store the data in a flat char*
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_brigade_flatten`](../seq.lm2#L1055):**
 
 ```lm2
-seq\apr_util\brigade_flatten(bb := input_bb; c := input_c; len := input_len)
+seq\apr_util\brigade_flatten(input_bb input_c input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -332,13 +334,13 @@ Source: [apr_buckets.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bb` | `apr_bucket_brigade *` | the brigade to insert into |
-| `f` | `apr_file_t *` | the file to insert |
-| `start` | `apr_off_t` | the offset of the start of the segment |
-| `len` | `apr_off_t` | the length of the segment of the file to insert |
-| `p` | `apr_pool_t *` | pool from which file buckets are allocated |
+| `bb` | `@c.apr_bucket_brigade` | the brigade to insert into |
+| `f` | `@c.apr_file_t` | the file to insert |
+| `start` | `c.apr_off_t` | the offset of the start of the segment |
+| `len` | `c.apr_off_t` | the length of the segment of the file to insert |
+| `p` | `@c.apr_pool_t` | pool from which file buckets are allocated |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_brigade_insert_file ( apr_bucket_brigade * bb , apr_file_t * f , apr_off_t start , apr_off_t len , apr_pool_t * p )
@@ -348,10 +350,10 @@ Utility function to insert a file (or a segment of a file) onto the end of the b
 
 **Result:** the last bucket inserted
 
-**Call shape:**
+**Call shape [`apr_brigade_insert_file`](../seq.lm2#L1039):**
 
 ```lm2
-seq\apr_util\brigade_insert_file(bb := input_bb; f := input_f; start := input_start; len := input_len; p := input_p)
+seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -364,11 +366,11 @@ Source: [apr_buckets.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bb` | `apr_bucket_brigade *` | The brigade to compute the length of |
+| `bb` | `@c.apr_bucket_brigade` | The brigade to compute the length of |
 | `read_all` | `int` | Read unknown-length buckets to force a size |
-| `length` | `apr_off_t *` | Returns the length of the brigade (up to the end, or up to a bucket read error), or -1 if the brigade has buckets of indeterminate length and read_all is 0. |
+| `length` | `@c.apr_off_t` | Returns the length of the brigade (up to the end, or up to a bucket read error), or -1 if the brigade has buckets of indeterminate length and read_all is 0. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_length ( apr_bucket_brigade * bb , int read_all , apr_off_t * length )
@@ -378,10 +380,10 @@ Return the total length of the brigade.
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_brigade_length`](../seq.lm2#L966):**
 
 ```lm2
-seq\apr_util\brigade_length(bb := input_bb; read_all := input_read_all; length := input_length)
+seq\apr_util\brigade_length(input_bb input_read_all input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,11 +396,11 @@ Source: [apr_buckets.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | The brigade to partition |
-| `point` | `apr_off_t` | The offset at which to partition the brigade |
-| `after_point` | `apr_bucket * *` | Returns a pointer to the first bucket after the partition |
+| `b` | `@c.apr_bucket_brigade` | The brigade to partition |
+| `point` | `c.apr_off_t` | The offset at which to partition the brigade |
+| `after_point` | `@@c.apr_bucket` | Returns a pointer to the first bucket after the partition |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_partition ( apr_bucket_brigade * b , apr_off_t point , apr_bucket * * after_point )
@@ -409,10 +411,10 @@ Partition a bucket brigade at a given offset (in bytes from the start of the bri
 **Result:** APR_SUCCESS on success, APR_INCOMPLETE if the contents of the
 brigade were shorter than `point`, or an error code.
 
-**Call shape:**
+**Call shape [`apr_brigade_partition`](../seq.lm2#L933):**
 
 ```lm2
-seq\apr_util\brigade_partition(b := input_b; point := input_point; after_point := input_after_point)
+seq\apr_util\brigade_partition(input_b input_point input_after_point)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -425,12 +427,12 @@ Source: [apr_buckets.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bb` | `apr_bucket_brigade *` | The bucket brigade to create the char array from |
-| `c` | `char * *` | On return, the allocated char array |
-| `len` | `apr_size_t *` | On return, the length of the char array. |
-| `pool` | `apr_pool_t *` | The pool to allocate the string from. |
+| `bb` | `@c.apr_bucket_brigade` | The bucket brigade to create the char array from |
+| `c` | `@@char` | On return, the allocated char array |
+| `len` | `@c.apr_size_t` | On return, the length of the char array. |
+| `pool` | `@c.apr_pool_t` | The pool to allocate the string from. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_pflatten ( apr_bucket_brigade * bb , char * * c , apr_size_t * len , apr_pool_t * pool )
@@ -440,10 +442,10 @@ Creates a pool-allocated string representing a flat bucket brigade
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_brigade_pflatten`](../seq.lm2#L1072):**
 
 ```lm2
-seq\apr_util\brigade_pflatten(bb := input_bb; c := input_c; len := input_len; pool := input_pool)
+seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -456,15 +458,15 @@ Source: [apr_buckets.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | The brigade to write to |
-| `flush` | `apr_brigade_flush` | The flush function to use if the brigade is full |
-| `ctx` | `void *` | The structure to pass to the flush function |
-| `fmt` | `const char *` | The format of the string to write |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `b` | `@c.apr_bucket_brigade` | The brigade to write to |
+| `flush` | `c.apr_brigade_flush` | The flush function to use if the brigade is full |
+| `ctx` | `@` | The structure to pass to the flush function |
+| `fmt` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The format of the string to write |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_printf ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char * fmt , ... ) __attribute__ ( ( format ( printf , 4 , 5 ) ) )
@@ -474,7 +476,7 @@ Evaluate a printf and put the resulting string at the end of the bucket brigade.
 
 **Result:** APR_SUCCESS or error code
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `apr_brigade_printf`:** variadic arguments require a finite typed specialization
 
 Source: [apr_buckets.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L883) · [apr_buckets.h:893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L893)
 
@@ -484,12 +486,12 @@ Source: [apr_buckets.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | The bucket brigade to add to |
-| `flush` | `apr_brigade_flush` | The flush function to use if the brigade is full |
-| `ctx` | `void *` | The structure to pass to the flush function |
-| `c` | `const char` | The character to add |
+| `b` | `@c.apr_bucket_brigade` | The bucket brigade to add to |
+| `flush` | `c.apr_brigade_flush` | The flush function to use if the brigade is full |
+| `ctx` | `@` | The structure to pass to the flush function |
+| `c` | `c.lmx_platform_extra_apr_util_readonly_char_59037ec0e1` | The character to add |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_putc ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char c )
@@ -499,10 +501,10 @@ This function writes a character into a bucket brigade.
 
 **Result:** APR_SUCCESS or error code
 
-**Call shape:**
+**Call shape [`apr_brigade_putc`](../seq.lm2#L896):**
 
 ```lm2
-seq\apr_util\brigade_putc(b := input_b; flush := input_flush; ctx := input_ctx; c := input_c)
+seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -515,12 +517,12 @@ Source: [apr_buckets.h:859](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bb` | `apr_bucket_brigade *` | The bucket brigade to add to |
-| `flush` | `apr_brigade_flush` | The flush function to use if the brigade is full |
-| `ctx` | `void *` | The structure to pass to the flush function |
-| `str` | `const char *` | The string to add |
+| `bb` | `@c.apr_bucket_brigade` | The bucket brigade to add to |
+| `flush` | `c.apr_brigade_flush` | The flush function to use if the brigade is full |
+| `ctx` | `@` | The structure to pass to the flush function |
+| `str` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The string to add |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_puts ( apr_bucket_brigade * bb , apr_brigade_flush flush , void * ctx , const char * str )
@@ -530,10 +532,10 @@ This function writes a string into a bucket brigade.
 
 **Result:** APR_SUCCESS or error code
 
-**Call shape:**
+**Call shape [`apr_brigade_puts`](../seq.lm2#L818):**
 
 ```lm2
-seq\apr_util\brigade_puts(bb := input_bb; flush := input_flush; ctx := input_ctx; str := input_str)
+seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -546,14 +548,14 @@ Source: [apr_buckets.h:847](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | The bucket brigade to add to |
-| `flush` | `apr_brigade_flush` | The flush function to use if the brigade is full |
-| `ctx` | `void *` | The structure to pass to the flush function |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `b` | `@c.apr_bucket_brigade` | The bucket brigade to add to |
+| `flush` | `c.apr_brigade_flush` | The flush function to use if the brigade is full |
+| `ctx` | `@` | The structure to pass to the flush function |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_putstrs ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , ... )
@@ -563,7 +565,7 @@ This function writes an unspecified number of strings into a bucket brigade. ...
 
 **Result:** APR_SUCCESS or error code
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `apr_brigade_putstrs`:** variadic arguments require a finite typed specialization
 
 Source: [apr_buckets.h:871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L871) · [apr_buckets.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L879)
 
@@ -573,10 +575,10 @@ Source: [apr_buckets.h:871](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | The brigade to split |
-| `e` | `apr_bucket *` | The first bucket to move |
+| `b` | `@c.apr_bucket_brigade` | The brigade to split |
+| `e` | `@c.apr_bucket` | The first bucket to move |
 
 ```c
 APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split ( apr_bucket_brigade * b , apr_bucket * e )
@@ -589,10 +591,10 @@ Create a new bucket brigade and move the buckets from the tail end of an existin
 warning: Note that this function always allocates a new brigade
 so memory consumption should be carefully considered.
 
-**Call shape:**
+**Call shape [`apr_brigade_split`](../seq.lm2#L981):**
 
 ```lm2
-seq\apr_util\brigade_split(b := input_b; e := input_e)
+seq\apr_util\brigade_split(input_b input_e)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -605,11 +607,11 @@ Source: [apr_buckets.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | The brigade to split |
-| `e` | `apr_bucket *` | The first bucket to move |
-| `a` | `apr_bucket_brigade *` | The brigade which should be used for the result or NULL if a new brigade should be created. The brigade `a` will be cleared if it is not empty. |
+| `b` | `@c.apr_bucket_brigade` | The brigade to split |
+| `e` | `@c.apr_bucket` | The first bucket to move |
+| `a` | `@c.apr_bucket_brigade` | The brigade which should be used for the result or NULL if a new brigade should be created. The brigade `a` will be cleared if it is not empty. |
 
 ```c
 APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split_ex ( apr_bucket_brigade * b , apr_bucket * e , apr_bucket_brigade * a )
@@ -622,10 +624,10 @@ Move the buckets from the tail end of the existing brigade `b` into the brigade 
 warning: Note that this function allocates a new brigade if `a` is
 NULL so memory consumption should be carefully considered.
 
-**Call shape:**
+**Call shape [`apr_brigade_split_ex`](../seq.lm2#L1018):**
 
 ```lm2
-seq\apr_util\brigade_split_ex(b := input_b; e := input_e; a := input_a)
+seq\apr_util\brigade_split_ex(input_b input_e input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -638,12 +640,12 @@ Source: [apr_buckets.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bbOut` | `apr_bucket_brigade *` | The bucket brigade that will have the LF line appended to. |
-| `bbIn` | `apr_bucket_brigade *` | The input bucket brigade to search for a LF-line. |
-| `block` | `apr_read_type_e` | The blocking mode to be used to split the line. |
-| `maxbytes` | `apr_off_t` | The maximum bytes to read.  If this many bytes are seen without a LF, the brigade will contain a partial line. |
+| `bbOut` | `@c.apr_bucket_brigade` | The bucket brigade that will have the LF line appended to. |
+| `bbIn` | `@c.apr_bucket_brigade` | The input bucket brigade to search for a LF-line. |
+| `block` | `c.apr_read_type_e` | The blocking mode to be used to split the line. |
+| `maxbytes` | `c.apr_off_t` | The maximum bytes to read.  If this many bytes are seen without a LF, the brigade will contain a partial line. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_split_line ( apr_bucket_brigade * bbOut , apr_bucket_brigade * bbIn , apr_read_type_e block , apr_off_t maxbytes )
@@ -653,10 +655,10 @@ Split a brigade to represent one LF line.
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_brigade_split_line`](../seq.lm2#L999):**
 
 ```lm2
-seq\apr_util\brigade_split_line(bbOut := input_bbOut; bbIn := input_bbIn; block := input_block; maxbytes := input_maxbytes)
+seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -669,11 +671,11 @@ Source: [apr_buckets.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | The bucket brigade to create the iovec from |
-| `vec` | `struct iovec *` | The iovec to create |
-| `nvec` | `int *` | The number of elements in the iovec. On return, it is the number of iovec elements actually filled out. |
+| `b` | `@c.apr_bucket_brigade` | The bucket brigade to create the iovec from |
+| `vec` | `c.lmx_platform_extra_apr_util_struct_iovec_f677f14512` | The iovec to create |
+| `nvec` | `@int` | The number of elements in the iovec. On return, it is the number of iovec elements actually filled out. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_to_iovec ( apr_bucket_brigade * b , struct iovec * vec , int * nvec )
@@ -683,10 +685,10 @@ Create an iovec of the elements in a bucket_brigade... return number of elements
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_brigade_to_iovec`](../seq.lm2#L950):**
 
 ```lm2
-seq\apr_util\brigade_to_iovec(b := input_b; vec := input_vec; nvec := input_nvec)
+seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -699,13 +701,13 @@ Source: [apr_buckets.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | The brigade to write to |
-| `flush` | `apr_brigade_flush` | The flush function to use if the brigade is full |
-| `ctx` | `void *` | The structure to pass to the flush function |
-| `fmt` | `const char *` | The format of the string to write |
-| `va` | `va_list` | The arguments to fill out the format |
+| `b` | `@c.apr_bucket_brigade` | The brigade to write to |
+| `flush` | `c.apr_brigade_flush` | The flush function to use if the brigade is full |
+| `ctx` | `@` | The structure to pass to the flush function |
+| `fmt` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The format of the string to write |
+| `va` | `c.va_list` | The arguments to fill out the format |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_vprintf ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char * fmt , va_list va )
@@ -715,10 +717,10 @@ Evaluate a printf and put the resulting string at the end of the bucket brigade.
 
 **Result:** APR_SUCCESS or error code
 
-**Call shape:**
+**Call shape [`apr_brigade_vprintf`](../seq.lm2#L838):**
 
 ```lm2
-seq\apr_util\brigade_vprintf(b := input_b; flush := input_flush; ctx := input_ctx; fmt := input_fmt; va := input_va)
+seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -731,12 +733,12 @@ Source: [apr_buckets.h:899](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | The bucket brigade to add to |
-| `flush` | `apr_brigade_flush` | The flush function to use if the brigade is full |
-| `ctx` | `void *` | The structure to pass to the flush function |
-| `va` | `va_list` | A list of strings to add |
+| `b` | `@c.apr_bucket_brigade` | The bucket brigade to add to |
+| `flush` | `c.apr_brigade_flush` | The flush function to use if the brigade is full |
+| `ctx` | `@` | The structure to pass to the flush function |
+| `va` | `c.va_list` | A list of strings to add |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_vputstrs ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , va_list va )
@@ -746,10 +748,10 @@ This function writes a list of strings into a bucket brigade.
 
 **Result:** APR_SUCCESS or error code.
 
-**Call shape:**
+**Call shape [`apr_brigade_vputstrs`](../seq.lm2#L914):**
 
 ```lm2
-seq\apr_util\brigade_vputstrs(b := input_b; flush := input_flush; ctx := input_ctx; va := input_va)
+seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -762,13 +764,13 @@ Source: [apr_buckets.h:792](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | The bucket brigade to add to |
-| `flush` | `apr_brigade_flush` | The flush function to use if the brigade is full |
-| `ctx` | `void *` | The structure to pass to the flush function |
-| `str` | `const char *` | The string to add |
-| `nbyte` | `apr_size_t` | The number of bytes to write |
+| `b` | `@c.apr_bucket_brigade` | The bucket brigade to add to |
+| `flush` | `c.apr_brigade_flush` | The flush function to use if the brigade is full |
+| `ctx` | `@` | The structure to pass to the flush function |
+| `str` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The string to add |
+| `nbyte` | `c.apr_size_t` | The number of bytes to write |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_write ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char * str , apr_size_t nbyte )
@@ -792,10 +794,10 @@ returned if used.
 
 **Result:** APR_SUCCESS or error code
 
-**Call shape:**
+**Call shape [`apr_brigade_write`](../seq.lm2#L878):**
 
 ```lm2
-seq\apr_util\brigade_write(b := input_b; flush := input_flush; ctx := input_ctx; str := input_str; nbyte := input_nbyte)
+seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -808,13 +810,13 @@ Source: [apr_buckets.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket_brigade *` | The bucket brigade to add to |
-| `flush` | `apr_brigade_flush` | The flush function to use if the brigade is full |
-| `ctx` | `void *` | The structure to pass to the flush function |
-| `vec` | `const struct iovec *` | The strings to add (address plus length for each) |
-| `nvec` | `apr_size_t` | The number of entries in iovec |
+| `b` | `@c.apr_bucket_brigade` | The bucket brigade to add to |
+| `flush` | `c.apr_brigade_flush` | The flush function to use if the brigade is full |
+| `ctx` | `@` | The structure to pass to the flush function |
+| `vec` | `c.lmx_platform_extra_apr_util_readonly_struct_iovec_d6b4752ae8` | The strings to add (address plus length for each) |
+| `nvec` | `c.apr_size_t` | The number of entries in iovec |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_writev ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const struct iovec * vec , apr_size_t nvec )
@@ -824,10 +826,10 @@ This function writes multiple strings into a bucket brigade.
 
 **Result:** APR_SUCCESS or error code
 
-**Call shape:**
+**Call shape [`apr_brigade_writev`](../seq.lm2#L858):**
 
 ```lm2
-seq\apr_util\brigade_writev(b := input_b; flush := input_flush; ctx := input_ctx; vec := input_vec; nvec := input_nvec)
+seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -840,10 +842,10 @@ Source: [apr_buckets.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `apr_size_t` | The amount to allocate. |
-| `list` | `apr_bucket_alloc_t *` | The allocator from which to allocate the memory. |
+| `size` | `c.apr_size_t` | The amount to allocate. |
+| `list` | `@c.apr_bucket_alloc_t` | The allocator from which to allocate the memory. |
 
 ```c
 APU_DECLARE_NONSTD ( void * ) apr_bucket_alloc ( apr_size_t size , apr_bucket_alloc_t * list )
@@ -853,10 +855,10 @@ Allocate memory for use by the buckets.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`apr_bucket_alloc`](../seq.lm2#L721):**
 
 ```lm2
-seq\apr_util\bucket_alloc(size := input_size; list := input_list)
+seq\apr_util\bucket_alloc(input_size input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -869,10 +871,10 @@ Source: [apr_buckets.h:978](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `apr_bucket_alloc_t *` | The allocator from which to the memory would be allocated. |
-| `size` | `apr_size_t` | The requested size. |
+| `list` | `@c.apr_bucket_alloc_t` | The allocator from which to the memory would be allocated. |
+| `size` | `c.apr_size_t` | The requested size. |
 
 ```c
 APU_DECLARE_NONSTD ( apr_size_t ) apr_bucket_alloc_aligned_floor ( apr_bucket_alloc_t * list , apr_size_t size ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -882,10 +884,10 @@ Get the aligned size corresponding to the requested size, but minus the allocato
 
 **Result:** The corresponding aligned/floored size.
 
-**Call shape:**
+**Call shape [`apr_bucket_alloc_aligned_floor`](../seq.lm2#L800):**
 
 ```lm2
-seq\apr_util\bucket_alloc_aligned_floor(list := input_list; size := input_size)
+seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,9 +900,9 @@ Source: [apr_buckets.h:966](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | This pool's underlying apr_allocator_t is used to allocate memory for the bucket allocator.  When the pool is destroyed, the bucket allocator's cleanup routine will free all memory that has been allocated from it. |
+| `p` | `@c.apr_pool_t` | This pool's underlying apr_allocator_t is used to allocate memory for the bucket allocator.  When the pool is destroyed, the bucket allocator's cleanup routine will free all memory that has been allocated from it. |
 
 ```c
 APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create ( apr_pool_t * p )
@@ -912,10 +914,10 @@ Create a bucket allocator. The reason the allocator gets its memory from the poo
 
 warning: The allocator must never be used by more than one thread at a time.
 
-**Call shape:**
+**Call shape [`apr_bucket_alloc_create`](../seq.lm2#L1731):**
 
 ```lm2
-seq\apr_util\bucket_alloc_create(p := input_p)
+seq\apr_util\bucket_alloc_create(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -928,9 +930,9 @@ Source: [apr_buckets.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `apr_allocator_t *` | This apr_allocator_t is used to allocate both the bucket allocator and all memory handed out by the bucket allocator.  The caller is responsible for destroying the bucket allocator and the apr_allocator_t -- no automatic cleanups will happen. |
+| `allocator` | `@c.apr_allocator_t` | This apr_allocator_t is used to allocate both the bucket allocator and all memory handed out by the bucket allocator.  The caller is responsible for destroying the bucket allocator and the apr_allocator_t -- no automatic cleanups will happen. |
 
 ```c
 APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create_ex ( apr_allocator_t * allocator )
@@ -942,10 +944,10 @@ Create a bucket allocator.
 
 warning: The allocator must never be used by more than one thread at a time.
 
-**Call shape:**
+**Call shape [`apr_bucket_alloc_create_ex`](../seq.lm2#L1653):**
 
 ```lm2
-seq\apr_util\bucket_alloc_create_ex(allocator := input_allocator)
+seq\apr_util\bucket_alloc_create_ex(input_allocator)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -958,9 +960,9 @@ Source: [apr_buckets.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `apr_bucket_alloc_t *` | The allocator to be destroyed |
+| `list` | `@c.apr_bucket_alloc_t` | The allocator to be destroyed |
 
 ```c
 APU_DECLARE_NONSTD ( void ) apr_bucket_alloc_destroy ( apr_bucket_alloc_t * list )
@@ -970,10 +972,10 @@ Destroy a bucket allocator.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_bucket_alloc_destroy`](../seq.lm2#L1704):**
 
 ```lm2
-seq\apr_util\bucket_alloc_destroy(list := input_list)
+seq\apr_util\bucket_alloc_destroy(input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -986,10 +988,10 @@ Source: [apr_buckets.h:960](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `apr_bucket *` | The bucket to copy |
-| `c` | `apr_bucket * *` | Returns a pointer to the new bucket |
+| `e` | `@c.apr_bucket` | The bucket to copy |
+| `c` | `@@c.apr_bucket` | Returns a pointer to the new bucket |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_copy_notimpl ( apr_bucket * e , apr_bucket * * c )
@@ -999,10 +1001,10 @@ A place holder function that signifies that the copy function was not implemente
 
 **Result:** APR_ENOTIMPL
 
-**Call shape:**
+**Call shape [`apr_bucket_copy_notimpl`](../seq.lm2#L1350):**
 
 ```lm2
-seq\apr_util\bucket_copy_notimpl(e := input_e; c := input_c)
+seq\apr_util\bucket_copy_notimpl(input_e input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1015,9 +1017,9 @@ Source: [apr_buckets.h:1152](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | The bucket data to destroy |
+| `data` | `@` | The bucket data to destroy |
 
 ```c
 APU_DECLARE_NONSTD ( void ) apr_bucket_destroy_noop ( void * data )
@@ -1027,10 +1029,10 @@ A place holder function that signifies that this bucket does not need to do anyt
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_bucket_destroy_noop`](../seq.lm2#L1640):**
 
 ```lm2
-seq\apr_util\bucket_destroy_noop(data := input_data)
+seq\apr_util\bucket_destroy_noop(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1043,9 +1045,9 @@ Source: [apr_buckets.h:1162](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `apr_bucket_alloc_t *` | The freelist from which this bucket should be allocated |
+| `list` | `@c.apr_bucket_alloc_t` | The freelist from which this bucket should be allocated |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_eos_create ( apr_bucket_alloc_t * list )
@@ -1055,10 +1057,10 @@ Create an End of Stream bucket. This indicates that there is no more data coming
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_eos_create`](../seq.lm2#L1687):**
 
 ```lm2
-seq\apr_util\bucket_eos_create(list := input_list)
+seq\apr_util\bucket_eos_create(input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1071,9 +1073,9 @@ Source: [apr_buckets.h:1337](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket to make into an EOS bucket |
+| `b` | `@c.apr_bucket` | The bucket to make into an EOS bucket |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_eos_make ( apr_bucket * b )
@@ -1083,10 +1085,10 @@ Make the bucket passed in an EOS bucket. This indicates that there is no more da
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_eos_make`](../seq.lm2#L1666):**
 
 ```lm2
-seq\apr_util\bucket_eos_make(b := input_b)
+seq\apr_util\bucket_eos_make(input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1099,13 +1101,13 @@ Source: [apr_buckets.h:1345](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `apr_file_t *` | The file to put in the bucket |
-| `offset` | `apr_off_t` | The offset where the data of interest begins in the file |
-| `len` | `apr_size_t` | The amount of data in the file we are interested in |
-| `p` | `apr_pool_t *` | The pool into which any needed structures should be created while reading from this file bucket |
-| `list` | `apr_bucket_alloc_t *` | The freelist from which this bucket should be allocated |
+| `fd` | `@c.apr_file_t` | The file to put in the bucket |
+| `offset` | `c.apr_off_t` | The offset where the data of interest begins in the file |
+| `len` | `c.apr_size_t` | The amount of data in the file we are interested in |
+| `p` | `@c.apr_pool_t` | The pool into which any needed structures should be created while reading from this file bucket |
+| `list` | `@c.apr_bucket_alloc_t` | The freelist from which this bucket should be allocated |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_file_create ( apr_file_t * fd , apr_off_t offset , apr_size_t len , apr_pool_t * p , apr_bucket_alloc_t * list )
@@ -1115,10 +1117,10 @@ Create a bucket referring to a file. If the file is truncated such that the segm
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_file_create`](../seq.lm2#L1374):**
 
 ```lm2
-seq\apr_util\bucket_file_create(fd := input_fd; offset := input_offset; len := input_len; p := input_p; list := input_list)
+seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1131,9 +1133,9 @@ Source: [apr_buckets.h:1537](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket |
+| `b` | `@c.apr_bucket` | The bucket |
 | `enabled` | `int` | Whether memory-mapping should be enabled |
 
 ```c
@@ -1144,10 +1146,10 @@ Enable or disable memory-mapping for a FILE bucket (default is enabled)
 
 **Result:** APR_SUCCESS normally, or an error code if the operation fails
 
-**Call shape:**
+**Call shape [`apr_bucket_file_enable_mmap`](../seq.lm2#L1201):**
 
 ```lm2
-seq\apr_util\bucket_file_enable_mmap(b := input_b; enabled := input_enabled)
+seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1160,13 +1162,13 @@ Source: [apr_buckets.h:1573](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket to make into a FILE bucket |
-| `fd` | `apr_file_t *` | The file to put in the bucket |
-| `offset` | `apr_off_t` | The offset where the data of interest begins in the file |
-| `len` | `apr_size_t` | The amount of data in the file we are interested in |
-| `p` | `apr_pool_t *` | The pool into which any needed structures should be created while reading from this file bucket |
+| `b` | `@c.apr_bucket` | The bucket to make into a FILE bucket |
+| `fd` | `@c.apr_file_t` | The file to put in the bucket |
+| `offset` | `c.apr_off_t` | The offset where the data of interest begins in the file |
+| `len` | `c.apr_size_t` | The amount of data in the file we are interested in |
+| `p` | `@c.apr_pool_t` | The pool into which any needed structures should be created while reading from this file bucket |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_file_make ( apr_bucket * b , apr_file_t * fd , apr_off_t offset , apr_size_t len , apr_pool_t * p )
@@ -1176,10 +1178,10 @@ Make the bucket passed in a bucket refer to a file
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_file_make`](../seq.lm2#L1256):**
 
 ```lm2
-seq\apr_util\bucket_file_make(b := input_b; fd := input_fd; offset := input_offset; len := input_len; p := input_p)
+seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1192,10 +1194,10 @@ Source: [apr_buckets.h:1559](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket |
-| `size` | `apr_size_t` | Size of the allocated buffers |
+| `b` | `@c.apr_bucket` | The bucket |
+| `size` | `c.apr_size_t` | Size of the allocated buffers |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_bucket_file_set_buf_size ( apr_bucket * b , apr_size_t size )
@@ -1205,10 +1207,10 @@ Set the size of the read buffer allocated by a FILE bucket (default is `APR_BUCK
 
 **Result:** APR_SUCCESS normally, or an error code if the operation fails
 
-**Call shape:**
+**Call shape [`apr_bucket_file_set_buf_size`](../seq.lm2#L1112):**
 
 ```lm2
-seq\apr_util\bucket_file_set_buf_size(b := input_b; size := input_size)
+seq\apr_util\bucket_file_set_buf_size(input_b input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1221,9 +1223,9 @@ Source: [apr_buckets.h:1582](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `apr_bucket_alloc_t *` | The freelist from which this bucket should be allocated |
+| `list` | `@c.apr_bucket_alloc_t` | The freelist from which this bucket should be allocated |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_flush_create ( apr_bucket_alloc_t * list )
@@ -1233,10 +1235,10 @@ Create a flush bucket. This indicates that filters should flush their data. Ther
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_flush_create`](../seq.lm2#L1695):**
 
 ```lm2
-seq\apr_util\bucket_flush_create(list := input_list)
+seq\apr_util\bucket_flush_create(input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1249,9 +1251,9 @@ Source: [apr_buckets.h:1354](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket to make into a FLUSH bucket |
+| `b` | `@c.apr_bucket` | The bucket to make into a FLUSH bucket |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_flush_make ( apr_bucket * b )
@@ -1261,10 +1263,10 @@ Make the bucket passed in a FLUSH bucket. This indicates that filters should flu
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_flush_make`](../seq.lm2#L1674):**
 
 ```lm2
-seq\apr_util\bucket_flush_make(b := input_b)
+seq\apr_util\bucket_flush_make(input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1277,9 +1279,9 @@ Source: [apr_buckets.h:1363](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `block` | `void *` | The block of memory to be freed. |
+| `block` | `@` | The block of memory to be freed. |
 
 ```c
 APU_DECLARE_NONSTD ( void ) apr_bucket_free ( void * block )
@@ -1289,10 +1291,10 @@ Free memory previously allocated with apr_bucket_alloc().
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_bucket_free`](../seq.lm2#L1602):**
 
 ```lm2
-seq\apr_util\bucket_free(block := input_block)
+seq\apr_util\bucket_free(input_block)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1305,12 +1307,12 @@ Source: [apr_buckets.h:985](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const char *` | The buffer to insert into the bucket |
-| `nbyte` | `apr_size_t` | The size of the buffer to insert. |
-| `free_func` | `void ( * ) ( void * data )` | Function to use to free the data; NULL indicates that the bucket should make a copy of the data |
-| `list` | `apr_bucket_alloc_t *` | The freelist from which this bucket should be allocated |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The buffer to insert into the bucket |
+| `nbyte` | `c.apr_size_t` | The size of the buffer to insert. |
+| `free_func` | `c.lmx_platform_extra_apr_util_void_void_data_ccdceb29b8` | Function to use to free the data; NULL indicates that the bucket should make a copy of the data |
+| `list` | `@c.apr_bucket_alloc_t` | The freelist from which this bucket should be allocated |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_heap_create ( const char * buf , apr_size_t nbyte , void ( * free_func ) ( void * data ) , apr_bucket_alloc_t * list )
@@ -1320,10 +1322,10 @@ Create a bucket referring to memory on the heap. If the caller asks for the data
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_heap_create`](../seq.lm2#L742):**
 
 ```lm2
-seq\apr_util\bucket_heap_create(buf := input_buf; nbyte := input_nbyte; free_func := input_free_func; list := input_list)
+seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1336,12 +1338,12 @@ Source: [apr_buckets.h:1416](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket to make into a HEAP bucket |
-| `buf` | `const char *` | The buffer to insert into the bucket |
-| `nbyte` | `apr_size_t` | The size of the buffer to insert. |
-| `free_func` | `void ( * ) ( void * data )` | Function to use to free the data; NULL indicates that the bucket should make a copy of the data |
+| `b` | `@c.apr_bucket` | The bucket to make into a HEAP bucket |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The buffer to insert into the bucket |
+| `nbyte` | `c.apr_size_t` | The size of the buffer to insert. |
+| `free_func` | `c.lmx_platform_extra_apr_util_void_void_data_ccdceb29b8` | Function to use to free the data; NULL indicates that the bucket should make a copy of the data |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_heap_make ( apr_bucket * b , const char * buf , apr_size_t nbyte , void ( * free_func ) ( void * data ) )
@@ -1351,10 +1353,10 @@ Make the bucket passed in a bucket refer to heap data
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_heap_make`](../seq.lm2#L1144):**
 
 ```lm2
-seq\apr_util\bucket_heap_make(b := input_b; buf := input_buf; nbyte := input_nbyte; free_func := input_free_func)
+seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1367,11 +1369,11 @@ Source: [apr_buckets.h:1434](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const char *` | The data to insert into the bucket |
-| `nbyte` | `apr_size_t` | The size of the data to insert. |
-| `list` | `apr_bucket_alloc_t *` | The freelist from which this bucket should be allocated |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The data to insert into the bucket |
+| `nbyte` | `c.apr_size_t` | The size of the data to insert. |
+| `list` | `@c.apr_bucket_alloc_t` | The freelist from which this bucket should be allocated |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_create ( const char * buf , apr_size_t nbyte , apr_bucket_alloc_t * list )
@@ -1381,10 +1383,10 @@ Create a bucket referring to long-lived data.
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_immortal_create`](../seq.lm2#L776):**
 
 ```lm2
-seq\apr_util\bucket_immortal_create(buf := input_buf; nbyte := input_nbyte; list := input_list)
+seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1397,11 +1399,11 @@ Source: [apr_buckets.h:1372](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket to make into a IMMORTAL bucket |
-| `buf` | `const char *` | The data to insert into the bucket |
-| `nbyte` | `apr_size_t` | The size of the data to insert. |
+| `b` | `@c.apr_bucket` | The bucket to make into a IMMORTAL bucket |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The data to insert into the bucket |
+| `nbyte` | `c.apr_size_t` | The size of the data to insert. |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_make ( apr_bucket * b , const char * buf , apr_size_t nbyte )
@@ -1411,10 +1413,10 @@ Make the bucket passed in a bucket refer to long-lived data
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_immortal_make`](../seq.lm2#L1178):**
 
 ```lm2
-seq\apr_util\bucket_immortal_make(b := input_b; buf := input_buf; nbyte := input_nbyte)
+seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1427,12 +1429,12 @@ Source: [apr_buckets.h:1383](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `apr_mmap_t *` | The mmap to insert into the bucket |
-| `start` | `apr_off_t` | The offset of the first byte in the mmap that this bucket refers to |
-| `length` | `apr_size_t` | The number of bytes referred to by this bucket |
-| `list` | `apr_bucket_alloc_t *` | The freelist from which this bucket should be allocated |
+| `mm` | `@c.apr_mmap_t` | The mmap to insert into the bucket |
+| `start` | `c.apr_off_t` | The offset of the first byte in the mmap that this bucket refers to |
+| `length` | `c.apr_size_t` | The number of bytes referred to by this bucket |
+| `list` | `@c.apr_bucket_alloc_t` | The freelist from which this bucket should be allocated |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_create ( apr_mmap_t * mm , apr_off_t start , apr_size_t length , apr_bucket_alloc_t * list )
@@ -1442,10 +1444,10 @@ Create a bucket referring to mmap()ed memory.
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_mmap_create`](../seq.lm2#L1406):**
 
 ```lm2
-seq\apr_util\bucket_mmap_create(mm := input_mm; start := input_start; length := input_length; list := input_list)
+seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1458,12 +1460,12 @@ Source: [apr_buckets.h:1474](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket to make into a MMAP bucket |
-| `mm` | `apr_mmap_t *` | The mmap to insert into the bucket |
-| `start` | `apr_off_t` | The offset of the first byte in the mmap that this bucket refers to |
-| `length` | `apr_size_t` | The number of bytes referred to by this bucket |
+| `b` | `@c.apr_bucket` | The bucket to make into a MMAP bucket |
+| `mm` | `@c.apr_mmap_t` | The mmap to insert into the bucket |
+| `start` | `c.apr_off_t` | The offset of the first byte in the mmap that this bucket refers to |
+| `length` | `c.apr_size_t` | The number of bytes referred to by this bucket |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_make ( apr_bucket * b , apr_mmap_t * mm , apr_off_t start , apr_size_t length )
@@ -1473,10 +1475,10 @@ Make the bucket passed in a bucket refer to an MMAP'ed file
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_mmap_make`](../seq.lm2#L1274):**
 
 ```lm2
-seq\apr_util\bucket_mmap_make(b := input_b; mm := input_mm; start := input_start; length := input_length)
+seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1489,10 +1491,10 @@ Source: [apr_buckets.h:1488](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `thispipe` | `apr_file_t *` | The pipe to put in the bucket |
-| `list` | `apr_bucket_alloc_t *` | The freelist from which this bucket should be allocated |
+| `thispipe` | `@c.apr_file_t` | The pipe to put in the bucket |
+| `list` | `@c.apr_bucket_alloc_t` | The freelist from which this bucket should be allocated |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_create ( apr_file_t * thispipe , apr_bucket_alloc_t * list )
@@ -1502,10 +1504,10 @@ Create a bucket referring to a pipe.
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_pipe_create`](../seq.lm2#L1388):**
 
 ```lm2
-seq\apr_util\bucket_pipe_create(thispipe := input_thispipe; list := input_list)
+seq\apr_util\bucket_pipe_create(input_thispipe input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1518,10 +1520,10 @@ Source: [apr_buckets.h:1519](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket to make into a PIPE bucket |
-| `thispipe` | `apr_file_t *` | The pipe to put in the bucket |
+| `b` | `@c.apr_bucket` | The bucket to make into a PIPE bucket |
+| `thispipe` | `@c.apr_file_t` | The pipe to put in the bucket |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_make ( apr_bucket * b , apr_file_t * thispipe )
@@ -1531,10 +1533,10 @@ Make the bucket passed in a bucket refer to a pipe
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_pipe_make`](../seq.lm2#L1235):**
 
 ```lm2
-seq\apr_util\bucket_pipe_make(b := input_b; thispipe := input_thispipe)
+seq\apr_util\bucket_pipe_make(input_b input_thispipe)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1547,12 +1549,12 @@ Source: [apr_buckets.h:1528](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const char *` | The buffer to insert into the bucket |
-| `length` | `apr_size_t` | The number of bytes referred to by this bucket |
-| `pool` | `apr_pool_t *` | The pool the memory was allocated from |
-| `list` | `apr_bucket_alloc_t *` | The freelist from which this bucket should be allocated |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The buffer to insert into the bucket |
+| `length` | `c.apr_size_t` | The number of bytes referred to by this bucket |
+| `pool` | `@c.apr_pool_t` | The pool the memory was allocated from |
+| `list` | `@c.apr_bucket_alloc_t` | The freelist from which this bucket should be allocated |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pool_create ( const char * buf , apr_size_t length , apr_pool_t * pool , apr_bucket_alloc_t * list )
@@ -1562,10 +1564,10 @@ Create a bucket referring to memory allocated from a pool.
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_pool_create`](../seq.lm2#L760):**
 
 ```lm2
-seq\apr_util\bucket_pool_create(buf := input_buf; length := input_length; pool := input_pool; list := input_list)
+seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1578,12 +1580,12 @@ Source: [apr_buckets.h:1447](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket to make into a pool bucket |
-| `buf` | `const char *` | The buffer to insert into the bucket |
-| `length` | `apr_size_t` | The number of bytes referred to by this bucket |
-| `pool` | `apr_pool_t *` | The pool the memory was allocated from |
+| `b` | `@c.apr_bucket` | The bucket to make into a pool bucket |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The buffer to insert into the bucket |
+| `length` | `c.apr_size_t` | The number of bytes referred to by this bucket |
+| `pool` | `@c.apr_pool_t` | The pool the memory was allocated from |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pool_make ( apr_bucket * b , const char * buf , apr_size_t length , apr_pool_t * pool )
@@ -1593,10 +1595,10 @@ Make the bucket passed in a bucket refer to pool data
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_pool_make`](../seq.lm2#L1162):**
 
 ```lm2
-seq\apr_util\bucket_pool_make(b := input_b; buf := input_buf; length := input_length; pool := input_pool)
+seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1609,10 +1611,10 @@ Source: [apr_buckets.h:1461](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `apr_bucket *` | The bucket to setaside |
-| `pool` | `apr_pool_t *` | The pool defining the desired lifetime of the bucket data |
+| `data` | `@c.apr_bucket` | The bucket to setaside |
+| `pool` | `@c.apr_pool_t` | The pool defining the desired lifetime of the bucket data |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_noop ( apr_bucket * data , apr_pool_t * pool )
@@ -1622,10 +1624,10 @@ This function simply returns APR_SUCCESS to denote that the bucket does not requ
 
 **Result:** APR_SUCCESS
 
-**Call shape:**
+**Call shape [`apr_bucket_setaside_noop`](../seq.lm2#L1290):**
 
 ```lm2
-seq\apr_util\bucket_setaside_noop(data := input_data; pool := input_pool)
+seq\apr_util\bucket_setaside_noop(input_data input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1638,10 +1640,10 @@ Source: [apr_buckets.h:1120](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `apr_bucket *` | The bucket to setaside |
-| `pool` | `apr_pool_t *` | The pool defining the desired lifetime of the bucket data |
+| `data` | `@c.apr_bucket` | The bucket to setaside |
+| `pool` | `@c.apr_pool_t` | The pool defining the desired lifetime of the bucket data |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_notimpl ( apr_bucket * data , apr_pool_t * pool )
@@ -1651,10 +1653,10 @@ A place holder function that signifies that the setaside function was not implem
 
 **Result:** APR_ENOTIMPL
 
-**Call shape:**
+**Call shape [`apr_bucket_setaside_notimpl`](../seq.lm2#L1298):**
 
 ```lm2
-seq\apr_util\bucket_setaside_notimpl(data := input_data; pool := input_pool)
+seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1667,10 +1669,10 @@ Source: [apr_buckets.h:1132](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `apr_bucket *` | The bucket to copy |
-| `b` | `apr_bucket * *` | Returns a pointer to the new bucket |
+| `a` | `@c.apr_bucket` | The bucket to copy |
+| `b` | `@@c.apr_bucket` | Returns a pointer to the new bucket |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_copy ( apr_bucket * a , apr_bucket * * b )
@@ -1681,10 +1683,10 @@ Copy a refcounted bucket, incrementing the reference count. Most reference-count
 **Result:** APR_ENOMEM if allocation failed;
 or APR_SUCCESS
 
-**Call shape:**
+**Call shape [`apr_bucket_shared_copy`](../seq.lm2#L1327):**
 
 ```lm2
-seq\apr_util\bucket_shared_copy(a := input_a; b := input_b)
+seq\apr_util\bucket_shared_copy(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1697,9 +1699,9 @@ Source: [apr_buckets.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | The private data pointer from the bucket to be destroyed |
+| `data` | `@` | The private data pointer from the bucket to be destroyed |
 
 ```c
 APU_DECLARE ( int ) apr_bucket_shared_destroy ( void * data )
@@ -1711,10 +1713,10 @@ Decrement the refcount of the data in the bucket. This function should only be c
 zero, indicating that the shared resource itself can
 be destroyed by the caller.
 
-**Call shape:**
+**Call shape [`apr_bucket_shared_destroy`](../seq.lm2#L1628):**
 
 ```lm2
-seq\apr_util\bucket_shared_destroy(data := input_data)
+seq\apr_util\bucket_shared_destroy(input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1727,12 +1729,12 @@ Source: [apr_buckets.h:1288](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket to initialize |
-| `data` | `void *` | A pointer to the private data structure with the reference count at the start |
-| `start` | `apr_off_t` | The start of the data in the bucket relative to the private base pointer |
-| `length` | `apr_size_t` | The length of the data in the bucket |
+| `b` | `@c.apr_bucket` | The bucket to initialize |
+| `data` | `@` | A pointer to the private data structure with the reference count at the start |
+| `start` | `c.apr_off_t` | The start of the data in the bucket relative to the private base pointer |
+| `length` | `c.apr_size_t` | The length of the data in the bucket |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_shared_make ( apr_bucket * b , void * data , apr_off_t start , apr_size_t length )
@@ -1742,10 +1744,10 @@ Initialize a bucket containing reference-counted data that may be shared. The ca
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_shared_make`](../seq.lm2#L1221):**
 
 ```lm2
-seq\apr_util\bucket_shared_make(b := input_b; data := input_data; start := input_start; length := input_length)
+seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1758,10 +1760,10 @@ Source: [apr_buckets.h:1270](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket to be split |
-| `point` | `apr_size_t` | The offset of the first byte in the new bucket |
+| `b` | `@c.apr_bucket` | The bucket to be split |
+| `point` | `c.apr_size_t` | The offset of the first byte in the new bucket |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_split ( apr_bucket * b , apr_size_t point )
@@ -1773,10 +1775,10 @@ Split a bucket into two at the given point, and adjust the refcount to the under
 APR_ENOMEM if allocation failed;
 or APR_SUCCESS
 
-**Call shape:**
+**Call shape [`apr_bucket_shared_split`](../seq.lm2#L1088):**
 
 ```lm2
-seq\apr_util\bucket_shared_split(b := input_b; point := input_point)
+seq\apr_util\bucket_shared_split(input_b input_point)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1789,10 +1791,10 @@ Source: [apr_buckets.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `apr_bucket *` | The bucket to copy |
-| `b` | `apr_bucket * *` | Returns a pointer to the new bucket |
+| `a` | `@c.apr_bucket` | The bucket to copy |
+| `b` | `@@c.apr_bucket` | Returns a pointer to the new bucket |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_copy ( apr_bucket * a , apr_bucket * * b )
@@ -1803,10 +1805,10 @@ Copy a simple bucket. Most non-reference-counting buckets that allow multiple re
 **Result:** APR_ENOMEM if allocation failed;
 or APR_SUCCESS
 
-**Call shape:**
+**Call shape [`apr_bucket_simple_copy`](../seq.lm2#L1337):**
 
 ```lm2
-seq\apr_util\bucket_simple_copy(a := input_a; b := input_b)
+seq\apr_util\bucket_simple_copy(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1819,10 +1821,10 @@ Source: [apr_buckets.h:1254](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket to be split |
-| `point` | `apr_size_t` | The offset of the first byte in the new bucket |
+| `b` | `@c.apr_bucket` | The bucket to be split |
+| `point` | `c.apr_size_t` | The offset of the first byte in the new bucket |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_split ( apr_bucket * b , apr_size_t point )
@@ -1834,10 +1836,10 @@ Split a simple bucket into two at the given point. Most non-reference counting b
 APR_ENOMEM if allocation failed;
 or APR_SUCCESS
 
-**Call shape:**
+**Call shape [`apr_bucket_simple_split`](../seq.lm2#L1098):**
 
 ```lm2
-seq\apr_util\bucket_simple_split(b := input_b; point := input_point)
+seq\apr_util\bucket_simple_split(input_b input_point)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1850,10 +1852,10 @@ Source: [apr_buckets.h:1240](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `thissock` | `apr_socket_t *` | The socket to put in the bucket |
-| `list` | `apr_bucket_alloc_t *` | The freelist from which this bucket should be allocated |
+| `thissock` | `@c.apr_socket_t` | The socket to put in the bucket |
+| `list` | `@c.apr_bucket_alloc_t` | The freelist from which this bucket should be allocated |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_socket_create ( apr_socket_t * thissock , apr_bucket_alloc_t * list )
@@ -1863,10 +1865,10 @@ Create a bucket referring to a socket.
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_socket_create`](../seq.lm2#L1545):**
 
 ```lm2
-seq\apr_util\bucket_socket_create(thissock := input_thissock; list := input_list)
+seq\apr_util\bucket_socket_create(input_thissock input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1879,10 +1881,10 @@ Source: [apr_buckets.h:1502](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket to make into a SOCKET bucket |
-| `thissock` | `apr_socket_t *` | The socket to put in the bucket |
+| `b` | `@c.apr_bucket` | The bucket to make into a SOCKET bucket |
+| `thissock` | `@c.apr_socket_t` | The socket to put in the bucket |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_socket_make ( apr_bucket * b , apr_socket_t * thissock )
@@ -1892,10 +1894,10 @@ Make the bucket passed in a bucket refer to a socket
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_socket_make`](../seq.lm2#L1312):**
 
 ```lm2
-seq\apr_util\bucket_socket_make(b := input_b; thissock := input_thissock)
+seq\apr_util\bucket_socket_make(input_b input_thissock)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1908,10 +1910,10 @@ Source: [apr_buckets.h:1510](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `apr_bucket *` | The bucket to split |
-| `point` | `apr_size_t` | The location to split the bucket |
+| `data` | `@c.apr_bucket` | The bucket to split |
+| `point` | `c.apr_size_t` | The location to split the bucket |
 
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_split_notimpl ( apr_bucket * data , apr_size_t point )
@@ -1921,10 +1923,10 @@ A place holder function that signifies that the split function was not implement
 
 **Result:** APR_ENOTIMPL
 
-**Call shape:**
+**Call shape [`apr_bucket_split_notimpl`](../seq.lm2#L1125):**
 
 ```lm2
-seq\apr_util\bucket_split_notimpl(data := input_data; point := input_point)
+seq\apr_util\bucket_split_notimpl(input_data input_point)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1937,11 +1939,11 @@ Source: [apr_buckets.h:1142](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `const char *` | The data to insert into the bucket |
-| `nbyte` | `apr_size_t` | The size of the data to insert. |
-| `list` | `apr_bucket_alloc_t *` | The freelist from which this bucket should be allocated |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The data to insert into the bucket |
+| `nbyte` | `c.apr_size_t` | The size of the data to insert. |
+| `list` | `@c.apr_bucket_alloc_t` | The freelist from which this bucket should be allocated |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_transient_create ( const char * buf , apr_size_t nbyte , apr_bucket_alloc_t * list )
@@ -1951,10 +1953,10 @@ Create a bucket referring to data on the stack.
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_transient_create`](../seq.lm2#L785):**
 
 ```lm2
-seq\apr_util\bucket_transient_create(buf := input_buf; nbyte := input_nbyte; list := input_list)
+seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1967,11 +1969,11 @@ Source: [apr_buckets.h:1394](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `b` | `apr_bucket *` | The bucket to make into a TRANSIENT bucket |
-| `buf` | `const char *` | The data to insert into the bucket |
-| `nbyte` | `apr_size_t` | The size of the data to insert. |
+| `b` | `@c.apr_bucket` | The bucket to make into a TRANSIENT bucket |
+| `buf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The data to insert into the bucket |
+| `nbyte` | `c.apr_size_t` | The size of the data to insert. |
 
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_transient_make ( apr_bucket * b , const char * buf , apr_size_t nbyte )
@@ -1981,10 +1983,10 @@ Make the bucket passed in a bucket refer to stack data
 
 **Result:** The new bucket, or NULL if allocation failed
 
-**Call shape:**
+**Call shape [`apr_bucket_transient_make`](../seq.lm2#L1187):**
 
 ```lm2
-seq\apr_util\bucket_transient_make(b := input_b; buf := input_buf; nbyte := input_nbyte)
+seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1997,9 +1999,9 @@ Source: [apr_buckets.h:1405](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `apr_crypto_block_t *` | The block context to use. |
+| `ctx` | `@c.apr_crypto_block_t` | The block context to use. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_cleanup ( apr_crypto_block_t * ctx )
@@ -2011,10 +2013,10 @@ Clean encryption / decryption context.
 
 note: After cleanup, a context is free to be reused if necessary.
 
-**Call shape:**
+**Call shape [`apr_crypto_block_cleanup`](../crypto.lm2#L338):**
 
 ```lm2
-crypto\apr_util\crypto_block_cleanup(ctx := input_ctx)
+crypto\apr_util\crypto_block_cleanup(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2027,13 +2029,13 @@ Source: [apr_crypto.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Address of a buffer to which data will be written, see note. |
-| `outlen` | `apr_size_t *` | Length of the output will be written here. |
-| `in` | `const unsigned char *` | Address of the buffer to read. |
-| `inlen` | `apr_size_t` | Length of the buffer to read. |
-| `ctx` | `apr_crypto_block_t *` | The block context to use. |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_6c7ff6e4bd` | Address of a buffer to which data will be written, see note. |
+| `outlen` | `@c.apr_size_t` | Length of the output will be written here. |
+| `in` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Address of the buffer to read. |
+| `inlen` | `c.apr_size_t` | Length of the buffer to read. |
+| `ctx` | `@c.apr_crypto_block_t` | The block context to use. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt ( unsigned char * * out , apr_size_t * outlen , const unsigned char * in , apr_size_t inlen , apr_crypto_block_t * ctx )
@@ -2052,10 +2054,10 @@ to NULL, a buffer sufficiently large will be created from
 the pool provided. If *out points to a not-NULL value, this
 value will be used as a buffer instead.
 
-**Call shape:**
+**Call shape [`apr_crypto_block_decrypt`](../crypto.lm2#L100):**
 
 ```lm2
-crypto\apr_util\crypto_block_decrypt(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen; ctx := input_ctx)
+crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2068,11 +2070,11 @@ Source: [apr_crypto.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char *` | Address of a buffer to which data will be written. This buffer must already exist, and is usually the same buffer used by apr_evp_crypt(). See note. |
-| `outlen` | `apr_size_t *` | Length of the output will be written here. |
-| `ctx` | `apr_crypto_block_t *` | The block context to use. |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_f8da26b9d4` | Address of a buffer to which data will be written. This buffer must already exist, and is usually the same buffer used by apr_evp_crypt(). See note. |
+| `outlen` | `@c.apr_size_t` | Length of the output will be written here. |
+| `ctx` | `@c.apr_crypto_block_t` | The block context to use. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt_finish ( unsigned char * out , apr_size_t * outlen , apr_crypto_block_t * ctx )
@@ -2092,10 +2094,10 @@ number of bytes returned as actually written by the
 apr_crypto_block_decrypt() call. After this call, the context
 is cleaned and can be reused by apr_crypto_block_decrypt_init().
 
-**Call shape:**
+**Call shape [`apr_crypto_block_decrypt_finish`](../crypto.lm2#L129):**
 
 ```lm2
-crypto\apr_util\crypto_block_decrypt_finish(out := input_out; outlen := input_outlen; ctx := input_ctx)
+crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2108,13 +2110,13 @@ Source: [apr_crypto.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `apr_crypto_block_t * *` | The block context returned, see note. |
-| `blockSize` | `apr_size_t *` | The block size of the cipher. |
-| `iv` | `const unsigned char *` | Optional initialisation vector. |
-| `key` | `const apr_crypto_key_t *` | The key structure to use. |
-| `p` | `apr_pool_t *` | The pool to use. |
+| `ctx` | `@@c.apr_crypto_block_t` | The block context returned, see note. |
+| `blockSize` | `@c.apr_size_t` | The block size of the cipher. |
+| `iv` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Optional initialisation vector. |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_key_t_f9b050c548` | The key structure to use. |
+| `p` | `@c.apr_pool_t` | The pool to use. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt_init ( apr_crypto_block_t * * ctx , apr_size_t * blockSize , const unsigned char * iv , const apr_crypto_key_t * key , apr_pool_t * p )
@@ -2129,10 +2131,10 @@ APR_ENOTIMPL if not implemented.
 note: If *ctx is NULL, a apr_crypto_block_t will be created from a pool. If
 *ctx is not NULL, *ctx must point at a previously created structure.
 
-**Call shape:**
+**Call shape [`apr_crypto_block_decrypt_init`](../crypto.lm2#L212):**
 
 ```lm2
-crypto\apr_util\crypto_block_decrypt_init(ctx := input_ctx; blockSize := input_blockSize; iv := input_iv; key := input_key; p := input_p)
+crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2145,13 +2147,13 @@ Source: [apr_crypto.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char * *` | Address of a buffer to which data will be written, see note. |
-| `outlen` | `apr_size_t *` | Length of the output will be written here. |
-| `in` | `const unsigned char *` | Address of the buffer to read. |
-| `inlen` | `apr_size_t` | Length of the buffer to read. |
-| `ctx` | `apr_crypto_block_t *` | The block context to use. |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_6c7ff6e4bd` | Address of a buffer to which data will be written, see note. |
+| `outlen` | `@c.apr_size_t` | Length of the output will be written here. |
+| `in` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | Address of the buffer to read. |
+| `inlen` | `c.apr_size_t` | Length of the buffer to read. |
+| `ctx` | `@c.apr_crypto_block_t` | The block context to use. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt ( unsigned char * * out , apr_size_t * outlen , const unsigned char * in , apr_size_t inlen , apr_crypto_block_t * ctx )
@@ -2170,10 +2172,10 @@ to NULL, a buffer sufficiently large will be created from
 the pool provided. If *out points to a not-NULL value, this
 value will be used as a buffer instead.
 
-**Call shape:**
+**Call shape [`apr_crypto_block_encrypt`](../crypto.lm2#L111):**
 
 ```lm2
-crypto\apr_util\crypto_block_encrypt(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen; ctx := input_ctx)
+crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2186,11 +2188,11 @@ Source: [apr_crypto.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char *` | Address of a buffer to which data will be written. This buffer must already exist, and is usually the same buffer used by apr_evp_crypt(). See note. |
-| `outlen` | `apr_size_t *` | Length of the output will be written here. |
-| `ctx` | `apr_crypto_block_t *` | The block context to use. |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_f8da26b9d4` | Address of a buffer to which data will be written. This buffer must already exist, and is usually the same buffer used by apr_evp_crypt(). See note. |
+| `outlen` | `@c.apr_size_t` | Length of the output will be written here. |
+| `ctx` | `@c.apr_crypto_block_t` | The block context to use. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt_finish ( unsigned char * out , apr_size_t * outlen , apr_crypto_block_t * ctx )
@@ -2210,10 +2212,10 @@ number of bytes returned as actually written by the
 apr_crypto_block_encrypt() call. After this call, the context
 is cleaned and can be reused by apr_crypto_block_encrypt_init().
 
-**Call shape:**
+**Call shape [`apr_crypto_block_encrypt_finish`](../crypto.lm2#L140):**
 
 ```lm2
-crypto\apr_util\crypto_block_encrypt_finish(out := input_out; outlen := input_outlen; ctx := input_ctx)
+crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2226,13 +2228,13 @@ Source: [apr_crypto.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `apr_crypto_block_t * *` | The block context returned, see note. |
-| `iv` | `const unsigned char * *` | Optional initialisation vector. If the buffer pointed to is NULL, an IV will be created at random, in space allocated from the pool. If the buffer pointed to is not NULL, the IV in the buffer will be used. |
-| `key` | `const apr_crypto_key_t *` | The key structure to use. |
-| `blockSize` | `apr_size_t *` | The block size of the cipher. |
-| `p` | `apr_pool_t *` | The pool to use. |
+| `ctx` | `@@c.apr_crypto_block_t` | The block context returned, see note. |
+| `iv` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_80f568dca7` | Optional initialisation vector. If the buffer pointed to is NULL, an IV will be created at random, in space allocated from the pool. If the buffer pointed to is not NULL, the IV in the buffer will be used. |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_key_t_f9b050c548` | The key structure to use. |
+| `blockSize` | `@c.apr_size_t` | The block size of the cipher. |
+| `p` | `@c.apr_pool_t` | The pool to use. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt_init ( apr_crypto_block_t * * ctx , const unsigned char * * iv , const apr_crypto_key_t * key , apr_size_t * blockSize , apr_pool_t * p )
@@ -2247,10 +2249,10 @@ APR_ENOTIMPL if not implemented.
 note: If *ctx is NULL, a apr_crypto_block_t will be created from a pool. If
 *ctx is not NULL, *ctx must point at a previously created structure.
 
-**Call shape:**
+**Call shape [`apr_crypto_block_encrypt_init`](../crypto.lm2#L191):**
 
 ```lm2
-crypto\apr_util\crypto_block_encrypt_init(ctx := input_ctx; iv := input_iv; key := input_key; blockSize := input_blockSize; p := input_p)
+crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2263,9 +2265,9 @@ Source: [apr_crypto.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `apr_crypto_t *` | The context to use. |
+| `f` | `@c.apr_crypto_t` | The context to use. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_cleanup ( apr_crypto_t * f )
@@ -2277,10 +2279,10 @@ Clean encryption / decryption context.
 
 note: After cleanup, a context is free to be reused if necessary.
 
-**Call shape:**
+**Call shape [`apr_crypto_cleanup`](../crypto.lm2#L350):**
 
 ```lm2
-crypto\apr_util\crypto_cleanup(f := input_f)
+crypto\apr_util\crypto_cleanup(input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2293,11 +2295,11 @@ Source: [apr_crypto.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | - pool to register the cleanup |
-| `buffer` | `void *` | - buffer to zero out |
-| `size` | `apr_size_t` | - size of the buffer to zero out |
+| `pool` | `@c.apr_pool_t` | - pool to register the cleanup |
+| `buffer` | `@` | - buffer to zero out |
+| `size` | `c.apr_size_t` | - size of the buffer to zero out |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_clear ( apr_pool_t * pool , void * buffer , apr_size_t size )
@@ -2307,10 +2309,10 @@ Zero out the buffer provided when the pool is cleaned up.
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_crypto_clear`](../crypto.lm2#L168):**
 
 ```lm2
-crypto\apr_util\crypto_clear(pool := input_pool; buffer := input_buffer; size := input_size)
+crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2323,9 +2325,9 @@ Source: [apr_crypto.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_crypto_driver_t *` | - The driver in use. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_driver_t_57fd431fdd` | - The driver in use. |
 
 ```c
 APU_DECLARE ( const char * ) apr_crypto_driver_name ( const apr_crypto_driver_t * driver )
@@ -2335,10 +2337,10 @@ Return the name of the driver.
 
 **Result:** The name of the driver.
 
-**Call shape:**
+**Call shape [`apr_crypto_driver_name`](../crypto.lm2#L28):**
 
 ```lm2
-crypto\apr_util\crypto_driver_name(driver := input_driver)
+crypto\apr_util\crypto_driver_name(input_driver)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2351,11 +2353,11 @@ Source: [apr_crypto.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf1` | `const void *` | - first buffer to compare |
-| `buf2` | `const void *` | - second buffer to compare |
-| `size` | `apr_size_t` | - size of the buffers to compare |
+| `buf1` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | - first buffer to compare |
+| `buf2` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | - second buffer to compare |
+| `size` | `c.apr_size_t` | - size of the buffers to compare |
 
 ```c
 APU_DECLARE ( int ) apr_crypto_equals ( const void * buf1 , const void * buf2 , apr_size_t size )
@@ -2365,10 +2367,10 @@ Timing attacks safe buffers comparison, where the executing time does not depend
 
 **Result:** 1 if the buffers are equals, 0 otherwise.
 
-**Call shape:**
+**Call shape [`apr_crypto_equals`](../crypto.lm2#L80):**
 
 ```lm2
-crypto\apr_util\crypto_equals(buf1 := input_buf1; buf2 := input_buf2; size := input_size)
+crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2381,10 +2383,10 @@ Source: [apr_crypto.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `const apu_err_t * *` | - the result structure |
-| `f` | `const apr_crypto_t *` | - context pointer |
+| `result` | `c.lmx_platform_extra_apr_util_readonly_apu_err_t_576cf8ed8f` | - the result structure |
+| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | - context pointer |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_error ( const apu_err_t * * result , const apr_crypto_t * f )
@@ -2394,10 +2396,10 @@ Get the result of the last operation on a context. If the result is NULL, the op
 
 **Result:** APR_SUCCESS for success
 
-**Call shape:**
+**Call shape [`apr_crypto_error`](../crypto.lm2#L63):**
 
 ```lm2
-crypto\apr_util\crypto_error(result := input_result; f := input_f)
+crypto\apr_util\crypto_error(input_result input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2410,10 +2412,10 @@ Source: [apr_crypto.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `modes` | `apr_hash_t * *` | - hashtable of key modes keyed to constants. |
-| `f` | `const apr_crypto_t *` | - encryption context |
+| `modes` | `@@c.apr_hash_t` | - hashtable of key modes keyed to constants. |
+| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | - encryption context |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_modes ( apr_hash_t * * modes , const apr_crypto_t * f )
@@ -2423,10 +2425,10 @@ Get a hash table of key modes, keyed by the name of the mode against a pointer t
 
 **Result:** APR_SUCCESS for success
 
-**Call shape:**
+**Call shape [`apr_crypto_get_block_key_modes`](../crypto.lm2#L312):**
 
 ```lm2
-crypto\apr_util\crypto_get_block_key_modes(modes := input_modes; f := input_f)
+crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2439,10 +2441,10 @@ Source: [apr_crypto.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `types` | `apr_hash_t * *` | - hashtable of key types keyed to constants. |
-| `f` | `const apr_crypto_t *` | - encryption context |
+| `types` | `@@c.apr_hash_t` | - hashtable of key types keyed to constants. |
+| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | - encryption context |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_types ( apr_hash_t * * types , const apr_crypto_t * f )
@@ -2452,10 +2454,10 @@ Get a hash table of key types, keyed by the name of the type against a pointer t
 
 **Result:** APR_SUCCESS for success
 
-**Call shape:**
+**Call shape [`apr_crypto_get_block_key_types`](../crypto.lm2#L326):**
 
 ```lm2
-crypto\apr_util\crypto_get_block_key_types(types := input_types; f := input_f)
+crypto\apr_util\crypto_get_block_key_types(input_types input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2468,13 +2470,13 @@ Source: [apr_crypto.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_crypto_driver_t * *` | - pointer to driver struct. |
-| `name` | `const char *` | - driver name |
-| `params` | `const char *` | - array of initialisation parameters |
-| `result` | `const apu_err_t * *` | - result and error message on failure |
-| `pool` | `apr_pool_t *` | - (process) pool to register cleanup |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_driver_t_56b7960931` | - pointer to driver struct. |
+| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - driver name |
+| `params` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - array of initialisation parameters |
+| `result` | `c.lmx_platform_extra_apr_util_readonly_apu_err_t_576cf8ed8f` | - result and error message on failure |
+| `pool` | `@c.apr_pool_t` | - (process) pool to register cleanup |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_get_driver ( const apr_crypto_driver_t * * driver , const char * name , const char * params , const apu_err_t * * result , apr_pool_t * pool )
@@ -2493,10 +2495,10 @@ APR_ENOTIMPL for no driver (when DSO not enabled)
 APR_EDSOOPEN if DSO driver file can't be opened
 APR_ESYMNOTFOUND if the driver file doesn't contain a driver
 
-**Call shape:**
+**Call shape [`apr_crypto_get_driver`](../crypto.lm2#L49):**
 
 ```lm2
-crypto\apr_util\crypto_get_driver(driver := input_driver; name := input_name; params := input_params; result := input_result; pool := input_pool)
+crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2509,9 +2511,9 @@ Source: [apr_crypto.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | - pool to register any shutdown cleanups, etc |
+| `pool` | `@c.apr_pool_t` | - pool to register any shutdown cleanups, etc |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_init ( apr_pool_t * pool )
@@ -2521,10 +2523,10 @@ Perform once-only initialisation. Call once only.
 
 **Result:** APR_NOTIMPL in case of no crypto support.
 
-**Call shape:**
+**Call shape [`apr_crypto_init`](../crypto.lm2#L362):**
 
 ```lm2
-crypto\apr_util\crypto_init(pool := input_pool)
+crypto\apr_util\crypto_init(input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2537,12 +2539,12 @@ Source: [apr_crypto.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `apr_crypto_key_t * *` | The key returned, see note. |
-| `rec` | `const apr_crypto_key_rec_t *` | The key record, from which the key will be derived. |
-| `f` | `const apr_crypto_t *` | The context to use. |
-| `p` | `apr_pool_t *` | The pool to use. |
+| `key` | `@@c.apr_crypto_key_t` | The key returned, see note. |
+| `rec` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_key_rec_t_363c858ed8` | The key record, from which the key will be derived. |
+| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | The context to use. |
+| `p` | `@c.apr_pool_t` | The pool to use. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_key ( apr_crypto_key_t * * key , const apr_crypto_key_rec_t * rec , const apr_crypto_t * f , apr_pool_t * p )
@@ -2559,10 +2561,10 @@ APR_ENOTIMPL if not implemented.
 note: If *key is NULL, a apr_crypto_key_t will be created from a pool. If
 *key is not NULL, *key must point at a previously created structure.
 
-**Call shape:**
+**Call shape [`apr_crypto_key`](../crypto.lm2#L234):**
 
 ```lm2
-crypto\apr_util\crypto_key(key := input_key; rec := input_rec; f := input_f; p := input_p)
+crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2575,12 +2577,12 @@ Source: [apr_crypto.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `apr_crypto_t * *` | - context pointer will be written here |
-| `driver` | `const apr_crypto_driver_t *` | - driver to use |
-| `params` | `const char *` | - array of key parameters |
-| `pool` | `apr_pool_t *` | - process pool |
+| `f` | `@@c.apr_crypto_t` | - context pointer will be written here |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_driver_t_57fd431fdd` | - driver to use |
+| `params` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - array of key parameters |
+| `pool` | `@c.apr_pool_t` | - process pool |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_make ( apr_crypto_t * * f , const apr_crypto_driver_t * driver , const char * params , apr_pool_t * pool )
@@ -2592,10 +2594,10 @@ Create a context for supporting encryption. Keys, certificates, algorithms and o
 engine specified does not exist. APR_EINITENGINE if the engine cannot be
 initialised.
 
-**Call shape:**
+**Call shape [`apr_crypto_make`](../crypto.lm2#L297):**
 
 ```lm2
-crypto\apr_util\crypto_make(f := input_f; driver := input_driver; params := input_params; pool := input_pool)
+crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2608,10 +2610,10 @@ Source: [apr_crypto.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `void *` | - buffer to zero out |
-| `size` | `apr_size_t` | - size of the buffer to zero out |
+| `buffer` | `@` | - buffer to zero out |
+| `size` | `c.apr_size_t` | - size of the buffer to zero out |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_memzero ( void * buffer , apr_size_t size )
@@ -2621,10 +2623,10 @@ Always zero out the buffer provided, without being optimized out by the compiler
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_crypto_memzero`](../crypto.lm2#L153):**
 
 ```lm2
-crypto\apr_util\crypto_memzero(buffer := input_buffer; size := input_size)
+crypto\apr_util\crypto_memzero(input_buffer input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2637,20 +2639,20 @@ Source: [apr_crypto.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `apr_crypto_key_t * *` | The key returned, see note. |
-| `ivSize` | `apr_size_t *` | The size of the initialisation vector will be returned, based on whether an IV is relevant for this type of crypto. |
-| `pass` | `const char *` | The passphrase to use. |
-| `passLen` | `apr_size_t` | The passphrase length in bytes |
-| `salt` | `const unsigned char *` | The salt to use. |
-| `saltLen` | `apr_size_t` | The salt length in bytes |
-| `type` | `const apr_crypto_block_key_type_e` | 3DES_192, AES_128, AES_192, AES_256. |
-| `mode` | `const apr_crypto_block_key_mode_e` | Electronic Code Book / Cipher Block Chaining. |
-| `doPad` | `const int` | Pad if necessary. |
-| `iterations` | `const int` | Number of iterations to use in algorithm |
-| `f` | `const apr_crypto_t *` | The context to use. |
-| `p` | `apr_pool_t *` | The pool to use. |
+| `key` | `@@c.apr_crypto_key_t` | The key returned, see note. |
+| `ivSize` | `@c.apr_size_t` | The size of the initialisation vector will be returned, based on whether an IV is relevant for this type of crypto. |
+| `pass` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The passphrase to use. |
+| `passLen` | `c.apr_size_t` | The passphrase length in bytes |
+| `salt` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | The salt to use. |
+| `saltLen` | `c.apr_size_t` | The salt length in bytes |
+| `type` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_block_key_type_e_5754522455` | 3DES_192, AES_128, AES_192, AES_256. |
+| `mode` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_block_key_mode_e_cb073f716e` | Electronic Code Book / Cipher Block Chaining. |
+| `doPad` | `c.lmx_platform_extra_apr_util_readonly_int_74f5de256b` | Pad if necessary. |
+| `iterations` | `c.lmx_platform_extra_apr_util_readonly_int_74f5de256b` | Number of iterations to use in algorithm |
+| `f` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_t_a4fbf87984` | The context to use. |
+| `p` | `@c.apr_pool_t` | The pool to use. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_passphrase ( apr_crypto_key_t * * key , apr_size_t * ivSize , const char * pass , apr_size_t passLen , const unsigned char * salt , apr_size_t saltLen , const apr_crypto_block_key_type_e type , const apr_crypto_block_key_mode_e mode , const int doPad , const int iterations , const apr_crypto_t * f , apr_pool_t * p )
@@ -2668,10 +2670,10 @@ note: If *key is NULL, a apr_crypto_key_t will be created from a pool. If
 *key is not NULL, *key must point at a previously created structure.
 deprecated: Replaced by apr_crypto_key().
 
-**Call shape:**
+**Call shape [`apr_crypto_passphrase`](../crypto.lm2#L275):**
 
 ```lm2
-crypto\apr_util\crypto_passphrase(key := input_key; ivSize := input_ivSize; pass := input_pass; passLen := input_passLen; salt := input_salt; saltLen := input_saltLen; type := input_type; mode := input_mode; doPad := input_doPad; iterations := input_iterations; f := input_f; p := input_p)
+crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2684,9 +2686,9 @@ Source: [apr_crypto.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_crypto_driver_t *` | - driver to use |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_crypto_driver_t_57fd431fdd` | - driver to use |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_shutdown ( const apr_crypto_driver_t * driver )
@@ -2698,10 +2700,10 @@ Shutdown the crypto library.
 
 note: After shutdown, it is expected that the init function can be called again.
 
-**Call shape:**
+**Call shape [`apr_crypto_shutdown`](../crypto.lm2#L17):**
 
 ```lm2
-crypto\apr_util\crypto_shutdown(driver := input_driver)
+crypto\apr_util\crypto_shutdown(input_driver)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2714,10 +2716,10 @@ Source: [apr_crypto.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `const char *` | The string to compare |
-| `mask` | `const char *` | Mask characters (arbitrary maximum is 256 characters):  '\@' - uppercase letter '\$' - lowercase letter '\&' - hex digit '#' - digit '~' - digit or space '*' - swallow remaining characters |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The string to compare |
+| `mask` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Mask characters (arbitrary maximum is 256 characters):  '\@' - uppercase letter '\$' - lowercase letter '\&' - hex digit '#' - digit '~' - digit or space '*' - swallow remaining characters |
 
 ```c
 APU_DECLARE ( int ) apr_date_checkmask ( const char * data , const char * mask )
@@ -2727,10 +2729,10 @@ Compare a string to a mask The mask tests for an exact match for any other chara
 
 **Result:** 1 if the string matches, 0 otherwise
 
-**Call shape:**
+**Call shape [`apr_date_checkmask`](../os.lm2#L11318):**
 
 ```lm2
-os\time\apr_util\date_checkmask(data := input_data; mask := input_mask)
+os\time\apr_util\date_checkmask(input_data input_mask)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2743,9 +2745,9 @@ Source: [apr_date.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date` | `const char *` | The date in one of the three formats above |
+| `date` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The date in one of the three formats above |
 
 ```c
 APU_DECLARE ( apr_time_t ) apr_date_parse_http ( const char * date )
@@ -2760,10 +2762,10 @@ Sun Nov  6 08:49:37 1994       ; ANSI C's asctime() format
 **Result:** the apr_time_t number of microseconds since 1 Jan 1970 GMT, or
 0 if this would be out of range or if the date is invalid.
 
-**Call shape:**
+**Call shape [`apr_date_parse_http`](../os.lm2#L11330):**
 
 ```lm2
-os\time\apr_util\date_parse_http(date := input_date)
+os\time\apr_util\date_parse_http(input_date)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2776,9 +2778,9 @@ Source: [apr_date.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `date` | `const char *` | The date in one of the formats above |
+| `date` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The date in one of the formats above |
 
 ```c
 APU_DECLARE ( apr_time_t ) apr_date_parse_rfc ( const char * date )
@@ -2803,10 +2805,10 @@ Sun, 6 Nov 94 8:49:37 GMT      ; Unknown [Elm 70.85]
 **Result:** the apr_time_t number of microseconds since 1 Jan 1970 GMT, or
 0 if this would be out of range or if the date is invalid.
 
-**Call shape:**
+**Call shape [`apr_date_parse_rfc`](../os.lm2#L11339):**
 
 ```lm2
-os\time\apr_util\date_parse_rfc(date := input_date)
+os\time\apr_util\date_parse_rfc(input_date)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2819,11 +2821,11 @@ Source: [apr_date.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - working pool |
-| `handle` | `apr_dbd_t *` | - the connection to check |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - working pool |
+| `handle` | `@c.apr_dbd_t` | - the connection to check |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_check_conn ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle )
@@ -2833,10 +2835,10 @@ check_conn: check status of a database connection
 
 **Result:** APR_SUCCESS or error
 
-**Call shape:**
+**Call shape [`apr_dbd_check_conn`](../db.lm2#L17799):**
 
 ```lm2
-db\sql\apr_util\dbd_check_conn(driver := input_driver; pool := input_pool; handle := input_handle)
+db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2849,10 +2851,10 @@ Source: [apr_dbd.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - driver struct. |
-| `handle` | `apr_dbd_t *` | - handle to close |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - driver struct. |
+| `handle` | `@c.apr_dbd_t` | - handle to close |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_close ( const apr_dbd_driver_t * driver , apr_dbd_t * handle )
@@ -2862,10 +2864,10 @@ apr_dbd_close: close a connection to a backend
 
 **Result:** APR_SUCCESS for success or error status
 
-**Call shape:**
+**Call shape [`apr_dbd_close`](../db.lm2#L17593):**
 
 ```lm2
-db\sql\apr_util\dbd_close(driver := input_driver; handle := input_handle)
+db\sql\apr_util\dbd_close(input_driver input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2878,13 +2880,13 @@ Source: [apr_dbd.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `row` | `apr_dbd_row_t *` | - row pointer |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `row` | `@c.apr_dbd_row_t` | - row pointer |
 | `col` | `int` | - entry number |
-| `type` | `apr_dbd_type_e` | - type of data to get |
-| `data` | `void *` | - pointer to data, allocated by the caller |
+| `type` | `c.apr_dbd_type_e` | - type of data to get |
+| `data` | `@` | - pointer to data, allocated by the caller |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_datum_get ( const apr_dbd_driver_t * driver , apr_dbd_row_t * row , int col , apr_dbd_type_e type , void * data )
@@ -2894,10 +2896,10 @@ apr_dbd_datum_get: get a binary entry from a row
 
 **Result:** APR_SUCCESS on success, APR_ENOENT if data is NULL or APR_EGENERAL
 
-**Call shape:**
+**Call shape [`apr_dbd_datum_get`](../db.lm2#L17899):**
 
 ```lm2
-db\sql\apr_util\dbd_datum_get(driver := input_driver; row := input_row; col := input_col; type := input_type; data := input_data)
+db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2910,10 +2912,10 @@ Source: [apr_dbd.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `handle` | `apr_dbd_t *` | - the connection |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `handle` | `@c.apr_dbd_t` | - the connection |
 | `errnum` | `int` | - error code from operation that returned an error |
 
 ```c
@@ -2925,10 +2927,10 @@ apr_dbd_error: get current error message (if any)
 **Result:** the database current error message, or message for errnum
 (implementation-dependent whether errnum is ignored)
 
-**Call shape:**
+**Call shape [`apr_dbd_error`](../db.lm2#L17916):**
 
 ```lm2
-db\sql\apr_util\dbd_error(driver := input_driver; handle := input_handle; errnum := input_errnum)
+db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2941,12 +2943,12 @@ Source: [apr_dbd.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - pool to alloc the result from |
-| `string` | `const char *` | - the string to escape |
-| `handle` | `apr_dbd_t *` | - the connection |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - pool to alloc the result from |
+| `string` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - the string to escape |
+| `handle` | `@c.apr_dbd_t` | - the connection |
 
 ```c
 APU_DECLARE ( const char * ) apr_dbd_escape ( const apr_dbd_driver_t * driver , apr_pool_t * pool , const char * string , apr_dbd_t * handle )
@@ -2956,10 +2958,10 @@ apr_dbd_escape: escape a string so it is safe for use in query/select
 
 **Result:** the escaped, safe string
 
-**Call shape:**
+**Call shape [`apr_dbd_escape`](../db.lm2#L17624):**
 
 ```lm2
-db\sql\apr_util\dbd_escape(driver := input_driver; pool := input_pool; string := input_string; handle := input_handle)
+db\sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2972,11 +2974,11 @@ Source: [apr_dbd.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | - (process) pool to register cleanup |
-| `name` | `const char *` | - driver name |
-| `driver` | `const apr_dbd_driver_t * *` | - pointer to driver struct. |
+| `pool` | `@c.apr_pool_t` | - (process) pool to register cleanup |
+| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - driver name |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_e4fdbdde14` | - pointer to driver struct. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_get_driver ( apr_pool_t * pool , const char * name , const apr_dbd_driver_t * * driver )
@@ -2989,10 +2991,10 @@ APR_ENOTIMPL for no driver (when DSO not enabled)
 APR_EDSOOPEN if DSO driver file can't be opened
 APR_ESYMNOTFOUND if the driver file doesn't contain a driver
 
-**Call shape:**
+**Call shape [`apr_dbd_get_driver`](../db.lm2#L18048):**
 
 ```lm2
-db\sql\apr_util\dbd_get_driver(pool := input_pool; name := input_name; driver := input_driver)
+db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3005,10 +3007,10 @@ Source: [apr_dbd.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `row` | `apr_dbd_row_t *` | - row pointer |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `row` | `@c.apr_dbd_row_t` | - row pointer |
 | `col` | `int` | - entry number |
 
 ```c
@@ -3019,10 +3021,10 @@ apr_dbd_get_entry: get an entry from a row
 
 **Result:** value from the row, or NULL if col is out of bounds.
 
-**Call shape:**
+**Call shape [`apr_dbd_get_entry`](../db.lm2#L17997):**
 
 ```lm2
-db\sql\apr_util\dbd_get_entry(driver := input_driver; row := input_row; col := input_col)
+db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3035,10 +3037,10 @@ Source: [apr_dbd.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `res` | `apr_dbd_results_t *` | - result set pointer |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `res` | `@c.apr_dbd_results_t` | - result set pointer |
 | `col` | `int` | - entry number |
 
 ```c
@@ -3049,10 +3051,10 @@ apr_dbd_get_name: get an entry name from a result set
 
 **Result:** name of the entry, or NULL if col is out of bounds.
 
-**Call shape:**
+**Call shape [`apr_dbd_get_name`](../db.lm2#L18013):**
 
 ```lm2
-db\sql\apr_util\dbd_get_name(driver := input_driver; res := input_res; col := input_col)
+db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3065,12 +3067,12 @@ Source: [apr_dbd.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - pool to allocate the row |
-| `res` | `apr_dbd_results_t *` | - result set pointer |
-| `row` | `apr_dbd_row_t * *` | - pointer to row pointer.  May point to NULL on entry |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - pool to allocate the row |
+| `res` | `@c.apr_dbd_results_t` | - result set pointer |
+| `row` | `@@c.apr_dbd_row_t` | - pointer to row pointer.  May point to NULL on entry |
 | `rownum` | `int` | - row number (counting from 1), or -1 for "next row". Ignored if random access is not supported. |
 
 ```c
@@ -3081,10 +3083,10 @@ apr_dbd_get_row: get a row from a result set
 
 **Result:** 0 for success, -1 for rownum out of range or data finished
 
-**Call shape:**
+**Call shape [`apr_dbd_get_row`](../db.lm2#L17839):**
 
 ```lm2
-db\sql\apr_util\dbd_get_row(driver := input_driver; pool := input_pool; res := input_res; row := input_row; rownum := input_rownum)
+db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_rownum)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3097,9 +3099,9 @@ Source: [apr_dbd.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | - pool to register any shutdown cleanups, etc |
+| `pool` | `@c.apr_pool_t` | - pool to register any shutdown cleanups, etc |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_init ( apr_pool_t * pool )
@@ -3109,10 +3111,10 @@ apr_dbd_init: perform once-only initialisation. Call once only.
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_dbd_init`](../db.lm2#L18059):**
 
 ```lm2
-db\sql\apr_util\dbd_init(pool := input_pool)
+db\sql\apr_util\dbd_init(input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3125,9 +3127,9 @@ Source: [apr_dbd.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
 
 ```c
 APU_DECLARE ( const char * ) apr_dbd_name ( const apr_dbd_driver_t * driver )
@@ -3137,10 +3139,10 @@ apr_dbd_name: get the name of the driver
 
 **Result:** - name
 
-**Call shape:**
+**Call shape [`apr_dbd_name`](../db.lm2#L17579):**
 
 ```lm2
-db\sql\apr_util\dbd_name(driver := input_driver)
+db\sql\apr_util\dbd_name(input_driver)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3153,10 +3155,10 @@ Source: [apr_dbd.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `handle` | `apr_dbd_t *` | - apr_dbd handle |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `handle` | `@c.apr_dbd_t` | - apr_dbd handle |
 
 ```c
 APU_DECLARE ( void * ) apr_dbd_native_handle ( const apr_dbd_driver_t * driver , apr_dbd_t * handle )
@@ -3166,10 +3168,10 @@ apr_dbd_native_handle: get native database handle of the underlying db
 
 **Result:** - native handle
 
-**Call shape:**
+**Call shape [`apr_dbd_native_handle`](../db.lm2#L17606):**
 
 ```lm2
-db\sql\apr_util\dbd_native_handle(driver := input_driver; handle := input_handle)
+db\sql\apr_util\dbd_native_handle(input_driver input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3182,10 +3184,10 @@ Source: [apr_dbd.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `res` | `apr_dbd_results_t *` | - result set. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `res` | `@c.apr_dbd_results_t` | - result set. |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_num_cols ( const apr_dbd_driver_t * driver , apr_dbd_results_t * res )
@@ -3195,10 +3197,10 @@ apr_dbd_num_cols: get the number of columns in a results set
 
 **Result:** number of columns
 
-**Call shape:**
+**Call shape [`apr_dbd_num_cols`](../db.lm2#L17775):**
 
 ```lm2
-db\sql\apr_util\dbd_num_cols(driver := input_driver; res := input_res)
+db\sql\apr_util\dbd_num_cols(input_driver input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3211,10 +3213,10 @@ Source: [apr_dbd.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `res` | `apr_dbd_results_t *` | - result set. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `res` | `@c.apr_dbd_results_t` | - result set. |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_num_tuples ( const apr_dbd_driver_t * driver , apr_dbd_results_t * res )
@@ -3224,10 +3226,10 @@ apr_dbd_num_tuples: get the number of rows in a results set of a synchronous sel
 
 **Result:** number of rows, or -1 if the results are asynchronous
 
-**Call shape:**
+**Call shape [`apr_dbd_num_tuples`](../db.lm2#L17783):**
 
 ```lm2
-db\sql\apr_util\dbd_num_tuples(driver := input_driver; res := input_res)
+db\sql\apr_util\dbd_num_tuples(input_driver input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3240,12 +3242,12 @@ Source: [apr_dbd.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - driver struct. |
-| `pool` | `apr_pool_t *` | - working pool |
-| `params` | `const char *` | - arguments to driver (implementation-dependent) |
-| `handle` | `apr_dbd_t * *` | - pointer to handle to return |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - driver struct. |
+| `pool` | `@c.apr_pool_t` | - working pool |
+| `params` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - arguments to driver (implementation-dependent) |
+| `handle` | `@@c.apr_dbd_t` | - pointer to handle to return |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_open ( const apr_dbd_driver_t * driver , apr_pool_t * pool , const char * params , apr_dbd_t * * handle )
@@ -3258,10 +3260,10 @@ APR_EGENERAL if driver exists but connection failed
 
 see: apr_dbd_open_ex
 
-**Call shape:**
+**Call shape [`apr_dbd_open`](../db.lm2#L18031):**
 
 ```lm2
-db\sql\apr_util\dbd_open(driver := input_driver; pool := input_pool; params := input_params; handle := input_handle)
+db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3274,13 +3276,13 @@ Source: [apr_dbd.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - driver struct. |
-| `pool` | `apr_pool_t *` | - working pool |
-| `params` | `const char *` | - arguments to driver (implementation-dependent) |
-| `handle` | `apr_dbd_t * *` | - pointer to handle to return |
-| `error` | `const char * *` | - descriptive error. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - driver struct. |
+| `pool` | `@c.apr_pool_t` | - working pool |
+| `params` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - arguments to driver (implementation-dependent) |
+| `handle` | `@@c.apr_dbd_t` | - pointer to handle to return |
+| `error` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | - descriptive error. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_open_ex ( const apr_dbd_driver_t * driver , apr_pool_t * pool , const char * params , apr_dbd_t * * handle , const char * * error )
@@ -3314,10 +3316,10 @@ Reconnect is set to 1 by default (i.e. true).
 **Result:** APR_SUCCESS for success
 APR_EGENERAL if driver exists but connection failed
 
-**Call shape:**
+**Call shape [`apr_dbd_open_ex`](../db.lm2#L17819):**
 
 ```lm2
-db\sql\apr_util\dbd_open_ex(driver := input_driver; pool := input_pool; params := input_params; handle := input_handle; error := input_error)
+db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3330,14 +3332,14 @@ Source: [apr_dbd.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - working pool |
-| `handle` | `apr_dbd_t *` | - the connection |
-| `nrows` | `int *` | - number of rows affected. |
-| `statement` | `apr_dbd_prepared_t *` | - the prepared statement to execute |
-| `args` | `const void * *` | - binary args to prepared statement |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - working pool |
+| `handle` | `@c.apr_dbd_t` | - the connection |
+| `nrows` | `@int` | - number of rows affected. |
+| `statement` | `@c.apr_dbd_prepared_t` | - the prepared statement to execute |
+| `args` | `c.lmx_platform_extra_apr_util_readonly_void_6a5772359d` | - binary args to prepared statement |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_pbquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , const void * * args )
@@ -3347,10 +3349,10 @@ apr_dbd_pbquery: query using a prepared statement + binary args
 
 **Result:** 0 for success or error code
 
-**Call shape:**
+**Call shape [`apr_dbd_pbquery`](../db.lm2#L17761):**
 
 ```lm2
-db\sql\apr_util\dbd_pbquery(driver := input_driver; pool := input_pool; handle := input_handle; nrows := input_nrows; statement := input_statement; args := input_args)
+db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows input_statement input_args)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3363,15 +3365,15 @@ Source: [apr_dbd.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - working pool |
-| `handle` | `apr_dbd_t *` | - the connection |
-| `res` | `apr_dbd_results_t * *` | - pointer to query results.  May point to NULL on entry |
-| `statement` | `apr_dbd_prepared_t *` | - the prepared statement to execute |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - working pool |
+| `handle` | `@c.apr_dbd_t` | - the connection |
+| `res` | `@@c.apr_dbd_results_t` | - pointer to query results.  May point to NULL on entry |
+| `statement` | `@c.apr_dbd_prepared_t` | - the prepared statement to execute |
 | `random` | `int` | - Whether to support random-access to results |
-| `args` | `const void * *` | - binary args to prepared statement |
+| `args` | `c.lmx_platform_extra_apr_util_readonly_void_6a5772359d` | - binary args to prepared statement |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_pbselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , const void * * args )
@@ -3381,10 +3383,10 @@ apr_dbd_pbselect: select using a prepared statement + binary args
 
 **Result:** 0 for success or error code
 
-**Call shape:**
+**Call shape [`apr_dbd_pbselect`](../db.lm2#L17981):**
 
 ```lm2
-db\sql\apr_util\dbd_pbselect(driver := input_driver; pool := input_pool; handle := input_handle; res := input_res; statement := input_statement; random := input_random; args := input_args)
+db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res input_statement input_random input_args)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3397,15 +3399,15 @@ Source: [apr_dbd.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - working pool |
-| `handle` | `apr_dbd_t *` | - the connection |
-| `nrows` | `int *` | - number of rows affected. |
-| `statement` | `apr_dbd_prepared_t *` | - the prepared statement to execute |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - working pool |
+| `handle` | `@c.apr_dbd_t` | - the connection |
+| `nrows` | `@int` | - number of rows affected. |
+| `statement` | `@c.apr_dbd_prepared_t` | - the prepared statement to execute |
 | `nargs` | `int` | - ignored (for backward compatibility only) |
-| `args` | `const char * *` | - args to prepared statement |
+| `args` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | - args to prepared statement |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_pquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , int nargs , const char * * args )
@@ -3415,10 +3417,10 @@ apr_dbd_pquery: query using a prepared statement + args
 
 **Result:** 0 for success or error code
 
-**Call shape:**
+**Call shape [`apr_dbd_pquery`](../db.lm2#L17863):**
 
 ```lm2
-db\sql\apr_util\dbd_pquery(driver := input_driver; pool := input_pool; handle := input_handle; nrows := input_nrows; statement := input_statement; nargs := input_nargs; args := input_args)
+db\sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows input_statement input_nargs input_args)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3431,14 +3433,14 @@ Source: [apr_dbd.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - pool to alloc the result from |
-| `handle` | `apr_dbd_t *` | - the connection |
-| `query` | `const char *` | - the SQL query |
-| `label` | `const char *` | - A label for the prepared statement. use NULL for temporary prepared statements (eg within a Request in httpd) |
-| `statement` | `apr_dbd_prepared_t * *` | - statement to prepare.  May point to null on entry. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - pool to alloc the result from |
+| `handle` | `@c.apr_dbd_t` | - the connection |
+| `query` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - the SQL query |
+| `label` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - A label for the prepared statement. use NULL for temporary prepared statements (eg within a Request in httpd) |
+| `statement` | `@@c.apr_dbd_prepared_t` | - statement to prepare.  May point to null on entry. |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_prepare ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , const char * query , const char * label , apr_dbd_prepared_t * * statement )
@@ -3465,10 +3467,10 @@ interpreted as VARCHAR (i.e. \%s).
 
 **Result:** 0 for success or error code
 
-**Call shape:**
+**Call shape [`apr_dbd_prepare`](../db.lm2#L17663):**
 
 ```lm2
-db\sql\apr_util\dbd_prepare(driver := input_driver; pool := input_pool; handle := input_handle; query := input_query; label := input_label; statement := input_statement)
+db\sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query input_label input_statement)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3481,16 +3483,16 @@ Source: [apr_dbd.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - working pool |
-| `handle` | `apr_dbd_t *` | - the connection |
-| `res` | `apr_dbd_results_t * *` | - pointer to query results.  May point to NULL on entry |
-| `statement` | `apr_dbd_prepared_t *` | - the prepared statement to execute |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - working pool |
+| `handle` | `@c.apr_dbd_t` | - the connection |
+| `res` | `@@c.apr_dbd_results_t` | - pointer to query results.  May point to NULL on entry |
+| `statement` | `@c.apr_dbd_prepared_t` | - the prepared statement to execute |
 | `random` | `int` | - Whether to support random-access to results |
 | `nargs` | `int` | - ignored (for backward compatibility only) |
-| `args` | `const char * *` | - args to prepared statement |
+| `args` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | - args to prepared statement |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_pselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , int nargs , const char * * args )
@@ -3500,10 +3502,10 @@ apr_dbd_pselect: select using a prepared statement + args
 
 **Result:** 0 for success or error code
 
-**Call shape:**
+**Call shape [`apr_dbd_pselect`](../db.lm2#L17689):**
 
 ```lm2
-db\sql\apr_util\dbd_pselect(driver := input_driver; pool := input_pool; handle := input_handle; res := input_res; statement := input_statement; random := input_random; nargs := input_nargs; args := input_args)
+db\sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input_statement input_random input_nargs input_args)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3516,16 +3518,16 @@ Source: [apr_dbd.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - working pool |
-| `handle` | `apr_dbd_t *` | - the connection |
-| `nrows` | `int *` | - number of rows affected. |
-| `statement` | `apr_dbd_prepared_t *` | - the prepared statement to execute |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - working pool |
+| `handle` | `@c.apr_dbd_t` | - the connection |
+| `nrows` | `@int` | - number of rows affected. |
+| `statement` | `@c.apr_dbd_prepared_t` | - the prepared statement to execute |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvbquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , ... )
@@ -3537,7 +3539,7 @@ apr_dbd_pvbquery: query using a prepared statement + binary args
 
 **Result:** 0 for success or error code
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `apr_dbd_pvbquery`:** variadic arguments require a finite typed specialization
 
 Source: [apr_dbd.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L498) · [apr_dbd.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L508)
 
@@ -3547,17 +3549,17 @@ Source: [apr_dbd.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - working pool |
-| `handle` | `apr_dbd_t *` | - the connection |
-| `res` | `apr_dbd_results_t * *` | - pointer to query results.  May point to NULL on entry |
-| `statement` | `apr_dbd_prepared_t *` | - the prepared statement to execute |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - working pool |
+| `handle` | `@c.apr_dbd_t` | - the connection |
+| `res` | `@@c.apr_dbd_results_t` | - pointer to query results.  May point to NULL on entry |
+| `statement` | `@c.apr_dbd_prepared_t` | - the prepared statement to execute |
 | `random` | `int` | - Whether to support random-access to results |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvbselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , ... )
@@ -3569,7 +3571,7 @@ apr_dbd_pvbselect: select using a prepared statement + binary args
 
 **Result:** 0 for success or error code
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `apr_dbd_pvbselect`:** variadic arguments require a finite typed specialization
 
 Source: [apr_dbd.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L513) · [apr_dbd.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L524)
 
@@ -3579,16 +3581,16 @@ Source: [apr_dbd.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - working pool |
-| `handle` | `apr_dbd_t *` | - the connection |
-| `nrows` | `int *` | - number of rows affected. |
-| `statement` | `apr_dbd_prepared_t *` | - the prepared statement to execute |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - working pool |
+| `handle` | `@c.apr_dbd_t` | - the connection |
+| `nrows` | `@int` | - number of rows affected. |
+| `statement` | `@c.apr_dbd_prepared_t` | - the prepared statement to execute |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , ... )
@@ -3600,7 +3602,7 @@ apr_dbd_pvquery: query using a prepared statement + args
 
 **Result:** 0 for success or error code
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `apr_dbd_pvquery`:** variadic arguments require a finite typed specialization
 
 Source: [apr_dbd.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L434) · [apr_dbd.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L444)
 
@@ -3610,17 +3612,17 @@ Source: [apr_dbd.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - working pool |
-| `handle` | `apr_dbd_t *` | - the connection |
-| `res` | `apr_dbd_results_t * *` | - pointer to query results.  May point to NULL on entry |
-| `statement` | `apr_dbd_prepared_t *` | - the prepared statement to execute |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - working pool |
+| `handle` | `@c.apr_dbd_t` | - the connection |
+| `res` | `@@c.apr_dbd_results_t` | - pointer to query results.  May point to NULL on entry |
+| `statement` | `@c.apr_dbd_prepared_t` | - the prepared statement to execute |
 | `random` | `int` | - Whether to support random-access to results |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , ... )
@@ -3632,7 +3634,7 @@ apr_dbd_pvselect: select using a prepared statement + args
 
 **Result:** 0 for success or error code
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `apr_dbd_pvselect`:** variadic arguments require a finite typed specialization
 
 Source: [apr_dbd.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L449) · [apr_dbd.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L460)
 
@@ -3642,12 +3644,12 @@ Source: [apr_dbd.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `handle` | `apr_dbd_t *` | - the connection |
-| `nrows` | `int *` | - number of rows affected. |
-| `statement` | `const char *` | - the SQL statement to execute |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `handle` | `@c.apr_dbd_t` | - the connection |
+| `nrows` | `@int` | - number of rows affected. |
+| `statement` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - the SQL statement to execute |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_query ( const apr_dbd_driver_t * driver , apr_dbd_t * handle , int * nrows , const char * statement )
@@ -3657,10 +3659,10 @@ apr_dbd_query: execute an SQL query that doesn't return a result set
 
 **Result:** 0 for success or error code
 
-**Call shape:**
+**Call shape [`apr_dbd_query`](../db.lm2#L17739):**
 
 ```lm2
-db\sql\apr_util\dbd_query(driver := input_driver; handle := input_handle; nrows := input_nrows; statement := input_statement)
+db\sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3673,13 +3675,13 @@ Source: [apr_dbd.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - pool to allocate the result set |
-| `handle` | `apr_dbd_t *` | - the connection |
-| `res` | `apr_dbd_results_t * *` | - pointer to result set pointer.  May point to NULL on entry |
-| `statement` | `const char *` | - the SQL statement to execute |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - pool to allocate the result set |
+| `handle` | `@c.apr_dbd_t` | - the connection |
+| `res` | `@@c.apr_dbd_results_t` | - pointer to result set pointer.  May point to NULL on entry |
+| `statement` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - the SQL statement to execute |
 | `random` | `int` | - 1 to support random access to results (seek any row); 0 to support only looping through results in order (async access - faster) |
 
 ```c
@@ -3690,10 +3692,10 @@ apr_dbd_select: execute an SQL query that returns a result set
 
 **Result:** 0 for success or error code
 
-**Call shape:**
+**Call shape [`apr_dbd_select`](../db.lm2#L17957):**
 
 ```lm2
-db\sql\apr_util\dbd_select(driver := input_driver; pool := input_pool; handle := input_handle; res := input_res; statement := input_statement; random := input_random)
+db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_statement input_random)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3706,12 +3708,12 @@ Source: [apr_dbd.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - working pool |
-| `handle` | `apr_dbd_t *` | - the connection |
-| `name` | `const char *` | - the database to select |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - working pool |
+| `handle` | `@c.apr_dbd_t` | - the connection |
+| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - the database to select |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_set_dbname ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , const char * name )
@@ -3721,10 +3723,10 @@ apr_dbd_set_dbname: select database name. May be a no-op if not supported.
 
 **Result:** 0 for success or error code
 
-**Call shape:**
+**Call shape [`apr_dbd_set_dbname`](../db.lm2#L17721):**
 
 ```lm2
-db\sql\apr_util\dbd_set_dbname(driver := input_driver; pool := input_pool; handle := input_handle; name := input_name)
+db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3737,11 +3739,11 @@ Source: [apr_dbd.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | Parameter of the source C declaration. |
-| `trans` | `apr_dbd_transaction_t *` | - the transaction. |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | — |
+| `trans` | `@c.apr_dbd_transaction_t` | - the transaction. |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_transaction_end ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_transaction_t * trans )
@@ -3751,10 +3753,10 @@ apr_dbd_transaction_end: end a transaction (commit on success, rollback on error
 
 **Result:** 0 for success or error code
 
-**Call shape:**
+**Call shape [`apr_dbd_transaction_end`](../db.lm2#L17879):**
 
 ```lm2
-db\sql\apr_util\dbd_transaction_end(driver := input_driver; pool := input_pool; trans := input_trans)
+db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3767,10 +3769,10 @@ Source: [apr_dbd.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `trans` | `apr_dbd_transaction_t *` | - the transaction |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `trans` | `@c.apr_dbd_transaction_t` | - the transaction |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_transaction_mode_get ( const apr_dbd_driver_t * driver , apr_dbd_transaction_t * trans )
@@ -3780,10 +3782,10 @@ apr_dbd_transaction_mode_get: get the mode of transaction
 
 **Result:** mode of transaction
 
-**Call shape:**
+**Call shape [`apr_dbd_transaction_mode_get`](../db.lm2#L17703):**
 
 ```lm2
-db\sql\apr_util\dbd_transaction_mode_get(driver := input_driver; trans := input_trans)
+db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3796,10 +3798,10 @@ Source: [apr_dbd.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `trans` | `apr_dbd_transaction_t *` | - the transaction |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `trans` | `@c.apr_dbd_transaction_t` | - the transaction |
 | `mode` | `int` | - new mode of the transaction |
 
 ```c
@@ -3810,10 +3812,10 @@ apr_dbd_transaction_mode_set: set the mode of transaction
 
 **Result:** the mode of transaction in force after the call
 
-**Call shape:**
+**Call shape [`apr_dbd_transaction_mode_set`](../db.lm2#L17640):**
 
 ```lm2
-db\sql\apr_util\dbd_transaction_mode_set(driver := input_driver; trans := input_trans; mode := input_mode)
+db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3826,12 +3828,12 @@ Source: [apr_dbd.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `driver` | `const apr_dbd_driver_t *` | - the driver |
-| `pool` | `apr_pool_t *` | - a pool to use for error messages (if any). |
-| `handle` | `apr_dbd_t *` | - the db connection |
-| `trans` | `apr_dbd_transaction_t * *` | - ptr to a transaction.  May be null on entry |
+| `driver` | `c.lmx_platform_extra_apr_util_readonly_apr_dbd_driver_t_99d74c362f` | - the driver |
+| `pool` | `@c.apr_pool_t` | - a pool to use for error messages (if any). |
+| `handle` | `@c.apr_dbd_t` | - the db connection |
+| `trans` | `@@c.apr_dbd_transaction_t` | - ptr to a transaction.  May be null on entry |
 
 ```c
 APU_DECLARE ( int ) apr_dbd_transaction_start ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_transaction_t * * trans )
@@ -3848,10 +3850,10 @@ errors" mode to avoid that. Use "rollback" mode to do explicit rollback.
 
 **Result:** 0 for success or error code
 
-**Call shape:**
+**Call shape [`apr_dbd_transaction_start`](../db.lm2#L17934):**
 
 ```lm2
-db\sql\apr_util\dbd_transaction_start(driver := input_driver; pool := input_pool; handle := input_handle; trans := input_trans)
+db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input_trans)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3864,9 +3866,9 @@ Source: [apr_dbd.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | The database to close |
+| `dbm` | `@c.apr_dbm_t` | The database to close |
 
 ```c
 APU_DECLARE ( void ) apr_dbm_close ( apr_dbm_t * dbm )
@@ -3876,10 +3878,10 @@ Close a dbm file previously opened by apr_dbm_open
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_dbm_close`](../db.lm2#L655):**
 
 ```lm2
-db\apr_util\dbm_close(dbm := input_dbm)
+db\apr_util\dbm_close(input_dbm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3892,10 +3894,10 @@ Source: [apr_dbm.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | The database |
-| `key` | `apr_datum_t` | The key datum of the record to delete |
+| `dbm` | `@c.apr_dbm_t` | The database |
+| `key` | `c.apr_datum_t` | The key datum of the record to delete |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_delete ( apr_dbm_t * dbm , apr_datum_t key )
@@ -3905,10 +3907,10 @@ Delete a dbm record value by key It is not an error to delete a non-existent rec
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_dbm_delete`](../db.lm2#L70):**
 
 ```lm2
-db\apr_util\dbm_delete(dbm := input_dbm; key := input_key)
+db\apr_util\dbm_delete(input_dbm input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3921,10 +3923,10 @@ Source: [apr_dbm.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | The database |
-| `key` | `apr_datum_t` | The datum describing a key to test |
+| `dbm` | `@c.apr_dbm_t` | The database |
+| `key` | `c.apr_datum_t` | The datum describing a key to test |
 
 ```c
 APU_DECLARE ( int ) apr_dbm_exists ( apr_dbm_t * dbm , apr_datum_t key )
@@ -3934,10 +3936,10 @@ Search for a key within the dbm
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`apr_dbm_exists`](../db.lm2#L82):**
 
 ```lm2
-db\apr_util\dbm_exists(dbm := input_dbm; key := input_key)
+db\apr_util\dbm_exists(input_dbm input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3950,11 +3952,11 @@ Source: [apr_dbm.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | The database |
-| `key` | `apr_datum_t` | The key datum to find this record |
-| `pvalue` | `apr_datum_t *` | The value datum retrieved for this record |
+| `dbm` | `@c.apr_dbm_t` | The database |
+| `key` | `c.apr_datum_t` | The key datum to find this record |
+| `pvalue` | `@c.apr_datum_t` | The value datum retrieved for this record |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_fetch ( apr_dbm_t * dbm , apr_datum_t key , apr_datum_t * pvalue )
@@ -3964,10 +3966,10 @@ Fetch a dbm record value by key
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_dbm_fetch`](../db.lm2#L112):**
 
 ```lm2
-db\apr_util\dbm_fetch(dbm := input_dbm; key := input_key; pvalue := input_pvalue)
+db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3980,10 +3982,10 @@ Source: [apr_dbm.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | The database |
-| `pkey` | `apr_datum_t *` | The key datum of the first record |
+| `dbm` | `@c.apr_dbm_t` | The database |
+| `pkey` | `@c.apr_datum_t` | The key datum of the first record |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_firstkey ( apr_dbm_t * dbm , apr_datum_t * pkey )
@@ -3993,10 +3995,10 @@ Retrieve the first record key from a dbm
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_dbm_firstkey`](../db.lm2#L125):**
 
 ```lm2
-db\apr_util\dbm_firstkey(dbm := input_dbm; pkey := input_pkey)
+db\apr_util\dbm_firstkey(input_dbm input_pkey)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4009,10 +4011,10 @@ Source: [apr_dbm.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | The database |
-| `data` | `apr_datum_t` | The datum to free. |
+| `dbm` | `@c.apr_dbm_t` | The database |
+| `data` | `c.apr_datum_t` | The datum to free. |
 
 ```c
 APU_DECLARE ( void ) apr_dbm_freedatum ( apr_dbm_t * dbm , apr_datum_t data )
@@ -4022,10 +4024,10 @@ Proactively toss any memory associated with the apr_datum_t.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_dbm_freedatum`](../db.lm2#L58):**
 
 ```lm2
-db\apr_util\dbm_freedatum(dbm := input_dbm; data := input_data)
+db\apr_util\dbm_freedatum(input_dbm input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4038,12 +4040,12 @@ Source: [apr_dbm.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | The pool for allocating used1 and used2. |
-| `pathname` | `const char *` | The path name to generate used-names from. |
-| `used1` | `const char * *` | The first pathname used by the apr_dbm implementation. |
-| `used2` | `const char * *` | The second pathname used by apr_dbm. If only one file is used by the specific implementation, this will be set to NULL. |
+| `pool` | `@c.apr_pool_t` | The pool for allocating used1 and used2. |
+| `pathname` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The path name to generate used-names from. |
+| `used1` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | The first pathname used by the apr_dbm implementation. |
+| `used2` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | The second pathname used by apr_dbm. If only one file is used by the specific implementation, this will be set to NULL. |
 
 ```c
 APU_DECLARE ( void ) apr_dbm_get_usednames ( apr_pool_t * pool , const char * pathname , const char * * used1 , const char * * used2 )
@@ -4053,10 +4055,10 @@ If the specified file/path were passed to apr_dbm_open(), return the actual file
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_dbm_get_usednames`](../db.lm2#L489):**
 
 ```lm2
-db\apr_util\dbm_get_usednames(pool := input_pool; pathname := input_pathname; used1 := input_used1; used2 := input_used2)
+db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4069,13 +4071,13 @@ Source: [apr_dbm.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | The pool for allocating used1 and used2. |
-| `type` | `const char *` | The type of DBM you require info on @see apr_dbm_open_ex |
-| `pathname` | `const char *` | The path name to generate used-names from. |
-| `used1` | `const char * *` | The first pathname used by the apr_dbm implementation. |
-| `used2` | `const char * *` | The second pathname used by apr_dbm. If only one file is used by the specific implementation, this will be set to NULL. |
+| `pool` | `@c.apr_pool_t` | The pool for allocating used1 and used2. |
+| `type` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The type of DBM you require info on @see apr_dbm_open_ex |
+| `pathname` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The path name to generate used-names from. |
+| `used1` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | The first pathname used by the apr_dbm implementation. |
+| `used2` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | The second pathname used by apr_dbm. If only one file is used by the specific implementation, this will be set to NULL. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_get_usednames_ex ( apr_pool_t * pool , const char * type , const char * pathname , const char * * used1 , const char * * used2 )
@@ -4085,10 +4087,10 @@ If the specified file/path were passed to apr_dbm_open(), return the actual file
 
 **Result:** An error if the specified type is invalid.
 
-**Call shape:**
+**Call shape [`apr_dbm_get_usednames_ex`](../db.lm2#L445):**
 
 ```lm2
-db\apr_util\dbm_get_usednames_ex(pool := input_pool; type := input_type; pathname := input_pathname; used1 := input_used1; used2 := input_used2)
+db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used1 input_used2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4101,12 +4103,12 @@ Source: [apr_dbm.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | The database |
-| `errcode` | `int *` | A DBM-specific value for the error (for logging). If this isn't needed, it may be NULL. |
-| `errbuf` | `char *` | Location to store the error text |
-| `errbufsize` | `apr_size_t` | The size of the provided buffer |
+| `dbm` | `@c.apr_dbm_t` | The database |
+| `errcode` | `@int` | A DBM-specific value for the error (for logging). If this isn't needed, it may be NULL. |
+| `errbuf` | `@char` | Location to store the error text |
+| `errbufsize` | `c.apr_size_t` | The size of the provided buffer |
 
 ```c
 APU_DECLARE ( char * ) apr_dbm_geterror ( apr_dbm_t * dbm , int * errcode , char * errbuf , apr_size_t errbufsize )
@@ -4116,10 +4118,10 @@ Report more information when an apr_dbm function fails.
 
 **Result:** The errbuf parameter, for convenience.
 
-**Call shape:**
+**Call shape [`apr_dbm_geterror`](../db.lm2#L150):**
 
 ```lm2
-db\apr_util\dbm_geterror(dbm := input_dbm; errcode := input_errcode; errbuf := input_errbuf; errbufsize := input_errbufsize)
+db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4132,10 +4134,10 @@ Source: [apr_dbm.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | The database |
-| `pkey` | `apr_datum_t *` | The key datum of the next record |
+| `dbm` | `@c.apr_dbm_t` | The database |
+| `pkey` | `@c.apr_datum_t` | The key datum of the next record |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_nextkey ( apr_dbm_t * dbm , apr_datum_t * pkey )
@@ -4145,10 +4147,10 @@ Retrieve the next record key from a dbm
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_dbm_nextkey`](../db.lm2#L132):**
 
 ```lm2
-db\apr_util\dbm_nextkey(dbm := input_dbm; pkey := input_pkey)
+db\apr_util\dbm_nextkey(input_dbm input_pkey)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4161,13 +4163,13 @@ Source: [apr_dbm.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dbm` | `apr_dbm_t * *` | The newly opened database |
-| `name` | `const char *` | The dbm file name to open |
-| `mode` | `apr_int32_t` | The flag value  APR_DBM_READONLY   open for read-only access APR_DBM_READWRITE  open for read-write access APR_DBM_RWCREATE   open for r/w, create if needed APR_DBM_RWTRUNC    open for r/w, truncate if already there |
-| `perm` | `apr_fileperms_t` | Permissions to apply to if created |
-| `cntxt` | `apr_pool_t *` | The pool to use when creating the dbm |
+| `dbm` | `@@c.apr_dbm_t` | The newly opened database |
+| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The dbm file name to open |
+| `mode` | `c.apr_int32_t` | The flag value  APR_DBM_READONLY   open for read-only access APR_DBM_READWRITE  open for read-write access APR_DBM_RWCREATE   open for r/w, create if needed APR_DBM_RWTRUNC    open for r/w, truncate if already there |
+| `perm` | `c.apr_fileperms_t` | Permissions to apply to if created |
+| `cntxt` | `@c.apr_pool_t` | The pool to use when creating the dbm |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_open ( apr_dbm_t * * dbm , const char * name , apr_int32_t mode , apr_fileperms_t perm , apr_pool_t * cntxt )
@@ -4177,10 +4179,10 @@ Open a dbm file by file name The dbm name may not be a true file name, as many d
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_dbm_open`](../db.lm2#L622):**
 
 ```lm2
-db\apr_util\dbm_open(dbm := input_dbm; name := input_name; mode := input_mode; perm := input_perm; cntxt := input_cntxt)
+db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4193,14 +4195,14 @@ Source: [apr_dbm.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dbm` | `apr_dbm_t * *` | The newly opened database |
-| `type` | `const char *` | The type of the DBM (not all may be available at run time)  db   for Berkeley DB files gdbm for GDBM files ndbm for NDBM files sdbm for SDBM files (always available) default for the default DBM type |
-| `name` | `const char *` | The dbm file name to open |
-| `mode` | `apr_int32_t` | The flag value  APR_DBM_READONLY   open for read-only access APR_DBM_READWRITE  open for read-write access APR_DBM_RWCREATE   open for r/w, create if needed APR_DBM_RWTRUNC    open for r/w, truncate if already there |
-| `perm` | `apr_fileperms_t` | Permissions to apply to if created |
-| `cntxt` | `apr_pool_t *` | The pool to use when creating the dbm |
+| `dbm` | `@@c.apr_dbm_t` | The newly opened database |
+| `type` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The type of the DBM (not all may be available at run time)  db   for Berkeley DB files gdbm for GDBM files ndbm for NDBM files sdbm for SDBM files (always available) default for the default DBM type |
+| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The dbm file name to open |
+| `mode` | `c.apr_int32_t` | The flag value  APR_DBM_READONLY   open for read-only access APR_DBM_READWRITE  open for read-write access APR_DBM_RWCREATE   open for r/w, create if needed APR_DBM_RWTRUNC    open for r/w, truncate if already there |
+| `perm` | `c.apr_fileperms_t` | Permissions to apply to if created |
+| `cntxt` | `@c.apr_pool_t` | The pool to use when creating the dbm |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_open_ex ( apr_dbm_t * * dbm , const char * type , const char * name , apr_int32_t mode , apr_fileperms_t perm , apr_pool_t * cntxt )
@@ -4210,10 +4212,10 @@ Open a dbm file by file name and type of DBM The dbm name may not be a true file
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_dbm_open_ex`](../db.lm2#L600):**
 
 ```lm2
-db\apr_util\dbm_open_ex(dbm := input_dbm; type := input_type; name := input_name; mode := input_mode; perm := input_perm; cntxt := input_cntxt)
+db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm input_cntxt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4226,11 +4228,11 @@ Source: [apr_dbm.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dbm` | `apr_dbm_t *` | The database |
-| `key` | `apr_datum_t` | The key datum to store this record by |
-| `value` | `apr_datum_t` | The value datum to store in this record |
+| `dbm` | `@c.apr_dbm_t` | The database |
+| `key` | `c.apr_datum_t` | The key datum to store this record by |
+| `value` | `c.apr_datum_t` | The value datum to store in this record |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_store ( apr_dbm_t * dbm , apr_datum_t key , apr_datum_t value )
@@ -4240,10 +4242,10 @@ Store a dbm record value by key
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_dbm_store`](../db.lm2#L97):**
 
 ```lm2
-db\apr_util\dbm_store(dbm := input_dbm; key := input_key; value := input_value)
+db\apr_util\dbm_store(input_dbm input_key input_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4256,10 +4258,10 @@ Source: [apr_dbm.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `szName` | `const char *` | Parameter of the source C declaration. |
-| `pfn` | `apr_opt_fn_t *` | Parameter of the source C declaration. |
+| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
+| `pfn` | `@c.apr_opt_fn_t` | — |
 
 ```c
 APU_DECLARE_NONSTD ( void ) apr_dynamic_fn_register ( const char * szName , apr_opt_fn_t * pfn )
@@ -4267,10 +4269,10 @@ APU_DECLARE_NONSTD ( void ) apr_dynamic_fn_register ( const char * szName , apr_
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_dynamic_fn_register`](../os.lm2#L1463):**
 
 ```lm2
-os\apr_util\dynamic_fn_register(szName := input_szName; pfn := input_pfn)
+os\apr_util\dynamic_fn_register(input_szName input_pfn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4285,9 +4287,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `szName` | `const char *` | Parameter of the source C declaration. |
+| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
 
 ```c
 APU_DECLARE ( apr_opt_fn_t * ) apr_dynamic_fn_retrieve ( const char * szName )
@@ -4297,10 +4299,10 @@ Private function! DO NOT USE!
 
 **Native result:** `apr_opt_fn_t *`.
 
-**Call shape:**
+**Call shape [`apr_dynamic_fn_retrieve`](../os.lm2#L1396):**
 
 ```lm2
-os\apr_util\dynamic_fn_retrieve(szName := input_szName)
+os\apr_util\dynamic_fn_retrieve(input_szName)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4313,11 +4315,11 @@ Source: [apr_optional.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `szName` | `const char *` | The name of the hook |
-| `aszPre` | `const char * const *` | All of the functions in the predecessor array |
-| `aszSucc` | `const char * const *` | All of the functions in the successor array |
+| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The name of the hook |
+| `aszPre` | `c.lmx_platform_extra_apr_util_readonly_char_const_4304094de2` | All of the functions in the predecessor array |
+| `aszSucc` | `c.lmx_platform_extra_apr_util_readonly_char_const_4304094de2` | All of the functions in the successor array |
 
 ```c
 APU_DECLARE ( void ) apr_hook_debug_show ( const char * szName , const char * const * aszPre , const char * const * aszSucc )
@@ -4327,10 +4329,10 @@ Print all of the information about the current hook. This is used for debugging 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_hook_debug_show`](../os.lm2#L1452):**
 
 ```lm2
-os\apr_util\hook_debug_show(szName := input_szName; aszPre := input_aszPre; aszSucc := input_aszSucc)
+os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4353,7 +4355,7 @@ Remove all currently registered functions.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_hook_deregister_all`](../os.lm2#L1519):**
 
 ```lm2
 os\apr_util\hook_deregister_all()
@@ -4379,7 +4381,7 @@ Sort all of the registered functions for a given hook.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_hook_sort_all`](../os.lm2#L1525):**
 
 ```lm2
 os\apr_util\hook_sort_all()
@@ -4395,10 +4397,10 @@ Source: [apr_hooks.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `szHookName` | `const char *` | The name of the Hook the function is registered for |
-| `aHooks` | `apr_array_header_t * *` | The array which stores all of the functions for this hook |
+| `szHookName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The name of the Hook the function is registered for |
+| `aHooks` | `@@c.apr_array_header_t` | The array which stores all of the functions for this hook |
 
 ```c
 APU_DECLARE ( void ) apr_hook_sort_register ( const char * szHookName , apr_array_header_t * * aHooks )
@@ -4408,10 +4410,10 @@ Register a hook function to be sorted.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_hook_sort_register`](../os.lm2#L1475):**
 
 ```lm2
-os\apr_util\hook_sort_register(szHookName := input_szHookName; aHooks := input_aHooks)
+os\apr_util\hook_sort_register(input_szHookName input_aHooks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4424,13 +4426,13 @@ Source: [apr_hooks.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | The pool to use |
-| `ldap` | `LDAP *` | The LDAP handle |
+| `pool` | `@c.apr_pool_t` | The pool to use |
+| `ldap` | `@c.LDAP` | The LDAP handle |
 | `option` | `int` | The LDAP_OPT_* option to return |
-| `outvalue` | `void *` | The value returned (if any) |
-| `result_err` | `apr_ldap_err_t * *` | The apr_ldap_err_t structure contained detailed results of the operation. |
+| `outvalue` | `@` | The value returned (if any) |
+| `result_err` | `@@c.apr_ldap_err_t` | The apr_ldap_err_t structure contained detailed results of the operation. |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_get_option ( apr_pool_t * pool , LDAP * ldap , int option , void * outvalue , apr_ldap_err_t * * result_err )
@@ -4443,7 +4445,7 @@ one was specified. It maps to the native ldap_get_option() function.
 
 **Native result:** `APU_DECLARE_LDAP ( int )`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `apr_ldap_get_option`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [apr_ldap_option.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L205) · [apr_ldap_option.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L217)
 
@@ -4453,10 +4455,10 @@ Source: [apr_ldap_option.h:205](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | The pool to use |
-| `result_err` | `apr_ldap_err_t * *` | The returned result |
+| `pool` | `@c.apr_pool_t` | The pool to use |
+| `result_err` | `@@c.apr_ldap_err_t` | The returned result |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_info ( apr_pool_t * pool , apr_ldap_err_t * * result_err )
@@ -4469,7 +4471,7 @@ currently in use. The string is placed inside result_err->reason.
 
 **Native result:** `APU_DECLARE_LDAP ( int )`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `apr_ldap_info`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [apr_ldap_init.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L146) · [apr_ldap_init.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L154)
 
@@ -4479,14 +4481,14 @@ Source: [apr_ldap_init.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | The pool to use |
-| `ldap` | `LDAP * *` | The LDAP handle |
-| `hostname` | `const char *` | The name of the host to connect to. This can be either a DNS name, or an IP address. |
+| `pool` | `@c.apr_pool_t` | The pool to use |
+| `ldap` | `@@c.LDAP` | The LDAP handle |
+| `hostname` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The name of the host to connect to. This can be either a DNS name, or an IP address. |
 | `portno` | `int` | The port to connect to |
 | `secure` | `int` | The security mode to set |
-| `result_err` | `apr_ldap_err_t * *` | The returned result |
+| `result_err` | `@@c.apr_ldap_err_t` | The returned result |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_init ( apr_pool_t * pool , LDAP * * ldap , const char * hostname , int portno , int secure , apr_ldap_err_t * * result_err )
@@ -4520,7 +4522,7 @@ worked around while still being compatible with other LDAP toolkits.
 
 **Native result:** `APU_DECLARE_LDAP ( int )`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `apr_ldap_init`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [apr_ldap_init.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L105) · [apr_ldap_init.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L139)
 
@@ -4530,9 +4532,9 @@ Source: [apr_ldap_init.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `url` | `const char *` | The url to test |
+| `url` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The url to test |
 
 ```c
 APU_DECLARE ( int ) apr_ldap_is_ldap_url ( const char * url )
@@ -4542,10 +4544,10 @@ Is this URL an ldap url? ldap://
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`apr_ldap_is_ldap_url`](../os.lm2#L1406):**
 
 ```lm2
-os\apr_util\ldap_is_ldap_url(url := input_url)
+os\apr_util\ldap_is_ldap_url(input_url)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4558,9 +4560,9 @@ Source: [apr_ldap_url.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `url` | `const char *` | The url to test |
+| `url` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The url to test |
 
 ```c
 APU_DECLARE ( int ) apr_ldap_is_ldapi_url ( const char * url )
@@ -4570,10 +4572,10 @@ Is this URL an ldap socket url? ldapi://
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`apr_ldap_is_ldapi_url`](../os.lm2#L1412):**
 
 ```lm2
-os\apr_util\ldap_is_ldapi_url(url := input_url)
+os\apr_util\ldap_is_ldapi_url(input_url)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4586,9 +4588,9 @@ Source: [apr_ldap_url.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `url` | `const char *` | The url to test |
+| `url` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The url to test |
 
 ```c
 APU_DECLARE ( int ) apr_ldap_is_ldaps_url ( const char * url )
@@ -4598,10 +4600,10 @@ Is this URL an SSL ldap url? ldaps://
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`apr_ldap_is_ldaps_url`](../os.lm2#L1418):**
 
 ```lm2
-os\apr_util\ldap_is_ldaps_url(url := input_url)
+os\apr_util\ldap_is_ldaps_url(input_url)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4614,12 +4616,12 @@ Source: [apr_ldap_url.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | The pool to use |
-| `ld` | `LDAP *` | The LDAP connectionhandle |
-| `bindDN` | `const char *` | The bind DN to be used for any binds while chasing referrals on this ldap connection. |
-| `bindPW` | `const char *` | The bind Password to be used for any binds while chasing referrals on this ldap connection. |
+| `pool` | `@c.apr_pool_t` | The pool to use |
+| `ld` | `@c.LDAP` | The LDAP connectionhandle |
+| `bindDN` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The bind DN to be used for any binds while chasing referrals on this ldap connection. |
+| `bindPW` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The bind Password to be used for any binds while chasing referrals on this ldap connection. |
 
 ```c
 APU_DECLARE_LDAP ( apr_status_t ) apr_ldap_rebind_add ( apr_pool_t * pool , LDAP * ld , const char * bindDN , const char * bindPW )
@@ -4640,7 +4642,7 @@ can be called to explicitly remove the entry at will.
 
 **Native result:** `APU_DECLARE_LDAP ( apr_status_t )`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `apr_ldap_rebind_add`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [apr_ldap_rebind.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L54) · [apr_ldap_rebind.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L75)
 
@@ -4650,9 +4652,9 @@ Source: [apr_ldap_rebind.h:54](https://github.com/michael0xf/LMX/blob/43981fc237
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | Pool to use when creating the xref_lock. |
+| `pool` | `@c.apr_pool_t` | Pool to use when creating the xref_lock. |
 
 ```c
 APU_DECLARE_LDAP ( apr_status_t ) apr_ldap_rebind_init ( apr_pool_t * pool )
@@ -4664,7 +4666,7 @@ This function creates the lock for controlling access to the xref list..
 
 **Native result:** `APU_DECLARE_LDAP ( apr_status_t )`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `apr_ldap_rebind_init`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [apr_ldap_rebind.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L45) · [apr_ldap_rebind.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L51)
 
@@ -4674,9 +4676,9 @@ Source: [apr_ldap_rebind.h:45](https://github.com/michael0xf/LMX/blob/43981fc237
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ld` | `LDAP *` | The LDAP connectionhandle |
+| `ld` | `@c.LDAP` | The LDAP connectionhandle |
 
 ```c
 APU_DECLARE_LDAP ( apr_status_t ) apr_ldap_rebind_remove ( LDAP * ld )
@@ -4692,7 +4694,7 @@ when the pool is cleaned up.
 
 **Native result:** `APU_DECLARE_LDAP ( apr_status_t )`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `apr_ldap_rebind_remove`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [apr_ldap_rebind.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L80) · [apr_ldap_rebind.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L91)
 
@@ -4702,13 +4704,13 @@ Source: [apr_ldap_rebind.h:80](https://github.com/michael0xf/LMX/blob/43981fc237
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | The pool to use |
-| `ldap` | `LDAP *` | The LDAP handle |
+| `pool` | `@c.apr_pool_t` | The pool to use |
+| `ldap` | `@c.LDAP` | The LDAP handle |
 | `option` | `int` | The LDAP_OPT_* option to set |
-| `invalue` | `const void *` | The value to set |
-| `result_err` | `apr_ldap_err_t * *` | The apr_ldap_err_t structure contained detailed results of the operation. |
+| `invalue` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | The value to set |
+| `result_err` | `@@c.apr_ldap_err_t` | The apr_ldap_err_t structure contained detailed results of the operation. |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_set_option ( apr_pool_t * pool , LDAP * ldap , int option , const void * invalue , apr_ldap_err_t * * result_err )
@@ -4725,7 +4727,7 @@ depending on the platform.
 
 **Native result:** `APU_DECLARE_LDAP ( int )`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `apr_ldap_set_option`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [apr_ldap_option.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L223) · [apr_ldap_option.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L239)
 
@@ -4751,7 +4753,7 @@ has been called first - we probably should.
 
 **Native result:** `APU_DECLARE_LDAP ( int )`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `apr_ldap_ssl_deinit`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [apr_ldap_init.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L94) · [apr_ldap_init.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L103)
 
@@ -4761,12 +4763,12 @@ Source: [apr_ldap_init.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | The pool to use |
-| `cert_auth_file` | `const char *` | The name of the certificate to use, can be NULL |
+| `pool` | `@c.apr_pool_t` | The pool to use |
+| `cert_auth_file` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The name of the certificate to use, can be NULL |
 | `cert_file_type` | `int` | The type of certificate specified. See the apr_ldap_set_option() APR_LDAP_OPT_TLS_CERT option for details. |
-| `result_err` | `apr_ldap_err_t * *` | The returned result |
+| `result_err` | `@@c.apr_ldap_err_t` | The returned result |
 
 ```c
 APU_DECLARE_LDAP ( int ) apr_ldap_ssl_init ( apr_pool_t * pool , const char * cert_auth_file , int cert_file_type , apr_ldap_err_t * * result_err )
@@ -4791,7 +4793,7 @@ can be found in result_err.
 
 **Native result:** `APU_DECLARE_LDAP ( int )`.
 
-**Call form:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+**Call form `apr_ldap_ssl_init`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
 Source: [apr_ldap_init.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L66) · [apr_ldap_init.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L89)
 
@@ -4801,12 +4803,12 @@ Source: [apr_ldap_init.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | The pool to use |
-| `url_in` | `const char *` | The URL to parse |
-| `ludpp` | `apr_ldap_url_desc_t * *` | The structure to return the exploded URL |
-| `result_err` | `apr_ldap_err_t * *` | The result structure of the operation |
+| `pool` | `@c.apr_pool_t` | The pool to use |
+| `url_in` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The URL to parse |
+| `ludpp` | `@@c.apr_ldap_url_desc_t` | The structure to return the exploded URL |
+| `result_err` | `@@c.apr_ldap_err_t` | The result structure of the operation |
 
 ```c
 APU_DECLARE ( int ) apr_ldap_url_parse ( apr_pool_t * pool , const char * url_in , apr_ldap_url_desc_t * * ludpp , apr_ldap_err_t * * result_err )
@@ -4816,10 +4818,10 @@ Parse an LDAP URL.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`apr_ldap_url_parse`](../os.lm2#L1492):**
 
 ```lm2
-os\apr_util\ldap_url_parse(pool := input_pool; url_in := input_url_in; ludpp := input_ludpp; result_err := input_result_err)
+os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4832,12 +4834,12 @@ Source: [apr_ldap_url.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | The pool to use |
-| `url_in` | `const char *` | The URL to parse |
-| `ludpp` | `apr_ldap_url_desc_t * *` | The structure to return the exploded URL |
-| `result_err` | `apr_ldap_err_t * *` | The result structure of the operation |
+| `pool` | `@c.apr_pool_t` | The pool to use |
+| `url_in` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The URL to parse |
+| `ludpp` | `@@c.apr_ldap_url_desc_t` | The structure to return the exploded URL |
+| `result_err` | `@@c.apr_ldap_err_t` | The result structure of the operation |
 
 ```c
 APU_DECLARE ( int ) apr_ldap_url_parse_ext ( apr_pool_t * pool , const char * url_in , apr_ldap_url_desc_t * * ludpp , apr_ldap_err_t * * result_err )
@@ -4847,10 +4849,10 @@ Parse an LDAP URL.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`apr_ldap_url_parse_ext`](../os.lm2#L1501):**
 
 ```lm2
-os\apr_util\ldap_url_parse_ext(pool := input_pool; url_in := input_url_in; ludpp := input_ludpp; result_err := input_result_err)
+os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4863,11 +4865,11 @@ Source: [apr_ldap_url.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `digest` | `unsigned char [ APR_MD4_DIGESTSIZE ]` | The MD4 digest |
-| `input` | `const unsigned char *` | message block to use |
-| `inputLen` | `apr_size_t` | The length of the message block |
+| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_MD4_DIGESTSIZE_dfc78d81db` | The MD4 digest |
+| `input` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | message block to use |
+| `inputLen` | `c.apr_size_t` | The length of the message block |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4 ( unsigned char digest [ APR_MD4_DIGESTSIZE ] , const unsigned char * input , apr_size_t inputLen )
@@ -4877,10 +4879,10 @@ MD4 digest computation
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_md4`](../hash.lm2#L150):**
 
 ```lm2
-hash\apr_util\md4(digest := input_digest; input := input_input; inputLen := input_inputLen)
+hash\apr_util\md4(input_digest input_input input_inputLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4893,10 +4895,10 @@ Source: [apr_md4.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `digest` | `unsigned char [ APR_MD4_DIGESTSIZE ]` | The final MD4 digest |
-| `context` | `apr_md4_ctx_t *` | The MD4 content we are finalizing. |
+| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_MD4_DIGESTSIZE_dfc78d81db` | The final MD4 digest |
+| `context` | `@c.apr_md4_ctx_t` | The MD4 content we are finalizing. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_final ( unsigned char digest [ APR_MD4_DIGESTSIZE ] , apr_md4_ctx_t * context )
@@ -4906,10 +4908,10 @@ MD4 finalization. Ends an MD4 message-digest operation, writing the message dige
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_md4_final`](../hash.lm2#L135):**
 
 ```lm2
-hash\apr_util\md4_final(digest := input_digest; context := input_context)
+hash\apr_util\md4_final(input_digest input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4922,9 +4924,9 @@ Source: [apr_md4.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `apr_md4_ctx_t *` | The MD4 context to initialize. |
+| `context` | `@c.apr_md4_ctx_t` | The MD4 context to initialize. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_init ( apr_md4_ctx_t * context )
@@ -4934,10 +4936,10 @@ MD4 Initialize. Begins an MD4 operation, writing a new context.
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_md4_init`](../hash.lm2#L343):**
 
 ```lm2
-hash\apr_util\md4_init(context := input_context)
+hash\apr_util\md4_init(input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4950,10 +4952,10 @@ Source: [apr_md4.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `apr_md4_ctx_t *` | The MD4 content to set the translation for. |
-| `xlate` | `apr_xlate_t *` | The translation handle to use for this MD4 context |
+| `context` | `@c.apr_md4_ctx_t` | The MD4 content to set the translation for. |
+| `xlate` | `@c.apr_xlate_t` | The translation handle to use for this MD4 context |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_set_xlate ( apr_md4_ctx_t * context , apr_xlate_t * xlate )
@@ -4963,10 +4965,10 @@ MDr4 translation setup. Provides the APR translation handle to be used for trans
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_md4_set_xlate`](../hash.lm2#L274):**
 
 ```lm2
-hash\apr_util\md4_set_xlate(context := input_context; xlate := input_xlate)
+hash\apr_util\md4_set_xlate(input_context input_xlate)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4979,11 +4981,11 @@ Source: [apr_md4.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `apr_md4_ctx_t *` | The MD4 content to update. |
-| `input` | `const unsigned char *` | next message block to update |
-| `inputLen` | `apr_size_t` | The length of the next message block |
+| `context` | `@c.apr_md4_ctx_t` | The MD4 content to update. |
+| `input` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | next message block to update |
+| `inputLen` | `c.apr_size_t` | The length of the next message block |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_update ( apr_md4_ctx_t * context , const unsigned char * input , apr_size_t inputLen )
@@ -4993,10 +4995,10 @@ MD4 block update operation. Continue an MD4 message-digest operation, processing
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_md4_update`](../hash.lm2#L260):**
 
 ```lm2
-hash\apr_util\md4_update(context := input_context; input := input_input; inputLen := input_inputLen)
+hash\apr_util\md4_update(input_context input_input input_inputLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5009,11 +5011,11 @@ Source: [apr_md4.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `digest` | `unsigned char [ APR_MD5_DIGESTSIZE ]` | The final MD5 digest |
-| `input` | `const void *` | The message block to use |
-| `inputLen` | `apr_size_t` | The length of the message block |
+| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_MD5_DIGESTSIZE_c4be168666` | The final MD5 digest |
+| `input` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | The message block to use |
+| `inputLen` | `c.apr_size_t` | The length of the message block |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5 ( unsigned char digest [ APR_MD5_DIGESTSIZE ] , const void * input , apr_size_t inputLen )
@@ -5023,10 +5025,10 @@ MD5 in one step
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_md5`](../hash.lm2#L178):**
 
 ```lm2
-hash\apr_util\md5(digest := input_digest; input := input_input; inputLen := input_inputLen)
+hash\apr_util\md5(input_digest input_input input_inputLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5039,12 +5041,12 @@ Source: [apr_md5.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `password` | `const char *` | The password to encode |
-| `salt` | `const char *` | The salt string to use for the encoding |
-| `result` | `char *` | The string to store the encoded password in |
-| `nbytes` | `apr_size_t` | The size of the result buffer |
+| `password` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The password to encode |
+| `salt` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The salt string to use for the encoding |
+| `result` | `@char` | The string to store the encoded password in |
+| `nbytes` | `c.apr_size_t` | The size of the result buffer |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_encode ( const char * password , const char * salt , char * result , apr_size_t nbytes )
@@ -5054,10 +5056,10 @@ Encode a password using an MD5 algorithm
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_md5_encode`](../hash.lm2#L38):**
 
 ```lm2
-hash\apr_util\md5_encode(password := input_password; salt := input_salt; result := input_result; nbytes := input_nbytes)
+hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5070,10 +5072,10 @@ Source: [apr_md5.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `digest` | `unsigned char [ APR_MD5_DIGESTSIZE ]` | The final MD5 digest |
-| `context` | `apr_md5_ctx_t *` | The MD5 content we are finalizing. |
+| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_MD5_DIGESTSIZE_c4be168666` | The final MD5 digest |
+| `context` | `@c.apr_md5_ctx_t` | The MD5 content we are finalizing. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_final ( unsigned char digest [ APR_MD5_DIGESTSIZE ] , apr_md5_ctx_t * context )
@@ -5083,10 +5085,10 @@ MD5 finalization. Ends an MD5 message-digest operation, writing the message dige
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_md5_final`](../hash.lm2#L163):**
 
 ```lm2
-hash\apr_util\md5_final(digest := input_digest; context := input_context)
+hash\apr_util\md5_final(input_digest input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5099,9 +5101,9 @@ Source: [apr_md5.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `apr_md5_ctx_t *` | The MD5 context to initialize. |
+| `context` | `@c.apr_md5_ctx_t` | The MD5 context to initialize. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_init ( apr_md5_ctx_t * context )
@@ -5111,10 +5113,10 @@ MD5 Initialize. Begins an MD5 operation, writing a new context.
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_md5_init`](../hash.lm2#L354):**
 
 ```lm2
-hash\apr_util\md5_init(context := input_context)
+hash\apr_util\md5_init(input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5127,10 +5129,10 @@ Source: [apr_md5.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `apr_md5_ctx_t *` | The MD5 content to set the translation for. |
-| `xlate` | `apr_xlate_t *` | The translation handle to use for this MD5 context |
+| `context` | `@c.apr_md5_ctx_t` | The MD5 content to set the translation for. |
+| `xlate` | `@c.apr_xlate_t` | The translation handle to use for this MD5 context |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_set_xlate ( apr_md5_ctx_t * context , apr_xlate_t * xlate )
@@ -5140,10 +5142,10 @@ MD5 translation setup. Provides the APR translation handle to be used for transl
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_md5_set_xlate`](../hash.lm2#L304):**
 
 ```lm2
-hash\apr_util\md5_set_xlate(context := input_context; xlate := input_xlate)
+hash\apr_util\md5_set_xlate(input_context input_xlate)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5156,11 +5158,11 @@ Source: [apr_md5.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `apr_md5_ctx_t *` | The MD5 content to update. |
-| `input` | `const void *` | next message block to update |
-| `inputLen` | `apr_size_t` | The length of the next message block |
+| `context` | `@c.apr_md5_ctx_t` | The MD5 content to update. |
+| `input` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | next message block to update |
+| `inputLen` | `c.apr_size_t` | The length of the next message block |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_update ( apr_md5_ctx_t * context , const void * input , apr_size_t inputLen )
@@ -5170,10 +5172,10 @@ MD5 block update operation. Continue an MD5 message-digest operation, processing
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_md5_update`](../hash.lm2#L290):**
 
 ```lm2
-hash\apr_util\md5_update(context := input_context; input := input_input; inputLen := input_inputLen)
+hash\apr_util\md5_update(input_context input_input input_inputLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5186,14 +5188,14 @@ Source: [apr_md5.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | client to use |
-| `key` | `const char *` | null terminated string containing the key |
-| `baton` | `char *` | data to store on the server |
-| `data_size` | `const apr_size_t` | length of data at baton |
-| `timeout` | `apr_uint32_t` | time for the data to live on the server |
-| `flags` | `apr_uint16_t` | any flags set by the client for this key |
+| `mc` | `@c.apr_memcache_t` | client to use |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `baton` | `@char` | data to store on the server |
+| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | length of data at baton |
+| `timeout` | `c.apr_uint32_t` | time for the data to live on the server |
+| `flags` | `c.apr_uint16_t` | any flags set by the client for this key |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_add ( apr_memcache_t * mc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
@@ -5204,10 +5206,10 @@ Adds value by key on the server
 **Result:** APR_SUCCESS if the key was added, APR_EEXIST if the key
 already exists on the server.
 
-**Call shape:**
+**Call shape [`apr_memcache_add`](../db.lm2#L266):**
 
 ```lm2
-db\apr_util\memcache_add(mc := input_mc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_timeout input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5220,11 +5222,11 @@ Source: [apr_memcache.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data_pool` | `apr_pool_t *` | pool from where the hash and their items are created from |
-| `key` | `const char *` | null terminated string containing the key |
-| `values` | `apr_hash_t * *` | hash of keys and values that this key will be added to |
+| `data_pool` | `@c.apr_pool_t` | pool from where the hash and their items are created from |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `values` | `@@c.apr_hash_t` | hash of keys and values that this key will be added to |
 
 ```c
 APU_DECLARE ( void ) apr_memcache_add_multget_key ( apr_pool_t * data_pool , const char * key , apr_hash_t * * values )
@@ -5234,10 +5236,10 @@ Add a key to a hash for a multiget query if the hash (*value) is NULL it will be
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_memcache_add_multget_key`](../db.lm2#L422):**
 
 ```lm2
-db\apr_util\memcache_add_multget_key(data_pool := input_data_pool; key := input_key; values := input_values)
+db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5250,10 +5252,10 @@ Source: [apr_memcache.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | The memcache client object to use |
-| `server` | `apr_memcache_server_t *` | Server to add |
+| `mc` | `@c.apr_memcache_t` | The memcache client object to use |
+| `server` | `@c.apr_memcache_server_t` | Server to add |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_add_server ( apr_memcache_t * mc , apr_memcache_server_t * server )
@@ -5266,10 +5268,10 @@ Adds a server to a client object Adding servers is not thread safe, and should b
 warning: Changing servers after startup may cause keys to go to
 different servers.
 
-**Call shape:**
+**Call shape [`apr_memcache_add_server`](../db.lm2#L352):**
 
 ```lm2
-db\apr_util\memcache_add_server(mc := input_mc; server := input_server)
+db\apr_util\memcache_add_server(input_mc input_server)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5282,12 +5284,12 @@ Source: [apr_memcache.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | Pool to use |
-| `max_servers` | `apr_uint16_t` | maximum number of servers |
-| `flags` | `apr_uint32_t` | Not currently used |
-| `mc` | `apr_memcache_t * *` | location of the new memcache client object |
+| `p` | `@c.apr_pool_t` | Pool to use |
+| `max_servers` | `c.apr_uint16_t` | maximum number of servers |
+| `flags` | `c.apr_uint32_t` | Not currently used |
+| `mc` | `@@c.apr_memcache_t` | location of the new memcache client object |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_create ( apr_pool_t * p , apr_uint16_t max_servers , apr_uint32_t flags , apr_memcache_t * * mc )
@@ -5297,10 +5299,10 @@ Creates a new memcached client object
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_memcache_create`](../db.lm2#L408):**
 
 ```lm2
-db\apr_util\memcache_create(p := input_p; max_servers := input_max_servers; flags := input_flags; mc := input_mc)
+db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5313,12 +5315,12 @@ Source: [apr_memcache.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | client to use |
-| `key` | `const char *` | null terminated string containing the key |
-| `n` | `apr_int32_t` | number to decrement by |
-| `new_value` | `apr_uint32_t *` | new value after decrementing |
+| `mc` | `@c.apr_memcache_t` | client to use |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `n` | `c.apr_int32_t` | number to decrement by |
+| `new_value` | `@c.apr_uint32_t` | new value after decrementing |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_decr ( apr_memcache_t * mc , const char * key , apr_int32_t n , apr_uint32_t * new_value )
@@ -5328,10 +5330,10 @@ Decrements a value
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_memcache_decr`](../db.lm2#L228):**
 
 ```lm2
-db\apr_util\memcache_decr(mc := input_mc; key := input_key; n := input_n; new_value := input_new_value)
+db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5344,11 +5346,11 @@ Source: [apr_memcache.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | client to use |
-| `key` | `const char *` | null terminated string containing the key |
-| `timeout` | `apr_uint32_t` | time for the delete to stop other clients from adding |
+| `mc` | `@c.apr_memcache_t` | client to use |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `timeout` | `c.apr_uint32_t` | time for the delete to stop other clients from adding |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_delete ( apr_memcache_t * mc , const char * key , apr_uint32_t timeout )
@@ -5358,10 +5360,10 @@ Deletes a key from a server
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_memcache_delete`](../db.lm2#L320):**
 
 ```lm2
-db\apr_util\memcache_delete(mc := input_mc; key := input_key; timeout := input_timeout)
+db\apr_util\memcache_delete(input_mc input_key input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5374,10 +5376,10 @@ Source: [apr_memcache.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | The memcache client object to use |
-| `ms` | `apr_memcache_server_t *` | Server to Disable |
+| `mc` | `@c.apr_memcache_t` | The memcache client object to use |
+| `ms` | `@c.apr_memcache_server_t` | Server to Disable |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_disable_server ( apr_memcache_t * mc , apr_memcache_server_t * ms )
@@ -5387,10 +5389,10 @@ Disable a Server
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_memcache_disable_server`](../db.lm2#L333):**
 
 ```lm2
-db\apr_util\memcache_disable_server(mc := input_mc; ms := input_ms)
+db\apr_util\memcache_disable_server(input_mc input_ms)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5403,10 +5405,10 @@ Source: [apr_memcache.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | The memcache client object to use |
-| `ms` | `apr_memcache_server_t *` | Server to Activate |
+| `mc` | `@c.apr_memcache_t` | The memcache client object to use |
+| `ms` | `@c.apr_memcache_server_t` | Server to Activate |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_enable_server ( apr_memcache_t * mc , apr_memcache_server_t * ms )
@@ -5416,10 +5418,10 @@ Enables a Server for use again
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_memcache_enable_server`](../db.lm2#L340):**
 
 ```lm2
-db\apr_util\memcache_enable_server(mc := input_mc; ms := input_ms)
+db\apr_util\memcache_enable_server(input_mc input_ms)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5432,11 +5434,11 @@ Source: [apr_memcache.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | The memcache client object to use |
-| `host` | `const char *` | Hostname of the server |
-| `port` | `apr_port_t` | Port of the server |
+| `mc` | `@c.apr_memcache_t` | The memcache client object to use |
+| `host` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Hostname of the server |
+| `port` | `c.apr_port_t` | Port of the server |
 
 ```c
 APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server ( apr_memcache_t * mc , const char * host , apr_port_t port )
@@ -5446,10 +5448,10 @@ Finds a Server object based on a hostname/port pair
 
 **Result:** Server with matching Hostname and Port, or NULL if none was found.
 
-**Call shape:**
+**Call shape [`apr_memcache_find_server`](../db.lm2#L305):**
 
 ```lm2
-db\apr_util\memcache_find_server(mc := input_mc; host := input_host; port := input_port)
+db\apr_util\memcache_find_server(input_mc input_host input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5462,10 +5464,10 @@ Source: [apr_memcache.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | The memcache client object to use |
-| `hash` | `const apr_uint32_t` | Hashed value of a Key |
+| `mc` | `@c.apr_memcache_t` | The memcache client object to use |
+| `hash` | `c.lmx_platform_extra_apr_util_readonly_apr_uint32_t_c6a7dbd178` | Hashed value of a Key |
 
 ```c
 APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash ( apr_memcache_t * mc , const apr_uint32_t hash )
@@ -5477,10 +5479,10 @@ Picks a server based on a hash
 
 see: apr_memcache_hash
 
-**Call shape:**
+**Call shape [`apr_memcache_find_server_hash`](../db.lm2#L194):**
 
 ```lm2
-db\apr_util\memcache_find_server_hash(mc := input_mc; hash := input_hash)
+db\apr_util\memcache_find_server_hash(input_mc input_hash)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5493,11 +5495,11 @@ Source: [apr_memcache.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `baton` | `void *` | Parameter of the source C declaration. |
-| `mc` | `apr_memcache_t *` | Parameter of the source C declaration. |
-| `hash` | `const apr_uint32_t` | Parameter of the source C declaration. |
+| `baton` | `@` | — |
+| `mc` | `@c.apr_memcache_t` | — |
+| `hash` | `c.lmx_platform_extra_apr_util_readonly_apr_uint32_t_c6a7dbd178` | — |
 
 ```c
 APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash_default ( void * baton , apr_memcache_t * mc , const apr_uint32_t hash )
@@ -5507,10 +5509,10 @@ server selection compatible with the standard Perl Client.
 
 **Native result:** `apr_memcache_server_t *`.
 
-**Call shape:**
+**Call shape [`apr_memcache_find_server_hash_default`](../db.lm2#L46):**
 
 ```lm2
-db\apr_util\memcache_find_server_hash_default(baton := input_baton; mc := input_mc; hash := input_hash)
+db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5523,14 +5525,14 @@ Source: [apr_memcache.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | client to use |
-| `p` | `apr_pool_t *` | Pool to use |
-| `key` | `const char *` | null terminated string containing the key |
-| `baton` | `char * *` | location of the allocated value |
-| `len` | `apr_size_t *` | length of data at baton |
-| `flags` | `apr_uint16_t *` | any flags set by the client for this key |
+| `mc` | `@c.apr_memcache_t` | client to use |
+| `p` | `@c.apr_pool_t` | Pool to use |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `baton` | `@@char` | location of the allocated value |
+| `len` | `@c.apr_size_t` | length of data at baton |
+| `flags` | `@c.apr_uint16_t` | any flags set by the client for this key |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_getp ( apr_memcache_t * mc , apr_pool_t * p , const char * key , char * * baton , apr_size_t * len , apr_uint16_t * flags )
@@ -5540,10 +5542,10 @@ Gets a value from the server, allocating the value out of p
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_memcache_getp`](../db.lm2#L373):**
 
 ```lm2
-db\apr_util\memcache_getp(mc := input_mc; p := input_p; key := input_key; baton := input_baton; len := input_len; flags := input_flags)
+db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5556,11 +5558,11 @@ Source: [apr_memcache.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | The memcache client object to use |
-| `data` | `const char *` | Data to be hashed |
-| `data_len` | `const apr_size_t` | Length of the data to use |
+| `mc` | `@c.apr_memcache_t` | The memcache client object to use |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Data to be hashed |
+| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | Length of the data to use |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_memcache_hash ( apr_memcache_t * mc , const char * data , const apr_size_t data_len )
@@ -5570,10 +5572,10 @@ Creates a crc32 hash used to split keys between servers The crc32 hash is not co
 
 **Result:** crc32 hash of data
 
-**Call shape:**
+**Call shape [`apr_memcache_hash`](../db.lm2#L211):**
 
 ```lm2
-db\apr_util\memcache_hash(mc := input_mc; data := input_data; data_len := input_data_len)
+db\apr_util\memcache_hash(input_mc input_data input_data_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5586,11 +5588,11 @@ Source: [apr_memcache.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `baton` | `void *` | Parameter of the source C declaration. |
-| `data` | `const char *` | Parameter of the source C declaration. |
-| `data_len` | `const apr_size_t` | Parameter of the source C declaration. |
+| `baton` | `@` | — |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
+| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | — |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_crc32 ( void * baton , const char * data , const apr_size_t data_len )
@@ -5600,10 +5602,10 @@ Pure CRC32 Hash. Used by some clients.
 
 **Native result:** `apr_uint32_t`.
 
-**Call shape:**
+**Call shape [`apr_memcache_hash_crc32`](../db.lm2#L23):**
 
 ```lm2
-db\apr_util\memcache_hash_crc32(baton := input_baton; data := input_data; data_len := input_data_len)
+db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5616,11 +5618,11 @@ Source: [apr_memcache.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `baton` | `void *` | Parameter of the source C declaration. |
-| `data` | `const char *` | Parameter of the source C declaration. |
-| `data_len` | `const apr_size_t` | Parameter of the source C declaration. |
+| `baton` | `@` | — |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
+| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | — |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_default ( void * baton , const char * data , const apr_size_t data_len )
@@ -5630,10 +5632,10 @@ hash compatible with the standard Perl Client.
 
 **Native result:** `apr_uint32_t`.
 
-**Call shape:**
+**Call shape [`apr_memcache_hash_default`](../db.lm2#L31):**
 
 ```lm2
-db\apr_util\memcache_hash_default(baton := input_baton; data := input_data; data_len := input_data_len)
+db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5646,12 +5648,12 @@ Source: [apr_memcache.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | client to use |
-| `key` | `const char *` | null terminated string containing the key |
-| `n` | `apr_int32_t` | number to increment by |
-| `nv` | `apr_uint32_t *` | new value after incrementing |
+| `mc` | `@c.apr_memcache_t` | client to use |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `n` | `c.apr_int32_t` | number to increment by |
+| `nv` | `@c.apr_uint32_t` | new value after incrementing |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_incr ( apr_memcache_t * mc , const char * key , apr_int32_t n , apr_uint32_t * nv )
@@ -5661,10 +5663,10 @@ Increments a value
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_memcache_incr`](../db.lm2#L244):**
 
 ```lm2
-db\apr_util\memcache_incr(mc := input_mc; key := input_key; n := input_n; nv := input_nv)
+db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5677,12 +5679,12 @@ Source: [apr_memcache.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | client to use |
-| `temp_pool` | `apr_pool_t *` | Pool used for temporary allocations. May be cleared inside this call. |
-| `data_pool` | `apr_pool_t *` | Pool used to allocate data for the returned values. |
-| `values` | `apr_hash_t *` | hash of apr_memcache_value_t keyed by strings, contains the result of the multiget call. |
+| `mc` | `@c.apr_memcache_t` | client to use |
+| `temp_pool` | `@c.apr_pool_t` | Pool used for temporary allocations. May be cleared inside this call. |
+| `data_pool` | `@c.apr_pool_t` | Pool used to allocate data for the returned values. |
+| `values` | `@c.apr_hash_t` | hash of apr_memcache_value_t keyed by strings, contains the result of the multiget call. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_multgetp ( apr_memcache_t * mc , apr_pool_t * temp_pool , apr_pool_t * data_pool , apr_hash_t * values )
@@ -5692,10 +5694,10 @@ Gets multiple values from the server, allocating the values out of p
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_memcache_multgetp`](../db.lm2#L391):**
 
 ```lm2
-db\apr_util\memcache_multgetp(mc := input_mc; temp_pool := input_temp_pool; data_pool := input_data_pool; values := input_values)
+db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_values)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5708,14 +5710,14 @@ Source: [apr_memcache.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | client to use |
-| `key` | `const char *` | null terminated string containing the key |
-| `baton` | `char *` | data to store on the server |
-| `data_size` | `const apr_size_t` | length of data at baton |
-| `timeout` | `apr_uint32_t` | time for the data to live on the server |
-| `flags` | `apr_uint16_t` | any flags set by the client for this key |
+| `mc` | `@c.apr_memcache_t` | client to use |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `baton` | `@char` | data to store on the server |
+| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | length of data at baton |
+| `timeout` | `c.apr_uint32_t` | time for the data to live on the server |
+| `flags` | `c.apr_uint16_t` | any flags set by the client for this key |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_replace ( apr_memcache_t * mc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
@@ -5726,10 +5728,10 @@ Replaces value by key on the server
 **Result:** APR_SUCCESS if the key was added, APR_EEXIST if the key
 did not exist on the server.
 
-**Call shape:**
+**Call shape [`apr_memcache_replace`](../db.lm2#L278):**
 
 ```lm2
-db\apr_util\memcache_replace(mc := input_mc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size input_timeout input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5742,16 +5744,16 @@ Source: [apr_memcache.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | Pool to use |
-| `host` | `const char *` | hostname of the server |
-| `port` | `apr_port_t` | port of the server |
-| `min` | `apr_uint32_t` | minimum number of client sockets to open |
-| `smax` | `apr_uint32_t` | soft maximum number of client connections to open |
-| `max` | `apr_uint32_t` | hard maximum number of client connections |
-| `ttl` | `apr_uint32_t` | time to live in microseconds of a client connection |
-| `ns` | `apr_memcache_server_t * *` | location of the new server object |
+| `p` | `@c.apr_pool_t` | Pool to use |
+| `host` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | hostname of the server |
+| `port` | `c.apr_port_t` | port of the server |
+| `min` | `c.apr_uint32_t` | minimum number of client sockets to open |
+| `smax` | `c.apr_uint32_t` | soft maximum number of client connections to open |
+| `max` | `c.apr_uint32_t` | hard maximum number of client connections |
+| `ttl` | `c.apr_uint32_t` | time to live in microseconds of a client connection |
+| `ns` | `@@c.apr_memcache_server_t` | location of the new server object |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_server_create ( apr_pool_t * p , const char * host , apr_port_t port , apr_uint32_t min , apr_uint32_t smax , apr_uint32_t max , apr_uint32_t ttl , apr_memcache_server_t * * ns )
@@ -5763,10 +5765,10 @@ Creates a new Server Object min, smax, and max are only used when APR_HAS_THREAD
 
 see: apr_reslist_create
 
-**Call shape:**
+**Call shape [`apr_memcache_server_create`](../db.lm2#L470):**
 
 ```lm2
-db\apr_util\memcache_server_create(p := input_p; host := input_host; port := input_port; min := input_min; smax := input_smax; max := input_max; ttl := input_ttl; ns := input_ns)
+db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5779,14 +5781,14 @@ Source: [apr_memcache.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mc` | `apr_memcache_t *` | client to use |
-| `key` | `const char *` | null terminated string containing the key |
-| `baton` | `char *` | data to store on the server |
-| `data_size` | `const apr_size_t` | length of data at baton |
-| `timeout` | `apr_uint32_t` | time in seconds for the data to live on the server |
-| `flags` | `apr_uint16_t` | any flags set by the client for this key |
+| `mc` | `@c.apr_memcache_t` | client to use |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `baton` | `@char` | data to store on the server |
+| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | length of data at baton |
+| `timeout` | `c.apr_uint32_t` | time in seconds for the data to live on the server |
+| `flags` | `c.apr_uint16_t` | any flags set by the client for this key |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_set ( apr_memcache_t * mc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
@@ -5796,10 +5798,10 @@ Sets a value by key on the server
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_memcache_set`](../db.lm2#L289):**
 
 ```lm2
-db\apr_util\memcache_set(mc := input_mc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_timeout input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5812,11 +5814,11 @@ Source: [apr_memcache.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ms` | `apr_memcache_server_t *` | server to query |
-| `p` | `apr_pool_t *` | Pool to allocate answer from |
-| `stats` | `apr_memcache_stats_t * *` | location of the new statistics structure |
+| `ms` | `@c.apr_memcache_server_t` | server to query |
+| `p` | `@c.apr_pool_t` | Pool to allocate answer from |
+| `stats` | `@@c.apr_memcache_stats_t` | location of the new statistics structure |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_stats ( apr_memcache_server_t * ms , apr_pool_t * p , apr_memcache_stats_t * * stats )
@@ -5826,10 +5828,10 @@ Query a server for statistics
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_memcache_stats`](../db.lm2#L165):**
 
 ```lm2
-db\apr_util\memcache_stats(ms := input_ms; p := input_p; stats := input_stats)
+db\apr_util\memcache_stats(input_ms input_p input_stats)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5842,11 +5844,11 @@ Source: [apr_memcache.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ms` | `apr_memcache_server_t *` | server to query |
-| `p` | `apr_pool_t *` | Pool to allocate answer from |
-| `baton` | `char * *` | location to store server version string |
+| `ms` | `@c.apr_memcache_server_t` | server to query |
+| `p` | `@c.apr_pool_t` | Pool to allocate answer from |
+| `baton` | `@@char` | location to store server version string |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_version ( apr_memcache_server_t * ms , apr_pool_t * p , char * * baton )
@@ -5856,10 +5858,10 @@ Query a server's version
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_memcache_version`](../db.lm2#L180):**
 
 ```lm2
-db\apr_util\memcache_version(ms := input_ms; p := input_p; baton := input_baton)
+db\apr_util\memcache_version(input_ms input_p input_baton)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5872,12 +5874,12 @@ Source: [apr_memcache.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `szName` | `const char *` | The name of the hook |
-| `pfn` | `void ( * ) ( void )` | A pointer to a function that will be called |
-| `aszPre` | `const char * const *` | a NULL-terminated array of strings that name modules whose hooks should precede this one |
-| `aszSucc` | `const char * const *` | a NULL-terminated array of strings that name modules whose hooks should succeed this one |
+| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The name of the hook |
+| `pfn` | `c.lmx_platform_extra_apr_util_void_void_ffa07319f7` | A pointer to a function that will be called |
+| `aszPre` | `c.lmx_platform_extra_apr_util_readonly_char_const_4304094de2` | a NULL-terminated array of strings that name modules whose hooks should precede this one |
+| `aszSucc` | `c.lmx_platform_extra_apr_util_readonly_char_const_4304094de2` | a NULL-terminated array of strings that name modules whose hooks should succeed this one |
 | `nOrder` | `int` | an integer determining order before honouring aszPre and aszSucc (for example HOOK_MIDDLE) |
 
 ```c
@@ -5890,10 +5892,10 @@ Function to implement the APR_OPTIONAL_HOOK Macro
 
 see: APR_OPTIONAL_HOOK
 
-**Call shape:**
+**Call shape [`apr_optional_hook_add`](../os.lm2#L1438):**
 
 ```lm2
-os\apr_util\optional_hook_add(szName := input_szName; pfn := input_pfn; aszPre := input_aszPre; aszSucc := input_aszSucc; nOrder := input_nOrder)
+os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5906,9 +5908,9 @@ Source: [apr_optional_hooks.h:35](https://github.com/michael0xf/LMX/blob/43981fc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `szName` | `const char *` | - the name of the function |
+| `szName` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | - the name of the function |
 
 ```c
 APU_DECLARE ( apr_array_header_t * ) apr_optional_hook_get ( const char * szName )
@@ -5916,10 +5918,10 @@ APU_DECLARE ( apr_array_header_t * ) apr_optional_hook_get ( const char * szName
 
 **Result:** the hook structure for a given hook
 
-**Call shape:**
+**Call shape [`apr_optional_hook_get`](../os.lm2#L1386):**
 
 ```lm2
-os\apr_util\optional_hook_get(szName := input_szName)
+os\apr_util\optional_hook_get(input_szName)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5932,10 +5934,10 @@ Source: [apr_optional_hooks.h:69](https://github.com/michael0xf/LMX/blob/43981fc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `passwd` | `const char *` | The password to validate |
-| `hash` | `const char *` | The password to validate against |
+| `passwd` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The password to validate |
+| `hash` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The password to validate against |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_password_validate ( const char * passwd , const char * hash )
@@ -5945,10 +5947,10 @@ Validate hashes created by APR-supported algorithms: md5, bcrypt, and sha1. hash
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_password_validate`](../hash.lm2#L21):**
 
 ```lm2
-hash\apr_util\password_validate(passwd := input_passwd; hash := input_hash)
+hash\apr_util\password_validate(input_passwd input_hash)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5961,11 +5963,11 @@ Source: [apr_md5.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `queue` | `apr_queue_t * *` | The new queue |
-| `queue_capacity` | `unsigned int` | maximum size of the queue |
-| `a` | `apr_pool_t *` | pool to allocate queue from |
+| `queue` | `@@c.apr_queue_t` | The new queue |
+| `queue_capacity` | `unsigned` | maximum size of the queue |
+| `a` | `@c.apr_pool_t` | pool to allocate queue from |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_create ( apr_queue_t * * queue , unsigned int queue_capacity , apr_pool_t * a )
@@ -5975,10 +5977,10 @@ create a FIFO queue
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_queue_create`](../seq.lm2#L1560):**
 
 ```lm2
-seq\apr_util\queue_create(queue := input_queue; queue_capacity := input_queue_capacity; a := input_a)
+seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5991,9 +5993,9 @@ Source: [apr_queue.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `queue` | `apr_queue_t *` | the queue |
+| `queue` | `@c.apr_queue_t` | the queue |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_interrupt_all ( apr_queue_t * queue )
@@ -6003,10 +6005,10 @@ interrupt all the threads blocking on this queue.
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_queue_interrupt_all`](../seq.lm2#L1742):**
 
 ```lm2
-seq\apr_util\queue_interrupt_all(queue := input_queue)
+seq\apr_util\queue_interrupt_all(input_queue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6019,10 +6021,10 @@ Source: [apr_queue.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `queue` | `apr_queue_t *` | the queue |
-| `data` | `void * *` | the data |
+| `queue` | `@c.apr_queue_t` | the queue |
+| `data` | `@@` | the data |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_pop ( apr_queue_t * queue , void * * data )
@@ -6034,10 +6036,10 @@ pop/get an object from the queue, blocking if the queue is already empty
 APR_EOF if the queue has been terminated
 APR_SUCCESS on a successful pop
 
-**Call shape:**
+**Call shape [`apr_queue_pop`](../seq.lm2#L1460):**
 
 ```lm2
-seq\apr_util\queue_pop(queue := input_queue; data := input_data)
+seq\apr_util\queue_pop(input_queue input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6050,10 +6052,10 @@ Source: [apr_queue.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `queue` | `apr_queue_t *` | the queue |
-| `data` | `void *` | the data |
+| `queue` | `@c.apr_queue_t` | the queue |
+| `data` | `@` | the data |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_push ( apr_queue_t * queue , void * data )
@@ -6065,10 +6067,10 @@ push/add an object to the queue, blocking if the queue is already full
 APR_EOF the queue has been terminated
 APR_SUCCESS on a successful push
 
-**Call shape:**
+**Call shape [`apr_queue_push`](../seq.lm2#L1436):**
 
 ```lm2
-seq\apr_util\queue_push(queue := input_queue; data := input_data)
+seq\apr_util\queue_push(input_queue input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6081,9 +6083,9 @@ Source: [apr_queue.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `queue` | `apr_queue_t *` | the queue |
+| `queue` | `@c.apr_queue_t` | the queue |
 
 ```c
 APU_DECLARE ( unsigned int ) apr_queue_size ( apr_queue_t * queue )
@@ -6096,10 +6098,10 @@ returns the size of the queue.
 warning: this is not threadsafe, and is intended for reporting/monitoring
 of the queue.
 
-**Call shape:**
+**Call shape [`apr_queue_size`](../seq.lm2#L1759):**
 
 ```lm2
-seq\apr_util\queue_size(queue := input_queue)
+seq\apr_util\queue_size(input_queue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6112,9 +6114,9 @@ Source: [apr_queue.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `queue` | `apr_queue_t *` | the queue |
+| `queue` | `@c.apr_queue_t` | the queue |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_term ( apr_queue_t * queue )
@@ -6124,10 +6126,10 @@ terminate the queue, sending an interrupt to all the blocking threads
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_queue_term`](../seq.lm2#L1748):**
 
 ```lm2
-seq\apr_util\queue_term(queue := input_queue)
+seq\apr_util\queue_term(input_queue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6140,10 +6142,10 @@ Source: [apr_queue.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `queue` | `apr_queue_t *` | the queue |
-| `data` | `void * *` | the data |
+| `queue` | `@c.apr_queue_t` | the queue |
+| `data` | `@@` | the data |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_trypop ( apr_queue_t * queue , void * * data )
@@ -6156,10 +6158,10 @@ APR_EAGAIN the queue is empty
 APR_EOF the queue has been terminated
 APR_SUCCESS on a successful pop
 
-**Call shape:**
+**Call shape [`apr_queue_trypop`](../seq.lm2#L1469):**
 
 ```lm2
-seq\apr_util\queue_trypop(queue := input_queue; data := input_data)
+seq\apr_util\queue_trypop(input_queue input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6172,10 +6174,10 @@ Source: [apr_queue.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `queue` | `apr_queue_t *` | the queue |
-| `data` | `void *` | the data |
+| `queue` | `@c.apr_queue_t` | the queue |
+| `data` | `@` | the data |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_trypush ( apr_queue_t * queue , void * data )
@@ -6188,10 +6190,10 @@ APR_EAGAIN the queue is full
 APR_EOF the queue has been terminated
 APR_SUCCESS on a successful push
 
-**Call shape:**
+**Call shape [`apr_queue_trypush`](../seq.lm2#L1445):**
 
 ```lm2
-seq\apr_util\queue_trypush(queue := input_queue; data := input_data)
+seq\apr_util\queue_trypush(input_queue input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6204,10 +6206,10 @@ Source: [apr_queue.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `apr_redis_t *` | The redis client object to use |
-| `server` | `apr_redis_server_t *` | Server to add |
+| `rc` | `@c.apr_redis_t` | The redis client object to use |
+| `server` | `@c.apr_redis_server_t` | Server to add |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_add_server ( apr_redis_t * rc , apr_redis_server_t * server )
@@ -6220,10 +6222,10 @@ Adds a server to a client object Adding servers is not thread safe, and should b
 warning: Changing servers after startup may cause keys to go to
 different servers.
 
-**Call shape:**
+**Call shape [`apr_redis_add_server`](../db.lm2#L13951):**
 
 ```lm2
-db\redis\apr_util\redis_add_server(rc := input_rc; server := input_server)
+db\redis\apr_util\redis_add_server(input_rc input_server)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6236,12 +6238,12 @@ Source: [apr_redis.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | Pool to use |
-| `max_servers` | `apr_uint16_t` | maximum number of servers |
-| `flags` | `apr_uint32_t` | Not currently used |
-| `rc` | `apr_redis_t * *` | location of the new redis client object |
+| `p` | `@c.apr_pool_t` | Pool to use |
+| `max_servers` | `c.apr_uint16_t` | maximum number of servers |
+| `flags` | `c.apr_uint32_t` | Not currently used |
+| `rc` | `@@c.apr_redis_t` | location of the new redis client object |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_create ( apr_pool_t * p , apr_uint16_t max_servers , apr_uint32_t flags , apr_redis_t * * rc )
@@ -6251,10 +6253,10 @@ Creates a new redisd client object
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_create`](../db.lm2#L13688):**
 
 ```lm2
-db\redis\apr_util\redis_create(p := input_p; max_servers := input_max_servers; flags := input_flags; rc := input_rc)
+db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6267,12 +6269,12 @@ Source: [apr_redis.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `apr_redis_t *` | client to use |
-| `key` | `const char *` | null terminated string containing the key |
-| `inc` | `apr_int32_t` | number to decrement by |
-| `new_value` | `apr_uint32_t *` | new value after decrementing |
+| `rc` | `@c.apr_redis_t` | client to use |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `inc` | `c.apr_int32_t` | number to decrement by |
+| `new_value` | `@c.apr_uint32_t` | new value after decrementing |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_decr ( apr_redis_t * rc , const char * key , apr_int32_t inc , apr_uint32_t * new_value )
@@ -6282,10 +6284,10 @@ Decrements a value
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_decr`](../db.lm2#L13819):**
 
 ```lm2
-db\redis\apr_util\redis_decr(rc := input_rc; key := input_key; inc := input_inc; new_value := input_new_value)
+db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6298,11 +6300,11 @@ Source: [apr_redis.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `apr_redis_t *` | client to use |
-| `key` | `const char *` | null terminated string containing the key |
-| `timeout` | `apr_uint32_t` | time for the delete to stop other clients from adding |
+| `rc` | `@c.apr_redis_t` | client to use |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `timeout` | `c.apr_uint32_t` | time for the delete to stop other clients from adding |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_delete ( apr_redis_t * rc , const char * key , apr_uint32_t timeout )
@@ -6312,10 +6314,10 @@ Deletes a key from a server
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_delete`](../db.lm2#L13860):**
 
 ```lm2
-db\redis\apr_util\redis_delete(rc := input_rc; key := input_key; timeout := input_timeout)
+db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6328,10 +6330,10 @@ Source: [apr_redis.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `apr_redis_t *` | The redis client object to use |
-| `rs` | `apr_redis_server_t *` | Server to Disable |
+| `rc` | `@c.apr_redis_t` | The redis client object to use |
+| `rs` | `@c.apr_redis_server_t` | Server to Disable |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_disable_server ( apr_redis_t * rc , apr_redis_server_t * rs )
@@ -6341,10 +6343,10 @@ Disable a Server
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_disable_server`](../db.lm2#L13932):**
 
 ```lm2
-db\redis\apr_util\redis_disable_server(rc := input_rc; rs := input_rs)
+db\redis\apr_util\redis_disable_server(input_rc input_rs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6357,10 +6359,10 @@ Source: [apr_redis.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `apr_redis_t *` | The redis client object to use |
-| `rs` | `apr_redis_server_t *` | Server to Activate |
+| `rc` | `@c.apr_redis_t` | The redis client object to use |
+| `rs` | `@c.apr_redis_server_t` | Server to Activate |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_enable_server ( apr_redis_t * rc , apr_redis_server_t * rs )
@@ -6370,10 +6372,10 @@ Enables a Server for use again
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_enable_server`](../db.lm2#L13939):**
 
 ```lm2
-db\redis\apr_util\redis_enable_server(rc := input_rc; rs := input_rs)
+db\redis\apr_util\redis_enable_server(input_rc input_rs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6386,11 +6388,11 @@ Source: [apr_redis.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `apr_redis_t *` | The redis client object to use |
-| `host` | `const char *` | Hostname of the server |
-| `port` | `apr_port_t` | Port of the server |
+| `rc` | `@c.apr_redis_t` | The redis client object to use |
+| `host` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Hostname of the server |
+| `port` | `c.apr_port_t` | Port of the server |
 
 ```c
 APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server ( apr_redis_t * rc , const char * host , apr_port_t port )
@@ -6400,10 +6402,10 @@ Finds a Server object based on a hostname/port pair
 
 **Result:** Server with matching Hostname and Port, or NULL if none was found.
 
-**Call shape:**
+**Call shape [`apr_redis_find_server`](../db.lm2#L13783):**
 
 ```lm2
-db\redis\apr_util\redis_find_server(rc := input_rc; host := input_host; port := input_port)
+db\redis\apr_util\redis_find_server(input_rc input_host input_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6416,10 +6418,10 @@ Source: [apr_redis.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `apr_redis_t *` | The redis client object to use |
-| `hash` | `const apr_uint32_t` | Hashed value of a Key |
+| `rc` | `@c.apr_redis_t` | The redis client object to use |
+| `hash` | `c.lmx_platform_extra_apr_util_readonly_apr_uint32_t_c6a7dbd178` | Hashed value of a Key |
 
 ```c
 APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash ( apr_redis_t * rc , const apr_uint32_t hash )
@@ -6431,10 +6433,10 @@ Picks a server based on a hash
 
 see: apr_redis_hash
 
-**Call shape:**
+**Call shape [`apr_redis_find_server_hash`](../db.lm2#L13767):**
 
 ```lm2
-db\redis\apr_util\redis_find_server_hash(rc := input_rc; hash := input_hash)
+db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6447,11 +6449,11 @@ Source: [apr_redis.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `baton` | `void *` | Parameter of the source C declaration. |
-| `rc` | `apr_redis_t *` | Parameter of the source C declaration. |
-| `hash` | `const apr_uint32_t` | Parameter of the source C declaration. |
+| `baton` | `@` | — |
+| `rc` | `@c.apr_redis_t` | — |
+| `hash` | `c.lmx_platform_extra_apr_util_readonly_apr_uint32_t_c6a7dbd178` | — |
 
 ```c
 APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash_default ( void * baton , apr_redis_t * rc , const apr_uint32_t hash )
@@ -6461,10 +6463,10 @@ server selection compatible with the standard Perl Client.
 
 **Native result:** `apr_redis_server_t *`.
 
-**Call shape:**
+**Call shape [`apr_redis_find_server_hash_default`](../db.lm2#L13671):**
 
 ```lm2
-db\redis\apr_util\redis_find_server_hash_default(baton := input_baton; rc := input_rc; hash := input_hash)
+db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6477,14 +6479,14 @@ Source: [apr_redis.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `apr_redis_t *` | client to use |
-| `p` | `apr_pool_t *` | Pool to use |
-| `key` | `const char *` | null terminated string containing the key |
-| `baton` | `char * *` | location of the allocated value |
-| `len` | `apr_size_t *` | length of data at baton |
-| `flags` | `apr_uint16_t *` | any flags set by the client for this key |
+| `rc` | `@c.apr_redis_t` | client to use |
+| `p` | `@c.apr_pool_t` | Pool to use |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `baton` | `@@char` | location of the allocated value |
+| `len` | `@c.apr_size_t` | length of data at baton |
+| `flags` | `@c.apr_uint16_t` | any flags set by the client for this key |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_getp ( apr_redis_t * rc , apr_pool_t * p , const char * key , char * * baton , apr_size_t * len , apr_uint16_t * flags )
@@ -6494,10 +6496,10 @@ Gets a value from the server, allocating the value out of p
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_getp`](../db.lm2#L13902):**
 
 ```lm2
-db\redis\apr_util\redis_getp(rc := input_rc; p := input_p; key := input_key; baton := input_baton; len := input_len; flags := input_flags)
+db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6510,11 +6512,11 @@ Source: [apr_redis.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `apr_redis_t *` | The redis client object to use |
-| `data` | `const char *` | Data to be hashed |
-| `data_len` | `const apr_size_t` | Length of the data to use |
+| `rc` | `@c.apr_redis_t` | The redis client object to use |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | Data to be hashed |
+| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | Length of the data to use |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_redis_hash ( apr_redis_t * rc , const char * data , const apr_size_t data_len )
@@ -6524,10 +6526,10 @@ Creates a crc32 hash used to split keys between servers The crc32 hash is not co
 
 **Result:** crc32 hash of data
 
-**Call shape:**
+**Call shape [`apr_redis_hash`](../db.lm2#L13845):**
 
 ```lm2
-db\redis\apr_util\redis_hash(rc := input_rc; data := input_data; data_len := input_data_len)
+db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6540,11 +6542,11 @@ Source: [apr_redis.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `baton` | `void *` | Parameter of the source C declaration. |
-| `data` | `const char *` | Parameter of the source C declaration. |
-| `data_len` | `const apr_size_t` | Parameter of the source C declaration. |
+| `baton` | `@` | — |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
+| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | — |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_redis_hash_crc32 ( void * baton , const char * data , const apr_size_t data_len )
@@ -6554,10 +6556,10 @@ Pure CRC32 Hash. Used by some clients.
 
 **Native result:** `apr_uint32_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_hash_crc32`](../db.lm2#L13648):**
 
 ```lm2
-db\redis\apr_util\redis_hash_crc32(baton := input_baton; data := input_data; data_len := input_data_len)
+db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6570,11 +6572,11 @@ Source: [apr_redis.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `baton` | `void *` | Parameter of the source C declaration. |
-| `data` | `const char *` | Parameter of the source C declaration. |
-| `data_len` | `const apr_size_t` | Parameter of the source C declaration. |
+| `baton` | `@` | — |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | — |
+| `data_len` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | — |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_redis_hash_default ( void * baton , const char * data , const apr_size_t data_len )
@@ -6584,10 +6586,10 @@ hash compatible with the standard Perl Client.
 
 **Native result:** `apr_uint32_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_hash_default`](../db.lm2#L13656):**
 
 ```lm2
-db\redis\apr_util\redis_hash_default(baton := input_baton; data := input_data; data_len := input_data_len)
+db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6600,12 +6602,12 @@ Source: [apr_redis.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `apr_redis_t *` | client to use |
-| `key` | `const char *` | null terminated string containing the key |
-| `inc` | `apr_int32_t` | number to increment by |
-| `new_value` | `apr_uint32_t *` | new value after incrementing |
+| `rc` | `@c.apr_redis_t` | client to use |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `inc` | `c.apr_int32_t` | number to increment by |
+| `new_value` | `@c.apr_uint32_t` | new value after incrementing |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_incr ( apr_redis_t * rc , const char * key , apr_int32_t inc , apr_uint32_t * new_value )
@@ -6615,10 +6617,10 @@ Increments a value
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_incr`](../db.lm2#L13828):**
 
 ```lm2
-db\redis\apr_util\redis_incr(rc := input_rc; key := input_key; inc := input_inc; new_value := input_new_value)
+db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6631,11 +6633,11 @@ Source: [apr_redis.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `apr_redis_server_t *` | server to query |
-| `p` | `apr_pool_t *` | Pool to allocate answer from |
-| `baton` | `char * *` | location to store server INFO response string |
+| `rs` | `@c.apr_redis_server_t` | server to query |
+| `p` | `@c.apr_pool_t` | Pool to allocate answer from |
+| `baton` | `@@char` | location to store server INFO response string |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_info ( apr_redis_server_t * rs , apr_pool_t * p , char * * baton )
@@ -6645,10 +6647,10 @@ Query a server's INFO
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_info`](../db.lm2#L13745):**
 
 ```lm2
-db\redis\apr_util\redis_info(rs := input_rs; p := input_p; baton := input_baton)
+db\redis\apr_util\redis_info(input_rs input_p input_baton)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6661,12 +6663,12 @@ Source: [apr_redis.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `apr_redis_t *` | client to use |
-| `temp_pool` | `apr_pool_t *` | Pool used for temporary allocations. May be cleared inside this call. |
-| `data_pool` | `apr_pool_t *` | Pool used to allocate data for the returned values. |
-| `values` | `apr_hash_t *` | hash of apr_redis_value_t keyed by strings, contains the result of the multiget call. |
+| `rc` | `@c.apr_redis_t` | client to use |
+| `temp_pool` | `@c.apr_pool_t` | Pool used for temporary allocations. May be cleared inside this call. |
+| `data_pool` | `@c.apr_pool_t` | Pool used to allocate data for the returned values. |
+| `values` | `@c.apr_hash_t` | hash of apr_redis_value_t keyed by strings, contains the result of the multiget call. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_multgetp ( apr_redis_t * rc , apr_pool_t * temp_pool , apr_pool_t * data_pool , apr_hash_t * values )
@@ -6676,10 +6678,10 @@ Gets multiple values from the server, allocating the values out of p
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_multgetp`](../db.lm2#L13919):**
 
 ```lm2
-db\redis\apr_util\redis_multgetp(rc := input_rc; temp_pool := input_temp_pool; data_pool := input_data_pool; values := input_values)
+db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6692,9 +6694,9 @@ Source: [apr_redis.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `apr_redis_server_t *` | Server to ping |
+| `rs` | `@c.apr_redis_server_t` | Server to ping |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_ping ( apr_redis_server_t * rs )
@@ -6704,10 +6706,10 @@ Pings the server
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_ping`](../db.lm2#L13962):**
 
 ```lm2
-db\redis\apr_util\redis_ping(rs := input_rs)
+db\redis\apr_util\redis_ping(input_rs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6720,17 +6722,17 @@ Source: [apr_redis.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | Pool to use |
-| `host` | `const char *` | hostname of the server |
-| `port` | `apr_port_t` | port of the server |
-| `min` | `apr_uint32_t` | minimum number of client sockets to open |
-| `smax` | `apr_uint32_t` | soft maximum number of client connections to open |
-| `max` | `apr_uint32_t` | hard maximum number of client connections |
-| `ttl` | `apr_uint32_t` | time to live in microseconds of a client connection |
-| `rwto` | `apr_uint32_t` | r/w timeout value in seconds of a client connection |
-| `ns` | `apr_redis_server_t * *` | location of the new server object |
+| `p` | `@c.apr_pool_t` | Pool to use |
+| `host` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | hostname of the server |
+| `port` | `c.apr_port_t` | port of the server |
+| `min` | `c.apr_uint32_t` | minimum number of client sockets to open |
+| `smax` | `c.apr_uint32_t` | soft maximum number of client connections to open |
+| `max` | `c.apr_uint32_t` | hard maximum number of client connections |
+| `ttl` | `c.apr_uint32_t` | time to live in microseconds of a client connection |
+| `rwto` | `c.apr_uint32_t` | r/w timeout value in seconds of a client connection |
+| `ns` | `@@c.apr_redis_server_t` | location of the new server object |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_server_create ( apr_pool_t * p , const char * host , apr_port_t port , apr_uint32_t min , apr_uint32_t smax , apr_uint32_t max , apr_uint32_t ttl , apr_uint32_t rwto , apr_redis_server_t * * ns )
@@ -6742,10 +6744,10 @@ Creates a new Server Object min, smax, and max are only used when APR_HAS_THREAD
 
 see: apr_reslist_create
 
-**Call shape:**
+**Call shape [`apr_redis_server_create`](../db.lm2#L13715):**
 
 ```lm2
-db\redis\apr_util\redis_server_create(p := input_p; host := input_host; port := input_port; min := input_min; smax := input_smax; max := input_max; ttl := input_ttl; rwto := input_rwto; ns := input_ns)
+db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6758,13 +6760,13 @@ Source: [apr_redis.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `apr_redis_t *` | client to use |
-| `key` | `const char *` | null terminated string containing the key |
-| `baton` | `char *` | data to store on the server |
-| `data_size` | `const apr_size_t` | length of data at baton |
-| `flags` | `apr_uint16_t` | any flags set by the client for this key |
+| `rc` | `@c.apr_redis_t` | client to use |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `baton` | `@char` | data to store on the server |
+| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | length of data at baton |
+| `flags` | `c.apr_uint16_t` | any flags set by the client for this key |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_set ( apr_redis_t * rc , const char * key , char * baton , const apr_size_t data_size , apr_uint16_t flags )
@@ -6774,10 +6776,10 @@ Sets a value by key on the server
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_set`](../db.lm2#L13802):**
 
 ```lm2
-db\redis\apr_util\redis_set(rc := input_rc; key := input_key; baton := input_baton; data_size := input_data_size; flags := input_flags)
+db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6790,14 +6792,14 @@ Source: [apr_redis.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rc` | `apr_redis_t *` | client to use |
-| `key` | `const char *` | null terminated string containing the key |
-| `baton` | `char *` | data to store on the server |
-| `data_size` | `const apr_size_t` | length of data at baton |
-| `timeout` | `apr_uint32_t` | time in seconds for the data to live on the server |
-| `flags` | `apr_uint16_t` | any flags set by the client for this key |
+| `rc` | `@c.apr_redis_t` | client to use |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | null terminated string containing the key |
+| `baton` | `@char` | data to store on the server |
+| `data_size` | `c.lmx_platform_extra_apr_util_readonly_apr_size_t_9a1a14849c` | length of data at baton |
+| `timeout` | `c.apr_uint32_t` | time in seconds for the data to live on the server |
+| `flags` | `c.apr_uint16_t` | any flags set by the client for this key |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_setex ( apr_redis_t * rc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
@@ -6807,10 +6809,10 @@ Sets a value by key on the server
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_setex`](../db.lm2#L13881):**
 
 ```lm2
-db\redis\apr_util\redis_setex(rc := input_rc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6823,11 +6825,11 @@ Source: [apr_redis.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `apr_redis_server_t *` | server to query |
-| `p` | `apr_pool_t *` | Pool to allocate answer from |
-| `stats` | `apr_redis_stats_t * *` | location of the new statistics structure |
+| `rs` | `@c.apr_redis_server_t` | server to query |
+| `p` | `@c.apr_pool_t` | Pool to allocate answer from |
+| `stats` | `@@c.apr_redis_stats_t` | location of the new statistics structure |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_stats ( apr_redis_server_t * rs , apr_pool_t * p , apr_redis_stats_t * * stats )
@@ -6837,10 +6839,10 @@ Query a server for statistics
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_stats`](../db.lm2#L13730):**
 
 ```lm2
-db\redis\apr_util\redis_stats(rs := input_rs; p := input_p; stats := input_stats)
+db\redis\apr_util\redis_stats(input_rs input_p input_stats)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6853,11 +6855,11 @@ Source: [apr_redis.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `apr_redis_server_t *` | server to query |
-| `p` | `apr_pool_t *` | Pool to allocate answer from |
-| `baton` | `char * *` | location to store server version string |
+| `rs` | `@c.apr_redis_server_t` | server to query |
+| `p` | `@c.apr_pool_t` | Pool to allocate answer from |
+| `baton` | `@@char` | location to store server version string |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_version ( apr_redis_server_t * rs , apr_pool_t * p , char * * baton )
@@ -6867,10 +6869,10 @@ Query a server's version
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_redis_version`](../db.lm2#L13753):**
 
 ```lm2
-db\redis\apr_util\redis_version(rs := input_rs; p := input_p; baton := input_baton)
+db\redis\apr_util\redis_version(input_rs input_p input_baton)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6883,10 +6885,10 @@ Source: [apr_redis.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | The resource list. |
-| `resource` | `void * *` | An address where the pointer to the resource will be stored. |
+| `reslist` | `@c.apr_reslist_t` | The resource list. |
+| `resource` | `@@` | An address where the pointer to the resource will be stored. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_acquire ( apr_reslist_t * reslist , void * * resource )
@@ -6896,10 +6898,10 @@ Retrieve a resource from the list, creating a new one if necessary. If we have m
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_reslist_acquire`](../seq.lm2#L1531):**
 
 ```lm2
-seq\apr_util\reslist_acquire(reslist := input_reslist; resource := input_resource)
+seq\apr_util\reslist_acquire(input_reslist input_resource)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6912,9 +6914,9 @@ Source: [apr_reslist.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | The resource list. |
+| `reslist` | `@c.apr_reslist_t` | The resource list. |
 
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_reslist_acquired_count ( apr_reslist_t * reslist )
@@ -6924,10 +6926,10 @@ Return the number of outstanding resources.
 
 **Native result:** `apr_uint32_t`.
 
-**Call shape:**
+**Call shape [`apr_reslist_acquired_count`](../seq.lm2#L1790):**
 
 ```lm2
-seq\apr_util\reslist_acquired_count(reslist := input_reslist)
+seq\apr_util\reslist_acquired_count(input_reslist)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6940,10 +6942,10 @@ Source: [apr_reslist.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | The resource list. |
-| `mode` | `apr_uint32_t` | Cleanup order mode  APR_RESLIST_CLEANUP_DEFAULT  default pool cleanup order APR_RESLIST_CLEANUP_FIRST    use pool pre cleanup |
+| `reslist` | `@c.apr_reslist_t` | The resource list. |
+| `mode` | `c.apr_uint32_t` | Cleanup order mode  APR_RESLIST_CLEANUP_DEFAULT  default pool cleanup order APR_RESLIST_CLEANUP_FIRST    use pool pre cleanup |
 
 ```c
 APU_DECLARE ( void ) apr_reslist_cleanup_order_set ( apr_reslist_t * reslist , apr_uint32_t mode )
@@ -6953,10 +6955,10 @@ Set reslist cleanup order. If APR_RESLIST_CLEANUP_FIRST is used the destructors 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_reslist_cleanup_order_set`](../seq.lm2#L1496):**
 
 ```lm2
-seq\apr_util\reslist_cleanup_order_set(reslist := input_reslist; mode := input_mode)
+seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6969,17 +6971,17 @@ Source: [apr_reslist.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `reslist` | `apr_reslist_t * *` | An address where the pointer to the new resource list will be stored. |
+| `reslist` | `@@c.apr_reslist_t` | An address where the pointer to the new resource list will be stored. |
 | `min` | `int` | Allowed minimum number of available resources. Zero creates new resources only when needed. |
 | `smax` | `int` | Resources will be destroyed during reslist maintenance to meet this maximum restriction as they expire (reach their ttl). |
 | `hmax` | `int` | Absolute maximum limit on the number of total resources. |
-| `ttl` | `apr_interval_time_t` | If non-zero, sets the maximum amount of time in microseconds an unused resource is valid.  Any resource which has exceeded this time will be destroyed, either when encountered by apr_reslist_acquire() or during reslist maintenance. |
-| `con` | `apr_reslist_constructor` | Constructor routine that is called to create a new resource. |
-| `de` | `apr_reslist_destructor` | Destructor routine that is called to destroy an expired resource. |
-| `params` | `void *` | Passed to constructor and deconstructor |
-| `pool` | `apr_pool_t *` | The pool from which to create this resource list. Also the same pool that is passed to the constructor and destructor routines. |
+| `ttl` | `c.apr_interval_time_t` | If non-zero, sets the maximum amount of time in microseconds an unused resource is valid.  Any resource which has exceeded this time will be destroyed, either when encountered by apr_reslist_acquire() or during reslist maintenance. |
+| `con` | `c.apr_reslist_constructor` | Constructor routine that is called to create a new resource. |
+| `de` | `c.apr_reslist_destructor` | Destructor routine that is called to destroy an expired resource. |
+| `params` | `@` | Passed to constructor and deconstructor |
+| `pool` | `@c.apr_pool_t` | The pool from which to create this resource list. Also the same pool that is passed to the constructor and destructor routines. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_create ( apr_reslist_t * * reslist , int min , int smax , int hmax , apr_interval_time_t ttl , apr_reslist_constructor con , apr_reslist_destructor de , void * params , apr_pool_t * pool )
@@ -6989,10 +6991,10 @@ Create a new resource list with the following parameters: If APR has been compil
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_reslist_create`](../seq.lm2#L1592):**
 
 ```lm2
-seq\apr_util\reslist_create(reslist := input_reslist; min := input_min; smax := input_smax; hmax := input_hmax; ttl := input_ttl; con := input_con; de := input_de; params := input_params; pool := input_pool)
+seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_ttl input_con input_de input_params input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7005,9 +7007,9 @@ Source: [apr_reslist.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | The reslist to destroy |
+| `reslist` | `@c.apr_reslist_t` | The reslist to destroy |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_destroy ( apr_reslist_t * reslist )
@@ -7017,10 +7019,10 @@ Destroy the given resource list and all resources controlled by this list. FIXME
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_reslist_destroy`](../seq.lm2#L1773):**
 
 ```lm2
-seq\apr_util\reslist_destroy(reslist := input_reslist)
+seq\apr_util\reslist_destroy(input_reslist)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7033,10 +7035,10 @@ Source: [apr_reslist.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | The resource list. |
-| `resource` | `void *` | The resource to invalidate. |
+| `reslist` | `@c.apr_reslist_t` | The resource list. |
+| `resource` | `@` | The resource to invalidate. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_invalidate ( apr_reslist_t * reslist , void * resource )
@@ -7046,10 +7048,10 @@ Invalidate a resource in the pool - e.g. a database connection that returns a "l
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_reslist_invalidate`](../seq.lm2#L1510):**
 
 ```lm2
-seq\apr_util\reslist_invalidate(reslist := input_reslist; resource := input_resource)
+seq\apr_util\reslist_invalidate(input_reslist input_resource)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7062,9 +7064,9 @@ Source: [apr_reslist.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | The resource list. |
+| `reslist` | `@c.apr_reslist_t` | The resource list. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_maintain ( apr_reslist_t * reslist )
@@ -7074,10 +7076,10 @@ Perform routine maintenance on the resource list. This call may instantiate new 
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_reslist_maintain`](../seq.lm2#L1780):**
 
 ```lm2
-seq\apr_util\reslist_maintain(reslist := input_reslist)
+seq\apr_util\reslist_maintain(input_reslist)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7090,10 +7092,10 @@ Source: [apr_reslist.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | The resource list. |
-| `resource` | `void *` | The resource to return to the list. |
+| `reslist` | `@c.apr_reslist_t` | The resource list. |
+| `resource` | `@` | The resource to return to the list. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_release ( apr_reslist_t * reslist , void * resource )
@@ -7103,10 +7105,10 @@ Return a resource back to the list of available resources.
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_reslist_release`](../seq.lm2#L1517):**
 
 ```lm2
-seq\apr_util\reslist_release(reslist := input_reslist; resource := input_resource)
+seq\apr_util\reslist_release(input_reslist input_resource)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7119,10 +7121,10 @@ Source: [apr_reslist.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `reslist` | `apr_reslist_t *` | The resource list. |
-| `timeout` | `apr_interval_time_t` | Timeout to wait. The zero waits forever. |
+| `reslist` | `@c.apr_reslist_t` | The resource list. |
+| `timeout` | `c.apr_interval_time_t` | Timeout to wait. The zero waits forever. |
 
 ```c
 APU_DECLARE ( void ) apr_reslist_timeout_set ( apr_reslist_t * reslist , apr_interval_time_t timeout )
@@ -7132,10 +7134,10 @@ Set the timeout the acquire will wait for a free resource when the maximum numbe
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_reslist_timeout_set`](../seq.lm2#L1481):**
 
 ```lm2
-seq\apr_util\reslist_timeout_set(reslist := input_reslist; timeout := input_timeout)
+seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7148,10 +7150,10 @@ Source: [apr_reslist.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | The relocatable memory block |
-| `entity` | `apr_rmm_off_t` | The memory allocation to free |
+| `rmm` | `@c.apr_rmm_t` | The relocatable memory block |
+| `entity` | `c.apr_rmm_off_t` | The memory allocation to free |
 
 ```c
 APU_DECLARE ( void * ) apr_rmm_addr_get ( apr_rmm_t * rmm , apr_rmm_off_t entity )
@@ -7161,10 +7163,10 @@ Retrieve the physical address of a relocatable allocation of memory
 
 **Result:** address The address, aligned with APR_ALIGN_DEFAULT.
 
-**Call shape:**
+**Call shape [`apr_rmm_addr_get`](../os.lm2#L3464):**
 
 ```lm2
-os\memory\apr_util\rmm_addr_get(rmm := input_rmm; entity := input_entity)
+os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7177,12 +7179,12 @@ Source: [apr_rmm.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rmm` | `apr_rmm_t * *` | The relocatable memory block |
-| `lock` | `apr_anylock_t *` | An apr_anylock_t of the appropriate type of lock |
-| `membuf` | `void *` | The block of relocatable memory already under management |
-| `cont` | `apr_pool_t *` | The pool to use for local storage and management |
+| `rmm` | `@@c.apr_rmm_t` | The relocatable memory block |
+| `lock` | `@c.apr_anylock_t` | An apr_anylock_t of the appropriate type of lock |
+| `membuf` | `@` | The block of relocatable memory already under management |
+| `cont` | `@c.apr_pool_t` | The pool to use for local storage and management |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_attach ( apr_rmm_t * * rmm , apr_anylock_t * lock , void * membuf , apr_pool_t * cont )
@@ -7192,10 +7194,10 @@ Attach to a relocatable memory block already managed by the apr_rmm API.
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_rmm_attach`](../os.lm2#L3549):**
 
 ```lm2
-os\memory\apr_util\rmm_attach(rmm := input_rmm; lock := input_lock; membuf := input_membuf; cont := input_cont)
+os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7208,10 +7210,10 @@ Source: [apr_rmm.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | The relocatable memory block |
-| `reqsize` | `apr_size_t` | How much memory to allocate |
+| `rmm` | `@c.apr_rmm_t` | The relocatable memory block |
+| `reqsize` | `c.apr_size_t` | How much memory to allocate |
 
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_calloc ( apr_rmm_t * rmm , apr_size_t reqsize )
@@ -7221,10 +7223,10 @@ Allocate memory from the block of relocatable memory and initialize it to zero.
 
 **Native result:** `apr_rmm_off_t`.
 
-**Call shape:**
+**Call shape [`apr_rmm_calloc`](../os.lm2#L3477):**
 
 ```lm2
-os\memory\apr_util\rmm_calloc(rmm := input_rmm; reqsize := input_reqsize)
+os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7237,9 +7239,9 @@ Source: [apr_rmm.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | The relocatable memory block to destroy |
+| `rmm` | `@c.apr_rmm_t` | The relocatable memory block to destroy |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_destroy ( apr_rmm_t * rmm )
@@ -7249,10 +7251,10 @@ Destroy a managed memory block.
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_rmm_destroy`](../os.lm2#L3560):**
 
 ```lm2
-os\memory\apr_util\rmm_destroy(rmm := input_rmm)
+os\memory\apr_util\rmm_destroy(input_rmm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7265,9 +7267,9 @@ Source: [apr_rmm.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | The relocatable memory block to detach from |
+| `rmm` | `@c.apr_rmm_t` | The relocatable memory block to detach from |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_detach ( apr_rmm_t * rmm )
@@ -7277,10 +7279,10 @@ Detach from the managed block of memory.
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_rmm_detach`](../os.lm2#L3566):**
 
 ```lm2
-os\memory\apr_util\rmm_detach(rmm := input_rmm)
+os\memory\apr_util\rmm_detach(input_rmm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7293,10 +7295,10 @@ Source: [apr_rmm.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | The relocatable memory block |
-| `entity` | `apr_rmm_off_t` | The memory allocation to free |
+| `rmm` | `@c.apr_rmm_t` | The relocatable memory block |
+| `entity` | `c.apr_rmm_off_t` | The memory allocation to free |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_free ( apr_rmm_t * rmm , apr_rmm_off_t entity )
@@ -7306,10 +7308,10 @@ Free allocation returned by apr_rmm_malloc or apr_rmm_calloc.
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_rmm_free`](../os.lm2#L3451):**
 
 ```lm2
-os\memory\apr_util\rmm_free(rmm := input_rmm; entity := input_entity)
+os\memory\apr_util\rmm_free(input_rmm input_entity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7322,13 +7324,13 @@ Source: [apr_rmm.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rmm` | `apr_rmm_t * *` | The relocatable memory block |
-| `lock` | `apr_anylock_t *` | An apr_anylock_t of the appropriate type of lock, or NULL if no locking is required. |
-| `membuf` | `void *` | The block of relocatable memory to be managed |
-| `memsize` | `apr_size_t` | The size of relocatable memory block to be managed |
-| `cont` | `apr_pool_t *` | The pool to use for local storage and management |
+| `rmm` | `@@c.apr_rmm_t` | The relocatable memory block |
+| `lock` | `@c.apr_anylock_t` | An apr_anylock_t of the appropriate type of lock, or NULL if no locking is required. |
+| `membuf` | `@` | The block of relocatable memory to be managed |
+| `memsize` | `c.apr_size_t` | The size of relocatable memory block to be managed |
+| `cont` | `@c.apr_pool_t` | The pool to use for local storage and management |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_init ( apr_rmm_t * * rmm , apr_anylock_t * lock , void * membuf , apr_size_t memsize , apr_pool_t * cont )
@@ -7338,10 +7340,10 @@ Initialize a relocatable memory block to be managed by the apr_rmm API. Both @pa
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_rmm_init`](../os.lm2#L3532):**
 
 ```lm2
-os\memory\apr_util\rmm_init(rmm := input_rmm; lock := input_lock; membuf := input_membuf; memsize := input_memsize; cont := input_cont)
+os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize input_cont)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7354,10 +7356,10 @@ Source: [apr_rmm.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | The relocatable memory block |
-| `reqsize` | `apr_size_t` | How much memory to allocate |
+| `rmm` | `@c.apr_rmm_t` | The relocatable memory block |
+| `reqsize` | `c.apr_size_t` | How much memory to allocate |
 
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_malloc ( apr_rmm_t * rmm , apr_size_t reqsize )
@@ -7367,10 +7369,10 @@ Allocate memory from the block of relocatable memory.
 
 **Native result:** `apr_rmm_off_t`.
 
-**Call shape:**
+**Call shape [`apr_rmm_malloc`](../os.lm2#L3484):**
 
 ```lm2
-os\memory\apr_util\rmm_malloc(rmm := input_rmm; reqsize := input_reqsize)
+os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7383,10 +7385,10 @@ Source: [apr_rmm.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | The relocatable memory block |
-| `entity` | `void *` | The physical address to convert to an offset |
+| `rmm` | `@c.apr_rmm_t` | The relocatable memory block |
+| `entity` | `@` | The physical address to convert to an offset |
 
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_offset_get ( apr_rmm_t * rmm , void * entity )
@@ -7396,10 +7398,10 @@ Compute the offset of a relocatable allocation of memory
 
 **Native result:** `apr_rmm_off_t`.
 
-**Call shape:**
+**Call shape [`apr_rmm_offset_get`](../os.lm2#L3497):**
 
 ```lm2
-os\memory\apr_util\rmm_offset_get(rmm := input_rmm; entity := input_entity)
+os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7412,7 +7414,7 @@ Source: [apr_rmm.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | The number of alloc/calloc regions desired |
 
@@ -7424,10 +7426,10 @@ Compute the required overallocation of memory needed to fit n allocs
 
 **Native result:** `apr_size_t`.
 
-**Call shape:**
+**Call shape [`apr_rmm_overhead_get`](../os.lm2#L3438):**
 
 ```lm2
-os\memory\apr_util\rmm_overhead_get(n := input_n)
+os\memory\apr_util\rmm_overhead_get(input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7440,11 +7442,11 @@ Source: [apr_rmm.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rmm` | `apr_rmm_t *` | The relocatable memory block |
-| `entity` | `void *` | The memory allocation to realloc |
-| `reqsize` | `apr_size_t` | The new size |
+| `rmm` | `@c.apr_rmm_t` | The relocatable memory block |
+| `entity` | `@` | The memory allocation to realloc |
+| `reqsize` | `c.apr_size_t` | The new size |
 
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_realloc ( apr_rmm_t * rmm , void * entity , apr_size_t reqsize )
@@ -7454,10 +7456,10 @@ Realloc memory from the block of relocatable memory.
 
 **Native result:** `apr_rmm_off_t`.
 
-**Call shape:**
+**Call shape [`apr_rmm_realloc`](../os.lm2#L3512):**
 
 ```lm2
-os\memory\apr_util\rmm_realloc(rmm := input_rmm; entity := input_entity; reqsize := input_reqsize)
+os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7470,9 +7472,9 @@ Source: [apr_rmm.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | The database to close |
+| `db` | `@c.apr_sdbm_t` | The database to close |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_close ( apr_sdbm_t * db )
@@ -7482,10 +7484,10 @@ Close an sdbm file previously opened by apr_sdbm_open
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_sdbm_close`](../db.lm2#L666):**
 
 ```lm2
-db\apr_util\sdbm_close(db := input_db)
+db\apr_util\sdbm_close(input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7498,10 +7500,10 @@ Source: [apr_sdbm.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | The database |
-| `key` | `const apr_sdbm_datum_t` | The key datum of the record to delete |
+| `db` | `@c.apr_sdbm_t` | The database |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_apr_sdbm_datum_t_9ac77b08d4` | The key datum of the record to delete |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_delete ( apr_sdbm_t * db , const apr_sdbm_datum_t key )
@@ -7511,10 +7513,10 @@ Delete an sdbm record value by key It is not an error to delete a non-existent r
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_sdbm_delete`](../db.lm2#L520):**
 
 ```lm2
-db\apr_util\sdbm_delete(db := input_db; key := input_key)
+db\apr_util\sdbm_delete(input_db input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7527,11 +7529,11 @@ Source: [apr_sdbm.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | The database |
-| `value` | `apr_sdbm_datum_t *` | The value datum retrieved for this record |
-| `key` | `apr_sdbm_datum_t` | The key datum to find this record |
+| `db` | `@c.apr_sdbm_t` | The database |
+| `value` | `@c.apr_sdbm_datum_t` | The value datum retrieved for this record |
+| `key` | `c.apr_sdbm_datum_t` | The key datum to find this record |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_fetch ( apr_sdbm_t * db , apr_sdbm_datum_t * value , apr_sdbm_datum_t key )
@@ -7541,10 +7543,10 @@ Fetch an sdbm record value by key
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_sdbm_fetch`](../db.lm2#L573):**
 
 ```lm2
-db\apr_util\sdbm_fetch(db := input_db; value := input_value; key := input_key)
+db\apr_util\sdbm_fetch(input_db input_value input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7557,10 +7559,10 @@ Source: [apr_sdbm.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | The database |
-| `key` | `apr_sdbm_datum_t *` | The key datum of the first record |
+| `db` | `@c.apr_sdbm_t` | The database |
+| `key` | `@c.apr_sdbm_datum_t` | The key datum of the first record |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_firstkey ( apr_sdbm_t * db , apr_sdbm_datum_t * key )
@@ -7570,10 +7572,10 @@ Retrieve the first record key from a dbm The keys returned are not ordered. To t
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_sdbm_firstkey`](../db.lm2#L551):**
 
 ```lm2
-db\apr_util\sdbm_firstkey(db := input_db; key := input_key)
+db\apr_util\sdbm_firstkey(input_db input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7586,9 +7588,9 @@ Source: [apr_sdbm.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | The database to lock |
+| `db` | `@c.apr_sdbm_t` | The database to lock |
 | `type` | `int` | The lock type  APR_FLOCK_SHARED APR_FLOCK_EXCLUSIVE |
 
 ```c
@@ -7599,10 +7601,10 @@ Lock an sdbm database for concurency of multiple operations Calls to apr_sdbm_lo
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_sdbm_lock`](../db.lm2#L536):**
 
 ```lm2
-db\apr_util\sdbm_lock(db := input_db; type := input_type)
+db\apr_util\sdbm_lock(input_db input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7615,10 +7617,10 @@ Source: [apr_sdbm.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | The database |
-| `key` | `apr_sdbm_datum_t *` | The key datum of the next record |
+| `db` | `@c.apr_sdbm_t` | The database |
+| `key` | `@c.apr_sdbm_datum_t` | The key datum of the next record |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_nextkey ( apr_sdbm_t * db , apr_sdbm_datum_t * key )
@@ -7628,10 +7630,10 @@ Retrieve the next record key from an sdbm
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_sdbm_nextkey`](../db.lm2#L558):**
 
 ```lm2
-db\apr_util\sdbm_nextkey(db := input_db; key := input_key)
+db\apr_util\sdbm_nextkey(input_db input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7644,13 +7646,13 @@ Source: [apr_sdbm.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `apr_sdbm_t * *` | The newly opened database |
-| `name` | `const char *` | The sdbm file to open |
-| `mode` | `apr_int32_t` | The flag values (APR_READ and APR_BINARY flags are implicit)  APR_WRITE          open for read-write access APR_CREATE         create the sdbm if it does not exist APR_TRUNCATE       empty the contents of the sdbm APR_EXCL           fail for APR_CREATE if the file exists APR_DELONCLOSE     delete the sdbm when closed APR_SHARELOCK      support locking across process/machines |
-| `perms` | `apr_fileperms_t` | Permissions to apply to if created |
-| `p` | `apr_pool_t *` | The pool to use when creating the sdbm |
+| `db` | `@@c.apr_sdbm_t` | The newly opened database |
+| `name` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The sdbm file to open |
+| `mode` | `c.apr_int32_t` | The flag values (APR_READ and APR_BINARY flags are implicit)  APR_WRITE          open for read-write access APR_CREATE         create the sdbm if it does not exist APR_TRUNCATE       empty the contents of the sdbm APR_EXCL           fail for APR_CREATE if the file exists APR_DELONCLOSE     delete the sdbm when closed APR_SHARELOCK      support locking across process/machines |
+| `perms` | `c.apr_fileperms_t` | Permissions to apply to if created |
+| `p` | `@c.apr_pool_t` | The pool to use when creating the sdbm |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_open ( apr_sdbm_t * * db , const char * name , apr_int32_t mode , apr_fileperms_t perms , apr_pool_t * p )
@@ -7660,10 +7662,10 @@ Open an sdbm database by file name The sdbm name is not a true file name, as sdb
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_sdbm_open`](../db.lm2#L645):**
 
 ```lm2
-db\apr_util\sdbm_open(db := input_db; name := input_name; mode := input_mode; perms := input_perms; p := input_p)
+db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7676,9 +7678,9 @@ Source: [apr_sdbm.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | The database to test |
+| `db` | `@c.apr_sdbm_t` | The database to test |
 
 ```c
 APU_DECLARE ( int ) apr_sdbm_rdonly ( apr_sdbm_t * db )
@@ -7688,10 +7690,10 @@ Returns true if the sdbm database opened for read-only access
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`apr_sdbm_rdonly`](../db.lm2#L682):**
 
 ```lm2
-db\apr_util\sdbm_rdonly(db := input_db)
+db\apr_util\sdbm_rdonly(input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7704,11 +7706,11 @@ Source: [apr_sdbm.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | The database |
-| `key` | `apr_sdbm_datum_t` | The key datum to store this record by |
-| `value` | `apr_sdbm_datum_t` | The value datum to store in this record |
+| `db` | `@c.apr_sdbm_t` | The database |
+| `key` | `c.apr_sdbm_datum_t` | The key datum to store this record by |
+| `value` | `c.apr_sdbm_datum_t` | The value datum to store in this record |
 | `opt` | `int` | The method used to store the record  APR_SDBM_INSERT     return an error if the record exists APR_SDBM_REPLACE    overwrite any existing record for key |
 
 ```c
@@ -7719,10 +7721,10 @@ Store an sdbm record value by key
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_sdbm_store`](../db.lm2#L507):**
 
 ```lm2
-db\apr_util\sdbm_store(db := input_db; key := input_key; value := input_value; opt := input_opt)
+db\apr_util\sdbm_store(input_db input_key input_value input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7735,9 +7737,9 @@ Source: [apr_sdbm.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `apr_sdbm_t *` | The database to unlock |
+| `db` | `@c.apr_sdbm_t` | The database to unlock |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_unlock ( apr_sdbm_t * db )
@@ -7747,10 +7749,10 @@ Release an sdbm lock previously aquired by apr_sdbm_lock
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_sdbm_unlock`](../db.lm2#L672):**
 
 ```lm2
-db\apr_util\sdbm_unlock(db := input_db)
+db\apr_util\sdbm_unlock(input_db)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7763,11 +7765,11 @@ Source: [apr_sdbm.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `clear` | `const char *` | The plaintext password |
+| `clear` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The plaintext password |
 | `len` | `int` | The length of the plaintext password |
-| `out` | `char *` | The encrypted/encoded password |
+| `out` | `@char` | The encrypted/encoded password |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_base64 ( const char * clear , int len , char * out )
@@ -7785,10 +7787,10 @@ uses plain SHA1 without a salt, so the same password
 will always generate the same hash, making it easier
 to break since the search space is smaller.
 
-**Call shape:**
+**Call shape [`apr_sha1_base64`](../hash.lm2#L53):**
 
 ```lm2
-hash\apr_util\sha1_base64(clear := input_clear; len := input_len; out := input_out)
+hash\apr_util\sha1_base64(input_clear input_len input_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7801,10 +7803,10 @@ Source: [apr_sha1.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `digest` | `unsigned char [ APR_SHA1_DIGESTSIZE ]` | the output buffer in which to store the digest |
-| `context` | `apr_sha1_ctx_t *` | The context to finalize |
+| `digest` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_SHA1_DIGESTSIZE_c1656bda7a` | the output buffer in which to store the digest |
+| `context` | `@c.apr_sha1_ctx_t` | The context to finalize |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_final ( unsigned char digest [ APR_SHA1_DIGESTSIZE ] , apr_sha1_ctx_t * context )
@@ -7814,10 +7816,10 @@ Finish computing the SHA digest
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_sha1_final`](../hash.lm2#L190):**
 
 ```lm2
-hash\apr_util\sha1_final(digest := input_digest; context := input_context)
+hash\apr_util\sha1_final(input_digest input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7830,9 +7832,9 @@ Source: [apr_sha1.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `apr_sha1_ctx_t *` | The SHA context to initialize |
+| `context` | `@c.apr_sha1_ctx_t` | The SHA context to initialize |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_init ( apr_sha1_ctx_t * context )
@@ -7842,10 +7844,10 @@ Initialize the SHA digest
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_sha1_init`](../hash.lm2#L364):**
 
 ```lm2
-hash\apr_util\sha1_init(context := input_context)
+hash\apr_util\sha1_init(input_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7858,11 +7860,11 @@ Source: [apr_sha1.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `apr_sha1_ctx_t *` | The SHA1 context to update |
-| `input` | `const char *` | The buffer to add to the SHA digest |
-| `inputLen` | `unsigned int` | The length of the input buffer |
+| `context` | `@c.apr_sha1_ctx_t` | The SHA1 context to update |
+| `input` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The buffer to add to the SHA digest |
+| `inputLen` | `unsigned` | The length of the input buffer |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_update ( apr_sha1_ctx_t * context , const char * input , unsigned int inputLen )
@@ -7872,10 +7874,10 @@ Update the SHA digest
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_sha1_update`](../hash.lm2#L318):**
 
 ```lm2
-hash\apr_util\sha1_update(context := input_context; input := input_input; inputLen := input_inputLen)
+hash\apr_util\sha1_update(input_context input_input input_inputLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7888,11 +7890,11 @@ Source: [apr_sha1.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `apr_sha1_ctx_t *` | The SHA1 context to update |
-| `input` | `const unsigned char *` | The buffer to add to the SHA digest |
-| `inputLen` | `unsigned int` | The length of the input buffer |
+| `context` | `@c.apr_sha1_ctx_t` | The SHA1 context to update |
+| `input` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_d7acc55f42` | The buffer to add to the SHA digest |
+| `inputLen` | `unsigned` | The length of the input buffer |
 
 ```c
 APU_DECLARE ( void ) apr_sha1_update_binary ( apr_sha1_ctx_t * context , const unsigned char * input , unsigned int inputLen )
@@ -7902,10 +7904,10 @@ Update the SHA digest with binary data
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_sha1_update_binary`](../hash.lm2#L332):**
 
 ```lm2
-hash\apr_util\sha1_update_binary(context := input_context; input := input_input; inputLen := input_inputLen)
+hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7918,13 +7920,13 @@ Source: [apr_sha1.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | The message |
-| `len` | `apr_size_t` | The length of the message |
-| `key` | `const unsigned char [ APR_SIPHASH_KSIZE ]` | The secret key |
-| `c` | `unsigned int` | The number of compression rounds |
-| `d` | `unsigned int` | The number of finalization rounds |
+| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | The message |
+| `len` | `c.apr_size_t` | The length of the message |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | The secret key |
+| `c` | `unsigned` | The number of compression rounds |
+| `d` | `unsigned` | The number of finalization rounds |
 
 ```c
 APU_DECLARE ( apr_uint64_t ) apr_siphash ( const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] , unsigned int c , unsigned int d )
@@ -7934,10 +7936,10 @@ Computes SipHash-c-d, producing a 64bit (APR_SIPHASH_DSIZE) hash from a message 
 
 **Result:** The hash value as a 64bit unsigned integer
 
-**Call shape:**
+**Call shape [`apr_siphash`](../hash.lm2#L122):**
 
 ```lm2
-hash\apr_util\siphash(src := input_src; len := input_len; key := input_key; c := input_c; d := input_d)
+hash\apr_util\siphash(input_src input_len input_key input_c input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7950,11 +7952,11 @@ Source: [apr_siphash.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | The message to hash |
-| `len` | `apr_size_t` | The length of the message |
-| `key` | `const unsigned char [ APR_SIPHASH_KSIZE ]` | The secret key |
+| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | The message to hash |
+| `len` | `c.apr_size_t` | The length of the message |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | The secret key |
 
 ```c
 APU_DECLARE ( apr_uint64_t ) apr_siphash24 ( const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
@@ -7964,10 +7966,10 @@ Computes SipHash-2-4, producing a 64bit (APR_SIPHASH_DSIZE) hash from a message 
 
 **Result:** The hash value as a 64bit unsigned integer
 
-**Call shape:**
+**Call shape [`apr_siphash24`](../hash.lm2#L91):**
 
 ```lm2
-hash\apr_util\siphash24(src := input_src; len := input_len; key := input_key)
+hash\apr_util\siphash24(input_src input_len input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -7980,12 +7982,12 @@ Source: [apr_siphash.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char [ APR_SIPHASH_DSIZE ]` | The output buffer (or MAC) |
-| `src` | `const void *` | The message |
-| `len` | `apr_size_t` | The length of the message |
-| `key` | `const unsigned char [ APR_SIPHASH_KSIZE ]` | The secret key |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_SIPHASH_DSIZE_a2a3e50cc2` | The output buffer (or MAC) |
+| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | The message |
+| `len` | `c.apr_size_t` | The length of the message |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | The secret key |
 
 ```c
 APU_DECLARE ( void ) apr_siphash24_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] , const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
@@ -7995,10 +7997,10 @@ Computes SipHash-2-4, producing a 64bit (APR_SIPHASH_DSIZE) hash from a message 
 
 **Result:** The hash value as a 64bit unsigned integer
 
-**Call shape:**
+**Call shape [`apr_siphash24_auth`](../hash.lm2#L232):**
 
 ```lm2
-hash\apr_util\siphash24_auth(out := input_out; src := input_src; len := input_len; key := input_key)
+hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8011,11 +8013,11 @@ Source: [apr_siphash.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const void *` | The message |
-| `len` | `apr_size_t` | The length of the message |
-| `key` | `const unsigned char [ APR_SIPHASH_KSIZE ]` | The secret key |
+| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | The message |
+| `len` | `c.apr_size_t` | The length of the message |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | The secret key |
 
 ```c
 APU_DECLARE ( apr_uint64_t ) apr_siphash48 ( const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
@@ -8025,10 +8027,10 @@ Computes SipHash-4-8, producing a 64bit (APR_SIPHASH_DSIZE) hash from a message 
 
 **Result:** The hash value as a 64bit unsigned integer
 
-**Call shape:**
+**Call shape [`apr_siphash48`](../hash.lm2#L101):**
 
 ```lm2
-hash\apr_util\siphash48(src := input_src; len := input_len; key := input_key)
+hash\apr_util\siphash48(input_src input_len input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8041,12 +8043,12 @@ Source: [apr_siphash.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char [ APR_SIPHASH_DSIZE ]` | The output buffer (or MAC) |
-| `src` | `const void *` | The message |
-| `len` | `apr_size_t` | The length of the message |
-| `key` | `const unsigned char [ APR_SIPHASH_KSIZE ]` | The secret key |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_SIPHASH_DSIZE_a2a3e50cc2` | The output buffer (or MAC) |
+| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | The message |
+| `len` | `c.apr_size_t` | The length of the message |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | The secret key |
 
 ```c
 APU_DECLARE ( void ) apr_siphash48_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] , const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
@@ -8056,10 +8058,10 @@ Computes SipHash-4-8, producing a 64bit (APR_SIPHASH_DSIZE) hash from a message 
 
 **Result:** The hash value as a 64bit unsigned integer
 
-**Call shape:**
+**Call shape [`apr_siphash48_auth`](../hash.lm2#L244):**
 
 ```lm2
-hash\apr_util\siphash48_auth(out := input_out; src := input_src; len := input_len; key := input_key)
+hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8072,14 +8074,14 @@ Source: [apr_siphash.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `unsigned char [ APR_SIPHASH_DSIZE ]` | The output buffer (or MAC) |
-| `src` | `const void *` | The message |
-| `len` | `apr_size_t` | The length of the message |
-| `key` | `const unsigned char [ APR_SIPHASH_KSIZE ]` | The secret key |
-| `c` | `unsigned int` | The number of compression rounds |
-| `d` | `unsigned int` | The number of finalization rounds |
+| `out` | `c.lmx_platform_extra_apr_util_unsigned_char_APR_SIPHASH_DSIZE_a2a3e50cc2` | The output buffer (or MAC) |
+| `src` | `c.lmx_platform_extra_apr_util_readonly_void_ea86e81ccc` | The message |
+| `len` | `c.apr_size_t` | The length of the message |
+| `key` | `c.lmx_platform_extra_apr_util_readonly_unsigned_char_APR_SIPHASH_KSIZE_9527ebd656` | The secret key |
+| `c` | `unsigned` | The number of compression rounds |
+| `d` | `unsigned` | The number of finalization rounds |
 
 ```c
 APU_DECLARE ( void ) apr_siphash_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] , const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] , unsigned int c , unsigned int d )
@@ -8089,10 +8091,10 @@ Computes SipHash-c-d, producing a 64bit (APR_SIPHASH_DSIZE) hash from a message 
 
 **Result:** The hash value as a 64bit unsigned integer
 
-**Call shape:**
+**Call shape [`apr_siphash_auth`](../hash.lm2#L213):**
 
 ```lm2
-hash\apr_util\siphash_auth(out := input_out; src := input_src; len := input_len; key := input_key; c := input_c; d := input_d)
+hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8105,11 +8107,11 @@ Source: [apr_siphash.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `const apr_strmatch_pattern *` | The pattern |
-| `s` | `const char *` | The string in which to search for the pattern |
-| `slen` | `apr_size_t` | The length of s (excluding null terminator) |
+| `pattern` | `c.lmx_platform_extra_apr_util_readonly_apr_strmatch_pattern_d4c6ed6562` | The pattern |
+| `s` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The string in which to search for the pattern |
+| `slen` | `c.apr_size_t` | The length of s (excluding null terminator) |
 
 ```c
 APU_DECLARE ( const char * ) apr_strmatch ( const apr_strmatch_pattern * pattern , const char * s , apr_size_t slen )
@@ -8120,10 +8122,10 @@ Search for a precompiled pattern within a string
 **Result:** A pointer to the first instance of the pattern in s, or
 NULL if not found
 
-**Call shape:**
+**Call shape [`apr_strmatch`](../text.lm2#L7869):**
 
 ```lm2
-text\search\apr_util\strmatch(pattern := input_pattern; s := input_s; slen := input_slen)
+text\search\apr_util\strmatch(input_pattern input_s input_slen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8136,10 +8138,10 @@ Source: [apr_strmatch.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | The pool from which to allocate the pattern |
-| `s` | `const char *` | The pattern string |
+| `p` | `@c.apr_pool_t` | The pool from which to allocate the pattern |
+| `s` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The pattern string |
 | `case_sensitive` | `int` | Whether the matching should be case-sensitive |
 
 ```c
@@ -8150,10 +8152,10 @@ Precompile a pattern for matching using the Boyer-Moore-Horspool algorithm
 
 **Result:** a pointer to the compiled pattern, or NULL if compilation fails
 
-**Call shape:**
+**Call shape [`apr_strmatch_precompile`](../text.lm2#L7885):**
 
 ```lm2
-text\search\apr_util\strmatch_precompile(p := input_p; s := input_s; case_sensitive := input_case_sensitive)
+text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8166,11 +8168,11 @@ Source: [apr_strmatch.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | The pool to allocate out of |
-| `hdr` | `apr_text_header *` | The text header to append to |
-| `text` | `const char *` | The new text to append |
+| `p` | `@c.apr_pool_t` | The pool to allocate out of |
+| `hdr` | `@c.apr_text_header` | The text header to append to |
+| `text` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The new text to append |
 
 ```c
 APU_DECLARE ( void ) apr_text_append ( apr_pool_t * p , apr_text_header * hdr , const char * text )
@@ -8180,10 +8182,10 @@ Append a piece of text to the end of a list
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_text_append`](../document.lm2#L96182):**
 
 ```lm2
-document\xml\apr_util\text_append(p := input_p; hdr := input_hdr; text := input_text)
+document\xml\apr_util\text_append(input_p input_hdr input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8196,9 +8198,9 @@ Source: [apr_xml.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_busy_count ( apr_thread_pool_t * me )
@@ -8208,10 +8210,10 @@ Get the current number of busy threads
 
 **Result:** Number of busy threads
 
-**Call shape:**
+**Call shape [`apr_thread_pool_busy_count`](../os.lm2#L8503):**
 
 ```lm2
-os\thread\apr_util\thread_pool_busy_count(me := input_me)
+os\thread\apr_util\thread_pool_busy_count(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8224,12 +8226,12 @@ Source: [apr_thread_pool.h:165](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t * *` | The pointer in which to return the newly created apr_thread_pool object, or NULL if thread pool creation fails. |
-| `init_threads` | `apr_size_t` | The number of threads to be created initially, this number will also be used as the initial value for the maximum number of idle threads. |
-| `max_threads` | `apr_size_t` | The maximum number of threads that can be created |
-| `pool` | `apr_pool_t *` | The pool to use |
+| `me` | `@@c.apr_thread_pool_t` | The pointer in which to return the newly created apr_thread_pool object, or NULL if thread pool creation fails. |
+| `init_threads` | `c.apr_size_t` | The number of threads to be created initially, this number will also be used as the initial value for the maximum number of idle threads. |
+| `max_threads` | `c.apr_size_t` | The maximum number of threads that can be created |
+| `pool` | `@c.apr_pool_t` | The pool to use |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_create ( apr_thread_pool_t * * me , apr_size_t init_threads , apr_size_t max_threads , apr_pool_t * pool )
@@ -8240,10 +8242,10 @@ Create a thread pool
 **Result:** APR_SUCCESS if the thread pool was created successfully. Otherwise,
 the error code.
 
-**Call shape:**
+**Call shape [`apr_thread_pool_create`](../os.lm2#L8482):**
 
 ```lm2
-os\thread\apr_util\thread_pool_create(me := input_me; init_threads := input_init_threads; max_threads := input_max_threads; pool := input_pool)
+os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_threads input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8256,9 +8258,9 @@ Source: [apr_thread_pool.h:66](https://github.com/michael0xf/LMX/blob/43981fc237
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Parameter of the source C declaration. |
+| `me` | `@c.apr_thread_pool_t` | — |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_destroy ( apr_thread_pool_t * me )
@@ -8268,10 +8270,10 @@ Destroy the thread pool and stop all the threads
 
 **Result:** APR_SUCCESS if all threads are stopped.
 
-**Call shape:**
+**Call shape [`apr_thread_pool_destroy`](../os.lm2#L8583):**
 
 ```lm2
-os\thread\apr_util\thread_pool_destroy(me := input_me)
+os\thread\apr_util\thread_pool_destroy(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8284,9 +8286,9 @@ Source: [apr_thread_pool.h:82](https://github.com/michael0xf/LMX/blob/43981fc237
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_count ( apr_thread_pool_t * me )
@@ -8296,10 +8298,10 @@ Get the current number of idle threads
 
 **Result:** Number of idle threads
 
-**Call shape:**
+**Call shape [`apr_thread_pool_idle_count`](../os.lm2#L8510):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_count(me := input_me)
+os\thread\apr_util\thread_pool_idle_count(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8312,9 +8314,9 @@ Source: [apr_thread_pool.h:172](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_get ( apr_thread_pool_t * me )
@@ -8324,10 +8326,10 @@ Access function for the maximum number of idle threads
 
 **Result:** The current maximum number
 
-**Call shape:**
+**Call shape [`apr_thread_pool_idle_max_get`](../os.lm2#L8517):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_max_get(me := input_me)
+os\thread\apr_util\thread_pool_idle_max_get(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8340,10 +8342,10 @@ Source: [apr_thread_pool.h:221](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
-| `cnt` | `apr_size_t` | The number |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
+| `cnt` | `c.apr_size_t` | The number |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_set ( apr_thread_pool_t * me , apr_size_t cnt )
@@ -8353,10 +8355,10 @@ Access function for the maximum number of idle threads. Number of current idle t
 
 **Result:** The number of threads that were stopped.
 
-**Call shape:**
+**Call shape [`apr_thread_pool_idle_max_set`](../os.lm2#L8361):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_max_set(me := input_me; cnt := input_cnt)
+os\thread\apr_util\thread_pool_idle_max_set(input_me input_cnt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8369,9 +8371,9 @@ Source: [apr_thread_pool.h:179](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Parameter of the source C declaration. |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
 
 ```c
 APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_get ( apr_thread_pool_t * me )
@@ -8379,17 +8381,15 @@ APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_get ( apr_thread_p
 
 **Native result:** `apr_interval_time_t`.
 
-**Call shape:**
+**Call shape [`apr_thread_pool_idle_wait_get`](../os.lm2#L8492):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_wait_get(me := input_me)
+os\thread\apr_util\thread_pool_idle_wait_get(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [apr_thread_pool.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L258)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [apr_thread_pool.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L258) · [apr_thread_pool.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L254)
 
 
 <a id="method-capi_63de5dbbfd2ba162"></a>
@@ -8397,10 +8397,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Parameter of the source C declaration. |
-| `timeout` | `apr_interval_time_t` | Parameter of the source C declaration. |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
+| `timeout` | `c.apr_interval_time_t` | The number of microseconds an idle thread should wait till it reaps itself |
 
 ```c
 APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_set ( apr_thread_pool_t * me , apr_interval_time_t timeout )
@@ -8408,17 +8408,15 @@ APU_DECLARE ( apr_interval_time_t ) apr_thread_pool_idle_wait_set ( apr_thread_p
 
 **Native result:** `apr_interval_time_t`.
 
-**Call shape:**
+**Call shape [`apr_thread_pool_idle_wait_set`](../os.lm2#L8346):**
 
 ```lm2
-os\thread\apr_util\thread_pool_idle_wait_set(me := input_me; timeout := input_timeout)
+os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [apr_thread_pool.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L248)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [apr_thread_pool.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L248) · [apr_thread_pool.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L242) · [apr_thread_pool.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L243)
 
 
 <a id="method-capi_d53e43e5987cda07"></a>
@@ -8426,13 +8424,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
-| `func` | `apr_thread_start_t` | The task function |
-| `param` | `void *` | The parameter for the task function |
-| `priority` | `apr_byte_t` | The priority of the task. |
-| `owner` | `void *` | Owner of this task. |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
+| `func` | `c.apr_thread_start_t` | The task function |
+| `param` | `@` | The parameter for the task function |
+| `priority` | `c.apr_byte_t` | The priority of the task. |
+| `owner` | `@` | Owner of this task. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_push ( apr_thread_pool_t * me , apr_thread_start_t func , void * param , apr_byte_t priority , void * owner )
@@ -8442,10 +8440,10 @@ Schedule a task to the bottom of the tasks of same priority.
 
 **Result:** APR_SUCCESS if the task had been scheduled successfully
 
-**Call shape:**
+**Call shape [`apr_thread_pool_push`](../os.lm2#L8402):**
 
 ```lm2
-os\thread\apr_util\thread_pool_push(me := input_me; func := input_func; param := input_param; priority := input_priority; owner := input_owner)
+os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priority input_owner)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8458,13 +8456,13 @@ Source: [apr_thread_pool.h:88](https://github.com/michael0xf/LMX/blob/43981fc237
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
-| `func` | `apr_thread_start_t` | The task function |
-| `param` | `void *` | The parameter for the task function |
-| `time` | `apr_interval_time_t` | Time in microseconds |
-| `owner` | `void *` | Owner of this task. |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
+| `func` | `c.apr_thread_start_t` | The task function |
+| `param` | `@` | The parameter for the task function |
+| `time` | `c.apr_interval_time_t` | Time in microseconds |
+| `owner` | `@` | Owner of this task. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_schedule ( apr_thread_pool_t * me , apr_thread_start_t func , void * param , apr_interval_time_t time , void * owner )
@@ -8474,10 +8472,10 @@ Schedule a task to be run after a delay
 
 **Result:** APR_SUCCESS if the task had been scheduled successfully
 
-**Call shape:**
+**Call shape [`apr_thread_pool_schedule`](../os.lm2#L8433):**
 
 ```lm2
-os\thread\apr_util\thread_pool_schedule(me := input_me; func := input_func; param := input_param; time := input_time; owner := input_owner)
+os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_time input_owner)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8490,9 +8488,9 @@ Source: [apr_thread_pool.h:102](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_scheduled_tasks_count ( apr_thread_pool_t * me )
@@ -8502,10 +8500,10 @@ Get the current number of scheduled tasks waiting in the queue
 
 **Result:** Number of scheduled tasks in the queue
 
-**Call shape:**
+**Call shape [`apr_thread_pool_scheduled_tasks_count`](../os.lm2#L8524):**
 
 ```lm2
-os\thread\apr_util\thread_pool_scheduled_tasks_count(me := input_me)
+os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8518,10 +8516,10 @@ Source: [apr_thread_pool.h:151](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `thd` | `apr_thread_t *` | The thread is executing a task |
-| `owner` | `void * *` | Pointer to receive owner of the task. |
+| `thd` | `@c.apr_thread_t` | The thread is executing a task |
+| `owner` | `@@` | Pointer to receive owner of the task. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_task_owner_get ( apr_thread_t * thd , void * * owner )
@@ -8531,10 +8529,10 @@ Get owner of the task currently been executed by the thread.
 
 **Result:** APR_SUCCESS if the owner is retrieved successfully
 
-**Call shape:**
+**Call shape [`apr_thread_pool_task_owner_get`](../os.lm2#L8462):**
 
 ```lm2
-os\thread\apr_util\thread_pool_task_owner_get(thd := input_thd; owner := input_owner)
+os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8547,10 +8545,10 @@ Source: [apr_thread_pool.h:283](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
-| `owner` | `void *` | Owner of the task |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
+| `owner` | `@` | Owner of the task |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_tasks_cancel ( apr_thread_pool_t * me , void * owner )
@@ -8563,10 +8561,10 @@ Cancel tasks submitted by the owner. If there is any task from the owner that is
 note: The task function should not be calling cancel, otherwise the function
 may get stuck forever. The function assert if it detect such a case.
 
-**Call shape:**
+**Call shape [`apr_thread_pool_tasks_cancel`](../os.lm2#L8448):**
 
 ```lm2
-os\thread\apr_util\thread_pool_tasks_cancel(me := input_me; owner := input_owner)
+os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8579,9 +8577,9 @@ Source: [apr_thread_pool.h:132](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_count ( apr_thread_pool_t * me )
@@ -8591,10 +8589,10 @@ Get the current number of tasks waiting in the queue
 
 **Result:** Number of tasks in the queue
 
-**Call shape:**
+**Call shape [`apr_thread_pool_tasks_count`](../os.lm2#L8531):**
 
 ```lm2
-os\thread\apr_util\thread_pool_tasks_count(me := input_me)
+os\thread\apr_util\thread_pool_tasks_count(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8607,9 +8605,9 @@ Source: [apr_thread_pool.h:144](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Parameter of the source C declaration. |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_high_count ( apr_thread_pool_t * me )
@@ -8617,17 +8615,15 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_high_count ( apr_thread_pool_t 
 
 **Native result:** `apr_size_t`.
 
-**Call shape:**
+**Call shape [`apr_thread_pool_tasks_high_count`](../os.lm2#L8536):**
 
 ```lm2
-os\thread\apr_util\thread_pool_tasks_high_count(me := input_me)
+os\thread\apr_util\thread_pool_tasks_high_count(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [apr_thread_pool.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L203)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [apr_thread_pool.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L203) · [apr_thread_pool.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L199)
 
 
 <a id="method-capi_3c84192d1f572ae8"></a>
@@ -8635,9 +8631,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Parameter of the source C declaration. |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_run_count ( apr_thread_pool_t * me )
@@ -8645,17 +8641,15 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_run_count ( apr_thread_pool_t *
 
 **Native result:** `apr_size_t`.
 
-**Call shape:**
+**Call shape [`apr_thread_pool_tasks_run_count`](../os.lm2#L8541):**
 
 ```lm2
-os\thread\apr_util\thread_pool_tasks_run_count(me := input_me)
+os\thread\apr_util\thread_pool_tasks_run_count(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [apr_thread_pool.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L195)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [apr_thread_pool.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L195) · [apr_thread_pool.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L191)
 
 
 <a id="method-capi_e23172f7a633e45b"></a>
@@ -8663,9 +8657,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_get ( apr_thread_pool_t * me )
@@ -8675,10 +8669,10 @@ Access function for the maximum number of threads
 
 **Result:** The current maximum number
 
-**Call shape:**
+**Call shape [`apr_thread_pool_thread_max_get`](../os.lm2#L8548):**
 
 ```lm2
-os\thread\apr_util\thread_pool_thread_max_get(me := input_me)
+os\thread\apr_util\thread_pool_thread_max_get(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8691,10 +8685,10 @@ Source: [apr_thread_pool.h:260](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
-| `cnt` | `apr_size_t` | Number of threads |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
+| `cnt` | `c.apr_size_t` | Number of threads |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_set ( apr_thread_pool_t * me , apr_size_t cnt )
@@ -8704,10 +8698,10 @@ Access function for the maximum number of threads.
 
 **Result:** The original maximum number of threads
 
-**Call shape:**
+**Call shape [`apr_thread_pool_thread_max_set`](../os.lm2#L8369):**
 
 ```lm2
-os\thread\apr_util\thread_pool_thread_max_set(me := input_me; cnt := input_cnt)
+os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8720,9 +8714,9 @@ Source: [apr_thread_pool.h:228](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_count ( apr_thread_pool_t * me )
@@ -8732,10 +8726,10 @@ Get the current number of threads
 
 **Result:** Total number of threads
 
-**Call shape:**
+**Call shape [`apr_thread_pool_threads_count`](../os.lm2#L8555):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threads_count(me := input_me)
+os\thread\apr_util\thread_pool_threads_count(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8748,9 +8742,9 @@ Source: [apr_thread_pool.h:158](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Parameter of the source C declaration. |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_high_count ( apr_thread_pool_t * me )
@@ -8758,17 +8752,15 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_high_count ( apr_thread_pool_
 
 **Native result:** `apr_size_t`.
 
-**Call shape:**
+**Call shape [`apr_thread_pool_threads_high_count`](../os.lm2#L8560):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threads_high_count(me := input_me)
+os\thread\apr_util\thread_pool_threads_high_count(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [apr_thread_pool.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L211)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [apr_thread_pool.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L211) · [apr_thread_pool.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L207)
 
 
 <a id="method-capi_5265a2d5e74dc28a"></a>
@@ -8776,9 +8768,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | Parameter of the source C declaration. |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_idle_timeout_count ( apr_thread_pool_t * me )
@@ -8786,17 +8778,15 @@ APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_idle_timeout_count ( apr_thre
 
 **Native result:** `apr_size_t`.
 
-**Call shape:**
+**Call shape [`apr_thread_pool_threads_idle_timeout_count`](../os.lm2#L8565):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threads_idle_timeout_count(me := input_me)
+os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [apr_thread_pool.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L219)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [apr_thread_pool.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L219) · [apr_thread_pool.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_thread_pool.h#L215)
 
 
 <a id="method-capi_63c46f447c13c4e3"></a>
@@ -8804,9 +8794,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_get ( apr_thread_pool_t * me )
@@ -8816,10 +8806,10 @@ Access function for the threshold of tasks in queue to trigger a new thread.
 
 **Result:** The current threshold
 
-**Call shape:**
+**Call shape [`apr_thread_pool_threshold_get`](../os.lm2#L8572):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threshold_get(me := input_me)
+os\thread\apr_util\thread_pool_threshold_get(input_me)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8832,10 +8822,10 @@ Source: [apr_thread_pool.h:276](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
-| `val` | `apr_size_t` | Parameter of the source C declaration. |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
+| `val` | `c.apr_size_t` | — |
 
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_set ( apr_thread_pool_t * me , apr_size_t val )
@@ -8845,10 +8835,10 @@ Access function for the threshold of tasks in queue to trigger a new thread.
 
 **Result:** The original threshold
 
-**Call shape:**
+**Call shape [`apr_thread_pool_threshold_set`](../os.lm2#L8382):**
 
 ```lm2
-os\thread\apr_util\thread_pool_threshold_set(me := input_me; val := input_val)
+os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8861,13 +8851,13 @@ Source: [apr_thread_pool.h:267](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `me` | `apr_thread_pool_t *` | The thread pool |
-| `func` | `apr_thread_start_t` | The task function |
-| `param` | `void *` | The parameter for the task function |
-| `priority` | `apr_byte_t` | The priority of the task. |
-| `owner` | `void *` | Owner of this task. |
+| `me` | `@c.apr_thread_pool_t` | The thread pool |
+| `func` | `c.apr_thread_start_t` | The task function |
+| `param` | `@` | The parameter for the task function |
+| `priority` | `c.apr_byte_t` | The priority of the task. |
+| `owner` | `@` | Owner of this task. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_top ( apr_thread_pool_t * me , apr_thread_start_t func , void * param , apr_byte_t priority , void * owner )
@@ -8877,10 +8867,10 @@ Schedule a task to the top of the tasks of same priority.
 
 **Result:** APR_SUCCESS if the task had been scheduled successfully
 
-**Call shape:**
+**Call shape [`apr_thread_pool_top`](../os.lm2#L8413):**
 
 ```lm2
-os\thread\apr_util\thread_pool_top(me := input_me; func := input_func; param := input_param; priority := input_priority; owner := input_owner)
+os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priority input_owner)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8893,11 +8883,11 @@ Source: [apr_thread_pool.h:117](https://github.com/michael0xf/LMX/blob/43981fc23
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | The pool to allocate out of |
-| `uri` | `const char *` | The uri to parse |
-| `uptr` | `apr_uri_t *` | The apr_uri_t to fill out |
+| `p` | `@c.apr_pool_t` | The pool to allocate out of |
+| `uri` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The uri to parse |
+| `uptr` | `@c.apr_uri_t` | The apr_uri_t to fill out |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_uri_parse ( apr_pool_t * p , const char * uri , apr_uri_t * uptr )
@@ -8907,10 +8897,10 @@ Parse a given URI, fill in all supplied fields of a apr_uri_t structure. This el
 
 **Result:** APR_SUCCESS for success or error code
 
-**Call shape:**
+**Call shape [`apr_uri_parse`](../net.lm2#L865):**
 
 ```lm2
-net\apr_util\uri_parse(p := input_p; uri := input_uri; uptr := input_uptr)
+net\apr_util\uri_parse(input_p input_uri input_uptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8923,11 +8913,11 @@ Source: [apr_uri.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | The pool to allocate out of |
-| `hostinfo` | `const char *` | The hostinfo string to parse |
-| `uptr` | `apr_uri_t *` | The apr_uri_t to fill out |
+| `p` | `@c.apr_pool_t` | The pool to allocate out of |
+| `hostinfo` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The hostinfo string to parse |
+| `uptr` | `@c.apr_uri_t` | The apr_uri_t to fill out |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_uri_parse_hostinfo ( apr_pool_t * p , const char * hostinfo , apr_uri_t * uptr )
@@ -8937,10 +8927,10 @@ Special case for CONNECT parsing: it comes with the hostinfo part only
 
 **Result:** APR_SUCCESS for success or error code
 
-**Call shape:**
+**Call shape [`apr_uri_parse_hostinfo`](../net.lm2#L849):**
 
 ```lm2
-net\apr_util\uri_parse_hostinfo(p := input_p; hostinfo := input_hostinfo; uptr := input_uptr)
+net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8953,9 +8943,9 @@ Source: [apr_uri.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `scheme_str` | `const char *` | The string that contains the current scheme |
+| `scheme_str` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The string that contains the current scheme |
 
 ```c
 APU_DECLARE ( apr_port_t ) apr_uri_port_of_scheme ( const char * scheme_str )
@@ -8965,10 +8955,10 @@ Return the default port for a given scheme. The schemes recognized are http, ftp
 
 **Result:** The default port for this scheme
 
-**Call shape:**
+**Call shape [`apr_uri_port_of_scheme`](../net.lm2#L813):**
 
 ```lm2
-net\apr_util\uri_port_of_scheme(scheme_str := input_scheme_str)
+net\apr_util\uri_port_of_scheme(input_scheme_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -8981,10 +8971,10 @@ Source: [apr_uri.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | The pool to allocate out of |
-| `uptr` | `const apr_uri_t *` | All of the parts of the uri |
+| `p` | `@c.apr_pool_t` | The pool to allocate out of |
+| `uptr` | `c.lmx_platform_extra_apr_util_readonly_apr_uri_t_b0a10b6757` | All of the parts of the uri |
 | `flags` | `unsigned` | How to unparse the uri.  One of:  APR_URI_UNP_OMITSITEPART        Suppress "scheme://user\@site:port" APR_URI_UNP_OMITUSER            Just omit user APR_URI_UNP_OMITPASSWORD        Just omit password APR_URI_UNP_OMITUSERINFO        Omit "user:password\@" part APR_URI_UNP_REVEALPASSWORD      Show plain text password (default: show XXXXXXXX) APR_URI_UNP_OMITPATHINFO        Show "scheme://user\@site:port" only APR_URI_UNP_OMITQUERY           Omit "?queryarg" or "#fragment" |
 
 ```c
@@ -8995,10 +8985,10 @@ Unparse a apr_uri_t structure to an URI string. Optionally suppress the password
 
 **Result:** The uri as a string
 
-**Call shape:**
+**Call shape [`apr_uri_unparse`](../net.lm2#L833):**
 
 ```lm2
-net\apr_util\uri_unparse(p := input_p; uptr := input_uptr; flags := input_flags)
+net\apr_util\uri_unparse(input_p input_uptr input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9011,10 +9001,10 @@ Source: [apr_uri.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `char *` | The buffer to place the formatted UUID string into. It must be at least APR_UUID_FORMATTED_LENGTH + 1 bytes long to hold the formatted UUID and a null terminator |
-| `uuid` | `const apr_uuid_t *` | The UUID to format |
+| `buffer` | `@char` | The buffer to place the formatted UUID string into. It must be at least APR_UUID_FORMATTED_LENGTH + 1 bytes long to hold the formatted UUID and a null terminator |
+| `uuid` | `c.lmx_platform_extra_apr_util_readonly_apr_uuid_t_5f2d5ba7d1` | The UUID to format |
 
 ```c
 APU_DECLARE ( void ) apr_uuid_format ( char * buffer , const apr_uuid_t * uuid )
@@ -9024,10 +9014,10 @@ Format a UUID into a string, following the standard format
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_uuid_format`](../random.lm2#L171):**
 
 ```lm2
-random\apr_util\uuid_format(buffer := input_buffer; uuid := input_uuid)
+random\apr_util\uuid_format(input_buffer input_uuid)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9040,9 +9030,9 @@ Source: [apr_uuid.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `uuid` | `apr_uuid_t *` | The resulting UUID |
+| `uuid` | `@c.apr_uuid_t` | The resulting UUID |
 
 ```c
 APU_DECLARE ( void ) apr_uuid_get ( apr_uuid_t * uuid )
@@ -9052,10 +9042,10 @@ Generate and return a (new) UUID
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_uuid_get`](../random.lm2#L181):**
 
 ```lm2
-random\apr_util\uuid_get(uuid := input_uuid)
+random\apr_util\uuid_get(input_uuid)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9068,10 +9058,10 @@ Source: [apr_uuid.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `uuid` | `apr_uuid_t *` | The resulting UUID |
-| `uuid_str` | `const char *` | The formatted UUID |
+| `uuid` | `@c.apr_uuid_t` | The resulting UUID |
+| `uuid_str` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The formatted UUID |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_uuid_parse ( apr_uuid_t * uuid , const char * uuid_str )
@@ -9081,10 +9071,10 @@ Parse a standard-format string into a UUID
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_uuid_parse`](../random.lm2#L158):**
 
 ```lm2
-random\apr_util\uuid_parse(uuid := input_uuid; uuid_str := input_uuid_str)
+random\apr_util\uuid_parse(input_uuid input_uuid_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9097,9 +9087,9 @@ Source: [apr_uuid.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `convset` | `apr_xlate_t *` | The codepage translation handle to close |
+| `convset` | `@c.apr_xlate_t` | The codepage translation handle to close |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_close ( apr_xlate_t * convset )
@@ -9112,10 +9102,10 @@ in this instance of apr-util (i.e., APR_HAS_XLATE is undefined).
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_xlate_close`](../text.lm2#L8442):**
 
 ```lm2
-text\unicode\apr_util\xlate_close(convset := input_convset)
+text\unicode\apr_util\xlate_close(input_convset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9128,13 +9118,13 @@ Source: [apr_xlate.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `convset` | `apr_xlate_t *` | The handle allocated by apr_xlate_open, specifying the parameters of conversion |
-| `inbuf` | `const char *` | The address of the source buffer |
-| `inbytes_left` | `apr_size_t *` | Input: the amount of input data to be translated Output: the amount of input data not yet translated |
-| `outbuf` | `char *` | The address of the destination buffer |
-| `outbytes_left` | `apr_size_t *` | Input: the size of the output buffer Output: the amount of the output buffer not yet used |
+| `convset` | `@c.apr_xlate_t` | The handle allocated by apr_xlate_open, specifying the parameters of conversion |
+| `inbuf` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The address of the source buffer |
+| `inbytes_left` | `@c.apr_size_t` | Input: the amount of input data to be translated Output: the amount of input data not yet translated |
+| `outbuf` | `@char` | The address of the destination buffer |
+| `outbytes_left` | `@c.apr_size_t` | Input: the size of the output buffer Output: the amount of the output buffer not yet used |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_conv_buffer ( apr_xlate_t * convset , const char * inbuf , apr_size_t * inbytes_left , char * outbuf , apr_size_t * outbytes_left )
@@ -9155,10 +9145,10 @@ mode only works from version 1.1.0 onwards)
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_xlate_conv_buffer`](../text.lm2#L8372):**
 
 ```lm2
-text\unicode\apr_util\xlate_conv_buffer(convset := input_convset; inbuf := input_inbuf; inbytes_left := input_inbytes_left; outbuf := input_outbuf; outbytes_left := input_outbytes_left)
+text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9171,10 +9161,10 @@ Source: [apr_xlate.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `convset` | `apr_xlate_t *` | The handle allocated by apr_xlate_open, specifying the parameters of conversion |
-| `inchar` | `unsigned char` | The single-byte character to convert. |
+| `convset` | `@c.apr_xlate_t` | The handle allocated by apr_xlate_open, specifying the parameters of conversion |
+| `inchar` | `c.lmx_platform_extra_apr_util_unsigned_char_5d37433788` | The single-byte character to convert. |
 
 ```c
 APU_DECLARE ( apr_int32_t ) apr_xlate_conv_byte ( apr_xlate_t * convset , unsigned char inchar )
@@ -9187,10 +9177,10 @@ Convert a single-byte character from one charset to another.
 warning: This only works when converting between single-byte character sets.
 -1 will be returned if the conversion can't be performed.
 
-**Call shape:**
+**Call shape [`apr_xlate_conv_byte`](../text.lm2#L8385):**
 
 ```lm2
-text\unicode\apr_util\xlate_conv_byte(convset := input_convset; inchar := input_inchar)
+text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9203,9 +9193,9 @@ Source: [apr_xlate.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `convset` | `apr_xlate_t *` | The handle allocated by apr_xlate_open, specifying the parameters of conversion |
+| `convset` | `@c.apr_xlate_t` | The handle allocated by apr_xlate_open, specifying the parameters of conversion |
 | `inchar` | `char` | The character to convert |
 | `outchar` | `char` | The converted character |
 
@@ -9217,10 +9207,10 @@ The purpose of apr_xlate_conv_char is to translate one character at a time. This
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_xlate_conv_char`](../text.lm2#L8401):**
 
 ```lm2
-text\unicode\apr_util\xlate_conv_char(convset := input_convset; inchar := input_inchar; outchar := input_outchar)
+text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9233,12 +9223,12 @@ Source: [apr_xlate.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `convset` | `apr_xlate_t * *` | The handle to be filled in by this function |
-| `topage` | `const char *` | The name of the target charset |
-| `frompage` | `const char *` | The name of the source charset |
-| `pool` | `apr_pool_t *` | The pool to use |
+| `convset` | `@@c.apr_xlate_t` | The handle to be filled in by this function |
+| `topage` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The name of the target charset |
+| `frompage` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The name of the source charset |
+| `pool` | `@c.apr_pool_t` | The pool to use |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_open ( apr_xlate_t * * convset , const char * topage , const char * frompage , apr_pool_t * pool )
@@ -9264,10 +9254,10 @@ apr-util at all (i.e., APR_HAS_XLATE is undefined).
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_xlate_open`](../text.lm2#L8431):**
 
 ```lm2
-text\unicode\apr_util\xlate_open(convset := input_convset; topage := input_topage; frompage := input_frompage; pool := input_pool)
+text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9280,10 +9270,10 @@ Source: [apr_xlate.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `convset` | `apr_xlate_t *` | The handle allocated by apr_xlate_open, specifying the parameters of conversion |
-| `onoff` | `int *` | Output: whether or not the conversion is single-byte-only |
+| `convset` | `@c.apr_xlate_t` | The handle allocated by apr_xlate_open, specifying the parameters of conversion |
+| `onoff` | `@int` | Output: whether or not the conversion is single-byte-only |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_sb_get ( apr_xlate_t * convset , int * onoff )
@@ -9296,10 +9286,10 @@ in this instance of apr-util (i.e., APR_HAS_XLATE is undefined).
 
 **Native result:** `apr_status_t`.
 
-**Call shape:**
+**Call shape [`apr_xlate_sb_get`](../text.lm2#L8414):**
 
 ```lm2
-text\unicode\apr_util\xlate_sb_get(convset := input_convset; onoff := input_onoff)
+text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9312,10 +9302,10 @@ Source: [apr_xlate.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | The pool to allocate out of |
-| `elem` | `const apr_xml_elem *` | The XML element to empty |
+| `p` | `@c.apr_pool_t` | The pool to allocate out of |
+| `elem` | `c.lmx_platform_extra_apr_util_readonly_apr_xml_elem_1d4682f8ce` | The XML element to empty |
 
 ```c
 APU_DECLARE ( const char * ) apr_xml_empty_elem ( apr_pool_t * p , const apr_xml_elem * elem )
@@ -9325,10 +9315,10 @@ empty XML element
 
 **Result:** the string that was stored in the XML element
 
-**Call shape:**
+**Call shape [`apr_xml_empty_elem`](../document.lm2#L96152):**
 
 ```lm2
-document\xml\apr_util\xml_empty_elem(p := input_p; elem := input_elem)
+document\xml\apr_util\xml_empty_elem(input_p input_elem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9341,10 +9331,10 @@ Source: [apr_xml.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `uri_array` | `apr_array_header_t *` | array to insert into |
-| `uri` | `const char *` | The uri to insert |
+| `uri_array` | `@c.apr_array_header_t` | array to insert into |
+| `uri` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The uri to insert |
 
 ```c
 APU_DECLARE ( int ) apr_xml_insert_uri ( apr_array_header_t * uri_array , const char * uri )
@@ -9354,10 +9344,10 @@ return the URI's (existing) index, or insert it and return a new index
 
 **Result:** int The uri's index
 
-**Call shape:**
+**Call shape [`apr_xml_insert_uri`](../document.lm2#L96114):**
 
 ```lm2
-document\xml\apr_util\xml_insert_uri(uri_array := input_uri_array; uri := input_uri)
+document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9370,13 +9360,13 @@ Source: [apr_xml.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | The pool for allocating the parse results. |
-| `parser` | `apr_xml_parser * *` | A pointer to *parser (needed so calling function can get errors), will be set to NULL on successful completion. |
-| `ppdoc` | `apr_xml_doc * *` | A pointer to *apr_xml_doc (which has the parsed results in it) |
-| `xmlfd` | `apr_file_t *` | A file to read from. |
-| `buffer_length` | `apr_size_t` | Buffer length which would be suitable |
+| `p` | `@c.apr_pool_t` | The pool for allocating the parse results. |
+| `parser` | `@@c.apr_xml_parser` | A pointer to *parser (needed so calling function can get errors), will be set to NULL on successful completion. |
+| `ppdoc` | `@@c.apr_xml_doc` | A pointer to *apr_xml_doc (which has the parsed results in it) |
+| `xmlfd` | `@c.apr_file_t` | A file to read from. |
+| `buffer_length` | `c.apr_size_t` | Buffer length which would be suitable |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parse_file ( apr_pool_t * p , apr_xml_parser * * parser , apr_xml_doc * * ppdoc , apr_file_t * xmlfd , apr_size_t buffer_length )
@@ -9386,10 +9376,10 @@ Parse a File, producing a xml_doc
 
 **Result:** Any errors found during parsing.
 
-**Call shape:**
+**Call shape [`apr_xml_parse_file`](../document.lm2#L96231):**
 
 ```lm2
-document\xml\apr_util\xml_parse_file(p := input_p; parser := input_parser; ppdoc := input_ppdoc; xmlfd := input_xmlfd; buffer_length := input_buffer_length)
+document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlfd input_buffer_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9402,11 +9392,11 @@ Source: [apr_xml.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | The pool to allocate out of |
-| `pdoc` | `apr_xml_doc *` | The apr_xml_doc to convert. |
-| `convset` | `apr_xlate_t *` | Parameter of the source C declaration. |
+| `p` | `@c.apr_pool_t` | The pool to allocate out of |
+| `pdoc` | `@c.apr_xml_doc` | The apr_xml_doc to convert. |
+| `convset` | `@c.apr_xlate_t` | — |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parser_convert_doc ( apr_pool_t * p , apr_xml_doc * pdoc , apr_xlate_t * convset )
@@ -9416,10 +9406,10 @@ Convert parsed tree in EBCDIC
 
 **Result:** Any errors found during conversion.
 
-**Call shape:**
+**Call shape [`apr_xml_parser_convert_doc`](../document.lm2#L96198):**
 
 ```lm2
-document\xml\apr_util\xml_parser_convert_doc(p := input_p; pdoc := input_pdoc; convset := input_convset)
+document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9432,9 +9422,9 @@ Source: [apr_xml.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `apr_pool_t *` | The pool for allocating the parser and the parse results. |
+| `pool` | `@c.apr_pool_t` | The pool for allocating the parser and the parse results. |
 
 ```c
 APU_DECLARE ( apr_xml_parser * ) apr_xml_parser_create ( apr_pool_t * pool )
@@ -9444,10 +9434,10 @@ Create an XML parser
 
 **Result:** The new parser.
 
-**Call shape:**
+**Call shape [`apr_xml_parser_create`](../document.lm2#L96290):**
 
 ```lm2
-document\xml\apr_util\xml_parser_create(pool := input_pool)
+document\xml\apr_util\xml_parser_create(input_pool)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9460,10 +9450,10 @@ Source: [apr_xml.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `apr_xml_parser *` | The XML parser for parsing this data. |
-| `pdoc` | `apr_xml_doc * *` | The resulting parse information. May be NULL to simply terminate the parsing without fetching the info. |
+| `parser` | `@c.apr_xml_parser` | The XML parser for parsing this data. |
+| `pdoc` | `@@c.apr_xml_doc` | The resulting parse information. May be NULL to simply terminate the parsing without fetching the info. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parser_done ( apr_xml_parser * parser , apr_xml_doc * * pdoc )
@@ -9473,10 +9463,10 @@ Terminate the parsing and return the result Use apr_xml_parser_geterror() to get
 
 **Result:** Any errors found during the final stage of parsing.
 
-**Call shape:**
+**Call shape [`apr_xml_parser_done`](../document.lm2#L96278):**
 
 ```lm2
-document\xml\apr_util\xml_parser_done(parser := input_parser; pdoc := input_pdoc)
+document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9489,11 +9479,11 @@ Source: [apr_xml.h:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `apr_xml_parser *` | The XML parser for parsing this data. |
-| `data` | `const char *` | The data to parse. |
-| `len` | `apr_size_t` | The length of the data. |
+| `parser` | `@c.apr_xml_parser` | The XML parser for parsing this data. |
+| `data` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The data to parse. |
+| `len` | `c.apr_size_t` | The length of the data. |
 
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parser_feed ( apr_xml_parser * parser , const char * data , apr_size_t len )
@@ -9503,10 +9493,10 @@ Feed input into the parser Use apr_xml_parser_geterror() to get more error infor
 
 **Result:** Any errors found during parsing.
 
-**Call shape:**
+**Call shape [`apr_xml_parser_feed`](../document.lm2#L96247):**
 
 ```lm2
-document\xml\apr_util\xml_parser_feed(parser := input_parser; data := input_data; len := input_len)
+document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9519,11 +9509,11 @@ Source: [apr_xml.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `apr_xml_parser *` | The XML parser to query for errors. |
-| `errbuf` | `char *` | A buffer for storing error text. |
-| `errbufsize` | `apr_size_t` | The length of the error text buffer. |
+| `parser` | `@c.apr_xml_parser` | The XML parser to query for errors. |
+| `errbuf` | `@char` | A buffer for storing error text. |
+| `errbufsize` | `c.apr_size_t` | The length of the error text buffer. |
 
 ```c
 APU_DECLARE ( char * ) apr_xml_parser_geterror ( apr_xml_parser * parser , char * errbuf , apr_size_t errbufsize )
@@ -9533,10 +9523,10 @@ Fetch additional error information from the parser.
 
 **Result:** The error buffer
 
-**Call shape:**
+**Call shape [`apr_xml_parser_geterror`](../document.lm2#L96263):**
 
 ```lm2
-document\xml\apr_util\xml_parser_geterror(parser := input_parser; errbuf := input_errbuf; errbufsize := input_errbufsize)
+document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbufsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9549,10 +9539,10 @@ Source: [apr_xml.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | The pool to allocate out of |
-| `elem` | `apr_xml_elem *` | The element to quote |
+| `p` | `@c.apr_pool_t` | The pool to allocate out of |
+| `elem` | `@c.apr_xml_elem` | The element to quote |
 
 ```c
 APU_DECLARE ( void ) apr_xml_quote_elem ( apr_pool_t * p , apr_xml_elem * elem )
@@ -9562,10 +9552,10 @@ Quote an XML element
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_xml_quote_elem`](../document.lm2#L96210):**
 
 ```lm2
-document\xml\apr_util\xml_quote_elem(p := input_p; elem := input_elem)
+document\xml\apr_util\xml_quote_elem(input_p input_elem)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9578,10 +9568,10 @@ Source: [apr_xml.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | The pool to allocate out of |
-| `s` | `const char *` | The string to quote |
+| `p` | `@c.apr_pool_t` | The pool to allocate out of |
+| `s` | `c.lmx_platform_extra_apr_util_readonly_char_3892ea95aa` | The string to quote |
 | `quotes` | `int` | If quotes is true, then replace '"' with '\"'. |
 
 ```c
@@ -9595,10 +9585,10 @@ quote an XML string Replace '\<', '\>', and '\&' with '\<', '\>', and '\&'.
 note: If the string does not contain special characters, it is not
 duplicated into the pool and the original string is returned.
 
-**Call shape:**
+**Call shape [`apr_xml_quote_string`](../document.lm2#L96168):**
 
 ```lm2
-document\xml\apr_util\xml_quote_string(p := input_p; s := input_s; quotes := input_quotes)
+document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9611,15 +9601,15 @@ Source: [apr_xml.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `apr_pool_t *` | The pool to allocate out of |
-| `elem` | `const apr_xml_elem *` | The XML element to convert |
+| `p` | `@c.apr_pool_t` | The pool to allocate out of |
+| `elem` | `c.lmx_platform_extra_apr_util_readonly_apr_xml_elem_1d4682f8ce` | The XML element to convert |
 | `style` | `int` | How to covert the XML.  One of:  APR_XML_X2T_FULL                start tag, contents, end tag APR_XML_X2T_INNER               contents only APR_XML_X2T_LANG_INNER          xml:lang + inner contents APR_XML_X2T_FULL_NS_LANG        FULL + ns defns + xml:lang APR_XML_X2T_PARSED              original prefixes |
-| `namespaces` | `apr_array_header_t *` | The namespace of the current XML element |
-| `ns_map` | `int *` | Namespace mapping |
-| `pbuf` | `const char * *` | Buffer to put the converted text into |
-| `psize` | `apr_size_t *` | Size of the converted text |
+| `namespaces` | `@c.apr_array_header_t` | The namespace of the current XML element |
+| `ns_map` | `@int` | Namespace mapping |
+| `pbuf` | `c.lmx_platform_extra_apr_util_readonly_char_5e6d4aaadd` | Buffer to put the converted text into |
+| `psize` | `@c.apr_size_t` | Size of the converted text |
 
 ```c
 APU_DECLARE ( void ) apr_xml_to_text ( apr_pool_t * p , const apr_xml_elem * elem , int style , apr_array_header_t * namespaces , int * ns_map , const char * * pbuf , apr_size_t * psize )
@@ -9629,10 +9619,10 @@ Converts an XML element tree to flat text
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apr_xml_to_text`](../document.lm2#L96138):**
 
 ```lm2
-document\xml\apr_util\xml_to_text(p := input_p; elem := input_elem; style := input_style; namespaces := input_namespaces; ns_map := input_ns_map; pbuf := input_pbuf; psize := input_psize)
+document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespaces input_ns_map input_pbuf input_psize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9645,9 +9635,9 @@ Source: [apr_xml.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pvsn` | `apr_version_t *` | Pointer to a version structure for returning the version information. |
+| `pvsn` | `@c.apr_version_t` | Pointer to a version structure for returning the version information. |
 
 ```c
 APU_DECLARE ( void ) apu_version ( apr_version_t * pvsn )
@@ -9657,10 +9647,10 @@ Return APR-util's version information information in a numeric form.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`apu_version`](../os.lm2#L1535):**
 
 ```lm2
-os\apr_util\apu_version(pvsn := input_pvsn)
+os\apr_util\apu_version(input_pvsn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -9683,7 +9673,7 @@ Return APU's version information as a string.
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`apu_version_string`](../os.lm2#L1511):**
 
 ```lm2
 os\apr_util\apu_version_string()

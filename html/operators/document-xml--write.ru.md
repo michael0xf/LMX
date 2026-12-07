@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96313) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96317) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-write"></a>
 ## Потоковая запись и сериализация
@@ -24,14 +24,14 @@ Writer последовательно открывает и закрывает �
 | `writer`, `doc`, `ctxt`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `format`, `name`, `content`, `varargs`, `argptr`, `prefix`, `namespaceURI`, `len` | Имя/namespace элемента или атрибута, текст и его длина; format получает значения форматирования. Indent/quotechar/standalone задают форму XML-вывода. |
 
-- [`document\xml\xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L109030)
+- [`document\xml\xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L109034)
 
   Освободить все ресурсы, связанные с автором
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L109034):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeTextWriter(writer := input_writer)
+  document\xml\libxml2\xmlFreeTextWriter(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -40,16 +40,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6f964c6f06adf350).
 
-- [`document\xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L107756)
+- [`document\xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L107760)
 
   Конструкторы и деструктор
 
   **Результат:** новый xmlTextWriter или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L107760):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriter(out := input_out)
+  document\xml\libxml2\xmlNewTextWriter(input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -58,16 +58,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a366f744942abbe8).
 
-- [`document\xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L106213)
+- [`document\xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L106217)
 
   Создайте новую structure xmlTextWriter с `doc` в качестве вывода.
 
   **Результат:** новый xmlTextWriter или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L106217):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterDoc(doc := input_doc; compression := input_compression)
+  document\xml\libxml2\xmlNewTextWriterDoc(input_doc input_compression)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -76,16 +76,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_322d9762552e0acb).
 
-- [`document\xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L98049)
+- [`document\xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L98053)
 
   Создайте новую structure xmlTextWriter с `uri` в качестве вывода.
 
   **Результат:** новый xmlTextWriter или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L98053):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterFilename(uri := input_uri; compression := input_compression)
+  document\xml\libxml2\xmlNewTextWriterFilename(input_uri input_compression)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -94,12 +94,12 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f300d6ea54c56519).
 
-- [`document\xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L100508)
+- [`document\xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L100512)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L100512):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterMemory(buf := input_buf; compression := input_compression)
+  document\xml\libxml2\xmlNewTextWriterMemory(input_buf input_compression)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -108,12 +108,12 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f440a3c1dcc377db).
 
-- [`document\xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L103541)
+- [`document\xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L103545)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L103545):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterPushParser(ctxt := input_ctxt; compression := input_compression)
+  document\xml\libxml2\xmlNewTextWriterPushParser(input_ctxt input_compression)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,16 +122,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9e86eef5c6dd226d).
 
-- [`document\xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L101668)
+- [`document\xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L101672)
 
   Создайте новую structure xmlTextWriter с `doc` в качестве выходных данных, начиная с `node`.
 
   **Результат:** новый xmlTextWriter или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L101672):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextWriterTree(doc := input_doc; node := input_node; compression := input_compression)
+  document\xml\libxml2\xmlNewTextWriterTree(input_doc input_node input_compression)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,16 +140,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12b9cc3105653c08).
 
-- [`document\xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L108923)
+- [`document\xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L108927)
 
   Очищает и закрывает output buffer.
 
   **Результат:** код xmlParserErrors.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L108927):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterClose(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterClose(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -158,16 +158,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bf1b107c2a55d00c).
 
-- [`document\xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L108930)
+- [`document\xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L108934)
 
   Завершите текущий элемент XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L108934):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndAttribute(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndAttribute(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,16 +176,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a7b219363f4f15c0).
 
-- [`document\xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L108937)
+- [`document\xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L108941)
 
   Завершите раздел xml CDATA.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L108941):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndCDATA(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndCDATA(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -194,16 +194,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efff81943ea33e80).
 
-- [`document\xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L108944)
+- [`document\xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L108948)
 
   Завершить текущий комментарий XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L108948):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndComment(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndComment(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -212,16 +212,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4d72d942b01a0c37).
 
-- [`document\xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L108979)
+- [`document\xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L108983)
 
   Завершить XML-документ. Все открытые элементы закрываются, а содержимое сбрасывается на выход.
 
   **Результат:** записанные byte или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L108983):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDocument(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndDocument(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -230,16 +230,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c2aa374913e5915f).
 
-- [`document\xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L108986)
+- [`document\xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L108990)
 
   Завершите текущий элемент XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L108990):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndElement(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndElement(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -248,16 +248,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dbcd6bd04f5d285b).
 
-- [`document\xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L108993)
+- [`document\xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L108997)
 
   Завершите текущий XML PI.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L108997):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndPI(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndPI(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -266,16 +266,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1c1cfc730847821d).
 
-- [`document\xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L109000)
+- [`document\xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L109004)
 
   разное
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L109004):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterFlush(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterFlush(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -284,16 +284,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4dd08a59b906a586).
 
-- [`document\xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L109007)
+- [`document\xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L109011)
 
   Завершите текущий элемент XML. Записывает закрывающий тег, даже если элемент пуст.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L109011):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterFullEndElement(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterFullEndElement(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -302,16 +302,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cf5620fb7538f0fd).
 
-- [`document\xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L105617)
+- [`document\xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L105621)
 
   Отступ
 
   **Результат:** -1 при ошибке или 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L105621):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterSetIndent(writer := input_writer; indent := input_indent)
+  document\xml\libxml2\xmlTextWriterSetIndent(input_writer input_indent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -320,16 +320,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dba8415bb8a9a184).
 
-- [`document\xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L105576)
+- [`document\xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L105580)
 
   Установить отступ string.
 
   **Результат:** -1 при ошибке или 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L105580):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterSetIndentString(writer := input_writer; str := input_str)
+  document\xml\libxml2\xmlTextWriterSetIndentString(input_writer input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -338,16 +338,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e7400c859c4f0b15).
 
-- [`document\xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L105603)
+- [`document\xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L105607)
 
   Установите символ, используемый для цитирования атрибутов.
 
   **Результат:** -1 при ошибке или 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L105607):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterSetQuoteChar(writer := input_writer; quotechar := input_quotechar)
+  document\xml\libxml2\xmlTextWriterSetQuoteChar(input_writer input_quotechar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -356,16 +356,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c76b122887941fe7).
 
-- [`document\xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L105539)
+- [`document\xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L105543)
 
   Атрибуты
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L105543):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartAttribute(writer := input_writer; name := input_name)
+  document\xml\libxml2\xmlTextWriterStartAttribute(input_writer input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -374,16 +374,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c4c1b9751481adc7).
 
-- [`document\xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105126)
+- [`document\xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105130)
 
   Запустите атрибут xml с поддержкой namespace.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105130):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartAttributeNS(writer := input_writer; prefix := input_prefix; name := input_name; namespaceURI := input_namespaceURI)
+  document\xml\libxml2\xmlTextWriterStartAttributeNS(input_writer input_prefix input_name input_namespaceURI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -392,16 +392,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_51d6c54f1f9dc74c).
 
-- [`document\xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L109014)
+- [`document\xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L109018)
 
   CDATA
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L109018):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartCDATA(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterStartCDATA(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -410,16 +410,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_445775d7c72902ae).
 
-- [`document\xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L109021)
+- [`document\xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L109025)
 
   Комментарии
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L109025):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartComment(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterStartComment(input_writer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -428,16 +428,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_42df5c5263484510).
 
-- [`document\xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L105488)
+- [`document\xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L105492)
 
   Документ
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L105492):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDocument(writer := input_writer; version := input_version; encoding := input_encoding; standalone := input_standalone)
+  document\xml\libxml2\xmlTextWriterStartDocument(input_writer input_version input_encoding input_standalone)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -446,16 +446,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6f1ad92701837bd4).
 
-- [`document\xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L105563)
+- [`document\xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L105567)
 
   Элементы
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L105567):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartElement(writer := input_writer; name := input_name)
+  document\xml\libxml2\xmlTextWriterStartElement(input_writer input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -464,16 +464,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d70c0ea22e04b775).
 
-- [`document\xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L105136)
+- [`document\xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L105140)
 
   Запустите элемент xml с поддержкой namespace.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L105140):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartElementNS(writer := input_writer; prefix := input_prefix; name := input_name; namespaceURI := input_namespaceURI)
+  document\xml\libxml2\xmlTextWriterStartElementNS(input_writer input_prefix input_name input_namespaceURI)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -482,16 +482,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8ec99a7302cd4bec).
 
-- [`document\xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L105589)
+- [`document\xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L105593)
 
   PI's
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L105593):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartPI(writer := input_writer; target := input_target)
+  document\xml\libxml2\xmlTextWriterStartPI(input_writer input_target)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -500,16 +500,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_70f43218b35103d1).
 
-- [`document\xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L105219)
+- [`document\xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L105223)
 
   Напишите атрибут xml.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L105223):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteAttribute(writer := input_writer; name := input_name; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteAttribute(input_writer input_name input_content)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -518,16 +518,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12394be7de5ff0c8).
 
-- [`document\xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105192)
+- [`document\xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105196)
 
   Напишите атрибут xml.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105196):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteAttributeNS(writer := input_writer; prefix := input_prefix; name := input_name; namespaceURI := input_namespaceURI; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteAttributeNS(input_writer input_prefix input_name input_namespaceURI input_content)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,7 +536,7 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bd79abee99e49b98).
 
-- [`document\xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L105395)
+- [`document\xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L105399)
 
   Напишите XML-текст в кодировке base64.
 
@@ -544,10 +544,10 @@ Writer последовательно открывает и закрывает �
 
   Примечание. Никакая проверка безопасности длины данных не производится. Эта проверка должна происходить вне этого вызова: вызывающая сторона должна лучше знать фактические данные и то, достигли ли они конца buffer или нет.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L105399):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteBase64(writer := input_writer; data := input_data; start := input_start; len := input_len)
+  document\xml\libxml2\xmlTextWriterWriteBase64(input_writer input_data input_start input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -556,16 +556,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0409ee84414de91d).
 
-- [`document\xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L105405)
+- [`document\xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L105409)
 
   Напишите XML-текст в кодировке BinHex.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L105409):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteBinHex(writer := input_writer; data := input_data; start := input_start; len := input_len)
+  document\xml\libxml2\xmlTextWriterWriteBinHex(input_writer input_data input_start input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -574,16 +574,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_60469bf6ec859a17).
 
-- [`document\xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L105502)
+- [`document\xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L105506)
 
   Напишите XML CDATA.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L105506):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteCDATA(writer := input_writer; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteCDATA(input_writer input_content)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -592,16 +592,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_08e95ffd135b1431).
 
-- [`document\xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L105510)
+- [`document\xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L105514)
 
   Напишите комментарий в формате XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L105514):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteComment(writer := input_writer; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteComment(input_writer input_content)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -610,16 +610,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f4f947d61970eda).
 
-- [`document\xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L105246)
+- [`document\xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L105250)
 
   Напишите элемент XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L105250):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteElement(writer := input_writer; name := input_name; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteElement(input_writer input_name input_content)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -628,16 +628,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2a47cbc874f0db43).
 
-- [`document\xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L105203)
+- [`document\xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L105207)
 
   Напишите элемент xml с поддержкой namespace.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L105207):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteElementNS(writer := input_writer; prefix := input_prefix; name := input_name; namespaceURI := input_namespaceURI; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteElementNS(input_writer input_prefix input_name input_namespaceURI input_content)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -650,7 +650,7 @@ Writer последовательно открывает и закрывает �
 
   Атрибуты удобных function
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `xmlTextWriterWriteFormatAttribute`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [xmlwriter.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L203) · [xmlwriter.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L207)
 
@@ -658,9 +658,9 @@ Writer последовательно открывает и закрывает �
 
 - [`document\xml\xmlTextWriterWriteFormatAttributeNS`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4bb53c15b801076)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `xmlTextWriterWriteFormatAttributeNS`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [xmlwriter.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L223)
+  Источник: [xmlwriter.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L223) · [xmlwriter.c:1986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f4bb53c15b801076).
 
@@ -668,7 +668,7 @@ Writer последовательно открывает и закрывает �
 
   CDATA удобные function
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `xmlTextWriterWriteFormatCDATA`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [xmlwriter.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L285) · [xmlwriter.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L289)
 
@@ -676,9 +676,9 @@ Writer последовательно открывает и закрывает �
 
 - [`document\xml\xmlTextWriterWriteFormatComment`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2766b5505befa70)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `xmlTextWriterWriteFormatComment`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [xmlwriter.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L74)
+  Источник: [xmlwriter.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L74) · [xmlwriter.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c2766b5505befa70).
 
@@ -686,7 +686,7 @@ Writer последовательно открывает и закрывает �
 
   Удобные function элементов
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `xmlTextWriterWriteFormatElement`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [xmlwriter.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L104) · [xmlwriter.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L108)
 
@@ -694,9 +694,9 @@ Writer последовательно открывает и закрывает �
 
 - [`document\xml\xmlTextWriterWriteFormatElementNS`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b81ec6489c863e6f)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `xmlTextWriterWriteFormatElementNS`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [xmlwriter.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L124)
+  Источник: [xmlwriter.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L124) · [xmlwriter.c:2179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2179)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b81ec6489c863e6f).
 
@@ -704,7 +704,7 @@ Writer последовательно открывает и закрывает �
 
   PI удобные function
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `xmlTextWriterWriteFormatPI`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [xmlwriter.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L256) · [xmlwriter.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L260)
 
@@ -714,7 +714,7 @@ Writer последовательно открывает и закрывает �
 
   Текст
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `xmlTextWriterWriteFormatRaw`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [xmlwriter.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L148) · [xmlwriter.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L152)
 
@@ -722,22 +722,22 @@ Writer последовательно открывает и закрывает �
 
 - [`document\xml\xmlTextWriterWriteFormatString`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d658fc9a698e6d2c)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `xmlTextWriterWriteFormatString`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [xmlwriter.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L165)
+  Источник: [xmlwriter.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L165) · [xmlwriter.c:1359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1359)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d658fc9a698e6d2c).
 
-- [`document\xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L105261)
+- [`document\xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L105265)
 
   Напишите XML PI.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L105265):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWritePI(writer := input_writer; target := input_target; content := input_content)
+  document\xml\libxml2\xmlTextWriterWritePI(input_writer input_target input_content)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -746,16 +746,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed5c3f84f146df1e).
 
-- [`document\xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L105518)
+- [`document\xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L105522)
 
   Напишите необработанный текст XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L105522):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteRaw(writer := input_writer; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteRaw(input_writer input_content)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -764,16 +764,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_001db19dfc4ffded).
 
-- [`document\xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L105320)
+- [`document\xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L105324)
 
   Напишите XML-текст. TODO: а как насчет сущностей и специальных символов??
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L105324):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteRawLen(writer := input_writer; content := input_content; len := input_len)
+  document\xml\libxml2\xmlTextWriterWriteRawLen(input_writer input_content input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -782,16 +782,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_384f8b7fd1dd37dc).
 
-- [`document\xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L105526)
+- [`document\xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L105530)
 
   Напишите XML-текст.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L105530):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteString(writer := input_writer; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteString(input_writer input_content)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -800,16 +800,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eb5942106a8fce7c).
 
-- [`document\xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L105423)
+- [`document\xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L105427)
 
   Напишите форматированный атрибут xml.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L105427):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatAttribute(writer := input_writer; name := input_name; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatAttribute(input_writer input_name input_format input_argptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -818,16 +818,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c0612086db41bb0d).
 
-- [`document\xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105363)
+- [`document\xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105367)
 
   Напишите отформатированный атрибут xml с поддержкой namespace.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105367):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatAttributeNS(writer := input_writer; prefix := input_prefix; name := input_name; namespaceURI := input_namespaceURI; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatAttributeNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -836,16 +836,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_21c51a6288be8c15).
 
-- [`document\xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L105277)
+- [`document\xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L105281)
 
   Напишите XML-файл в формате CDATA.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L105281):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatCDATA(writer := input_writer; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatCDATA(input_writer input_format input_argptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -854,16 +854,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34ad78704ab11f1b).
 
-- [`document\xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L105286)
+- [`document\xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L105290)
 
   Напишите комментарий в формате XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L105290):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatComment(writer := input_writer; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatComment(input_writer input_format input_argptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -872,16 +872,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_154ae328099b0bc9).
 
-- [`document\xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L105453)
+- [`document\xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L105457)
 
   Напишите отформатированный элемент XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L105457):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatElement(writer := input_writer; name := input_name; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatElement(input_writer input_name input_format input_argptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -890,16 +890,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1716460a78ed5bd).
 
-- [`document\xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L105375)
+- [`document\xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L105379)
 
   Напишите отформатированный элемент XML с поддержкой namespace.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L105379):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatElementNS(writer := input_writer; prefix := input_prefix; name := input_name; namespaceURI := input_namespaceURI; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatElementNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -908,16 +908,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_85f6b6be13e9579e).
 
-- [`document\xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L105470)
+- [`document\xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L105474)
 
   Напишите XML-файл в формате PI.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L105474):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatPI(writer := input_writer; target := input_target; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatPI(input_writer input_target input_format input_argptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -926,16 +926,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a417bac402a16d81).
 
-- [`document\xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L105295)
+- [`document\xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L105299)
 
   Напишите форматированный необработанный текст XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L105299):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatRaw(writer := input_writer; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatRaw(input_writer input_format input_argptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -944,16 +944,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4b35e4024f4f4262).
 
-- [`document\xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L105304)
+- [`document\xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L105308)
 
   Напишите форматированный текст XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L105308):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatString(writer := input_writer; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatString(input_writer input_format input_argptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -969,16 +969,16 @@ Writer последовательно открывает и закрывает �
 | `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `mode`, `inclusive_ns_prefixes`, `with_comments`, `nodes`, `buf`, `is_visible_callback`, `user_data`, `doc_txt_ptr` | Режим канонизации, список включаемых namespace-префиксов и признак комментариев. Nodes/callback выбирают видимые узлы; buf/doc_txt_ptr получает результат. |
 
-- [`document\xml\xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101605)
+- [`document\xml\xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101609)
 
   Сбрасывает канонизированное изображение данного документа XML в memory. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
 
   **Результат:** количество byte, записанных в случае успеха, или отрицательное значение в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101609):**
 
   ```lm2
-  document\xml\libxml2\xmlC14NDocDumpMemory(doc := input_doc; nodes := input_nodes; mode := input_mode; inclusive_ns_prefixes := input_inclusive_ns_prefixes; with_comments := input_with_comments; doc_txt_ptr := input_doc_txt_ptr)
+  document\xml\libxml2\xmlC14NDocDumpMemory(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_doc_txt_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,16 +987,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b99d2abfcb89f538).
 
-- [`document\xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L101553)
+- [`document\xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L101557)
 
   Сбрасывает канонизированное изображение данного документа XML в файл. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
 
   **Результат:** количество byte записанного успеха или отрицательное значение в случае неудачи
 
-  **Форма вызова:**
+  **Форма вызова [`xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L101557):**
 
   ```lm2
-  document\xml\libxml2\xmlC14NDocSave(doc := input_doc; nodes := input_nodes; mode := input_mode; inclusive_ns_prefixes := input_inclusive_ns_prefixes; with_comments := input_with_comments; filename := input_filename; compression := input_compression)
+  document\xml\libxml2\xmlC14NDocSave(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_filename input_compression)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1005,16 +1005,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ef50975a63be125a).
 
-- [`document\xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L101579)
+- [`document\xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L101583)
 
   Сбрасывает канонизированное изображение данного документа XML в предоставленный buffer. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
 
   **Результат:** неотрицательное значение в случае успеха или отрицательное значение в случае неудачи
 
-  **Форма вызова:**
+  **Форма вызова [`xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L101583):**
 
   ```lm2
-  document\xml\libxml2\xmlC14NDocSaveTo(doc := input_doc; nodes := input_nodes; mode := input_mode; inclusive_ns_prefixes := input_inclusive_ns_prefixes; with_comments := input_with_comments; buf := input_buf)
+  document\xml\libxml2\xmlC14NDocSaveTo(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1023,16 +1023,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dea37c9eaf9b2cb1).
 
-- [`document\xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L101337)
+- [`document\xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L101341)
 
   Сбрасывает канонизированное изображение данного документа XML в предоставленный buffer. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
 
   **Результат:** неотрицательное значение в случае успеха или отрицательное значение в случае неудачи
 
-  **Форма вызова:**
+  **Форма вызова [`xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L101341):**
 
   ```lm2
-  document\xml\libxml2\xmlC14NExecute(doc := input_doc; is_visible_callback := input_is_visible_callback; user_data := input_user_data; mode := input_mode; inclusive_ns_prefixes := input_inclusive_ns_prefixes; with_comments := input_with_comments; buf := input_buf)
+  document\xml\libxml2\xmlC14NExecute(input_doc input_is_visible_callback input_user_data input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1048,16 +1048,16 @@ Writer последовательно открывает и закрывает �
 | `cur`, `ctxt`, `doc`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `encoding`, `format`, `output`, `buf`, `filename`, `depth`, `options`, `f` | Назначение сериализации: файл, поток или получаемый буфер с длиной. Encoding/format/options задают запись, depth — начальный уровень вывода узла. |
 
-- [`document\xml\xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100358)
+- [`document\xml\xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100362)
 
   Сериализуйте узел XML в узел xmlBuf.
 
   **Результат:** количество byte, записанных в buffer, в случае ошибки возвращается 0 или `buf` сохраняет ошибку
 
-  **Форма вызова:**
+  **Форма вызова [`xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100362):**
 
   ```lm2
-  document\xml\libxml2\xmlBufNodeDump(buf := input_buf; doc := input_doc; cur := input_cur; level := input_level; format := input_format)
+  document\xml\libxml2\xmlBufNodeDump(input_buf input_doc input_cur input_level input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1066,16 +1066,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5a4ac688324c4399).
 
-- [`document\xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L99908)
+- [`document\xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L99912)
 
   Дамп buffer в `FILE`.
 
   **Результат:** количество записанных byte
 
-  **Форма вызова:**
+  **Форма вызова [`xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L99912):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferDump(file := input_file; buf := input_buf)
+  document\xml\libxml2\xmlBufferDump(input_file input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1084,14 +1084,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_569cdf7d61562147).
 
-- [`document\xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L99886)
+- [`document\xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L99890)
 
   Выводит отладочную информацию для атрибута.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L99890):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpAttr(output := input_output; attr := input_attr; depth := input_depth)
+  document\xml\libxml2\xmlDebugDumpAttr(input_output input_attr input_depth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1100,14 +1100,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_62fe382e38060088).
 
-- [`document\xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L99894)
+- [`document\xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L99898)
 
   Выводит отладочную информацию для списка атрибутов.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L99898):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpAttrList(output := input_output; attr := input_attr; depth := input_depth)
+  document\xml\libxml2\xmlDebugDumpAttrList(input_output input_attr input_depth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1116,14 +1116,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1281cf3974d1b511).
 
-- [`document\xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L99961)
+- [`document\xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L99965)
 
   Сбрасывает отладочную информацию для документа, она рекурсивная.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L99965):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpDocument(output := input_output; doc := input_doc)
+  document\xml\libxml2\xmlDebugDumpDocument(input_output input_doc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1132,14 +1132,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5804733e2d982c49).
 
-- [`document\xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L99968)
+- [`document\xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L99972)
 
   Сбрасывает отладочную информацию, касающуюся документа, не рекурсивно.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L99972):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpDocumentHead(output := input_output; doc := input_doc)
+  document\xml\libxml2\xmlDebugDumpDocumentHead(input_output input_doc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1148,14 +1148,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8499191bfa6a5041).
 
-- [`document\xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L100031)
+- [`document\xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L100035)
 
   Сбрасывает отладочную информацию для узла элемента, это рекурсивно.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L100035):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpNode(output := input_output; node := input_node; depth := input_depth)
+  document\xml\libxml2\xmlDebugDumpNode(input_output input_node input_depth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1164,14 +1164,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0ca8cca5ccff6143).
 
-- [`document\xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L100039)
+- [`document\xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L100043)
 
   Сбрасывает отладочную информацию для списка узлов элемента, это рекурсивно
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L100043):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpNodeList(output := input_output; node := input_node; depth := input_depth)
+  document\xml\libxml2\xmlDebugDumpNodeList(input_output input_node input_depth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1180,14 +1180,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_10fd7f3a7f3b55bb).
 
-- [`document\xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L100047)
+- [`document\xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L100051)
 
   Сбрасывает отладочную информацию для узла элемента, она не является рекурсивной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L100051):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpOneNode(output := input_output; node := input_node; depth := input_depth)
+  document\xml\libxml2\xmlDebugDumpOneNode(input_output input_node input_depth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1196,14 +1196,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d326aa55083b7c46).
 
-- [`document\xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L99834)
+- [`document\xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L99838)
 
   Стандартные процедуры дампа.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L99838):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpString(output := input_output; str := input_str)
+  document\xml\libxml2\xmlDebugDumpString(input_output input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1212,16 +1212,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9278adc48fe1e69e).
 
-- [`document\xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L99936)
+- [`document\xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L99940)
 
   Сериализуйте документ XML в `FILE`.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L99940):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDump(f := input_f; cur := input_cur)
+  document\xml\libxml2\xmlDocDump(input_f input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1230,14 +1230,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_10457cc8f1ff0594).
 
-- [`document\xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L101899)
+- [`document\xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L101903)
 
   Экономия.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L101903):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDumpFormatMemory(cur := input_cur; mem := input_mem; size := input_size; format := input_format)
+  document\xml\libxml2\xmlDocDumpFormatMemory(input_cur input_mem input_size input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1246,14 +1246,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_55568629a1123f38).
 
-- [`document\xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101867)
+- [`document\xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101871)
 
   Сериализуйте документ XML в memory.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101871):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDumpFormatMemoryEnc(out_doc := input_out_doc; doc_txt_ptr := input_doc_txt_ptr; doc_txt_len := input_doc_txt_len; txt_encoding := input_txt_encoding; format := input_format)
+  document\xml\libxml2\xmlDocDumpFormatMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1262,14 +1262,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b92e08624b4ddde3).
 
-- [`document\xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101849)
+- [`document\xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101853)
 
   То же, что #xmlDocDumpFormatMemoryEnc, где для `encoding` установлено значение NULL, а для `format` установлено значение 0.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101853):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDumpMemory(cur := input_cur; mem := input_mem; size := input_size)
+  document\xml\libxml2\xmlDocDumpMemory(input_cur input_mem input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1278,14 +1278,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_222a2d00e72756f3).
 
-- [`document\xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101883)
+- [`document\xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101887)
 
   То же, что #xmlDocDumpFormatMemoryEnc с `format`, установленным на 0.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101887):**
 
   ```lm2
-  document\xml\libxml2\xmlDocDumpMemoryEnc(out_doc := input_out_doc; doc_txt_ptr := input_doc_txt_ptr; doc_txt_len := input_doc_txt_len; txt_encoding := input_txt_encoding)
+  document\xml\libxml2\xmlDocDumpMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1294,16 +1294,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b5c48b4fa67bf984).
 
-- [`document\xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L99991)
+- [`document\xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L99995)
 
   Сериализуйте документ XML в `FILE`.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L99995):**
 
   ```lm2
-  document\xml\libxml2\xmlDocFormatDump(f := input_f; cur := input_cur; format := input_format)
+  document\xml\libxml2\xmlDocFormatDump(input_f input_cur input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1312,14 +1312,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa5faef366f0e075).
 
-- [`document\xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L100005)
+- [`document\xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L100009)
 
   Сериализуйте узел XML в узел `FILE`.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L100009):**
 
   ```lm2
-  document\xml\libxml2\xmlElemDump(f := input_f; doc := input_doc; cur := input_cur)
+  document\xml\libxml2\xmlElemDump(input_f input_doc input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1328,9 +1328,9 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a9268995096e8c44).
 
-- [`document\xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L106346)
+- [`document\xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L106350)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L106350):**
 
   ```lm2
   document\xml\libxml2\xmlMemoryDump()
@@ -1342,16 +1342,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d20656f54fc31940).
 
-- [`document\xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100583)
+- [`document\xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100587)
 
   Сериализуйте узел XML в узел xmlBuffer.
 
   **Результат:** количество byte записанных в buffer или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100587):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeDump(buf := input_buf; doc := input_doc; cur := input_cur; level := input_level; format := input_format)
+  document\xml\libxml2\xmlNodeDump(input_buf input_doc input_cur input_level input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1360,14 +1360,14 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1031107e374fdf2).
 
-- [`document\xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L103126)
+- [`document\xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L103130)
 
   Сериализуйте узел XML в output buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L103130):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeDumpOutput(buf := input_buf; doc := input_doc; cur := input_cur; level := input_level; format := input_format; encoding := input_encoding)
+  document\xml\libxml2\xmlNodeDumpOutput(input_buf input_doc input_cur input_level input_format input_encoding)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1376,16 +1376,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e0753e9d235098bf).
 
-- [`document\xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L108473)
+- [`document\xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L108477)
 
   Закройте context сохранения документа, т. е. убедитесь, что весь буферизованный ввод обработан, и освободите структуру context.
 
   **Результат:** количество записанных byte или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L108477):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveClose(ctxt := input_ctxt)
+  document\xml\libxml2\xmlSaveClose(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1394,16 +1394,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c841f1c4e5deccbd).
 
-- [`document\xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L104548)
+- [`document\xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L104552)
 
   Сериализовать документ.
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L104552):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveDoc(ctxt := input_ctxt; doc := input_doc)
+  document\xml\libxml2\xmlSaveDoc(input_ctxt input_doc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1412,16 +1412,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0860dfe99e9ce1f8).
 
-- [`document\xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L98225)
+- [`document\xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L98229)
 
   То же, что #xmlSaveFormatFileEnc, где для `encoding` установлено значение NULL, а для `format` установлено значение 0.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L98229):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFile(filename := input_filename; cur := input_cur)
+  document\xml\libxml2\xmlSaveFile(input_filename input_cur)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1430,16 +1430,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e417947c678b84e7).
 
-- [`document\xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98257)
+- [`document\xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98261)
 
   То же, что #xmlSaveFormatFileEnc с `format`, установленным на 0.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98261):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFileEnc(filename := input_filename; cur := input_cur; encoding := input_encoding)
+  document\xml\libxml2\xmlSaveFileEnc(input_filename input_cur input_encoding)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1448,16 +1448,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1f7221852e4dbe1f).
 
-- [`document\xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L103106)
+- [`document\xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L103110)
 
   То же, что #xmlSaveFormatFileTo с `format`, установленным на 0.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L103110):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFileTo(buf := input_buf; cur := input_cur; encoding := input_encoding)
+  document\xml\libxml2\xmlSaveFileTo(input_buf input_cur input_encoding)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1466,16 +1466,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b8fcfc7bcf1b268e).
 
-- [`document\xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L108461)
+- [`document\xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L108465)
 
   Закройте context сохранения документа, т. е. убедитесь, что весь буферизованный ввод обработан, и освободите структуру context.
 
   **Результат:** код xmlParserErrors.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L108465):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFinish(ctxt := input_ctxt)
+  document\xml\libxml2\xmlSaveFinish(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1484,16 +1484,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9cbd0f4e2ef75c21).
 
-- [`document\xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L108480)
+- [`document\xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L108484)
 
   Очистите context сохранения документа, т. е. убедитесь, что весь буферизованный ввод был обработан.
 
   **Результат:** количество записанных byte или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L108484):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFlush(ctxt := input_ctxt)
+  document\xml\libxml2\xmlSaveFlush(input_ctxt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1502,16 +1502,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2b2ad0aba5e8f3dd).
 
-- [`document\xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L98241)
+- [`document\xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L98245)
 
   То же, что #xmlSaveFormatFileEnc с `encoding`, установленным на NULL.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L98245):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFormatFile(filename := input_filename; cur := input_cur; format := input_format)
+  document\xml\libxml2\xmlSaveFormatFile(input_filename input_cur input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1520,16 +1520,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bed783019d5354bf).
 
-- [`document\xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98211)
+- [`document\xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98215)
 
   Сериализуйте документ XML в файл, используя заданную кодировку. Если `filename` равен `"-"`, используется стандартный вывод. Это потенциально небезопасно и может быть изменено в будущей версии.
 
   **Результат:** количество записанных byte или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98215):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFormatFileEnc(filename := input_filename; cur := input_cur; encoding := input_encoding; format := input_format)
+  document\xml\libxml2\xmlSaveFormatFileEnc(input_filename input_cur input_encoding input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1538,16 +1538,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a8d941351233f38e).
 
-- [`document\xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L103090)
+- [`document\xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L103094)
 
   Сериализуйте документ XML в output buffer.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L103094):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveFormatFileTo(buf := input_buf; cur := input_cur; encoding := input_encoding; format := input_format)
+  document\xml\libxml2\xmlSaveFormatFileTo(input_buf input_cur input_encoding input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1556,12 +1556,12 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1e1acc8ab5f5dda).
 
-- [`document\xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L104526)
+- [`document\xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L104530)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L104530):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveSetAttrEscape(ctxt := input_ctxt; escape := input_escape)
+  document\xml\libxml2\xmlSaveSetAttrEscape(input_ctxt input_escape)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1570,16 +1570,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_415120cae7ab856c).
 
-- [`document\xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L104534)
+- [`document\xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L104538)
 
   Установите пользовательскую function экранирования, которая будет использоваться для текста в содержимом элемента.
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L104538):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveSetEscape(ctxt := input_ctxt; escape := input_escape)
+  document\xml\libxml2\xmlSaveSetEscape(input_ctxt input_escape)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1588,16 +1588,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_93d699c67bc6b0e0).
 
-- [`document\xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L104514)
+- [`document\xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L104518)
 
   Устанавливает string отступа.
 
   **Результат:** 0 в случае успеха, -1, если string NULL пуста или слишком длинна.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L104518):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveSetIndentString(ctxt := input_ctxt; indent := input_indent)
+  document\xml\libxml2\xmlSaveSetIndentString(input_ctxt input_indent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1606,16 +1606,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_180810aff79fbe27).
 
-- [`document\xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L100413)
+- [`document\xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L100417)
 
   Создайте документ, сохраняющий context, сериализуемый в buffer с заданной кодировкой и параметрами.
 
   **Результат:** новый context сериализации или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L100417):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveToBuffer(buffer := input_buffer; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlSaveToBuffer(input_buffer input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1624,16 +1624,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8b07baa831618539).
 
-- [`document\xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L99266)
+- [`document\xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L99270)
 
   Создайте документ, сохраняя context, сериализуя его в file descriptor с заданной кодировкой и параметрами.
 
   **Результат:** новый context сериализации или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L99270):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveToFd(fd := input_fd; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlSaveToFd(input_fd input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1642,16 +1642,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_52656886fb11136a).
 
-- [`document\xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L97793)
+- [`document\xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L97797)
 
   Создайте документ, сохраняющий context, сериализующий имя файла с указанной кодировкой и параметрами.
 
   **Результат:** новый context сериализации или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L97797):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveToFilename(filename := input_filename; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlSaveToFilename(input_filename input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1660,16 +1660,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a38d72ab1a75df72).
 
-- [`document\xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L99196)
+- [`document\xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L99200)
 
   Создайте документ, сохраняющий context, сериализуемый в file descriptor с заданной кодировкой и параметрами.
 
   **Результат:** новый context сериализации или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L99200):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveToIO(iowrite := input_iowrite; ioclose := input_ioclose; ioctx := input_ioctx; encoding := input_encoding; options := input_options)
+  document\xml\libxml2\xmlSaveToIO(input_iowrite input_ioclose input_ioctx input_encoding input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1678,16 +1678,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_37b5b089d6a2777c).
 
-- [`document\xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L104562)
+- [`document\xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L104566)
 
   Сериализация поддерева начинается.
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L104566):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveTree(ctxt := input_ctxt; node := input_node)
+  document\xml\libxml2\xmlSaveTree(input_ctxt input_node)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1696,16 +1696,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_261239023c73e34b).
 
-- [`document\xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L109042)
+- [`document\xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L109046)
 
   Сохраните URI как экранированную string.
 
   **Результат:** новая string (которая будет освобождена вызывающим абонентом)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L109046):**
 
   ```lm2
-  document\xml\libxml2\xmlSaveUri(uri := input_uri)
+  document\xml\libxml2\xmlSaveUri(input_uri)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1721,16 +1721,16 @@ Writer последовательно открывает и закрывает �
 | `ioctx`, `URI`, `fd`, `file`, `buffer`, `len`, `matchFunc`, `openFunc` | Ресурс ввода-вывода и callbacks его открытия, чтения/записи и закрытия. Буфер сопровождается длиной, context/ioctx связывает вызовы одного ресурса. |
 | `out`, `encoder`, `str`, `func`, `buf`, `compression`, `escaping` | Выходной XML-буфер, преобразователь кодировки и текст; escaping/func выбирает обработку специальных символов, compression — уровень сжатия файлового вывода. |
 
-- [`document\xml\xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L107039)
+- [`document\xml\xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L107043)
 
   Создайте буферизованный вывод синтаксического анализатора
 
   **Результат:** новый вывод parser или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L107043):**
 
   ```lm2
-  document\xml\libxml2\xmlAllocOutputBuffer(encoder := input_encoder)
+  document\xml\libxml2\xmlAllocOutputBuffer(input_encoder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1739,11 +1739,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_73b04a39def6ae26).
 
-- [`document\xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106591)
+- [`document\xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106595)
 
   Интерфейсы вывода
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106595):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupOutputCallbacks()
@@ -1755,16 +1755,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f4e97c1d4329d480).
 
-- [`document\xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L107738)
+- [`document\xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L107742)
 
   очищает и закрывает выходной канал ввода-вывода и освобождает все связанные ресурсы
 
   **Результат:** количество записанных byte или отрицательный код xmlParserErrors в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L107742):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferClose(out := input_out)
+  document\xml\libxml2\xmlOutputBufferClose(input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1773,16 +1773,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_db934eeb98f96844).
 
-- [`document\xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L100548)
+- [`document\xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L100552)
 
   Создайте буферизованный вывод для постепенного сохранения в xmlBuffer.
 
   **Результат:** новый вывод parser или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L100552):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateBuffer(buffer := input_buffer; encoder := input_encoder)
+  document\xml\libxml2\xmlOutputBufferCreateBuffer(input_buffer input_encoder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1791,16 +1791,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7f75335fb3259095).
 
-- [`document\xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L99294)
+- [`document\xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L99298)
 
   Создайте буферизованный вывод для постепенного сохранения в file descriptor.
 
   **Результат:** новый вывод parser или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L99298):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateFd(fd := input_fd; encoder := input_encoder)
+  document\xml\libxml2\xmlOutputBufferCreateFd(input_fd input_encoder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1809,16 +1809,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fded63219b9b0f2c).
 
-- [`document\xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L99922)
+- [`document\xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L99926)
 
   Создайте буферизованный вывод для постепенного сохранения в буферизованный ввод-вывод C `FILE *`.
 
   **Результат:** новый вывод parser или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L99926):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateFile(file := input_file; encoder := input_encoder)
+  document\xml\libxml2\xmlOutputBufferCreateFile(input_file input_encoder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1827,12 +1827,12 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d854bcf78f18bcfe).
 
-- [`document\xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L98178)
+- [`document\xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L98182)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L98182):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateFilename(URI := input_URI; encoder := input_encoder; compression := input_compression)
+  document\xml\libxml2\xmlOutputBufferCreateFilename(input_URI input_encoder input_compression)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1841,16 +1841,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34743bbdecfaf56c).
 
-- [`document\xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97389)
+- [`document\xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97393)
 
   Регистрирует callback для обработки выходного файла URI.
 
   **Результат:** старое значение function регистрации
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97393):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateFilenameDefault(func := input_func)
+  document\xml\libxml2\xmlOutputBufferCreateFilenameDefault(input_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1859,16 +1859,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4ea57ec8c5cc7171).
 
-- [`document\xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L99214)
+- [`document\xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L99218)
 
   Создайте буферизованный вывод для постепенного сохранения в обработчике ввода-вывода.
 
   **Результат:** новый вывод parser или NULL
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L99218):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferCreateIO(iowrite := input_iowrite; ioclose := input_ioclose; ioctx := input_ioctx; encoder := input_encoder)
+  document\xml\libxml2\xmlOutputBufferCreateIO(input_iowrite input_ioclose input_ioctx input_encoder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1877,16 +1877,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ca4fc0a24c76870).
 
-- [`document\xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L107745)
+- [`document\xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L107749)
 
   очищает выходной канал ввода-вывода
 
   **Результат:** количество записанных byte или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L107749):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferFlush(out := input_out)
+  document\xml\libxml2\xmlOutputBufferFlush(input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1895,16 +1895,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_13b82fdb17174b15).
 
-- [`document\xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L107727)
+- [`document\xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L107731)
 
   Пара API для получения результатов, не копаясь в buffer
 
   **Результат:** pointer на данные или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L107731):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferGetContent(out := input_out)
+  document\xml\libxml2\xmlOutputBufferGetContent(input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1913,16 +1913,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_36fa4478a7f839b4).
 
-- [`document\xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L107767)
+- [`document\xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L107771)
 
   Возвращает длину данных, которые в данный момент хранятся в output buffer.
 
   **Результат:** 0 в случае ошибки или отсутствия данных, в противном случае — размер.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L107771):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferGetSize(out := input_out)
+  document\xml\libxml2\xmlOutputBufferGetSize(input_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1931,16 +1931,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b0acfb2bbc0c99d1).
 
-- [`document\xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L103072)
+- [`document\xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L103076)
 
   Запись содержимого array в выходной buffer ввода-вывода. Эта процедура обрабатывает перекодирование I18N из внутреннего UTF-8 . buffer работает без потерь, т. е. будет сохраняться в случае частичной или отложенной записи.
 
   **Результат:** количество записываемых сразу символов или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L103076):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferWrite(out := input_out; len := input_len; buf := input_buf)
+  document\xml\libxml2\xmlOutputBufferWrite(input_out input_len input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1949,16 +1949,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f6d0793594d4e3a).
 
-- [`document\xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L103040)
+- [`document\xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L103044)
 
   Запись содержимого string в выходной buffer ввода-вывода. Эта процедура экранирует символы, а затем обрабатывает транскодирование I18N из внутреннего UTF-8 . buffer работает без потерь, т. е. будет сохраняться в случае частичной или отложенной записи.
 
   **Результат:** количество записываемых сразу символов или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L103044):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferWriteEscape(out := input_out; str := input_str; escaping := input_escaping)
+  document\xml\libxml2\xmlOutputBufferWriteEscape(input_out input_str input_escaping)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1967,16 +1967,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d4fc24572133ff98).
 
-- [`document\xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L103055)
+- [`document\xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L103059)
 
   Запись содержимого string в выходной buffer ввода-вывода. Эта процедура обрабатывает перекодирование I18N из внутреннего UTF-8 . buffer работает без потерь, т. е. будет сохраняться в случае частичной или отложенной записи.
 
   **Результат:** количество записываемых сразу символов или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L103059):**
 
   ```lm2
-  document\xml\libxml2\xmlOutputBufferWriteString(out := input_out; str := input_str)
+  document\xml\libxml2\xmlOutputBufferWriteString(input_out input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1985,13 +1985,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8817d99457424eef).
 
-- [`document\xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106490)
+- [`document\xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106494)
 
   Удалите верхние выходные callback из выходного stack. Это включает в себя скомпилированный ввод-вывод.
 
   **Результат:** номер зарегистрированного выходного callback или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106494):**
 
   ```lm2
   document\xml\libxml2\xmlPopOutputCallbacks()
@@ -2003,11 +2003,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_597b58c48751e0e5).
 
-- [`document\xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106627)
+- [`document\xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106631)
 
   Регистрирует скомпилированные обработчики ввода-вывода по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106631):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterDefaultOutputCallbacks()
@@ -2019,16 +2019,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5c6005aa2e9838ad).
 
-- [`document\xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99176)
+- [`document\xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99180)
 
   Зарегистрируйте новый набор callback ввода-вывода для обработки вывода.
 
   **Результат:** зарегистрированный номер обработчика или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99180):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterOutputCallbacks(matchFunc := input_matchFunc; openFunc := input_openFunc; writeFunc := input_writeFunc; closeFunc := input_closeFunc)
+  document\xml\libxml2\xmlRegisterOutputCallbacks(input_matchFunc input_openFunc input_writeFunc input_closeFunc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2037,16 +2037,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d4f6ddc2648ac69f).
 
-- [`document\xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L97545)
+- [`document\xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L97549)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L97549):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefIndentTreeOutput(v := input_v)
+  document\xml\libxml2\xmlThrDefIndentTreeOutput(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2055,16 +2055,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0364f717beb39877).
 
-- [`document\xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97400)
+- [`document\xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97404)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97404):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefOutputBufferCreateFilenameDefault(func := input_func)
+  document\xml\libxml2\xmlThrDefOutputBufferCreateFilenameDefault(input_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2073,16 +2073,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c482a96539f60f02).
 
-- [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L97578)
+- [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L97582)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L97582):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefSaveNoEmptyTags(v := input_v)
+  document\xml\libxml2\xmlThrDefSaveNoEmptyTags(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2091,16 +2091,16 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_618b0caaca492424).
 
-- [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L96579)
+- [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L96583)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова:**
+  **Форма вызова [`xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L96583):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefTreeIndentString(v := input_v)
+  document\xml\libxml2\xmlThrDefTreeIndentString(input_v)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

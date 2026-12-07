@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_8a8201965bb8d0b4"></a>
 ## `adler32`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `adler` | `uLong` | Параметр исходного C-объявления. |
-| `buf` | `const Bytef *` | Параметр исходного C-объявления. |
-| `len` | `uInt` | Параметр исходного C-объявления. |
+| `adler` | `c.uLong` | — |
+| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `len` | `c.uInt` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT adler32 ( uLong adler , const Bytef * buf , uInt len )
@@ -23,10 +25,10 @@ ZEXTERN uLong ZEXPORT adler32 ( uLong adler , const Bytef * buf , uInt len )
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`adler32`](../archive.lm2#L10412):**
 
 ```lm2
-archive\zlib\adler32(adler := input_adler; buf := input_buf; len := input_len)
+archive\zlib\adler32(input_adler input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,11 +41,11 @@ archive\zlib\adler32(adler := input_adler; buf := input_buf; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uLong` | Параметр исходного C-объявления. |
-| `arg2` | `uLong` | Параметр исходного C-объявления. |
-| `arg3` | `z_off_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.uLong` | — |
+| `arg2` | `c.uLong` | — |
+| `arg3` | `c.z_off_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT adler32_combine ( uLong , uLong , z_off_t )
@@ -51,10 +53,10 @@ ZEXTERN uLong ZEXPORT adler32_combine ( uLong , uLong , z_off_t )
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`adler32_combine`](../archive.lm2#L10495):**
 
 ```lm2
-archive\zlib\adler32_combine(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,11 +71,11 @@ archive\zlib\adler32_combine(arg1 := input_arg1; arg2 := input_arg2; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uLong` | Параметр исходного C-объявления. |
-| `arg2` | `uLong` | Параметр исходного C-объявления. |
-| `arg3` | `z_off64_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.uLong` | — |
+| `arg2` | `c.uLong` | — |
+| `arg3` | `c.z_off64_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT adler32_combine64 ( uLong , uLong , z_off64_t )
@@ -81,10 +83,10 @@ ZEXTERN uLong ZEXPORT adler32_combine64 ( uLong , uLong , z_off64_t )
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`adler32_combine64`](../archive.lm2#L10474):**
 
 ```lm2
-archive\zlib\adler32_combine64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -99,11 +101,11 @@ archive\zlib\adler32_combine64(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `adler` | `uLong` | Параметр исходного C-объявления. |
-| `buf` | `const Bytef *` | Параметр исходного C-объявления. |
-| `len` | `z_size_t` | Параметр исходного C-объявления. |
+| `adler` | `c.uLong` | — |
+| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `len` | `c.z_size_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT adler32_z ( uLong adler , const Bytef * buf , z_size_t len )
@@ -124,10 +126,10 @@ if (adler != original_adler) error();
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`adler32_z`](../archive.lm2#L10443):**
 
 ```lm2
-archive\zlib\adler32_z(adler := input_adler; buf := input_buf; len := input_len)
+archive\zlib\adler32_z(input_adler input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,12 +142,12 @@ archive\zlib\adler32_z(adler := input_adler; buf := input_buf; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `Bytef *` | Параметр исходного C-объявления. |
-| `destLen` | `uLongf *` | Параметр исходного C-объявления. |
-| `source` | `const Bytef *` | Параметр исходного C-объявления. |
-| `sourceLen` | `uLong` | Параметр исходного C-объявления. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.uLongf` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `c.uLong` | — |
 
 ```c
 ZEXTERN int ZEXPORT compress ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen )
@@ -155,10 +157,10 @@ ZEXTERN int ZEXPORT compress ( Bytef * dest , uLongf * destLen , const Bytef * s
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`compress`](../archive.lm2#L10970):**
 
 ```lm2
-archive\zlib\compress(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -171,13 +173,13 @@ archive\zlib\compress(dest := input_dest; destLen := input_destLen; source := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `Bytef *` | Параметр исходного C-объявления. |
-| `destLen` | `uLongf *` | Параметр исходного C-объявления. |
-| `source` | `const Bytef *` | Параметр исходного C-объявления. |
-| `sourceLen` | `uLong` | Параметр исходного C-объявления. |
-| `level` | `int` | Параметр исходного C-объявления. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.uLongf` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `c.uLong` | — |
+| `level` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT compress2 ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen , int level )
@@ -189,10 +191,10 @@ compress возвращает Z_OK в случае успеха, Z_MEM_ERROR, е
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`compress2`](../archive.lm2#L11002):**
 
 ```lm2
-archive\zlib\compress2(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen; level := input_level)
+archive\zlib\compress2(input_dest input_destLen input_source input_sourceLen input_level)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,13 +207,13 @@ archive\zlib\compress2(dest := input_dest; destLen := input_destLen; source := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `Bytef *` | Параметр исходного C-объявления. |
-| `destLen` | `z_size_t *` | Параметр исходного C-объявления. |
-| `source` | `const Bytef *` | Параметр исходного C-объявления. |
-| `sourceLen` | `z_size_t` | Параметр исходного C-объявления. |
-| `level` | `int` | Параметр исходного C-объявления. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.z_size_t` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `c.z_size_t` | — |
+| `level` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT compress2_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen , int level )
@@ -225,10 +227,10 @@ compress2 возвращает Z_OK в случае успеха, Z_MEM_ERROR, �
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`compress2_z`](../archive.lm2#L11062):**
 
 ```lm2
-archive\zlib\compress2_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen; level := input_level)
+archive\zlib\compress2_z(input_dest input_destLen input_source input_sourceLen input_level)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -241,9 +243,9 @@ archive\zlib\compress2_z(dest := input_dest; destLen := input_destLen; source :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sourceLen` | `uLong` | Параметр исходного C-объявления. |
+| `sourceLen` | `c.uLong` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT compressBound ( uLong sourceLen )
@@ -255,10 +257,10 @@ compress2 возвращает Z_OK в случае успеха, Z_MEM_ERROR, �
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`compressBound`](../archive.lm2#L10030):**
 
 ```lm2
-archive\zlib\compressBound(sourceLen := input_sourceLen)
+archive\zlib\compressBound(input_sourceLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -271,9 +273,9 @@ archive\zlib\compressBound(sourceLen := input_sourceLen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sourceLen` | `z_size_t` | Параметр исходного C-объявления. |
+| `sourceLen` | `c.z_size_t` | — |
 
 ```c
 ZEXTERN z_size_t ZEXPORT compressBound_z ( z_size_t sourceLen )
@@ -283,10 +285,10 @@ ZEXTERN z_size_t ZEXPORT compressBound_z ( z_size_t sourceLen )
 
 **Native result:** `z_size_t`.
 
-**Форма вызова:**
+**Форма вызова [`compressBound_z`](../archive.lm2#L10062):**
 
 ```lm2
-archive\zlib\compressBound_z(sourceLen := input_sourceLen)
+archive\zlib\compressBound_z(input_sourceLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -299,12 +301,12 @@ archive\zlib\compressBound_z(sourceLen := input_sourceLen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `Bytef *` | Параметр исходного C-объявления. |
-| `destLen` | `z_size_t *` | Параметр исходного C-объявления. |
-| `source` | `const Bytef *` | Параметр исходного C-объявления. |
-| `sourceLen` | `z_size_t` | Параметр исходного C-объявления. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.z_size_t` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `c.z_size_t` | — |
 
 ```c
 ZEXTERN int ZEXPORT compress_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen )
@@ -312,10 +314,10 @@ ZEXTERN int ZEXPORT compress_z ( Bytef * dest , z_size_t * destLen , const Bytef
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`compress_z`](../archive.lm2#L11078):**
 
 ```lm2
-archive\zlib\compress_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,11 +332,11 @@ archive\zlib\compress_z(dest := input_dest; destLen := input_destLen; source := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `uLong` | Параметр исходного C-объявления. |
-| `buf` | `const Bytef *` | Параметр исходного C-объявления. |
-| `len` | `uInt` | Параметр исходного C-объявления. |
+| `crc` | `c.uLong` | — |
+| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `len` | `c.uInt` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32 ( uLong crc , const Bytef * buf , uInt len )
@@ -346,10 +348,10 @@ ZEXTERN uLong ZEXPORT adler32_combine(uLong adler1, uLong adler2, z_off_t len2);
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`crc32`](../archive.lm2#L10426):**
 
 ```lm2
-archive\zlib\crc32(crc := input_crc; buf := input_buf; len := input_len)
+archive\zlib\crc32(input_crc input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -362,11 +364,11 @@ archive\zlib\crc32(crc := input_crc; buf := input_buf; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uLong` | Параметр исходного C-объявления. |
-| `arg2` | `uLong` | Параметр исходного C-объявления. |
-| `arg3` | `z_off_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.uLong` | — |
+| `arg2` | `c.uLong` | — |
+| `arg3` | `c.z_off_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine ( uLong , uLong , z_off_t )
@@ -374,10 +376,10 @@ ZEXTERN uLong ZEXPORT crc32_combine ( uLong , uLong , z_off_t )
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`crc32_combine`](../archive.lm2#L10502):**
 
 ```lm2
-archive\zlib\crc32_combine(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -392,11 +394,11 @@ archive\zlib\crc32_combine(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `uLong` | Параметр исходного C-объявления. |
-| `arg2` | `uLong` | Параметр исходного C-объявления. |
-| `arg3` | `z_off64_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.uLong` | — |
+| `arg2` | `c.uLong` | — |
+| `arg3` | `c.z_off64_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine64 ( uLong , uLong , z_off64_t )
@@ -404,10 +406,10 @@ ZEXTERN uLong ZEXPORT crc32_combine64 ( uLong , uLong , z_off64_t )
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`crc32_combine64`](../archive.lm2#L10481):**
 
 ```lm2
-archive\zlib\crc32_combine64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,9 +424,9 @@ archive\zlib\crc32_combine64(arg1 := input_arg1; arg2 := input_arg2; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `z_off_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.z_off_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine_gen ( z_off_t )
@@ -432,10 +434,10 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen ( z_off_t )
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`crc32_combine_gen`](../archive.lm2#L10050):**
 
 ```lm2
-archive\zlib\crc32_combine_gen(arg1 := input_arg1)
+archive\zlib\crc32_combine_gen(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -450,9 +452,9 @@ archive\zlib\crc32_combine_gen(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `z_off64_t` | Параметр исходного C-объявления. |
+| `arg1` | `c.z_off64_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine_gen64 ( z_off64_t )
@@ -460,10 +462,10 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen64 ( z_off64_t )
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`crc32_combine_gen64`](../archive.lm2#L10040):**
 
 ```lm2
-archive\zlib\crc32_combine_gen64(arg1 := input_arg1)
+archive\zlib\crc32_combine_gen64(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -478,11 +480,11 @@ archive\zlib\crc32_combine_gen64(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc1` | `uLong` | Параметр исходного C-объявления. |
-| `crc2` | `uLong` | Параметр исходного C-объявления. |
-| `op` | `uLong` | Параметр исходного C-объявления. |
+| `crc1` | `c.uLong` | — |
+| `crc2` | `c.uLong` | — |
+| `op` | `c.uLong` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine_op ( uLong crc1 , uLong crc2 , uLong op )
@@ -494,10 +496,10 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen(z_off_t len2);
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`crc32_combine_op`](../archive.lm2#L10017):**
 
 ```lm2
-archive\zlib\crc32_combine_op(crc1 := input_crc1; crc2 := input_crc2; op := input_op)
+archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -510,11 +512,11 @@ archive\zlib\crc32_combine_op(crc1 := input_crc1; crc2 := input_crc2; op := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `uLong` | Параметр исходного C-объявления. |
-| `buf` | `const Bytef *` | Параметр исходного C-объявления. |
-| `len` | `z_size_t` | Параметр исходного C-объявления. |
+| `crc` | `c.uLong` | — |
+| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `len` | `c.z_size_t` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_z ( uLong crc , const Bytef * buf , z_size_t len )
@@ -533,10 +535,10 @@ if (crc != original_crc) error();
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`crc32_z`](../archive.lm2#L10460):**
 
 ```lm2
-archive\zlib\crc32_z(crc := input_crc; buf := input_buf; len := input_len)
+archive\zlib\crc32_z(input_crc input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -549,10 +551,10 @@ archive\zlib\crc32_z(crc := input_crc; buf := input_buf; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `flush` | `int` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `flush` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflate ( z_streamp strm , int flush )
@@ -570,10 +572,10 @@ deflateInit  возвращает Z_OK в случае успеха, Z_MEM_ERROR
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflate`](../archive.lm2#L10684):**
 
 ```lm2
-archive\zlib\deflate(strm := input_strm; flush := input_flush)
+archive\zlib\deflate(input_strm input_flush)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -586,10 +588,10 @@ archive\zlib\deflate(strm := input_strm; flush := input_flush)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `sourceLen` | `uLong` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `sourceLen` | `c.uLong` | — |
 
 ```c
 ZEXTERN uLong ZEXPORT deflateBound ( z_streamp strm , uLong sourceLen )
@@ -601,10 +603,10 @@ deflateTune() может быть вызван после deflateInit() или d
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`deflateBound`](../archive.lm2#L10639):**
 
 ```lm2
-archive\zlib\deflateBound(strm := input_strm; sourceLen := input_sourceLen)
+archive\zlib\deflateBound(input_strm input_sourceLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -617,10 +619,10 @@ archive\zlib\deflateBound(strm := input_strm; sourceLen := input_sourceLen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `sourceLen` | `z_size_t` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `sourceLen` | `c.z_size_t` | — |
 
 ```c
 ZEXTERN z_size_t ZEXPORT deflateBound_z ( z_streamp strm , z_size_t sourceLen )
@@ -638,10 +640,10 @@ ZEXTERN z_size_t ZEXPORT deflateBound_z ( z_streamp strm , z_size_t sourceLen )
 
 **Native result:** `z_size_t`.
 
-**Форма вызова:**
+**Форма вызова [`deflateBound_z`](../archive.lm2#L10654):**
 
 ```lm2
-archive\zlib\deflateBound_z(strm := input_strm; sourceLen := input_sourceLen)
+archive\zlib\deflateBound_z(input_strm input_sourceLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -654,10 +656,10 @@ archive\zlib\deflateBound_z(strm := input_strm; sourceLen := input_sourceLen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `z_streamp` | Параметр исходного C-объявления. |
-| `source` | `z_streamp` | Параметр исходного C-объявления. |
+| `dest` | `c.z_streamp` | — |
+| `source` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateCopy ( z_streamp dest , z_streamp source )
@@ -674,10 +676,10 @@ deflateGetDictionary возвращает Z_OK в случае успеха ил
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflateCopy`](../archive.lm2#L10110):**
 
 ```lm2
-archive\zlib\deflateCopy(dest := input_dest; source := input_source)
+archive\zlib\deflateCopy(input_dest input_source)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -690,9 +692,9 @@ archive\zlib\deflateCopy(dest := input_dest; source := input_source)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateEnd ( z_streamp strm )
@@ -737,10 +739,10 @@ Z_FINISH), Z_STREAM_ERROR , если состояние stream было прот
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflateEnd`](../archive.lm2#L10143):**
 
 ```lm2
-archive\zlib\deflateEnd(strm := input_strm)
+archive\zlib\deflateEnd(input_strm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -753,11 +755,11 @@ archive\zlib\deflateEnd(strm := input_strm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `dictionary` | `Bytef *` | Параметр исходного C-объявления. |
-| `dictLength` | `uInt *` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `dictionary` | `@c.Bytef` | — |
+| `dictLength` | `@c.uInt` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateGetDictionary ( z_streamp strm , Bytef * dictionary , uInt * dictLength )
@@ -775,10 +777,10 @@ deflateSetDictionary возвращает Z_OK в случае успеха ил
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflateGetDictionary`](../archive.lm2#L10879):**
 
 ```lm2
-archive\zlib\deflateGetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -791,16 +793,16 @@ archive\zlib\deflateGetDictionary(strm := input_strm; dictionary := input_dictio
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `level` | `int` | Параметр исходного C-объявления. |
-| `method` | `int` | Параметр исходного C-объявления. |
-| `windowBits` | `int` | Параметр исходного C-объявления. |
-| `memLevel` | `int` | Параметр исходного C-объявления. |
-| `strategy` | `int` | Параметр исходного C-объявления. |
-| `version` | `const char *` | Параметр исходного C-объявления. |
-| `stream_size` | `int` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `level` | `int` | — |
+| `method` | `int` | — |
+| `windowBits` | `int` | — |
+| `memLevel` | `int` | — |
+| `strategy` | `int` | — |
+| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `stream_size` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateInit2_ ( z_streamp strm , int level , int method , int windowBits , int memLevel , int strategy , const char * version , int stream_size )
@@ -808,10 +810,10 @@ ZEXTERN int ZEXPORT deflateInit2_ ( z_streamp strm , int level , int method , in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflateInit2_`](../archive.lm2#L10861):**
 
 ```lm2
-archive\zlib\deflateInit2_(strm := input_strm; level := input_level; method := input_method; windowBits := input_windowBits; memLevel := input_memLevel; strategy := input_strategy; version := input_version; stream_size := input_stream_size)
+archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits input_memLevel input_strategy input_version input_stream_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -826,12 +828,12 @@ archive\zlib\deflateInit2_(strm := input_strm; level := input_level; method := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `level` | `int` | Параметр исходного C-объявления. |
-| `version` | `const char *` | Параметр исходного C-объявления. |
-| `stream_size` | `int` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `level` | `int` | — |
+| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `stream_size` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateInit_ ( z_streamp strm , int level , const char * version , int stream_size )
@@ -841,10 +843,10 @@ deflateInit и inflateInit — это макросы, позволяющие п�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflateInit_`](../archive.lm2#L10737):**
 
 ```lm2
-archive\zlib\deflateInit_(strm := input_strm; level := input_level; version := input_version; stream_size := input_stream_size)
+archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -857,11 +859,11 @@ archive\zlib\deflateInit_(strm := input_strm; level := input_level; version := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `level` | `int` | Параметр исходного C-объявления. |
-| `strategy` | `int` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `level` | `int` | — |
+| `strategy` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateParams ( z_streamp strm , int level , int strategy )
@@ -873,10 +875,10 @@ deflateReset возвращает Z_OK в случае успеха или Z_STR
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflateParams`](../archive.lm2#L10815):**
 
 ```lm2
-archive\zlib\deflateParams(strm := input_strm; level := input_level; strategy := input_strategy)
+archive\zlib\deflateParams(input_strm input_level input_strategy)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -889,11 +891,11 @@ archive\zlib\deflateParams(strm := input_strm; level := input_level; strategy :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `pending` | `unsigned *` | Параметр исходного C-объявления. |
-| `bits` | `int *` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `pending` | `@unsigned` | — |
+| `bits` | `@int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflatePending ( z_streamp strm , unsigned * pending , int * bits )
@@ -905,10 +907,10 @@ deflateBound_z() — то же самое, но принимает и возвр
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflatePending`](../archive.lm2#L10922):**
 
 ```lm2
-archive\zlib\deflatePending(strm := input_strm; pending := input_pending; bits := input_bits)
+archive\zlib\deflatePending(input_strm input_pending input_bits)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -921,11 +923,11 @@ archive\zlib\deflatePending(strm := input_strm; pending := input_pending; bits :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `bits` | `int` | Параметр исходного C-объявления. |
-| `value` | `int` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `bits` | `int` | — |
+| `value` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflatePrime ( z_streamp strm , int bits , int value )
@@ -937,10 +939,10 @@ deflateUsed возвращает Z_OK в случае успеха или Z_STRE
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflatePrime`](../archive.lm2#L10789):**
 
 ```lm2
-archive\zlib\deflatePrime(strm := input_strm; bits := input_bits; value := input_value)
+archive\zlib\deflatePrime(input_strm input_bits input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -953,9 +955,9 @@ archive\zlib\deflatePrime(strm := input_strm; bits := input_bits; value := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateReset ( z_streamp strm )
@@ -969,10 +971,10 @@ deflateCopy возвращает Z_OK в случае успеха, Z_MEM_ERROR,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflateReset`](../archive.lm2#L10149):**
 
 ```lm2
-archive\zlib\deflateReset(strm := input_strm)
+archive\zlib\deflateReset(input_strm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -985,9 +987,9 @@ archive\zlib\deflateReset(strm := input_strm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `z_streamp` | Параметр исходного C-объявления. |
+| `arg1` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateResetKeep ( z_streamp )
@@ -995,10 +997,10 @@ ZEXTERN int ZEXPORT deflateResetKeep ( z_streamp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflateResetKeep`](../archive.lm2#L10081):**
 
 ```lm2
-archive\zlib\deflateResetKeep(arg1 := input_arg1)
+archive\zlib\deflateResetKeep(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1013,11 +1015,11 @@ archive\zlib\deflateResetKeep(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `dictionary` | `const Bytef *` | Параметр исходного C-объявления. |
-| `dictLength` | `uInt` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `dictionary` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `dictLength` | `c.uInt` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateSetDictionary ( z_streamp strm , const Bytef * dictionary , uInt dictLength )
@@ -1050,10 +1052,10 @@ method) или Z_VERSION_ERROR, если версия библиотеки zlib 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflateSetDictionary`](../archive.lm2#L10601):**
 
 ```lm2
-archive\zlib\deflateSetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1066,10 +1068,10 @@ archive\zlib\deflateSetDictionary(strm := input_strm; dictionary := input_dictio
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `head` | `gz_headerp` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `head` | `c.gz_headerp` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateSetHeader ( z_streamp strm , gz_headerp head )
@@ -1081,10 +1083,10 @@ deflatePrime возвращает Z_OK в случае успеха, Z_BUF_ERROR
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflateSetHeader`](../archive.lm2#L10555):**
 
 ```lm2
-archive\zlib\deflateSetHeader(strm := input_strm; head := input_head)
+archive\zlib\deflateSetHeader(input_strm input_head)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1097,13 +1099,13 @@ archive\zlib\deflateSetHeader(strm := input_strm; head := input_head)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `good_length` | `int` | Параметр исходного C-объявления. |
-| `max_lazy` | `int` | Параметр исходного C-объявления. |
-| `nice_length` | `int` | Параметр исходного C-объявления. |
-| `max_chain` | `int` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `good_length` | `int` | — |
+| `max_lazy` | `int` | — |
+| `nice_length` | `int` | — |
+| `max_chain` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateTune ( z_streamp strm , int good_length , int max_lazy , int nice_length , int max_chain )
@@ -1121,10 +1123,10 @@ deflateParams . В случае успеха возвращается Z_OK, Z_ST
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflateTune`](../archive.lm2#L10837):**
 
 ```lm2
-archive\zlib\deflateTune(strm := input_strm; good_length := input_good_length; max_lazy := input_max_lazy; nice_length := input_nice_length; max_chain := input_max_chain)
+archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1137,10 +1139,10 @@ archive\zlib\deflateTune(strm := input_strm; good_length := input_good_length; m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `bits` | `int *` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `bits` | `@int` | — |
 
 ```c
 ZEXTERN int ZEXPORT deflateUsed ( z_streamp strm , int * bits )
@@ -1152,10 +1154,10 @@ deflatePending возвращает Z_OK в случае успеха или Z_S
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`deflateUsed`](../archive.lm2#L10905):**
 
 ```lm2
-archive\zlib\deflateUsed(strm := input_strm; bits := input_bits)
+archive\zlib\deflateUsed(input_strm input_bits)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1178,7 +1180,7 @@ ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table ( void )
 
 **Native result:** `const z_crc_t FAR *`.
 
-**Форма вызова:**
+**Форма вызова [`get_crc_table`](../archive.lm2#L11106):**
 
 ```lm2
 archive\zlib\get_crc_table()
@@ -1194,10 +1196,10 @@ archive\zlib\get_crc_table()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
-| `size` | `unsigned` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
+| `size` | `unsigned` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzbuffer ( gzFile file , unsigned size )
@@ -1213,10 +1215,10 @@ gzdopen возвращает NULL, если для выделения состо
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzbuffer`](../archive.lm2#L10383):**
 
 ```lm2
-archive\zlib\gzbuffer(file := input_file; size := input_size)
+archive\zlib\gzbuffer(input_file input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1229,9 +1231,9 @@ archive\zlib\gzbuffer(file := input_file; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN void ZEXPORT gzclearerr ( gzFile file )
@@ -1247,10 +1249,10 @@ gzerror() следует использовать для различения о
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`gzclearerr`](../archive.lm2#L9980):**
 
 ```lm2
-archive\zlib\gzclearerr(file := input_file)
+archive\zlib\gzclearerr(input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1263,9 +1265,9 @@ archive\zlib\gzclearerr(file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzclose ( gzFile file )
@@ -1285,10 +1287,10 @@ gzclose() находится в отдельном файле, поэтому о
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzclose`](../archive.lm2#L9920):**
 
 ```lm2
-archive\zlib\gzclose(file := input_file)
+archive\zlib\gzclose(input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1301,9 +1303,9 @@ archive\zlib\gzclose(file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzclose_r ( gzFile file )
@@ -1317,10 +1319,10 @@ gzclose вернет Z_STREAM_ERROR, если файл недействител�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzclose_r`](../archive.lm2#L9928):**
 
 ```lm2
-archive\zlib\gzclose_r(file := input_file)
+archive\zlib\gzclose_r(input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1333,9 +1335,9 @@ archive\zlib\gzclose_r(file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzclose_w ( gzFile file )
@@ -1345,10 +1347,10 @@ ZEXTERN int ZEXPORT gzclose_w ( gzFile file )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzclose_w`](../archive.lm2#L9934):**
 
 ```lm2
-archive\zlib\gzclose_w(file := input_file)
+archive\zlib\gzclose_w(input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1361,9 +1363,9 @@ archive\zlib\gzclose_w(file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzdirect ( gzFile file )
@@ -1377,10 +1379,10 @@ ZEXTERN int ZEXPORT gzdirect ( gzFile file )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzdirect`](../archive.lm2#L9943):**
 
 ```lm2
-archive\zlib\gzdirect(file := input_file)
+archive\zlib\gzdirect(input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1393,10 +1395,10 @@ archive\zlib\gzdirect(file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `int` | Параметр исходного C-объявления. |
-| `mode` | `const char *` | Параметр исходного C-объявления. |
+| `fd` | `int` | — |
+| `mode` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
 
 ```c
 ZEXTERN gzFile ZEXPORT gzdopen ( int fd , const char * mode )
@@ -1420,10 +1422,10 @@ errno можно проверить, чтобы определить, была �
 
 **Native result:** `gzFile`.
 
-**Форма вызова:**
+**Форма вызова [`gzdopen`](../archive.lm2#L10950):**
 
 ```lm2
-archive\zlib\gzdopen(fd := input_fd; mode := input_mode)
+archive\zlib\gzdopen(input_fd input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1436,9 +1438,9 @@ archive\zlib\gzdopen(fd := input_fd; mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzeof ( gzFile file )
@@ -1452,10 +1454,10 @@ ZEXTERN z_off_t ZEXPORT gzoffset (файл gzFile);
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzeof`](../archive.lm2#L9949):**
 
 ```lm2
-archive\zlib\gzeof(file := input_file)
+archive\zlib\gzeof(input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1468,10 +1470,10 @@ archive\zlib\gzeof(file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
-| `errnum` | `int *` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
+| `errnum` | `@int` | — |
 
 ```c
 ZEXTERN const char * ZEXPORT gzerror ( gzFile file , int * errnum )
@@ -1483,10 +1485,10 @@ ZEXTERN const char * ZEXPORT gzerror ( gzFile file , int * errnum )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`gzerror`](../archive.lm2#L10367):**
 
 ```lm2
-archive\zlib\gzerror(file := input_file; errnum := input_errnum)
+archive\zlib\gzerror(input_file input_errnum)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1499,10 +1501,10 @@ archive\zlib\gzerror(file := input_file; errnum := input_errnum)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
-| `flush` | `int` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
+| `flush` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzflush ( gzFile file , int flush )
@@ -1517,10 +1519,10 @@ gzungetc(-1, file) заставит выполнить любой ожидающ
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzflush`](../archive.lm2#L10318):**
 
 ```lm2
-archive\zlib\gzflush(file := input_file; flush := input_flush)
+archive\zlib\gzflush(input_file input_flush)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1533,12 +1535,12 @@ archive\zlib\gzflush(file := input_file; flush := input_flush)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `voidp` | Параметр исходного C-объявления. |
-| `size` | `z_size_t` | Параметр исходного C-объявления. |
-| `nitems` | `z_size_t` | Параметр исходного C-объявления. |
-| `file` | `gzFile` | Параметр исходного C-объявления. |
+| `buf` | `c.voidp` | — |
+| `size` | `c.z_size_t` | — |
+| `nitems` | `c.z_size_t` | — |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN z_size_t ZEXPORT gzfread ( voidp buf , z_size_t size , z_size_t nitems , gzFile file )
@@ -1560,10 +1562,10 @@ gzread возвращает количество фактически прочи
 
 **Native result:** `z_size_t`.
 
-**Форма вызова:**
+**Форма вызова [`gzfread`](../archive.lm2#L10520):**
 
 ```lm2
-archive\zlib\gzfread(buf := input_buf; size := input_size; nitems := input_nitems; file := input_file)
+archive\zlib\gzfread(input_buf input_size input_nitems input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1576,12 +1578,12 @@ archive\zlib\gzfread(buf := input_buf; size := input_size; nitems := input_nitem
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `voidpc` | Параметр исходного C-объявления. |
-| `size` | `z_size_t` | Параметр исходного C-объявления. |
-| `nitems` | `z_size_t` | Параметр исходного C-объявления. |
-| `file` | `gzFile` | Параметр исходного C-объявления. |
+| `buf` | `c.voidpc` | — |
+| `size` | `c.z_size_t` | — |
+| `nitems` | `c.z_size_t` | — |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN z_size_t ZEXPORT gzfwrite ( voidpc buf , z_size_t size , z_size_t nitems , gzFile file )
@@ -1595,10 +1597,10 @@ ZEXTERN z_size_t ZEXPORT gzfwrite ( voidpc buf , z_size_t size , z_size_t nitems
 
 **Native result:** `z_size_t`.
 
-**Форма вызова:**
+**Форма вызова [`gzfwrite`](../archive.lm2#L10539):**
 
 ```lm2
-archive\zlib\gzfwrite(buf := input_buf; size := input_size; nitems := input_nitems; file := input_file)
+archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1611,9 +1613,9 @@ archive\zlib\gzfwrite(buf := input_buf; size := input_size; nitems := input_nite
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzgetc ( gzFile file )
@@ -1625,10 +1627,10 @@ ZEXTERN int ZEXPORT gzgetc ( gzFile file )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzgetc`](../archive.lm2#L9956):**
 
 ```lm2
-archive\zlib\gzgetc(file := input_file)
+archive\zlib\gzgetc(input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1641,9 +1643,9 @@ archive\zlib\gzgetc(file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzgetc_ ( gzFile file )
@@ -1653,10 +1655,10 @@ ZEXTERN int ZEXPORT gzgetc_ ( gzFile file )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzgetc_`](../archive.lm2#L9962):**
 
 ```lm2
-archive\zlib\gzgetc_(file := input_file)
+archive\zlib\gzgetc_(input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1669,11 +1671,11 @@ archive\zlib\gzgetc_(file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
+| `buf` | `@char` | — |
+| `len` | `int` | — |
 
 ```c
 ZEXTERN char * ZEXPORT gzgets ( gzFile file , char * buf , int len )
@@ -1690,10 +1692,10 @@ gzputs возвращает количество записанных симво
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`gzgets`](../archive.lm2#L10351):**
 
 ```lm2
-archive\zlib\gzgets(file := input_file; buf := input_buf; len := input_len)
+archive\zlib\gzgets(input_file input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1706,9 +1708,9 @@ archive\zlib\gzgets(file := input_file; buf := input_buf; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `gzFile` | Параметр исходного C-объявления. |
+| `arg1` | `c.gzFile` | — |
 
 ```c
 ZEXTERN z_off_t ZEXPORT gzoffset ( gzFile )
@@ -1718,10 +1720,10 @@ ZEXTERN z_off_t ZEXPORT gzoffset ( gzFile )
 
 **Native result:** `z_off_t`.
 
-**Форма вызова:**
+**Форма вызова [`gzoffset`](../archive.lm2#L9903):**
 
 ```lm2
-archive\zlib\gzoffset(arg1 := input_arg1)
+archive\zlib\gzoffset(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1734,9 +1736,9 @@ archive\zlib\gzoffset(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `gzFile` | Параметр исходного C-объявления. |
+| `arg1` | `c.gzFile` | — |
 
 ```c
 ZEXTERN z_off64_t ZEXPORT gzoffset64 ( gzFile )
@@ -1746,10 +1748,10 @@ ZEXTERN z_off64_t ZEXPORT gzoffset64 ( gzFile )
 
 **Native result:** `z_off64_t`.
 
-**Форма вызова:**
+**Форма вызова [`gzoffset64`](../archive.lm2#L9887):**
 
 ```lm2
-archive\zlib\gzoffset64(arg1 := input_arg1)
+archive\zlib\gzoffset64(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1762,10 +1764,10 @@ archive\zlib\gzoffset64(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `arg2` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
 
 ```c
 ZEXTERN gzFile ZEXPORT gzopen ( const char * , const char * )
@@ -1775,10 +1777,10 @@ ZEXTERN gzFile ZEXPORT gzopen ( const char * , const char * )
 
 **Native result:** `gzFile`.
 
-**Форма вызова:**
+**Форма вызова [`gzopen`](../archive.lm2#L9993):**
 
 ```lm2
-archive\zlib\gzopen(arg1 := input_arg1; arg2 := input_arg2)
+archive\zlib\gzopen(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1791,10 +1793,10 @@ archive\zlib\gzopen(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `arg2` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
 
 ```c
 ZEXTERN gzFile ZEXPORT gzopen64 ( const char * , const char * )
@@ -1806,10 +1808,10 @@ ZEXTERN gzFile ZEXPORT gzopen64 ( const char * , const char * )
 
 **Native result:** `gzFile`.
 
-**Форма вызова:**
+**Форма вызова [`gzopen64`](../archive.lm2#L10002):**
 
 ```lm2
-archive\zlib\gzopen64(arg1 := input_arg1; arg2 := input_arg2)
+archive\zlib\gzopen64(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1822,10 +1824,10 @@ archive\zlib\gzopen64(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `mode` | `const char *` | Параметр исходного C-объявления. |
+| `path` | `c.lmx_base_zlib_readonly_wchar_t_98fd424209` | — |
+| `mode` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
 
 ```c
 ZEXTERN gzFile ZEXPORT gzopen_w ( const wchar_t * path , const char * mode )
@@ -1835,10 +1837,10 @@ ZEXTERN gzFile ZEXPORT gzopen_w ( const wchar_t * path , const char * mode )
 
 **Native result:** `gzFile`.
 
-**Форма вызова:**
+**Форма вызова [`gzopen_w`](../archive.lm2#L10396):**
 
 ```lm2
-archive\zlib\gzopen_w(path := input_path; mode := input_mode)
+archive\zlib\gzopen_w(input_path input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1851,13 +1853,13 @@ archive\zlib\gzopen_w(path := input_path; mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
+| `format` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 ZEXTERN int ZEXPORTVA gzprintf ( gzFile file , const char * format , ... )
@@ -1871,7 +1873,7 @@ gzfwrite() возвращает количество полных записан
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `gzprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [zlib.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1538) · [zlib.h:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1556)
 
@@ -1881,10 +1883,10 @@ gzfwrite() возвращает количество полных записан
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
-| `c` | `int` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
+| `c` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzputc ( gzFile file , int c )
@@ -1900,10 +1902,10 @@ gzgets можно использовать как для одновременн�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzputc`](../archive.lm2#L10303):**
 
 ```lm2
-archive\zlib\gzputc(file := input_file; c := input_c)
+archive\zlib\gzputc(input_file input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1916,10 +1918,10 @@ archive\zlib\gzputc(file := input_file; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
+| `s` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzputs ( gzFile file , const char * s )
@@ -1935,10 +1937,10 @@ ZEXTERN int ZEXPORT gzputs ( gzFile file , const char * s )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzputs`](../archive.lm2#L10208):**
 
 ```lm2
-archive\zlib\gzputs(file := input_file; s := input_s)
+archive\zlib\gzputs(input_file input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1951,11 +1953,11 @@ archive\zlib\gzputs(file := input_file; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
-| `buf` | `voidp` | Параметр исходного C-объявления. |
-| `len` | `unsigned` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
+| `buf` | `c.voidp` | — |
+| `len` | `unsigned` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzread ( gzFile file , voidp buf , unsigned len )
@@ -1969,10 +1971,10 @@ gzsetparams возвращает Z_OK в случае успеха, Z_STREAM_ERR
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzread`](../archive.lm2#L10239):**
 
 ```lm2
-archive\zlib\gzread(file := input_file; buf := input_buf; len := input_len)
+archive\zlib\gzread(input_file input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1985,9 +1987,9 @@ archive\zlib\gzread(file := input_file; buf := input_buf; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzrewind ( gzFile file )
@@ -2005,10 +2007,10 @@ gzseek возвращает результирующее местоположе�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzrewind`](../archive.lm2#L9968):**
 
 ```lm2
-archive\zlib\gzrewind(file := input_file)
+archive\zlib\gzrewind(input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2021,11 +2023,11 @@ archive\zlib\gzrewind(file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `gzFile` | Параметр исходного C-объявления. |
-| `arg2` | `z_off_t` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.gzFile` | — |
+| `arg2` | `c.z_off_t` | — |
+| `arg3` | `int` | — |
 
 ```c
 ZEXTERN z_off_t ZEXPORT gzseek ( gzFile , z_off_t , int )
@@ -2035,10 +2037,10 @@ ZEXTERN z_off_t ZEXPORT gzseek ( gzFile , z_off_t , int )
 
 **Native result:** `z_off_t`.
 
-**Форма вызова:**
+**Форма вызова [`gzseek`](../archive.lm2#L10287):**
 
 ```lm2
-archive\zlib\gzseek(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2051,11 +2053,11 @@ archive\zlib\gzseek(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `gzFile` | Параметр исходного C-объявления. |
-| `arg2` | `z_off64_t` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.gzFile` | — |
+| `arg2` | `c.z_off64_t` | — |
+| `arg3` | `int` | — |
 
 ```c
 ZEXTERN z_off64_t ZEXPORT gzseek64 ( gzFile , z_off64_t , int )
@@ -2065,10 +2067,10 @@ ZEXTERN z_off64_t ZEXPORT gzseek64 ( gzFile , z_off64_t , int )
 
 **Native result:** `z_off64_t`.
 
-**Форма вызова:**
+**Форма вызова [`gzseek64`](../archive.lm2#L10272):**
 
 ```lm2
-archive\zlib\gzseek64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2081,11 +2083,11 @@ archive\zlib\gzseek64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
-| `level` | `int` | Параметр исходного C-объявления. |
-| `strategy` | `int` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
+| `level` | `int` | — |
+| `strategy` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzsetparams ( gzFile file , int level , int strategy )
@@ -2101,10 +2103,10 @@ gzbuffer() возвращает 0 в случае успеха или -1 в сл
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzsetparams`](../archive.lm2#L10336):**
 
 ```lm2
-archive\zlib\gzsetparams(file := input_file; level := input_level; strategy := input_strategy)
+archive\zlib\gzsetparams(input_file input_level input_strategy)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2117,9 +2119,9 @@ archive\zlib\gzsetparams(file := input_file; level := input_level; strategy := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `gzFile` | Параметр исходного C-объявления. |
+| `arg1` | `c.gzFile` | — |
 
 ```c
 ZEXTERN z_off_t ZEXPORT gztell ( gzFile )
@@ -2129,10 +2131,10 @@ ZEXTERN z_off_t ZEXPORT gztell ( gzFile )
 
 **Native result:** `z_off_t`.
 
-**Форма вызова:**
+**Форма вызова [`gztell`](../archive.lm2#L9909):**
 
 ```lm2
-archive\zlib\gztell(arg1 := input_arg1)
+archive\zlib\gztell(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2145,9 +2147,9 @@ archive\zlib\gztell(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `gzFile` | Параметр исходного C-объявления. |
+| `arg1` | `c.gzFile` | — |
 
 ```c
 ZEXTERN z_off64_t ZEXPORT gztell64 ( gzFile )
@@ -2157,10 +2159,10 @@ ZEXTERN z_off64_t ZEXPORT gztell64 ( gzFile )
 
 **Native result:** `z_off64_t`.
 
-**Форма вызова:**
+**Форма вызова [`gztell64`](../archive.lm2#L9893):**
 
 ```lm2
-archive\zlib\gztell64(arg1 := input_arg1)
+archive\zlib\gztell64(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2173,10 +2175,10 @@ archive\zlib\gztell64(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `int` | Параметр исходного C-объявления. |
-| `file` | `gzFile` | Параметр исходного C-объявления. |
+| `c` | `int` | — |
+| `file` | `c.gzFile` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzungetc ( int c , gzFile file )
@@ -2192,10 +2194,10 @@ gzgetc можно использовать для чтения файла gzip �
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzungetc`](../archive.lm2#L10937):**
 
 ```lm2
-archive\zlib\gzungetc(c := input_c; file := input_file)
+archive\zlib\gzungetc(input_c input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2208,11 +2210,11 @@ archive\zlib\gzungetc(c := input_c; file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `va` | `va_list` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
+| `format` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `va` | `c.va_list` | — |
 
 ```c
 ZEXTERN int ZEXPORTVA gzvprintf ( gzFile file , const char * format , va_list va )
@@ -2222,10 +2224,10 @@ ZEXTERN int ZEXPORTVA gzvprintf ( gzFile file , const char * format , va_list va
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzvprintf`](../archive.lm2#L10223):**
 
 ```lm2
-archive\zlib\gzvprintf(file := input_file; format := input_format; va := input_va)
+archive\zlib\gzvprintf(input_file input_format input_va)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2238,11 +2240,11 @@ archive\zlib\gzvprintf(file := input_file; format := input_format; va := input_v
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `gzFile` | Параметр исходного C-объявления. |
-| `buf` | `voidpc` | Параметр исходного C-объявления. |
-| `len` | `unsigned` | Параметр исходного C-объявления. |
+| `file` | `c.gzFile` | — |
+| `buf` | `c.voidpc` | — |
+| `len` | `unsigned` | — |
 
 ```c
 ZEXTERN int ZEXPORT gzwrite ( gzFile file , voidpc buf , unsigned len )
@@ -2258,10 +2260,10 @@ gzfread() возвращает количество прочитанных по�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`gzwrite`](../archive.lm2#L10257):**
 
 ```lm2
-archive\zlib\gzwrite(file := input_file; buf := input_buf; len := input_len)
+archive\zlib\gzwrite(input_file input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2274,10 +2276,10 @@ archive\zlib\gzwrite(file := input_file; buf := input_buf; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `flush` | `int` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `flush` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflate ( z_streamp strm , int flush )
@@ -2340,10 +2342,10 @@ case STATEx:
 обеспечивает эффект, описанный в zlib.h для Z_FINISH, когда доступен весь input stream.  Таким образом, единственное, что на самом деле делает parameter flush:
 если для flush установлено значение Z_FINISH, функция inflate() не может вернуть Z_OK.  Вместо этого он вернет Z_BUF_ERROR, если он не достиг конца stream.
 
-**Форма вызова:**
+**Форма вызова [`inflate`](../archive.lm2#L10706):**
 
 ```lm2
-archive\zlib\inflate(strm := input_strm; flush := input_flush)
+archive\zlib\inflate(input_strm input_flush)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2356,13 +2358,13 @@ archive\zlib\inflate(strm := input_strm; flush := input_flush)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `in` | `in_func` | Параметр исходного C-объявления. |
-| `in_desc` | `void FAR *` | Параметр исходного C-объявления. |
-| `out` | `out_func` | Параметр исходного C-объявления. |
-| `out_desc` | `void FAR *` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `in` | `c.in_func` | — |
+| `in_desc` | `c.lmx_base_zlib_void_FAR_99a1b728b1` | — |
+| `out` | `c.out_func` | — |
+| `out_desc` | `c.lmx_base_zlib_void_FAR_99a1b728b1` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateBack ( z_streamp strm , in_func in , void FAR * in_desc , out_func out , void FAR * out_desc )
@@ -2379,10 +2381,10 @@ inflateBack() также может возвращать Z_STREAM_ERROR, есл�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateBack`](../archive.lm2#L10585):**
 
 ```lm2
-archive\zlib\inflateBack(strm := input_strm; in := input_in; in_desc := input_in_desc; out := input_out; out_desc := input_out_desc)
+archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2395,9 +2397,9 @@ archive\zlib\inflateBack(strm := input_strm; in := input_in; in_desc := input_in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateBackEnd ( z_streamp strm )
@@ -2425,10 +2427,10 @@ out() должен возвращать ноль в случае успеха и
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateBackEnd`](../archive.lm2#L10158):**
 
 ```lm2
-archive\zlib\inflateBackEnd(strm := input_strm)
+archive\zlib\inflateBackEnd(input_strm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2441,13 +2443,13 @@ archive\zlib\inflateBackEnd(strm := input_strm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `windowBits` | `int` | Параметр исходного C-объявления. |
-| `window` | `unsigned char FAR *` | Параметр исходного C-объявления. |
-| `version` | `const char *` | Параметр исходного C-объявления. |
-| `stream_size` | `int` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `windowBits` | `int` | — |
+| `window` | `c.lmx_base_zlib_unsigned_char_FAR_60d0990e2d` | — |
+| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `stream_size` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateBackInit_ ( z_streamp strm , int windowBits , unsigned char FAR * window , const char * version , int stream_size )
@@ -2459,10 +2461,10 @@ windowBits находится в диапазоне 8..15, , а окно — э�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateBackInit_`](../archive.lm2#L10772):**
 
 ```lm2
-archive\zlib\inflateBackInit_(strm := input_strm; windowBits := input_windowBits; window := input_window; version := input_version; stream_size := input_stream_size)
+archive\zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2475,9 +2477,9 @@ archive\zlib\inflateBackInit_(strm := input_strm; windowBits := input_windowBits
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `z_streamp` | Параметр исходного C-объявления. |
+| `arg1` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN unsigned long ZEXPORT inflateCodesUsed ( z_streamp )
@@ -2485,10 +2487,10 @@ ZEXTERN unsigned long ZEXPORT inflateCodesUsed ( z_streamp )
 
 **Native result:** `unsigned long`.
 
-**Форма вызова:**
+**Форма вызова [`inflateCodesUsed`](../archive.lm2#L10072):**
 
 ```lm2
-archive\zlib\inflateCodesUsed(arg1 := input_arg1)
+archive\zlib\inflateCodesUsed(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2503,10 +2505,10 @@ archive\zlib\inflateCodesUsed(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `z_streamp` | Параметр исходного C-объявления. |
-| `source` | `z_streamp` | Параметр исходного C-объявления. |
+| `dest` | `c.z_streamp` | — |
+| `source` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateCopy ( z_streamp dest , z_streamp source )
@@ -2522,10 +2524,10 @@ inflateSync возвращает Z_OK, если была найдена возм
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateCopy`](../archive.lm2#L10118):**
 
 ```lm2
-archive\zlib\inflateCopy(dest := input_dest; source := input_source)
+archive\zlib\inflateCopy(input_dest input_source)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2538,9 +2540,9 @@ archive\zlib\inflateCopy(dest := input_dest; source := input_source)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateEnd ( z_streamp strm )
@@ -2579,10 +2581,10 @@ inflate() возвращает Z_OK, если был достигнут неко
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateEnd`](../archive.lm2#L10166):**
 
 ```lm2
-archive\zlib\inflateEnd(strm := input_strm)
+archive\zlib\inflateEnd(input_strm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2595,11 +2597,11 @@ archive\zlib\inflateEnd(strm := input_strm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `dictionary` | `Bytef *` | Параметр исходного C-объявления. |
-| `dictLength` | `uInt *` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `dictionary` | `@c.Bytef` | — |
+| `dictLength` | `@c.uInt` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateGetDictionary ( z_streamp strm , Bytef * dictionary , uInt * dictLength )
@@ -2611,10 +2613,10 @@ inflateSetDictionary возвращает Z_OK в случае успеха, Z_S
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateGetDictionary`](../archive.lm2#L10889):**
 
 ```lm2
-archive\zlib\inflateGetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2627,10 +2629,10 @@ archive\zlib\inflateGetDictionary(strm := input_strm; dictionary := input_dictio
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `head` | `gz_headerp` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `head` | `c.gz_headerp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateGetHeader ( z_streamp strm , gz_headerp head )
@@ -2646,10 +2648,10 @@ inflateMark возвращает значение, указанное выше, 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateGetHeader`](../archive.lm2#L10565):**
 
 ```lm2
-archive\zlib\inflateGetHeader(strm := input_strm; head := input_head)
+archive\zlib\inflateGetHeader(input_strm input_head)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2662,12 +2664,12 @@ archive\zlib\inflateGetHeader(strm := input_strm; head := input_head)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `windowBits` | `int` | Параметр исходного C-объявления. |
-| `version` | `const char *` | Параметр исходного C-объявления. |
-| `stream_size` | `int` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `windowBits` | `int` | — |
+| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `stream_size` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateInit2_ ( z_streamp strm , int windowBits , const char * version , int stream_size )
@@ -2675,10 +2677,10 @@ ZEXTERN int ZEXPORT inflateInit2_ ( z_streamp strm , int windowBits , const char
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateInit2_`](../archive.lm2#L10752):**
 
 ```lm2
-archive\zlib\inflateInit2_(strm := input_strm; windowBits := input_windowBits; version := input_version; stream_size := input_stream_size)
+archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2693,11 +2695,11 @@ archive\zlib\inflateInit2_(strm := input_strm; windowBits := input_windowBits; v
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `version` | `const char *` | Параметр исходного C-объявления. |
-| `stream_size` | `int` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `stream_size` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateInit_ ( z_streamp strm , const char * version , int stream_size )
@@ -2705,10 +2707,10 @@ ZEXTERN int ZEXPORT inflateInit_ ( z_streamp strm , const char * version , int s
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateInit_`](../archive.lm2#L10623):**
 
 ```lm2
-archive\zlib\inflateInit_(strm := input_strm; version := input_version; stream_size := input_stream_size)
+archive\zlib\inflateInit_(input_strm input_version input_stream_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2723,9 +2725,9 @@ archive\zlib\inflateInit_(strm := input_strm; version := input_version; stream_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN long ZEXPORT inflateMark ( z_streamp strm )
@@ -2740,10 +2742,10 @@ inflatePrime возвращает Z_OK в случае успеха или Z_STR
 
 **Native result:** `long`.
 
-**Форма вызова:**
+**Форма вызова [`inflateMark`](../archive.lm2#L10131):**
 
 ```lm2
-archive\zlib\inflateMark(strm := input_strm)
+archive\zlib\inflateMark(input_strm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2756,11 +2758,11 @@ archive\zlib\inflateMark(strm := input_strm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `bits` | `int` | Параметр исходного C-объявления. |
-| `value` | `int` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `bits` | `int` | — |
+| `value` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflatePrime ( z_streamp strm , int bits , int value )
@@ -2772,10 +2774,10 @@ inflateReset2 возвращает Z_OK в случае успеха или Z_ST
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflatePrime`](../archive.lm2#L10799):**
 
 ```lm2
-archive\zlib\inflatePrime(strm := input_strm; bits := input_bits; value := input_value)
+archive\zlib\inflatePrime(input_strm input_bits input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2788,9 +2790,9 @@ archive\zlib\inflatePrime(strm := input_strm; bits := input_bits; value := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateReset ( z_streamp strm )
@@ -2804,10 +2806,10 @@ inflateCopy возвращает Z_OK в случае успеха, Z_MEM_ERROR,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateReset`](../archive.lm2#L10172):**
 
 ```lm2
-archive\zlib\inflateReset(strm := input_strm)
+archive\zlib\inflateReset(input_strm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2820,10 +2822,10 @@ archive\zlib\inflateReset(strm := input_strm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `windowBits` | `int` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `windowBits` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateReset2 ( z_streamp strm , int windowBits )
@@ -2835,10 +2837,10 @@ inflateReset возвращает Z_OK в случае успеха или Z_STR
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateReset2`](../archive.lm2#L10720):**
 
 ```lm2
-archive\zlib\inflateReset2(strm := input_strm; windowBits := input_windowBits)
+archive\zlib\inflateReset2(input_strm input_windowBits)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2851,9 +2853,9 @@ archive\zlib\inflateReset2(strm := input_strm; windowBits := input_windowBits)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `z_streamp` | Параметр исходного C-объявления. |
+| `arg1` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateResetKeep ( z_streamp )
@@ -2861,10 +2863,10 @@ ZEXTERN int ZEXPORT inflateResetKeep ( z_streamp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateResetKeep`](../archive.lm2#L10086):**
 
 ```lm2
-archive\zlib\inflateResetKeep(arg1 := input_arg1)
+archive\zlib\inflateResetKeep(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2879,11 +2881,11 @@ archive\zlib\inflateResetKeep(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
-| `dictionary` | `const Bytef *` | Параметр исходного C-объявления. |
-| `dictLength` | `uInt` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
+| `dictionary` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `dictLength` | `c.uInt` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateSetDictionary ( z_streamp strm , const Bytef * dictionary , uInt dictLength )
@@ -2907,10 +2909,10 @@ inflateInit2  возвращает Z_OK в случае успеха, Z_MEM_ERRO
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateSetDictionary`](../archive.lm2#L10609):**
 
 ```lm2
-archive\zlib\inflateSetDictionary(strm := input_strm; dictionary := input_dictionary; dictLength := input_dictLength)
+archive\zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2923,9 +2925,9 @@ archive\zlib\inflateSetDictionary(strm := input_strm; dictionary := input_dictio
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `z_streamp` | Параметр исходного C-объявления. |
+| `strm` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateSync ( z_streamp strm )
@@ -2937,10 +2939,10 @@ inflateGetDictionary возвращает Z_OK в случае успеха ил
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateSync`](../archive.lm2#L10181):**
 
 ```lm2
-archive\zlib\inflateSync(strm := input_strm)
+archive\zlib\inflateSync(input_strm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2953,9 +2955,9 @@ archive\zlib\inflateSync(strm := input_strm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `z_streamp` | Параметр исходного C-объявления. |
+| `arg1` | `c.z_streamp` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateSyncPoint ( z_streamp )
@@ -2965,10 +2967,10 @@ ZEXTERN int ZEXPORT inflateSyncPoint ( z_streamp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateSyncPoint`](../archive.lm2#L10095):**
 
 ```lm2
-archive\zlib\inflateSyncPoint(arg1 := input_arg1)
+archive\zlib\inflateSyncPoint(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2981,10 +2983,10 @@ archive\zlib\inflateSyncPoint(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `z_streamp` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.z_streamp` | — |
+| `arg2` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateUndermine ( z_streamp , int )
@@ -2992,10 +2994,10 @@ ZEXTERN int ZEXPORT inflateUndermine ( z_streamp , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateUndermine`](../archive.lm2#L10666):**
 
 ```lm2
-archive\zlib\inflateUndermine(arg1 := input_arg1; arg2 := input_arg2)
+archive\zlib\inflateUndermine(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3010,10 +3012,10 @@ archive\zlib\inflateUndermine(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `z_streamp` | Параметр исходного C-объявления. |
-| `arg2` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.z_streamp` | — |
+| `arg2` | `int` | — |
 
 ```c
 ZEXTERN int ZEXPORT inflateValidate ( z_streamp , int )
@@ -3021,10 +3023,10 @@ ZEXTERN int ZEXPORT inflateValidate ( z_streamp , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`inflateValidate`](../archive.lm2#L10672):**
 
 ```lm2
-archive\zlib\inflateValidate(arg1 := input_arg1; arg2 := input_arg2)
+archive\zlib\inflateValidate(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3039,12 +3041,12 @@ archive\zlib\inflateValidate(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `Bytef *` | Параметр исходного C-объявления. |
-| `destLen` | `uLongf *` | Параметр исходного C-объявления. |
-| `source` | `const Bytef *` | Параметр исходного C-объявления. |
-| `sourceLen` | `uLong` | Параметр исходного C-объявления. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.uLongf` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `c.uLong` | — |
 
 ```c
 ZEXTERN int ZEXPORT uncompress ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen )
@@ -3054,10 +3056,10 @@ compressBound() возвращает верхнюю границу сжатог�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`uncompress`](../archive.lm2#L10980):**
 
 ```lm2
-archive\zlib\uncompress(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+archive\zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3070,12 +3072,12 @@ archive\zlib\uncompress(dest := input_dest; destLen := input_destLen; source := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `Bytef *` | Параметр исходного C-объявления. |
-| `destLen` | `uLongf *` | Параметр исходного C-объявления. |
-| `source` | `const Bytef *` | Параметр исходного C-объявления. |
-| `sourceLen` | `uLong *` | Параметр исходного C-объявления. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.uLongf` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `@c.uLong` | — |
 
 ```c
 ZEXTERN int ZEXPORT uncompress2 ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong * sourceLen )
@@ -3087,10 +3089,10 @@ uncompress возвращает Z_OK в случае успеха, Z_MEM_ERROR, 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`uncompress2`](../archive.lm2#L11021):**
 
 ```lm2
-archive\zlib\uncompress2(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+archive\zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3103,12 +3105,12 @@ archive\zlib\uncompress2(dest := input_dest; destLen := input_destLen; source :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `Bytef *` | Параметр исходного C-объявления. |
-| `destLen` | `z_size_t *` | Параметр исходного C-объявления. |
-| `source` | `const Bytef *` | Параметр исходного C-объявления. |
-| `sourceLen` | `z_size_t *` | Параметр исходного C-объявления. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.z_size_t` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `@c.z_size_t` | — |
 
 ```c
 ZEXTERN int ZEXPORT uncompress2_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t * sourceLen )
@@ -3122,10 +3124,10 @@ uncompress возвращает Z_OK в случае успеха, Z_MEM_ERROR, 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`uncompress2_z`](../archive.lm2#L11041):**
 
 ```lm2
-archive\zlib\uncompress2_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+archive\zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3138,12 +3140,12 @@ archive\zlib\uncompress2_z(dest := input_dest; destLen := input_destLen; source 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `Bytef *` | Параметр исходного C-объявления. |
-| `destLen` | `z_size_t *` | Параметр исходного C-объявления. |
-| `source` | `const Bytef *` | Параметр исходного C-объявления. |
-| `sourceLen` | `z_size_t` | Параметр исходного C-объявления. |
+| `dest` | `@c.Bytef` | — |
+| `destLen` | `@c.z_size_t` | — |
+| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
+| `sourceLen` | `c.z_size_t` | — |
 
 ```c
 ZEXTERN int ZEXPORT uncompress_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen )
@@ -3151,10 +3153,10 @@ ZEXTERN int ZEXPORT uncompress_z ( Bytef * dest , z_size_t * destLen , const Byt
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`uncompress_z`](../archive.lm2#L11086):**
 
 ```lm2
-archive\zlib\uncompress_z(dest := input_dest; destLen := input_destLen; source := input_source; sourceLen := input_sourceLen)
+archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3169,9 +3171,9 @@ archive\zlib\uncompress_z(dest := input_dest; destLen := input_destLen; source :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 ZEXTERN const char * ZEXPORT zError ( int )
@@ -3183,10 +3185,10 @@ ZEXTERN const char * ZEXPORT zError ( int )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`zError`](../archive.lm2#L10192):**
 
 ```lm2
-archive\zlib\zError(arg1 := input_arg1)
+archive\zlib\zError(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3211,7 +3213,7 @@ inflateBackEnd() возвращает Z_OK в случае успеха или Z
 
 **Native result:** `uLong`.
 
-**Форма вызова:**
+**Форма вызова [`zlibCompileFlags`](../archive.lm2#L11115):**
 
 ```lm2
 archive\zlib\zlibCompileFlags()
@@ -3237,7 +3239,7 @@ ZEXTERN const char * ZEXPORT zlibVersion ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`zlibVersion`](../archive.lm2#L11096):**
 
 ```lm2
 archive\zlib\zlibVersion()

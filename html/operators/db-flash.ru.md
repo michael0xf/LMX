@@ -34,10 +34,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   **Результат:** длина чтения
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_blob_read`](../../docs/core_catalog/bindings/db.lm2#L13189):**
 
   ```lm2
-  db\flash\flashdb\fdb_blob_read(db := input_db; blob := input_blob)
+  db\flash\flashdb\fdb_blob_read(input_db input_blob)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -52,10 +52,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   **Результат:** ценность
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kv_get`](../../docs/core_catalog/bindings/db.lm2#L13307):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_get(db := input_db; key := input_key)
+  db\flash\flashdb\fdb_kv_get(input_db input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -70,10 +70,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   **Результат:** на самом деле получить размер при успешном
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kv_get_blob`](../../docs/core_catalog/bindings/db.lm2#L13338):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_get_blob(db := input_db; key := input_key; blob := input_blob)
+  db\flash\flashdb\fdb_kv_get_blob(input_db input_key input_blob)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -88,10 +88,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   **Результат:** object KV, если он не NULL
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kv_get_obj`](../../docs/core_catalog/bindings/db.lm2#L13354):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_get_obj(db := input_db; key := input_key; kv := input_kv)
+  db\flash\flashdb\fdb_kv_get_obj(input_db input_key input_kv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -106,10 +106,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   **Результат:** false, если итерация завершена, true, если итерация не завершена.
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kv_iterate`](../../docs/core_catalog/bindings/db.lm2#L13231):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_iterate(db := input_db; itr := input_itr)
+  db\flash\flashdb\fdb_kv_iterate(input_db input_itr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,10 +124,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   **Результат:** pointer на инициализированный iterator.
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kv_iterator_init`](../../docs/core_catalog/bindings/db.lm2#L13244):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_iterator_init(db := input_db; itr := input_itr)
+  db\flash\flashdb\fdb_kv_iterator_init(input_db input_itr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,10 +140,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   iterator TSDB для каждого TSL.
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_tsl_iter`](../../docs/core_catalog/bindings/db.lm2#L13448):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_iter(db := input_db; cb := input_cb; cb_arg := input_cb_arg)
+  db\flash\flashdb\fdb_tsl_iter(input_db input_cb input_cb_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -156,10 +156,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   iterator TSDB для каждого TSL по timestamp.
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_tsl_iter_by_time`](../../docs/core_catalog/bindings/db.lm2#L13417):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_iter_by_time(db := input_db; from := input_from; to := input_to; cb := input_cb; cb_arg := input_cb_arg)
+  db\flash\flashdb\fdb_tsl_iter_by_time(input_db input_from input_to input_cb input_cb_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -172,10 +172,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   iterator TSDB для каждого TSL.
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_tsl_iter_reverse`](../../docs/core_catalog/bindings/db.lm2#L13456):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_iter_reverse(db := input_db; cb := input_cb; cb_arg := input_cb_arg)
+  db\flash\flashdb\fdb_tsl_iter_reverse(input_db input_cb input_cb_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -201,10 +201,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   **Результат:** результат
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kv_set`](../../docs/core_catalog/bindings/db.lm2#L13260):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_set(db := input_db; key := input_key; value := input_value)
+  db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -219,10 +219,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   **Результат:** результат
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kv_set_blob`](../../docs/core_catalog/bindings/db.lm2#L13323):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_set_blob(db := input_db; key := input_key; blob := input_blob)
+  db\flash\flashdb\fdb_kv_set_blob(input_db input_key input_blob)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -237,10 +237,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   **Результат:** результат
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kv_set_default`](../../docs/core_catalog/bindings/db.lm2#L13103):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_set_default(db := input_db)
+  db\flash\flashdb\fdb_kv_set_default(input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -255,10 +255,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   **Результат:** результат
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_tsl_set_status`](../../docs/core_catalog/bindings/db.lm2#L13472):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_set_status(db := input_db; tsl := input_tsl; status := input_status)
+  db\flash\flashdb\fdb_tsl_set_status(input_db input_tsl input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -271,10 +271,10 @@ FlashDB предоставляет поиск значения по ключу �
 
   Устанавливается перед инициализацией; используйте собственные типизированные field, а не void
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_fdb_set_callbacks`](../../docs/core_catalog/bindings/db.lm2#L13203):**
 
   ```lm2
-  db\flash\flashdb\lmx_fdb_set_callbacks(db := input_db; lock := input_lock; unlock := input_unlock)
+  db\flash\flashdb\lmx_fdb_set_callbacks(input_db input_lock input_unlock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -300,10 +300,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   **Результат:** новый object BLOB-object
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_blob_make`](../../docs/core_catalog/bindings/db.lm2#L13175):**
 
   ```lm2
-  db\flash\flashdb\fdb_blob_make(blob := input_blob; value_buf := input_value_buf; buf_len := input_buf_len)
+  db\flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -318,10 +318,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   **Результат:** расчетное значение CRC32
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_calc_crc32`](../../docs/core_catalog/bindings/db.lm2#L13538):**
 
   ```lm2
-  db\flash\flashdb\fdb_calc_crc32(crc := input_crc; buf := input_buf; size := input_size)
+  db\flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -336,10 +336,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   **Результат:** результат
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kv_del`](../../docs/core_catalog/bindings/db.lm2#L13294):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_del(db := input_db; key := input_key)
+  db\flash\flashdb\fdb_kv_del(input_db input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -352,10 +352,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   Распечатайте все KV.
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kv_print`](../../docs/core_catalog/bindings/db.lm2#L13126):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_print(db := input_db)
+  db\flash\flashdb\fdb_kv_print(input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -370,10 +370,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   **Результат:** новый object BLOB-object
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kv_to_blob`](../../docs/core_catalog/bindings/db.lm2#L13217):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_to_blob(kv := input_kv; blob := input_blob)
+  db\flash\flashdb\fdb_kv_to_blob(input_kv input_blob)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -388,10 +388,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   **Результат:** результат, FDB_NO_ERR: проверьте OK
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kvdb_check`](../../docs/core_catalog/bindings/db.lm2#L13110):**
 
   ```lm2
-  db\flash\flashdb\fdb_kvdb_check(db := input_db)
+  db\flash\flashdb\fdb_kvdb_check(input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -404,10 +404,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   Эта function получит или установит некоторые параметры базы данных.
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kvdb_control`](../../docs/core_catalog/bindings/db.lm2#L13368):**
 
   ```lm2
-  db\flash\flashdb\fdb_kvdb_control(db := input_db; cmd := input_cmd; arg := input_arg)
+  db\flash\flashdb\fdb_kvdb_control(input_db input_cmd input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,10 +422,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   **Результат:** результат
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kvdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L13117):**
 
   ```lm2
-  db\flash\flashdb\fdb_kvdb_deinit(db := input_db)
+  db\flash\flashdb\fdb_kvdb_deinit(input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -440,10 +440,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   **Результат:** результат
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_kvdb_init`](../../docs/core_catalog/bindings/db.lm2#L13280):**
 
   ```lm2
-  db\flash\flashdb\fdb_kvdb_init(db := input_db; name := input_name; path := input_path; default_kv := input_default_kv; user_data := input_user_data)
+  db\flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -456,10 +456,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   Эта function получит или установит некоторые параметры базы данных.
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_tsdb_control`](../../docs/core_catalog/bindings/db.lm2#L13508):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsdb_control(db := input_db; cmd := input_cmd; arg := input_arg)
+  db\flash\flashdb\fdb_tsdb_control(input_db input_cmd input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -474,10 +474,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   **Результат:** результат
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_tsdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L13138):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsdb_deinit(db := input_db)
+  db\flash\flashdb\fdb_tsdb_deinit(input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -492,10 +492,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   **Результат:** результат
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_tsdb_init`](../../docs/core_catalog/bindings/db.lm2#L13494):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsdb_init(db := input_db; name := input_name; path := input_path; get_time := input_get_time; max_len := input_max_len; user_data := input_user_data)
+  db\flash\flashdb\fdb_tsdb_init(input_db input_name input_path input_get_time input_max_len input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -510,10 +510,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   **Результат:** результат
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_tsl_append`](../../docs/core_catalog/bindings/db.lm2#L13382):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_append(db := input_db; blob := input_blob)
+  db\flash\flashdb\fdb_tsl_append(input_db input_blob)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -528,10 +528,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   **Результат:** результат
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_tsl_append_with_ts`](../../docs/core_catalog/bindings/db.lm2#L13398):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_append_with_ts(db := input_db; blob := input_blob; timestamp := input_timestamp)
+  db\flash\flashdb\fdb_tsl_append_with_ts(input_db input_blob input_timestamp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -544,10 +544,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   Очистите все данные в TSDB.
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_tsl_clean`](../../docs/core_catalog/bindings/db.lm2#L13159):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_clean(db := input_db)
+  db\flash\flashdb\fdb_tsl_clean(input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -562,10 +562,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   **Результат:** емкость базы данных
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_tsl_max_blob_count`](../../docs/core_catalog/bindings/db.lm2#L13150):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_max_blob_count(db := input_db)
+  db\flash\flashdb\fdb_tsl_max_blob_count(input_db)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -578,10 +578,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   Запросите количество TSL по timestamp и статусу.
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_tsl_query_count`](../../docs/core_catalog/bindings/db.lm2#L13434):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_query_count(db := input_db; from := input_from; to := input_to; status := input_status)
+  db\flash\flashdb\fdb_tsl_query_count(input_db input_from input_to input_status)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -596,10 +596,10 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   **Результат:** новый object BLOB-object
 
-  **Форма вызова:**
+  **Форма вызова [`fdb_tsl_to_blob`](../../docs/core_catalog/bindings/db.lm2#L13522):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_to_blob(tsl := input_tsl; blob := input_blob)
+  db\flash\flashdb\fdb_tsl_to_blob(input_tsl input_blob)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,7 +623,7 @@ Examples:
         size_t: size
         return: c.uint32_t
         run:
-            return: db\flash\fdb_calc_crc32(crc := crc; buf := buf; size := size)
+            return: db\flash\fdb_calc_crc32(crc buf size)
 ```
 
 Нативные входы этого примера:

@@ -73,7 +73,7 @@ Example:
     return: int
     run:
         throws: copy(@foldl\throws) copy(@record\throws)
-        return: \foldl(xs; (seed record); @BudgetStep\apply)
+        return: \foldl(xs, (seed record), @BudgetStep\apply)
 ```
 
 [Полный исходник](source/lmx/J07.lm3). 230 непробельных символов; 16 непустых строк. Все объявления и Throws включены.

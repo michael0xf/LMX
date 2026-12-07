@@ -50,7 +50,7 @@ SimulationMake:
                 throw: TimeOverflow()
             total += elapsed
             i += 1
-        @: state (merge(@SimulationState; ()))
+        @: state (merge(@SimulationState, ()))
         state\step := step
         return: state
 
@@ -76,15 +76,15 @@ Frames:
     return: @
     run:
         throws: copy(@SimulationMake\make\throws) copy(@sys\resize\throws)
-        @: state SimulationMake\make(step; deltas)
+        @: state SimulationMake\make(step deltas)
         []@: output []
-        sys\resize(output; length(deltas))
+        sys\resize(output, length(deltas))
         int: frame 0
         while: frame < length(deltas)
             state\lag += deltas[frame]
             while: state\lag >= step
                 Tick\update(state)
-            @: snapshot (merge(state; ()))
+            @: snapshot (merge(state, ()))
             output[frame] := snapshot
             frame += 1
         return: output
@@ -108,10 +108,10 @@ Frame:
     return: @
     advance:
         throws: copy(@foldl\throws) copy(@range\throws)
-        @: next (merge(state; ()))
+        @: next (merge(state, ()))
         next\lag += elapsed
-        foldl(range(0; next\lag / next\step); next; @TickFold\advance)
-        return: FxStdPair\make(next; next)
+        foldl(range(0, next\lag / next\step), next, @TickFold\advance)
+        return: FxStdPair\make(next next)
 
 Frames:
     int: step
@@ -119,8 +119,8 @@ Frames:
     return: @
     run:
         throws: copy(@SimulationMake\make\throws) copy(@mapAccumL\throws)
-        @: initial SimulationMake\make(step; deltas)
-        @: result mapAccumL(deltas; initial; @Frame\advance)
+        @: initial SimulationMake\make(step deltas)
+        @: result mapAccumL(deltas, initial, @Frame\advance)
         return: result\second
 ```
 
@@ -130,9 +130,9 @@ Frames:
 
 The shared part specifies input validation and one actual `Tick\update`. The procedural code explicitly manages two loops and saves a state copy after each frame. The functional form uses the existing `mapAccumL`, `foldl`, and `range`: the accumulator passes between frames, and each range index invokes the same `Tick\update` exactly once.
 
-`Frame\advance` first copies the numerical state, so the previous frame's output does not change. Its result, `FxStdPair\make(next; next)`, is the existing pair `(new accumulator, frame result)` expected by `mapAccumL`; this is not a new built-in function. The next callback works on a copy again. For positive integers, `next\lag / next\step` specifies the number of complete updates; the result and transition order are preserved.
+`Frame\advance` first copies the numerical state, so the previous frame's output does not change. Its result, `FxStdPair\make(next next)`, is the existing pair `(new accumulator, frame result)` expected by `mapAccumL`; this is not a new built-in function. The next callback works on a copy again. For positive integers, `next\lag / next\step` specifies the number of complete updates; the result and transition order are preserved.
 
-Operational call after root startup: `Frames\run(10; [6 4 25 0 5])`. No separate `Main` is introduced. The functional form does not reduce the steps to a closed-form formula: a formula is used only by the independent test oracle.
+Operational call after root startup: `Frames\run(10, [6 4 25 0 5])`. No separate `Main` is introduced. The functional form does not reduce the steps to a closed-form formula: a formula is used only by the independent test oracle.
 
 ## C++
 
@@ -229,8 +229,8 @@ LMX specification: [CORE](../../CORE.md), [semantics](../../LMX_semantics.en.md)
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 942 | 54 |
-| LMX — functional | 1106 | 61 |
+| LMX — procedural | 941 | 54 |
+| LMX — functional | 1104 | 61 |
 | C++ | 713 | 28 |
 | JavaScript | <span style="color:#176233"><u>501</u></span> | 20 |
 

@@ -15,7 +15,7 @@ Example:
     run:
         throws: copy(@sys\resize\throws)
         []char: out []
-        sys\resize(out; length(text))
+        sys\resize(out, length(text))
         int: i 0
         while: i < length(text)
             out[i] := text[i]
@@ -26,7 +26,7 @@ Example:
                 int: begin i
                 while: i < length(text) && text[i] >= '0' && text[i] <= '9'
                     i += 1
-                Mask\apply(out; begin; i)
+                Mask\apply(out begin i)
             else:
                 i += 1
         ---

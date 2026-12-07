@@ -53,7 +53,7 @@ C99Help_base_stb:
             int: value_to_divide_by
             return: int
             run:
-                return: image\stb_div_eucl(value_to_be_divided := value_to_be_divided; value_to_divide_by := value_to_divide_by)
+                return: image\stb_div_eucl(value_to_be_divided value_to_divide_by)
     ---
     Tests:
         []char: file "base_stb.help.lm2"
@@ -69,7 +69,7 @@ C99Help_base_stb:
             check:
                 int: input00_00 value_to_be_divided
                 int: input00_01 value_to_divide_by
-                int: actual00 C99Help_base_stb\Examples\usage\run(value_to_be_divided := input00_00; value_to_divide_by := input00_01)
+                int: actual00 C99Help_base_stb\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-3)
                     return: 0
                 return: 1

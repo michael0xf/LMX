@@ -46,10 +46,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
 - [`document\binary\cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L14433)
 
-  **Call shape:**
+  **Call shape [`cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L14433):**
 
   ```lm2
-  document\binary\tinycbor\cbor_error_string(error := input_error)
+  document\binary\tinycbor\cbor_error_string(input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -62,10 +62,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
   Initializes the CBOR parser for parsing `size` bytes beginning at \a buffer. Parsing will use flags set in `flags.` The iterator to the first element is returned in `it.`
 
-  **Call shape:**
+  **Call shape [`cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15001):**
 
   ```lm2
-  document\binary\tinycbor\cbor_parser_init(buffer := input_buffer; size := input_size; flags := input_flags; parser := input_parser; it := input_it)
+  document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -78,10 +78,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
   Initializes a CMP context
 
-  **Call shape:**
+  **Call shape [`cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1602):**
 
   ```lm2
-  document\binary\cmp\cmp_init(ctx := input_ctx; buf := input_buf; read := input_read; skip := input_skip; write := input_write)
+  document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,7 +94,7 @@ A context connects a format to byte input, output storage and error handling. CM
 
   Returns the MessagePack version employed by CMP
 
-  **Call shape:**
+  **Call shape [`cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2163):**
 
   ```lm2
   document\binary\cmp\cmp_mp_version()
@@ -110,10 +110,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
   Returns a string description of a CMP context's error
 
-  **Call shape:**
+  **Call shape [`cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2214):**
 
   ```lm2
-  document\binary\cmp\cmp_strerror(ctx := input_ctx)
+  document\binary\cmp\cmp_strerror(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,7 +126,7 @@ A context connects a format to byte input, output storage and error handling. CM
 
   Returns CMP's version
 
-  **Call shape:**
+  **Call shape [`cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2169):**
 
   ```lm2
   document\binary\cmp\cmp_version()
@@ -142,10 +142,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
   Implement this and define `MPACK_CUSTOM_ASSERT` to use a custom assertion function.
 
-  **Call shape:**
+  **Call shape [`mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2535):**
 
   ```lm2
-  document\binary\mpack\mpack_assert_fail(message := input_message)
+  document\binary\mpack\mpack_assert_fail(input_message)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -158,10 +158,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
   If we have a custom assert handler, break wraps it by default. This allows users of MPack to only implement mpack_assert_fail() without having to worry about the difference between assert and break.
 
-  **Call shape:**
+  **Call shape [`mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2542):**
 
   ```lm2
-  document\binary\mpack\mpack_break_hit(message := input_message)
+  document\binary\mpack\mpack_break_hit(input_message)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -172,7 +172,7 @@ A context connects a format to byte input, output storage and error handling. CM
 
 - [`document\binary\mpack_break_hit_format`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_dd858b6825ec94b2)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `mpack_break_hit_format`:** variadic arguments require a finite typed specialization
 
   Source: [mpack-platform.h:1701](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1701)
 
@@ -182,10 +182,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
   Converts an MPack error to a string. This function returns an empty string when MPACK_DEBUG is not set.
 
-  **Call shape:**
+  **Call shape [`mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L2682):**
 
   ```lm2
-  document\binary\mpack\mpack_error_to_string(error := input_error)
+  document\binary\mpack\mpack_error_to_string(input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -196,10 +196,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
 - [`document\binary\mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3689)
 
-  **Call shape:**
+  **Call shape [`mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3689):**
 
   ```lm2
-  document\binary\mpack\mpack_print_file_callback(context := input_context; data := input_data; count := input_count)
+  document\binary\mpack\mpack_print_file_callback(input_context input_data input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -210,10 +210,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
 - [`document\binary\mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L5953)
 
-  **Call shape:**
+  **Call shape [`mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L5953):**
 
   ```lm2
-  document\binary\mpack\mpack_print_flush(print := input_print)
+  document\binary\mpack\mpack_print_flush(input_print)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -226,10 +226,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
   Returns true if the given string has no null bytes.
 
-  **Call shape:**
+  **Call shape [`mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L3206):**
 
   ```lm2
-  document\binary\mpack\mpack_str_check_no_null(str := input_str; bytes := input_bytes)
+  document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -242,10 +242,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
   Returns true if the given UTF-8 string is valid.
 
-  **Call shape:**
+  **Call shape [`mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L3213):**
 
   ```lm2
-  document\binary\mpack\mpack_utf8_check(str := input_str; bytes := input_bytes)
+  document\binary\mpack\mpack_utf8_check(input_str input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -258,10 +258,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
   Returns true if the given UTF-8 string is valid and contains no null characters.
 
-  **Call shape:**
+  **Call shape [`mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L3220):**
 
   ```lm2
-  document\binary\mpack\mpack_utf8_check_no_null(str := input_str; bytes := input_bytes)
+  document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -272,10 +272,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
 - [`document\binary\pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7469)
 
-  **Call shape:**
+  **Call shape [`pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7469):**
 
   ```lm2
-  document\binary\nanopb\pb_default_field_callback(istream := input_istream; ostream := input_ostream; field := input_field)
+  document\binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -288,10 +288,10 @@ A context connects a format to byte input, output storage and error handling. CM
 
   Validate UTF-8 text string
 
-  **Call shape:**
+  **Call shape [`pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7236):**
 
   ```lm2
-  document\binary\nanopb\pb_validate_utf8(s := input_s)
+  document\binary\nanopb\pb_validate_utf8(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -311,10 +311,10 @@ A context connects a format to byte input, output storage and error handling. CM
   for formatting, but this is only a diagnostic and the only
   consequence is the wrong description.
 
-  **Call shape:**
+  **Call shape [`qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L7853):**
 
   ```lm2
-  document\binary\qcbor\qcbor_err_to_str(uErr := input_uErr)
+  document\binary\qcbor\qcbor_err_to_str(input_uErr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -363,10 +363,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Advance the amount output assuming it was written by the caller.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13069):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_Advance(pUOutBuf := input_pUOutBuf; uAmount := input_uAmount)
+  document\binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,10 +377,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
 - [`document\binary\mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4954)
 
-  **Call shape:**
+  **Call shape [`mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4954):**
 
   ```lm2
-  document\binary\mpack\mpack_track_peek_element(track := input_track; read := input_read)
+  document\binary\mpack\mpack_track_peek_element(input_track input_read)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -393,10 +393,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Returns the custom context for tree callbacks.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6433):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_context(tree := input_tree)
+  document\binary\mpack\mpack_tree_context(input_tree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -409,10 +409,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Destroys the tree.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6397):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_destroy(tree := input_tree)
+  document\binary\mpack\mpack_tree_destroy(input_tree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -425,10 +425,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Returns the error state of the tree.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6403):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_error(tree := input_tree)
+  document\binary\mpack\mpack_tree_error(input_tree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -441,10 +441,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Places the tree in the given error state, calling the error callback if one is set.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5088):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_flag_error(tree := input_tree; error := input_error)
+  document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -457,10 +457,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Deprecated.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L5028):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init(tree := input_tree; data := input_data; length := input_length)
+  document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -473,10 +473,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Initializes a tree parser with the given data.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L5036):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_data(tree := input_tree; data := input_data; length := input_length)
+  document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -489,10 +489,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Initializes an MPack tree directly into an error state. Use this if you are writing a wrapper to another <tt>mpack_tree_init*()</tt> function which can fail its setup.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L5096):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_error(tree := input_tree; error := input_error)
+  document\binary\mpack\mpack_tree_init_error(input_tree input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -505,10 +505,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Deprecated.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L5049):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_file(tree := input_tree; filename := input_filename; max_bytes := input_max_bytes)
+  document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -521,10 +521,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Initializes a tree to parse the given file. The tree must be destroyed with mpack_tree_destroy(), even if parsing fails.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5058):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_filename(tree := input_tree; filename := input_filename; max_bytes := input_max_bytes)
+  document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -537,10 +537,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Initializes a tree parser with the given data, using the given node data pool to store the results.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L5076):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_pool(tree := input_tree; data := input_data; length := input_length; node_pool := input_node_pool; node_pool_count := input_node_pool_count)
+  document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -553,10 +553,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Initializes a tree to parse the given libc FILE. This can be used to read from stdin, or from a file opened separately.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5168):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_stdfile(tree := input_tree; stdfile := input_stdfile; max_bytes := input_max_bytes; close_when_done := input_close_when_done)
+  document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -569,10 +569,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Initializes a tree parser from an unbounded stream, or a stream of unknown length.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L5126):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_stream(tree := input_tree; read_fn := input_read_fn; context := input_context; max_message_size := input_max_message_size; max_message_nodes := input_max_message_nodes)
+  document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -585,10 +585,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Parses a MessagePack message into a tree of immutable nodes.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6452):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_parse(tree := input_tree)
+  document\binary\mpack\mpack_tree_parse(input_tree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -601,10 +601,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Returns the root node of the tree, if the tree is not in an error state. Returns a nil node otherwise.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6423):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_root(tree := input_tree)
+  document\binary\mpack\mpack_tree_root(input_tree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -617,10 +617,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Sets the custom pointer to pass to the tree callbacks, such as teardown.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L5150):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_context(tree := input_tree; context := input_context)
+  document\binary\mpack\mpack_tree_set_context(input_tree input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -633,10 +633,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Sets the error function to call when an error is flagged on the tree.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5108):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_error_handler(tree := input_tree; error_fn := input_error_fn)
+  document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -649,10 +649,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Sets the maximum byte size and maximum number of nodes allowed per message.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L5195):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_limits(tree := input_tree; max_message_size := input_max_message_size; max_message_nodes := input_max_message_nodes)
+  document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -665,10 +665,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Sets the teardown function to call when the tree is destroyed.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5138):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_teardown(tree := input_tree; teardown := input_teardown)
+  document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -681,10 +681,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Returns the size in bytes of the current parsed message.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6443):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_size(tree := input_tree)
+  document\binary\mpack\mpack_tree_size(input_tree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -697,10 +697,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Attempts to parse a MessagePack message from a non-blocking stream into a tree of immutable nodes.
 
-  **Call shape:**
+  **Call shape [`mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6387):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_try_parse(tree := input_tree)
+  document\binary\mpack\mpack_tree_try_parse(input_tree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -713,10 +713,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Initialize the field iterator structure to beginning. Returns false if the message type is empty.
 
-  **Call shape:**
+  **Call shape [`pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7320):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin(iter := input_iter; desc := input_desc; message := input_message)
+  document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -729,10 +729,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Same as pb_field_iter_begin(), but for const message pointer. Note that the pointers in pb_field_iter_t will be non-const but shouldn't be written to when using these functions.
 
-  **Call shape:**
+  **Call shape [`pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7305):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin_const(iter := input_iter; desc := input_desc; message := input_message)
+  document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -745,10 +745,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Get a field iterator for extension field.
 
-  **Call shape:**
+  **Call shape [`pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7346):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin_extension(iter := input_iter; extension := input_extension)
+  document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -759,10 +759,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
 - [`document\binary\pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7289)
 
-  **Call shape:**
+  **Call shape [`pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7289):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin_extension_const(iter := input_iter; extension := input_extension)
+  document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -775,10 +775,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Advance the iterator until it points at a field with the given tag. Returns false if no such field exists.
 
-  **Call shape:**
+  **Call shape [`pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7333):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_find(iter := input_iter; tag := input_tag)
+  document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -791,10 +791,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Find a field with type PB_LTYPE_EXTENSION, or return false if not found. There can be only one extension range field per message.
 
-  **Call shape:**
+  **Call shape [`pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L7716):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_find_extension(iter := input_iter)
+  document\binary\nanopb\pb_field_iter_find_extension(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -807,10 +807,10 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   Advance the iterator to the next field. Returns false when the iterator wraps back to the first field.
 
-  **Call shape:**
+  **Call shape [`pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L7722):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_next(iter := input_iter)
+  document\binary\nanopb\pb_field_iter_next(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

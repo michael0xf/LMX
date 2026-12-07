@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_87da63c2c0b7a463"></a>
 ## `bgzf_check_EOF`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `BGZF *` | Обработчик файла BGZF открыт для чтения |
+| `fp` | `@c.BGZF` | Обработчик файла BGZF открыт для чтения |
 
 ```c
 int bgzf_check_EOF ( BGZF * fp )
@@ -21,10 +23,10 @@ int bgzf_check_EOF ( BGZF * fp )
 
 **Результат:** 1, если присутствует EOF; 0, если нет или ошибка ввода-вывода
 
-**Форма вызова:**
+**Форма вызова [`bgzf_check_EOF`](../seq.lm2#L3632):**
 
 ```lm2
-seq\klib\bgzf_check_EOF(fp := input_fp)
+seq\klib\bgzf_check_EOF(input_fp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ seq\klib\bgzf_check_EOF(fp := input_fp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF обработчик файлов |
+| `fp` | `@c.BGZF` | BGZF обработчик файлов |
 
 ```c
 int bgzf_close ( BGZF * fp )
@@ -49,10 +51,10 @@ int bgzf_close ( BGZF * fp )
 
 **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`bgzf_close`](../seq.lm2#L3639):**
 
 ```lm2
-seq\klib\bgzf_close(fp := input_fp)
+seq\klib\bgzf_close(input_fp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,10 +67,10 @@ seq\klib\bgzf_close(fp := input_fp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fd` | `int` | file descriptor |
-| `mode` | `const char *` | соответствие режима /[rwu0-9]+/: 'r'  для чтения, 'w' для записи, а цифра указывает уровень сжатия zlib; если присутствуют оба 'r' и 'w', 'w' игнорируется. |
+| `mode` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | соответствие режима /[rwu0-9]+/: 'r'  для чтения, 'w' для записи, а цифра указывает уровень сжатия zlib; если присутствуют оба 'r' и 'w', 'w' игнорируется. |
 
 ```c
 BGZF * bgzf_dopen ( int fd , const char * mode )
@@ -78,10 +80,10 @@ BGZF * bgzf_dopen ( int fd , const char * mode )
 
 **Результат:** обработчик файлов BGZF; 0 при ошибке
 
-**Форма вызова:**
+**Форма вызова [`bgzf_dopen`](../seq.lm2#L2907):**
 
 ```lm2
-seq\klib\bgzf_dopen(fd := input_fd; mode := input_mode)
+seq\klib\bgzf_dopen(input_fd input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -94,9 +96,9 @@ seq\klib\bgzf_dopen(fd := input_fd; mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `BGZF *` | Параметр исходного C-объявления. |
+| `fp` | `@c.BGZF` | — |
 
 ```c
 int bgzf_flush ( BGZF * fp )
@@ -106,10 +108,10 @@ int bgzf_flush ( BGZF * fp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bgzf_flush`](../seq.lm2#L3645):**
 
 ```lm2
-seq\klib\bgzf_flush(fp := input_fp)
+seq\klib\bgzf_flush(input_fp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,10 +124,10 @@ seq\klib\bgzf_flush(fp := input_fp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `BGZF *` | Параметр исходного C-объявления. |
-| `size` | `ssize_t` | Параметр исходного C-объявления. |
+| `fp` | `@c.BGZF` | — |
+| `size` | `c.ssize_t` | — |
 
 ```c
 int bgzf_flush_try ( BGZF * fp , ssize_t size )
@@ -135,10 +137,10 @@ int bgzf_flush_try ( BGZF * fp , ssize_t size )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bgzf_flush_try`](../seq.lm2#L3202):**
 
 ```lm2
-seq\klib\bgzf_flush_try(fp := input_fp; size := input_size)
+seq\klib\bgzf_flush_try(input_fp input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -151,9 +153,9 @@ seq\klib\bgzf_flush_try(fp := input_fp; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF обработчик файлов |
+| `fp` | `@c.BGZF` | BGZF обработчик файлов |
 
 ```c
 int bgzf_getc ( BGZF * fp )
@@ -163,10 +165,10 @@ int bgzf_getc ( BGZF * fp )
 
 **Результат:** чтение byte; -1 о конце файла или ошибке
 
-**Форма вызова:**
+**Форма вызова [`bgzf_getc`](../seq.lm2#L3652):**
 
 ```lm2
-seq\klib\bgzf_getc(fp := input_fp)
+seq\klib\bgzf_getc(input_fp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,11 +181,11 @@ seq\klib\bgzf_getc(fp := input_fp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF обработчик файлов |
+| `fp` | `@c.BGZF` | BGZF обработчик файлов |
 | `delim` | `int` | разделитель |
-| `str` | `kstring_t *` | string для записи; должен быть инициализирован |
+| `str` | `@c.kstring_t` | string для записи; должен быть инициализирован |
 
 ```c
 int bgzf_getline ( BGZF * fp , int delim , kstring_t * str )
@@ -193,10 +195,10 @@ int bgzf_getline ( BGZF * fp , int delim , kstring_t * str )
 
 **Результат:** длина string; 0 в конце файла; отрицательный результат по ошибке
 
-**Форма вызова:**
+**Форма вызова [`bgzf_getline`](../seq.lm2#L3230):**
 
 ```lm2
-seq\klib\bgzf_getline(fp := input_fp; delim := input_delim; str := input_str)
+seq\klib\bgzf_getline(input_fp input_delim input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -209,9 +211,9 @@ seq\klib\bgzf_getline(fp := input_fp; delim := input_delim; str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `const char *` | имя файла |
+| `fn` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | имя файла |
 
 ```c
 int bgzf_is_bgzf ( const char * fn )
@@ -221,10 +223,10 @@ int bgzf_is_bgzf ( const char * fn )
 
 **Результат:** 1, если _fn_ равен BGZF; 0 , если нет или ошибка ввода-вывода
 
-**Форма вызова:**
+**Форма вызова [`bgzf_is_bgzf`](../seq.lm2#L2154):**
 
 ```lm2
-seq\klib\bgzf_is_bgzf(fn := input_fn)
+seq\klib\bgzf_is_bgzf(input_fn)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -237,10 +239,10 @@ seq\klib\bgzf_is_bgzf(fn := input_fn)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `mode` | `const char *` | Параметр исходного C-объявления. |
+| `path` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `mode` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 BGZF * bgzf_open ( const char * path , const char * mode )
@@ -250,10 +252,10 @@ BGZF * bgzf_open ( const char * path , const char * mode )
 
 **Native result:** `BGZF *`.
 
-**Форма вызова:**
+**Форма вызова [`bgzf_open`](../seq.lm2#L2175):**
 
 ```lm2
-seq\klib\bgzf_open(path := input_path; mode := input_mode)
+seq\klib\bgzf_open(input_path input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -266,11 +268,11 @@ seq\klib\bgzf_open(path := input_path; mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF обработчик файлов |
-| `data` | `void *` | array данных для чтения |
-| `length` | `ssize_t` | размер данных для чтения |
+| `fp` | `@c.BGZF` | BGZF обработчик файлов |
+| `data` | `@` | array данных для чтения |
+| `length` | `c.ssize_t` | размер данных для чтения |
 
 ```c
 ssize_t bgzf_read ( BGZF * fp , void * data , ssize_t length )
@@ -280,10 +282,10 @@ ssize_t bgzf_read ( BGZF * fp , void * data , ssize_t length )
 
 **Результат:** количество фактически прочитанных byte; 0 при конце файла и -1 при ошибке.
 
-**Форма вызова:**
+**Форма вызова [`bgzf_read`](../seq.lm2#L3246):**
 
 ```lm2
-seq\klib\bgzf_read(fp := input_fp; data := input_data; length := input_length)
+seq\klib\bgzf_read(input_fp input_data input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -296,9 +298,9 @@ seq\klib\bgzf_read(fp := input_fp; data := input_data; length := input_length)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `BGZF *` | Параметр исходного C-объявления. |
+| `fp` | `@c.BGZF` | — |
 
 ```c
 int bgzf_read_block ( BGZF * fp )
@@ -308,10 +310,10 @@ int bgzf_read_block ( BGZF * fp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`bgzf_read_block`](../seq.lm2#L3658):**
 
 ```lm2
-seq\klib\bgzf_read_block(fp := input_fp)
+seq\klib\bgzf_read_block(input_fp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -324,10 +326,10 @@ seq\klib\bgzf_read_block(fp := input_fp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF обработчик файлов |
-| `pos` | `int64_t` | offset виртуального файла, возвращаемое bgzf_tell() |
+| `fp` | `@c.BGZF` | BGZF обработчик файлов |
+| `pos` | `c.int64_t` | offset виртуального файла, возвращаемое bgzf_tell() |
 | `whence` | `int` | должно быть SEEK_SET |
 
 ```c
@@ -338,10 +340,10 @@ int64_t bgzf_seek ( BGZF * fp , int64_t pos , int whence )
 
 **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`bgzf_seek`](../seq.lm2#L3173):**
 
 ```lm2
-seq\klib\bgzf_seek(fp := input_fp; pos := input_pos; whence := input_whence)
+seq\klib\bgzf_seek(input_fp input_pos input_whence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -354,9 +356,9 @@ seq\klib\bgzf_seek(fp := input_fp; pos := input_pos; whence := input_whence)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF обработчик файлов |
+| `fp` | `@c.BGZF` | BGZF обработчик файлов |
 | `size` | `int` | размер cache в byte; 0 для отключения кэширования (по умолчанию) |
 
 ```c
@@ -367,10 +369,10 @@ void bgzf_set_cache_size ( BGZF * fp , int size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bgzf_set_cache_size`](../seq.lm2#L3214):**
 
 ```lm2
-seq\klib\bgzf_set_cache_size(fp := input_fp; size := input_size)
+seq\klib\bgzf_set_cache_size(input_fp input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -383,11 +385,11 @@ seq\klib\bgzf_set_cache_size(fp := input_fp; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF обработчик файлов |
-| `data` | `const void *` | array данных для записи |
-| `length` | `ssize_t` | размер данных для записи |
+| `fp` | `@c.BGZF` | BGZF обработчик файлов |
+| `data` | `c.lmx_base_klib_readonly_void_c7148274e8` | array данных для записи |
+| `length` | `c.ssize_t` | размер данных для записи |
 
 ```c
 ssize_t bgzf_write ( BGZF * fp , const void * data , ssize_t length )
@@ -397,10 +399,10 @@ ssize_t bgzf_write ( BGZF * fp , const void * data , ssize_t length )
 
 **Результат:** количество фактически записанных byte; -1 при ошибке
 
-**Форма вызова:**
+**Форма вызова [`bgzf_write`](../seq.lm2#L3189):**
 
 ```lm2
-seq\klib\bgzf_write(fp := input_fp; data := input_data; length := input_length)
+seq\klib\bgzf_write(input_fp input_data input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -413,11 +415,11 @@ seq\klib\bgzf_write(fp := input_fp; data := input_data; length := input_length)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n_row` | `int` | Параметр исходного C-объявления. |
-| `n_col` | `int` | Параметр исходного C-объявления. |
-| `size` | `int` | Параметр исходного C-объявления. |
+| `n_row` | `int` | — |
+| `n_col` | `int` | — |
+| `size` | `int` | — |
 
 ```c
 static inline void * * calloc2 ( int n_row , int n_col , int size )
@@ -425,10 +427,10 @@ static inline void * * calloc2 ( int n_row , int n_col , int size )
 
 **Native result:** `void * *`.
 
-**Форма вызова:**
+**Форма вызова [`calloc2`](../seq.lm2#L2381):**
 
 ```lm2
-seq\klib\calloc2(n_row := input_n_row; n_col := input_n_col; size := input_size)
+seq\klib\calloc2(input_n_row input_n_col input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -443,10 +445,10 @@ seq\klib\calloc2(n_row := input_n_row; n_col := input_n_col; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Параметр исходного C-объявления. |
-| `he` | `const hmm_exp_t *` | Параметр исходного C-объявления. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `he` | `c.lmx_base_klib_readonly_hmm_exp_t_6b8f9588ff` | — |
 
 ```c
 FLOAT hmm_Q ( const hmm_par_t * hp , const hmm_exp_t * he )
@@ -458,10 +460,10 @@ function EM-Q
 
 **Native result:** `FLOAT`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_Q`](../seq.lm2#L2623):**
 
 ```lm2
-seq\klib\hmm_Q(hp := input_hp; he := input_he)
+seq\klib\hmm_Q(input_hp input_he)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -474,10 +476,10 @@ seq\klib\hmm_Q(hp := input_hp; he := input_he)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Параметр исходного C-объявления. |
-| `he` | `hmm_exp_t *` | Параметр исходного C-объявления. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `he` | `@c.hmm_exp_t` | — |
 
 ```c
 FLOAT hmm_Q0 ( const hmm_par_t * hp , hmm_exp_t * he )
@@ -485,10 +487,10 @@ FLOAT hmm_Q0 ( const hmm_par_t * hp , hmm_exp_t * he )
 
 **Native result:** `FLOAT`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_Q0`](../seq.lm2#L2686):**
 
 ```lm2
-seq\klib\hmm_Q0(hp := input_hp; he := input_he)
+seq\klib\hmm_Q0(input_hp input_he)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -503,10 +505,10 @@ seq\klib\hmm_Q0(hp := input_hp; he := input_he)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Параметр исходного C-объявления. |
-| `hd` | `hmm_data_t *` | Параметр исходного C-объявления. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hd` | `@c.hmm_data_t` | — |
 
 ```c
 FLOAT hmm_Viterbi ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -518,10 +520,10 @@ FLOAT hmm_Viterbi ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Native result:** `FLOAT`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_Viterbi`](../seq.lm2#L2649):**
 
 ```lm2
-seq\klib\hmm_Viterbi(hp := input_hp; hd := input_hd)
+seq\klib\hmm_Viterbi(input_hp input_hd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -534,10 +536,10 @@ seq\klib\hmm_Viterbi(hp := input_hp; hd := input_hd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `he0` | `const hmm_exp_t *` | Параметр исходного C-объявления. |
-| `he1` | `hmm_exp_t *` | Параметр исходного C-объявления. |
+| `he0` | `c.lmx_base_klib_readonly_hmm_exp_t_6b8f9588ff` | — |
+| `he1` | `@c.hmm_exp_t` | — |
 
 ```c
 void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )
@@ -549,10 +551,10 @@ void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_add_expect`](../seq.lm2#L2580):**
 
 ```lm2
-seq\klib\hmm_add_expect(he0 := input_he0; he1 := input_he1)
+seq\klib\hmm_add_expect(input_he0 input_he1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -565,10 +567,10 @@ seq\klib\hmm_add_expect(he0 := input_he0; he1 := input_he1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Параметр исходного C-объявления. |
-| `hd` | `hmm_data_t *` | Параметр исходного C-объявления. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hd` | `@c.hmm_data_t` | — |
 
 ```c
 void hmm_backward ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -578,10 +580,10 @@ void hmm_backward ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_backward`](../seq.lm2#L2660):**
 
 ```lm2
-seq\klib\hmm_backward(hp := input_hp; hd := input_hd)
+seq\klib\hmm_backward(input_hp input_hd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -594,9 +596,9 @@ seq\klib\hmm_backward(hp := input_hp; hd := input_hd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hd` | `hmm_data_t *` | Параметр исходного C-объявления. |
+| `hd` | `@c.hmm_data_t` | — |
 
 ```c
 void hmm_delete_data ( hmm_data_t * hd )
@@ -604,10 +606,10 @@ void hmm_delete_data ( hmm_data_t * hd )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_delete_data`](../seq.lm2#L3667):**
 
 ```lm2
-seq\klib\hmm_delete_data(hd := input_hd)
+seq\klib\hmm_delete_data(input_hd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -622,9 +624,9 @@ seq\klib\hmm_delete_data(hd := input_hd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `he` | `hmm_exp_t *` | Параметр исходного C-объявления. |
+| `he` | `@c.hmm_exp_t` | — |
 
 ```c
 void hmm_delete_exp ( hmm_exp_t * he )
@@ -632,10 +634,10 @@ void hmm_delete_exp ( hmm_exp_t * he )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_delete_exp`](../seq.lm2#L3676):**
 
 ```lm2
-seq\klib\hmm_delete_exp(he := input_he)
+seq\klib\hmm_delete_exp(input_he)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -650,9 +652,9 @@ seq\klib\hmm_delete_exp(he := input_he)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `hmm_par_t *` | Параметр исходного C-объявления. |
+| `hp` | `@c.hmm_par_t` | — |
 
 ```c
 void hmm_delete_par ( hmm_par_t * hp )
@@ -660,10 +662,10 @@ void hmm_delete_par ( hmm_par_t * hp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_delete_par`](../seq.lm2#L3685):**
 
 ```lm2
-seq\klib\hmm_delete_par(hp := input_hp)
+seq\klib\hmm_delete_par(input_hp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -678,10 +680,10 @@ seq\klib\hmm_delete_par(hp := input_hp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Параметр исходного C-объявления. |
-| `hd` | `const hmm_data_t *` | Параметр исходного C-объявления. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hd` | `c.lmx_base_klib_readonly_hmm_data_t_887d8c20d8` | — |
 
 ```c
 hmm_exp_t * hmm_expect ( const hmm_par_t * hp , const hmm_data_t * hd )
@@ -693,10 +695,10 @@ hmm_exp_t * hmm_expect ( const hmm_par_t * hp , const hmm_data_t * hd )
 
 **Native result:** `hmm_exp_t *`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_expect`](../seq.lm2#L2610):**
 
 ```lm2
-seq\klib\hmm_expect(hp := input_hp; hd := input_hd)
+seq\klib\hmm_expect(input_hp input_hd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -709,10 +711,10 @@ seq\klib\hmm_expect(hp := input_hp; hd := input_hd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Параметр исходного C-объявления. |
-| `hd` | `hmm_data_t *` | Параметр исходного C-объявления. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hd` | `@c.hmm_data_t` | — |
 
 ```c
 void hmm_forward ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -722,10 +724,10 @@ void hmm_forward ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_forward`](../seq.lm2#L2667):**
 
 ```lm2
-seq\klib\hmm_forward(hp := input_hp; hd := input_hd)
+seq\klib\hmm_forward(input_hp input_hd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -738,9 +740,9 @@ seq\klib\hmm_forward(hp := input_hp; hd := input_hd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hd` | `const hmm_data_t *` | Параметр исходного C-объявления. |
+| `hd` | `c.lmx_base_klib_readonly_hmm_data_t_887d8c20d8` | — |
 
 ```c
 FLOAT hmm_lk ( const hmm_data_t * hd )
@@ -752,10 +754,10 @@ FLOAT hmm_lk ( const hmm_data_t * hd )
 
 **Native result:** `FLOAT`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_lk`](../seq.lm2#L2197):**
 
 ```lm2
-seq\klib\hmm_lk(hd := input_hd)
+seq\klib\hmm_lk(input_hd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -768,11 +770,11 @@ seq\klib\hmm_lk(hd := input_hd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `L` | `int` | Параметр исходного C-объявления. |
-| `seq` | `const char *` | Параметр исходного C-объявления. |
-| `hp` | `const hmm_par_t *` | Параметр исходного C-объявления. |
+| `L` | `int` | — |
+| `seq` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
 
 ```c
 hmm_data_t * hmm_new_data ( int L , const char * seq , const hmm_par_t * hp )
@@ -784,10 +786,10 @@ hmm_data_t * hmm_new_data ( int L , const char * seq , const hmm_par_t * hp )
 
 **Native result:** `hmm_data_t *`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_new_data`](../seq.lm2#L2934):**
 
 ```lm2
-seq\klib\hmm_new_data(L := input_L; seq := input_seq; hp := input_hp)
+seq\klib\hmm_new_data(input_L input_seq input_hp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -800,9 +802,9 @@ seq\klib\hmm_new_data(L := input_L; seq := input_seq; hp := input_hp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Параметр исходного C-объявления. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
 
 ```c
 hmm_exp_t * hmm_new_exp ( const hmm_par_t * hp )
@@ -814,10 +816,10 @@ hmm_exp_t * hmm_new_exp ( const hmm_par_t * hp )
 
 **Native result:** `hmm_exp_t *`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_new_exp`](../seq.lm2#L2208):**
 
 ```lm2
-seq\klib\hmm_new_exp(hp := input_hp)
+seq\klib\hmm_new_exp(input_hp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -830,10 +832,10 @@ seq\klib\hmm_new_exp(hp := input_hp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
+| `m` | `int` | — |
+| `n` | `int` | — |
 
 ```c
 hmm_par_t * hmm_new_par ( int m , int n )
@@ -845,10 +847,10 @@ hmm_par_t * hmm_new_par ( int m , int n )
 
 **Native result:** `hmm_par_t *`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_new_par`](../seq.lm2#L2368):**
 
 ```lm2
-seq\klib\hmm_new_par(m := input_m; n := input_n)
+seq\klib\hmm_new_par(input_m input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -861,10 +863,10 @@ seq\klib\hmm_new_par(m := input_m; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Параметр исходного C-объявления. |
-| `hd` | `hmm_data_t *` | Параметр исходного C-объявления. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hd` | `@c.hmm_data_t` | — |
 
 ```c
 void hmm_post_decode ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -874,10 +876,10 @@ void hmm_post_decode ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_post_decode`](../seq.lm2#L2674):**
 
 ```lm2
-seq\klib\hmm_post_decode(hp := input_hp; hd := input_hd)
+seq\klib\hmm_post_decode(input_hp input_hd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -890,12 +892,12 @@ seq\klib\hmm_post_decode(hp := input_hp; hd := input_hd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Параметр исходного C-объявления. |
-| `hd` | `const hmm_data_t *` | Параметр исходного C-объявления. |
-| `u` | `int` | Параметр исходного C-объявления. |
-| `prob` | `FLOAT *` | Параметр исходного C-объявления. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hd` | `c.lmx_base_klib_readonly_hmm_data_t_887d8c20d8` | — |
+| `u` | `int` | — |
+| `prob` | `@c.FLOAT` | — |
 
 ```c
 FLOAT hmm_post_state ( const hmm_par_t * hp , const hmm_data_t * hd , int u , FLOAT * prob )
@@ -907,10 +909,10 @@ FLOAT hmm_post_state ( const hmm_par_t * hp , const hmm_data_t * hd , int u , FL
 
 **Native result:** `FLOAT`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_post_state`](../seq.lm2#L2597):**
 
 ```lm2
-seq\klib\hmm_post_state(hp := input_hp; hd := input_hd; u := input_u; prob := input_prob)
+seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -923,9 +925,9 @@ seq\klib\hmm_post_state(hp := input_hp; hd := input_hd; u := input_u; prob := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `hmm_par_t *` | Параметр исходного C-объявления. |
+| `hp` | `@c.hmm_par_t` | — |
 
 ```c
 void hmm_pre_backward ( hmm_par_t * hp )
@@ -935,10 +937,10 @@ void hmm_pre_backward ( hmm_par_t * hp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_pre_backward`](../seq.lm2#L3691):**
 
 ```lm2
-seq\klib\hmm_pre_backward(hp := input_hp)
+seq\klib\hmm_pre_backward(input_hp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -951,10 +953,10 @@ seq\klib\hmm_pre_backward(hp := input_hp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Параметр исходного C-объявления. |
-| `L` | `int` | Параметр исходного C-объявления. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `L` | `int` | — |
 
 ```c
 char * hmm_simulate ( const hmm_par_t * hp , int L )
@@ -966,10 +968,10 @@ char * hmm_simulate ( const hmm_par_t * hp , int L )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`hmm_simulate`](../seq.lm2#L2636):**
 
 ```lm2
-seq\klib\hmm_simulate(hp := input_hp; L := input_L)
+seq\klib\hmm_simulate(input_hp input_L)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -982,9 +984,9 @@ seq\klib\hmm_simulate(hp := input_hp; L := input_L)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kba` | `void *` | Параметр исходного C-объявления. |
+| `kba` | `@` | — |
 | `len` | `unsigned` | размер memory, которую нужно выделить |
 | `aln` | `unsigned` | alignment; должна быть степенью 2 |
 
@@ -996,10 +998,10 @@ void * kba_alloc ( void * kba , unsigned len , unsigned aln )
 
 **Результат:** pointer на memory об успехе; NULL при недостаточности memory или когда len превышает длину блока
 
-**Форма вызова:**
+**Форма вызова [`kba_alloc`](../seq.lm2#L3157):**
 
 ```lm2
-seq\klib\kba_alloc(kba := input_kba; len := input_len; aln := input_aln)
+seq\klib\kba_alloc(input_kba input_len input_aln)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1012,9 +1014,9 @@ seq\klib\kba_alloc(kba := input_kba; len := input_len; aln := input_aln)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ba_` | `const void *` | Параметр исходного C-объявления. |
+| `ba_` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
 
 ```c
 size_t kba_capacity ( const void * ba_ )
@@ -1024,10 +1026,10 @@ size_t kba_capacity ( const void * ba_ )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`kba_capacity`](../seq.lm2#L2267):**
 
 ```lm2
-seq\klib\kba_capacity(ba_ := input_ba_)
+seq\klib\kba_capacity(input_ba_)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1040,9 +1042,9 @@ seq\klib\kba_capacity(ba_ := input_ba_)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kba` | `void *` | Параметр исходного C-объявления. |
+| `kba` | `@` | — |
 
 ```c
 void kba_destroy ( void * kba )
@@ -1052,10 +1054,10 @@ void kba_destroy ( void * kba )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kba_destroy`](../seq.lm2#L3575):**
 
 ```lm2
-seq\klib\kba_destroy(kba := input_kba)
+seq\klib\kba_destroy(input_kba)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1068,7 +1070,7 @@ seq\klib\kba_destroy(kba := input_kba)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `blen` | `unsigned` | длина блока в byte |
 
@@ -1080,10 +1082,10 @@ void * kba_init ( unsigned blen )
 
 **Результат:** pointer на заблокированную arena
 
-**Форма вызова:**
+**Форма вызова [`kba_init`](../seq.lm2#L3815):**
 
 ```lm2
-seq\klib\kba_init(blen := input_blen)
+seq\klib\kba_init(input_blen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1096,9 +1098,9 @@ seq\klib\kba_init(blen := input_blen)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kba` | `void *` | Параметр исходного C-объявления. |
+| `kba` | `@` | — |
 
 ```c
 int kba_restore ( void * kba )
@@ -1108,10 +1110,10 @@ int kba_restore ( void * kba )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kba_restore`](../seq.lm2#L3560):**
 
 ```lm2
-seq\klib\kba_restore(kba := input_kba)
+seq\klib\kba_restore(input_kba)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1124,9 +1126,9 @@ seq\klib\kba_restore(kba := input_kba)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kba` | `void *` | Параметр исходного C-объявления. |
+| `kba` | `@` | — |
 
 ```c
 int kba_save ( void * kba )
@@ -1136,10 +1138,10 @@ int kba_save ( void * kba )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kba_save`](../seq.lm2#L3566):**
 
 ```lm2
-seq\klib\kba_save(kba := input_kba)
+seq\klib\kba_save(input_kba)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1152,10 +1154,10 @@ seq\klib\kba_save(kba := input_kba)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `y` | `uint64_t` | Параметр исходного C-объявления. |
-| `c` | `int` | Параметр исходного C-объявления. |
+| `y` | `c.uint64_t` | — |
+| `c` | `int` | — |
 
 ```c
 static inline uint64_t kbi_DNAcount64 ( uint64_t y , int c )
@@ -1163,10 +1165,10 @@ static inline uint64_t kbi_DNAcount64 ( uint64_t y , int c )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`kbi_DNAcount64`](../seq.lm2#L2892):**
 
 ```lm2
-seq\klib\kbi_DNAcount64(y := input_y; c := input_c)
+seq\klib\kbi_DNAcount64(input_y input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1181,9 +1183,9 @@ seq\klib\kbi_DNAcount64(y := input_y; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `y` | `uint64_t` | Параметр исходного C-объявления. |
+| `y` | `c.uint64_t` | — |
 
 ```c
 static inline uint64_t kbi_popcount64 ( uint64_t y )
@@ -1191,10 +1193,10 @@ static inline uint64_t kbi_popcount64 ( uint64_t y )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`kbi_popcount64`](../seq.lm2#L2294):**
 
 ```lm2
-seq\klib\kbi_popcount64(y := input_y)
+seq\klib\kbi_popcount64(input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1209,11 +1211,11 @@ seq\klib\kbi_popcount64(y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `km` | `void *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `km` | `@` | — |
+| `count` | `size_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * kcalloc ( void * km , size_t count , size_t size )
@@ -1221,10 +1223,10 @@ void * kcalloc ( void * km , size_t count , size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`kcalloc`](../seq.lm2#L3141):**
 
 ```lm2
-seq\klib\kcalloc(km := input_km; count := input_count; size := input_size)
+seq\klib\kcalloc(input_km input_count input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1239,9 +1241,9 @@ seq\klib\kcalloc(km := input_km; count := input_count; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `void *` | Параметр исходного C-объявления. |
+| `handle` | `@` | — |
 
 ```c
 int kclose ( void * handle )
@@ -1249,10 +1251,10 @@ int kclose ( void * handle )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kclose`](../seq.lm2#L3550):**
 
 ```lm2
-seq\klib\kclose(handle := input_handle)
+seq\klib\kclose(input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1267,12 +1269,12 @@ seq\klib\kclose(handle := input_handle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | измерение |
-| `b` | `double *` | диагональ и собственные значения при возврате ([n]; вход и выход) |
-| `c` | `double *` | субдиагональный ([n]; в) |
-| `q` | `double *` | матрица преобразования и собственные векторы при возврате ([n*n]; вход и выход) |
+| `b` | `@double` | диагональ и собственные значения при возврате ([n]; вход и выход) |
+| `c` | `@double` | субдиагональный ([n]; в) |
+| `q` | `@double` | матрица преобразования и собственные векторы при возврате ([n*n]; вход и выход) |
 | `cal_ev` | `int` | вычислять собственные векторы или нет (без векторов быстрее) |
 | `eps` | `double` | точность |
 | `l` | `int` | максимальное количество итераций |
@@ -1285,10 +1287,10 @@ int ke_core_sstq ( int n , double * b , double * c , double * q , int cal_ev , d
 
 **Результат:** 0 об успехе; KE_EXCESS_ITER, если слишком много итераций
 
-**Форма вызова:**
+**Форма вызова [`ke_core_sstq`](../seq.lm2#L3062):**
 
 ```lm2
-seq\klib\ke_core_sstq(n := input_n; b := input_b; c := input_c; q := input_q; cal_ev := input_cal_ev; eps := input_eps; l := input_l)
+seq\klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1301,12 +1303,12 @@ seq\klib\ke_core_sstq(n := input_n; b := input_b; c := input_c; q := input_q; ca
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | измерение |
-| `q` | `double *` | входная матрица и матрица преобразования ([n*n]; вход и выход) |
-| `b` | `double *` | диагональ ([n]; выход) |
-| `c` | `double *` | субдиагональный ([n]; выход) |
+| `q` | `@double` | входная матрица и матрица преобразования ([n*n]; вход и выход) |
+| `b` | `@double` | диагональ ([n]; выход) |
+| `c` | `@double` | субдиагональный ([n]; выход) |
 
 ```c
 void ke_core_strq ( int n , double * q , double * b , double * c )
@@ -1316,10 +1318,10 @@ void ke_core_strq ( int n , double * q , double * b , double * c )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ke_core_strq`](../seq.lm2#L3038):**
 
 ```lm2
-seq\klib\ke_core_strq(n := input_n; q := input_q; b := input_b; c := input_c)
+seq\klib\ke_core_strq(input_n input_q input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1332,9 +1334,9 @@ seq\klib\ke_core_strq(n := input_n; q := input_q; b := input_b; c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `kexpr_t *` | Параметр исходного C-объявления. |
+| `ke` | `@c.kexpr_t` | — |
 
 ```c
 void ke_destroy ( kexpr_t * ke )
@@ -1344,10 +1346,10 @@ void ke_destroy ( kexpr_t * ke )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ke_destroy`](../seq.lm2#L3720):**
 
 ```lm2
-seq\klib\ke_destroy(ke := input_ke)
+seq\klib\ke_destroy(input_ke)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1360,14 +1362,14 @@ seq\klib\ke_destroy(ke := input_ke)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | измерение |
-| `a` | `double *` | входная матрица и собственные значения при возврате ([n*n]; вход и выход) |
-| `v` | `double *` | собственные значения ([n]; out) |
+| `a` | `@double` | входная матрица и собственные значения при возврате ([n*n]; вход и выход) |
+| `v` | `@double` | собственные значения ([n]; out) |
 | `cal_ev` | `int` | вычислять собственные векторы или нет (быстрее без векторов) |
 | `eps` | `double` | точность (<= 0 по умолчанию) |
-| `max_iter` | `int` | Параметр исходного C-объявления. |
+| `max_iter` | `int` | — |
 
 ```c
 int ke_eigen_sd ( int n , double * a , double * v , int cal_ev , double eps , int max_iter )
@@ -1377,10 +1379,10 @@ int ke_eigen_sd ( int n , double * a , double * v , int cal_ev , double eps , in
 
 **Результат:** 0 об успехе; KE_EXCESS_ITER, если слишком много итераций
 
-**Форма вызова:**
+**Форма вызова [`ke_eigen_sd`](../seq.lm2#L3022):**
 
 ```lm2
-seq\klib\ke_eigen_sd(n := input_n; a := input_a; v := input_v; cal_ev := input_cal_ev; eps := input_eps; max_iter := input_max_iter)
+seq\klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1393,13 +1395,13 @@ seq\klib\ke_eigen_sd(n := input_n; a := input_a; v := input_v; cal_ev := input_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `const kexpr_t *` | Параметр исходного C-объявления. |
-| `_i` | `int64_t *` | Параметр исходного C-объявления. |
-| `_r` | `double *` | Параметр исходного C-объявления. |
-| `_s` | `const char * *` | Параметр исходного C-объявления. |
-| `ret_type` | `int *` | Параметр исходного C-объявления. |
+| `ke` | `c.lmx_base_klib_readonly_kexpr_t_fb9f71e6f5` | — |
+| `_i` | `@c.int64_t` | — |
+| `_r` | `@double` | — |
+| `_s` | `c.lmx_base_klib_readonly_char_e6deb4d55d` | — |
+| `ret_type` | `@int` | — |
 
 ```c
 int ke_eval ( const kexpr_t * ke , int64_t * _i , double * _r , const char * * _s , int * ret_type )
@@ -1409,10 +1411,10 @@ int ke_eval ( const kexpr_t * ke , int64_t * _i , double * _r , const char * * _
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ke_eval`](../seq.lm2#L2705):**
 
 ```lm2
-seq\klib\ke_eval(ke := input_ke; _i := input__i; _r := input__r; _s := input__s; ret_type := input_ret_type)
+seq\klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1425,10 +1427,10 @@ seq\klib\ke_eval(ke := input_ke; _i := input__i; _r := input__r; _s := input__s;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `const kexpr_t *` | Параметр исходного C-объявления. |
-| `err` | `int *` | Параметр исходного C-объявления. |
+| `ke` | `c.lmx_base_klib_readonly_kexpr_t_fb9f71e6f5` | — |
+| `err` | `@int` | — |
 
 ```c
 int64_t ke_eval_int ( const kexpr_t * ke , int * err )
@@ -1436,10 +1438,10 @@ int64_t ke_eval_int ( const kexpr_t * ke , int * err )
 
 **Native result:** `int64_t`.
 
-**Форма вызова:**
+**Форма вызова [`ke_eval_int`](../seq.lm2#L2717):**
 
 ```lm2
-seq\klib\ke_eval_int(ke := input_ke; err := input_err)
+seq\klib\ke_eval_int(input_ke input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1454,10 +1456,10 @@ seq\klib\ke_eval_int(ke := input_ke; err := input_err)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `const kexpr_t *` | Параметр исходного C-объявления. |
-| `err` | `int *` | Параметр исходного C-объявления. |
+| `ke` | `c.lmx_base_klib_readonly_kexpr_t_fb9f71e6f5` | — |
+| `err` | `@int` | — |
 
 ```c
 double ke_eval_real ( const kexpr_t * ke , int * err )
@@ -1465,10 +1467,10 @@ double ke_eval_real ( const kexpr_t * ke , int * err )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`ke_eval_real`](../seq.lm2#L2728):**
 
 ```lm2
-seq\klib\ke_eval_real(ke := input_ke; err := input_err)
+seq\klib\ke_eval_real(input_ke input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1483,10 +1485,10 @@ seq\klib\ke_eval_real(ke := input_ke; err := input_err)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_s` | `const char *` | Параметр исходного C-объявления. |
-| `err` | `int *` | Параметр исходного C-объявления. |
+| `_s` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `err` | `@int` | — |
 
 ```c
 kexpr_t * ke_parse ( const char * _s , int * err )
@@ -1496,10 +1498,10 @@ kexpr_t * ke_parse ( const char * _s , int * err )
 
 **Native result:** `kexpr_t *`.
 
-**Форма вызова:**
+**Форма вызова [`ke_parse`](../seq.lm2#L2543):**
 
 ```lm2
-seq\klib\ke_parse(_s := input__s; err := input_err)
+seq\klib\ke_parse(input__s input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1512,9 +1514,9 @@ seq\klib\ke_parse(_s := input__s; err := input_err)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `const kexpr_t *` | Параметр исходного C-объявления. |
+| `ke` | `c.lmx_base_klib_readonly_kexpr_t_fb9f71e6f5` | — |
 
 ```c
 void ke_print ( const kexpr_t * ke )
@@ -1524,10 +1526,10 @@ void ke_print ( const kexpr_t * ke )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ke_print`](../seq.lm2#L2218):**
 
 ```lm2
-seq\klib\ke_print(ke := input_ke)
+seq\klib\ke_print(input_ke)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1540,9 +1542,9 @@ seq\klib\ke_print(ke := input_ke)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `kexpr_t *` | Параметр исходного C-объявления. |
+| `ke` | `@c.kexpr_t` | — |
 
 ```c
 int ke_set_default_func ( kexpr_t * ke )
@@ -1552,10 +1554,10 @@ int ke_set_default_func ( kexpr_t * ke )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ke_set_default_func`](../seq.lm2#L3711):**
 
 ```lm2
-seq\klib\ke_set_default_func(ke := input_ke)
+seq\klib\ke_set_default_func(input_ke)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1568,11 +1570,11 @@ seq\klib\ke_set_default_func(ke := input_ke)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `kexpr_t *` | Параметр исходного C-объявления. |
-| `var` | `const char *` | Параметр исходного C-объявления. |
-| `x` | `int64_t` | Параметр исходного C-объявления. |
+| `ke` | `@c.kexpr_t` | — |
+| `var` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `x` | `c.int64_t` | — |
 
 ```c
 int ke_set_int ( kexpr_t * ke , const char * var , int64_t x )
@@ -1582,10 +1584,10 @@ int ke_set_int ( kexpr_t * ke , const char * var , int64_t x )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ke_set_int`](../seq.lm2#L3284):**
 
 ```lm2
-seq\klib\ke_set_int(ke := input_ke; var := input_var; x := input_x)
+seq\klib\ke_set_int(input_ke input_var input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1598,11 +1600,11 @@ seq\klib\ke_set_int(ke := input_ke; var := input_var; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `kexpr_t *` | Параметр исходного C-объявления. |
-| `var` | `const char *` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `ke` | `@c.kexpr_t` | — |
+| `var` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `x` | `double` | — |
 
 ```c
 int ke_set_real ( kexpr_t * ke , const char * var , double x )
@@ -1612,10 +1614,10 @@ int ke_set_real ( kexpr_t * ke , const char * var , double x )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ke_set_real`](../seq.lm2#L3343):**
 
 ```lm2
-seq\klib\ke_set_real(ke := input_ke; var := input_var; x := input_x)
+seq\klib\ke_set_real(input_ke input_var input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1628,11 +1630,11 @@ seq\klib\ke_set_real(ke := input_ke; var := input_var; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `kexpr_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `func` | `double ( * ) ( double )` | Параметр исходного C-объявления. |
+| `ke` | `@c.kexpr_t` | — |
+| `name` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `func` | `c.lmx_base_klib_double_double_5943730e29` | — |
 
 ```c
 int ke_set_real_func1 ( kexpr_t * ke , const char * name , double ( * func ) ( double ) )
@@ -1642,10 +1644,10 @@ int ke_set_real_func1 ( kexpr_t * ke , const char * name , double ( * func ) ( d
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ke_set_real_func1`](../seq.lm2#L3314):**
 
 ```lm2
-seq\klib\ke_set_real_func1(ke := input_ke; name := input_name; func := input_func)
+seq\klib\ke_set_real_func1(input_ke input_name input_func)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1658,11 +1660,11 @@ seq\klib\ke_set_real_func1(ke := input_ke; name := input_name; func := input_fun
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `kexpr_t *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `func` | `double ( * ) ( double , double )` | Параметр исходного C-объявления. |
+| `ke` | `@c.kexpr_t` | — |
+| `name` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `func` | `c.lmx_base_klib_double_double_double_9fc8727e15` | — |
 
 ```c
 int ke_set_real_func2 ( kexpr_t * ke , const char * name , double ( * func ) ( double , double ) )
@@ -1670,10 +1672,10 @@ int ke_set_real_func2 ( kexpr_t * ke , const char * name , double ( * func ) ( d
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ke_set_real_func2`](../seq.lm2#L3328):**
 
 ```lm2
-seq\klib\ke_set_real_func2(ke := input_ke; name := input_name; func := input_func)
+seq\klib\ke_set_real_func2(input_ke input_name input_func)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1688,11 +1690,11 @@ seq\klib\ke_set_real_func2(ke := input_ke; name := input_name; func := input_fun
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ke` | `kexpr_t *` | Параметр исходного C-объявления. |
-| `var` | `const char *` | Параметр исходного C-объявления. |
-| `x` | `const char *` | Параметр исходного C-объявления. |
+| `ke` | `@c.kexpr_t` | — |
+| `var` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `x` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 int ke_set_str ( kexpr_t * ke , const char * var , const char * x )
@@ -1702,10 +1704,10 @@ int ke_set_str ( kexpr_t * ke , const char * var , const char * x )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ke_set_str`](../seq.lm2#L3299):**
 
 ```lm2
-seq\klib\ke_set_str(ke := input_ke; var := input_var; x := input_x)
+seq\klib\ke_set_str(input_ke input_var input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1718,9 +1720,9 @@ seq\klib\ke_set_str(ke := input_ke; var := input_var; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `e` | `kexpr_t *` | Параметр исходного C-объявления. |
+| `e` | `@c.kexpr_t` | — |
 
 ```c
 void ke_unset ( kexpr_t * e )
@@ -1730,10 +1732,10 @@ void ke_unset ( kexpr_t * e )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ke_unset`](../seq.lm2#L3701):**
 
 ```lm2
-seq\klib\ke_unset(e := input_e)
+seq\klib\ke_unset(input_e)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1746,14 +1748,14 @@ seq\klib\ke_unset(e := input_e)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `ketopt_t *` | статус; должен быть инициализирован KETOPT_INIT при первом вызове |
+| `s` | `@c.ketopt_t` | статус; должен быть инициализирован KETOPT_INIT при первом вызове |
 | `argc` | `int` | длина argv[] |
-| `argv` | `char * [ ]` | список argument командной строки; argv[0] игнорируется |
+| `argv` | `c.lmx_base_klib_char_b69bd15ae6` | список argument командной строки; argv[0] игнорируется |
 | `permute` | `int` | ненулевое значение, чтобы переместить параметры перед argument, не являющимися опциями. |
-| `ostr` | `const char *` | string опции |
-| `longopts` | `const ko_longopt_t *` | длинные варианты |
+| `ostr` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | string опции |
+| `longopts` | `c.lmx_base_klib_readonly_ko_longopt_t_58c4d61677` | длинные варианты |
 
 ```c
 static int ketopt ( ketopt_t * s , int argc , char * argv [ ] , int permute , const char * ostr , const ko_longopt_t * longopts )
@@ -1765,10 +1767,10 @@ static int ketopt ( ketopt_t * s , int argc , char * argv [ ] , int permute , co
 
 **Результат:** ASCII для короткого опциона; ko_longopt_t::val для длинного варианта; -1, если argv[] полностью обработан; '?' для неизвестной опции или неоднозначной длинной опции; ':', если argument опции отсутствует
 
-**Форма вызова:**
+**Форма вызова [`ketopt`](../seq.lm2#L3269):**
 
 ```lm2
-seq\klib\ketopt(s := input_s; argc := input_argc; argv := input_argv; permute := input_permute; ostr := input_ostr; longopts := input_longopts)
+seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1781,11 +1783,11 @@ seq\klib\ketopt(s := input_s; argc := input_argc; argv := input_argv; permute :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `argv` | `char * [ ]` | Параметр исходного C-объявления. |
-| `j` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
+| `argv` | `c.lmx_base_klib_char_b69bd15ae6` | — |
+| `j` | `int` | — |
+| `n` | `int` | — |
 
 ```c
 static void ketopt_permute ( char * argv [ ] , int j , int n )
@@ -1793,10 +1795,10 @@ static void ketopt_permute ( char * argv [ ] , int j , int n )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ketopt_permute`](../seq.lm2#L2446):**
 
 ```lm2
-seq\klib\ketopt_permute(argv := input_argv; j := input_j; n := input_n)
+seq\klib\ketopt_permute(input_argv input_j input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1811,11 +1813,11 @@ seq\klib\ketopt_permute(argv := input_argv; j := input_j; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `x` | `double` | Параметр исходного C-объявления. |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 double kf_betai ( double a , double b , double x )
@@ -1823,10 +1825,10 @@ double kf_betai ( double a , double b , double x )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`kf_betai`](../seq.lm2#L2308):**
 
 ```lm2
-seq\klib\kf_betai(a := input_a; b := input_b; x := input_x)
+seq\klib\kf_betai(input_a input_b input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1841,9 +1843,9 @@ seq\klib\kf_betai(a := input_a; b := input_b; x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
 
 ```c
 double kf_erfc ( double x )
@@ -1861,10 +1863,10 @@ seq\klib\kf_erfc(0.0)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 1.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`kf_erfc`](../seq.lm2#L2336):**
 
 ```lm2
-seq\klib\kf_erfc(x := input_x)
+seq\klib\kf_erfc(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1877,10 +1879,10 @@ seq\klib\kf_erfc(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `double` | Параметр исходного C-объявления. |
-| `z` | `double` | Параметр исходного C-объявления. |
+| `s` | `double` | — |
+| `z` | `double` | — |
 
 ```c
 double kf_gammap ( double s , double z )
@@ -1888,10 +1890,10 @@ double kf_gammap ( double s , double z )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`kf_gammap`](../seq.lm2#L2319):**
 
 ```lm2
-seq\klib\kf_gammap(s := input_s; z := input_z)
+seq\klib\kf_gammap(input_s input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1906,10 +1908,10 @@ seq\klib\kf_gammap(s := input_s; z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `double` | Параметр исходного C-объявления. |
-| `z` | `double` | Параметр исходного C-объявления. |
+| `s` | `double` | — |
+| `z` | `double` | — |
 
 ```c
 double kf_gammaq ( double s , double z )
@@ -1917,10 +1919,10 @@ double kf_gammaq ( double s , double z )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`kf_gammaq`](../seq.lm2#L2325):**
 
 ```lm2
-seq\klib\kf_gammaq(s := input_s; z := input_z)
+seq\klib\kf_gammaq(input_s input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1935,9 +1937,9 @@ seq\klib\kf_gammaq(s := input_s; z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `double` | Параметр исходного C-объявления. |
+| `z` | `double` | — |
 
 ```c
 double kf_lgamma ( double z )
@@ -1949,10 +1951,10 @@ double kf_lgamma ( double z )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`kf_lgamma`](../seq.lm2#L2346):**
 
 ```lm2
-seq\klib\kf_lgamma(z := input_z)
+seq\klib\kf_lgamma(input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1965,10 +1967,10 @@ seq\klib\kf_lgamma(z := input_z)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `km` | `void *` | Параметр исходного C-объявления. |
-| `ptr` | `void *` | Параметр исходного C-объявления. |
+| `km` | `@` | — |
+| `ptr` | `@` | — |
 
 ```c
 void kfree ( void * km , void * ptr )
@@ -1976,10 +1978,10 @@ void kfree ( void * km , void * ptr )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kfree`](../seq.lm2#L3585):**
 
 ```lm2
-seq\klib\kfree(km := input_km; ptr := input_ptr)
+seq\klib\kfree(input_km input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1994,11 +1996,11 @@ seq\klib\kfree(km := input_km; ptr := input_ptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
-| `fgets` | `kgets_func *` | Параметр исходного C-объявления. |
-| `fp` | `void *` | Параметр исходного C-объявления. |
+| `s` | `@c.kstring_t` | — |
+| `fgets` | `@c.kgets_func` | — |
+| `fp` | `@` | — |
 
 ```c
 int kgetline ( kstring_t * s , kgets_func * fgets , void * fp )
@@ -2006,10 +2008,10 @@ int kgetline ( kstring_t * s , kgets_func * fgets , void * fp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kgetline`](../seq.lm2#L3427):**
 
 ```lm2
-seq\klib\kgetline(s := input_s; fgets := input_fgets; fp := input_fp)
+seq\klib\kgetline(input_s input_fgets input_fp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2024,10 +2026,10 @@ seq\klib\kgetline(s := input_s; fgets := input_fgets; fp := input_fp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `int` | Параметр исходного C-объявления. |
-| `s` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `len` | `int` | — |
+| `s` | `c.lmx_base_klib_readonly_unsigned_char_ddc9e276a5` | — |
 
 ```c
 static kh_inline khint_t kh_hash_bytes ( int len , const unsigned char * s )
@@ -2035,10 +2037,10 @@ static kh_inline khint_t kh_hash_bytes ( int len , const unsigned char * s )
 
 **Native result:** `kh_inline khint_t`.
 
-**Форма вызова:**
+**Форма вызова [`kh_hash_bytes`](../seq.lm2#L2946):**
 
 ```lm2
-seq\klib\kh_hash_bytes(len := input_len; s := input_s)
+seq\klib\kh_hash_bytes(input_len input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2053,9 +2055,9 @@ seq\klib\kh_hash_bytes(len := input_len; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `kh_cstr_t` | Параметр исходного C-объявления. |
+| `s` | `c.kh_cstr_t` | — |
 
 ```c
 static kh_inline khint_t kh_hash_str ( kh_cstr_t s )
@@ -2063,10 +2065,10 @@ static kh_inline khint_t kh_hash_str ( kh_cstr_t s )
 
 **Native result:** `kh_inline khint_t`.
 
-**Форма вызова:**
+**Форма вызова [`kh_hash_str`](../seq.lm2#L2109):**
 
 ```lm2
-seq\klib\kh_hash_str(s := input_s)
+seq\klib\kh_hash_str(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2081,9 +2083,9 @@ seq\klib\kh_hash_str(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `khint_t` | Параметр исходного C-объявления. |
+| `x` | `c.khint_t` | — |
 
 ```c
 static kh_inline khint_t kh_hash_uint32 ( khint_t x )
@@ -2093,10 +2095,10 @@ static kh_inline khint_t kh_hash_uint32 ( khint_t x )
 
 **Native result:** `kh_inline khint_t`.
 
-**Форма вызова:**
+**Форма вызова [`kh_hash_uint32`](../seq.lm2#L2130):**
 
 ```lm2
-seq\klib\kh_hash_uint32(x := input_x)
+seq\klib\kh_hash_uint32(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2109,9 +2111,9 @@ seq\klib\kh_hash_uint32(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `khint64_t` | Параметр исходного C-объявления. |
+| `x` | `c.khint64_t` | — |
 
 ```c
 static kh_inline khint_t kh_hash_uint64 ( khint64_t x )
@@ -2119,10 +2121,10 @@ static kh_inline khint_t kh_hash_uint64 ( khint64_t x )
 
 **Native result:** `kh_inline khint_t`.
 
-**Форма вызова:**
+**Форма вызова [`kh_hash_uint64`](../seq.lm2#L2119):**
 
 ```lm2
-seq\klib\kh_hash_uint64(x := input_x)
+seq\klib\kh_hash_uint64(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2137,9 +2139,9 @@ seq\klib\kh_hash_uint64(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `km` | `void *` | Параметр исходного C-объявления. |
+| `km` | `@` | — |
 
 ```c
 void km_destroy ( void * km )
@@ -2147,10 +2149,10 @@ void km_destroy ( void * km )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`km_destroy`](../seq.lm2#L3593):**
 
 ```lm2
-seq\klib\km_destroy(km := input_km)
+seq\klib\km_destroy(input_km)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2173,7 +2175,7 @@ void * km_init ( void )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`km_init`](../seq.lm2#L3525):**
 
 ```lm2
 seq\klib\km_init()
@@ -2191,10 +2193,10 @@ seq\klib\km_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `km_par` | `void *` | Параметр исходного C-объявления. |
-| `min_core_size` | `size_t` | Параметр исходного C-объявления. |
+| `km_par` | `@` | — |
+| `min_core_size` | `size_t` | — |
 
 ```c
 void * km_init2 ( void * km_par , size_t min_core_size )
@@ -2202,10 +2204,10 @@ void * km_init2 ( void * km_par , size_t min_core_size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`km_init2`](../seq.lm2#L3116):**
 
 ```lm2
-seq\klib\km_init2(km_par := input_km_par; min_core_size := input_min_core_size)
+seq\klib\km_init2(input_km_par input_min_core_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2220,10 +2222,10 @@ seq\klib\km_init2(km_par := input_km_par; min_core_size := input_min_core_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_km` | `const void *` | Параметр исходного C-объявления. |
-| `s` | `km_stat_t *` | Параметр исходного C-объявления. |
+| `_km` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
+| `s` | `@c.km_stat_t` | — |
 
 ```c
 void km_stat ( const void * _km , km_stat_t * s )
@@ -2231,10 +2233,10 @@ void km_stat ( const void * _km , km_stat_t * s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`km_stat`](../seq.lm2#L2840):**
 
 ```lm2
-seq\klib\km_stat(_km := input__km; s := input_s)
+seq\klib\km_stat(input__km input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2249,9 +2251,9 @@ seq\klib\km_stat(_km := input__km; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `km` | `const void *` | Параметр исходного C-объявления. |
+| `km` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
 
 ```c
 void km_stat_print ( const void * km )
@@ -2259,10 +2261,10 @@ void km_stat_print ( const void * km )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`km_stat_print`](../seq.lm2#L2275):**
 
 ```lm2
-seq\klib\km_stat_print(km := input_km)
+seq\klib\km_stat_print(input_km)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2277,10 +2279,10 @@ seq\klib\km_stat_print(km := input_km)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `km` | `void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `km` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * kmalloc ( void * km , size_t size )
@@ -2288,10 +2290,10 @@ void * kmalloc ( void * km , size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`kmalloc`](../seq.lm2#L3127):**
 
 ```lm2
-seq\klib\kmalloc(km := input_km; size := input_size)
+seq\klib\kmalloc(input_km input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2306,13 +2308,13 @@ seq\klib\kmalloc(km := input_km; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_str` | `const void *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `_pat` | `const void *` | Параметр исходного C-объявления. |
-| `m` | `int` | Параметр исходного C-объявления. |
-| `_prep` | `int * *` | Параметр исходного C-объявления. |
+| `_str` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
+| `n` | `int` | — |
+| `_pat` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
+| `m` | `int` | — |
+| `_prep` | `@@int` | — |
 
 ```c
 void * kmemmem ( const void * _str , int n , const void * _pat , int m , int * * _prep )
@@ -2320,10 +2322,10 @@ void * kmemmem ( const void * _str , int n , const void * _pat , int m , int * *
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`kmemmem`](../seq.lm2#L2815):**
 
 ```lm2
-seq\klib\kmemmem(_str := input__str; n := input_n; _pat := input__pat; m := input_m; _prep := input__prep)
+seq\klib\kmemmem(input__str input_n input__pat input_m input__prep)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2338,14 +2340,14 @@ seq\klib\kmemmem(_str := input__str; n := input_n; _pat := input__pat; m := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `kmin1_f` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
-| `tol` | `double` | Параметр исходного C-объявления. |
-| `xmin` | `double *` | Параметр исходного C-объявления. |
+| `func` | `c.kmin1_f` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `data` | `@` | — |
+| `tol` | `double` | — |
+| `xmin` | `@double` | — |
 
 ```c
 double kmin_brent ( kmin1_f func , double a , double b , void * data , double tol , double * xmin )
@@ -2355,10 +2357,10 @@ double kmin_brent ( kmin1_f func , double a , double b , void * data , double to
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`kmin_brent`](../seq.lm2#L2411):**
 
 ```lm2
-seq\klib\kmin_brent(func := input_func; a := input_a; b := input_b; data := input_data; tol := input_tol; xmin := input_xmin)
+seq\klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2371,15 +2373,15 @@ seq\klib\kmin_brent(func := input_func; a := input_a; b := input_b; data := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `kmin_f` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
-| `r` | `double` | Параметр исходного C-объявления. |
-| `eps` | `double` | Параметр исходного C-объявления. |
-| `max_calls` | `int` | Параметр исходного C-объявления. |
+| `func` | `c.kmin_f` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `data` | `@` | — |
+| `r` | `double` | — |
+| `eps` | `double` | — |
+| `max_calls` | `int` | — |
 
 ```c
 double kmin_hj ( kmin_f func , int n , double * x , void * data , double r , double eps , int max_calls )
@@ -2387,10 +2389,10 @@ double kmin_hj ( kmin_f func , int n , double * x , void * data , double r , dou
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`kmin_hj`](../seq.lm2#L2433):**
 
 ```lm2
-seq\klib\kmin_hj(func := input_func; n := input_n; x := input_x; data := input_data; r := input_r; eps := input_eps; max_calls := input_max_calls)
+seq\klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_max_calls)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2405,9 +2407,9 @@ seq\klib\kmin_hj(func := input_func; n := input_n; x := input_x; data := input_d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mp` | `void *` | Параметр исходного C-объявления. |
+| `mp` | `@` | — |
 
 ```c
 void * kmp_alloc ( void * mp )
@@ -2415,10 +2417,10 @@ void * kmp_alloc ( void * mp )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`kmp_alloc`](../seq.lm2#L3602):**
 
 ```lm2
-seq\klib\kmp_alloc(mp := input_mp)
+seq\klib\kmp_alloc(input_mp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2433,9 +2435,9 @@ seq\klib\kmp_alloc(mp := input_mp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mp` | `void *` | Параметр исходного C-объявления. |
+| `mp` | `@` | — |
 
 ```c
 void kmp_destroy ( void * mp )
@@ -2443,10 +2445,10 @@ void kmp_destroy ( void * mp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kmp_destroy`](../seq.lm2#L3620):**
 
 ```lm2
-seq\klib\kmp_destroy(mp := input_mp)
+seq\klib\kmp_destroy(input_mp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2461,10 +2463,10 @@ seq\klib\kmp_destroy(mp := input_mp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mp` | `void *` | Параметр исходного C-объявления. |
-| `p` | `void *` | Параметр исходного C-объявления. |
+| `mp` | `@` | — |
+| `p` | `@` | — |
 
 ```c
 void kmp_free ( void * mp , void * p )
@@ -2472,10 +2474,10 @@ void kmp_free ( void * mp , void * p )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kmp_free`](../seq.lm2#L3612):**
 
 ```lm2
-seq\klib\kmp_free(mp := input_mp; p := input_p)
+seq\klib\kmp_free(input_mp input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2490,9 +2492,9 @@ seq\klib\kmp_free(mp := input_mp; p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sz` | `unsigned` | Параметр исходного C-объявления. |
+| `sz` | `unsigned` | — |
 
 ```c
 void * kmp_init ( unsigned sz )
@@ -2500,10 +2502,10 @@ void * kmp_init ( unsigned sz )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`kmp_init`](../seq.lm2#L3824):**
 
 ```lm2
-seq\klib\kmp_init(sz := input_sz)
+seq\klib\kmp_init(input_sz)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2518,11 +2520,11 @@ seq\klib\kmp_init(sz := input_sz)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `const knhx1_t *` | Параметр исходного C-объявления. |
-| `root` | `int` | Параметр исходного C-объявления. |
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
+| `node` | `c.lmx_base_klib_readonly_knhx1_t_3ca39cd54d` | — |
+| `root` | `int` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 void kn_format ( const knhx1_t * node , int root , kstring_t * s )
@@ -2530,10 +2532,10 @@ void kn_format ( const knhx1_t * node , int root , kstring_t * s )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kn_format`](../seq.lm2#L2741):**
 
 ```lm2
-seq\klib\kn_format(node := input_node; root := input_root; s := input_s)
+seq\klib\kn_format(input_node input_root input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2548,11 +2550,11 @@ seq\klib\kn_format(node := input_node; root := input_root; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nhx` | `const char *` | Параметр исходного C-объявления. |
-| `_n` | `int *` | Параметр исходного C-объявления. |
-| `_error` | `int *` | Параметр исходного C-объявления. |
+| `nhx` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `_n` | `@int` | — |
+| `_error` | `@int` | — |
 
 ```c
 knhx1_t * kn_parse ( const char * nhx , int * _n , int * _error )
@@ -2560,10 +2562,10 @@ knhx1_t * kn_parse ( const char * nhx , int * _n , int * _error )
 
 **Native result:** `knhx1_t *`.
 
-**Форма вызова:**
+**Форма вызова [`kn_parse`](../seq.lm2#L2568):**
 
 ```lm2
-seq\klib\kn_parse(nhx := input_nhx; _n := input__n; _error := input__error)
+seq\klib\kn_parse(input_nhx input__n input__error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2578,9 +2580,9 @@ seq\klib\kn_parse(nhx := input_nhx; _n := input__n; _error := input__error)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `knetFile *` | Параметр исходного C-объявления. |
+| `fp` | `@c.knetFile` | — |
 
 ```c
 int knet_close ( knetFile * fp )
@@ -2588,10 +2590,10 @@ int knet_close ( knetFile * fp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`knet_close`](../seq.lm2#L3730):**
 
 ```lm2
-seq\klib\knet_close(fp := input_fp)
+seq\klib\knet_close(input_fp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2606,10 +2608,10 @@ seq\klib\knet_close(fp := input_fp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `int` | Параметр исходного C-объявления. |
-| `mode` | `const char *` | Параметр исходного C-объявления. |
+| `fd` | `int` | — |
+| `mode` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 knetFile * knet_dopen ( int fd , const char * mode )
@@ -2619,10 +2621,10 @@ knetFile * knet_dopen ( int fd , const char * mode )
 
 **Native result:** `knetFile *`.
 
-**Форма вызова:**
+**Форма вызова [`knet_dopen`](../seq.lm2#L2919):**
 
 ```lm2
-seq\klib\knet_dopen(fd := input_fd; mode := input_mode)
+seq\klib\knet_dopen(input_fd input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2635,10 +2637,10 @@ seq\klib\knet_dopen(fd := input_fd; mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fn` | `const char *` | Параметр исходного C-объявления. |
-| `mode` | `const char *` | Параметр исходного C-объявления. |
+| `fn` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `mode` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 knetFile * knet_open ( const char * fn , const char * mode )
@@ -2648,10 +2650,10 @@ knetFile * knet_open ( const char * fn , const char * mode )
 
 **Native result:** `knetFile *`.
 
-**Форма вызова:**
+**Форма вызова [`knet_open`](../seq.lm2#L2143):**
 
 ```lm2
-seq\klib\knet_open(fn := input_fn; mode := input_mode)
+seq\klib\knet_open(input_fn input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2664,11 +2666,11 @@ seq\klib\knet_open(fn := input_fn; mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `knetFile *` | Параметр исходного C-объявления. |
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `len` | `off_t` | Параметр исходного C-объявления. |
+| `fp` | `@c.knetFile` | — |
+| `buf` | `@` | — |
+| `len` | `c.off_t` | — |
 
 ```c
 off_t knet_read ( knetFile * fp , void * buf , off_t len )
@@ -2678,10 +2680,10 @@ off_t knet_read ( knetFile * fp , void * buf , off_t len )
 
 **Native result:** `off_t`.
 
-**Форма вызова:**
+**Форма вызова [`knet_read`](../seq.lm2#L3373):**
 
 ```lm2
-seq\klib\knet_read(fp := input_fp; buf := input_buf; len := input_len)
+seq\klib\knet_read(input_fp input_buf input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2694,11 +2696,11 @@ seq\klib\knet_read(fp := input_fp; buf := input_buf; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `knetFile *` | Параметр исходного C-объявления. |
-| `off` | `int64_t` | Параметр исходного C-объявления. |
-| `whence` | `int` | Параметр исходного C-объявления. |
+| `fp` | `@c.knetFile` | — |
+| `off` | `c.int64_t` | — |
+| `whence` | `int` | — |
 
 ```c
 off_t knet_seek ( knetFile * fp , int64_t off , int whence )
@@ -2708,10 +2710,10 @@ off_t knet_seek ( knetFile * fp , int64_t off , int whence )
 
 **Native result:** `off_t`.
 
-**Форма вызова:**
+**Форма вызова [`knet_seek`](../seq.lm2#L3358):**
 
 ```lm2
-seq\klib\knet_seek(fp := input_fp; off := input_off; whence := input_whence)
+seq\klib\knet_seek(input_fp input_off input_whence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2732,7 +2734,7 @@ void knet_win32_destroy ( )
 
 **Native result:** `void`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `knet_win32_destroy`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [knetfile.h:48](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L48)
 
@@ -2752,7 +2754,7 @@ int knet_win32_init ( )
 
 **Native result:** `int`.
 
-**Форма вызова:** Объявление f() в C99 не задаёт требования к argument
+**Форма вызова `knet_win32_init`:** Объявление f() в C99 не задаёт требования к argument
 
 Источник: [knetfile.h:47](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L47)
 
@@ -2764,10 +2766,10 @@ int knet_win32_init ( )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `fd` | `int *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `fd` | `@int` | — |
 
 ```c
 void * kopen ( const char * filename , int * fd )
@@ -2775,10 +2777,10 @@ void * kopen ( const char * filename , int * fd )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`kopen`](../seq.lm2#L2554):**
 
 ```lm2
-seq\klib\kopen(filename := input_filename; fd := input_fd)
+seq\klib\kopen(input_filename input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2793,10 +2795,10 @@ seq\klib\kopen(filename := input_filename; fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `int` | Параметр исходного C-объявления. |
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
+| `c` | `int` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputc ( int c , kstring_t * s )
@@ -2804,10 +2806,10 @@ static inline int kputc ( int c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kputc`](../seq.lm2#L2988):**
 
 ```lm2
-seq\klib\kputc(c := input_c; s := input_s)
+seq\klib\kputc(input_c input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2822,10 +2824,10 @@ seq\klib\kputc(c := input_c; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `int` | Параметр исходного C-объявления. |
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
+| `c` | `int` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputc_ ( int c , kstring_t * s )
@@ -2833,10 +2835,10 @@ static inline int kputc_ ( int c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kputc_`](../seq.lm2#L2994):**
 
 ```lm2
-seq\klib\kputc_(c := input_c; s := input_s)
+seq\klib\kputc_(input_c input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2851,10 +2853,10 @@ seq\klib\kputc_(c := input_c; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `long` | Параметр исходного C-объявления. |
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
+| `c` | `c.long` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputl ( long c , kstring_t * s )
@@ -2862,10 +2864,10 @@ static inline int kputl ( long c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kputl`](../seq.lm2#L2880):**
 
 ```lm2
-seq\klib\kputl(c := input_c; s := input_s)
+seq\klib\kputl(input_c input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2880,10 +2882,10 @@ seq\klib\kputl(c := input_c; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const char *` | Параметр исходного C-объявления. |
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputs ( const char * p , kstring_t * s )
@@ -2891,10 +2893,10 @@ static inline int kputs ( const char * p , kstring_t * s )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kputs`](../seq.lm2#L2518):**
 
 ```lm2
-seq\klib\kputs(p := input_p; s := input_s)
+seq\klib\kputs(input_p input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2909,11 +2911,11 @@ seq\klib\kputs(p := input_p; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const char *` | Параметр исходного C-объявления. |
-| `l` | `int` | Параметр исходного C-объявления. |
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `l` | `int` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputsn ( const char * p , int l , kstring_t * s )
@@ -2921,10 +2923,10 @@ static inline int kputsn ( const char * p , int l , kstring_t * s )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kputsn`](../seq.lm2#L2506):**
 
 ```lm2
-seq\klib\kputsn(p := input_p; l := input_l; s := input_s)
+seq\klib\kputsn(input_p input_l input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2939,11 +2941,11 @@ seq\klib\kputsn(p := input_p; l := input_l; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const void *` | Параметр исходного C-объявления. |
-| `l` | `int` | Параметр исходного C-объявления. |
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
+| `l` | `int` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputsn_ ( const void * p , int l , kstring_t * s )
@@ -2951,10 +2953,10 @@ static inline int kputsn_ ( const void * p , int l , kstring_t * s )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kputsn_`](../seq.lm2#L2829):**
 
 ```lm2
-seq\klib\kputsn_(p := input_p; l := input_l; s := input_s)
+seq\klib\kputsn_(input_p input_l input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2969,10 +2971,10 @@ seq\klib\kputsn_(p := input_p; l := input_l; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `unsigned` | Параметр исходного C-объявления. |
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
+| `c` | `unsigned` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputuw ( unsigned c , kstring_t * s )
@@ -2980,10 +2982,10 @@ static inline int kputuw ( unsigned c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kputuw`](../seq.lm2#L3508):**
 
 ```lm2
-seq\klib\kputuw(c := input_c; s := input_s)
+seq\klib\kputuw(input_c input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2998,10 +3000,10 @@ seq\klib\kputuw(c := input_c; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `int` | Параметр исходного C-объявления. |
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
+| `c` | `int` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputw ( int c , kstring_t * s )
@@ -3009,10 +3011,10 @@ static inline int kputw ( int c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kputw`](../seq.lm2#L3000):**
 
 ```lm2
-seq\klib\kputw(c := input_c; s := input_s)
+seq\klib\kputw(input_c input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3027,9 +3029,9 @@ seq\klib\kputw(c := input_c; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `krng_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.krng_t` | — |
 
 ```c
 static inline double kr_drand_r ( krng_t * r )
@@ -3037,10 +3039,10 @@ static inline double kr_drand_r ( krng_t * r )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`kr_drand_r`](../seq.lm2#L3749):**
 
 ```lm2
-seq\klib\kr_drand_r(r := input_r)
+seq\klib\kr_drand_r(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3055,9 +3057,9 @@ seq\klib\kr_drand_r(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `krng_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.krng_t` | — |
 
 ```c
 static inline void kr_jump_r ( krng_t * r )
@@ -3065,10 +3067,10 @@ static inline void kr_jump_r ( krng_t * r )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kr_jump_r`](../seq.lm2#L3757):**
 
 ```lm2
-seq\klib\kr_jump_r(r := input_r)
+seq\klib\kr_jump_r(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3083,9 +3085,9 @@ seq\klib\kr_jump_r(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `krng_t *` | Параметр исходного C-объявления. |
+| `r` | `@c.krng_t` | — |
 
 ```c
 static inline uint64_t kr_rand_r ( krng_t * r )
@@ -3093,10 +3095,10 @@ static inline uint64_t kr_rand_r ( krng_t * r )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`kr_rand_r`](../seq.lm2#L3740):**
 
 ```lm2
-seq\klib\kr_rand_r(r := input_r)
+seq\klib\kr_rand_r(input_r)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3111,9 +3113,9 @@ seq\klib\kr_rand_r(r := input_r)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `uint64_t` | Параметр исходного C-объявления. |
+| `x` | `c.uint64_t` | — |
 
 ```c
 static inline uint64_t kr_splitmix64 ( uint64_t x )
@@ -3121,10 +3123,10 @@ static inline uint64_t kr_splitmix64 ( uint64_t x )
 
 **Native result:** `uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`kr_splitmix64`](../seq.lm2#L2285):**
 
 ```lm2
-seq\klib\kr_splitmix64(x := input_x)
+seq\klib\kr_splitmix64(input_x)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3139,10 +3141,10 @@ seq\klib\kr_splitmix64(x := input_x)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `krng_t *` | Параметр исходного C-объявления. |
-| `seed` | `uint64_t` | Параметр исходного C-объявления. |
+| `r` | `@c.krng_t` | — |
+| `seed` | `c.uint64_t` | — |
 
 ```c
 static inline void kr_srand_r ( krng_t * r , uint64_t seed )
@@ -3150,10 +3152,10 @@ static inline void kr_srand_r ( krng_t * r , uint64_t seed )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kr_srand_r`](../seq.lm2#L3384):**
 
 ```lm2
-seq\klib\kr_srand_r(r := input_r; seed := input_seed)
+seq\klib\kr_srand_r(input_r input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3168,11 +3170,11 @@ seq\klib\kr_srand_r(r := input_r; seed := input_seed)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `km` | `void *` | Параметр исходного C-объявления. |
-| `ptr` | `void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `km` | `@` | — |
+| `ptr` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * krealloc ( void * km , void * ptr , size_t size )
@@ -3180,10 +3182,10 @@ void * krealloc ( void * km , void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`krealloc`](../seq.lm2#L3104):**
 
 ```lm2
-seq\klib\krealloc(km := input_km; ptr := input_ptr; size := input_size)
+seq\klib\krealloc(input_km input_ptr input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3198,11 +3200,11 @@ seq\klib\krealloc(km := input_km; ptr := input_ptr; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `km` | `void *` | Параметр исходного C-объявления. |
-| `ap` | `void *` | Параметр исходного C-объявления. |
-| `n_bytes` | `size_t` | Параметр исходного C-объявления. |
+| `km` | `@` | — |
+| `ap` | `@` | — |
+| `n_bytes` | `size_t` | — |
 
 ```c
 void * krelocate ( void * km , void * ap , size_t n_bytes )
@@ -3210,10 +3212,10 @@ void * krelocate ( void * km , void * ap , size_t n_bytes )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`krelocate`](../seq.lm2#L3091):**
 
 ```lm2
-seq\klib\krelocate(km := input_km; ap := input_ap; n_bytes := input_n_bytes)
+seq\klib\krelocate(input_km input_ap input_n_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3228,9 +3230,9 @@ seq\klib\krelocate(km := input_km; ap := input_ap; n_bytes := input_n_bytes)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline size_t ks_len ( kstring_t * s )
@@ -3238,10 +3240,10 @@ static inline size_t ks_len ( kstring_t * s )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ks_len`](../seq.lm2#L3793):**
 
 ```lm2
-seq\klib\ks_len(s := input_s)
+seq\klib\ks_len(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3256,9 +3258,9 @@ seq\klib\ks_len(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline char * ks_release ( kstring_t * s )
@@ -3268,10 +3270,10 @@ static inline char * ks_release ( kstring_t * s )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`ks_release`](../seq.lm2#L3779):**
 
 ```lm2
-seq\klib\ks_release(s := input_s)
+seq\klib\ks_release(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3284,10 +3286,10 @@ seq\klib\ks_release(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `s` | `@c.kstring_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 static inline int ks_resize ( kstring_t * s , size_t size )
@@ -3295,10 +3297,10 @@ static inline int ks_resize ( kstring_t * s , size_t size )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ks_resize`](../seq.lm2#L3439):**
 
 ```lm2
-seq\klib\ks_resize(s := input_s; size := input_size)
+seq\klib\ks_resize(input_s input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3313,9 +3315,9 @@ seq\klib\ks_resize(s := input_s; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline char * ks_str ( kstring_t * s )
@@ -3323,10 +3325,10 @@ static inline char * ks_str ( kstring_t * s )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`ks_str`](../seq.lm2#L3784):**
 
 ```lm2
-seq\klib\ks_str(s := input_s)
+seq\klib\ks_str(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3341,11 +3343,11 @@ seq\klib\ks_str(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `unsigned char *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `k` | `int` | Параметр исходного C-объявления. |
+| `text` | `c.lmx_base_klib_unsigned_char_2fbb32064b` | — |
+| `n` | `int` | — |
+| `k` | `int` | — |
 
 ```c
 int ksa_bwt ( unsigned char * text , int n , int k )
@@ -3353,10 +3355,10 @@ int ksa_bwt ( unsigned char * text , int n , int k )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ksa_bwt`](../seq.lm2#L2868):**
 
 ```lm2
-seq\klib\ksa_bwt(text := input_text; n := input_n; k := input_k)
+seq\klib\ksa_bwt(input_text input_n input_k)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3371,11 +3373,11 @@ seq\klib\ksa_bwt(text := input_text; n := input_n; k := input_k)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `unsigned char *` | Параметр исходного C-объявления. |
-| `n` | `int64_t` | Параметр исходного C-объявления. |
-| `k` | `int` | Параметр исходного C-объявления. |
+| `text` | `c.lmx_base_klib_unsigned_char_2fbb32064b` | — |
+| `n` | `c.int64_t` | — |
+| `k` | `int` | — |
 
 ```c
 int ksa_bwt64 ( unsigned char * text , int64_t n , int k )
@@ -3383,10 +3385,10 @@ int ksa_bwt64 ( unsigned char * text , int64_t n , int k )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ksa_bwt64`](../seq.lm2#L2854):**
 
 ```lm2
-seq\klib\ksa_bwt64(text := input_text; n := input_n; k := input_k)
+seq\klib\ksa_bwt64(input_text input_n input_k)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3401,12 +3403,12 @@ seq\klib\ksa_bwt64(text := input_text; n := input_n; k := input_k)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `suffix_array` | `int *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `k` | `int` | Параметр исходного C-объявления. |
+| `text` | `c.lmx_base_klib_readonly_unsigned_char_ddc9e276a5` | — |
+| `suffix_array` | `@int` | — |
+| `n` | `int` | — |
+| `k` | `int` | — |
 
 ```c
 int ksa_sa ( const unsigned char * text , int * suffix_array , int n , int k )
@@ -3414,10 +3416,10 @@ int ksa_sa ( const unsigned char * text , int * suffix_array , int n , int k )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ksa_sa`](../seq.lm2#L2797):**
 
 ```lm2
-seq\klib\ksa_sa(text := input_text; suffix_array := input_suffix_array; n := input_n; k := input_k)
+seq\klib\ksa_sa(input_text input_suffix_array input_n input_k)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3432,12 +3434,12 @@ seq\klib\ksa_sa(text := input_text; suffix_array := input_suffix_array; n := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `suffix_array` | `int64_t *` | Параметр исходного C-объявления. |
-| `n` | `int64_t` | Параметр исходного C-объявления. |
-| `k` | `int` | Параметр исходного C-объявления. |
+| `text` | `c.lmx_base_klib_readonly_unsigned_char_ddc9e276a5` | — |
+| `suffix_array` | `@c.int64_t` | — |
+| `n` | `c.int64_t` | — |
+| `k` | `int` | — |
 
 ```c
 int ksa_sa64 ( const unsigned char * text , int64_t * suffix_array , int64_t n , int k )
@@ -3445,10 +3447,10 @@ int ksa_sa64 ( const unsigned char * text , int64_t * suffix_array , int64_t n ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ksa_sa64`](../seq.lm2#L2781):**
 
 ```lm2
-seq\klib\ksa_sa64(text := input_text; suffix_array := input_suffix_array; n := input_n; k := input_k)
+seq\klib\ksa_sa64(input_text input_suffix_array input_n input_k)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3463,10 +3465,10 @@ seq\klib\ksa_sa64(text := input_text; suffix_array := input_suffix_array; n := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const kson_node_t *` | Параметр исходного C-объявления. |
-| `i` | `long` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_base_klib_readonly_kson_node_t_6c551ca7c0` | — |
+| `i` | `c.long` | — |
 
 ```c
 static inline const kson_node_t * kson_by_index ( const kson_node_t * p , long i )
@@ -3474,10 +3476,10 @@ static inline const kson_node_t * kson_by_index ( const kson_node_t * p , long i
 
 **Native result:** `const kson_node_t *`.
 
-**Форма вызова:**
+**Форма вызова [`kson_by_index`](../seq.lm2#L2765):**
 
 ```lm2
-seq\klib\kson_by_index(p := input_p; i := input_i)
+seq\klib\kson_by_index(input_p input_i)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3492,10 +3494,10 @@ seq\klib\kson_by_index(p := input_p; i := input_i)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `const kson_node_t *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
+| `p` | `c.lmx_base_klib_readonly_kson_node_t_6c551ca7c0` | — |
+| `key` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 static inline const kson_node_t * kson_by_key ( const kson_node_t * p , const char * key )
@@ -3503,10 +3505,10 @@ static inline const kson_node_t * kson_by_key ( const kson_node_t * p , const ch
 
 **Native result:** `const kson_node_t *`.
 
-**Форма вызова:**
+**Форма вызова [`kson_by_key`](../seq.lm2#L2753):**
 
 ```lm2
-seq\klib\kson_by_key(p := input_p; key := input_key)
+seq\klib\kson_by_key(input_p input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3521,13 +3523,13 @@ seq\klib\kson_by_key(p := input_p; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `root` | `const kson_node_t *` | Параметр исходного C-объявления. |
-| `path_len` | `int` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `root` | `c.lmx_base_klib_readonly_kson_node_t_6c551ca7c0` | — |
+| `path_len` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 const kson_node_t * kson_by_path ( const kson_node_t * root , int path_len , ... )
@@ -3535,7 +3537,7 @@ const kson_node_t * kson_by_path ( const kson_node_t * root , int path_len , ...
 
 **Native result:** `const kson_node_t *`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `kson_by_path`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [kson.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L37)
 
@@ -3547,9 +3549,9 @@ const kson_node_t * kson_by_path ( const kson_node_t * root , int path_len , ...
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kson` | `kson_t *` | Параметр исходного C-объявления. |
+| `kson` | `@c.kson_t` | — |
 
 ```c
 void kson_destroy ( kson_t * kson )
@@ -3557,10 +3559,10 @@ void kson_destroy ( kson_t * kson )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kson_destroy`](../seq.lm2#L3766):**
 
 ```lm2
-seq\klib\kson_destroy(kson := input_kson)
+seq\klib\kson_destroy(input_kson)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3575,9 +3577,9 @@ seq\klib\kson_destroy(kson := input_kson)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `root` | `const kson_node_t *` | Параметр исходного C-объявления. |
+| `root` | `c.lmx_base_klib_readonly_kson_node_t_6c551ca7c0` | — |
 
 ```c
 void kson_format ( const kson_node_t * root )
@@ -3585,10 +3587,10 @@ void kson_format ( const kson_node_t * root )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kson_format`](../seq.lm2#L2227):**
 
 ```lm2
-seq\klib\kson_format(root := input_root)
+seq\klib\kson_format(input_root)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3603,9 +3605,9 @@ seq\klib\kson_format(root := input_root)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `const char *` | Параметр исходного C-объявления. |
+| `json` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 kson_t * kson_parse ( const char * json )
@@ -3613,10 +3615,10 @@ kson_t * kson_parse ( const char * json )
 
 **Native result:** `kson_t *`.
 
-**Форма вызова:**
+**Форма вызова [`kson_parse`](../seq.lm2#L2163):**
 
 ```lm2
-seq\klib\kson_parse(json := input_json)
+seq\klib\kson_parse(input_json)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3631,11 +3633,11 @@ seq\klib\kson_parse(json := input_json)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
-| `delimiter` | `int` | Параметр исходного C-объявления. |
-| `n` | `int *` | Параметр исходного C-объявления. |
+| `s` | `@c.kstring_t` | — |
+| `delimiter` | `int` | — |
+| `n` | `@int` | — |
 
 ```c
 static inline int * ksplit ( kstring_t * s , int delimiter , int * n )
@@ -3645,10 +3647,10 @@ static inline int * ksplit ( kstring_t * s , int delimiter , int * n )
 
 **Native result:** `int *`.
 
-**Форма вызова:**
+**Форма вызова [`ksplit`](../seq.lm2#L3413):**
 
 ```lm2
-seq\klib\ksplit(s := input_s; delimiter := input_delimiter; n := input_n)
+seq\klib\ksplit(input_s input_delimiter input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3661,12 +3663,12 @@ seq\klib\ksplit(s := input_s; delimiter := input_delimiter; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `char *` | Параметр исходного C-объявления. |
-| `delimiter` | `int` | Параметр исходного C-объявления. |
-| `_max` | `int *` | Параметр исходного C-объявления. |
-| `_offsets` | `int * *` | Параметр исходного C-объявления. |
+| `s` | `@char` | — |
+| `delimiter` | `int` | — |
+| `_max` | `@int` | — |
+| `_offsets` | `@@int` | — |
 
 ```c
 int ksplit_core ( char * s , int delimiter , int * _max , int * * _offsets )
@@ -3676,10 +3678,10 @@ s должна быть string BE, завершающейся нулем; л = s
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ksplit_core`](../seq.lm2#L3496):**
 
 ```lm2
-seq\klib\ksplit_core(s := input_s; delimiter := input_delimiter; _max := input__max; _offsets := input__offsets)
+seq\klib\ksplit_core(input_s input_delimiter input__max input__offsets)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3692,13 +3694,13 @@ seq\klib\ksplit_core(s := input_s; delimiter := input_delimiter; _max := input__
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `s` | `@c.kstring_t` | — |
+| `fmt` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 int ksprintf ( kstring_t * s , const char * fmt , ... ) KS_ATTR_PRINTF ( 2 , 3 )
@@ -3706,7 +3708,7 @@ int ksprintf ( kstring_t * s , const char * fmt , ... ) KS_ATTR_PRINTF ( 2 , 3 )
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `ksprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [kstring.h:73](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L73)
 
@@ -3718,12 +3720,12 @@ int ksprintf ( kstring_t * s , const char * fmt , ... ) KS_ATTR_PRINTF ( 2 , 3 )
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `pat` | `const char *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `_prep` | `int * *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `pat` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `n` | `int` | — |
+| `_prep` | `@@int` | — |
 
 ```c
 char * kstrnstr ( const char * str , const char * pat , int n , int * * _prep )
@@ -3731,10 +3733,10 @@ char * kstrnstr ( const char * str , const char * pat , int n , int * * _prep )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`kstrnstr`](../seq.lm2#L2492):**
 
 ```lm2
-seq\klib\kstrnstr(str := input_str; pat := input_pat; n := input_n; _prep := input__prep)
+seq\klib\kstrnstr(input_str input_pat input_n input__prep)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3749,11 +3751,11 @@ seq\klib\kstrnstr(str := input_str; pat := input_pat; n := input_n; _prep := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `pat` | `const char *` | Параметр исходного C-объявления. |
-| `_prep` | `int * *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `pat` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `_prep` | `@@int` | — |
 
 ```c
 char * kstrstr ( const char * str , const char * pat , int * * _prep )
@@ -3761,10 +3763,10 @@ char * kstrstr ( const char * str , const char * pat , int * * _prep )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`kstrstr`](../seq.lm2#L2476):**
 
 ```lm2
-seq\klib\kstrstr(str := input_str; pat := input_pat; _prep := input__prep)
+seq\klib\kstrstr(input_str input_pat input__prep)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3779,11 +3781,11 @@ seq\klib\kstrstr(str := input_str; pat := input_pat; _prep := input__prep)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `sep` | `const char *` | Параметр исходного C-объявления. |
-| `aux` | `ks_tokaux_t *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `sep` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `aux` | `@c.ks_tokaux_t` | — |
 
 ```c
 char * kstrtok ( const char * str , const char * sep , ks_tokaux_t * aux )
@@ -3793,10 +3795,10 @@ kstrtok() аналогичен strtok_r(), за исключением того,
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`kstrtok`](../seq.lm2#L2462):**
 
 ```lm2
-seq\klib\kstrtok(str := input_str; sep := input_sep; aux := input_aux)
+seq\klib\kstrtok(input_str input_sep input_aux)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3809,12 +3811,12 @@ seq\klib\kstrtok(str := input_str; sep := input_sep; aux := input_aux)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n_threads` | `int` | Параметр исходного C-объявления. |
-| `func` | `void ( * ) ( void * , long , int )` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
-| `n` | `long` | Параметр исходного C-объявления. |
+| `n_threads` | `int` | — |
+| `func` | `c.lmx_base_klib_void_void_long_int_eea24fe8c7` | — |
+| `data` | `@` | — |
+| `n` | `c.long` | — |
 
 ```c
 void kt_for ( int n_threads , void ( * func ) ( void * , long , int ) , void * data , long n )
@@ -3822,10 +3824,10 @@ void kt_for ( int n_threads , void ( * func ) ( void * , long , int ) , void * d
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kt_for`](../seq.lm2#L2976):**
 
 ```lm2
-seq\klib\kt_for(n_threads := input_n_threads; func := input_func; data := input_data; n := input_n)
+seq\klib\kt_for(input_n_threads input_func input_data input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3840,12 +3842,12 @@ seq\klib\kt_for(n_threads := input_n_threads; func := input_func; data := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_fp` | `void *` | Параметр исходного C-объявления. |
-| `func` | `void ( * ) ( void * , long , int )` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
-| `n` | `long` | Параметр исходного C-объявления. |
+| `_fp` | `@` | — |
+| `func` | `c.lmx_base_klib_void_void_long_int_eea24fe8c7` | — |
+| `data` | `@` | — |
+| `n` | `c.long` | — |
 
 ```c
 void kt_forpool ( void * _fp , void ( * func ) ( void * , long , int ) , void * data , long n )
@@ -3853,10 +3855,10 @@ void kt_forpool ( void * _fp , void ( * func ) ( void * , long , int ) , void * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kt_forpool`](../seq.lm2#L3077):**
 
 ```lm2
-seq\klib\kt_forpool(_fp := input__fp; func := input_func; data := input_data; n := input_n)
+seq\klib\kt_forpool(input__fp input_func input_data input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3871,9 +3873,9 @@ seq\klib\kt_forpool(_fp := input__fp; func := input_func; data := input_data; n 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_fp` | `void *` | Параметр исходного C-объявления. |
+| `_fp` | `@` | — |
 
 ```c
 void kt_forpool_destroy ( void * _fp )
@@ -3881,10 +3883,10 @@ void kt_forpool_destroy ( void * _fp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kt_forpool_destroy`](../seq.lm2#L3541):**
 
 ```lm2
-seq\klib\kt_forpool_destroy(_fp := input__fp)
+seq\klib\kt_forpool_destroy(input__fp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3899,9 +3901,9 @@ seq\klib\kt_forpool_destroy(_fp := input__fp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n_threads` | `int` | Параметр исходного C-объявления. |
+| `n_threads` | `int` | — |
 
 ```c
 void * kt_forpool_init ( int n_threads )
@@ -3909,10 +3911,10 @@ void * kt_forpool_init ( int n_threads )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`kt_forpool_init`](../seq.lm2#L2390):**
 
 ```lm2
-seq\klib\kt_forpool_init(n_threads := input_n_threads)
+seq\klib\kt_forpool_init(input_n_threads)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3927,12 +3929,12 @@ seq\klib\kt_forpool_init(n_threads := input_n_threads)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n_threads` | `int` | Параметр исходного C-объявления. |
-| `func` | `void * ( * ) ( void * , int , void * )` | Параметр исходного C-объявления. |
-| `shared_data` | `void *` | Параметр исходного C-объявления. |
-| `n_steps` | `int` | Параметр исходного C-объявления. |
+| `n_threads` | `int` | — |
+| `func` | `c.lmx_base_klib_void_void_int_void_cba89b112e` | — |
+| `shared_data` | `@` | — |
+| `n_steps` | `int` | — |
 
 ```c
 void kt_pipeline ( int n_threads , void * ( * func ) ( void * , int , void * ) , void * shared_data , int n_steps )
@@ -3940,10 +3942,10 @@ void kt_pipeline ( int n_threads , void * ( * func ) ( void * , int , void * ) ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kt_pipeline`](../seq.lm2#L2961):**
 
 ```lm2
-seq\klib\kt_pipeline(n_threads := input_n_threads; func := input_func; shared_data := input_shared_data; n_steps := input_n_steps)
+seq\klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3958,10 +3960,10 @@ seq\klib\kt_pipeline(n_threads := input_n_threads; func := input_func; shared_da
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `kurl_t *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `ku` | `@c.kurl_t` | — |
+| `len` | `int` | — |
 
 ```c
 int kurl_buflen ( kurl_t * ku , int len )
@@ -3969,10 +3971,10 @@ int kurl_buflen ( kurl_t * ku , int len )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kurl_buflen`](../seq.lm2#L3465):**
 
 ```lm2
-seq\klib\kurl_buflen(ku := input_ku; len := input_len)
+seq\klib\kurl_buflen(input_ku input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3987,9 +3989,9 @@ seq\klib\kurl_buflen(ku := input_ku; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `kurl_t *` | Параметр исходного C-объявления. |
+| `ku` | `@c.kurl_t` | — |
 
 ```c
 int kurl_close ( kurl_t * ku )
@@ -3997,10 +3999,10 @@ int kurl_close ( kurl_t * ku )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kurl_close`](../seq.lm2#L3803):**
 
 ```lm2
-seq\klib\kurl_close(ku := input_ku)
+seq\klib\kurl_close(input_ku)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4023,7 +4025,7 @@ void kurl_destroy ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kurl_destroy`](../seq.lm2#L3532):**
 
 ```lm2
 seq\klib\kurl_destroy()
@@ -4041,9 +4043,9 @@ seq\klib\kurl_destroy()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fd` | `int` | Параметр исходного C-объявления. |
+| `fd` | `int` | — |
 
 ```c
 kurl_t * kurl_dopen ( int fd )
@@ -4051,10 +4053,10 @@ kurl_t * kurl_dopen ( int fd )
 
 **Native result:** `kurl_t *`.
 
-**Форма вызова:**
+**Форма вызова [`kurl_dopen`](../seq.lm2#L2356):**
 
 ```lm2
-seq\klib\kurl_dopen(fd := input_fd)
+seq\klib\kurl_dopen(input_fd)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4069,9 +4071,9 @@ seq\klib\kurl_dopen(fd := input_fd)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `const kurl_t *` | Параметр исходного C-объявления. |
+| `ku` | `c.lmx_base_klib_readonly_kurl_t_196ddd8220` | — |
 
 ```c
 int kurl_eof ( const kurl_t * ku )
@@ -4079,10 +4081,10 @@ int kurl_eof ( const kurl_t * ku )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kurl_eof`](../seq.lm2#L2246):**
 
 ```lm2
-seq\klib\kurl_eof(ku := input_ku)
+seq\klib\kurl_eof(input_ku)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4097,9 +4099,9 @@ seq\klib\kurl_eof(ku := input_ku)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `const kurl_t *` | Параметр исходного C-объявления. |
+| `ku` | `c.lmx_base_klib_readonly_kurl_t_196ddd8220` | — |
 
 ```c
 int kurl_error ( const kurl_t * ku )
@@ -4107,10 +4109,10 @@ int kurl_error ( const kurl_t * ku )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kurl_error`](../seq.lm2#L2251):**
 
 ```lm2
-seq\klib\kurl_error(ku := input_ku)
+seq\klib\kurl_error(input_ku)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4125,9 +4127,9 @@ seq\klib\kurl_error(ku := input_ku)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `const kurl_t *` | Параметр исходного C-объявления. |
+| `ku` | `c.lmx_base_klib_readonly_kurl_t_196ddd8220` | — |
 
 ```c
 int kurl_fileno ( const kurl_t * ku )
@@ -4135,10 +4137,10 @@ int kurl_fileno ( const kurl_t * ku )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kurl_fileno`](../seq.lm2#L2256):**
 
 ```lm2
-seq\klib\kurl_fileno(ku := input_ku)
+seq\klib\kurl_fileno(input_ku)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4161,7 +4163,7 @@ int kurl_init ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kurl_init`](../seq.lm2#L3517):**
 
 ```lm2
 seq\klib\kurl_init()
@@ -4179,10 +4181,10 @@ seq\klib\kurl_init()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `url` | `const char *` | Параметр исходного C-объявления. |
-| `opt` | `kurl_opt_t *` | Параметр исходного C-объявления. |
+| `url` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `opt` | `@c.kurl_opt_t` | — |
 
 ```c
 kurl_t * kurl_open ( const char * url , kurl_opt_t * opt )
@@ -4190,10 +4192,10 @@ kurl_t * kurl_open ( const char * url , kurl_opt_t * opt )
 
 **Native result:** `kurl_t *`.
 
-**Форма вызова:**
+**Форма вызова [`kurl_open`](../seq.lm2#L2530):**
 
 ```lm2
-seq\klib\kurl_open(url := input_url; opt := input_opt)
+seq\klib\kurl_open(input_url input_opt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4208,11 +4210,11 @@ seq\klib\kurl_open(url := input_url; opt := input_opt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `kurl_t *` | Параметр исходного C-объявления. |
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `nbytes` | `size_t` | Параметр исходного C-объявления. |
+| `ku` | `@c.kurl_t` | — |
+| `buf` | `@` | — |
+| `nbytes` | `size_t` | — |
 
 ```c
 ssize_t kurl_read ( kurl_t * ku , void * buf , size_t nbytes )
@@ -4220,10 +4222,10 @@ ssize_t kurl_read ( kurl_t * ku , void * buf , size_t nbytes )
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`kurl_read`](../seq.lm2#L3479):**
 
 ```lm2
-seq\klib\kurl_read(ku := input_ku; buf := input_buf; nbytes := input_nbytes)
+seq\klib\kurl_read(input_ku input_buf input_nbytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4238,11 +4240,11 @@ seq\klib\kurl_read(ku := input_ku; buf := input_buf; nbytes := input_nbytes)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `kurl_t *` | Параметр исходного C-объявления. |
-| `offset` | `off_t` | Параметр исходного C-объявления. |
-| `whence` | `int` | Параметр исходного C-объявления. |
+| `ku` | `@c.kurl_t` | — |
+| `offset` | `c.off_t` | — |
+| `whence` | `int` | — |
 
 ```c
 off_t kurl_seek ( kurl_t * ku , off_t offset , int whence )
@@ -4250,10 +4252,10 @@ off_t kurl_seek ( kurl_t * ku , off_t offset , int whence )
 
 **Native result:** `off_t`.
 
-**Форма вызова:**
+**Форма вызова [`kurl_seek`](../seq.lm2#L3453):**
 
 ```lm2
-seq\klib\kurl_seek(ku := input_ku; offset := input_offset; whence := input_whence)
+seq\klib\kurl_seek(input_ku input_offset input_whence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4268,9 +4270,9 @@ seq\klib\kurl_seek(ku := input_ku; offset := input_offset; whence := input_whenc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ku` | `const kurl_t *` | Параметр исходного C-объявления. |
+| `ku` | `c.lmx_base_klib_readonly_kurl_t_196ddd8220` | — |
 
 ```c
 off_t kurl_tell ( const kurl_t * ku )
@@ -4278,10 +4280,10 @@ off_t kurl_tell ( const kurl_t * ku )
 
 **Native result:** `off_t`.
 
-**Форма вызова:**
+**Форма вызова [`kurl_tell`](../seq.lm2#L2237):**
 
 ```lm2
-seq\klib\kurl_tell(ku := input_ku)
+seq\klib\kurl_tell(input_ku)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4296,11 +4298,11 @@ seq\klib\kurl_tell(ku := input_ku)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `kstring_t *` | Параметр исходного C-объявления. |
-| `fmt` | `const char *` | Параметр исходного C-объявления. |
-| `ap` | `va_list` | Параметр исходного C-объявления. |
+| `s` | `@c.kstring_t` | — |
+| `fmt` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 int kvsprintf ( kstring_t * s , const char * fmt , va_list ap ) KS_ATTR_PRINTF ( 2 , 0 )
@@ -4308,10 +4310,10 @@ int kvsprintf ( kstring_t * s , const char * fmt , va_list ap ) KS_ATTR_PRINTF (
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`kvsprintf`](../seq.lm2#L3398):**
 
 ```lm2
-seq\klib\kvsprintf(s := input_s; fmt := input_fmt; ap := input_ap)
+seq\klib\kvsprintf(input_s input_fmt input_ap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4326,9 +4328,9 @@ seq\klib\kvsprintf(s := input_s; fmt := input_fmt; ap := input_ap)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 static char * lmx_klib_strdup ( const char * s )
@@ -4338,10 +4340,10 @@ static char * lmx_klib_strdup ( const char * s )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_klib_strdup`](../seq.lm2#L2186):**
 
 ```lm2
-seq\klib\lmx_klib_strdup(s := input_s)
+seq\klib\lmx_klib_strdup(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

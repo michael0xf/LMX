@@ -57,7 +57,7 @@ Example:
             while: j < length(out) && out[j] != items[i]
                 j += 1
             if: j = length(out)
-                FxSeqPush\append(out; (items[i] record))
+                FxSeqPush\append(out, (items[i] record))
             i += 1
         return: (out; length(items) - length(out))
 ```

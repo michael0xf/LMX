@@ -1,0 +1,18 @@
+EditState:
+    int: value 5
+
+Edits:
+    @: state
+    @: command @add_two
+    return: int
+    add_two:
+        state\value += 2
+    twice:
+        state\value *= 2
+    invoke:
+        command(state)
+    demo:
+        @: state (merge(@EditState, ()))
+        invoke(state)
+        invoke(state, @twice)
+        return: state\value

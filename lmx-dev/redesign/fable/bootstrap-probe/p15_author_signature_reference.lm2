@@ -21,5 +21,5 @@ probe:
         int: named 0
         int: positional 0
     run:
-        Seen\named := sumPtr(a := 2; b := 3)
-        Seen\positional := sumPtr(4; 5)
+        Seen\named := sumPtr(a := 2, b := 3)
+        Seen\positional := sumPtr(4 5)

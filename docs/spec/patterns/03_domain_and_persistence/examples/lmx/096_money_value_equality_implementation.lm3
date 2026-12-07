@@ -10,6 +10,6 @@ FxEquals:
         @: heldSecond second
         @: heldProjection projection
         @: heldSame same
-        @: a FxProjectValue\get(heldFirst; heldProjection)
-        @: b FxProjectValue\get(heldSecond; heldProjection)
-        return: FxValueSame\test(a; b; heldSame)
+        @: a FxProjectValue\get(heldFirst heldProjection)
+        @: b FxProjectValue\get(heldSecond heldProjection)
+        return: FxValueSame\test(a b heldSame)

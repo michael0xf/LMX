@@ -10,8 +10,8 @@ Group: `document\html`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Hubbub | [Help](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L56743) | Tokenize and build HTML trees incrementally, using parser options and synchronous callbacks. |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L56861) | XML parsing, creation and editing, XPath queries and document validation. |
+| Hubbub | [Help](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L56747) | Tokenize and build HTML trees incrementally, using parser options and synchronous callbacks. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L56865) | XML parsing, creation and editing, XPath queries and document validation. |
 
 ## Contents
 
@@ -32,16 +32,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 | `filename`, `size`, `enc`, `options`, `buffer`, `chunk`, `encoding` | A file/URI, descriptor or source-byte chunk with its length. Encoding sets the encoding, options the parse mode, and terminate completes a push stream. |
 | `sax`, `user_data`, `userData` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 
-- [`document\html\htmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L56873)
+- [`document\html\htmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L56877)
 
   Create a parser context to read from a file.
 
   **Result:** the new parser context or NULL if a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`htmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L56877):**
 
   ```lm2
-  document\html\libxml2\htmlCreateFileParserCtxt(filename := input_filename; encoding := input_encoding)
+  document\html\libxml2\htmlCreateFileParserCtxt(input_filename input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -50,16 +50,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8393bec132e885e2).
 
-- [`document\html\htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57024)
+- [`document\html\htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57028)
 
   Create a parser context for an HTML in-memory document. The input buffer must not contain any terminating null bytes.
 
   **Result:** the new parser context or NULL
 
-  **Call shape:**
+  **Call shape [`htmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57028):**
 
   ```lm2
-  document\html\libxml2\htmlCreateMemoryParserCtxt(buffer := input_buffer; size := input_size)
+  document\html\libxml2\htmlCreateMemoryParserCtxt(input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,17 +68,17 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5c226153d6de3468).
 
-- [`document\html\htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57403)
+- [`document\html\htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57407)
 
   Interfaces for the Push mode.
 
   **Result:** the new parser context or NULL if a memory allocation
   failed.
 
-  **Call shape:**
+  **Call shape [`htmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57407):**
 
   ```lm2
-  document\html\libxml2\htmlCreatePushParserCtxt(sax := input_sax; user_data := input_user_data; chunk := input_chunk; size := input_size; filename := input_filename; enc := input_enc)
+  document\html\libxml2\htmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename input_enc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -87,14 +87,14 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d8af7ab2f6a3d1dd).
 
-- [`document\html\htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L57740)
+- [`document\html\htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L57744)
 
   Reset a parser context
 
-  **Call shape:**
+  **Call shape [`htmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L57744):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReset(ctxt := input_ctxt)
+  document\html\libxml2\htmlCtxtReset(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -103,17 +103,17 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b9a749a3cfdd86f8).
 
-- [`document\html\htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L57359)
+- [`document\html\htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L57363)
 
   Applies the options to the parser context. Unset options are cleared.
 
   **Result:** 0 in case of success, the set of unknown or unimplemented options
   in case of error.
 
-  **Call shape:**
+  **Call shape [`htmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L57363):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtSetOptions(ctxt := input_ctxt; options := input_options)
+  document\html\libxml2\htmlCtxtSetOptions(input_ctxt input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,17 +122,17 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_54666ed822a6148a).
 
-- [`document\html\htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L57367)
+- [`document\html\htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L57371)
 
   Applies the options to the parser context. The following options are never cleared and can only be enabled:
 
   **Result:** 0 in case of success, the set of unknown or unimplemented options
   in case of error.
 
-  **Call shape:**
+  **Call shape [`htmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L57371):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtUseOptions(ctxt := input_ctxt; options := input_options)
+  document\html\libxml2\htmlCtxtUseOptions(input_ctxt input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -141,14 +141,14 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fc747a640127d44a).
 
-- [`document\html\htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57746)
+- [`document\html\htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57750)
 
   Free all the memory used by a parser context. However the parsed document in `ctxt->myDoc` is not freed.
 
-  **Call shape:**
+  **Call shape [`htmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57750):**
 
   ```lm2
-  document\html\libxml2\htmlFreeParserCtxt(ctxt := input_ctxt)
+  document\html\libxml2\htmlFreeParserCtxt(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,13 +157,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9ad7ae0db4d717ae).
 
-- [`document\html\htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57699)
+- [`document\html\htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57703)
 
   Allocate and initialize a new HTML parser context.
 
   **Result:** the htmlParserCtxt or NULL in case of allocation error
 
-  **Call shape:**
+  **Call shape [`htmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57703):**
 
   ```lm2
   document\html\libxml2\htmlNewParserCtxt()
@@ -175,16 +175,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9d8fb9ada012a8a9).
 
-- [`document\html\htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57135)
+- [`document\html\htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57139)
 
   Allocate and initialize a new HTML SAX parser context. If `userData` is NULL, the parser context will be passed as user data.
 
   **Result:** the htmlParserCtxt or NULL in case of allocation error
 
-  **Call shape:**
+  **Call shape [`htmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L57139):**
 
   ```lm2
-  document\html\libxml2\htmlNewSAXParserCtxt(sax := input_sax; userData := input_userData)
+  document\html\libxml2\htmlNewSAXParserCtxt(input_sax input_userData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -193,7 +193,7 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_59fef8f394eab9e5).
 
-- [`document\html\hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L56770)
+- [`document\html\hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L56774)
 
   Create a hubbub parser
 
@@ -202,10 +202,10 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   HUBBUB_NOMEM on memory exhaustion,
   HUBBUB_BADENCODING if `enc` is unsupported
 
-  **Call shape:**
+  **Call shape [`hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L56774):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_create(enc := input_enc; fix_enc := input_fix_enc; parser := input_parser)
+  document\html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,16 +214,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_86a323297ca71ae4).
 
-- [`document\html\hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L56844)
+- [`document\html\hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L56848)
 
   Destroy a hubbub parser
 
   **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L56848):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_destroy(parser := input_parser)
+  document\html\libhubbub\hubbub_parser_destroy(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -232,16 +232,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_8d1840bcbefef2a3).
 
-- [`document\html\hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L56825)
+- [`document\html\hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L56829)
 
   Read the document charset
 
   **Result:** Pointer to charset name (constant; do not free), or NULL if unknown
 
-  **Call shape:**
+  **Call shape [`hubbub_parser_read_charset`](../../docs/core_catalog/bindings/document.lm2#L56829):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_read_charset(parser := input_parser; source := input_source)
+  document\html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,16 +250,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_e2784a553a9c62f1).
 
-- [`document\html\hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L56786)
+- [`document\html\hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L56790)
 
   Configure a hubbub parser
 
   **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`hubbub_parser_setopt`](../../docs/core_catalog/bindings/document.lm2#L56790):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_setopt(parser := input_parser; type := input_type; params := input_params)
+  document\html\libhubbub\hubbub_parser_setopt(input_parser input_type input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -276,16 +276,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 | `encoding`, `options`, `URL`, `filename`, `size`, `fd`, `buffer`, `len` | A file/URI, descriptor or source-byte chunk with its length. Encoding sets the encoding, options the parse mode, and terminate completes a push stream. |
 | `sax`, `ioread`, `ioclose`, `ioctx`, `userData` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 
-- [`document\html\htmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L57381)
+- [`document\html\htmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L57385)
 
   Parse an HTML document and return the resulting document tree.
 
   **Result:** the resulting document tree or NULL
 
-  **Call shape:**
+  **Call shape [`htmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L57385):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtParseDocument(ctxt := input_ctxt; input := input_input)
+  document\html\libxml2\htmlCtxtParseDocument(input_ctxt input_input)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -294,16 +294,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_11f1ae941b26a5e2).
 
-- [`document\html\htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L57612)
+- [`document\html\htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L57616)
 
   Parse an HTML in-memory document and build a tree.
 
   **Result:** the resulting document tree
 
-  **Call shape:**
+  **Call shape [`htmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L57616):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadDoc(ctxt := input_ctxt; cur := input_cur; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -312,16 +312,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed04e8707b462b55).
 
-- [`document\html\htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L57674)
+- [`document\html\htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L57678)
 
   Parse an HTML from a file descriptor and build a tree.
 
   **Result:** the resulting document tree
 
-  **Call shape:**
+  **Call shape [`htmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L57678):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadFd(ctxt := input_ctxt; fd := input_fd; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,16 +330,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bb909daa38e0818c).
 
-- [`document\html\htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L57630)
+- [`document\html\htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L57634)
 
   Parse an HTML file from the filesystem, the network or a user-defined resource loader.
 
   **Result:** the resulting document tree
 
-  **Call shape:**
+  **Call shape [`htmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L57634):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadFile(ctxt := input_ctxt; filename := input_filename; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -348,16 +348,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1b903145c34b1de2).
 
-- [`document\html\htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L57654)
+- [`document\html\htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L57658)
 
   Parse an HTML document from I/O functions and source and build a tree.
 
   **Result:** the resulting document tree
 
-  **Call shape:**
+  **Call shape [`htmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L57658):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadIO(ctxt := input_ctxt; ioread := input_ioread; ioclose := input_ioclose; ioctx := input_ioctx; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,16 +366,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_31f4aada4be6f0d2).
 
-- [`document\html\htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L57592)
+- [`document\html\htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L57596)
 
   Parse an HTML in-memory document and build a tree. The input buffer must not contain any terminating null bytes.
 
   **Result:** the resulting document tree
 
-  **Call shape:**
+  **Call shape [`htmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L57596):**
 
   ```lm2
-  document\html\libxml2\htmlCtxtReadMemory(ctxt := input_ctxt; buffer := input_buffer; size := input_size; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -384,16 +384,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e8940987c859ecda).
 
-- [`document\html\htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L57333)
+- [`document\html\htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L57337)
 
   Parse a chunk of memory in push parser mode.
 
   **Result:** an xmlParserErrors code (0 on success).
 
-  **Call shape:**
+  **Call shape [`htmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L57337):**
 
   ```lm2
-  document\html\libxml2\htmlParseChunk(ctxt := input_ctxt; chunk := input_chunk; size := input_size; terminate := input_terminate)
+  document\html\libxml2\htmlParseChunk(input_ctxt input_chunk input_size input_terminate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -402,16 +402,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_672df058f269aa56).
 
-- [`document\html\htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L57149)
+- [`document\html\htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L57153)
 
   Parse an HTML in-memory document and build a tree.
 
   **Result:** the resulting document tree
 
-  **Call shape:**
+  **Call shape [`htmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L57153):**
 
   ```lm2
-  document\html\libxml2\htmlParseDoc(cur := input_cur; encoding := input_encoding)
+  document\html\libxml2\htmlParseDoc(input_cur input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -420,16 +420,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_81286061657f6dc4).
 
-- [`document\html\htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L57731)
+- [`document\html\htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L57735)
 
   Parse an HTML document and invoke the SAX handlers. This is useful if you're only interested in custom SAX callbacks. If you want a document tree, use #htmlCtxtParseDocument.
 
   **Result:** 0, -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`htmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L57735):**
 
   ```lm2
-  document\html\libxml2\htmlParseDocument(ctxt := input_ctxt)
+  document\html\libxml2\htmlParseDocument(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -438,14 +438,14 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ad5b75884791da72).
 
-- [`document\html\htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L57719)
+- [`document\html\htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L57723)
 
   This is kept for compatibility with previous code versions
 
-  **Call shape:**
+  **Call shape [`htmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L57723):**
 
   ```lm2
-  document\html\libxml2\htmlParseElement(ctxt := input_ctxt)
+  document\html\libxml2\htmlParseElement(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -454,16 +454,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1dd78901faf0e1aa).
 
-- [`document\html\htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L56886)
+- [`document\html\htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L56890)
 
   Parse an HTML file and build a tree.
 
   **Result:** the resulting document tree
 
-  **Call shape:**
+  **Call shape [`htmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L56890):**
 
   ```lm2
-  document\html\libxml2\htmlParseFile(filename := input_filename; encoding := input_encoding)
+  document\html\libxml2\htmlParseFile(input_filename input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,16 +472,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_63fb2f2c9da20a24).
 
-- [`document\html\htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L57186)
+- [`document\html\htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L57190)
 
   Convenience function to parse an HTML document from a zero-terminated string.
 
   **Result:** the resulting document tree.
 
-  **Call shape:**
+  **Call shape [`htmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L57190):**
 
   ```lm2
-  document\html\libxml2\htmlReadDoc(cur := input_cur; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlReadDoc(input_cur input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -490,16 +490,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_87eccb35e77d2c9f).
 
-- [`document\html\htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L57268)
+- [`document\html\htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L57272)
 
   Convenience function to parse an HTML document from a file descriptor.
 
   **Result:** the resulting document tree
 
-  **Call shape:**
+  **Call shape [`htmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L57272):**
 
   ```lm2
-  document\html\libxml2\htmlReadFd(fd := input_fd; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlReadFd(input_fd input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -508,16 +508,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c3bd21c478838235).
 
-- [`document\html\htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L57009)
+- [`document\html\htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L57013)
 
   Convenience function to parse an HTML file from the filesystem, the network or a global user-defined resource loader.
 
   **Result:** the resulting document tree.
 
-  **Call shape:**
+  **Call shape [`htmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L57013):**
 
   ```lm2
-  document\html\libxml2\htmlReadFile(URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlReadFile(input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -526,16 +526,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34acf63c3ecc1941).
 
-- [`document\html\htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L57250)
+- [`document\html\htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L57254)
 
   Convenience function to parse an HTML document from I/O functions and context.
 
   **Result:** the resulting document tree
 
-  **Call shape:**
+  **Call shape [`htmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L57254):**
 
   ```lm2
-  document\html\libxml2\htmlReadIO(ioread := input_ioread; ioclose := input_ioclose; ioctx := input_ioctx; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -544,16 +544,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e7a3144acdb46a0d).
 
-- [`document\html\htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L57045)
+- [`document\html\htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L57049)
 
   Convenience function to parse an HTML document from memory. The input buffer must not contain any terminating null bytes.
 
   **Result:** the resulting document tree
 
-  **Call shape:**
+  **Call shape [`htmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L57049):**
 
   ```lm2
-  document\html\libxml2\htmlReadMemory(buffer := input_buffer; size := input_size; URL := input_URL; encoding := input_encoding; options := input_options)
+  document\html\libxml2\htmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -562,17 +562,17 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8de8fd71e53ca73c).
 
-- [`document\html\htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L57168)
+- [`document\html\htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L57172)
 
   Parse an HTML in-memory document. If sax is not NULL, use the SAX callbacks to handle parse events. If sax is NULL, fallback to the default DOM behavior and return a tree.
 
   **Result:** the resulting document tree unless SAX is NULL or the document is
   not well formed.
 
-  **Call shape:**
+  **Call shape [`htmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L57172):**
 
   ```lm2
-  document\html\libxml2\htmlSAXParseDoc(cur := input_cur; encoding := input_encoding; sax := input_sax; userData := input_userData)
+  document\html\libxml2\htmlSAXParseDoc(input_cur input_encoding input_sax input_userData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -581,17 +581,17 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4bb4b6c3b7f9c1d9).
 
-- [`document\html\htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L56992)
+- [`document\html\htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L56996)
 
   parse an HTML file and build a tree. Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time. It use the given SAX function block to handle the parsing callback. If sax is NULL, fallback to the default DOM tree building routines.
 
   **Result:** the resulting document tree unless SAX is NULL or the document is
   not well formed.
 
-  **Call shape:**
+  **Call shape [`htmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L56996):**
 
   ```lm2
-  document\html\libxml2\htmlSAXParseFile(filename := input_filename; encoding := input_encoding; sax := input_sax; userData := input_userData)
+  document\html\libxml2\htmlSAXParseFile(input_filename input_encoding input_sax input_userData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -600,16 +600,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a7c7622ba7fcaac8).
 
-- [`document\html\hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L56837)
+- [`document\html\hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L56841)
 
   Inform the parser that the last chunk of data has been parsed
 
   **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L56841):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_completed(parser := input_parser)
+  document\html\libhubbub\hubbub_parser_completed(input_parser)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,16 +618,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_4cd886a8d69706ad).
 
-- [`document\html\hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L56802)
+- [`document\html\hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L56806)
 
   Insert a chunk of data into a hubbub parser input stream
 
   **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L56806):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_insert_chunk(parser := input_parser; data := input_data; len := input_len)
+  document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -636,16 +636,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.md#method-capi_08a5921e4bfab31c).
 
-- [`document\html\hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L56811)
+- [`document\html\hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L56815)
 
   This data is encoded in the input charset
 
   **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-  **Call shape:**
+  **Call shape [`hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L56815):**
 
   ```lm2
-  document\html\libhubbub\hubbub_parser_parse_chunk(parser := input_parser; data := input_data; len := input_len)
+  document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -667,7 +667,7 @@ Examples:
         @c.hubbub_parser: parser
         return: c.hubbub_error
         run:
-            return: document\html\hubbub_parser_completed(parser := parser)
+            return: document\html\hubbub_parser_completed(parser)
 ```
 
 Native inputs of this example:
@@ -701,14 +701,14 @@ Test execution status: `NOT_RUN`.
 | `ctxt`, `doc`, `elem` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `arg1`, `arg2`, `name`, `elem`, `doc`, `out`, `outlen`, `in` | Element/attribute names for HTML-model checks, or text for entity conversion. Inlen/outlen bounds input/output and returns processed lengths in converters. |
 
-- [`document\html\htmlAttrAllowed`](../../docs/core_catalog/bindings/document.lm2#L57108)
+- [`document\html\htmlAttrAllowed`](../../docs/core_catalog/bindings/document.lm2#L57112)
 
   Using htmlElemDesc rather than name here, to emphasise the fact that otherwise there's a lookup overhead
 
-  **Call shape:**
+  **Call shape [`htmlAttrAllowed`](../../docs/core_catalog/bindings/document.lm2#L57112):**
 
   ```lm2
-  document\html\libxml2\htmlAttrAllowed(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  document\html\libxml2\htmlAttrAllowed(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -717,16 +717,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d290060082c8b3e9).
 
-- [`document\html\htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L57451)
+- [`document\html\htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L57455)
 
   The HTML DTD allows a tag to implicitly close other tags. The list is kept in htmlStartClose array. This function checks if the element or one of it's children would autoclose the given tag.
 
   **Result:** 1 if autoclose, 0 otherwise
 
-  **Call shape:**
+  **Call shape [`htmlAutoCloseTag`](../../docs/core_catalog/bindings/document.lm2#L57455):**
 
   ```lm2
-  document\html\libxml2\htmlAutoCloseTag(doc := input_doc; name := input_name; elem := input_elem)
+  document\html\libxml2\htmlAutoCloseTag(input_doc input_name input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -735,12 +735,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f853e8ad985646c8).
 
-- [`document\html\htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L57120)
+- [`document\html\htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L57124)
 
-  **Call shape:**
+  **Call shape [`htmlElementAllowedHere`](../../docs/core_catalog/bindings/document.lm2#L57124):**
 
   ```lm2
-  document\html\libxml2\htmlElementAllowedHere(arg1 := input_arg1; arg2 := input_arg2)
+  document\html\libxml2\htmlElementAllowedHere(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -749,12 +749,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f28a22cf311da822).
 
-- [`document\html\htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L56898)
+- [`document\html\htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L56902)
 
-  **Call shape:**
+  **Call shape [`htmlElementStatusHere`](../../docs/core_catalog/bindings/document.lm2#L56902):**
 
   ```lm2
-  document\html\libxml2\htmlElementStatusHere(arg1 := input_arg1; arg2 := input_arg2)
+  document\html\libxml2\htmlElementStatusHere(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -763,7 +763,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b25acf0a3821f4ab).
 
-- [`document\html\htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L57208)
+- [`document\html\htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L57212)
 
   Take a block of UTF-8 chars in and try to convert it to an ASCII plus HTML entities block of chars out.
 
@@ -772,10 +772,10 @@ Test execution status: `NOT_RUN`.
   as the return value is positive, else unpredictable.
   The value of `outlen` after return is the number of octets consumed.
 
-  **Call shape:**
+  **Call shape [`htmlEncodeEntities`](../../docs/core_catalog/bindings/document.lm2#L57212):**
 
   ```lm2
-  document\html\libxml2\htmlEncodeEntities(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen; quoteChar := input_quoteChar)
+  document\html\libxml2\htmlEncodeEntities(input_out input_outlen input_in input_inlen input_quoteChar)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -784,16 +784,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0c524fcd50efe970).
 
-- [`document\html\htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L56949)
+- [`document\html\htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L56953)
 
   Lookup the given entity in EntitiesTable
 
   **Result:** the associated htmlEntityDesc if found, NULL otherwise.
 
-  **Call shape:**
+  **Call shape [`htmlEntityLookup`](../../docs/core_catalog/bindings/document.lm2#L56953):**
 
   ```lm2
-  document\html\libxml2\htmlEntityLookup(name := input_name)
+  document\html\libxml2\htmlEntityLookup(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -802,16 +802,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_16d58fa24bc5d4dd).
 
-- [`document\html\htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L57770)
+- [`document\html\htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L57774)
 
   Lookup the given entity in EntitiesTable
 
   **Result:** the associated htmlEntityDesc if found, NULL otherwise.
 
-  **Call shape:**
+  **Call shape [`htmlEntityValueLookup`](../../docs/core_catalog/bindings/document.lm2#L57774):**
 
   ```lm2
-  document\html\libxml2\htmlEntityValueLookup(value := input_value)
+  document\html\libxml2\htmlEntityValueLookup(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -820,16 +820,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2e79d9d41fda12bb).
 
-- [`document\html\htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L56972)
+- [`document\html\htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L56976)
 
   Set and return the previous value for handling HTML omitted tags.
 
   **Result:** the last value for 0 for no handling, 1 for auto insertion.
 
-  **Call shape:**
+  **Call shape [`htmlHandleOmittedElem`](../../docs/core_catalog/bindings/document.lm2#L56976):**
 
   ```lm2
-  document\html\libxml2\htmlHandleOmittedElem(val := input_val)
+  document\html\libxml2\htmlHandleOmittedElem(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -838,11 +838,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4468d0dba82a2fb5).
 
-- [`document\html\htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L57689)
+- [`document\html\htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L57693)
 
   There is only few public functions.
 
-  **Call shape:**
+  **Call shape [`htmlInitAutoClose`](../../docs/core_catalog/bindings/document.lm2#L57693):**
 
   ```lm2
   document\html\libxml2\htmlInitAutoClose()
@@ -854,16 +854,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_051ff4681a148e3e).
 
-- [`document\html\htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L57466)
+- [`document\html\htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L57470)
 
   The HTML DTD allows a tag to implicitly close other tags. The list is kept in htmlStartClose array. This function checks if a tag is autoclosed by one of it's child
 
   **Result:** 1 if autoclosed, 0 otherwise
 
-  **Call shape:**
+  **Call shape [`htmlIsAutoClosed`](../../docs/core_catalog/bindings/document.lm2#L57470):**
 
   ```lm2
-  document\html\libxml2\htmlIsAutoClosed(doc := input_doc; elem := input_elem)
+  document\html\libxml2\htmlIsAutoClosed(input_doc input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -872,16 +872,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_db9c43b7f028951b).
 
-- [`document\html\htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L56938)
+- [`document\html\htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L56942)
 
   Check if an attribute is of content type Script
 
   **Result:** 1 is the attribute is a script 0 otherwise
 
-  **Call shape:**
+  **Call shape [`htmlIsScriptAttribute`](../../docs/core_catalog/bindings/document.lm2#L56942):**
 
   ```lm2
-  document\html\libxml2\htmlIsScriptAttribute(name := input_name)
+  document\html\libxml2\htmlIsScriptAttribute(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -890,12 +890,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c0b2f5e39c4f7b3b).
 
-- [`document\html\htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L57510)
+- [`document\html\htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L57514)
 
-  **Call shape:**
+  **Call shape [`htmlNodeStatus`](../../docs/core_catalog/bindings/document.lm2#L57514):**
 
   ```lm2
-  document\html\libxml2\htmlNodeStatus(arg1 := input_arg1; arg2 := input_arg2)
+  document\html\libxml2\htmlNodeStatus(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -904,12 +904,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5eb083bf48cb1e56).
 
-- [`document\html\htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L57709)
+- [`document\html\htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L57713)
 
-  **Call shape:**
+  **Call shape [`htmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L57713):**
 
   ```lm2
-  document\html\libxml2\htmlParseCharRef(ctxt := input_ctxt)
+  document\html\libxml2\htmlParseCharRef(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -918,12 +918,12 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eb45d178916ffdae).
 
-- [`document\html\htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L57345)
+- [`document\html\htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L57349)
 
-  **Call shape:**
+  **Call shape [`htmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L57349):**
 
   ```lm2
-  document\html\libxml2\htmlParseEntityRef(ctxt := input_ctxt; str := input_str)
+  document\html\libxml2\htmlParseEntityRef(input_ctxt input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -932,16 +932,16 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e1b998525c62ee99).
 
-- [`document\html\htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L56960)
+- [`document\html\htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L56964)
 
   Lookup the HTML tag in the ElementTable
 
   **Result:** the related htmlElemDesc or NULL if not found.
 
-  **Call shape:**
+  **Call shape [`htmlTagLookup`](../../docs/core_catalog/bindings/document.lm2#L56964):**
 
   ```lm2
-  document\html\libxml2\htmlTagLookup(tag := input_tag)
+  document\html\libxml2\htmlTagLookup(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -950,7 +950,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34f49b53634b8f84).
 
-- [`document\html\htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L57228)
+- [`document\html\htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L57232)
 
   Take a block of UTF-8 chars in and try to convert it to an ASCII plus HTML entities block of chars out.
 
@@ -959,10 +959,10 @@ Test execution status: `NOT_RUN`.
   as the return value is positive, else unpredictable.
   The value of `outlen` after return is the number of octets consumed.
 
-  **Call shape:**
+  **Call shape [`htmlUTF8ToHtml`](../../docs/core_catalog/bindings/document.lm2#L57232):**
 
   ```lm2
-  document\html\libxml2\htmlUTF8ToHtml(out := input_out; outlen := input_outlen; in := input_in; inlen := input_inlen)
+  document\html\libxml2\htmlUTF8ToHtml(input_out input_outlen input_in input_inlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -981,12 +981,12 @@ Serialization writes a document or node to memory, a file or an output stream. F
 | `cur`, `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `encoding`, `buf`, `format`, `filename`, `mem`, `size`, `f` | Serialization destination: a file, stream or returned buffer/length. Encoding/format/options controls representation; depth sets the node’s initial output level. |
 
-- [`document\html\htmlDocContentDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L57525)
+- [`document\html\htmlDocContentDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L57529)
 
-  **Call shape:**
+  **Call shape [`htmlDocContentDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L57529):**
 
   ```lm2
-  document\html\libxml2\htmlDocContentDumpFormatOutput(buf := input_buf; cur := input_cur; encoding := input_encoding; format := input_format)
+  document\html\libxml2\htmlDocContentDumpFormatOutput(input_buf input_cur input_encoding input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -995,12 +995,12 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c731cf166741cf73).
 
-- [`document\html\htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L57538)
+- [`document\html\htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L57542)
 
-  **Call shape:**
+  **Call shape [`htmlDocContentDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L57542):**
 
   ```lm2
-  document\html\libxml2\htmlDocContentDumpOutput(buf := input_buf; cur := input_cur; encoding := input_encoding)
+  document\html\libxml2\htmlDocContentDumpOutput(input_buf input_cur input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1009,16 +1009,16 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_efccc1b94bd67996).
 
-- [`document\html\htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L57282)
+- [`document\html\htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L57286)
 
   Serialize an HTML document to an open `FILE`.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape:**
+  **Call shape [`htmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L57286):**
 
   ```lm2
-  document\html\libxml2\htmlDocDump(f := input_f; cur := input_cur)
+  document\html\libxml2\htmlDocDump(input_f input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1027,14 +1027,14 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3a5bf4c89e476eb2).
 
-- [`document\html\htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L57481)
+- [`document\html\htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L57485)
 
   Same as #htmlDocDumpMemoryFormat with `format` set to 1 which is typically undesired. Also see the warnings there. Use of this function is DISCOURAGED in favor of #htmlDocContentDumpFormatOutput.
 
-  **Call shape:**
+  **Call shape [`htmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L57485):**
 
   ```lm2
-  document\html\libxml2\htmlDocDumpMemory(cur := input_cur; mem := input_mem; size := input_size)
+  document\html\libxml2\htmlDocDumpMemory(input_cur input_mem input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1043,14 +1043,14 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_32961f78c865db65).
 
-- [`document\html\htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L57498)
+- [`document\html\htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L57502)
 
   Serialize an HTML node to a memory, also returning the size of the result. It's up to the caller to free the memory.
 
-  **Call shape:**
+  **Call shape [`htmlDocDumpMemoryFormat`](../../docs/core_catalog/bindings/document.lm2#L57502):**
 
   ```lm2
-  document\html\libxml2\htmlDocDumpMemoryFormat(cur := input_cur; mem := input_mem; size := input_size; format := input_format)
+  document\html\libxml2\htmlDocDumpMemoryFormat(input_cur input_mem input_size input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1059,16 +1059,16 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12cfd49e6d4a9b15).
 
-- [`document\html\htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L57419)
+- [`document\html\htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L57423)
 
   Serialize an HTML node to an xmlBuffer. Always uses UTF-8.
 
   **Result:** the number of bytes written or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`htmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L57423):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDump(buf := input_buf; doc := input_doc; cur := input_cur)
+  document\html\libxml2\htmlNodeDump(input_buf input_doc input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1077,14 +1077,14 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3af4115cfda5bbee).
 
-- [`document\html\htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L57297)
+- [`document\html\htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L57301)
 
   Same as #htmlNodeDumpFileFormat with `format` set to 1 which is typically undesired. Use of this function is DISCOURAGED in favor of #htmlNodeDumpFileFormat.
 
-  **Call shape:**
+  **Call shape [`htmlNodeDumpFile`](../../docs/core_catalog/bindings/document.lm2#L57301):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDumpFile(out := input_out; doc := input_doc; cur := input_cur)
+  document\html\libxml2\htmlNodeDumpFile(input_out input_doc input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1093,12 +1093,12 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_14ee6c5bfc4105f4).
 
-- [`document\html\htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L57315)
+- [`document\html\htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L57319)
 
-  **Call shape:**
+  **Call shape [`htmlNodeDumpFileFormat`](../../docs/core_catalog/bindings/document.lm2#L57319):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDumpFileFormat(out := input_out; doc := input_doc; cur := input_cur; encoding := input_encoding; format := input_format)
+  document\html\libxml2\htmlNodeDumpFileFormat(input_out input_doc input_cur input_encoding input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1107,12 +1107,12 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c3d54f6a39afe1df).
 
-- [`document\html\htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L57570)
+- [`document\html\htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L57574)
 
-  **Call shape:**
+  **Call shape [`htmlNodeDumpFormatOutput`](../../docs/core_catalog/bindings/document.lm2#L57574):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDumpFormatOutput(buf := input_buf; doc := input_doc; cur := input_cur; encoding := input_encoding; format := input_format)
+  document\html\libxml2\htmlNodeDumpFormatOutput(input_buf input_doc input_cur input_encoding input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1121,12 +1121,12 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bca5c497b46a5686).
 
-- [`document\html\htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L57553)
+- [`document\html\htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L57557)
 
-  **Call shape:**
+  **Call shape [`htmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L57557):**
 
   ```lm2
-  document\html\libxml2\htmlNodeDumpOutput(buf := input_buf; doc := input_doc; cur := input_cur; encoding := input_encoding)
+  document\html\libxml2\htmlNodeDumpOutput(input_buf input_doc input_cur input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1135,16 +1135,16 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8b4eb78c9f6bff90).
 
-- [`document\html\htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L57077)
+- [`document\html\htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L57081)
 
   Serialize an HTML document to a file.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape:**
+  **Call shape [`htmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L57081):**
 
   ```lm2
-  document\html\libxml2\htmlSaveFile(filename := input_filename; cur := input_cur)
+  document\html\libxml2\htmlSaveFile(input_filename input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1153,16 +1153,16 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed6778065df8e8b0).
 
-- [`document\html\htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L57093)
+- [`document\html\htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L57097)
 
   Serialize an HTML document to a file.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape:**
+  **Call shape [`htmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L57097):**
 
   ```lm2
-  document\html\libxml2\htmlSaveFileEnc(filename := input_filename; cur := input_cur; encoding := input_encoding)
+  document\html\libxml2\htmlSaveFileEnc(input_filename input_cur input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1171,16 +1171,16 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d0119b3a4c861ae0).
 
-- [`document\html\htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L57063)
+- [`document\html\htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L57067)
 
   Serialize an HTML document to a file using a given encoding.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape:**
+  **Call shape [`htmlSaveFileFormat`](../../docs/core_catalog/bindings/document.lm2#L57067):**
 
   ```lm2
-  document\html\libxml2\htmlSaveFileFormat(filename := input_filename; cur := input_cur; encoding := input_encoding; format := input_format)
+  document\html\libxml2\htmlSaveFileFormat(input_filename input_cur input_encoding input_format)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1199,9 +1199,9 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 | `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `URI`, `ExternalID`, `name`, `encoding`, `error` | Document/DTD identifiers, encoding and an HTML error code for diagnostic text. |
 
-- [`document\html\htmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L57683)
+- [`document\html\htmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L57687)
 
-  **Call shape:**
+  **Call shape [`htmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L57687):**
 
   ```lm2
   document\html\libxml2\htmlDefaultSAXHandlerInit()
@@ -1213,16 +1213,16 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3037e19b85c044a6).
 
-- [`document\html\htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L57758)
+- [`document\html\htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L57762)
 
   Look up and encoding declaration in the meta tags.
 
   **Result:** the encoding ot NULL if not found.
 
-  **Call shape:**
+  **Call shape [`htmlGetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L57762):**
 
   ```lm2
-  document\html\libxml2\htmlGetMetaEncoding(doc := input_doc)
+  document\html\libxml2\htmlGetMetaEncoding(input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1231,16 +1231,16 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_988e44ca2edb0836).
 
-- [`document\html\htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L56931)
+- [`document\html\htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L56935)
 
   Determine if a given attribute is a boolean attribute. This doesn't handle HTML5.
 
   **Result:** false if the attribute is not boolean, true otherwise.
 
-  **Call shape:**
+  **Call shape [`htmlIsBooleanAttr`](../../docs/core_catalog/bindings/document.lm2#L56935):**
 
   ```lm2
-  document\html\libxml2\htmlIsBooleanAttr(name := input_name)
+  document\html\libxml2\htmlIsBooleanAttr(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1249,16 +1249,16 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_30d6fec7ef74dd90).
 
-- [`document\html\htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L56912)
+- [`document\html\htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L56916)
 
   Creates a new HTML document
 
   **Result:** a new document
 
-  **Call shape:**
+  **Call shape [`htmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L56916):**
 
   ```lm2
-  document\html\libxml2\htmlNewDoc(URI := input_URI; ExternalID := input_ExternalID)
+  document\html\libxml2\htmlNewDoc(input_URI input_ExternalID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1267,16 +1267,16 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ae9c41d03439067e).
 
-- [`document\html\htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L56920)
+- [`document\html\htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L56924)
 
   Creates a new HTML document without a DTD node if `URI` and `publicId` are NULL
 
   **Result:** a new document, do not initialize the DTD if not provided
 
-  **Call shape:**
+  **Call shape [`htmlNewDocNoDtD`](../../docs/core_catalog/bindings/document.lm2#L56924):**
 
   ```lm2
-  document\html\libxml2\htmlNewDocNoDtD(URI := input_URI; ExternalID := input_ExternalID)
+  document\html\libxml2\htmlNewDocNoDtD(input_URI input_ExternalID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1285,17 +1285,17 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_768c5290e505c981).
 
-- [`document\html\htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L57434)
+- [`document\html\htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L57438)
 
   Creates or updates a meta tag with an encoding declaration.
 
   **Result:** 0 in case of success, 1 if no head element was found or
   arguments are invalid and -1 if memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`htmlSetMetaEncoding`](../../docs/core_catalog/bindings/document.lm2#L57438):**
 
   ```lm2
-  document\html\libxml2\htmlSetMetaEncoding(doc := input_doc; encoding := input_encoding)
+  document\html\libxml2\htmlSetMetaEncoding(input_doc input_encoding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1304,16 +1304,16 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1889663e66243c7c).
 
-- [`document\html\hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L56753)
+- [`document\html\hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L56757)
 
   Convert a hubbub error value to a string
 
   **Result:** Pointer to string representation of error, or NULL if unknown.
 
-  **Call shape:**
+  **Call shape [`hubbub_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L56757):**
 
   ```lm2
-  document\html\libhubbub\hubbub_error_to_string(error := input_error)
+  document\html\libhubbub\hubbub_error_to_string(input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -33,10 +33,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   The client will make an attempt to connect to all servers listed in the connect token, one after another. If no server can be connected to the client's state will be set to an error state. Call `cn_client_state_get` to get the client's state. Once `cn_client_connect` is called then successive calls to `cn_client_update` is expected, where `cn_client_update` will perform the connection handshake and make connection attempts to your servers.
 
-  **Call shape:**
+  **Call shape [`cn_client_connect`](../../docs/core_catalog/bindings/net.lm2#L2935):**
 
   ```lm2
-  net\cute_net\cn_client_connect(client := input_client; connect_token := input_connect_token)
+  net\cute_net\cn_client_connect(input_client input_connect_token)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -47,24 +47,24 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\cn_client_create`](../../docs/core_catalog/bindings/net.lm2#L2873)
 
-  **Call shape:**
+  **Call shape [`cn_client_create`](../../docs/core_catalog/bindings/net.lm2#L2873):**
 
   ```lm2
-  net\cute_net\cn_client_create(port := input_port; application_id := input_application_id; use_ipv6 := input_use_ipv6; user_allocator_context := input_user_allocator_context)
+  net\cute_net\cn_client_create(input_port input_application_id input_use_ipv6 input_user_allocator_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [cute_net.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L340)
+  Source: [cute_net.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L340) · [cute_net.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_87d759b3f449d254).
 
 - [`net\cn_client_destroy`](../../docs/core_catalog/bindings/net.lm2#L3242)
 
-  **Call shape:**
+  **Call shape [`cn_client_destroy`](../../docs/core_catalog/bindings/net.lm2#L3242):**
 
   ```lm2
-  net\cute_net\cn_client_destroy(client := input_client)
+  net\cute_net\cn_client_destroy(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -75,10 +75,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\cn_client_disconnect`](../../docs/core_catalog/bindings/net.lm2#L3247)
 
-  **Call shape:**
+  **Call shape [`cn_client_disconnect`](../../docs/core_catalog/bindings/net.lm2#L3247):**
 
   ```lm2
-  net\cute_net\cn_client_disconnect(client := input_client)
+  net\cute_net\cn_client_disconnect(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -89,10 +89,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\cn_server_create`](../../docs/core_catalog/bindings/net.lm2#L2824)
 
-  **Call shape:**
+  **Call shape [`cn_server_create`](../../docs/core_catalog/bindings/net.lm2#L2824):**
 
   ```lm2
-  net\cute_net\cn_server_create(config := input_config)
+  net\cute_net\cn_server_create(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -103,10 +103,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\cn_server_destroy`](../../docs/core_catalog/bindings/net.lm2#L3256)
 
-  **Call shape:**
+  **Call shape [`cn_server_destroy`](../../docs/core_catalog/bindings/net.lm2#L3256):**
 
   ```lm2
-  net\cute_net\cn_server_destroy(server := input_server)
+  net\cute_net\cn_server_destroy(input_server)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -117,10 +117,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\cn_server_disconnect_client`](../../docs/core_catalog/bindings/net.lm2#L3165)
 
-  **Call shape:**
+  **Call shape [`cn_server_disconnect_client`](../../docs/core_catalog/bindings/net.lm2#L3165):**
 
   ```lm2
-  net\cute_net\cn_server_disconnect_client(server := input_server; client_index := input_client_index; notify_client := input_notify_client)
+  net\cute_net\cn_server_disconnect_client(input_server input_client_index input_notify_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -131,10 +131,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\cn_server_is_client_connected`](../../docs/core_catalog/bindings/net.lm2#L3123)
 
-  **Call shape:**
+  **Call shape [`cn_server_is_client_connected`](../../docs/core_catalog/bindings/net.lm2#L3123):**
 
   ```lm2
-  net\cute_net\cn_server_is_client_connected(server := input_server; client_index := input_client_index)
+  net\cute_net\cn_server_is_client_connected(input_server input_client_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,10 +149,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   **Result:** a peer representing the foreign host on success, NULL on failure
 
-  **Call shape:**
+  **Call shape [`enet_host_connect`](../../docs/core_catalog/bindings/net.lm2#L6867):**
 
   ```lm2
-  net\enet\enet_host_connect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  net\enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -167,10 +167,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   **Result:** the host on success and NULL on failure
 
-  **Call shape:**
+  **Call shape [`enet_host_create`](../../docs/core_catalog/bindings/net.lm2#L6728):**
 
   ```lm2
-  net\enet\enet_host_create(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,10 +183,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Destroys the host and all resources associated with it.
 
-  **Call shape:**
+  **Call shape [`enet_host_destroy`](../../docs/core_catalog/bindings/net.lm2#L7213):**
 
   ```lm2
-  net\enet\enet_host_destroy(arg1 := input_arg1)
+  net\enet\enet_host_destroy(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -199,10 +199,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Request a disconnection from a peer. An ENET_EVENT_DISCONNECT event will be generated by enet_host_service() once the disconnection is complete.
 
-  **Call shape:**
+  **Call shape [`enet_peer_disconnect`](../../docs/core_catalog/bindings/net.lm2#L6961):**
 
   ```lm2
-  net\enet\enet_peer_disconnect(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_peer_disconnect(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -215,10 +215,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Request a disconnection from a peer, but only after all queued outgoing packets are sent. An ENET_EVENT_DISCONNECT event will be generated by enet_host_service() once the disconnection is complete.
 
-  **Call shape:**
+  **Call shape [`enet_peer_disconnect_later`](../../docs/core_catalog/bindings/net.lm2#L6969):**
 
   ```lm2
-  net\enet\enet_peer_disconnect_later(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_peer_disconnect_later(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -231,10 +231,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Force an immediate disconnection from a peer. No ENET_EVENT_DISCONNECT event will be generated. The foreign peer is not guaranteed to receive the disconnect notification, and is reset immediately upon return from this function.
 
-  **Call shape:**
+  **Call shape [`enet_peer_disconnect_now`](../../docs/core_catalog/bindings/net.lm2#L6978):**
 
   ```lm2
-  net\enet\enet_peer_disconnect_now(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_peer_disconnect_now(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,10 +245,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\enet_peer_on_connect`](../../docs/core_catalog/bindings/net.lm2#L7276)
 
-  **Call shape:**
+  **Call shape [`enet_peer_on_connect`](../../docs/core_catalog/bindings/net.lm2#L7276):**
 
   ```lm2
-  net\enet\enet_peer_on_connect(arg1 := input_arg1)
+  net\enet\enet_peer_on_connect(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -259,10 +259,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\enet_peer_on_disconnect`](../../docs/core_catalog/bindings/net.lm2#L7281)
 
-  **Call shape:**
+  **Call shape [`enet_peer_on_disconnect`](../../docs/core_catalog/bindings/net.lm2#L7281):**
 
   ```lm2
-  net\enet\enet_peer_on_disconnect(arg1 := input_arg1)
+  net\enet\enet_peer_on_disconnect(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,10 +275,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Forcefully disconnects a peer. The foreign host represented by the peer is not notified of the disconnection and will timeout on its connection to the local host.
 
-  **Call shape:**
+  **Call shape [`enet_peer_reset`](../../docs/core_catalog/bindings/net.lm2#L7296):**
 
   ```lm2
-  net\enet\enet_peer_reset(arg1 := input_arg1)
+  net\enet\enet_peer_reset(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -289,10 +289,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\enet_peer_reset_queues`](../../docs/core_catalog/bindings/net.lm2#L7301)
 
-  **Call shape:**
+  **Call shape [`enet_peer_reset_queues`](../../docs/core_catalog/bindings/net.lm2#L7301):**
 
   ```lm2
-  net\enet\enet_peer_reset_queues(arg1 := input_arg1)
+  net\enet\enet_peer_reset_queues(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -315,10 +315,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\cn_client_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L2984)
 
-  **Call shape:**
+  **Call shape [`cn_client_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L2984):**
 
   ```lm2
-  net\cute_net\cn_client_enable_network_simulator(client := input_client; latency := input_latency; jitter := input_jitter; drop_chance := input_drop_chance; duplicate_chance := input_duplicate_chance)
+  net\cute_net\cn_client_enable_network_simulator(input_client input_latency input_jitter input_drop_chance input_duplicate_chance)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -329,10 +329,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\cn_client_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3219)
 
-  **Call shape:**
+  **Call shape [`cn_client_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3219):**
 
   ```lm2
-  net\cute_net\cn_client_get_incoming_kbps_estimate(client := input_client)
+  net\cute_net\cn_client_get_incoming_kbps_estimate(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -343,10 +343,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\cn_client_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3224)
 
-  **Call shape:**
+  **Call shape [`cn_client_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3224):**
 
   ```lm2
-  net\cute_net\cn_client_get_outgoing_kbps_estimate(client := input_client)
+  net\cute_net\cn_client_get_outgoing_kbps_estimate(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -357,10 +357,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\cn_client_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L3234)
 
-  **Call shape:**
+  **Call shape [`cn_client_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L3234):**
 
   ```lm2
-  net\cute_net\cn_client_get_rtt_estimate(client := input_client)
+  net\cute_net\cn_client_get_rtt_estimate(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -371,10 +371,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\cn_client_state_get`](../../docs/core_catalog/bindings/net.lm2#L2844)
 
-  **Call shape:**
+  **Call shape [`cn_client_state_get`](../../docs/core_catalog/bindings/net.lm2#L2844):**
 
   ```lm2
-  net\cute_net\cn_client_state_get(client := input_client)
+  net\cute_net\cn_client_state_get(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -385,10 +385,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\cn_client_state_string`](../../docs/core_catalog/bindings/net.lm2#L2792)
 
-  **Call shape:**
+  **Call shape [`cn_client_state_string`](../../docs/core_catalog/bindings/net.lm2#L2792):**
 
   ```lm2
-  net\cute_net\cn_client_state_string(state := input_state)
+  net\cute_net\cn_client_state_string(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -399,7 +399,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\cn_server_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L3209)
 
-  **Call shape:**
+  **Call shape [`cn_server_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L3209):**
 
   ```lm2
   net\cute_net\cn_server_config_defaults()
@@ -413,10 +413,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\cn_server_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L3111)
 
-  **Call shape:**
+  **Call shape [`cn_server_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L3111):**
 
   ```lm2
-  net\cute_net\cn_server_enable_network_simulator(server := input_server; latency := input_latency; jitter := input_jitter; drop_chance := input_drop_chance; duplicate_chance := input_duplicate_chance)
+  net\cute_net\cn_server_enable_network_simulator(input_server input_latency input_jitter input_drop_chance input_duplicate_chance)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -427,10 +427,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\cn_server_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3134)
 
-  **Call shape:**
+  **Call shape [`cn_server_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3134):**
 
   ```lm2
-  net\cute_net\cn_server_get_incoming_kbps_estimate(server := input_server; client_index := input_client_index)
+  net\cute_net\cn_server_get_incoming_kbps_estimate(input_server input_client_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -441,10 +441,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\cn_server_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3140)
 
-  **Call shape:**
+  **Call shape [`cn_server_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3140):**
 
   ```lm2
-  net\cute_net\cn_server_get_outgoing_kbps_estimate(server := input_server; client_index := input_client_index)
+  net\cute_net\cn_server_get_outgoing_kbps_estimate(input_server input_client_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -455,10 +455,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\cn_server_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L3152)
 
-  **Call shape:**
+  **Call shape [`cn_server_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L3152):**
 
   ```lm2
-  net\cute_net\cn_server_get_rtt_estimate(server := input_server; client_index := input_client_index)
+  net\cute_net\cn_server_get_rtt_estimate(input_server input_client_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -471,10 +471,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   WARNING -- For test/dev builds only!
 
-  **Call shape:**
+  **Call shape [`cn_server_set_public_ip`](../../docs/core_catalog/bindings/net.lm2#L3061):**
 
   ```lm2
-  net\cute_net\cn_server_set_public_ip(server := input_server; address_and_port := input_address_and_port)
+  net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -487,10 +487,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Starts up the server, ready to receive new client connections.
 
-  **Call shape:**
+  **Call shape [`cn_server_start`](../../docs/core_catalog/bindings/net.lm2#L3050):**
 
   ```lm2
-  net\cute_net\cn_server_start(server := input_server; address_and_port := input_address_and_port)
+  net\cute_net\cn_server_start(input_server input_address_and_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -501,10 +501,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\cn_server_stop`](../../docs/core_catalog/bindings/net.lm2#L3261)
 
-  **Call shape:**
+  **Call shape [`cn_server_stop`](../../docs/core_catalog/bindings/net.lm2#L3261):**
 
   ```lm2
-  net\cute_net\cn_server_stop(server := input_server)
+  net\cute_net\cn_server_stop(input_server)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -517,10 +517,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Adjusts the bandwidth limits of a host. the incoming and outgoing bandwidth parameters are identical in function to those specified in enet_host_create().
 
-  **Call shape:**
+  **Call shape [`enet_host_bandwidth_limit`](../../docs/core_catalog/bindings/net.lm2#L6834):**
 
   ```lm2
-  net\enet\enet_host_bandwidth_limit(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_host_bandwidth_limit(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -531,10 +531,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\enet_host_bandwidth_throttle`](../../docs/core_catalog/bindings/net.lm2#L7207)
 
-  **Call shape:**
+  **Call shape [`enet_host_bandwidth_throttle`](../../docs/core_catalog/bindings/net.lm2#L7207):**
 
   ```lm2
-  net\enet\enet_host_bandwidth_throttle(arg1 := input_arg1)
+  net\enet\enet_host_bandwidth_throttle(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -547,10 +547,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Queues a packet to be sent to all peers associated with the host.
 
-  **Call shape:**
+  **Call shape [`enet_host_broadcast`](../../docs/core_catalog/bindings/net.lm2#L6848):**
 
   ```lm2
-  net\enet\enet_host_broadcast(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -563,10 +563,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Limits the maximum allowed channels of future incoming connections.
 
-  **Call shape:**
+  **Call shape [`enet_host_channel_limit`](../../docs/core_catalog/bindings/net.lm2#L6923):**
 
   ```lm2
-  net\enet\enet_host_channel_limit(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_host_channel_limit(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -579,10 +579,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Sets the packet compressor the host should use to compress and decompress packets.
 
-  **Call shape:**
+  **Call shape [`enet_host_compress`](../../docs/core_catalog/bindings/net.lm2#L6879):**
 
   ```lm2
-  net\enet\enet_host_compress(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_host_compress(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -597,10 +597,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape:**
+  **Call shape [`enet_host_compress_with_range_coder`](../../docs/core_catalog/bindings/net.lm2#L7230):**
 
   ```lm2
-  net\enet\enet_host_compress_with_range_coder(host := input_host)
+  net\enet\enet_host_compress_with_range_coder(input_host)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -611,10 +611,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\enet_host_random`](../../docs/core_catalog/bindings/net.lm2#L7199)
 
-  **Call shape:**
+  **Call shape [`enet_host_random`](../../docs/core_catalog/bindings/net.lm2#L7199):**
 
   ```lm2
-  net\enet\enet_host_random(arg1 := input_arg1)
+  net\enet\enet_host_random(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -625,7 +625,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\enet_host_random_seed`](../../docs/core_catalog/bindings/net.lm2#L7143)
 
-  **Call shape:**
+  **Call shape [`enet_host_random_seed`](../../docs/core_catalog/bindings/net.lm2#L7143):**
 
   ```lm2
   net\enet\enet_host_random_seed()
@@ -639,10 +639,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\enet_peer_has_outgoing_commands`](../../docs/core_catalog/bindings/net.lm2#L7268)
 
-  **Call shape:**
+  **Call shape [`enet_peer_has_outgoing_commands`](../../docs/core_catalog/bindings/net.lm2#L7268):**
 
   ```lm2
-  net\enet\enet_peer_has_outgoing_commands(arg1 := input_arg1)
+  net\enet\enet_peer_has_outgoing_commands(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -655,10 +655,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Sends a ping request to a peer. ping requests factor into the mean round trip time as designated by the roundTripTime field in the ENetPeer structure. ENet automatically pings all connected peers at regular intervals, however, this function may be called to ensure more frequent ping requests.
 
-  **Call shape:**
+  **Call shape [`enet_peer_ping`](../../docs/core_catalog/bindings/net.lm2#L7289):**
 
   ```lm2
-  net\enet\enet_peer_ping(arg1 := input_arg1)
+  net\enet\enet_peer_ping(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -671,10 +671,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Sets the interval at which pings will be sent to a peer.
 
-  **Call shape:**
+  **Call shape [`enet_peer_ping_interval`](../../docs/core_catalog/bindings/net.lm2#L6985):**
 
   ```lm2
-  net\enet\enet_peer_ping_interval(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_peer_ping_interval(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -685,10 +685,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\enet_peer_setup_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L7110)
 
-  **Call shape:**
+  **Call shape [`enet_peer_setup_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L7110):**
 
   ```lm2
-  net\enet\enet_peer_setup_outgoing_command(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_peer_setup_outgoing_command(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -699,10 +699,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\enet_peer_throttle`](../../docs/core_catalog/bindings/net.lm2#L6949)
 
-  **Call shape:**
+  **Call shape [`enet_peer_throttle`](../../docs/core_catalog/bindings/net.lm2#L6949):**
 
   ```lm2
-  net\enet\enet_peer_throttle(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_peer_throttle(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -715,10 +715,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Configures throttle parameter for a peer.
 
-  **Call shape:**
+  **Call shape [`enet_peer_throttle_configure`](../../docs/core_catalog/bindings/net.lm2#L7002):**
 
   ```lm2
-  net\enet\enet_peer_throttle_configure(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -731,10 +731,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Sets the timeout parameters for a peer.
 
-  **Call shape:**
+  **Call shape [`enet_peer_timeout`](../../docs/core_catalog/bindings/net.lm2#L7011):**
 
   ```lm2
-  net\enet\enet_peer_timeout(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  net\enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -756,10 +756,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   Sends a packet to the server. If the packet size is too large (over 1k bytes) it will be split up and sent in smaller chunks.
 
-  **Call shape:**
+  **Call shape [`cn_client_send`](../../docs/core_catalog/bindings/net.lm2#L2953):**
 
   ```lm2
-  net\cute_net\cn_client_send(client := input_client; packet := input_packet; size := input_size; send_reliably := input_send_reliably)
+  net\cute_net\cn_client_send(input_client input_packet input_size input_send_reliably)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -772,10 +772,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   Sends a packet to the client. If the packet size is too large (over 1k bytes) it will be split up and sent in smaller chunks.
 
-  **Call shape:**
+  **Call shape [`cn_server_send`](../../docs/core_catalog/bindings/net.lm2#L3081):**
 
   ```lm2
-  net\cute_net\cn_server_send(server := input_server; packet := input_packet; size := input_size; client_index := input_client_index; send_reliably := input_send_reliably)
+  net\cute_net\cn_server_send(input_server input_packet input_size input_client_index input_send_reliably)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -790,10 +790,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   **Result:** a pointer to the packet, or NULL if there are no available incoming queued packets
 
-  **Call shape:**
+  **Call shape [`enet_peer_receive`](../../docs/core_catalog/bindings/net.lm2#L7124):**
 
   ```lm2
-  net\enet\enet_peer_receive(arg1 := input_arg1; channelID := input_channelID)
+  net\enet\enet_peer_receive(input_arg1 input_channelID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -809,10 +809,10 @@ Operations transfer the next chunk or report received data; interpret the result
   **Result:** 0 on success
   < 0 on failure
 
-  **Call shape:**
+  **Call shape [`enet_peer_send`](../../docs/core_catalog/bindings/net.lm2#L7027):**
 
   ```lm2
-  net\enet\enet_peer_send(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -836,10 +836,10 @@ Queues retain pending work and event servicing advances communication.
 
   You should call this one per game loop after calling `cn_client_connect`.
 
-  **Call shape:**
+  **Call shape [`cn_client_update`](../../docs/core_catalog/bindings/net.lm2#L2967):**
 
   ```lm2
-  net\cute_net\cn_client_update(client := input_client; dt := input_dt; current_time := input_current_time)
+  net\cute_net\cn_client_update(input_client input_dt input_current_time)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -852,10 +852,10 @@ Queues retain pending work and event servicing advances communication.
 
   Server events notify of when a client connects/disconnects, or has sent a payload packet. You must free the payload packets with `cn_server_free_packet` when done.
 
-  **Call shape:**
+  **Call shape [`cn_server_pop_event`](../../docs/core_catalog/bindings/net.lm2#L3192):**
 
   ```lm2
-  net\cute_net\cn_server_pop_event(server := input_server; event := input_event)
+  net\cute_net\cn_server_pop_event(input_server input_event)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -866,10 +866,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\cn_server_update`](../../docs/core_catalog/bindings/net.lm2#L3094)
 
-  **Call shape:**
+  **Call shape [`cn_server_update`](../../docs/core_catalog/bindings/net.lm2#L3094):**
 
   ```lm2
-  net\cute_net\cn_server_update(server := input_server; dt := input_dt; current_time := input_current_time)
+  net\cute_net\cn_server_update(input_server input_dt input_current_time)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,10 +886,10 @@ Queues retain pending work and event servicing advances communication.
   0 if no events are available
   < 0 on failure
 
-  **Call shape:**
+  **Call shape [`enet_host_check_events`](../../docs/core_catalog/bindings/net.lm2#L6893):**
 
   ```lm2
-  net\enet\enet_host_check_events(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_host_check_events(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -902,10 +902,10 @@ Queues retain pending work and event servicing advances communication.
 
   Sends any queued packets on the host specified to its designated peers.
 
-  **Call shape:**
+  **Call shape [`enet_host_flush`](../../docs/core_catalog/bindings/net.lm2#L7219):**
 
   ```lm2
-  net\enet\enet_host_flush(arg1 := input_arg1)
+  net\enet\enet_host_flush(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -922,10 +922,10 @@ Queues retain pending work and event servicing advances communication.
   0 if no event occurred
   < 0 on failure
 
-  **Call shape:**
+  **Call shape [`enet_host_service`](../../docs/core_catalog/bindings/net.lm2#L6910):**
 
   ```lm2
-  net\enet\enet_host_service(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -936,10 +936,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\enet_peer_dispatch_incoming_reliable_commands`](../../docs/core_catalog/bindings/net.lm2#L7092)
 
-  **Call shape:**
+  **Call shape [`enet_peer_dispatch_incoming_reliable_commands`](../../docs/core_catalog/bindings/net.lm2#L7092):**
 
   ```lm2
-  net\enet\enet_peer_dispatch_incoming_reliable_commands(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_peer_dispatch_incoming_reliable_commands(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -950,10 +950,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\enet_peer_dispatch_incoming_unreliable_commands`](../../docs/core_catalog/bindings/net.lm2#L7099)
 
-  **Call shape:**
+  **Call shape [`enet_peer_dispatch_incoming_unreliable_commands`](../../docs/core_catalog/bindings/net.lm2#L7099):**
 
   ```lm2
-  net\enet\enet_peer_dispatch_incoming_unreliable_commands(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_peer_dispatch_incoming_unreliable_commands(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -964,10 +964,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\enet_peer_queue_acknowledgement`](../../docs/core_catalog/bindings/net.lm2#L7041)
 
-  **Call shape:**
+  **Call shape [`enet_peer_queue_acknowledgement`](../../docs/core_catalog/bindings/net.lm2#L7041):**
 
   ```lm2
-  net\enet\enet_peer_queue_acknowledgement(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_peer_queue_acknowledgement(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -978,10 +978,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\enet_peer_queue_incoming_command`](../../docs/core_catalog/bindings/net.lm2#L7079)
 
-  **Call shape:**
+  **Call shape [`enet_peer_queue_incoming_command`](../../docs/core_catalog/bindings/net.lm2#L7079):**
 
   ```lm2
-  net\enet\enet_peer_queue_incoming_command(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  net\enet\enet_peer_queue_incoming_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -992,10 +992,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\enet_peer_queue_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L7059)
 
-  **Call shape:**
+  **Call shape [`enet_peer_queue_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L7059):**
 
   ```lm2
-  net\enet\enet_peer_queue_outgoing_command(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  net\enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

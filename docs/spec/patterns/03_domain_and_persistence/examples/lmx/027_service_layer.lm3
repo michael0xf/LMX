@@ -9,4 +9,4 @@ Checkout:
         repository\save(account := account)
     execute:
         throws: copy(@partial\throws)
-        db\atomic(body := partial(@body; (db; repository; accountId; amount)))
+        db\atomic(body := partial(@body, (db; repository; accountId; amount)))

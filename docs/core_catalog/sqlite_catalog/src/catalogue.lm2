@@ -26,7 +26,7 @@ SqlCatalogDrain:
                 throw: SqlCatalogFailure("invalid fact stream marker")
             if: count >= limit
                 throw: SqlCatalogFailure("fact budget exhausted; snapshot not published")
-            activeSql\append(session := activeSession; fact := next\value)
+            activeSql\append(session := activeSession, fact := next\value)
             count += 1
 
 SqlCatalogCapture:
@@ -54,18 +54,18 @@ SqlCatalogCapture:
         size_t: graphLimit maximumGraphBytes
         if: factLimit < 0
             throw: SqlCatalogFailure("negative fact budget")
-        @LmxCatalogueCursor: cursor activeFacts\openFacts(scope := scope; observation := selectedGraph)
+        @LmxCatalogueCursor: cursor activeFacts\openFacts(scope := scope, observation := selectedGraph)
         finally:
             activeFacts\closeFacts(cursor := cursor)
         @SqlCatalogBasis: basis activeFacts\basis(cursor := cursor)
         if: basis\root != selectedGraph || basis\graphComplete != 1 || basis\factsComplete != 1
             throw: SqlCatalogFailure("incomplete or different graph observation")
-        if: activeFacts\verify(cursor := cursor; basis := basis) != 1
+        if: activeFacts\verify(cursor := cursor, basis := basis) != 1
             throw: SqlCatalogFailure("graph observation is not stable")
         []char: graphLmx sys\toLmx(selectedGraph)
         if: length(graphLmx) > graphLimit
             throw: SqlCatalogFailure("graph byte budget exhausted; no truncation")
-        @BridgeData\Resource: session activeSql\open(file := selectedFile; table := selectedTable)
+        @BridgeData\Resource: session activeSql\open(file := selectedFile, table := selectedTable)
         finally:
             activeSql\close(session := session)
         int: committed 0
@@ -73,14 +73,14 @@ SqlCatalogCapture:
             if: committed = 0
                 activeSql\rollback(session := session)
         ---
-        activeSql\begin(session := session; snapshot := selectedSnapshot; basis := basis; graphLmx := graphLmx)
-        i64: count SqlCatalogDrain\drain(facts := activeFacts; sql := activeSql; cursor := cursor; session := session; maximumFacts := factLimit)
-        if: activeFacts\verify(cursor := cursor; basis := basis) != 1
+        activeSql\begin(session := session, snapshot := selectedSnapshot, basis := basis, graphLmx := graphLmx)
+        i64: count SqlCatalogDrain\drain(facts := activeFacts, sql := activeSql, cursor := cursor, session := session, maximumFacts := factLimit)
+        if: activeFacts\verify(cursor := cursor, basis := basis) != 1
             throw: SqlCatalogFailure("graph changed while cataloguing")
-        @: result (merge(@SqlCatalogReceipt; ()))
-        sys\resize(result\snapshot; length(selectedSnapshot))
+        @: result (merge(@SqlCatalogReceipt, ()))
+        sys\resize(result\snapshot, length(selectedSnapshot))
         result\snapshot := selectedSnapshot
-        sys\resize(result\table; length(selectedTable))
+        sys\resize(result\table, length(selectedTable))
         result\table := selectedTable
         result\facts := count
         result\graphBytes := length(graphLmx)
@@ -101,4 +101,4 @@ SqlCatalogFromText:
     capture:
         throws: copy(@SqlCatalogThrows)
         @: graph sys\fromLmx(source)
-        return: SqlCatalogCapture\capture(facts := facts; sql := sql; scope := graph; graph := graph; file := file; table := table; snapshot := snapshot; maximumFacts := maximumFacts; maximumGraphBytes := maximumGraphBytes)
+        return: SqlCatalogCapture\capture(facts := facts, sql := sql, scope := graph, graph := graph, file := file, table := table, snapshot := snapshot, maximumFacts := maximumFacts, maximumGraphBytes := maximumGraphBytes)

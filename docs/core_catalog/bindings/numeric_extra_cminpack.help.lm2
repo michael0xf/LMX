@@ -50,7 +50,7 @@ C99Help_numeric_extra_cminpack:
             c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b: x
             return: double
             run:
-                return: math\fit\enorm(n := n; x := x)
+                return: math\fit\enorm(n x)
     ---
     Tests:
         []char: file "numeric_extra_cminpack.help.lm2"
@@ -66,7 +66,7 @@ C99Help_numeric_extra_cminpack:
             check:
                 int: input00_00 n
                 c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b: input00_01 x
-                double: actual00 C99Help_numeric_extra_cminpack\Examples\usage\run(n := input00_00; x := input00_01)
+                double: actual00 C99Help_numeric_extra_cminpack\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (5.0)
                     return: 0
                 return: 1

@@ -4,19 +4,21 @@ Pinned source version: `v0.6.0`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_cc00007eea7cd145"></a>
 ## `md_html`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `const MD_CHAR *` | Parameter of the source C declaration. |
-| `input_size` | `MD_SIZE` | Parameter of the source C declaration. |
-| `process_output` | `void ( * ) ( const MD_CHAR * , MD_SIZE , void * )` | Parameter of the source C declaration. |
-| `userdata` | `void *` | Parameter of the source C declaration. |
-| `parser_flags` | `unsigned` | Parameter of the source C declaration. |
-| `renderer_flags` | `unsigned` | Parameter of the source C declaration. |
+| `input` | `c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c` | — |
+| `input_size` | `c.MD_SIZE` | — |
+| `process_output` | `c.lmx_documents_md4c_void_readonly_MD_CHAR_MD_SIZE_void_5b518aa4b7` | — |
+| `userdata` | `@` | — |
+| `parser_flags` | `unsigned` | — |
+| `renderer_flags` | `unsigned` | — |
 
 ```c
 int md_html ( const MD_CHAR * input , MD_SIZE input_size , void ( * process_output ) ( const MD_CHAR * , MD_SIZE , void * ) , void * userdata , unsigned parser_flags , unsigned renderer_flags )
@@ -60,10 +62,10 @@ if(ret != 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Markdown из stdin или указанного файла.
 
-**Call shape:**
+**Call shape [`md_html`](../document.lm2#L62318):**
 
 ```lm2
-document\markup\md4c\md_html(input := input_input; input_size := input_input_size; process_output := input_process_output; userdata := input_userdata; parser_flags := input_parser_flags; renderer_flags := input_renderer_flags)
+document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -76,12 +78,12 @@ Source: [md4c-html.h:43](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d612
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `const MD_CHAR *` | Parameter of the source C declaration. |
-| `size` | `MD_SIZE` | Parameter of the source C declaration. |
-| `parser` | `const MD_PARSER *` | Parameter of the source C declaration. |
-| `userdata` | `void *` | Parameter of the source C declaration. |
+| `text` | `c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c` | — |
+| `size` | `c.MD_SIZE` | — |
+| `parser` | `c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06` | — |
+| `userdata` | `@` | — |
 
 ```c
 int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , void * userdata )
@@ -99,10 +101,10 @@ returning non-zero, the return value of the callback is returned.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`md_parse`](../document.lm2#L62337):**
 
 ```lm2
-document\markup\md4c\md_parse(text := input_text; size := input_size; parser := input_parser; userdata := input_userdata)
+document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

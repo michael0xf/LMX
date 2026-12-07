@@ -20,7 +20,7 @@ Save:
     int: cents
     execute:
         throws: Conflict
-        if: db\compareAndSet(id; version; cents) != 1
+        if: db\compareAndSet(id version cents) != 1
             throw: Conflict()
 ```
 
@@ -68,7 +68,7 @@ db.compareAndSet(id,expected,cents) — один атомарный UPDATE с WH
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 114 | 9 |
+| LMX | 112 | 9 |
 | Python | 100 | 3 |
 | C# | 242 | 7 |
 

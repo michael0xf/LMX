@@ -4,16 +4,18 @@ Pinned source version: `0.1.7`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_8759baff11e227d5"></a>
 ## `bmp_analyse`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bmp` | `bmp_image *` | the BMP image to analyse. |
+| `bmp` | `@c.bmp_image` | the BMP image to analyse. |
 | `size` | `size_t` | The size of data in cdata. |
-| `data` | `uint8_t *` | The bitmap source data. |
+| `data` | `@c.uint8_t` | The bitmap source data. |
 
 ```c
 bmp_result bmp_analyse ( bmp_image * bmp , size_t size , uint8_t * data )
@@ -31,10 +33,10 @@ exported interface documented in libnsbmp.h
 
 **Result:** BMP_OK on success or error code on faliure.
 
-**Call shape:**
+**Call shape [`bmp_analyse`](../image.lm2#L59863):**
 
 ```lm2
-image\libnsbmp\bmp_analyse(bmp := input_bmp; size := input_size; data := input_data)
+image\libnsbmp\bmp_analyse(input_bmp input_size input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -47,10 +49,10 @@ Source: [libnsbmp.c:1238](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bmp` | `bmp_image *` | The Bitmap to initialise |
-| `callbacks` | `bmp_bitmap_callback_vt *` | The callbacks the library will call on operations. |
+| `bmp` | `@c.bmp_image` | The Bitmap to initialise |
+| `callbacks` | `@c.bmp_bitmap_callback_vt` | The callbacks the library will call on operations. |
 
 ```c
 bmp_result bmp_create ( bmp_image * bmp , bmp_bitmap_callback_vt * callbacks )
@@ -62,10 +64,10 @@ exported interface documented in libnsbmp.h
 
 **Result:** BMP_OK on success or appropriate error code.
 
-**Call shape:**
+**Call shape [`bmp_create`](../image.lm2#L59847):**
 
 ```lm2
-image\libnsbmp\bmp_create(bmp := input_bmp; callbacks := input_callbacks)
+image\libnsbmp\bmp_create(input_bmp input_callbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -78,9 +80,9 @@ Source: [libnsbmp.c:1213](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bmp` | `bmp_image *` | the BMP image to decode |
+| `bmp` | `@c.bmp_image` | the BMP image to decode |
 
 ```c
 bmp_result bmp_decode ( bmp_image * bmp )
@@ -96,10 +98,10 @@ exported interface documented in libnsbmp.h
 
 **Result:** BMP_OK on success
 
-**Call shape:**
+**Call shape [`bmp_decode`](../image.lm2#L59920):**
 
 ```lm2
-image\libnsbmp\bmp_decode(bmp := input_bmp)
+image\libnsbmp\bmp_decode(input_bmp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -112,10 +114,10 @@ Source: [libnsbmp.c:1275](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bmp` | `bmp_image *` | the BMP image to decode |
-| `transparent_colour` | `uint32_t` | Parameter of the source C declaration. |
+| `bmp` | `@c.bmp_image` | the BMP image to decode |
+| `transparent_colour` | `c.uint32_t` | — |
 
 ```c
 bmp_result bmp_decode_trans ( bmp_image * bmp , uint32_t transparent_colour )
@@ -136,10 +138,10 @@ exported interface documented in libnsbmp.h
 
 **Result:** BMP_OK on success
 
-**Call shape:**
+**Call shape [`bmp_decode_trans`](../image.lm2#L59833):**
 
 ```lm2
-image\libnsbmp\bmp_decode_trans(bmp := input_bmp; transparent_colour := input_transparent_colour)
+image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -152,9 +154,9 @@ Source: [libnsbmp.c:1342](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `bmp` | `bmp_image *` | the BMP image to finalise. |
+| `bmp` | `@c.bmp_image` | the BMP image to finalise. |
 
 ```c
 void bmp_finalise ( bmp_image * bmp )
@@ -166,10 +168,10 @@ exported interface documented in libnsbmp.h
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`bmp_finalise`](../image.lm2#L59929):**
 
 ```lm2
-image\libnsbmp\bmp_finalise(bmp := input_bmp)
+image\libnsbmp\bmp_finalise(input_bmp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -182,11 +184,11 @@ Source: [libnsbmp.c:1377](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ico` | `ico_collection *` | the ICO image to analyse |
+| `ico` | `@c.ico_collection` | the ICO image to analyse |
 | `size` | `size_t` | The size of data in cdata. |
-| `data` | `uint8_t *` | The bitmap source data. |
+| `data` | `@c.uint8_t` | The bitmap source data. |
 
 ```c
 bmp_result ico_analyse ( ico_collection * ico , size_t size , uint8_t * data )
@@ -203,10 +205,10 @@ exported interface documented in libnsbmp.h
 
 **Result:** BMP_OK on success
 
-**Call shape:**
+**Call shape [`ico_analyse`](../image.lm2#L59908):**
 
 ```lm2
-image\libnsbmp\ico_analyse(ico := input_ico; size := input_size; data := input_data)
+image\libnsbmp\ico_analyse(input_ico input_size input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -219,10 +221,10 @@ Source: [libnsbmp.c:1260](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ico` | `ico_collection *` | Parameter of the source C declaration. |
-| `callbacks` | `bmp_bitmap_callback_vt *` | The callbacks the library will call on operations. |
+| `ico` | `@c.ico_collection` | — |
+| `callbacks` | `@c.bmp_bitmap_callback_vt` | The callbacks the library will call on operations. |
 
 ```c
 bmp_result ico_collection_create ( ico_collection * ico , bmp_bitmap_callback_vt * callbacks )
@@ -234,10 +236,10 @@ exported interface documented in libnsbmp.h
 
 **Result:** BMP_OK on success or appropriate error code.
 
-**Call shape:**
+**Call shape [`ico_collection_create`](../image.lm2#L59892):**
 
 ```lm2
-image\libnsbmp\ico_collection_create(ico := input_ico; callbacks := input_callbacks)
+image\libnsbmp\ico_collection_create(input_ico input_callbacks)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,9 +252,9 @@ Source: [libnsbmp.c:1225](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ico` | `ico_collection *` | the ICO image to finalise, |
+| `ico` | `@c.ico_collection` | the ICO image to finalise, |
 
 ```c
 void ico_finalise ( ico_collection * ico )
@@ -264,10 +266,10 @@ exported interface documented in libnsbmp.h
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ico_finalise`](../image.lm2#L59939):**
 
 ```lm2
-image\libnsbmp\ico_finalise(ico := input_ico)
+image\libnsbmp\ico_finalise(input_ico)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -280,11 +282,11 @@ Source: [libnsbmp.c:1389](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ico` | `ico_collection *` | the ICO collection to examine |
-| `width` | `uint16_t` | the preferred width (0 to use ICO header width) |
-| `height` | `uint16_t` | the preferred height (0 to use ICO header height) |
+| `ico` | `@c.ico_collection` | the ICO collection to examine |
+| `width` | `c.uint16_t` | the preferred width (0 to use ICO header width) |
+| `height` | `c.uint16_t` | the preferred height (0 to use ICO header height) |
 
 ```c
 bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )
@@ -299,10 +301,10 @@ exported interface documented in libnsbmp.h
 
 **Native result:** `bmp_image *`.
 
-**Call shape:**
+**Call shape [`ico_find`](../image.lm2#L59878):**
 
 ```lm2
-image\libnsbmp\ico_find(ico := input_ico; width := input_width; height := input_height)
+image\libnsbmp\ico_find(input_ico input_width input_height)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -39,7 +39,7 @@ FxBind:
         throws: copy(@FxThrows\call)
         if: input\present = 0
             return: input
-        @: record FxApply\apply(next; FxOne\make(input\value))
+        @: record FxApply\apply(next, FxOne\make(input\value))
         @FxMaybe: result \record
         return: result
 ```

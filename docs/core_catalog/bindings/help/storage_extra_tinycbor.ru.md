@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_fd9b235559a8a400"></a>
 ## `cbor_encode_boolean`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `value` | `bool` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `c.bool` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_boolean ( CborEncoder * encoder , bool value )
@@ -20,10 +22,10 @@ CBOR_INLINE_API CborError cbor_encode_boolean ( CborEncoder * encoder , bool val
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_boolean`](../document.lm2#L15056):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_boolean(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,11 +40,11 @@ document\binary\tinycbor\cbor_encode_boolean(encoder := input_encoder; value := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `string` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `string` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `length` | `size_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_byte_string ( CborEncoder * encoder , const uint8_t * string , size_t length )
@@ -54,10 +56,10 @@ CBOR_API CborError cbor_encode_byte_string ( CborEncoder * encoder , const uint8
 
 са: cbor_encode_text_stringz, cbor_encode_text_string
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_byte_string`](../document.lm2#L15151):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_byte_string(encoder := input_encoder; string := input_string; length := input_length)
+document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -70,10 +72,10 @@ document\binary\tinycbor\cbor_encode_byte_string(encoder := input_encoder; strin
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `value` | `double` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `double` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_double ( CborEncoder * encoder , double value )
@@ -81,10 +83,10 @@ CBOR_INLINE_API CborError cbor_encode_double ( CborEncoder * encoder , double va
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_double`](../document.lm2#L15214):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_double(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_double(input_encoder input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -99,10 +101,10 @@ document\binary\tinycbor\cbor_encode_double(encoder := input_encoder; value := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `value` | `float` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `float` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_float ( CborEncoder * encoder , float value )
@@ -110,10 +112,10 @@ CBOR_INLINE_API CborError cbor_encode_float ( CborEncoder * encoder , float valu
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_float`](../document.lm2#L15226):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_float(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_float(input_encoder input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,10 +130,10 @@ document\binary\tinycbor\cbor_encode_float(encoder := input_encoder; value := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `value` | `float` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `float` | — |
 
 ```c
 CBOR_API CborError cbor_encode_float_as_half_float ( CborEncoder * encoder , float value )
@@ -139,10 +141,10 @@ CBOR_API CborError cbor_encode_float_as_half_float ( CborEncoder * encoder , flo
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_float_as_half_float`](../document.lm2#L15232):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_float_as_half_float(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,11 +159,11 @@ document\binary\tinycbor\cbor_encode_float_as_half_float(encoder := input_encode
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `fpType` | `CborType` | Параметр исходного C-объявления. |
-| `value` | `const void *` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `fpType` | `c.CborType` | — |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_void_e131ab3011` | — |
 
 ```c
 CBOR_API CborError cbor_encode_floating_point ( CborEncoder * encoder , CborType fpType , const void * value )
@@ -175,10 +177,10 @@ CBOR_API CborError cbor_encode_floating_point ( CborEncoder * encoder , CborType
 
 са: cbor_encode_half_float, cbor_encode_float_as_half_float, cbor_encode_float, cbor_encode_double
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_floating_point`](../document.lm2#L15044):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_floating_point(encoder := input_encoder; fpType := input_fpType; value := input_value)
+document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -191,10 +193,10 @@ document\binary\tinycbor\cbor_encode_floating_point(encoder := input_encoder; fp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `value` | `const void *` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_void_e131ab3011` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_half_float ( CborEncoder * encoder , const void * value )
@@ -202,10 +204,10 @@ CBOR_INLINE_API CborError cbor_encode_half_float ( CborEncoder * encoder , const
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_half_float`](../document.lm2#L15163):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_half_float(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -220,10 +222,10 @@ document\binary\tinycbor\cbor_encode_half_float(encoder := input_encoder; value 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `value` | `int64_t` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `c.int64_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_int ( CborEncoder * encoder , int64_t value )
@@ -235,10 +237,10 @@ CBOR_API CborError cbor_encode_int ( CborEncoder * encoder , int64_t value )
 
 са: cbor_encode_negative_int, cbor_encode_uint
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_int`](../document.lm2#L15069):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_int(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -251,10 +253,10 @@ document\binary\tinycbor\cbor_encode_int(encoder := input_encoder; value := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `absolute_value` | `uint64_t` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `absolute_value` | `c.uint64_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_negative_int ( CborEncoder * encoder , uint64_t absolute_value )
@@ -268,10 +270,10 @@ CBOR_API CborError cbor_encode_negative_int ( CborEncoder * encoder , uint64_t a
 
 са: cbor_encode_uint, cbor_encode_int
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_negative_int`](../document.lm2#L15177):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_negative_int(encoder := input_encoder; absolute_value := input_absolute_value)
+document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -284,9 +286,9 @@ document\binary\tinycbor\cbor_encode_negative_int(encoder := input_encoder; abso
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_null ( CborEncoder * encoder )
@@ -294,10 +296,10 @@ CBOR_INLINE_API CborError cbor_encode_null ( CborEncoder * encoder )
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_null`](../document.lm2#L15351):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_null(encoder := input_encoder)
+document\binary\tinycbor\cbor_encode_null(input_encoder)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -312,11 +314,11 @@ document\binary\tinycbor\cbor_encode_null(encoder := input_encoder)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `raw` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `raw` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `length` | `size_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_raw ( CborEncoder * encoder , const uint8_t * raw , size_t length )
@@ -328,10 +330,10 @@ CBOR_API CborError cbor_encode_raw ( CborEncoder * encoder , const uint8_t * raw
 
 sa: CborError cbor_encode_byte_string
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_raw`](../document.lm2#L15136):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_raw(encoder := input_encoder; raw := input_raw; length := input_length)
+document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -344,10 +346,10 @@ document\binary\tinycbor\cbor_encode_raw(encoder := input_encoder; raw := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `value` | `uint8_t` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `c.uint8_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t value )
@@ -359,10 +361,10 @@ CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t va
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_simple_value`](../document.lm2#L15202):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_simple_value(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -375,10 +377,10 @@ document\binary\tinycbor\cbor_encode_simple_value(encoder := input_encoder; valu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `tag` | `CborTag` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `tag` | `c.CborTag` | — |
 
 ```c
 CBOR_API CborError cbor_encode_tag ( CborEncoder * encoder , CborTag tag )
@@ -390,10 +392,10 @@ CBOR_API CborError cbor_encode_tag ( CborEncoder * encoder , CborTag tag )
 
 sa: CborTag
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_tag`](../document.lm2#L15027):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_tag(encoder := input_encoder; tag := input_tag)
+document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -406,11 +408,11 @@ document\binary\tinycbor\cbor_encode_tag(encoder := input_encoder; tag := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
+| `length` | `size_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_text_string ( CborEncoder * encoder , const char * string , size_t length )
@@ -422,10 +424,10 @@ CBOR_API CborError cbor_encode_text_string ( CborEncoder * encoder , const char 
 
 sa: CborError cbor_encode_text_stringz, cbor_encode_byte_string
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_text_string`](../document.lm2#L15118):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_text_string(encoder := input_encoder; string := input_string; length := input_length)
+document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -438,10 +440,10 @@ document\binary\tinycbor\cbor_encode_text_string(encoder := input_encoder; strin
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_text_stringz ( CborEncoder * encoder , const char * string )
@@ -449,10 +451,10 @@ CBOR_INLINE_API CborError cbor_encode_text_stringz ( CborEncoder * encoder , con
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_text_stringz`](../document.lm2#L15102):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_text_stringz(encoder := input_encoder; string := input_string)
+document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -467,10 +469,10 @@ document\binary\tinycbor\cbor_encode_text_stringz(encoder := input_encoder; stri
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `value` | `uint64_t` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `value` | `c.uint64_t` | — |
 
 ```c
 CBOR_API CborError cbor_encode_uint ( CborEncoder * encoder , uint64_t value )
@@ -482,10 +484,10 @@ CBOR_API CborError cbor_encode_uint ( CborEncoder * encoder , uint64_t value )
 
 са: cbor_encode_negative_int, cbor_encode_int
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_uint`](../document.lm2#L15189):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_uint(encoder := input_encoder; value := input_value)
+document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -498,9 +500,9 @@ document\binary\tinycbor\cbor_encode_uint(encoder := input_encoder; value := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_undefined ( CborEncoder * encoder )
@@ -508,10 +510,10 @@ CBOR_INLINE_API CborError cbor_encode_undefined ( CborEncoder * encoder )
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_encode_undefined`](../document.lm2#L15356):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_undefined(encoder := input_encoder)
+document\binary\tinycbor\cbor_encode_undefined(input_encoder)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -526,10 +528,10 @@ document\binary\tinycbor\cbor_encode_undefined(encoder := input_encoder)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parentEncoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `containerEncoder` | `const CborEncoder *` | Параметр исходного C-объявления. |
+| `parentEncoder` | `@c.CborEncoder` | — |
+| `containerEncoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
 
 ```c
 CBOR_API CborError cbor_encoder_close_container ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )
@@ -543,10 +545,10 @@ CBOR_API CborError cbor_encoder_close_container ( CborEncoder * parentEncoder , 
 
 са: cbor_encoder_create_array(), cbor_encoder_create_map()
 
-**Форма вызова:**
+**Форма вызова [`cbor_encoder_close_container`](../document.lm2#L15084):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_close_container(parentEncoder := input_parentEncoder; containerEncoder := input_containerEncoder)
+document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -559,10 +561,10 @@ document\binary\tinycbor\cbor_encoder_close_container(parentEncoder := input_par
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parentEncoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `containerEncoder` | `const CborEncoder *` | Параметр исходного C-объявления. |
+| `parentEncoder` | `@c.CborEncoder` | — |
+| `containerEncoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
 
 ```c
 CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )
@@ -578,10 +580,10 @@ CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEn
 
 са: cbor_encoder_create_array(), cbor_encoder_create_map()
 
-**Форма вызова:**
+**Форма вызова [`cbor_encoder_close_container_checked`](../document.lm2#L15090):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_close_container_checked(parentEncoder := input_parentEncoder; containerEncoder := input_containerEncoder)
+document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -594,11 +596,11 @@ document\binary\tinycbor\cbor_encoder_close_container_checked(parentEncoder := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parentEncoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `arrayEncoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `parentEncoder` | `@c.CborEncoder` | — |
+| `arrayEncoder` | `@c.CborEncoder` | — |
+| `length` | `size_t` | — |
 
 ```c
 CBOR_API CborError cbor_encoder_create_array ( CborEncoder * parentEncoder , CborEncoder * arrayEncoder , size_t length )
@@ -612,10 +614,10 @@ CBOR_API CborError cbor_encoder_create_array ( CborEncoder * parentEncoder , Cbo
 
 са: cbor_encoder_create_map
 
-**Форма вызова:**
+**Форма вызова [`cbor_encoder_create_array`](../document.lm2#L15250):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_create_array(parentEncoder := input_parentEncoder; arrayEncoder := input_arrayEncoder; length := input_length)
+document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -628,11 +630,11 @@ document\binary\tinycbor\cbor_encoder_create_array(parentEncoder := input_parent
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parentEncoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `mapEncoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `parentEncoder` | `@c.CborEncoder` | — |
+| `mapEncoder` | `@c.CborEncoder` | — |
+| `length` | `size_t` | — |
 
 ```c
 CBOR_API CborError cbor_encoder_create_map ( CborEncoder * parentEncoder , CborEncoder * mapEncoder , size_t length )
@@ -649,10 +651,10 @@ CBOR_API CborError cbor_encoder_create_map ( CborEncoder * parentEncoder , CborE
 
 са: cbor_encoder_create_array
 
-**Форма вызова:**
+**Форма вызова [`cbor_encoder_create_map`](../document.lm2#L15267):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_create_map(parentEncoder := input_parentEncoder; mapEncoder := input_mapEncoder; length := input_length)
+document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -665,10 +667,10 @@ document\binary\tinycbor\cbor_encoder_create_map(parentEncoder := input_parentEn
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `const CborEncoder *` | Параметр исходного C-объявления. |
-| `buffer` | `const uint8_t *` | Параметр исходного C-объявления. |
+| `encoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
+| `buffer` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
 
 ```c
 CBOR_INLINE_API size_t cbor_encoder_get_buffer_size ( const CborEncoder * encoder , const uint8_t * buffer )
@@ -676,10 +678,10 @@ CBOR_INLINE_API size_t cbor_encoder_get_buffer_size ( const CborEncoder * encode
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_encoder_get_buffer_size`](../document.lm2#L14620):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_get_buffer_size(encoder := input_encoder; buffer := input_buffer)
+document\binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -694,9 +696,9 @@ document\binary\tinycbor\cbor_encoder_get_buffer_size(encoder := input_encoder; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `const CborEncoder *` | Параметр исходного C-объявления. |
+| `encoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
 
 ```c
 CBOR_INLINE_API size_t cbor_encoder_get_extra_bytes_needed ( const CborEncoder * encoder )
@@ -704,10 +706,10 @@ CBOR_INLINE_API size_t cbor_encoder_get_extra_bytes_needed ( const CborEncoder *
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_encoder_get_extra_bytes_needed`](../document.lm2#L14443):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder := input_encoder)
+document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -722,12 +724,12 @@ document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder := input_en
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `buffer` | `uint8_t *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `buffer` | `@c.uint8_t` | — |
+| `size` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 CBOR_API void cbor_encoder_init ( CborEncoder * encoder , uint8_t * buffer , size_t size , int flags )
@@ -737,10 +739,10 @@ CBOR_API void cbor_encoder_init ( CborEncoder * encoder , uint8_t * buffer , siz
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_encoder_init`](../document.lm2#L15284):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_init(encoder := input_encoder; buffer := input_buffer; size := input_size; flags := input_flags)
+document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -753,11 +755,11 @@ document\binary\tinycbor\cbor_encoder_init(encoder := input_encoder; buffer := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoder` | `CborEncoder *` | Параметр исходного C-объявления. |
-| `writer` | `CborEncoderWriteFunction` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
+| `encoder` | `@c.CborEncoder` | — |
+| `writer` | `c.CborEncoderWriteFunction` | — |
+| `arg3` | `@` | — |
 
 ```c
 CBOR_API void cbor_encoder_init_writer ( CborEncoder * encoder , CborEncoderWriteFunction writer , void * )
@@ -765,10 +767,10 @@ CBOR_API void cbor_encoder_init_writer ( CborEncoder * encoder , CborEncoderWrit
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_encoder_init_writer`](../document.lm2#L15014):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_init_writer(encoder := input_encoder; writer := input_writer; arg3 := input_arg3)
+document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -783,9 +785,9 @@ document\binary\tinycbor\cbor_encoder_init_writer(encoder := input_encoder; writ
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `CborError` | Параметр исходного C-объявления. |
+| `error` | `c.CborError` | — |
 
 ```c
 CBOR_API const char * cbor_error_string ( CborError error )
@@ -793,10 +795,10 @@ CBOR_API const char * cbor_error_string ( CborError error )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_error_string`](../document.lm2#L14433):**
 
 ```lm2
-document\binary\tinycbor\cbor_error_string(error := input_error)
+document\binary\tinycbor\cbor_error_string(input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -811,13 +813,13 @@ document\binary\tinycbor\cbor_error_string(error := input_error)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `flags` | `uint32_t` | Параметр исходного C-объявления. |
-| `parser` | `CborParser *` | Параметр исходного C-объявления. |
-| `it` | `CborValue *` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `size` | `size_t` | — |
+| `flags` | `c.uint32_t` | — |
+| `parser` | `@c.CborParser` | — |
+| `it` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_parser_init ( const uint8_t * buffer , size_t size , uint32_t flags , CborParser * parser , CborValue * it )
@@ -829,10 +831,10 @@ structure `parser` должна оставаться допустимой на �
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_parser_init`](../document.lm2#L15001):**
 
 ```lm2
-document\binary\tinycbor\cbor_parser_init(buffer := input_buffer; size := input_size; flags := input_flags; parser := input_parser; it := input_it)
+document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -845,12 +847,12 @@ document\binary\tinycbor\cbor_parser_init(buffer := input_buffer; size := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ops` | `const struct CborParserOperations *` | Параметр исходного C-объявления. |
-| `parser` | `CborParser *` | Параметр исходного C-объявления. |
-| `it` | `CborValue *` | Параметр исходного C-объявления. |
-| `token` | `void *` | Параметр исходного C-объявления. |
+| `ops` | `c.lmx_storage_extra_tinycbor_readonly_struct_CborParserOperations_3cd04457c2` | — |
+| `parser` | `@c.CborParser` | — |
+| `it` | `@c.CborValue` | — |
+| `token` | `@` | — |
 
 ```c
 CBOR_API CborError cbor_parser_init_reader ( const struct CborParserOperations * ops , CborParser * parser , CborValue * it , void * token )
@@ -858,10 +860,10 @@ CBOR_API CborError cbor_parser_init_reader ( const struct CborParserOperations *
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_parser_init_reader`](../document.lm2#L14981):**
 
 ```lm2
-document\binary\tinycbor\cbor_parser_init_reader(ops := input_ops; parser := input_parser; it := input_it; token := input_token)
+document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it input_token)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -876,9 +878,9 @@ document\binary\tinycbor\cbor_parser_init_reader(ops := input_ops; parser := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `CborValue *` | Параметр исходного C-объявления. |
+| `it` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_advance ( CborValue * it )
@@ -892,10 +894,10 @@ CBOR_API CborError cbor_value_advance ( CborValue * it )
 
 са: cbor_value_at_end(), cbor_value_advance_fixed(), cbor_value_enter_container(), cbor_value_leave_container()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_advance`](../document.lm2#L15370):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_advance(it := input_it)
+document\binary\tinycbor\cbor_value_advance(input_it)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -908,9 +910,9 @@ document\binary\tinycbor\cbor_value_advance(it := input_it)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `CborValue *` | Параметр исходного C-объявления. |
+| `it` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_advance_fixed ( CborValue * it )
@@ -926,10 +928,10 @@ CBOR_API CborError cbor_value_advance_fixed ( CborValue * it )
 
 са: cbor_value_at_end(), cbor_value_advance(), cbor_value_enter_container(), cbor_value_leave_container()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_advance_fixed`](../document.lm2#L15377):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_advance_fixed(it := input_it)
+document\binary\tinycbor\cbor_value_advance_fixed(input_it)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -942,9 +944,9 @@ document\binary\tinycbor\cbor_value_advance_fixed(it := input_it)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `const CborValue *` | Параметр исходного C-объявления. |
+| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_at_end ( const CborValue * it )
@@ -952,10 +954,10 @@ CBOR_INLINE_API bool cbor_value_at_end ( const CborValue * it )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_at_end`](../document.lm2#L14465):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_at_end(it := input_it)
+document\binary\tinycbor\cbor_value_at_end(input_it)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -970,9 +972,9 @@ document\binary\tinycbor\cbor_value_at_end(it := input_it)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `CborValue *` | Параметр исходного C-объявления. |
+| `value` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_begin_string_iteration ( CborValue * value )
@@ -980,10 +982,10 @@ CBOR_INLINE_API CborError cbor_value_begin_string_iteration ( CborValue * value 
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_begin_string_iteration`](../document.lm2#L15399):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_begin_string_iteration(value := input_value)
+document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -998,10 +1000,10 @@ document\binary\tinycbor\cbor_value_begin_string_iteration(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `length` | `size_t *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `length` | `@size_t` | — |
 
 ```c
 CBOR_API CborError cbor_value_calculate_string_length ( const CborValue * value , size_t * length )
@@ -1017,10 +1019,10 @@ CBOR_API CborError cbor_value_calculate_string_length ( const CborValue * value 
 
 са: cbor_value_get_string_length(), cbor_value_copy_text_string(), cbor_value_copy_byte_string(), cbor_value_is_length_known()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_calculate_string_length`](../document.lm2#L14947):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_calculate_string_length(value := input_value; length := input_length)
+document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1033,12 +1035,12 @@ document\binary\tinycbor\cbor_value_calculate_string_length(value := input_value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `buffer` | `uint8_t *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t *` | Параметр исходного C-объявления. |
-| `next` | `CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `buffer` | `@c.uint8_t` | — |
+| `buflen` | `@size_t` | — |
+| `next` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_copy_byte_string ( const CborValue * value , uint8_t * buffer , size_t * buflen , CborValue * next )
@@ -1046,10 +1048,10 @@ CBOR_INLINE_API CborError cbor_value_copy_byte_string ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_copy_byte_string`](../document.lm2#L14878):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_copy_byte_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1064,12 +1066,12 @@ document\binary\tinycbor\cbor_value_copy_byte_string(value := input_value; buffe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t *` | Параметр исходного C-объявления. |
-| `next` | `CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `buffer` | `@char` | — |
+| `buflen` | `@size_t` | — |
+| `next` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_copy_text_string ( const CborValue * value , char * buffer , size_t * buflen , CborValue * next )
@@ -1077,10 +1079,10 @@ CBOR_INLINE_API CborError cbor_value_copy_text_string ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_copy_text_string`](../document.lm2#L14744):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_copy_text_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1095,12 +1097,12 @@ document\binary\tinycbor\cbor_value_copy_text_string(value := input_value; buffe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `buffer` | `uint8_t * *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t *` | Параметр исходного C-объявления. |
-| `next` | `CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `buffer` | `@@c.uint8_t` | — |
+| `buflen` | `@size_t` | — |
+| `next` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_dup_byte_string ( const CborValue * value , uint8_t * * buffer , size_t * buflen , CborValue * next )
@@ -1108,10 +1110,10 @@ CBOR_INLINE_API CborError cbor_value_dup_byte_string ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_dup_byte_string`](../document.lm2#L14728):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_dup_byte_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1126,12 +1128,12 @@ document\binary\tinycbor\cbor_value_dup_byte_string(value := input_value; buffer
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `buffer` | `char * *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t *` | Параметр исходного C-объявления. |
-| `next` | `CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `buffer` | `@@char` | — |
+| `buflen` | `@size_t` | — |
+| `next` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_dup_text_string ( const CborValue * value , char * * buffer , size_t * buflen , CborValue * next )
@@ -1139,10 +1141,10 @@ CBOR_INLINE_API CborError cbor_value_dup_text_string ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_dup_text_string`](../document.lm2#L14760):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_dup_text_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1157,10 +1159,10 @@ document\binary\tinycbor\cbor_value_dup_text_string(value := input_value; buffer
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `const CborValue *` | Параметр исходного C-объявления. |
-| `recursed` | `CborValue *` | Параметр исходного C-объявления. |
+| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `recursed` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_enter_container ( const CborValue * it , CborValue * recursed )
@@ -1174,10 +1176,10 @@ iterator `it` CborValue должен указывать на контейнер.
 
 са: cbor_value_is_container(), cbor_value_leave_container(), cbor_value_advance()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_enter_container`](../document.lm2#L14787):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_enter_container(it := input_it; recursed := input_recursed)
+document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1190,9 +1192,9 @@ document\binary\tinycbor\cbor_value_enter_container(it := input_it; recursed := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `CborValue *` | Параметр исходного C-объявления. |
+| `value` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_finish_string_iteration ( CborValue * value )
@@ -1200,10 +1202,10 @@ CBOR_INLINE_API CborError cbor_value_finish_string_iteration ( CborValue * value
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_finish_string_iteration`](../document.lm2#L15404):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_finish_string_iteration(value := input_value)
+document\binary\tinycbor\cbor_value_finish_string_iteration(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1218,10 +1220,10 @@ document\binary\tinycbor\cbor_value_finish_string_iteration(value := input_value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `length` | `size_t *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `length` | `@size_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_array_length ( const CborValue * value , size_t * length )
@@ -1229,10 +1231,10 @@ CBOR_INLINE_API CborError cbor_value_get_array_length ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_array_length`](../document.lm2#L14953):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_array_length(value := input_value; length := input_length)
+document\binary\tinycbor\cbor_value_get_array_length(input_value input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1247,10 +1249,10 @@ document\binary\tinycbor\cbor_value_get_array_length(value := input_value; lengt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `result` | `bool *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_boolean ( const CborValue * value , bool * result )
@@ -1258,10 +1260,10 @@ CBOR_INLINE_API CborError cbor_value_get_boolean ( const CborValue * value , boo
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_boolean`](../document.lm2#L14799):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_boolean(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_boolean(input_value input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1276,12 +1278,12 @@ document\binary\tinycbor\cbor_value_get_boolean(value := input_value; result := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `bufferptr` | `const uint8_t * *` | Параметр исходного C-объявления. |
-| `len` | `size_t *` | Параметр исходного C-объявления. |
-| `next` | `CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `bufferptr` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_f768f5b5a3` | — |
+| `len` | `@size_t` | — |
+| `next` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_byte_string_chunk ( const CborValue * value , const uint8_t * * bufferptr , size_t * len , CborValue * next )
@@ -1289,10 +1291,10 @@ CBOR_INLINE_API CborError cbor_value_get_byte_string_chunk ( const CborValue * v
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_byte_string_chunk`](../document.lm2#L14636):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_byte_string_chunk(value := input_value; bufferptr := input_bufferptr; len := input_len; next := input_next)
+document\binary\tinycbor\cbor_value_get_byte_string_chunk(input_value input_bufferptr input_len input_next)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1307,10 +1309,10 @@ document\binary\tinycbor\cbor_value_get_byte_string_chunk(value := input_value; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `result` | `double *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@double` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_double ( const CborValue * value , double * result )
@@ -1318,10 +1320,10 @@ CBOR_INLINE_API CborError cbor_value_get_double ( const CborValue * value , doub
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_double`](../document.lm2#L14862):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_double(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_double(input_value input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1336,10 +1338,10 @@ document\binary\tinycbor\cbor_value_get_double(value := input_value; result := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `result` | `float *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@float` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_float ( const CborValue * value , float * result )
@@ -1347,10 +1349,10 @@ CBOR_INLINE_API CborError cbor_value_get_float ( const CborValue * value , float
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_float`](../document.lm2#L14890):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_float(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_float(input_value input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1365,10 +1367,10 @@ document\binary\tinycbor\cbor_value_get_float(value := input_value; result := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `result` | `void *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_half_float ( const CborValue * value , void * result )
@@ -1376,10 +1378,10 @@ CBOR_INLINE_API CborError cbor_value_get_half_float ( const CborValue * value , 
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_half_float`](../document.lm2#L14712):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_half_float(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_half_float(input_value input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1394,10 +1396,10 @@ document\binary\tinycbor\cbor_value_get_half_float(value := input_value; result 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `result` | `float *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@float` | — |
 
 ```c
 CBOR_API CborError cbor_value_get_half_float_as_float ( const CborValue * value , float * result )
@@ -1409,10 +1411,10 @@ CBOR_API CborError cbor_value_get_half_float_as_float ( const CborValue * value 
 
 са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_half_float(), cbor_value_get_half_float(), cbor_value_get_float()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_half_float_as_float`](../document.lm2#L14900):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_half_float_as_float(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1425,10 +1427,10 @@ document\binary\tinycbor\cbor_value_get_half_float_as_float(value := input_value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `result` | `int *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@int` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_int ( const CborValue * value , int * result )
@@ -1436,10 +1438,10 @@ CBOR_INLINE_API CborError cbor_value_get_int ( const CborValue * value , int * r
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_int`](../document.lm2#L14912):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_int(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_int(input_value input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1454,10 +1456,10 @@ document\binary\tinycbor\cbor_value_get_int(value := input_value; result := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `result` | `int64_t *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.int64_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_int64 ( const CborValue * value , int64_t * result )
@@ -1465,10 +1467,10 @@ CBOR_INLINE_API CborError cbor_value_get_int64 ( const CborValue * value , int64
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_int64`](../document.lm2#L14811):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_int64(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_int64(input_value input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1483,10 +1485,10 @@ document\binary\tinycbor\cbor_value_get_int64(value := input_value; result := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `result` | `int64_t *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.int64_t` | — |
 
 ```c
 CBOR_API CborError cbor_value_get_int64_checked ( const CborValue * value , int64_t * result )
@@ -1500,10 +1502,10 @@ CBOR_API CborError cbor_value_get_int64_checked ( const CborValue * value , int6
 
 са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_int64_checked`](../document.lm2#L14820):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_int64_checked(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1516,10 +1518,10 @@ document\binary\tinycbor\cbor_value_get_int64_checked(value := input_value; resu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `result` | `int *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@int` | — |
 
 ```c
 CBOR_API CborError cbor_value_get_int_checked ( const CborValue * value , int * result )
@@ -1534,10 +1536,10 @@ CBOR_API CborError cbor_value_get_int_checked ( const CborValue * value , int * 
 са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64(),
 cbor_value_get_uint64(), cbor_value_get_int64_checked(), cbor_value_get_raw_integer()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_int_checked`](../document.lm2#L14921):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_int_checked(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1550,10 +1552,10 @@ document\binary\tinycbor\cbor_value_get_int_checked(value := input_value; result
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `length` | `size_t *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `length` | `@size_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_map_length ( const CborValue * value , size_t * length )
@@ -1561,10 +1563,10 @@ CBOR_INLINE_API CborError cbor_value_get_map_length ( const CborValue * value , 
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_map_length`](../document.lm2#L14959):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_map_length(value := input_value; length := input_length)
+document\binary\tinycbor\cbor_value_get_map_length(input_value input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1579,9 +1581,9 @@ document\binary\tinycbor\cbor_value_get_map_length(value := input_value; length 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `const CborValue *` | Параметр исходного C-объявления. |
+| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API const uint8_t * cbor_value_get_next_byte ( const CborValue * it )
@@ -1589,10 +1591,10 @@ CBOR_INLINE_API const uint8_t * cbor_value_get_next_byte ( const CborValue * it 
 
 **Native result:** `const uint8_t *`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_next_byte`](../document.lm2#L14479):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_next_byte(it := input_it)
+document\binary\tinycbor\cbor_value_get_next_byte(input_it)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1607,10 +1609,10 @@ document\binary\tinycbor\cbor_value_get_next_byte(it := input_it)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `result` | `uint64_t *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.uint64_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_raw_integer ( const CborValue * value , uint64_t * result )
@@ -1618,10 +1620,10 @@ CBOR_INLINE_API CborError cbor_value_get_raw_integer ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_raw_integer`](../document.lm2#L14832):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_raw_integer(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_raw_integer(input_value input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1636,10 +1638,10 @@ document\binary\tinycbor\cbor_value_get_raw_integer(value := input_value; result
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `result` | `uint8_t *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.uint8_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_simple_type ( const CborValue * value , uint8_t * result )
@@ -1647,10 +1649,10 @@ CBOR_INLINE_API CborError cbor_value_get_simple_type ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_simple_type`](../document.lm2#L14850):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_simple_type(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1665,10 +1667,10 @@ document\binary\tinycbor\cbor_value_get_simple_type(value := input_value; result
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `len` | `size_t *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `len` | `@size_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_string_chunk_size ( const CborValue * value , size_t * len )
@@ -1676,10 +1678,10 @@ CBOR_INLINE_API CborError cbor_value_get_string_chunk_size ( const CborValue * v
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_string_chunk_size`](../document.lm2#L14933):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_string_chunk_size(value := input_value; len := input_len)
+document\binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1694,10 +1696,10 @@ document\binary\tinycbor\cbor_value_get_string_chunk_size(value := input_value; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `length` | `size_t *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `length` | `@size_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_string_length ( const CborValue * value , size_t * length )
@@ -1705,10 +1707,10 @@ CBOR_INLINE_API CborError cbor_value_get_string_length ( const CborValue * value
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_string_length`](../document.lm2#L14965):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_string_length(value := input_value; length := input_length)
+document\binary\tinycbor\cbor_value_get_string_length(input_value input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1723,10 +1725,10 @@ document\binary\tinycbor\cbor_value_get_string_length(value := input_value; leng
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `result` | `CborTag *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.CborTag` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_tag ( const CborValue * value , CborTag * result )
@@ -1734,10 +1736,10 @@ CBOR_INLINE_API CborError cbor_value_get_tag ( const CborValue * value , CborTag
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_tag`](../document.lm2#L14772):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_tag(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_tag(input_value input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1752,12 +1754,12 @@ document\binary\tinycbor\cbor_value_get_tag(value := input_value; result := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `bufferptr` | `const char * *` | Параметр исходного C-объявления. |
-| `len` | `size_t *` | Параметр исходного C-объявления. |
-| `next` | `CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `bufferptr` | `c.lmx_storage_extra_tinycbor_readonly_char_ec0cf6ca03` | — |
+| `len` | `@size_t` | — |
+| `next` | `@c.CborValue` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_text_string_chunk ( const CborValue * value , const char * * bufferptr , size_t * len , CborValue * next )
@@ -1765,10 +1767,10 @@ CBOR_INLINE_API CborError cbor_value_get_text_string_chunk ( const CborValue * v
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_text_string_chunk`](../document.lm2#L14685):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_text_string_chunk(value := input_value; bufferptr := input_bufferptr; len := input_len; next := input_next)
+document\binary\tinycbor\cbor_value_get_text_string_chunk(input_value input_bufferptr input_len input_next)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1783,9 +1785,9 @@ document\binary\tinycbor\cbor_value_get_text_string_chunk(value := input_value; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API CborType cbor_value_get_type ( const CborValue * value )
@@ -1793,10 +1795,10 @@ CBOR_INLINE_API CborType cbor_value_get_type ( const CborValue * value )
 
 **Native result:** `CborType`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_type`](../document.lm2#L14488):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_type(value := input_value)
+document\binary\tinycbor\cbor_value_get_type(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1811,10 +1813,10 @@ document\binary\tinycbor\cbor_value_get_type(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `result` | `uint64_t *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `result` | `@c.uint64_t` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_uint64 ( const CborValue * value , uint64_t * result )
@@ -1822,10 +1824,10 @@ CBOR_INLINE_API CborError cbor_value_get_uint64 ( const CborValue * value , uint
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_get_uint64`](../document.lm2#L14838):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_uint64(value := input_value; result := input_result)
+document\binary\tinycbor\cbor_value_get_uint64(input_value input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1840,9 +1842,9 @@ document\binary\tinycbor\cbor_value_get_uint64(value := input_value; result := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_array ( const CborValue * value )
@@ -1852,10 +1854,10 @@ CBOR_INLINE_API bool cbor_value_is_array ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_array`](../document.lm2#L14498):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_array(value := input_value)
+document\binary\tinycbor\cbor_value_is_array(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1868,9 +1870,9 @@ document\binary\tinycbor\cbor_value_is_array(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_boolean ( const CborValue * value )
@@ -1880,10 +1882,10 @@ CBOR_INLINE_API bool cbor_value_is_boolean ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_boolean`](../document.lm2#L14504):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_boolean(value := input_value)
+document\binary\tinycbor\cbor_value_is_boolean(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1896,9 +1898,9 @@ document\binary\tinycbor\cbor_value_is_boolean(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_byte_string ( const CborValue * value )
@@ -1908,10 +1910,10 @@ CBOR_INLINE_API bool cbor_value_is_byte_string ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_byte_string`](../document.lm2#L14510):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_byte_string(value := input_value)
+document\binary\tinycbor\cbor_value_is_byte_string(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1924,9 +1926,9 @@ document\binary\tinycbor\cbor_value_is_byte_string(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `const CborValue *` | Параметр исходного C-объявления. |
+| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_container ( const CborValue * it )
@@ -1934,10 +1936,10 @@ CBOR_INLINE_API bool cbor_value_is_container ( const CborValue * it )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_container`](../document.lm2#L14470):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_container(it := input_it)
+document\binary\tinycbor\cbor_value_is_container(input_it)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1952,9 +1954,9 @@ document\binary\tinycbor\cbor_value_is_container(it := input_it)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_double ( const CborValue * value )
@@ -1962,10 +1964,10 @@ CBOR_INLINE_API bool cbor_value_is_double ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_double`](../document.lm2#L14515):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_double(value := input_value)
+document\binary\tinycbor\cbor_value_is_double(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1980,9 +1982,9 @@ document\binary\tinycbor\cbor_value_is_double(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_float ( const CborValue * value )
@@ -1990,10 +1992,10 @@ CBOR_INLINE_API bool cbor_value_is_float ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_float`](../document.lm2#L14520):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_float(value := input_value)
+document\binary\tinycbor\cbor_value_is_float(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2008,9 +2010,9 @@ document\binary\tinycbor\cbor_value_is_float(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_half_float ( const CborValue * value )
@@ -2020,10 +2022,10 @@ floating point
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_half_float`](../document.lm2#L14526):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_half_float(value := input_value)
+document\binary\tinycbor\cbor_value_is_half_float(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2036,9 +2038,9 @@ document\binary\tinycbor\cbor_value_is_half_float(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_integer ( const CborValue * value )
@@ -2048,10 +2050,10 @@ integer
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_integer`](../document.lm2#L14532):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_integer(value := input_value)
+document\binary\tinycbor\cbor_value_is_integer(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2064,9 +2066,9 @@ document\binary\tinycbor\cbor_value_is_integer(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_length_known ( const CborValue * value )
@@ -2074,10 +2076,10 @@ CBOR_INLINE_API bool cbor_value_is_length_known ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_length_known`](../document.lm2#L14537):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_length_known(value := input_value)
+document\binary\tinycbor\cbor_value_is_length_known(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2092,9 +2094,9 @@ document\binary\tinycbor\cbor_value_is_length_known(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_map ( const CborValue * value )
@@ -2102,10 +2104,10 @@ CBOR_INLINE_API bool cbor_value_is_map ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_map`](../document.lm2#L14542):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_map(value := input_value)
+document\binary\tinycbor\cbor_value_is_map(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2120,9 +2122,9 @@ document\binary\tinycbor\cbor_value_is_map(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_negative_integer ( const CborValue * value )
@@ -2130,10 +2132,10 @@ CBOR_INLINE_API bool cbor_value_is_negative_integer ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_negative_integer`](../document.lm2#L14547):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_negative_integer(value := input_value)
+document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2148,9 +2150,9 @@ document\binary\tinycbor\cbor_value_is_negative_integer(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_null ( const CborValue * value )
@@ -2160,10 +2162,10 @@ CBOR_INLINE_API bool cbor_value_is_null ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_null`](../document.lm2#L14553):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_null(value := input_value)
+document\binary\tinycbor\cbor_value_is_null(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2176,9 +2178,9 @@ document\binary\tinycbor\cbor_value_is_null(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_simple_type ( const CborValue * value )
@@ -2188,10 +2190,10 @@ CBOR_INLINE_API bool cbor_value_is_simple_type ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_simple_type`](../document.lm2#L14559):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_simple_type(value := input_value)
+document\binary\tinycbor\cbor_value_is_simple_type(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2204,9 +2206,9 @@ document\binary\tinycbor\cbor_value_is_simple_type(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_tag ( const CborValue * value )
@@ -2216,10 +2218,10 @@ CBOR_INLINE_API bool cbor_value_is_tag ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_tag`](../document.lm2#L14565):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_tag(value := input_value)
+document\binary\tinycbor\cbor_value_is_tag(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2232,9 +2234,9 @@ document\binary\tinycbor\cbor_value_is_tag(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_text_string ( const CborValue * value )
@@ -2242,10 +2244,10 @@ CBOR_INLINE_API bool cbor_value_is_text_string ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_text_string`](../document.lm2#L14570):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_text_string(value := input_value)
+document\binary\tinycbor\cbor_value_is_text_string(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2260,9 +2262,9 @@ document\binary\tinycbor\cbor_value_is_text_string(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_undefined ( const CborValue * value )
@@ -2270,10 +2272,10 @@ CBOR_INLINE_API bool cbor_value_is_undefined ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_undefined`](../document.lm2#L14575):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_undefined(value := input_value)
+document\binary\tinycbor\cbor_value_is_undefined(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2288,9 +2290,9 @@ document\binary\tinycbor\cbor_value_is_undefined(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_unsigned_integer ( const CborValue * value )
@@ -2298,10 +2300,10 @@ CBOR_INLINE_API bool cbor_value_is_unsigned_integer ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_unsigned_integer`](../document.lm2#L14580):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_unsigned_integer(value := input_value)
+document\binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2316,9 +2318,9 @@ document\binary\tinycbor\cbor_value_is_unsigned_integer(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_valid ( const CborValue * value )
@@ -2326,10 +2328,10 @@ CBOR_INLINE_API bool cbor_value_is_valid ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_is_valid`](../document.lm2#L14585):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_valid(value := input_value)
+document\binary\tinycbor\cbor_value_is_valid(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2344,10 +2346,10 @@ document\binary\tinycbor\cbor_value_is_valid(value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `CborValue *` | Параметр исходного C-объявления. |
-| `recursed` | `const CborValue *` | Параметр исходного C-объявления. |
+| `it` | `@c.CborValue` | — |
+| `recursed` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_API CborError cbor_value_leave_container ( CborValue * it , const CborValue * recursed )
@@ -2361,10 +2363,10 @@ parameter `it` и `recursed` должны быть точно такими же,
 
 са: cbor_value_enter_container(), cbor_value_at_end()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_leave_container`](../document.lm2#L15300):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_leave_container(it := input_it; recursed := input_recursed)
+document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2377,11 +2379,11 @@ document\binary\tinycbor\cbor_value_leave_container(it := input_it; recursed := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `const CborValue *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `element` | `CborValue *` | Параметр исходного C-объявления. |
+| `map` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
+| `element` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_map_find_value ( const CborValue * map , const char * string , CborValue * element )
@@ -2397,10 +2399,10 @@ CBOR_API CborError cbor_value_map_find_value ( const CborValue * map , const cha
 
 са: cbor_value_is_valid(), cbor_value_text_string_equals(), cbor_value_advance()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_map_find_value`](../document.lm2#L14669):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_map_find_value(map := input_map; string := input_string; element := input_element)
+document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2413,9 +2415,9 @@ document\binary\tinycbor\cbor_value_map_find_value(map := input_map; string := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `CborValue *` | Параметр исходного C-объявления. |
+| `it` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_reparse ( CborValue * it )
@@ -2436,10 +2438,10 @@ const uint8_t *cbor_value_get_next_byte(const CborValue *it)
 
 са: cbor_value_at_end()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_reparse`](../document.lm2#L15383):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_reparse(it := input_it)
+document\binary\tinycbor\cbor_value_reparse(input_it)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2452,9 +2454,9 @@ document\binary\tinycbor\cbor_value_reparse(it := input_it)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `CborValue *` | Параметр исходного C-объявления. |
+| `it` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_skip_tag ( CborValue * it )
@@ -2468,10 +2470,10 @@ CBOR_API CborError cbor_value_skip_tag ( CborValue * it )
 
 са: cbor_value_advance_fixed(), cbor_value_advance()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_skip_tag`](../document.lm2#L15390):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_skip_tag(it := input_it)
+document\binary\tinycbor\cbor_value_skip_tag(input_it)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2484,9 +2486,9 @@ document\binary\tinycbor\cbor_value_skip_tag(it := input_it)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API bool cbor_value_string_iteration_at_end ( const CborValue * value )
@@ -2494,10 +2496,10 @@ CBOR_INLINE_API bool cbor_value_string_iteration_at_end ( const CborValue * valu
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_string_iteration_at_end`](../document.lm2#L14590):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_string_iteration_at_end(value := input_value)
+document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2512,11 +2514,11 @@ document\binary\tinycbor\cbor_value_string_iteration_at_end(value := input_value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
-| `string` | `const char *` | Параметр исходного C-объявления. |
-| `result` | `bool *` | Параметр исходного C-объявления. |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
+| `result` | `@c.bool` | — |
 
 ```c
 CBOR_API CborError cbor_value_text_string_equals ( const CborValue * value , const char * string , bool * result )
@@ -2534,10 +2536,10 @@ CBOR требует, чтобы текстовые string были закоди�
 
 са: cbor_value_skip_tag(), cbor_value_copy_text_string()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_text_string_equals`](../document.lm2#L14652):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_text_string_equals(value := input_value; string := input_string; result := input_result)
+document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2550,10 +2552,10 @@ document\binary\tinycbor\cbor_value_text_string_equals(value := input_value; str
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `FILE *` | Параметр исходного C-объявления. |
-| `value` | `const CborValue *` | Параметр исходного C-объявления. |
+| `out` | `@c.FILE` | — |
+| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_INLINE_API CborError cbor_value_to_pretty ( FILE * out , const CborValue * value )
@@ -2561,10 +2563,10 @@ CBOR_INLINE_API CborError cbor_value_to_pretty ( FILE * out , const CborValue * 
 
 **Native result:** `CborError`.
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_to_pretty`](../document.lm2#L15312):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_to_pretty(out := input_out; value := input_value)
+document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2579,10 +2581,10 @@ document\binary\tinycbor\cbor_value_to_pretty(out := input_out; value := input_v
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `FILE *` | Параметр исходного C-объявления. |
-| `value` | `CborValue *` | Параметр исходного C-объявления. |
+| `out` | `@c.FILE` | — |
+| `value` | `@c.CborValue` | — |
 
 ```c
 CBOR_API CborError cbor_value_to_pretty_advance ( FILE * out , CborValue * value )
@@ -2597,10 +2599,10 @@ CBOR_API CborError cbor_value_to_pretty_advance ( FILE * out , CborValue * value
 
 са: cbor_value_to_pretty(), cbor_value_to_pretty_stream(), cbor_value_to_json_advance()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_to_pretty_advance`](../document.lm2#L15326):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_to_pretty_advance(out := input_out; value := input_value)
+document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2613,11 +2615,11 @@ document\binary\tinycbor\cbor_value_to_pretty_advance(out := input_out; value :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `FILE *` | Параметр исходного C-объявления. |
-| `value` | `CborValue *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `out` | `@c.FILE` | — |
+| `value` | `@c.CborValue` | — |
+| `flags` | `int` | — |
 
 ```c
 CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue * value , int flags )
@@ -2636,10 +2638,10 @@ CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue *
 
 са: cbor_value_to_pretty_stream(), cbor_value_to_pretty(), cbor_value_to_json_advance()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_to_pretty_advance_flags`](../document.lm2#L15341):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_to_pretty_advance_flags(out := input_out; value := input_value; flags := input_flags)
+document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2652,12 +2654,12 @@ document\binary\tinycbor\cbor_value_to_pretty_advance_flags(out := input_out; va
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamFunction` | `CborStreamFunction` | Параметр исходного C-объявления. |
-| `token` | `void *` | Параметр исходного C-объявления. |
-| `value` | `CborValue *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `streamFunction` | `c.CborStreamFunction` | — |
+| `token` | `@` | — |
+| `value` | `@c.CborValue` | — |
+| `flags` | `int` | — |
 
 ```c
 CBOR_API CborError cbor_value_to_pretty_stream ( CborStreamFunction streamFunction , void * token , CborValue * value , int flags )
@@ -2676,10 +2678,10 @@ function `streamFunction` будет вызываться со значение�
 
 са: cbor_value_to_pretty(), cbor_value_to_json_advance()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_to_pretty_stream`](../document.lm2#L14608):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_to_pretty_stream(streamFunction := input_streamFunction; token := input_token; value := input_value; flags := input_flags)
+document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2692,10 +2694,10 @@ document\binary\tinycbor\cbor_value_to_pretty_stream(streamFunction := input_str
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `const CborValue *` | Параметр исходного C-объявления. |
-| `flags` | `uint32_t` | Параметр исходного C-объявления. |
+| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `flags` | `c.uint32_t` | — |
 
 ```c
 CBOR_API CborError cbor_value_validate ( const CborValue * it , uint32_t flags )
@@ -2711,10 +2713,10 @@ CBOR_API CborError cbor_value_validate ( const CborValue * it , uint32_t flags )
 
 sa: CborValidationFlags, cbor_value_validate_basic(), cbor_value_advance()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_validate`](../document.lm2#L14700):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_validate(it := input_it; flags := input_flags)
+document\binary\tinycbor\cbor_value_validate(input_it input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2727,9 +2729,9 @@ document\binary\tinycbor\cbor_value_validate(it := input_it; flags := input_flag
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `it` | `const CborValue *` | Параметр исходного C-объявления. |
+| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
 
 ```c
 CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )
@@ -2751,10 +2753,10 @@ CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )
 
 са: cbor_value_validate(), cbor_value_advance()
 
-**Форма вызова:**
+**Форма вызова [`cbor_value_validate_basic`](../document.lm2#L14456):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_validate_basic(it := input_it)
+document\binary\tinycbor\cbor_value_validate_basic(input_it)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

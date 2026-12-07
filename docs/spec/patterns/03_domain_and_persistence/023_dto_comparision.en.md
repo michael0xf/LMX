@@ -21,7 +21,7 @@ Export:
     @: account
     return: @
     dto:
-        return: (merge(@AccountDto; (int: id account\id; int: cents account\cents)))
+        return: (merge(@AccountDto, (int: id account\id; int: cents account\cents)))
 ```
 
 AccountDto is an independent template of two ready-made primitive fields. dto copies it, explicitly writes the computed values into the slots, and returns the completed DTO. The LMX HTTP profile already carries application/lmx; projection precedes serialization and Message intake. 23-Nov simplification: One merge initializes both independent DTO fields; the source account is not returned.

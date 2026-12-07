@@ -57,7 +57,7 @@ Example:
                     while: j < length(out) && \out[j] != value
                         j += 1
                     if: j = length(out)
-                        FxSeqPush\append(out; (value record))
+                        FxSeqPush\append(out, (value record))
                 ---
                 offset += 1
             i += 1
@@ -86,7 +86,7 @@ Example:
     return: @
     run:
         throws: copy(@FxListBind\bind\throws) copy(@filter\throws) copy(@unique\throws)
-        return: unique(filter(bind(xs; @Neighborhood\expand); @Nonnegative\accepts))
+        return: unique(filter(bind(xs, @Neighborhood\expand), @Nonnegative\accepts))
 ```
 
 [Полный исходник](source/lmx/J11.lm3). 282 непробельных символов; 16 непустых строк. Все объявления и Throws включены.

@@ -30,10 +30,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   empty out an entire bucket brigade. This includes destroying all of the buckets within the bucket brigade's bucket list. This is similar to apr_brigade_destroy(), except that it does not deregister the brigade's pool cleanup function. Generally, you should use apr_brigade_destroy(). This function can be useful in situations where you have a single brigade that you wish to reuse many times by destroying all of the buckets in the brigade and putting new buckets into it later.
 
-  **Call shape:**
+  **Call shape [`apr_brigade_cleanup`](../../docs/core_catalog/bindings/seq.lm2#L1615):**
 
   ```lm2
-  seq\apr_util\brigade_cleanup(data := input_data)
+  seq\apr_util\brigade_cleanup(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,10 +48,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The empty bucket brigade
 
-  **Call shape:**
+  **Call shape [`apr_brigade_create`](../../docs/core_catalog/bindings/seq.lm2#L1421):**
 
   ```lm2
-  seq\apr_util\brigade_create(p := input_p; list := input_list)
+  seq\apr_util\brigade_create(input_p input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -64,10 +64,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   destroy an entire bucket brigade. This includes destroying all of the buckets within the bucket brigade's bucket list.
 
-  **Call shape:**
+  **Call shape [`apr_brigade_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1716):**
 
   ```lm2
-  seq\apr_util\brigade_destroy(b := input_b)
+  seq\apr_util\brigade_destroy(input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +80,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   Take a bucket brigade and store the data in a flat char*
 
-  **Call shape:**
+  **Call shape [`apr_brigade_flatten`](../../docs/core_catalog/bindings/seq.lm2#L1055):**
 
   ```lm2
-  seq\apr_util\brigade_flatten(bb := input_bb; c := input_c; len := input_len)
+  seq\apr_util\brigade_flatten(input_bb input_c input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,10 +98,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** the last bucket inserted
 
-  **Call shape:**
+  **Call shape [`apr_brigade_insert_file`](../../docs/core_catalog/bindings/seq.lm2#L1039):**
 
   ```lm2
-  seq\apr_util\brigade_insert_file(bb := input_bb; f := input_f; start := input_start; len := input_len; p := input_p)
+  seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -114,10 +114,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   Return the total length of the brigade.
 
-  **Call shape:**
+  **Call shape [`apr_brigade_length`](../../docs/core_catalog/bindings/seq.lm2#L966):**
 
   ```lm2
-  seq\apr_util\brigade_length(bb := input_bb; read_all := input_read_all; length := input_length)
+  seq\apr_util\brigade_length(input_bb input_read_all input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,10 +133,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Result:** APR_SUCCESS on success, APR_INCOMPLETE if the contents of the
   brigade were shorter than `point`, or an error code.
 
-  **Call shape:**
+  **Call shape [`apr_brigade_partition`](../../docs/core_catalog/bindings/seq.lm2#L933):**
 
   ```lm2
-  seq\apr_util\brigade_partition(b := input_b; point := input_point; after_point := input_after_point)
+  seq\apr_util\brigade_partition(input_b input_point input_after_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,10 +149,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   Creates a pool-allocated string representing a flat bucket brigade
 
-  **Call shape:**
+  **Call shape [`apr_brigade_pflatten`](../../docs/core_catalog/bindings/seq.lm2#L1072):**
 
   ```lm2
-  seq\apr_util\brigade_pflatten(bb := input_bb; c := input_c; len := input_len; pool := input_pool)
+  seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -167,7 +167,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** APR_SUCCESS or error code
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `apr_brigade_printf`:** variadic arguments require a finite typed specialization
 
   Source: [apr_buckets.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L883) · [apr_buckets.h:893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L893)
 
@@ -179,10 +179,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** APR_SUCCESS or error code
 
-  **Call shape:**
+  **Call shape [`apr_brigade_putc`](../../docs/core_catalog/bindings/seq.lm2#L896):**
 
   ```lm2
-  seq\apr_util\brigade_putc(b := input_b; flush := input_flush; ctx := input_ctx; c := input_c)
+  seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -197,10 +197,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** APR_SUCCESS or error code
 
-  **Call shape:**
+  **Call shape [`apr_brigade_puts`](../../docs/core_catalog/bindings/seq.lm2#L818):**
 
   ```lm2
-  seq\apr_util\brigade_puts(bb := input_bb; flush := input_flush; ctx := input_ctx; str := input_str)
+  seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -215,7 +215,7 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** APR_SUCCESS or error code
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `apr_brigade_putstrs`:** variadic arguments require a finite typed specialization
 
   Source: [apr_buckets.h:871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L871) · [apr_buckets.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L879)
 
@@ -227,10 +227,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new brigade
 
-  **Call shape:**
+  **Call shape [`apr_brigade_split`](../../docs/core_catalog/bindings/seq.lm2#L981):**
 
   ```lm2
-  seq\apr_util\brigade_split(b := input_b; e := input_e)
+  seq\apr_util\brigade_split(input_b input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,10 +245,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The brigade supplied in `a` or a new one if `a` was NULL.
 
-  **Call shape:**
+  **Call shape [`apr_brigade_split_ex`](../../docs/core_catalog/bindings/seq.lm2#L1018):**
 
   ```lm2
-  seq\apr_util\brigade_split_ex(b := input_b; e := input_e; a := input_a)
+  seq\apr_util\brigade_split_ex(input_b input_e input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -261,10 +261,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   Split a brigade to represent one LF line.
 
-  **Call shape:**
+  **Call shape [`apr_brigade_split_line`](../../docs/core_catalog/bindings/seq.lm2#L999):**
 
   ```lm2
-  seq\apr_util\brigade_split_line(bbOut := input_bbOut; bbIn := input_bbIn; block := input_block; maxbytes := input_maxbytes)
+  seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,10 +277,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   Create an iovec of the elements in a bucket_brigade... return number of elements used. This is useful for writing to a file or to the network efficiently.
 
-  **Call shape:**
+  **Call shape [`apr_brigade_to_iovec`](../../docs/core_catalog/bindings/seq.lm2#L950):**
 
   ```lm2
-  seq\apr_util\brigade_to_iovec(b := input_b; vec := input_vec; nvec := input_nvec)
+  seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -295,10 +295,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** APR_SUCCESS or error code
 
-  **Call shape:**
+  **Call shape [`apr_brigade_vprintf`](../../docs/core_catalog/bindings/seq.lm2#L838):**
 
   ```lm2
-  seq\apr_util\brigade_vprintf(b := input_b; flush := input_flush; ctx := input_ctx; fmt := input_fmt; va := input_va)
+  seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -313,10 +313,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** APR_SUCCESS or error code.
 
-  **Call shape:**
+  **Call shape [`apr_brigade_vputstrs`](../../docs/core_catalog/bindings/seq.lm2#L914):**
 
   ```lm2
-  seq\apr_util\brigade_vputstrs(b := input_b; flush := input_flush; ctx := input_ctx; va := input_va)
+  seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -331,10 +331,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** APR_SUCCESS or error code
 
-  **Call shape:**
+  **Call shape [`apr_brigade_write`](../../docs/core_catalog/bindings/seq.lm2#L878):**
 
   ```lm2
-  seq\apr_util\brigade_write(b := input_b; flush := input_flush; ctx := input_ctx; str := input_str; nbyte := input_nbyte)
+  seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -349,10 +349,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** APR_SUCCESS or error code
 
-  **Call shape:**
+  **Call shape [`apr_brigade_writev`](../../docs/core_catalog/bindings/seq.lm2#L858):**
 
   ```lm2
-  seq\apr_util\brigade_writev(b := input_b; flush := input_flush; ctx := input_ctx; vec := input_vec; nvec := input_nvec)
+  seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,10 +372,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   Allocate memory for use by the buckets.
 
-  **Call shape:**
+  **Call shape [`apr_bucket_alloc`](../../docs/core_catalog/bindings/seq.lm2#L721):**
 
   ```lm2
-  seq\apr_util\bucket_alloc(size := input_size; list := input_list)
+  seq\apr_util\bucket_alloc(input_size input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -390,10 +390,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The corresponding aligned/floored size.
 
-  **Call shape:**
+  **Call shape [`apr_bucket_alloc_aligned_floor`](../../docs/core_catalog/bindings/seq.lm2#L800):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_aligned_floor(list := input_list; size := input_size)
+  seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -406,10 +406,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   Create a bucket allocator. The reason the allocator gets its memory from the pool's apr_allocator_t rather than from the pool itself is because the bucket allocator will free large memory blocks back to the allocator when it's done with them, thereby preventing memory footprint growth that would occur if we allocated from the pool.
 
-  **Call shape:**
+  **Call shape [`apr_bucket_alloc_create`](../../docs/core_catalog/bindings/seq.lm2#L1731):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_create(p := input_p)
+  seq\apr_util\bucket_alloc_create(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -422,10 +422,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   Create a bucket allocator.
 
-  **Call shape:**
+  **Call shape [`apr_bucket_alloc_create_ex`](../../docs/core_catalog/bindings/seq.lm2#L1653):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_create_ex(allocator := input_allocator)
+  seq\apr_util\bucket_alloc_create_ex(input_allocator)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -438,10 +438,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   Destroy a bucket allocator.
 
-  **Call shape:**
+  **Call shape [`apr_bucket_alloc_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1704):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_destroy(list := input_list)
+  seq\apr_util\bucket_alloc_destroy(input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -456,10 +456,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** APR_ENOTIMPL
 
-  **Call shape:**
+  **Call shape [`apr_bucket_copy_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1350):**
 
   ```lm2
-  seq\apr_util\bucket_copy_notimpl(e := input_e; c := input_c)
+  seq\apr_util\bucket_copy_notimpl(input_e input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,10 +472,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   A place holder function that signifies that this bucket does not need to do anything special to be destroyed. That's only the case for buckets that either have no data (metadata buckets) or buckets whose data pointer points to something that's not a bucket-type-specific structure, as with simple buckets where data points to a string and pipe buckets where data points directly to the apr_file_t.
 
-  **Call shape:**
+  **Call shape [`apr_bucket_destroy_noop`](../../docs/core_catalog/bindings/seq.lm2#L1640):**
 
   ```lm2
-  seq\apr_util\bucket_destroy_noop(data := input_data)
+  seq\apr_util\bucket_destroy_noop(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -490,10 +490,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_eos_create`](../../docs/core_catalog/bindings/seq.lm2#L1687):**
 
   ```lm2
-  seq\apr_util\bucket_eos_create(list := input_list)
+  seq\apr_util\bucket_eos_create(input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -508,10 +508,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_eos_make`](../../docs/core_catalog/bindings/seq.lm2#L1666):**
 
   ```lm2
-  seq\apr_util\bucket_eos_make(b := input_b)
+  seq\apr_util\bucket_eos_make(input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -526,10 +526,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_file_create`](../../docs/core_catalog/bindings/seq.lm2#L1374):**
 
   ```lm2
-  seq\apr_util\bucket_file_create(fd := input_fd; offset := input_offset; len := input_len; p := input_p; list := input_list)
+  seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -544,10 +544,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** APR_SUCCESS normally, or an error code if the operation fails
 
-  **Call shape:**
+  **Call shape [`apr_bucket_file_enable_mmap`](../../docs/core_catalog/bindings/seq.lm2#L1201):**
 
   ```lm2
-  seq\apr_util\bucket_file_enable_mmap(b := input_b; enabled := input_enabled)
+  seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -562,10 +562,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_file_make`](../../docs/core_catalog/bindings/seq.lm2#L1256):**
 
   ```lm2
-  seq\apr_util\bucket_file_make(b := input_b; fd := input_fd; offset := input_offset; len := input_len; p := input_p)
+  seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -580,10 +580,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_flush_create`](../../docs/core_catalog/bindings/seq.lm2#L1695):**
 
   ```lm2
-  seq\apr_util\bucket_flush_create(list := input_list)
+  seq\apr_util\bucket_flush_create(input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -598,10 +598,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_flush_make`](../../docs/core_catalog/bindings/seq.lm2#L1674):**
 
   ```lm2
-  seq\apr_util\bucket_flush_make(b := input_b)
+  seq\apr_util\bucket_flush_make(input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -614,10 +614,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   Free memory previously allocated with apr_bucket_alloc().
 
-  **Call shape:**
+  **Call shape [`apr_bucket_free`](../../docs/core_catalog/bindings/seq.lm2#L1602):**
 
   ```lm2
-  seq\apr_util\bucket_free(block := input_block)
+  seq\apr_util\bucket_free(input_block)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -632,10 +632,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_immortal_create`](../../docs/core_catalog/bindings/seq.lm2#L776):**
 
   ```lm2
-  seq\apr_util\bucket_immortal_create(buf := input_buf; nbyte := input_nbyte; list := input_list)
+  seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -650,10 +650,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_immortal_make`](../../docs/core_catalog/bindings/seq.lm2#L1178):**
 
   ```lm2
-  seq\apr_util\bucket_immortal_make(b := input_b; buf := input_buf; nbyte := input_nbyte)
+  seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -668,10 +668,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_mmap_create`](../../docs/core_catalog/bindings/seq.lm2#L1406):**
 
   ```lm2
-  seq\apr_util\bucket_mmap_create(mm := input_mm; start := input_start; length := input_length; list := input_list)
+  seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -686,10 +686,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_mmap_make`](../../docs/core_catalog/bindings/seq.lm2#L1274):**
 
   ```lm2
-  seq\apr_util\bucket_mmap_make(b := input_b; mm := input_mm; start := input_start; length := input_length)
+  seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -704,10 +704,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_pipe_create`](../../docs/core_catalog/bindings/seq.lm2#L1388):**
 
   ```lm2
-  seq\apr_util\bucket_pipe_create(thispipe := input_thispipe; list := input_list)
+  seq\apr_util\bucket_pipe_create(input_thispipe input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,10 +722,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_pipe_make`](../../docs/core_catalog/bindings/seq.lm2#L1235):**
 
   ```lm2
-  seq\apr_util\bucket_pipe_make(b := input_b; thispipe := input_thispipe)
+  seq\apr_util\bucket_pipe_make(input_b input_thispipe)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -740,10 +740,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** APR_SUCCESS
 
-  **Call shape:**
+  **Call shape [`apr_bucket_setaside_noop`](../../docs/core_catalog/bindings/seq.lm2#L1290):**
 
   ```lm2
-  seq\apr_util\bucket_setaside_noop(data := input_data; pool := input_pool)
+  seq\apr_util\bucket_setaside_noop(input_data input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -758,10 +758,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** APR_ENOTIMPL
 
-  **Call shape:**
+  **Call shape [`apr_bucket_setaside_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1298):**
 
   ```lm2
-  seq\apr_util\bucket_setaside_notimpl(data := input_data; pool := input_pool)
+  seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -777,10 +777,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Result:** APR_ENOMEM if allocation failed;
   or APR_SUCCESS
 
-  **Call shape:**
+  **Call shape [`apr_bucket_shared_copy`](../../docs/core_catalog/bindings/seq.lm2#L1327):**
 
   ```lm2
-  seq\apr_util\bucket_shared_copy(a := input_a; b := input_b)
+  seq\apr_util\bucket_shared_copy(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -797,10 +797,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   zero, indicating that the shared resource itself can
   be destroyed by the caller.
 
-  **Call shape:**
+  **Call shape [`apr_bucket_shared_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1628):**
 
   ```lm2
-  seq\apr_util\bucket_shared_destroy(data := input_data)
+  seq\apr_util\bucket_shared_destroy(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -815,10 +815,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_shared_make`](../../docs/core_catalog/bindings/seq.lm2#L1221):**
 
   ```lm2
-  seq\apr_util\bucket_shared_make(b := input_b; data := input_data; start := input_start; length := input_length)
+  seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -835,10 +835,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   APR_ENOMEM if allocation failed;
   or APR_SUCCESS
 
-  **Call shape:**
+  **Call shape [`apr_bucket_shared_split`](../../docs/core_catalog/bindings/seq.lm2#L1088):**
 
   ```lm2
-  seq\apr_util\bucket_shared_split(b := input_b; point := input_point)
+  seq\apr_util\bucket_shared_split(input_b input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -854,10 +854,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   **Result:** APR_ENOMEM if allocation failed;
   or APR_SUCCESS
 
-  **Call shape:**
+  **Call shape [`apr_bucket_simple_copy`](../../docs/core_catalog/bindings/seq.lm2#L1337):**
 
   ```lm2
-  seq\apr_util\bucket_simple_copy(a := input_a; b := input_b)
+  seq\apr_util\bucket_simple_copy(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -874,10 +874,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   APR_ENOMEM if allocation failed;
   or APR_SUCCESS
 
-  **Call shape:**
+  **Call shape [`apr_bucket_simple_split`](../../docs/core_catalog/bindings/seq.lm2#L1098):**
 
   ```lm2
-  seq\apr_util\bucket_simple_split(b := input_b; point := input_point)
+  seq\apr_util\bucket_simple_split(input_b input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -892,10 +892,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_socket_create`](../../docs/core_catalog/bindings/seq.lm2#L1545):**
 
   ```lm2
-  seq\apr_util\bucket_socket_create(thissock := input_thissock; list := input_list)
+  seq\apr_util\bucket_socket_create(input_thissock input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -910,10 +910,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_socket_make`](../../docs/core_catalog/bindings/seq.lm2#L1312):**
 
   ```lm2
-  seq\apr_util\bucket_socket_make(b := input_b; thissock := input_thissock)
+  seq\apr_util\bucket_socket_make(input_b input_thissock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -928,10 +928,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** APR_ENOTIMPL
 
-  **Call shape:**
+  **Call shape [`apr_bucket_split_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1125):**
 
   ```lm2
-  seq\apr_util\bucket_split_notimpl(data := input_data; point := input_point)
+  seq\apr_util\bucket_split_notimpl(input_data input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -946,10 +946,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_transient_create`](../../docs/core_catalog/bindings/seq.lm2#L785):**
 
   ```lm2
-  seq\apr_util\bucket_transient_create(buf := input_buf; nbyte := input_nbyte; list := input_list)
+  seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -964,10 +964,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
   **Result:** The new bucket, or NULL if allocation failed
 
-  **Call shape:**
+  **Call shape [`apr_bucket_transient_make`](../../docs/core_catalog/bindings/seq.lm2#L1187):**
 
   ```lm2
-  seq\apr_util\bucket_transient_make(b := input_b; buf := input_buf; nbyte := input_nbyte)
+  seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -984,10 +984,10 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
 
 - [`seq\kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2319)
 
-  **Call shape:**
+  **Call shape [`kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2319):**
 
   ```lm2
-  seq\klib\kf_gammap(s := input_s; z := input_z)
+  seq\klib\kf_gammap(input_s input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

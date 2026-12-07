@@ -14,7 +14,7 @@ control:
                 #   measurement (float)
                 # Usage and sources: help/control_extra_pid.md#method-capi_939f3e869425716a
                 PIDController_Update:
-                    return: c.PIDController_Update(pid; setpoint; measurement)
+                    return: c.PIDController_Update(pid setpoint measurement)
         ---
         ref_c_PIDController:
             pid_to_void:

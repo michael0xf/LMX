@@ -37,7 +37,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_create_query`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_d3385e7b78e22336)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_create_query`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L965)
 
@@ -59,10 +59,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L5385):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_add(dnsrec := input_dnsrec; name := input_name; qtype := input_qtype; qclass := input_qclass)
+  net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -77,10 +77,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** количество запросов
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L4432):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_cnt(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -91,7 +91,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_mkquery`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_34f55336748dadb8)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_mkquery`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L969)
 
@@ -99,7 +99,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_query`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_53cf74c128c6a1db)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_query`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L844)
 
@@ -111,10 +111,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** Один из status code c-ares.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5150):**
 
   ```lm2
-  net\dns\cares\ares_query_dnsrec(channel := input_channel; name := input_name; dnsclass := input_dnsclass; type := input_type; callback := input_callback; arg := input_arg; qid := input_qid)
+  net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,7 +127,7 @@ DNS превращает имя в адрес и возвращает други
 
   Найдите имя DNS по заданному class и type. Обертка вокруг ares_search_int(), в которой сначала создается record DNS для поиска.
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_search`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares_search.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_search.c#L428) · [ares.h:867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L867)
 
@@ -139,10 +139,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** Один из status code c-ares.  Во всех случаях, за исключением ARES_EFORMERR из-за неправильного использования, этот error code также будет отправлен в предоставленный callback.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5087):**
 
   ```lm2
-  net\dns\cares\ares_search_dnsrec(channel := input_channel; dnsrec := input_dnsrec; callback := input_callback; arg := input_arg)
+  net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -153,7 +153,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_send`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_46361b7488313b91)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_send`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L824)
 
@@ -165,10 +165,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** Один из status code c-ares.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5067):**
 
   ```lm2
-  net\dns\cares\ares_send_dnsrec(channel := input_channel; dnsrec := input_dnsrec; callback := input_callback; arg := input_arg; qid := input_qid)
+  net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -193,10 +193,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L4644):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_get(dnsrec := input_dnsrec; idx := input_idx; name := input_name; qtype := input_qtype; qclass := input_qclass)
+  net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,10 +211,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L5432):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_set_name(dnsrec := input_dnsrec; idx := input_idx; name := input_name)
+  net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -225,10 +225,10 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L5169)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L5169):**
 
   ```lm2
-  net\dns\cares\ares_getaddrinfo(channel := input_channel; node := input_node; service := input_service; hints := input_hints; callback := input_callback; arg := input_arg)
+  net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,10 +239,10 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L5279)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L5279):**
 
   ```lm2
-  net\dns\cares\ares_gethostbyaddr(channel := input_channel; addr := input_addr; addrlen := input_addrlen; family := input_family; callback := input_callback; arg := input_arg)
+  net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -253,7 +253,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_gethostbyname`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_8b4dcaf574db13d7)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_gethostbyname`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L887)
 
@@ -261,10 +261,10 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L5125)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L5125):**
 
   ```lm2
-  net\dns\cares\ares_gethostbyname_file(channel := input_channel; name := input_name; family := input_family; host := input_host)
+  net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,10 +275,10 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L5248)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L5248):**
 
   ```lm2
-  net\dns\cares\ares_getnameinfo(channel := input_channel; sa := input_sa; salen := input_salen; flags := input_flags; callback := input_callback; arg := input_arg)
+  net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -299,10 +299,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L5416):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_set_type(dnsrec := input_dnsrec; idx := input_idx; qtype := input_qtype)
+  net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -335,10 +335,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** string, представляющая PTR, используйте ares_free_string(), чтобы освободить
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L4489):**
 
   ```lm2
-  net\dns\cares\ares_dns_addr_to_ptr(addr := input_addr)
+  net\dns\cares\ares_dns_addr_to_ptr(input_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -353,10 +353,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_TRUE об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L5321):**
 
   ```lm2
-  net\dns\cares\ares_dns_class_fromstr(qclass := input_qclass; str := input_str)
+  net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -371,10 +371,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** string
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L4255):**
 
   ```lm2
-  net\dns\cares\ares_dns_class_tostr(qclass := input_qclass)
+  net\dns\cares\ares_dns_class_tostr(input_qclass)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,10 +389,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** string
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L4267):**
 
   ```lm2
-  net\dns\cares\ares_dns_opcode_tostr(opcode := input_opcode)
+  net\dns\cares\ares_dns_opcode_tostr(input_opcode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -407,10 +407,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L4928):**
 
   ```lm2
-  net\dns\cares\ares_dns_parse(buf := input_buf; buf_len := input_buf_len; flags := input_flags; dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -425,10 +425,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** pointer на начало двоичного адреса или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L4873):**
 
   ```lm2
-  net\dns\cares\ares_dns_pton(ipaddr := input_ipaddr; addr := input_addr; out_len := input_out_len)
+  net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -443,10 +443,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_TRUE об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L4279):**
 
   ```lm2
-  net\dns\cares\ares_dns_rcode_tostr(rcode := input_rcode)
+  net\dns\cares\ares_dns_rcode_tostr(input_rcode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -461,10 +461,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_TRUE об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L5335):**
 
   ```lm2
-  net\dns\cares\ares_dns_rec_type_fromstr(qtype := input_qtype; str := input_str)
+  net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -479,10 +479,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** string
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L4291):**
 
   ```lm2
-  net\dns\cares\ares_dns_rec_type_tostr(type := input_type)
+  net\dns\cares\ares_dns_rec_type_tostr(input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -497,10 +497,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** дублированный object record DNS или NULL из-за нехватки memory.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L4421):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_duplicate(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -515,10 +515,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L5690):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_add(rr_out := input_rr_out; dnsrec := input_dnsrec; sect := input_sect; name := input_name; type := input_type; rclass := input_rclass; ttl := input_ttl)
+  net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -533,10 +533,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** количество record ресурсов.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L4658):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_cnt(dnsrec := input_dnsrec; sect := input_sect)
+  net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -551,10 +551,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS в случае успеха, в противном случае — error code.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L5351):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_del(dnsrec := input_dnsrec; sect := input_sect; idx := input_idx)
+  net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -569,10 +569,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L5517):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_add_abin(dns_rr := input_dns_rr; key := input_key; val := input_val; len := input_len)
+  net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -587,10 +587,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L5599):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_del_abin(dns_rr := input_dns_rr; key := input_key; idx := input_idx)
+  net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -605,10 +605,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS, если удален, ARES_ENOTFOUND, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L5482):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_del_opt_byid(dns_rr := input_dns_rr; key := input_key; opt := input_opt)
+  net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,10 +623,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** datatype
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L4303):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_key_datatype(key := input_key)
+  net\dns\cares\ares_dns_rr_key_datatype(input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -641,10 +641,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** DNS type record ресурса
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L4314):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_key_to_rec_type(key := input_key)
+  net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -659,10 +659,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** string
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L4325):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_key_tostr(key := input_key)
+  net\dns\cares\ares_dns_rr_key_tostr(input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -677,10 +677,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** string
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L4337):**
 
   ```lm2
-  net\dns\cares\ares_dns_section_tostr(section := input_section)
+  net\dns\cares\ares_dns_section_tostr(input_section)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -695,10 +695,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L4623):**
 
   ```lm2
-  net\dns\cares\ares_dns_write(dnsrec := input_dnsrec; buf := input_buf; buf_len := input_buf_len)
+  net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -711,7 +711,7 @@ DNS превращает имя в адрес и возвращает други
 
   * Анализируем buffer, начиная с *abuf и длиной alen byte, * ранее полученный в результате вызова ares_search. Поместите результаты в *host, если оно не равно нулю. * Кроме того, если значение addrttls не равно null, поместите в этот array до *naddrttls IPv4-address вместе с * их TTL и задайте для *naddrttls количество address, * записанных таким образом.
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_parse_a_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1098) · [ares.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1106)
 
@@ -719,7 +719,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_parse_aaaa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_ff85b05e2a514ba7)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_parse_aaaa_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1110)
 
@@ -727,7 +727,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_parse_caa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_4e93763143f1ac53)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_parse_caa_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1114)
 
@@ -735,7 +735,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_parse_mx_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_2d2e1fe3150272c1)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_parse_mx_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1127)
 
@@ -743,7 +743,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_parse_naptr_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_865b1ce5110a50f5)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_parse_naptr_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1136)
 
@@ -751,7 +751,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_parse_ns_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_d8c54d3ac76afb16)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_parse_ns_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1121)
 
@@ -759,7 +759,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_parse_ptr_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b7ade3b482baad48)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_parse_ptr_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1117)
 
@@ -767,7 +767,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_parse_soa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_fc4340bd09fcf4f5)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_parse_soa_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1139)
 
@@ -775,7 +775,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_parse_srv_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_944c47b59f462df1)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_parse_srv_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1124)
 
@@ -783,7 +783,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_parse_txt_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_905a01a7abffc3f0)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_parse_txt_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1130)
 
@@ -791,7 +791,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_parse_txt_reply_ext`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_5731d24b8dfd6562)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_parse_txt_reply_ext`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1133)
 
@@ -799,7 +799,7 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_parse_uri_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_c9145241c3e6e291)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_parse_uri_reply`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1142)
 
@@ -820,10 +820,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** datatype
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L4564):**
 
   ```lm2
-  net\dns\cares\ares_dns_opt_get_datatype(key := input_key; opt := input_opt)
+  net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -838,10 +838,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** имя или NULL, если неизвестно.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L4578):**
 
   ```lm2
-  net\dns\cares\ares_dns_opt_get_name(key := input_key; opt := input_opt)
+  net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -856,10 +856,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** Один или несколько \ares_dns_flags_t
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L4403):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_flags(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -874,10 +874,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** DNS идентификатор запроса
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L4410):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_id(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_get_id(input_dnsrec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -892,10 +892,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** код операции
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L4381):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_opcode(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -910,10 +910,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** rcode
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L4392):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_rcode(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -928,10 +928,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** NULL при неправильном использовании, в противном случае — записываемый pointer на record ресурса.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L5366):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_get(dnsrec := input_dnsrec; sect := input_sect; idx := input_idx)
+  net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -946,10 +946,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** NULL при неправильном использовании, в противном случае константный pointer на record ресурса.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L4674):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_get_const(dnsrec := input_dnsrec; sect := input_sect; idx := input_idx)
+  net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -964,10 +964,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** двоичные данные pointer или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L4856):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_abin(dns_rr := input_dns_rr; key := input_key; idx := input_idx; len := input_len)
+  net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -982,10 +982,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** количество значений
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L4794):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_abin_cnt(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1000,10 +1000,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** pointer на адрес ipv4 или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L4754):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_addr(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1018,10 +1018,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** pointer на адрес ipv6 или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L4741):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_addr6(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1036,10 +1036,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** двоичные данные pointer или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L4713):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_bin(dns_rr := input_dns_rr; key := input_key; len := input_len)
+  net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1054,10 +1054,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** class
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L4444):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_class(rr := input_rr)
+  net\dns\cares\ares_dns_rr_get_class(input_rr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1072,10 +1072,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** array ключей, связанных с record ресурса
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L4549):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_keys(type := input_type; cnt := input_cnt)
+  net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1090,10 +1090,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** Имя
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L4466):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_name(rr := input_rr)
+  net\dns\cares\ares_dns_rr_get_name(input_rr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1108,10 +1108,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** Ключ/идентификатор опции в случае успеха, 65535 в случае неправильного использования.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L4836):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_opt(dns_rr := input_dns_rr; key := input_key; idx := input_idx; val := input_val; val_len := input_val_len)
+  net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1126,10 +1126,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_TRUE при успехе, ARES_FALSE при неправильном использовании.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L4695):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_opt_byid(dns_rr := input_dns_rr; key := input_key; opt := input_opt; val := input_val; val_len := input_val_len)
+  net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1144,10 +1144,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** count или 0, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L4802):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_opt_cnt(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1162,10 +1162,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** string pointer или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L4728):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_str(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1180,10 +1180,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** TTL
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L4477):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_ttl(rr := input_rr)
+  net\dns\cares\ares_dns_rr_get_ttl(input_rr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1198,10 +1198,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** type
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L4455):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_type(rr := input_rr)
+  net\dns\cares\ares_dns_rr_get_type(input_rr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1216,10 +1216,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** 16-битное integer без знака
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L4780):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_u16(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1234,10 +1234,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** 32-битное integer без знака
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L4815):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_u32(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1252,10 +1252,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** 8-битное integer без знака
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L4767):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_u8(dns_rr := input_dns_rr; key := input_key)
+  net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1276,10 +1276,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L5665):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_create(dnsrec := input_dnsrec; id := input_id; flags := input_flags; opcode := input_opcode; rcode := input_rcode)
+  net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1298,10 +1298,10 @@ DNS превращает имя в адрес и возвращает други
 
   Уничтожить object record DNS.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L5791):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_destroy(dnsrec := input_dnsrec)
+  net\dns\cares\ares_dns_record_destroy(input_dnsrec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1325,10 +1325,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_TRUE в случае успеха, ARES_FALSE в случае ошибки использования.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L5399):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_set_id(dnsrec := input_dnsrec; id := input_id)
+  net\dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1343,10 +1343,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L5466):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_addr(dns_rr := input_dns_rr; key := input_key; addr := input_addr)
+  net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1361,10 +1361,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L5565):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_addr6(dns_rr := input_dns_rr; key := input_key; addr := input_addr)
+  net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1379,10 +1379,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L5528):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_bin(dns_rr := input_dns_rr; key := input_key; val := input_val; len := input_len)
+  net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1397,10 +1397,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L5548):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_opt(dns_rr := input_dns_rr; key := input_key; opt := input_opt; val := input_val; val_len := input_val_len)
+  net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1415,10 +1415,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L5582):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_str(dns_rr := input_dns_rr; key := input_key; val := input_val)
+  net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1433,10 +1433,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L5498):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_u16(dns_rr := input_dns_rr; key := input_key; val := input_val)
+  net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1451,10 +1451,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L5616):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_u32(dns_rr := input_dns_rr; key := input_key; val := input_val)
+  net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1469,10 +1469,10 @@ DNS превращает имя в адрес и возвращает други
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L5449):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_u8(dns_rr := input_dns_rr; key := input_key; val := input_val)
+  net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1494,10 +1494,10 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L4909)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L4909):**
 
   ```lm2
-  net\dns\cares\ares_expand_name(encoded := input_encoded; abuf := input_abuf; alen := input_alen; s := input_s; enclen := input_enclen)
+  net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1508,10 +1508,10 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L4891)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L4891):**
 
   ```lm2
-  net\dns\cares\ares_expand_string(encoded := input_encoded; abuf := input_abuf; alen := input_alen; s := input_s; enclen := input_enclen)
+  net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1522,10 +1522,10 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L4516)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L4516):**
 
   ```lm2
-  net\dns\cares\ares_free_hostent(host := input_host)
+  net\dns\cares\ares_free_hostent(input_host)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1536,10 +1536,10 @@ DNS превращает имя в адрес и возвращает други
 
 - [`net\dns\ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L4498)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L4498):**
 
   ```lm2
-  net\dns\cares\ares_freeaddrinfo(ai := input_ai)
+  net\dns\cares\ares_freeaddrinfo(input_ai)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1556,10 +1556,10 @@ DNS превращает имя в адрес и возвращает други
   автор:
   Пол Викси, 1996.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L4965):**
 
   ```lm2
-  net\dns\cares\ares_inet_ntop(af := input_af; src := input_src; dst := input_dst; size := input_size)
+  net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1575,10 +1575,10 @@ DNS превращает имя в адрес и возвращает други
   **Результат:** 1 в случае успеха, 0, если src не является допустимым адресом для af (как это делает POSIX
   inet_pton()  для любого неразбираемого ввода), или -1 с errno, установленным в EAFNOSUPPORT, если af не поддерживается.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L4947):**
 
   ```lm2
-  net\dns\cares\ares_inet_pton(af := input_af; src := input_src; dst := input_dst)
+  net\dns\cares\ares_inet_pton(input_af input_src input_dst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1602,7 +1602,7 @@ Examples:
         @: dst
         return: int
         run:
-            return: net\dns\ares_inet_pton(af := af; src := src; dst := dst)
+            return: net\dns\ares_inet_pton(af src dst)
 ```
 
 Нативные входы этого примера:
@@ -1652,10 +1652,10 @@ Resolver хранит серверы, параметры и активные з�
 
   ares_cancel() отменяет все текущие запросы/решения, которые могут происходить на данном канале. Он не убивает канал, используйте для этого ares_destroy().
 
-  **Форма вызова:**
+  **Форма вызова [`ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L5771):**
 
   ```lm2
-  net\dns\cares\ares_cancel(channel := input_channel)
+  net\dns\cares\ares_cancel(input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1668,10 +1668,10 @@ Resolver хранит серверы, параметры и активные з�
 
   ares_dup() дублирует handle канала со всеми его параметрами и возвращает новый handle канала.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_dup`](../../docs/core_catalog/bindings/net.lm2#L5629):**
 
   ```lm2
-  net\dns\cares\ares_dup(dest := input_dest; src := input_src)
+  net\dns\cares\ares_dup(input_dest input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1682,7 +1682,7 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_fds`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_a0a0c8239d43796e)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_fds`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L906)
 
@@ -1692,7 +1692,7 @@ Resolver хранит серверы, параметры и активные з�
 
   На проводе произошло что-то интересное, или произошел timeout. Посмотрите, что происходит, и отреагируйте соответствующим образом.
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_process`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares_process.c:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_process.c#L406) · [ares.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L918)
 
@@ -1700,10 +1700,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L5046)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L5046):**
 
   ```lm2
-  net\dns\cares\ares_process_fd(channel := input_channel; read_fd := input_read_fd; write_fd := input_write_fd)
+  net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1718,10 +1718,10 @@ Resolver хранит серверы, параметры и активные з�
 
   **Результат:** ARES_ENOMEM при нехватке memory, ARES_EFORMERR при неправильном использовании, в противном случае ARES_SUCCESS
 
-  **Форма вызова:**
+  **Форма вызова [`ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L5109):**
 
   ```lm2
-  net\dns\cares\ares_process_fds(channel := input_channel; events := input_events; nevents := input_nevents; flags := input_flags)
+  net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1732,10 +1732,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L5781)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L5781):**
 
   ```lm2
-  net\dns\cares\ares_process_pending_write(channel := input_channel)
+  net\dns\cares\ares_process_pending_write(input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1750,10 +1750,10 @@ Resolver хранит серверы, параметры и активные з�
 
   **Результат:** Количество активных запросов к серверам
 
-  **Форма вызова:**
+  **Форма вызова [`ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L4369):**
 
   ```lm2
-  net\dns\cares\ares_queue_active_queries(channel := input_channel)
+  net\dns\cares\ares_queue_active_queries(input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1768,10 +1768,10 @@ Resolver хранит серверы, параметры и активные з�
 
   **Результат:** ARES_ENOTIMP, если не реализована поддержка потоков, ARES_ETIMEOUT, если истекает запрошенный timeout, ARES_SUCCESS, когда queue пуста.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L5294):**
 
   ```lm2
-  net\dns\cares\ares_queue_wait_empty(channel := input_channel; timeout_ms := input_timeout_ms)
+  net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1782,10 +1782,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L4592)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L4592):**
 
   ```lm2
-  net\dns\cares\ares_save_options(channel := input_channel; options := input_options; optmask := input_optmask)
+  net\dns\cares\ares_save_options(input_channel input_options input_optmask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1796,10 +1796,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L4526)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L4526):**
 
   ```lm2
-  net\dns\cares\ares_strerror(code := input_code)
+  net\dns\cares\ares_strerror(input_code)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1814,7 +1814,7 @@ Resolver хранит серверы, параметры и активные з�
 
   **Результат:** ARES_TRUE, если он создан с потокобезопасностью, ARES_FALSE, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L5701):**
 
   ```lm2
   net\dns\cares\ares_threadsafety()
@@ -1828,10 +1828,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L4606)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L4606):**
 
   ```lm2
-  net\dns\cares\ares_timeout(channel := input_channel; maxtv := input_maxtv; tv := input_tv)
+  net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1848,10 +1848,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L5776)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L5776):**
 
   ```lm2
-  net\dns\cares\ares_destroy(channel := input_channel)
+  net\dns\cares\ares_destroy(input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1862,10 +1862,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L4507)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L4507):**
 
   ```lm2
-  net\dns\cares\ares_destroy_options(options := input_options)
+  net\dns\cares\ares_destroy_options(input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1878,10 +1878,10 @@ Resolver хранит серверы, параметры и активные з�
 
   * ares_free_data() — внешняя function API. * * Эта function должна использоваться приложением для освобождения memory данных, * которая была выделена внутри некоторой function c-ares и для которой pointer * уже был возвращен вызывающему приложению. Список * function c-ares, возвращающих pointer, которые необходимо освободить с помощью этой * function: * * ares_get_servers() * ares_parse_srv_reply() * ares_parse_txt_reply()
 
-  **Форма вызова:**
+  **Форма вызова [`ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L5734):**
 
   ```lm2
-  net\dns\cares\ares_free_data(dataptr := input_dataptr)
+  net\dns\cares\ares_free_data(input_dataptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1892,10 +1892,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L5742)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L5742):**
 
   ```lm2
-  net\dns\cares\ares_free_string(str := input_str)
+  net\dns\cares\ares_free_string(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1906,7 +1906,7 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L5721)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L5721):**
 
   ```lm2
   net\dns\cares\ares_library_cleanup()
@@ -1929,7 +1929,7 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_get_servers`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_3a76d772a579a006)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_get_servers`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1191)
 
@@ -1937,10 +1937,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L4357)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L4357):**
 
   ```lm2
-  net\dns\cares\ares_get_servers_csv(channel := input_channel)
+  net\dns\cares\ares_get_servers_csv(input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1951,7 +1951,7 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_get_servers_ports`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_de6cfc047109d74b)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_get_servers_ports`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1196)
 
@@ -1959,7 +1959,7 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_getsock`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_288ca4cd988aecea)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_getsock`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L911)
 
@@ -1967,10 +1967,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_version`](../../docs/core_catalog/bindings/net.lm2#L5801)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_version`](../../docs/core_catalog/bindings/net.lm2#L5801):**
 
   ```lm2
-  net\dns\cares\ares_version(version := input_version)
+  net\dns\cares\ares_version(input_version)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1992,7 +1992,7 @@ Resolver хранит серверы, параметры и активные з�
 
   Из бионических источников
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_init`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares_init.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_init.c#L51) · [ares.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L495)
 
@@ -2000,10 +2000,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L5643)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L5643):**
 
   ```lm2
-  net\dns\cares\ares_init_options(channelptr := input_channelptr; options := input_options; optmask := input_optmask)
+  net\dns\cares\ares_init_options(input_channelptr input_options input_optmask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2014,7 +2014,7 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L5709)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L5709):**
 
   ```lm2
   net\dns\cares\ares_library_android_initialized()
@@ -2028,10 +2028,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L4535)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L4535):**
 
   ```lm2
-  net\dns\cares\ares_library_init(flags := input_flags)
+  net\dns\cares\ares_library_init(input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2042,10 +2042,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L4347)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L4347):**
 
   ```lm2
-  net\dns\cares\ares_library_init_android(connectivity_manager := input_connectivity_manager)
+  net\dns\cares\ares_library_init_android(input_connectivity_manager)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2056,10 +2056,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L5751)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L5751):**
 
   ```lm2
-  net\dns\cares\ares_library_init_jvm(jvm := input_jvm)
+  net\dns\cares\ares_library_init_jvm(input_jvm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2070,10 +2070,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L4981)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L4981):**
 
   ```lm2
-  net\dns\cares\ares_library_init_mem(flags := input_flags; amalloc := input_amalloc; afree := input_afree; arealloc := input_arealloc)
+  net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2084,7 +2084,7 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L5714)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L5714):**
 
   ```lm2
   net\dns\cares\ares_library_initialized()
@@ -2098,10 +2098,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L5761)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L5761):**
 
   ```lm2
-  net\dns\cares\ares_reinit(channel := input_channel)
+  net\dns\cares\ares_reinit(input_channel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2124,10 +2124,10 @@ Resolver хранит серверы, параметры и активные з�
 
   local_dev_name должен заканчиваться нулем.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L5181):**
 
   ```lm2
-  net\dns\cares\ares_set_local_dev(channel := input_channel; local_dev_name := input_local_dev_name)
+  net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2140,10 +2140,10 @@ Resolver хранит серверы, параметры и активные з�
 
   Следующие 3 настраивают локальную binding для исходящего соединения socket. Используйте их для указания источника IP и/или сетевого устройства в многосетевых системах.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L5307):**
 
   ```lm2
-  net\dns\cares\ares_set_local_ip4(channel := input_channel; local_ip := input_local_ip)
+  net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2156,10 +2156,10 @@ Resolver хранит серверы, параметры и активные з�
 
   local_ip6 должен иметь длину 16 byte.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L5260):**
 
   ```lm2
-  net\dns\cares\ares_set_local_ip6(channel := input_channel; local_ip6 := input_local_ip6)
+  net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2170,10 +2170,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L4994)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L4994):**
 
   ```lm2
-  net\dns\cares\ares_set_pending_write_cb(channel := input_channel; callback := input_callback; user_data := input_user_data)
+  net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2184,10 +2184,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L5007)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L5007):**
 
   ```lm2
-  net\dns\cares\ares_set_server_state_callback(channel := input_channel; callback := input_callback; user_data := input_user_data)
+  net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2198,7 +2198,7 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_set_servers`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b1ad1ac624ed6bd5)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_set_servers`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1176)
 
@@ -2208,10 +2208,10 @@ Resolver хранит серверы, параметры и активные з�
 
   format входящей string: хост[:порт][,хост[:порт]]...
 
-  **Форма вызова:**
+  **Форма вызова [`ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L5193):**
 
   ```lm2
-  net\dns\cares\ares_set_servers_csv(channel := input_channel; servers := input_servers)
+  net\dns\cares\ares_set_servers_csv(input_channel input_servers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2222,7 +2222,7 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_set_servers_ports`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_9e7d233b6a4276af)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_set_servers_ports`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1181)
 
@@ -2230,10 +2230,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L5199)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L5199):**
 
   ```lm2
-  net\dns\cares\ares_set_servers_ports_csv(channel := input_channel; servers := input_servers)
+  net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2244,10 +2244,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L5033)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L5033):**
 
   ```lm2
-  net\dns\cares\ares_set_socket_callback(channel := input_channel; callback := input_callback; user_data := input_user_data)
+  net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2258,10 +2258,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L5020)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L5020):**
 
   ```lm2
-  net\dns\cares\ares_set_socket_configure_callback(channel := input_channel; callback := input_callback; user_data := input_user_data)
+  net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2272,7 +2272,7 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_set_socket_functions`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_6d43c933f0fe6dc6)
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `ares_set_socket_functions`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [ares.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L579)
 
@@ -2284,10 +2284,10 @@ Resolver хранит серверы, параметры и активные з�
 
   **Результат:** ARES_SUCCESS в случае успеха или другой error code, например ARES_EFORMERR, в случае неправильного использования.
 
-  **Форма вызова:**
+  **Форма вызова [`ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L5229):**
 
   ```lm2
-  net\dns\cares\ares_set_socket_functions_ex(channel := input_channel; funcs := input_funcs; user_data := input_user_data)
+  net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2298,10 +2298,10 @@ Resolver хранит серверы, параметры и активные з�
 
 - [`net\dns\ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L5210)
 
-  **Форма вызова:**
+  **Форма вызова [`ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L5210):**
 
   ```lm2
-  net\dns\cares\ares_set_sortlist(channel := input_channel; sortstr := input_sortstr)
+  net\dns\cares\ares_set_sortlist(input_channel input_sortstr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -34,10 +34,10 @@
 
   function низкого уровня для преобразования выборок по закону A в выборки с плавающей запятой IEEE 32-bit.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3592):**
 
   ```lm2
-  audio\dr_wav\drwav_alaw_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -50,10 +50,10 @@
 
   function низкого уровня для преобразования выборок A-law в подписанные 16-битные выборки PCM.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3303):**
 
   ```lm2
-  audio\dr_wav\drwav_alaw_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,10 +66,10 @@
 
   function низкого уровня для преобразования выборок A-law в подписанные 32-битные выборки PCM.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3384):**
 
   ```lm2
-  audio\dr_wav\drwav_alaw_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -80,10 +80,10 @@
 
 - [`audio\drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L2411)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L2411):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_f32(data := input_data)
+  audio\dr_wav\drwav_bytes_to_f32(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -94,10 +94,10 @@
 
 - [`audio\drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2356)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2356):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_s16(data := input_data)
+  audio\dr_wav\drwav_bytes_to_s16(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -108,10 +108,10 @@
 
 - [`audio\drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L2365)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L2365):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_s32(data := input_data)
+  audio\dr_wav\drwav_bytes_to_s32(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,10 +122,10 @@
 
 - [`audio\drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L2374)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L2374):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_s64(data := input_data)
+  audio\dr_wav\drwav_bytes_to_s64(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -138,10 +138,10 @@
 
   Преобразует byte из stream WAV в размерный type с собственным порядком byte.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L2384):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_u16(data := input_data)
+  audio\dr_wav\drwav_bytes_to_u16(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -152,10 +152,10 @@
 
 - [`audio\drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L2393)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L2393):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_u32(data := input_data)
+  audio\dr_wav\drwav_bytes_to_u32(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -166,10 +166,10 @@
 
 - [`audio\drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L2402)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L2402):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_u64(data := input_data)
+  audio\dr_wav\drwav_bytes_to_u64(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -182,10 +182,10 @@
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 32-bit в выборки 16-bit PCM со знаком.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3342):**
 
   ```lm2
-  audio\dr_wav\drwav_f32_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -198,10 +198,10 @@
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 32-bit в выборки 32-bit PCM со знаком.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3423):**
 
   ```lm2
-  audio\dr_wav\drwav_f32_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -214,10 +214,10 @@
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки с плавающей запятой IEEE 32-bit.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3550):**
 
   ```lm2
-  audio\dr_wav\drwav_f64_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -230,10 +230,10 @@
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки 16-bit PCM со знаком.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3275):**
 
   ```lm2
-  audio\dr_wav\drwav_f64_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -246,10 +246,10 @@
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки 32-bit PCM со знаком.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3356):**
 
   ```lm2
-  audio\dr_wav\drwav_f64_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -260,10 +260,10 @@
 
 - [`audio\drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L2333)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L2333):**
 
   ```lm2
-  audio\dr_wav\drwav_fmt_get_format(pFMT := input_pFMT)
+  audio\dr_wav\drwav_fmt_get_format(input_pFMT)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -276,10 +276,10 @@
 
   Сравнивает четырехсимвольный код с целью проверки type фрагмента RIFF.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L2566):**
 
   ```lm2
-  audio\dr_wav\drwav_fourcc_equal(a := input_a; b := input_b)
+  audio\dr_wav\drwav_fourcc_equal(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -292,10 +292,10 @@
 
   Освобождает данные, которые были выделены внутри dr_wav.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L2689):**
 
   ```lm2
-  audio\dr_wav\drwav_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -308,10 +308,10 @@
 
   Получает текущую позицию чтения в frame PCM.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3436):**
 
   ```lm2
-  audio\dr_wav\drwav_get_cursor_in_pcm_frames(pWav := input_pWav; pCursor := input_pCursor)
+  audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -324,10 +324,10 @@
 
   Получает длину файла.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3448):**
 
   ```lm2
-  audio\dr_wav\drwav_get_length_in_pcm_frames(pWav := input_pWav; pLength := input_pLength)
+  audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -340,10 +340,10 @@
 
   Сравнивает GUID с целью проверки type чанка Wave64.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2346):**
 
   ```lm2
-  audio\dr_wav\drwav_guid_equal(a := input_a; b := input_b)
+  audio\dr_wav\drwav_guid_equal(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -356,10 +356,10 @@
 
   Инициализирует предварительно выделенный object drwav для чтения.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L2736):**
 
   ```lm2
-  audio\dr_wav\drwav_init(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -370,10 +370,10 @@
 
 - [`audio\drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L2715)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L2715):**
 
   ```lm2
-  audio\dr_wav\drwav_init_ex(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; onChunk := input_onChunk; pReadSeekTellUserData := input_pReadSeekTellUserData; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell input_onChunk input_pReadSeekTellUserData input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -386,10 +386,10 @@
 
   Помощник для инициализации волнового файла для чтения с помощью stdio.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2967):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file(pWav := input_pWav; filename := input_filename; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -400,10 +400,10 @@
 
 - [`audio\drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L2952)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L2952):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_ex(pWav := input_pWav; filename := input_filename; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -414,10 +414,10 @@
 
 - [`audio\drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3180)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3180):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_ex_w(pWav := input_pWav; filename := input_filename; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -428,10 +428,10 @@
 
 - [`audio\drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3210)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3210):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_w(pWav := input_pWav; filename := input_filename; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -442,10 +442,10 @@
 
 - [`audio\drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2932)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2932):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_with_metadata(pWav := input_pWav; filename := input_filename; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -456,10 +456,10 @@
 
 - [`audio\drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3196)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3196):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_with_metadata_w(pWav := input_pWav; filename := input_filename; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_flags input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -472,10 +472,10 @@
 
   Помощник для инициализации loader из заранее выделенного buffer memory.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3120):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory(pWav := input_pWav; data := input_data; dataSize := input_dataSize; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -486,10 +486,10 @@
 
 - [`audio\drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3160)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3160):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_ex(pWav := input_pWav; data := input_data; dataSize := input_dataSize; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -500,10 +500,10 @@
 
 - [`audio\drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3138)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3138):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_with_metadata(pWav := input_pWav; data := input_data; dataSize := input_dataSize; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSize input_flags input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -514,10 +514,10 @@
 
 - [`audio\drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2758)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2758):**
 
   ```lm2
-  audio\dr_wav\drwav_init_with_metadata(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_flags input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -530,10 +530,10 @@
 
   function низкого уровня для преобразования выборок U-law в выборки IEEE 32-bit с плавающей запятой.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3600):**
 
   ```lm2
-  audio\dr_wav\drwav_mulaw_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -546,10 +546,10 @@
 
   function низкого уровня для преобразования выборок U-law в подписанные 16-битные выборки PCM.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3311):**
 
   ```lm2
-  audio\dr_wav\drwav_mulaw_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -562,10 +562,10 @@
 
   function низкого уровня для преобразования выборок U-law в подписанные 32-битные выборки PCM.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3392):**
 
   ```lm2
-  audio\dr_wav\drwav_mulaw_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -578,10 +578,10 @@
 
   function низкого уровня для преобразования signed 16-битных выборок PCM в IEEE 32-bit выборки с плавающей запятой.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3564):**
 
   ```lm2
-  audio\dr_wav\drwav_s16_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -594,10 +594,10 @@
 
   function низкого уровня для преобразования signed 16-битных выборок PCM в подписанные 32-битовые выборки PCM.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3370):**
 
   ```lm2
-  audio\dr_wav\drwav_s16_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -610,10 +610,10 @@
 
   function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы IEEE 32-bit с плавающей запятой.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3609):**
 
   ```lm2
-  audio\dr_wav\drwav_s24_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -626,10 +626,10 @@
 
   function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы 16-bit PCM со знаком.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3320):**
 
   ```lm2
-  audio\dr_wav\drwav_s24_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -642,10 +642,10 @@
 
   function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы 32-bit PCM со знаком.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3401):**
 
   ```lm2
-  audio\dr_wav\drwav_s24_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -658,10 +658,10 @@
 
   function низкого уровня для преобразования signed 32-битных выборок PCM в IEEE 32-bit выборки с плавающей запятой.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3578):**
 
   ```lm2
-  audio\dr_wav\drwav_s32_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -674,10 +674,10 @@
 
   function низкого уровня для преобразования signed 32-битных выборок PCM в подписанные 16-битовые выборки PCM.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3289):**
 
   ```lm2
-  audio\dr_wav\drwav_s32_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -690,10 +690,10 @@
 
   Ищет заданный frame PCM.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2771):**
 
   ```lm2
-  audio\dr_wav\drwav_seek_to_pcm_frame(pWav := input_pWav; targetFrameIndex := input_targetFrameIndex)
+  audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -706,10 +706,10 @@
 
   Возьмите на себя ответственность за object метаданных, которые были выделены с помощью одного из вызовов function init_with_metadata(). function init_with_metdata выполняют выделение одной heap для этих метаданных.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3648):**
 
   ```lm2
-  audio\dr_wav\drwav_take_ownership_of_metadata(pWav := input_pWav)
+  audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -722,10 +722,10 @@
 
   function низкого уровня для преобразования unsigned выборок 8-bit PCM в выборки с плавающей запятой IEEE 32-bit.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3617):**
 
   ```lm2
-  audio\dr_wav\drwav_u8_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -738,10 +738,10 @@
 
   function низкого уровня для преобразования unsigned 8-битных выборок PCM в signed 16-битовые выборки PCM.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3328):**
 
   ```lm2
-  audio\dr_wav\drwav_u8_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -754,10 +754,10 @@
 
   function низкого уровня для преобразования unsigned 8-битных выборок PCM в signed 32-битовые выборки PCM.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3409):**
 
   ```lm2
-  audio\dr_wav\drwav_u8_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -770,10 +770,10 @@
 
   Деинициализирует данный object drwav.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L3637):**
 
   ```lm2
-  audio\dr_wav\drwav_uninit(pWav := input_pWav)
+  audio\dr_wav\drwav_uninit(input_pWav)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -786,10 +786,10 @@
 
   flag для передачи в drwav_init_ex() и т. д.
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L3662):**
 
   ```lm2
-  audio\dr_wav\drwav_version(pMajor := input_pMajor; pMinor := input_pMinor; pRevision := input_pRevision)
+  audio\dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -800,7 +800,7 @@
 
 - [`audio\drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L3626)
 
-  **Форма вызова:**
+  **Форма вызова [`drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L3626):**
 
   ```lm2
   audio\dr_wav\drwav_version_string()
@@ -825,7 +825,7 @@ Examples:
         c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5: data
         return: c.drwav_int16
         run:
-            return: audio\drwav_bytes_to_s16(data := data)
+            return: audio\drwav_bytes_to_s16(data)
 ```
 
 Нативные входы этого примера:
@@ -852,10 +852,10 @@ Examples:
 
 - [`audio\ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L42677)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L42677):**
 
   ```lm2
-  audio\miniaudio\ma_default_vfs_init(pVFS := input_pVFS; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_default_vfs_init(input_pVFS input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -866,10 +866,10 @@ Examples:
 
 - [`audio\ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L46773)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L46773):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_close(pVFS := input_pVFS; file := input_file)
+  audio\miniaudio\ma_vfs_close(input_pVFS input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -880,10 +880,10 @@ Examples:
 
 - [`audio\ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L46839)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L46839):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_info(pVFS := input_pVFS; file := input_file; pInfo := input_pInfo)
+  audio\miniaudio\ma_vfs_info(input_pVFS input_file input_pInfo)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -894,10 +894,10 @@ Examples:
 
 - [`audio\ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L46675)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L46675):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_open(pVFS := input_pVFS; pFilePath := input_pFilePath; openMode := input_openMode; pFile := input_pFile)
+  audio\miniaudio\ma_vfs_open(input_pVFS input_pFilePath input_openMode input_pFile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -908,10 +908,10 @@ Examples:
 
 - [`audio\ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L46693)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L46693):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_open_and_read_file(pVFS := input_pVFS; pFilePath := input_pFilePath; ppData := input_ppData; pSize := input_pSize; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_vfs_open_and_read_file(input_pVFS input_pFilePath input_ppData input_pSize input_pAllocationCallbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -922,10 +922,10 @@ Examples:
 
 - [`audio\ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L46729)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L46729):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_open_w(pVFS := input_pVFS; pFilePath := input_pFilePath; openMode := input_openMode; pFile := input_pFile)
+  audio\miniaudio\ma_vfs_open_w(input_pVFS input_pFilePath input_openMode input_pFile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -936,10 +936,10 @@ Examples:
 
 - [`audio\ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L46825)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L46825):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_read(pVFS := input_pVFS; file := input_file; pDst := input_pDst; sizeInBytes := input_sizeInBytes; pBytesRead := input_pBytesRead)
+  audio\miniaudio\ma_vfs_read(input_pVFS input_file input_pDst input_sizeInBytes input_pBytesRead)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -950,10 +950,10 @@ Examples:
 
 - [`audio\ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L46807)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L46807):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_seek(pVFS := input_pVFS; file := input_file; offset := input_offset; origin := input_origin)
+  audio\miniaudio\ma_vfs_seek(input_pVFS input_file input_offset input_origin)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -964,10 +964,10 @@ Examples:
 
 - [`audio\ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L46853)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L46853):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_tell(pVFS := input_pVFS; file := input_file; pCursor := input_pCursor)
+  audio\miniaudio\ma_vfs_tell(input_pVFS input_file input_pCursor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -978,10 +978,10 @@ Examples:
 
 - [`audio\ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L46791)
 
-  **Форма вызова:**
+  **Форма вызова [`ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L46791):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_write(pVFS := input_pVFS; file := input_file; pSrc := input_pSrc; sizeInBytes := input_sizeInBytes; pBytesWritten := input_pBytesWritten)
+  audio\miniaudio\ma_vfs_write(input_pVFS input_file input_pSrc input_sizeInBytes input_pBytesWritten)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

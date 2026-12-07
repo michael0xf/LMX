@@ -17,11 +17,11 @@ Work:
     return: int
     use:
         throws: ResourceFailure
-        Event\run(1; mode = 2)
+        Event\run(1, mode = 2)
         @: resource @Resource
         finally:
-            Event\run(3; mode = 3 || mode = 4)
-        Event\run(2; mode = 1 || mode = 4)
+            Event\run(3, mode = 3 || mode = 4)
+        Event\run(2, mode = 1 || mode = 4)
         return: resource\value + resource\width
 
 Example:

@@ -41,10 +41,10 @@ Window selects the window whose unfinished IME composition is cleared.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L2887):**
 
   ```lm2
-  io\input\sdl\ClearComposition(window := input_window)
+  io\input\sdl\ClearComposition(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,10 +66,10 @@ Name is the textual key name for GetKeyFromName; key is an SDL_Keycode for the r
   **Result:** key code, or `SDLK_UNKNOWN` if the name wasn't recognized; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L926):**
 
   ```lm2
-  io\input\sdl\GetKeyFromName(name := input_name)
+  io\input\sdl\GetKeyFromName(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -84,10 +84,10 @@ Name is the textual key name for GetKeyFromName; key is an SDL_Keycode for the r
 
   **Result:** a UTF-8 encoded string of the key name.
 
-  **Call shape:**
+  **Call shape [`SDL_GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L705):**
 
   ```lm2
-  io\input\sdl\GetKeyName(key := input_key)
+  io\input\sdl\GetKeyName(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -114,10 +114,10 @@ Key codes and text input have separate representations; use the form matching th
 
   **Result:** the SDL_Keycode that corresponds to the given SDL_Scancode.
 
-  **Call shape:**
+  **Call shape [`SDL_GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1156):**
 
   ```lm2
-  io\input\sdl\GetKeyFromScancode(scancode := input_scancode; modstate := input_modstate; key_event := input_key_event)
+  io\input\sdl\GetKeyFromScancode(input_scancode input_modstate input_key_event)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -132,7 +132,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **Result:** the window with keyboard focus.
 
-  **Call shape:**
+  **Call shape [`SDL_GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2278):**
 
   ```lm2
   io\input\sdl\GetKeyboardFocus()
@@ -151,10 +151,10 @@ Key codes and text input have separate representations; use the form matching th
   **Result:** the name of the selected keyboard or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L693):**
 
   ```lm2
-  io\input\sdl\GetKeyboardNameForID(instance_id := input_instance_id)
+  io\input\sdl\GetKeyboardNameForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,10 +169,10 @@ Key codes and text input have separate representations; use the form matching th
 
   **Result:** a pointer to an array of key states.
 
-  **Call shape:**
+  **Call shape [`SDL_GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3048):**
 
   ```lm2
-  io\input\sdl\GetKeyboardState(numkeys := input_numkeys)
+  io\input\sdl\GetKeyboardState(input_numkeys)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -189,10 +189,10 @@ Key codes and text input have separate representations; use the form matching th
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3001):**
 
   ```lm2
-  io\input\sdl\GetKeyboards(count := input_count)
+  io\input\sdl\GetKeyboards(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -207,10 +207,10 @@ Key codes and text input have separate representations; use the form matching th
 
   **Result:** the SDL_Scancode that corresponds to the given SDL_Keycode.
 
-  **Call shape:**
+  **Call shape [`SDL_GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1125):**
 
   ```lm2
-  io\input\sdl\GetScancodeFromKey(key := input_key; modstate := input_modstate)
+  io\input\sdl\GetScancodeFromKey(input_key input_modstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -226,10 +226,10 @@ Key codes and text input have separate representations; use the form matching th
   **Result:** the SDL_Scancode, or `SDL_SCANCODE_UNKNOWN` if the name wasn't
   recognized; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L938):**
 
   ```lm2
-  io\input\sdl\GetScancodeFromName(name := input_name)
+  io\input\sdl\GetScancodeFromName(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,10 +245,10 @@ Key codes and text input have separate representations; use the form matching th
   **Result:** a pointer to the name for the scancode. If the scancode doesn't
   have a name this function returns an empty string ("").
 
-  **Call shape:**
+  **Call shape [`SDL_GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L753):**
 
   ```lm2
-  io\input\sdl\GetScancodeName(scancode := input_scancode)
+  io\input\sdl\GetScancodeName(input_scancode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -264,10 +264,10 @@ Key codes and text input have separate representations; use the form matching th
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2143):**
 
   ```lm2
-  io\input\sdl\GetTextInputArea(window := input_window; rect := input_rect; cursor := input_cursor)
+  io\input\sdl\GetTextInputArea(input_window input_rect input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -282,7 +282,7 @@ Key codes and text input have separate representations; use the form matching th
 
   **Result:** true if a keyboard is connected, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2192):**
 
   ```lm2
   io\input\sdl\HasKeyboard()
@@ -301,7 +301,7 @@ Key codes and text input have separate representations; use the form matching th
   **Result:** true if the platform has some screen keyboard support or false if
   not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2206):**
 
   ```lm2
   io\input\sdl\HasScreenKeyboardSupport()
@@ -317,7 +317,7 @@ Key codes and text input have separate representations; use the form matching th
 
   Clear the state of the keyboard.
 
-  **Call shape:**
+  **Call shape [`SDL_ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2305):**
 
   ```lm2
   io\input\sdl\ResetKeyboard()
@@ -335,10 +335,10 @@ Key codes and text input have separate representations; use the form matching th
 
   **Result:** true if screen keyboard is shown or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L2901):**
 
   ```lm2
-  io\input\sdl\ScreenKeyboardShown(window := input_window)
+  io\input\sdl\ScreenKeyboardShown(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,10 +354,10 @@ Key codes and text input have separate representations; use the form matching th
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1171):**
 
   ```lm2
-  io\input\sdl\SetScancodeName(scancode := input_scancode; name := input_name)
+  io\input\sdl\SetScancodeName(input_scancode input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -373,10 +373,10 @@ Key codes and text input have separate representations; use the form matching th
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2113):**
 
   ```lm2
-  io\input\sdl\SetTextInputArea(window := input_window; rect := input_rect; cursor := input_cursor)
+  io\input\sdl\SetTextInputArea(input_window input_rect input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -392,10 +392,10 @@ Key codes and text input have separate representations; use the form matching th
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L2908):**
 
   ```lm2
-  io\input\sdl\StartTextInput(window := input_window)
+  io\input\sdl\StartTextInput(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -411,10 +411,10 @@ Key codes and text input have separate representations; use the form matching th
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2082):**
 
   ```lm2
-  io\input\sdl\StartTextInputWithProperties(window := input_window; props := input_props)
+  io\input\sdl\StartTextInputWithProperties(input_window input_props)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -430,10 +430,10 @@ Key codes and text input have separate representations; use the form matching th
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L2915):**
 
   ```lm2
-  io\input\sdl\StopTextInput(window := input_window)
+  io\input\sdl\StopTextInput(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +448,10 @@ Key codes and text input have separate representations; use the form matching th
 
   **Result:** true if text input events are enabled else false.
 
-  **Call shape:**
+  **Call shape [`SDL_TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L2922):**
 
   ```lm2
-  io\input\sdl\TextInputActive(window := input_window)
+  io\input\sdl\TextInputActive(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,7 +472,7 @@ No arguments. Returns the current SDL_Keymod keyboard-modifier mask.
 
   **Result:** an OR'd combination of the modifier keys for the keyboard.
 
-  **Call shape:**
+  **Call shape [`SDL_GetModState`](../../docs/core_catalog/bindings/io.lm2#L2154):**
 
   ```lm2
   io\input\sdl\GetModState()
@@ -494,10 +494,10 @@ Modstate is the new SDL_Keymod mask to store as current modifier state.
 
   Set the current key modifier state for the keyboard.
 
-  **Call shape:**
+  **Call shape [`SDL_SetModState`](../../docs/core_catalog/bindings/io.lm2#L715):**
 
   ```lm2
-  io\input\sdl\SetModState(modstate := input_modstate)
+  io\input\sdl\SetModState(input_modstate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -529,10 +529,10 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L852):**
 
   ```lm2
-  io\input\sdl\CaptureMouse(enabled := input_enabled)
+  io\input\sdl\CaptureMouse(input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -548,7 +548,7 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   **Result:** `true` if the cursor is being shown, or `false` if the cursor is
   hidden.
 
-  **Call shape:**
+  **Call shape [`SDL_CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2164):**
 
   ```lm2
   io\input\sdl\CursorVisible()
@@ -566,7 +566,7 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   **Result:** true if a mouse is connected, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2199):**
 
   ```lm2
   io\input\sdl\HasMouse()
@@ -585,7 +585,7 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2213):**
 
   ```lm2
   io\input\sdl\HideCursor()
@@ -604,7 +604,7 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2241):**
 
   ```lm2
   io\input\sdl\ShowCursor()
@@ -623,10 +623,10 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L988):**
 
   ```lm2
-  io\input\sdl\WarpMouseGlobal(x := input_x; y := input_y)
+  io\input\sdl\WarpMouseGlobal(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -639,10 +639,10 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   Move the mouse cursor to the given position within the window.
 
-  **Call shape:**
+  **Call shape [`SDL_WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2127):**
 
   ```lm2
-  io\input\sdl\WarpMouseInWindow(window := input_window; x := input_x; y := input_y)
+  io\input\sdl\WarpMouseInWindow(input_window input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -669,10 +669,10 @@ Creation and initialization prepare working state; reset returns it to the start
   **Result:** the new cursor on success or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1257):**
 
   ```lm2
-  io\input\sdl\CreateAnimatedCursor(frames := input_frames; frame_count := input_frame_count; hot_x := input_hot_x; hot_y := input_hot_y)
+  io\input\sdl\CreateAnimatedCursor(input_frames input_frame_count input_hot_x input_hot_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -688,10 +688,10 @@ Creation and initialization prepare working state; reset returns it to the start
   **Result:** the new cursor on success or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2068):**
 
   ```lm2
-  io\input\sdl\CreateColorCursor(surface := input_surface; hot_x := input_hot_x; hot_y := input_hot_y)
+  io\input\sdl\CreateColorCursor(input_surface input_hot_x input_hot_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -707,10 +707,10 @@ Creation and initialization prepare working state; reset returns it to the start
   **Result:** a new cursor with the specified parameters on success or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L1239):**
 
   ```lm2
-  io\input\sdl\CreateCursor(data := input_data; mask := input_mask; w := input_w; h := input_h; hot_x := input_hot_x; hot_y := input_hot_y)
+  io\input\sdl\CreateCursor(input_data input_mask input_w input_h input_hot_x input_hot_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -726,10 +726,10 @@ Creation and initialization prepare working state; reset returns it to the start
   **Result:** a cursor on success or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L765):**
 
   ```lm2
-  io\input\sdl\CreateSystemCursor(id := input_id)
+  io\input\sdl\CreateSystemCursor(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -748,10 +748,10 @@ Cursor is the created SDL cursor to release.
 
   Free a previously-created cursor.
 
-  **Call shape:**
+  **Call shape [`SDL_DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2344):**
 
   ```lm2
-  io\input\sdl\DestroyCursor(cursor := input_cursor)
+  io\input\sdl\DestroyCursor(input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -778,7 +778,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   **Result:** the active cursor or NULL if there is no mouse.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2251):**
 
   ```lm2
   io\input\sdl\GetCursor()
@@ -797,7 +797,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   **Result:** the default cursor on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2258):**
 
   ```lm2
   io\input\sdl\GetDefaultCursor()
@@ -816,10 +816,10 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   **Result:** a 32-bit bitmask of the button state that can be bitwise-compared
   against the SDL_BUTTON_MASK(X) macro.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L2938):**
 
   ```lm2
-  io\input\sdl\GetGlobalMouseState(x := input_x; y := input_y)
+  io\input\sdl\GetGlobalMouseState(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -836,10 +836,10 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetMice`](../../docs/core_catalog/bindings/io.lm2#L3013):**
 
   ```lm2
-  io\input\sdl\GetMice(count := input_count)
+  io\input\sdl\GetMice(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -854,7 +854,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   **Result:** the window with mouse focus.
 
-  **Call shape:**
+  **Call shape [`SDL_GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2285):**
 
   ```lm2
   io\input\sdl\GetMouseFocus()
@@ -873,10 +873,10 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   **Result:** a 32-bit bitmask of the button state that can be bitwise-compared
   against the SDL_BUTTON_MASK(X) macro.
 
-  **Call shape:**
+  **Call shape [`SDL_GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L2948):**
 
   ```lm2
-  io\input\sdl\GetMouseState(x := input_x; y := input_y)
+  io\input\sdl\GetMouseState(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -892,10 +892,10 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   **Result:** a 32-bit bitmask of the button state that can be bitwise-compared
   against the SDL_BUTTON_MASK(X) macro.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L2956):**
 
   ```lm2
-  io\input\sdl\GetRelativeMouseState(x := input_x; y := input_y)
+  io\input\sdl\GetRelativeMouseState(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -910,10 +910,10 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   **Result:** true if relative mode is enabled for a window or false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2894):**
 
   ```lm2
-  io\input\sdl\GetWindowRelativeMouseMode(window := input_window)
+  io\input\sdl\GetWindowRelativeMouseMode(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -935,10 +935,10 @@ Instance_id is the SDL_MouseID of the mouse whose name is requested.
   **Result:** the name of the selected mouse, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L727):**
 
   ```lm2
-  io\input\sdl\GetMouseNameForID(instance_id := input_instance_id)
+  io\input\sdl\GetMouseNameForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -959,7 +959,7 @@ No arguments. IsMouseHaptic checks haptic support; OpenHapticFromMouse opens the
 
   **Result:** true if the mouse is haptic or false if it isn't.
 
-  **Call shape:**
+  **Call shape [`SDL_IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2220):**
 
   ```lm2
   io\input\sdl\IsMouseHaptic()
@@ -978,7 +978,7 @@ No arguments. IsMouseHaptic checks haptic support; OpenHapticFromMouse opens the
   **Result:** the haptic device identifier or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2268):**
 
   ```lm2
   io\input\sdl\OpenHapticFromMouse()
@@ -1007,10 +1007,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2335):**
 
   ```lm2
-  io\input\sdl\SetCursor(cursor := input_cursor)
+  io\input\sdl\SetCursor(input_cursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1026,10 +1026,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1140):**
 
   ```lm2
-  io\input\sdl\SetRelativeMouseTransform(callback := input_callback; userdata := input_userdata)
+  io\input\sdl\SetRelativeMouseTransform(input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1045,10 +1045,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2096):**
 
   ```lm2
-  io\input\sdl\SetWindowRelativeMouseMode(window := input_window; enabled := input_enabled)
+  io\input\sdl\SetWindowRelativeMouseMode(input_window input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1079,10 +1079,10 @@ Mappings associate controls on a particular device with standard gamepad control
   **Result:** 1 if a new mapping is added, 0 if an existing mapping is updated,
   -1 on failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L915):**
 
   ```lm2
-  io\input\sdl\AddGamepadMapping(mapping := input_mapping)
+  io\input\sdl\AddGamepadMapping(input_mapping)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1098,10 +1098,10 @@ Mappings associate controls on a particular device with standard gamepad control
   **Result:** the number of mappings added or -1 on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L903):**
 
   ```lm2
-  io\input\sdl\AddGamepadMappingsFromFile(file := input_file)
+  io\input\sdl\AddGamepadMappingsFromFile(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1117,10 +1117,10 @@ Mappings associate controls on a particular device with standard gamepad control
   **Result:** the number of mappings added or -1 on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L1766):**
 
   ```lm2
-  io\input\sdl\AddGamepadMappingsFromIO(src := input_src; closeio := input_closeio)
+  io\input\sdl\AddGamepadMappingsFromIO(input_src input_closeio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1138,10 +1138,10 @@ Mappings associate controls on a particular device with standard gamepad control
   single allocation that should be freed with SDL_free() when it is
   no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L1602):**
 
   ```lm2
-  io\input\sdl\GetGamepadBindings(gamepad := input_gamepad; count := input_count)
+  io\input\sdl\GetGamepadBindings(input_gamepad input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1158,10 +1158,10 @@ Mappings associate controls on a particular device with standard gamepad control
   available; call SDL_GetError() for more information. This should
   be freed with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L2549):**
 
   ```lm2
-  io\input\sdl\GetGamepadMapping(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadMapping(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1178,10 +1178,10 @@ Mappings associate controls on a particular device with standard gamepad control
   information. This should be freed with SDL_free() when it is no
   longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L381):**
 
   ```lm2
-  io\input\sdl\GetGamepadMappingForGUID(guid := input_guid)
+  io\input\sdl\GetGamepadMappingForGUID(input_guid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1197,10 +1197,10 @@ Mappings associate controls on a particular device with standard gamepad control
   **Result:** the mapping string. Returns NULL if no mapping is available. This
   should be freed with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L681):**
 
   ```lm2
-  io\input\sdl\GetGamepadMappingForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadMappingForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1218,10 +1218,10 @@ Mappings associate controls on a particular device with standard gamepad control
   single allocation that should be freed with SDL_free() when it is
   no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3037):**
 
   ```lm2
-  io\input\sdl\GetGamepadMappings(count := input_count)
+  io\input\sdl\GetGamepadMappings(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1237,7 +1237,7 @@ Mappings associate controls on a particular device with standard gamepad control
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2234):**
 
   ```lm2
   io\input\sdl\ReloadGamepadMappings()
@@ -1256,10 +1256,10 @@ Mappings associate controls on a particular device with standard gamepad control
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1110):**
 
   ```lm2
-  io\input\sdl\SetGamepadMapping(instance_id := input_instance_id; mapping := input_mapping)
+  io\input\sdl\SetGamepadMapping(input_instance_id input_mapping)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1287,10 +1287,10 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   **Result:** the joystick instance ID, or 0 on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L891):**
 
   ```lm2
-  io\input\sdl\AttachVirtualJoystick(desc := input_desc)
+  io\input\sdl\AttachVirtualJoystick(input_desc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,10 +1306,10 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L562):**
 
   ```lm2
-  io\input\sdl\DetachVirtualJoystick(instance_id := input_instance_id)
+  io\input\sdl\DetachVirtualJoystick(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1327,10 +1327,10 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   0 if not plugged in, 1 if still present.
 
-  **Call shape:**
+  **Call shape [`SDL_GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L2481):**
 
   ```lm2
-  io\input\sdl\GamepadConnected(gamepad := input_gamepad)
+  io\input\sdl\GamepadConnected(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1345,7 +1345,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **Result:** true if gamepad events are being processed, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2171):**
 
   ```lm2
   io\input\sdl\GamepadEventsEnabled()
@@ -1363,7 +1363,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **Result:** true if a gamepad is connected, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2178):**
 
   ```lm2
   io\input\sdl\HasGamepad()
@@ -1381,7 +1381,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **Result:** true if a joystick is connected, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2185):**
 
   ```lm2
   io\input\sdl\HasJoystick()
@@ -1400,10 +1400,10 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   **Result:** true if the given joystick is supported by the gamepad interface,
   false if it isn't or it's an invalid index.
 
-  **Call shape:**
+  **Call shape [`SDL_IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L570):**
 
   ```lm2
-  io\input\sdl\IsGamepad(instance_id := input_instance_id)
+  io\input\sdl\IsGamepad(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1418,10 +1418,10 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **Result:** true if the joystick is virtual, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L577):**
 
   ```lm2
-  io\input\sdl\IsJoystickVirtual(instance_id := input_instance_id)
+  io\input\sdl\IsJoystickVirtual(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1439,10 +1439,10 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   false if not plugged in, true if still present.
 
-  **Call shape:**
+  **Call shape [`SDL_JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L2787):**
 
   ```lm2
-  io\input\sdl\JoystickConnected(joystick := input_joystick)
+  io\input\sdl\JoystickConnected(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1457,7 +1457,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   **Result:** true if joystick events are being processed, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2227):**
 
   ```lm2
   io\input\sdl\JoystickEventsEnabled()
@@ -1473,7 +1473,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   Locking for atomic access to the joystick API.
 
-  **Call shape:**
+  **Call shape [`SDL_LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2293):**
 
   ```lm2
   io\input\sdl\LockJoysticks()
@@ -1489,7 +1489,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   Unlocking for atomic access to the joystick API.
 
-  **Call shape:**
+  **Call shape [`SDL_UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2311):**
 
   ```lm2
   io\input\sdl\UnlockJoysticks()
@@ -1505,7 +1505,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   Manually pump gamepad updates if not using the loop.
 
-  **Call shape:**
+  **Call shape [`SDL_UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2317):**
 
   ```lm2
   io\input\sdl\UpdateGamepads()
@@ -1521,7 +1521,7 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   Update the current state of the open joysticks.
 
-  **Call shape:**
+  **Call shape [`SDL_UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2323):**
 
   ```lm2
   io\input\sdl\UpdateJoysticks()
@@ -1543,10 +1543,10 @@ Gamepad or joystick is the open device closed by the corresponding function.
 
   Close a gamepad previously opened with SDL_OpenGamepad().
 
-  **Call shape:**
+  **Call shape [`SDL_CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L2558):**
 
   ```lm2
-  io\input\sdl\CloseGamepad(gamepad := input_gamepad)
+  io\input\sdl\CloseGamepad(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1559,10 +1559,10 @@ Gamepad or joystick is the open device closed by the corresponding function.
 
   Close a joystick previously opened with SDL_OpenJoystick().
 
-  **Call shape:**
+  **Call shape [`SDL_CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L2875):**
 
   ```lm2
-  io\input\sdl\CloseJoystick(joystick := input_joystick)
+  io\input\sdl\CloseJoystick(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1588,10 +1588,10 @@ An axis, ball or hat value describes the current position of that input control.
 
   **Result:** true if the gamepad has this axis, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1334):**
 
   ```lm2
-  io\input\sdl\GamepadHasAxis(gamepad := input_gamepad; axis := input_axis)
+  io\input\sdl\GamepadHasAxis(input_gamepad input_axis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1606,10 +1606,10 @@ An axis, ball or hat value describes the current position of that input control.
 
   **Result:** the sfSymbolsName or NULL if the name can't be found.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1347):**
 
   ```lm2
-  io\input\sdl\GetGamepadAppleSFSymbolsNameForAxis(gamepad := input_gamepad; axis := input_axis)
+  io\input\sdl\GetGamepadAppleSFSymbolsNameForAxis(input_gamepad input_axis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1624,10 +1624,10 @@ An axis, ball or hat value describes the current position of that input control.
 
   **Result:** axis state.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1321):**
 
   ```lm2
-  io\input\sdl\GetGamepadAxis(gamepad := input_gamepad; axis := input_axis)
+  io\input\sdl\GetGamepadAxis(input_gamepad input_axis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1643,10 +1643,10 @@ An axis, ball or hat value describes the current position of that input control.
   **Result:** the SDL_GamepadAxis enum corresponding to the input string, or
   `SDL_GAMEPAD_AXIS_INVALID` if no match was found.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L950):**
 
   ```lm2
-  io\input\sdl\GetGamepadAxisFromString(str := input_str)
+  io\input\sdl\GetGamepadAxisFromString(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1663,10 +1663,10 @@ An axis, ball or hat value describes the current position of that input control.
   specified. The string returned is of the format used by
   SDL_Gamepad mapping strings.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L394):**
 
   ```lm2
-  io\input\sdl\GetGamepadStringForAxis(axis := input_axis)
+  io\input\sdl\GetGamepadStringForAxis(input_axis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1682,10 +1682,10 @@ An axis, ball or hat value describes the current position of that input control.
   **Result:** a 16-bit signed integer representing the current position of the
   axis or 0 on failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L1870):**
 
   ```lm2
-  io\input\sdl\GetJoystickAxis(joystick := input_joystick; axis := input_axis)
+  io\input\sdl\GetJoystickAxis(input_joystick input_axis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1700,10 +1700,10 @@ An axis, ball or hat value describes the current position of that input control.
 
   **Result:** true if this axis has any initial value, or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2018):**
 
   ```lm2
-  io\input\sdl\GetJoystickAxisInitialState(joystick := input_joystick; axis := input_axis; state := input_state)
+  io\input\sdl\GetJoystickAxisInitialState(input_joystick input_axis input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1719,10 +1719,10 @@ An axis, ball or hat value describes the current position of that input control.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2036):**
 
   ```lm2
-  io\input\sdl\GetJoystickBall(joystick := input_joystick; ball := input_ball; dx := input_dx; dy := input_dy)
+  io\input\sdl\GetJoystickBall(input_joystick input_ball input_dx input_dy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1737,10 +1737,10 @@ An axis, ball or hat value describes the current position of that input control.
 
   **Result:** the current hat position.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L1896):**
 
   ```lm2
-  io\input\sdl\GetJoystickHat(joystick := input_joystick; hat := input_hat)
+  io\input\sdl\GetJoystickHat(input_joystick input_hat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1756,10 +1756,10 @@ An axis, ball or hat value describes the current position of that input control.
   **Result:** the number of trackballs on success or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L2840):**
 
   ```lm2
-  io\input\sdl\GetNumJoystickBalls(joystick := input_joystick)
+  io\input\sdl\GetNumJoystickBalls(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1775,10 +1775,10 @@ An axis, ball or hat value describes the current position of that input control.
   **Result:** the number of POV hats on success or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L2854):**
 
   ```lm2
-  io\input\sdl\GetNumJoystickHats(joystick := input_joystick)
+  io\input\sdl\GetNumJoystickHats(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1794,10 +1794,10 @@ An axis, ball or hat value describes the current position of that input control.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L1926):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualAxis(joystick := input_joystick; axis := input_axis; value := input_value)
+  io\input\sdl\SetJoystickVirtualAxis(input_joystick input_axis input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1813,10 +1813,10 @@ An axis, ball or hat value describes the current position of that input control.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L1944):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualBall(joystick := input_joystick; ball := input_ball; xrel := input_xrel; yrel := input_yrel)
+  io\input\sdl\SetJoystickVirtualBall(input_joystick input_ball input_xrel input_yrel)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1832,10 +1832,10 @@ An axis, ball or hat value describes the current position of that input control.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L1960):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualHat(joystick := input_joystick; hat := input_hat; value := input_value)
+  io\input\sdl\SetJoystickVirtualHat(input_joystick input_hat input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1860,10 +1860,10 @@ Functions read button states and associate identifiers with labels.
 
   **Result:** true if the gamepad has this button, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1374):**
 
   ```lm2
-  io\input\sdl\GamepadHasButton(gamepad := input_gamepad; button := input_button)
+  io\input\sdl\GamepadHasButton(input_gamepad input_button)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1878,10 +1878,10 @@ Functions read button states and associate identifiers with labels.
 
   **Result:** the sfSymbolsName or NULL if the name can't be found.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1395):**
 
   ```lm2
-  io\input\sdl\GetGamepadAppleSFSymbolsNameForButton(gamepad := input_gamepad; button := input_button)
+  io\input\sdl\GetGamepadAppleSFSymbolsNameForButton(input_gamepad input_button)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1896,10 +1896,10 @@ Functions read button states and associate identifiers with labels.
 
   **Result:** true if the button is pressed, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1382):**
 
   ```lm2
-  io\input\sdl\GetGamepadButton(gamepad := input_gamepad; button := input_button)
+  io\input\sdl\GetGamepadButton(input_gamepad input_button)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1915,10 +1915,10 @@ Functions read button states and associate identifiers with labels.
   **Result:** the SDL_GamepadButton enum corresponding to the input string, or
   `SDL_GAMEPAD_BUTTON_INVALID` if no match was found.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L962):**
 
   ```lm2
-  io\input\sdl\GetGamepadButtonFromString(str := input_str)
+  io\input\sdl\GetGamepadButtonFromString(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1933,10 +1933,10 @@ Functions read button states and associate identifiers with labels.
 
   **Result:** the SDL_GamepadButtonLabel enum corresponding to the button label.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1361):**
 
   ```lm2
-  io\input\sdl\GetGamepadButtonLabel(gamepad := input_gamepad; button := input_button)
+  io\input\sdl\GetGamepadButtonLabel(input_gamepad input_button)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1951,10 +1951,10 @@ Functions read button states and associate identifiers with labels.
 
   **Result:** the SDL_GamepadButtonLabel enum corresponding to the button label.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1096):**
 
   ```lm2
-  io\input\sdl\GetGamepadButtonLabelForType(type := input_type; button := input_button)
+  io\input\sdl\GetGamepadButtonLabelForType(input_type input_button)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1971,10 +1971,10 @@ Functions read button states and associate identifiers with labels.
   specified. The string returned is of the format used by
   SDL_Gamepad mapping strings.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L407):**
 
   ```lm2
-  io\input\sdl\GetGamepadStringForButton(button := input_button)
+  io\input\sdl\GetGamepadStringForButton(input_button)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1989,10 +1989,10 @@ Functions read button states and associate identifiers with labels.
 
   **Result:** true if the button is pressed, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L1883):**
 
   ```lm2
-  io\input\sdl\GetJoystickButton(joystick := input_joystick; button := input_button)
+  io\input\sdl\GetJoystickButton(input_joystick input_button)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2008,10 +2008,10 @@ Functions read button states and associate identifiers with labels.
   **Result:** the number of buttons on success or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L2847):**
 
   ```lm2
-  io\input\sdl\GetNumJoystickButtons(joystick := input_joystick)
+  io\input\sdl\GetNumJoystickButtons(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2027,10 +2027,10 @@ Functions read button states and associate identifiers with labels.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L1976):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualButton(joystick := input_joystick; button := input_button; down := input_down)
+  io\input\sdl\SetJoystickVirtualButton(input_joystick input_button input_down)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2058,10 +2058,10 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **Result:** true if the sensor exists, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1409):**
 
   ```lm2
-  io\input\sdl\GamepadHasSensor(gamepad := input_gamepad; type := input_type)
+  io\input\sdl\GamepadHasSensor(input_gamepad input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2076,10 +2076,10 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **Result:** true if the sensor is enabled, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1417):**
 
   ```lm2
-  io\input\sdl\GamepadSensorEnabled(gamepad := input_gamepad; type := input_type)
+  io\input\sdl\GamepadSensorEnabled(input_gamepad input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2095,10 +2095,10 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1464):**
 
   ```lm2
-  io\input\sdl\GetGamepadSensorData(gamepad := input_gamepad; type := input_type; data := input_data; num_values := input_num_values)
+  io\input\sdl\GetGamepadSensorData(input_gamepad input_type input_data input_num_values)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2113,10 +2113,10 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **Result:** the data rate, or 0.0f if the data rate is not available.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1430):**
 
   ```lm2
-  io\input\sdl\GetGamepadSensorDataRate(gamepad := input_gamepad; type := input_type)
+  io\input\sdl\GetGamepadSensorDataRate(input_gamepad input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2132,10 +2132,10 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L1587):**
 
   ```lm2
-  io\input\sdl\GetGamepadTouchpadFinger(gamepad := input_gamepad; touchpad := input_touchpad; finger := input_finger; down := input_down; x := input_x; y := input_y; pressure := input_pressure)
+  io\input\sdl\GetGamepadTouchpadFinger(input_gamepad input_touchpad input_finger input_down input_x input_y input_pressure)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2150,10 +2150,10 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **Result:** number of supported simultaneous fingers.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1561):**
 
   ```lm2
-  io\input\sdl\GetNumGamepadTouchpadFingers(gamepad := input_gamepad; touchpad := input_touchpad)
+  io\input\sdl\GetNumGamepadTouchpadFingers(input_gamepad input_touchpad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2168,10 +2168,10 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   **Result:** number of touchpads.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L2526):**
 
   ```lm2
-  io\input\sdl\GetNumGamepadTouchpads(gamepad := input_gamepad)
+  io\input\sdl\GetNumGamepadTouchpads(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2187,10 +2187,10 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L1786):**
 
   ```lm2
-  io\input\sdl\SendJoystickVirtualSensorData(joystick := input_joystick; type := input_type; sensor_timestamp := input_sensor_timestamp; data := input_data; num_values := input_num_values)
+  io\input\sdl\SendJoystickVirtualSensorData(input_joystick input_type input_sensor_timestamp input_data input_num_values)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2206,10 +2206,10 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1446):**
 
   ```lm2
-  io\input\sdl\SetGamepadSensorEnabled(gamepad := input_gamepad; type := input_type; enabled := input_enabled)
+  io\input\sdl\SetGamepadSensorEnabled(input_gamepad input_type input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2225,10 +2225,10 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2002):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualTouchpad(joystick := input_joystick; touchpad := input_touchpad; finger := input_finger; down := input_down; x := input_x; y := input_y; pressure := input_pressure)
+  io\input\sdl\SetJoystickVirtualTouchpad(input_joystick input_touchpad input_finger input_down input_x input_y input_pressure)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2255,10 +2255,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   `SDL_JOYSTICK_CONNECTION_INVALID` on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2403):**
 
   ```lm2
-  io\input\sdl\GetGamepadConnectionState(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadConnectionState(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2274,10 +2274,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** an SDL_Joystick object, or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L2537):**
 
   ```lm2
-  io\input\sdl\GetGamepadJoystick(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadJoystick(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2292,10 +2292,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** the current battery state.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L1616):**
 
   ```lm2
-  io\input\sdl\GetGamepadPowerInfo(gamepad := input_gamepad; percent := input_percent)
+  io\input\sdl\GetGamepadPowerInfo(input_gamepad input_percent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2310,10 +2310,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** the gamepad handle, or 0 if unavailable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2469):**
 
   ```lm2
-  io\input\sdl\GetGamepadSteamHandle(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadSteamHandle(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2330,10 +2330,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L2981):**
 
   ```lm2
-  io\input\sdl\GetGamepads(count := input_count)
+  io\input\sdl\GetGamepads(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2350,10 +2350,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   `SDL_JOYSTICK_CONNECTION_INVALID` on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2702):**
 
   ```lm2
-  io\input\sdl\GetJoystickConnectionState(joystick := input_joystick)
+  io\input\sdl\GetJoystickConnectionState(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2369,10 +2369,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the current battery state or `SDL_POWERSTATE_ERROR` on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2052):**
 
   ```lm2
-  io\input\sdl\GetJoystickPowerInfo(joystick := input_joystick; percent := input_percent)
+  io\input\sdl\GetJoystickPowerInfo(input_joystick input_percent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2389,10 +2389,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2989):**
 
   ```lm2
-  io\input\sdl\GetJoysticks(count := input_count)
+  io\input\sdl\GetJoysticks(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2418,10 +2418,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the gamepad firmware version, or zero if unavailable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2437):**
 
   ```lm2
-  io\input\sdl\GetGamepadFirmwareVersion(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadFirmwareVersion(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2437,10 +2437,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** an SDL_Gamepad on success or NULL on failure or if it hasn't been
   opened yet; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L643):**
 
   ```lm2
-  io\input\sdl\GetGamepadFromID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadFromID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2455,10 +2455,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the SDL_Gamepad associated with a player index.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1012):**
 
   ```lm2
-  io\input\sdl\GetGamepadFromPlayerIndex(player_index := input_player_index)
+  io\input\sdl\GetGamepadFromPlayerIndex(input_player_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2474,10 +2474,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the GUID of the selected gamepad. If called on an invalid index,
   this function returns a zero GUID.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L464):**
 
   ```lm2
-  io\input\sdl\GetGamepadGUIDForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadGUIDForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2493,10 +2493,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the instance ID of the specified gamepad on success or 0 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2415):**
 
   ```lm2
-  io\input\sdl\GetGamepadID(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadID(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2512,10 +2512,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the implementation dependent name for the gamepad, or NULL if
   there is no name or the identifier passed is invalid.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2493):**
 
   ```lm2
-  io\input\sdl\GetGamepadName(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadName(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2531,10 +2531,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the name of the selected gamepad. If no name can be found, this
   function returns NULL; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L589):**
 
   ```lm2
-  io\input\sdl\GetGamepadNameForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadNameForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2550,10 +2550,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the implementation dependent path for the gamepad, or NULL if
   there is no path or the identifier passed is invalid.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2501):**
 
   ```lm2
-  io\input\sdl\GetGamepadPath(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadPath(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2569,10 +2569,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the path of the selected gamepad. If no path can be found, this
   function returns NULL; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L597):**
 
   ```lm2
-  io\input\sdl\GetGamepadPathForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadPathForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2587,10 +2587,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the player index for gamepad, or -1 if it's not available.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2519):**
 
   ```lm2
-  io\input\sdl\GetGamepadPlayerIndex(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadPlayerIndex(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2605,10 +2605,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the player index of a gamepad, or -1 if it's not available.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L624):**
 
   ```lm2
-  io\input\sdl\GetGamepadPlayerIndexForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadPlayerIndexForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2623,10 +2623,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the USB product ID, or zero if unavailable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2444):**
 
   ```lm2
-  io\input\sdl\GetGamepadProduct(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadProduct(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2642,10 +2642,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the USB product ID of the selected gamepad. If called on an
   invalid index, this function returns zero.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L513):**
 
   ```lm2
-  io\input\sdl\GetGamepadProductForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadProductForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2660,10 +2660,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the USB product version, or zero if unavailable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2451):**
 
   ```lm2
-  io\input\sdl\GetGamepadProductVersion(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadProductVersion(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2679,10 +2679,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the product version of the selected gamepad. If called on an
   invalid index, this function returns zero.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L520):**
 
   ```lm2
-  io\input\sdl\GetGamepadProductVersionForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadProductVersionForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2698,10 +2698,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2426):**
 
   ```lm2
-  io\input\sdl\GetGamepadProperties(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadProperties(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2716,10 +2716,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the serial number, or NULL if unavailable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2508):**
 
   ```lm2
-  io\input\sdl\GetGamepadSerial(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadSerial(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2736,10 +2736,10 @@ Names, identifiers and properties help select a device and inspect its character
   specified. The string returned is of the format used by
   SDL_Gamepad mapping strings.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L420):**
 
   ```lm2
-  io\input\sdl\GetGamepadStringForType(type := input_type)
+  io\input\sdl\GetGamepadStringForType(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2755,10 +2755,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the gamepad type, or SDL_GAMEPAD_TYPE_UNKNOWN if it's not
   available.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2384):**
 
   ```lm2
-  io\input\sdl\GetGamepadType(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadType(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2773,10 +2773,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the gamepad type.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L483):**
 
   ```lm2
-  io\input\sdl\GetGamepadTypeForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadTypeForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2792,10 +2792,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the SDL_GamepadType enum corresponding to the input string, or
   `SDL_GAMEPAD_TYPE_UNKNOWN` if no match was found.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L974):**
 
   ```lm2
-  io\input\sdl\GetGamepadTypeFromString(str := input_str)
+  io\input\sdl\GetGamepadTypeFromString(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2810,10 +2810,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the USB vendor ID, or zero if unavailable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2458):**
 
   ```lm2
-  io\input\sdl\GetGamepadVendor(gamepad := input_gamepad)
+  io\input\sdl\GetGamepadVendor(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2829,10 +2829,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the USB vendor ID of the selected gamepad. If called on an invalid
   index, this function returns zero.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L527):**
 
   ```lm2
-  io\input\sdl\GetGamepadVendorForID(instance_id := input_instance_id)
+  io\input\sdl\GetGamepadVendorForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2848,10 +2848,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the firmware version of the selected joystick, or 0 if
   unavailable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2747):**
 
   ```lm2
-  io\input\sdl\GetJoystickFirmwareVersion(joystick := input_joystick)
+  io\input\sdl\GetJoystickFirmwareVersion(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2867,10 +2867,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** an SDL_Joystick on success or NULL on failure or if it hasn't been
   opened yet; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L662):**
 
   ```lm2
-  io\input\sdl\GetJoystickFromID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickFromID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2886,10 +2886,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** an SDL_Joystick on success or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1023):**
 
   ```lm2
-  io\input\sdl\GetJoystickFromPlayerIndex(player_index := input_player_index)
+  io\input\sdl\GetJoystickFromPlayerIndex(input_player_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2906,10 +2906,10 @@ Names, identifiers and properties help select a device and inspect its character
   this function returns a zero GUID; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L2690):**
 
   ```lm2
-  io\input\sdl\GetJoystickGUID(joystick := input_joystick)
+  io\input\sdl\GetJoystickGUID(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2925,10 +2925,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the GUID of the selected joystick. If called with an invalid
   instance_id, this function returns a zero GUID.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L472):**
 
   ```lm2
-  io\input\sdl\GetJoystickGUIDForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickGUIDForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2941,10 +2941,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   Get the device information encoded in a SDL_GUID structure.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1082):**
 
   ```lm2
-  io\input\sdl\GetJoystickGUIDInfo(guid := input_guid; vendor := input_vendor; product := input_product; version := input_version; crc16 := input_crc16)
+  io\input\sdl\GetJoystickGUIDInfo(input_guid input_vendor input_product input_version input_crc16)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2960,10 +2960,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the instance ID of the specified joystick on success or 0 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L2714):**
 
   ```lm2
-  io\input\sdl\GetJoystickID(joystick := input_joystick)
+  io\input\sdl\GetJoystickID(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2979,10 +2979,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the name of the selected joystick. If no name can be found, this
   function returns NULL; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L2799):**
 
   ```lm2
-  io\input\sdl\GetJoystickName(joystick := input_joystick)
+  io\input\sdl\GetJoystickName(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2998,10 +2998,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the name of the selected joystick. If no name can be found, this
   function returns NULL; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L605):**
 
   ```lm2
-  io\input\sdl\GetJoystickNameForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickNameForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3017,10 +3017,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the path of the selected joystick. If no path can be found, this
   function returns NULL; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L2807):**
 
   ```lm2
-  io\input\sdl\GetJoystickPath(joystick := input_joystick)
+  io\input\sdl\GetJoystickPath(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3036,10 +3036,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the path of the selected joystick. If no path can be found, this
   function returns NULL; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L613):**
 
   ```lm2
-  io\input\sdl\GetJoystickPathForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickPathForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3054,10 +3054,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the player index, or -1 if it's not available.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2825):**
 
   ```lm2
-  io\input\sdl\GetJoystickPlayerIndex(joystick := input_joystick)
+  io\input\sdl\GetJoystickPlayerIndex(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3072,10 +3072,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the player index of a joystick, or -1 if it's not available.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L631):**
 
   ```lm2
-  io\input\sdl\GetJoystickPlayerIndexForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickPlayerIndexForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3090,10 +3090,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the USB product ID of the selected joystick, or 0 if unavailable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L2754):**
 
   ```lm2
-  io\input\sdl\GetJoystickProduct(joystick := input_joystick)
+  io\input\sdl\GetJoystickProduct(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3109,10 +3109,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the USB product ID of the selected joystick. If called with an
   invalid instance_id, this function returns 0.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L535):**
 
   ```lm2
-  io\input\sdl\GetJoystickProductForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickProductForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3127,10 +3127,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the product version of the selected joystick, or 0 if unavailable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2761):**
 
   ```lm2
-  io\input\sdl\GetJoystickProductVersion(joystick := input_joystick)
+  io\input\sdl\GetJoystickProductVersion(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3146,10 +3146,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the product version of the selected joystick. If called with an
   invalid instance_id, this function returns 0.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L543):**
 
   ```lm2
-  io\input\sdl\GetJoystickProductVersionForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickProductVersionForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3165,10 +3165,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L2736):**
 
   ```lm2
-  io\input\sdl\GetJoystickProperties(joystick := input_joystick)
+  io\input\sdl\GetJoystickProperties(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3184,10 +3184,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the serial number of the selected joystick, or NULL if
   unavailable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L2814):**
 
   ```lm2
-  io\input\sdl\GetJoystickSerial(joystick := input_joystick)
+  io\input\sdl\GetJoystickSerial(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3202,10 +3202,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the SDL_JoystickType of the selected joystick.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L2725):**
 
   ```lm2
-  io\input\sdl\GetJoystickType(joystick := input_joystick)
+  io\input\sdl\GetJoystickType(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3222,10 +3222,10 @@ Names, identifiers and properties help select a device and inspect its character
   invalid instance_id, this function returns
   `SDL_JOYSTICK_TYPE_UNKNOWN`.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L502):**
 
   ```lm2
-  io\input\sdl\GetJoystickTypeForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickTypeForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3240,10 +3240,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the USB vendor ID of the selected joystick, or 0 if unavailable.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L2768):**
 
   ```lm2
-  io\input\sdl\GetJoystickVendor(joystick := input_joystick)
+  io\input\sdl\GetJoystickVendor(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3259,10 +3259,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the USB vendor ID of the selected joystick. If called with an
   invalid instance_id, this function returns 0.
 
-  **Call shape:**
+  **Call shape [`SDL_GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L551):**
 
   ```lm2
-  io\input\sdl\GetJoystickVendorForID(instance_id := input_instance_id)
+  io\input\sdl\GetJoystickVendorForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3278,10 +3278,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the number of axis controls/number of axes on success or -1 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L2833):**
 
   ```lm2
-  io\input\sdl\GetNumJoystickAxes(joystick := input_joystick)
+  io\input\sdl\GetNumJoystickAxes(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3297,10 +3297,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** the gamepad type, or SDL_GAMEPAD_TYPE_UNKNOWN if it's not
   available.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2391):**
 
   ```lm2
-  io\input\sdl\GetRealGamepadType(gamepad := input_gamepad)
+  io\input\sdl\GetRealGamepadType(input_gamepad)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3315,10 +3315,10 @@ Names, identifiers and properties help select a device and inspect its character
 
   **Result:** the gamepad type.
 
-  **Call shape:**
+  **Call shape [`SDL_GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L490):**
 
   ```lm2
-  io\input\sdl\GetRealGamepadTypeForID(instance_id := input_instance_id)
+  io\input\sdl\GetRealGamepadTypeForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3334,10 +3334,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1548):**
 
   ```lm2
-  io\input\sdl\SetGamepadPlayerIndex(gamepad := input_gamepad; player_index := input_player_index)
+  io\input\sdl\SetGamepadPlayerIndex(input_gamepad input_player_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3353,10 +3353,10 @@ Names, identifiers and properties help select a device and inspect its character
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1910):**
 
   ```lm2
-  io\input\sdl\SetJoystickPlayerIndex(joystick := input_joystick; player_index := input_player_index)
+  io\input\sdl\SetJoystickPlayerIndex(input_joystick input_player_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3382,10 +3382,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **Result:** true if the joystick is haptic or false if it isn't.
 
-  **Call shape:**
+  **Call shape [`SDL_IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L2779):**
 
   ```lm2
-  io\input\sdl\IsJoystickHaptic(joystick := input_joystick)
+  io\input\sdl\IsJoystickHaptic(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3401,10 +3401,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** a valid haptic device identifier on success or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L2866):**
 
   ```lm2
-  io\input\sdl\OpenHapticFromJoystick(joystick := input_joystick)
+  io\input\sdl\OpenHapticFromJoystick(input_joystick)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3420,10 +3420,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1499):**
 
   ```lm2
-  io\input\sdl\RumbleGamepad(gamepad := input_gamepad; low_frequency_rumble := input_low_frequency_rumble; high_frequency_rumble := input_high_frequency_rumble; duration_ms := input_duration_ms)
+  io\input\sdl\RumbleGamepad(input_gamepad input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3439,10 +3439,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1482):**
 
   ```lm2
-  io\input\sdl\RumbleGamepadTriggers(gamepad := input_gamepad; left_rumble := input_left_rumble; right_rumble := input_right_rumble; duration_ms := input_duration_ms)
+  io\input\sdl\RumbleGamepadTriggers(input_gamepad input_left_rumble input_right_rumble input_duration_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3457,10 +3457,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **Result:** true, or false if rumble isn't supported on this joystick.
 
-  **Call shape:**
+  **Call shape [`SDL_RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L1821):**
 
   ```lm2
-  io\input\sdl\RumbleJoystick(joystick := input_joystick; low_frequency_rumble := input_low_frequency_rumble; high_frequency_rumble := input_high_frequency_rumble; duration_ms := input_duration_ms)
+  io\input\sdl\RumbleJoystick(input_joystick input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3476,10 +3476,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L1804):**
 
   ```lm2
-  io\input\sdl\RumbleJoystickTriggers(joystick := input_joystick; left_rumble := input_left_rumble; right_rumble := input_right_rumble; duration_ms := input_duration_ms)
+  io\input\sdl\RumbleJoystickTriggers(input_joystick input_left_rumble input_right_rumble input_duration_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3495,10 +3495,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1533):**
 
   ```lm2
-  io\input\sdl\SendGamepadEffect(gamepad := input_gamepad; data := input_data; size := input_size)
+  io\input\sdl\SendGamepadEffect(input_gamepad input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3514,10 +3514,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L1855):**
 
   ```lm2
-  io\input\sdl\SendJoystickEffect(joystick := input_joystick; data := input_data; size := input_size)
+  io\input\sdl\SendJoystickEffect(input_joystick input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3533,10 +3533,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1517):**
 
   ```lm2
-  io\input\sdl\SetGamepadLED(gamepad := input_gamepad; red := input_red; green := input_green; blue := input_blue)
+  io\input\sdl\SetGamepadLED(input_gamepad input_red input_green input_blue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3552,10 +3552,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L1839):**
 
   ```lm2
-  io\input\sdl\SetJoystickLED(joystick := input_joystick; red := input_red; green := input_green; blue := input_blue)
+  io\input\sdl\SetJoystickLED(input_joystick input_red input_green input_blue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3577,10 +3577,10 @@ Instance_id is the device SDL_JoystickID; Open returns an open gamepad or joysti
   **Result:** a gamepad identifier or NULL if an error occurred; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L650):**
 
   ```lm2
-  io\input\sdl\OpenGamepad(instance_id := input_instance_id)
+  io\input\sdl\OpenGamepad(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3596,10 +3596,10 @@ Instance_id is the device SDL_JoystickID; Open returns an open gamepad or joysti
   **Result:** a joystick identifier or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L669):**
 
   ```lm2
-  io\input\sdl\OpenJoystick(instance_id := input_instance_id)
+  io\input\sdl\OpenJoystick(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3618,10 +3618,10 @@ Enabled switches gamepad or joystick events on or off.
 
   Set the state of gamepad event processing.
 
-  **Call shape:**
+  **Call shape [`SDL_SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L861):**
 
   ```lm2
-  io\input\sdl\SetGamepadEventsEnabled(enabled := input_enabled)
+  io\input\sdl\SetGamepadEventsEnabled(input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3634,10 +3634,10 @@ Enabled switches gamepad or joystick events on or off.
 
   Set the state of joystick event processing.
 
-  **Call shape:**
+  **Call shape [`SDL_SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L867):**
 
   ```lm2
-  io\input\sdl\SetJoystickEventsEnabled(enabled := input_enabled)
+  io\input\sdl\SetJoystickEventsEnabled(input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3664,10 +3664,10 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   **Result:** the device type of the given pen, or SDL_PEN_DEVICE_TYPE_INVALID
   on failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L740):**
 
   ```lm2
-  io\input\sdl\GetPenDeviceType(instance_id := input_instance_id)
+  io\input\sdl\GetPenDeviceType(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3683,10 +3683,10 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   **Result:** touch device name, or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L788):**
 
   ```lm2
-  io\input\sdl\GetTouchDeviceName(touchID := input_touchID)
+  io\input\sdl\GetTouchDeviceName(input_touchID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3701,10 +3701,10 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   **Result:** touch device type.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L777):**
 
   ```lm2
-  io\input\sdl\GetTouchDeviceType(touchID := input_touchID)
+  io\input\sdl\GetTouchDeviceType(input_touchID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3721,10 +3721,10 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   SDL_GetError() for more information. This should be freed with
   SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3025):**
 
   ```lm2
-  io\input\sdl\GetTouchDevices(count := input_count)
+  io\input\sdl\GetTouchDevices(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3742,10 +3742,10 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   allocation that should be freed with SDL_free() when it is no
   longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1186):**
 
   ```lm2
-  io\input\sdl\GetTouchFingers(touchID := input_touchID; count := input_count)
+  io\input\sdl\GetTouchFingers(input_touchID input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3761,10 +3761,10 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   **Result:** the device identifier or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L452):**
 
   ```lm2
-  io\input\sdl\OpenHaptic(instance_id := input_instance_id)
+  io\input\sdl\OpenHaptic(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3792,10 +3792,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Close a haptic device previously opened with SDL_OpenHaptic().
 
-  **Call shape:**
+  **Call shape [`SDL_CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2677):**
 
   ```lm2
-  io\input\sdl\CloseHaptic(haptic := input_haptic)
+  io\input\sdl\CloseHaptic(input_haptic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3811,10 +3811,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** the ID of the effect on success or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1696):**
 
   ```lm2
-  io\input\sdl\CreateHapticEffect(haptic := input_haptic; effect := input_effect)
+  io\input\sdl\CreateHapticEffect(input_haptic input_effect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3827,10 +3827,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Destroy a haptic effect on the device.
 
-  **Call shape:**
+  **Call shape [`SDL_DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1649):**
 
   ```lm2
-  io\input\sdl\DestroyHapticEffect(haptic := input_haptic; effect := input_effect)
+  io\input\sdl\DestroyHapticEffect(input_haptic input_effect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3846,10 +3846,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true if it is playing, false if it isn't playing or haptic status
   isn't supported.
 
-  **Call shape:**
+  **Call shape [`SDL_GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L1630):**
 
   ```lm2
-  io\input\sdl\GetHapticEffectStatus(haptic := input_haptic; effect := input_effect)
+  io\input\sdl\GetHapticEffectStatus(input_haptic input_effect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3865,10 +3865,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** a list of supported haptic features in bitwise manner (OR'd), or 0
   on failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L2583):**
 
   ```lm2
-  io\input\sdl\GetHapticFeatures(haptic := input_haptic)
+  io\input\sdl\GetHapticFeatures(input_haptic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3884,10 +3884,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** an SDL_Haptic on success or NULL on failure or if it hasn't been
   opened yet; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L445):**
 
   ```lm2
-  io\input\sdl\GetHapticFromID(instance_id := input_instance_id)
+  io\input\sdl\GetHapticFromID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3903,10 +3903,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** the instance ID of the specified haptic device on success or 0 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L2571):**
 
   ```lm2
-  io\input\sdl\GetHapticID(haptic := input_haptic)
+  io\input\sdl\GetHapticID(input_haptic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3923,10 +3923,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   this function returns NULL; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L2641):**
 
   ```lm2
-  io\input\sdl\GetHapticName(haptic := input_haptic)
+  io\input\sdl\GetHapticName(input_haptic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3943,10 +3943,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   this function returns NULL; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L433):**
 
   ```lm2
-  io\input\sdl\GetHapticNameForID(instance_id := input_instance_id)
+  io\input\sdl\GetHapticNameForID(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3963,10 +3963,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   failure; call SDL_GetError() for more information. This should be
   freed with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L2969):**
 
   ```lm2
-  io\input\sdl\GetHaptics(count := input_count)
+  io\input\sdl\GetHaptics(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3982,10 +3982,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** the number of effects the haptic device can store or a negative
   error code on failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L2653):**
 
   ```lm2
-  io\input\sdl\GetMaxHapticEffects(haptic := input_haptic)
+  io\input\sdl\GetMaxHapticEffects(input_haptic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4001,10 +4001,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** the number of effects the haptic device can play at the same time
   or -1 on failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L2661):**
 
   ```lm2
-  io\input\sdl\GetMaxHapticEffectsPlaying(haptic := input_haptic)
+  io\input\sdl\GetMaxHapticEffectsPlaying(input_haptic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4020,10 +4020,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** the number of axes on success or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L2668):**
 
   ```lm2
-  io\input\sdl\GetNumHapticAxes(haptic := input_haptic)
+  io\input\sdl\GetNumHapticAxes(input_haptic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4038,10 +4038,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **Result:** true if the effect is supported or false if it isn't.
 
-  **Call shape:**
+  **Call shape [`SDL_HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L1709):**
 
   ```lm2
-  io\input\sdl\HapticEffectSupported(haptic := input_haptic; effect := input_effect)
+  io\input\sdl\HapticEffectSupported(input_haptic input_effect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4056,10 +4056,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   **Result:** true if the effect is supported or false if it isn't.
 
-  **Call shape:**
+  **Call shape [`SDL_HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L2594):**
 
   ```lm2
-  io\input\sdl\HapticRumbleSupported(haptic := input_haptic)
+  io\input\sdl\HapticRumbleSupported(input_haptic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4075,10 +4075,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2601):**
 
   ```lm2
-  io\input\sdl\InitHapticRumble(haptic := input_haptic)
+  io\input\sdl\InitHapticRumble(input_haptic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4094,10 +4094,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2608):**
 
   ```lm2
-  io\input\sdl\PauseHaptic(haptic := input_haptic)
+  io\input\sdl\PauseHaptic(input_haptic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4113,10 +4113,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L1725):**
 
   ```lm2
-  io\input\sdl\PlayHapticRumble(haptic := input_haptic; strength := input_strength; length := input_length)
+  io\input\sdl\PlayHapticRumble(input_haptic input_strength input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4132,10 +4132,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L2615):**
 
   ```lm2
-  io\input\sdl\ResumeHaptic(haptic := input_haptic)
+  io\input\sdl\ResumeHaptic(input_haptic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4151,10 +4151,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1665):**
 
   ```lm2
-  io\input\sdl\RunHapticEffect(haptic := input_haptic; effect := input_effect; iterations := input_iterations)
+  io\input\sdl\RunHapticEffect(input_haptic input_effect input_iterations)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4170,10 +4170,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L1739):**
 
   ```lm2
-  io\input\sdl\SetHapticAutocenter(haptic := input_haptic; autocenter := input_autocenter)
+  io\input\sdl\SetHapticAutocenter(input_haptic input_autocenter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4189,10 +4189,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L1752):**
 
   ```lm2
-  io\input\sdl\SetHapticGain(haptic := input_haptic; gain := input_gain)
+  io\input\sdl\SetHapticGain(input_haptic input_gain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4208,10 +4208,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1638):**
 
   ```lm2
-  io\input\sdl\StopHapticEffect(haptic := input_haptic; effect := input_effect)
+  io\input\sdl\StopHapticEffect(input_haptic input_effect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4227,10 +4227,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L2622):**
 
   ```lm2
-  io\input\sdl\StopHapticEffects(haptic := input_haptic)
+  io\input\sdl\StopHapticEffects(input_haptic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4246,10 +4246,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2629):**
 
   ```lm2
-  io\input\sdl\StopHapticRumble(haptic := input_haptic)
+  io\input\sdl\StopHapticRumble(input_haptic)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4265,10 +4265,10 @@ The device receives vibration, haptic-effect or light-indicator settings.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1681):**
 
   ```lm2
-  io\input\sdl\UpdateHapticEffect(haptic := input_haptic; effect := input_effect; data := input_data)
+  io\input\sdl\UpdateHapticEffect(input_haptic input_effect input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4301,10 +4301,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1037):**
 
   ```lm2
-  io\input\sdl\AddEventWatch(filter := input_filter; userdata := input_userdata)
+  io\input\sdl\AddEventWatch(input_filter input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4319,10 +4319,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** true if the event is being processed, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L824):**
 
   ```lm2
-  io\input\sdl\EventEnabled(type := input_type)
+  io\input\sdl\EventEnabled(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4335,10 +4335,10 @@ The following methods operate on the selected family’s state and data.
 
   Run a specific filter function on the current event queue, removing any events for which the filter returns false.
 
-  **Call shape:**
+  **Call shape [`SDL_FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1049):**
 
   ```lm2
-  io\input\sdl\FilterEvents(filter := input_filter; userdata := input_userdata)
+  io\input\sdl\FilterEvents(input_filter input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4351,10 +4351,10 @@ The following methods operate on the selected family’s state and data.
 
   Clear events of a specific type from the event queue.
 
-  **Call shape:**
+  **Call shape [`SDL_FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L840):**
 
   ```lm2
-  io\input\sdl\FlushEvent(type := input_type)
+  io\input\sdl\FlushEvent(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4367,10 +4367,10 @@ The following methods operate on the selected family’s state and data.
 
   Clear events of a range of types from the event queue.
 
-  **Call shape:**
+  **Call shape [`SDL_FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L813):**
 
   ```lm2
-  io\input\sdl\FlushEvents(minType := input_minType; maxType := input_maxType)
+  io\input\sdl\FlushEvents(input_minType input_maxType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4386,10 +4386,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true if events matching `type` are present, or false if events
   matching `type` are not present.
 
-  **Call shape:**
+  **Call shape [`SDL_HasEvent`](../../docs/core_catalog/bindings/io.lm2#L831):**
 
   ```lm2
-  io\input\sdl\HasEvent(type := input_type)
+  io\input\sdl\HasEvent(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4405,10 +4405,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true if events with type >= `minType` and <= `maxType` are
   present, or false if not.
 
-  **Call shape:**
+  **Call shape [`SDL_HasEvents`](../../docs/core_catalog/bindings/io.lm2#L802):**
 
   ```lm2
-  io\input\sdl\HasEvents(minType := input_minType; maxType := input_maxType)
+  io\input\sdl\HasEvents(input_minType input_maxType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4424,10 +4424,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** the number of events actually stored or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1307):**
 
   ```lm2
-  io\input\sdl\PeepEvents(events := input_events; numevents := input_numevents; action := input_action; minType := input_minType; maxType := input_maxType)
+  io\input\sdl\PeepEvents(input_events input_numevents input_action input_minType input_maxType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4442,10 +4442,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** true if this got an event or false if there are none available.
 
-  **Call shape:**
+  **Call shape [`SDL_PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2356):**
 
   ```lm2
-  io\input\sdl\PollEvent(event := input_event)
+  io\input\sdl\PollEvent(input_event)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4458,7 +4458,7 @@ The following methods operate on the selected family’s state and data.
 
   Pump the event loop, gathering events from the input devices.
 
-  **Call shape:**
+  **Call shape [`SDL_PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2299):**
 
   ```lm2
   io\input\sdl\PumpEvents()
@@ -4478,10 +4478,10 @@ The following methods operate on the selected family’s state and data.
   call SDL_GetError() for more information. A common reason for
   error is the event queue being full.
 
-  **Call shape:**
+  **Call shape [`SDL_PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2364):**
 
   ```lm2
-  io\input\sdl\PushEvent(event := input_event)
+  io\input\sdl\PushEvent(input_event)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4497,10 +4497,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** the beginning event number, or 0 if numevents is invalid or if
   there are not enough user-defined events left.
 
-  **Call shape:**
+  **Call shape [`SDL_RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1001):**
 
   ```lm2
-  io\input\sdl\RegisterEvents(numevents := input_numevents)
+  io\input\sdl\RegisterEvents(input_numevents)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4513,10 +4513,10 @@ The following methods operate on the selected family’s state and data.
 
   Remove an event watch callback added with SDL_AddEventWatch().
 
-  **Call shape:**
+  **Call shape [`SDL_RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1056):**
 
   ```lm2
-  io\input\sdl\RemoveEventWatch(filter := input_filter; userdata := input_userdata)
+  io\input\sdl\RemoveEventWatch(input_filter input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4532,10 +4532,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false if there was an error while waiting for
   events; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2372):**
 
   ```lm2
-  io\input\sdl\WaitEvent(event := input_event)
+  io\input\sdl\WaitEvent(input_event)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4551,10 +4551,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true if this got an event or false if the timeout elapsed without
   any events available.
 
-  **Call shape:**
+  **Call shape [`SDL_WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1285):**
 
   ```lm2
-  io\input\sdl\WaitEventTimeout(event := input_event; timeoutMS := input_timeoutMS)
+  io\input\sdl\WaitEventTimeout(input_event input_timeoutMS)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4579,10 +4579,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** number of bytes needed for the full string, not counting the
   null-terminator byte.
 
-  **Call shape:**
+  **Call shape [`SDL_GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L1214):**
 
   ```lm2
-  io\input\sdl\GetEventDescription(event := input_event; buf := input_buf; buflen := input_buflen)
+  io\input\sdl\GetEventDescription(input_event input_buf input_buflen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4597,10 +4597,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** true on success or false if there is no event filter set.
 
-  **Call shape:**
+  **Call shape [`SDL_GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1271):**
 
   ```lm2
-  io\input\sdl\GetEventFilter(filter := input_filter; userdata := input_userdata)
+  io\input\sdl\GetEventFilter(input_filter input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4615,10 +4615,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** the associated window on success or NULL if there is none.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L879):**
 
   ```lm2
-  io\input\sdl\GetWindowFromEvent(event := input_event)
+  io\input\sdl\GetWindowFromEvent(input_event)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4640,10 +4640,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the state of processing events by type.
 
-  **Call shape:**
+  **Call shape [`SDL_SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1198):**
 
   ```lm2
-  io\input\sdl\SetEventEnabled(type := input_type; enabled := input_enabled)
+  io\input\sdl\SetEventEnabled(input_type input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4656,10 +4656,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set up a filter to process all events before they are added to the internal event queue.
 
-  **Call shape:**
+  **Call shape [`SDL_SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1063):**
 
   ```lm2
-  io\input\sdl\SetEventFilter(filter := input_filter; userdata := input_userdata)
+  io\input\sdl\SetEventFilter(input_filter input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

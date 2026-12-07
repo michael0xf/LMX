@@ -43,7 +43,7 @@ C99Help_base_linmath:
             c.lmx_base_linmath_vec2_const_ccf9ce96d0: v
             return: float
             run:
-                return: math\linear\vec2_len(v := v)
+                return: math\linear\vec2_len(v)
     ---
     Tests:
         []char: file "base_linmath.help.lm2"
@@ -57,7 +57,7 @@ C99Help_base_linmath:
             return: int
             check:
                 c.lmx_base_linmath_vec2_const_ccf9ce96d0: input00_00 v
-                float: actual00 C99Help_base_linmath\Examples\usage\run(v := input00_00)
+                float: actual00 C99Help_base_linmath\Examples\usage\run(input00_00)
                 if: actual00 < (5.0) - (0.000001)
                     return: 0
                 if: (actual00 <= (5.0) + (0.000001)) = 0

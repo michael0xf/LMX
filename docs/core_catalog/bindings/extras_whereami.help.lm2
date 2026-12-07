@@ -54,7 +54,7 @@ C99Help_extras_whereami:
             @int: dirname_length
             return: int
             run:
-                return: os\path\wai_getExecutablePath(out := out; capacity := capacity; dirname_length := dirname_length)
+                return: os\path\wai_getExecutablePath(out capacity dirname_length)
     ---
     Tests:
         []char: file "extras_whereami.help.lm2"
@@ -77,7 +77,7 @@ C99Help_extras_whereami:
                 @char: input00_00 out
                 int: input00_01 capacity
                 @int: input00_02 dirname_length
-                int: actual00 C99Help_extras_whereami\Examples\usage\run(out := input00_00; capacity := input00_01; dirname_length := input00_02)
+                int: actual00 C99Help_extras_whereami\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (wanted)
                     return: 0
                 return: 1

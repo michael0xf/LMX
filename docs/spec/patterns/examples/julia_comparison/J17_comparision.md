@@ -44,8 +44,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 746 | 1108 | 31 |
-| LMX функциональный | 193 | 295 | 12 |
+| LMX процедурный | 740 | 1102 | 31 |
+| LMX функциональный | 192 | 294 | 12 |
 | Julia | <span style="color:#176233"><u>128</u></span> | 163 | 6 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -64,29 +64,29 @@ Example:
         FxSeqInfo\get(values)
         int: oldSize length(target)
         int: added length(values)
-        int: newSize FxSeqSize\sum(oldSize; added; info\maxLength)
+        int: newSize FxSeqSize\sum(oldSize added info\maxLength)
         []@: ready []
-        sys\resize(ready; added)
+        sys\resize(ready added)
         int: i 0
         while: i < added
-            ready[i] := FxSeqAdmit\admit(target; FxSeqRead\read(values; i))
+            ready[i] := FxSeqAdmit\admit(target, FxSeqRead\read(values i))
             i += 1
-        sys\resize(target; newSize)
+        sys\resize(target newSize)
         i := 0
         while: i < added
-            FxKernel\arrayWrite(target; oldSize + i; ready[i])
+            FxKernel\arrayWrite(target, oldSize + i, ready[i])
             i += 1
         int: drop length(target) - capacity
         if: drop > 0
             i := 0
             while: i < capacity
-                FxKernel\arrayWrite(target; i; FxSeqRead\read(target; drop + i))
+                FxKernel\arrayWrite(target, i, FxSeqRead\read(target, drop + i))
                 i += 1
-            sys\resize(target; capacity)
+            sys\resize(target capacity)
         return: target
 ```
 
-[Полный исходник](source/lmx/procedural/J17.lm3). 746 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J17.lm3). 740 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -98,14 +98,14 @@ Example:
     return: @
     run:
         throws: copy(@append\throws) copy(@splice\throws)
-        append(target; values)
+        append(target values)
         int: drop length(target) - capacity
         if: drop > 0
-            splice(target; 0; drop; ())
+            splice(target, 0, drop, ())
         return: target
 ```
 
-[Полный исходник](source/lmx/J17.lm3). 193 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J17.lm3). 192 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

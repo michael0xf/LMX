@@ -34,10 +34,10 @@
 
   **Результат:** error code DNS.
 
-  **Форма вызова:**
+  **Форма вызова [`bufferevent_socket_get_dns_error`](../../docs/core_catalog/bindings/net.lm2#L8342):**
 
   ```lm2
-  net\event\libevent\bufferevent_socket_get_dns_error(bev := input_bev)
+  net\event\libevent\bufferevent_socket_get_dns_error(input_bev)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -50,10 +50,10 @@
 
   Удалите все записи хостов, которые были загружены в event_base через evdns_base_load_hosts или через event_base_resolv_conf_parse.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L8674):**
 
   ```lm2
-  net\event\libevent\evdns_base_clear_host_addresses(base := input_base)
+  net\event\libevent\evdns_base_clear_host_addresses(input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,10 +68,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L8650):**
 
   ```lm2
-  net\event\libevent\evdns_base_clear_nameservers_and_suspend(base := input_base)
+  net\event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -86,10 +86,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L8639):**
 
   ```lm2
-  net\event\libevent\evdns_base_config_windows_nameservers(arg1 := input_arg1)
+  net\event\libevent\evdns_base_config_windows_nameservers(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -104,10 +104,10 @@
 
   **Результат:** количество настроенных серверов имен
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L8657):**
 
   ```lm2
-  net\event\libevent\evdns_base_count_nameservers(base := input_base)
+  net\event\libevent\evdns_base_count_nameservers(input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -120,10 +120,10 @@
 
   Завершите работу асинхронного преобразователя DNS и завершите все активные запросы.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L11220):**
 
   ```lm2
-  net\event\libevent\evdns_base_free(base := input_base; fail_requests := input_fail_requests)
+  net\event\libevent\evdns_base_free(input_base input_fail_requests)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -138,10 +138,10 @@
 
   **Результат:** количество byte, записанных в sa в случае успеха.  В случае ошибки возвращает -1, если idx больше количества настроенных серверов имен, или значение больше 'len', если len недостаточно велико.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L11239):**
 
   ```lm2
-  net\event\libevent\evdns_base_get_nameserver_addr(base := input_base; idx := input_idx; sa := input_sa; len := input_len)
+  net\event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,10 +154,10 @@
 
   Загрузите файл в стиле /etc/hosts из 'hosts_fname' в 'base'.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L11086):**
 
   ```lm2
-  net\event\libevent\evdns_base_load_hosts(base := input_base; hosts_fname := input_hosts_fname)
+  net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -172,10 +172,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L11050):**
 
   ```lm2
-  net\event\libevent\evdns_base_nameserver_add(base := input_base; address := input_address)
+  net\event\libevent\evdns_base_nameserver_add(input_base input_address)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -190,10 +190,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L11099):**
 
   ```lm2
-  net\event\libevent\evdns_base_nameserver_ip_add(base := input_base; ip_as_string := input_ip_as_string)
+  net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -206,10 +206,10 @@
 
   Добавьте сервер имен с помощью sockaddr.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L11024):**
 
   ```lm2
-  net\event\libevent\evdns_base_nameserver_sockaddr_add(base := input_base; sa := input_sa; len := input_len; flags := input_flags)
+  net\event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -224,10 +224,10 @@
 
   **Результат:** object evdns_base в случае успеха или NULL в случае возникновения ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L11858):**
 
   ```lm2
-  net\event\libevent\evdns_base_new(event_base := input_event_base; initialize_nameservers := input_initialize_nameservers)
+  net\event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -242,10 +242,10 @@
 
   **Результат:** 0 в случае успеха или различные положительные error code в случае возникновения ошибки (см. выше).
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L11256):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolv_conf_parse(base := input_base; flags := input_flags; filename := input_filename)
+  net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -260,10 +260,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L8664):**
 
   ```lm2
-  net\event\libevent\evdns_base_resume(base := input_base)
+  net\event\libevent\evdns_base_resume(input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -276,10 +276,10 @@
 
   Добавить домен в список поисковых доменов
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L11074):**
 
   ```lm2
-  net\event\libevent\evdns_base_search_add(base := input_base; domain := input_domain)
+  net\event\libevent\evdns_base_search_add(input_base input_domain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -292,10 +292,10 @@
 
   Очистите список поисковых доменов.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L8680):**
 
   ```lm2
-  net\event\libevent\evdns_base_search_clear(base := input_base)
+  net\event\libevent\evdns_base_search_clear(input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -308,10 +308,10 @@
 
   Установите parameter 'ndots' для поиска.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L11062):**
 
   ```lm2
-  net\event\libevent\evdns_base_search_ndots_set(base := input_base; ndots := input_ndots)
+  net\event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -326,10 +326,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L11167):**
 
   ```lm2
-  net\event\libevent\evdns_base_set_option(base := input_base; option := input_option; val := input_val)
+  net\event\libevent\evdns_base_set_option(input_base input_option input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -344,7 +344,7 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L13364):**
 
   ```lm2
   net\event\libevent\evdns_clear_nameservers_and_suspend()
@@ -360,10 +360,10 @@
 
   Закройте порт сервера DNS и освободите связанные structure.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L8701):**
 
   ```lm2
-  net\event\libevent\evdns_close_server_port(port := input_port)
+  net\event\libevent\evdns_close_server_port(input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -374,7 +374,7 @@
 
 - [`net\event\evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L13369)
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L13369):**
 
   ```lm2
   net\event\libevent\evdns_config_windows_nameservers()
@@ -392,7 +392,7 @@
 
   **Результат:** количество настроенных серверов имен
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L13376):**
 
   ```lm2
   net\event\libevent\evdns_count_nameservers()
@@ -410,10 +410,10 @@
 
   **Результат:** string, содержащая объяснение error code
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L9275):**
 
   ```lm2
-  net\event\libevent\evdns_err_to_string(err := input_err)
+  net\event\libevent\evdns_err_to_string(input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -426,7 +426,7 @@
 
   Верните глобальный evdns_base, созданный event_init() и используемый другими устаревшими function.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L13302):**
 
   ```lm2
   net\event\libevent\evdns_get_global_base()
@@ -444,7 +444,7 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_init`](../../docs/core_catalog/bindings/net.lm2#L13383):**
 
   ```lm2
   net\event\libevent\evdns_init()
@@ -462,10 +462,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L9224):**
 
   ```lm2
-  net\event\libevent\evdns_nameserver_add(address := input_address)
+  net\event\libevent\evdns_nameserver_add(input_address)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,10 +480,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L7911):**
 
   ```lm2
-  net\event\libevent\evdns_nameserver_ip_add(ip_as_string := input_ip_as_string)
+  net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -498,10 +498,10 @@
 
   **Результат:** 0 в случае успеха или различные положительные error code в случае возникновения ошибки (см. выше).
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L13039):**
 
   ```lm2
-  net\event\libevent\evdns_resolv_conf_parse(flags := input_flags; filename := input_filename)
+  net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -516,7 +516,7 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L13390):**
 
   ```lm2
   net\event\libevent\evdns_resume()
@@ -532,10 +532,10 @@
 
   Добавить домен в список поисковых доменов
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L7889):**
 
   ```lm2
-  net\event\libevent\evdns_search_add(domain := input_domain)
+  net\event\libevent\evdns_search_add(input_domain)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -548,7 +548,7 @@
 
   Очистите список поисковых доменов.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L13453):**
 
   ```lm2
   net\event\libevent\evdns_search_clear()
@@ -564,10 +564,10 @@
 
   Установите parameter 'ndots' для поиска.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L7970):**
 
   ```lm2
-  net\event\libevent\evdns_search_ndots_set(ndots := input_ndots)
+  net\event\libevent\evdns_search_ndots_set(input_ndots)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -580,10 +580,10 @@
 
   Установите callback для обработки сообщений журнала DNS. Если этот callback не установлен, сообщения журнала evdns обрабатываются с помощью обычной системы журналирования Libevent.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L7783):**
 
   ```lm2
-  net\event\libevent\evdns_set_log_fn(fn := input_fn)
+  net\event\libevent\evdns_set_log_fn(input_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -598,10 +598,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L9440):**
 
   ```lm2
-  net\event\libevent\evdns_set_option(option := input_option; val := input_val; flags := input_flags)
+  net\event\libevent\evdns_set_option(input_option input_val input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -614,10 +614,10 @@
 
   Установите callback, используемый для генерации случайных byte. По умолчанию мы используем ту же function, что и evdns_set_transaction_id_fn, для генерации byte по два за раз. Если здесь указана function, она также используется для генерации transaction IDs.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L9247):**
 
   ```lm2
-  net\event\libevent\evdns_set_random_bytes_fn(fn := input_fn)
+  net\event\libevent\evdns_set_random_bytes_fn(input_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -630,10 +630,10 @@
 
   Установите callback, который будет вызываться для генерации transaction IDs. По умолчанию мы выбираем transaction IDs на основе текущего времени, что плохо для безопасности.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L7879):**
 
   ```lm2
-  net\event\libevent\evdns_set_transaction_id_fn(fn := input_fn)
+  net\event\libevent\evdns_set_transaction_id_fn(input_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -646,10 +646,10 @@
 
   Завершите работу асинхронного преобразователя DNS и завершите все активные запросы.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L9300):**
 
   ```lm2
-  net\event\libevent\evdns_shutdown(fail_requests := input_fail_requests)
+  net\event\libevent\evdns_shutdown(input_fail_requests)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -662,10 +662,10 @@
 
   Освободите storage, выделенное evutil_getaddrinfo или evdns_getaddrinfo.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L9202):**
 
   ```lm2
-  net\event\libevent\evutil_freeaddrinfo(ai := input_ai)
+  net\event\libevent\evutil_freeaddrinfo(input_ai)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -689,10 +689,10 @@
 
   Как evdns_server_new_with_base.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_add_server_port`](../../docs/core_catalog/bindings/net.lm2#L9358):**
 
   ```lm2
-  net\event\libevent\evdns_add_server_port(socket := input_socket; flags := input_flags; callback := input_callback; user_data := input_user_data)
+  net\event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -707,10 +707,10 @@
 
   **Результат:** structure evdns_server_port для этого порта сервера или NULL, если произошла ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L11587):**
 
   ```lm2
-  net\event\libevent\evdns_add_server_port_with_base(base := input_base; socket := input_socket; flags := input_flags; callback := input_callback; user_data := input_user_data)
+  net\event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -723,10 +723,10 @@
 
   экспортированная function
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L11316):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_a_reply(req := input_req; name := input_name; n := input_n; addrs := input_addrs; ttl := input_ttl)
+  net\event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -739,10 +739,10 @@
 
   экспортированная function
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L11326):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_aaaa_reply(req := input_req; name := input_name; n := input_n; addrs := input_addrs; ttl := input_ttl)
+  net\event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -755,10 +755,10 @@
 
   экспортированная function
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L11297):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_cname_reply(req := input_req; name := input_name; cname := input_cname; ttl := input_ttl)
+  net\event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -771,10 +771,10 @@
 
   экспортированная function
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L11387):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_ptr_reply(req := input_req; in := input_in; inaddr_name := input_inaddr_name; hostname := input_hostname; ttl := input_ttl)
+  net\event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -787,10 +787,10 @@
 
   function для добавления ответа к обрабатываемому ответу DNS.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L11353):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_reply(req := input_req; section := input_section; name := input_name; type := input_type; dns_class := input_dns_class; ttl := input_ttl; datalen := input_datalen; is_name := input_is_name; data := input_data)
+  net\event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -803,10 +803,10 @@
 
   Освободите запрос DNS без отправки ответа.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L8712):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_drop(req := input_req)
+  net\event\libevent\evdns_server_request_drop(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -819,10 +819,10 @@
 
   Получите адрес, с которого был сделан запрос DNS.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L11368):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_get_requesting_addr(req := input_req; sa := input_sa; addr_len := input_addr_len)
+  net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -835,10 +835,10 @@
 
   Отправьте ответ на запрос DNS и освободите structure запроса.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L11269):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_respond(req := input_req; err := input_err)
+  net\event\libevent\evdns_server_request_respond(input_req input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -851,10 +851,10 @@
 
   Устанавливает некоторые flag в ответе, который мы создаем. Позволяет устанавливать flag AA или RD.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L11280):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_set_flags(req := input_req; flags := input_flags)
+  net\event\libevent\evdns_server_request_set_flags(input_req input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -878,10 +878,10 @@
 
   **Результат:** object evdns_request в случае успеха или NULL в случае возникновения ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L11119):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_ipv4(base := input_base; name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -896,10 +896,10 @@
 
   **Результат:** object evdns_request в случае успеха или NULL в случае возникновения ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11130):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_ipv6(base := input_base; name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -914,10 +914,10 @@
 
   **Результат:** object evdns_request в случае успеха или NULL в случае возникновения ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L11187):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_reverse(base := input_base; in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -932,10 +932,10 @@
 
   **Результат:** object evdns_request в случае успеха или NULL в случае возникновения ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11207):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_reverse_ipv6(base := input_base; in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -948,10 +948,10 @@
 
   Отменяет ожидающий запрос разрешения DNS.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L11036):**
 
   ```lm2
-  net\event\libevent\evdns_cancel_request(base := input_base; req := input_req)
+  net\event\libevent\evdns_cancel_request(input_base input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -964,10 +964,10 @@
 
   Сделайте неблокирующий запрос getaddrinfo, используя dns_base в 'dns_base'.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L11151):**
 
   ```lm2
-  net\event\libevent\evdns_getaddrinfo(dns_base := input_dns_base; nodename := input_nodename; servname := input_servname; hints_in := input_hints_in; cb := input_cb; arg := input_arg)
+  net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -980,10 +980,10 @@
 
   Отмените незавершенное задание evdns_getaddrinfo. Его нельзя вызывать после вызова callback getaddrinfo. Решения будут отменены, а callback будет вызван с ошибкой EVUTIL_EAI_CANCEL.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L8691):**
 
   ```lm2
-  net\event\libevent\evdns_getaddrinfo_cancel(req := input_req)
+  net\event\libevent\evdns_getaddrinfo_cancel(input_req)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -998,10 +998,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L9510):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_ipv4(name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1016,10 +1016,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L9520):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_ipv6(name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1034,10 +1034,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L9666):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_reverse(in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1052,10 +1052,10 @@
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L9648):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_reverse_ipv6(in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1068,10 +1068,10 @@
 
   Эта function клонирует getaddrinfo для систем, в которых его нет. Полную информацию см. в разделе RFC 3493,  6.1.
 
-  **Форма вызова:**
+  **Форма вызова [`evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L9457):**
 
   ```lm2
-  net\event\libevent\evutil_getaddrinfo(nodename := input_nodename; servname := input_servname; hints_in := input_hints_in; res := input_res)
+  net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

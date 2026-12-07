@@ -20,14 +20,14 @@ Trace:
         return: @
         open:
             throws: copy(@Trace\lib\code\throws)
-            lib\code(1; 2)
+            lib\code(1 2)
         return: Resource
     Action:
         @: resource
         return: int
         use:
             throws: copy(@Trace\lib\code\throws)
-            lib\code(2; 1)
+            lib\code(2 1)
         return: resource\value + resource\width
     Release:
         @: resource
@@ -41,7 +41,7 @@ Example:
         throws: copy(@bracket\throws)
         Trace\mode := mode
         Trace\events := 0
-        int: value \bracket(@Trace\Acquire\open; @Trace\Release\close; @Trace\Action\use)
+        int: value \bracket(@Trace\Acquire\open, @Trace\Release\close, @Trace\Action\use)
         return: (value; Trace\events)
         catch:
             @: failure

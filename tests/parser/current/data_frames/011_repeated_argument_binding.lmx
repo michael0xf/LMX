@@ -7,7 +7,7 @@ SharedArguments:
     positional:
         x := 9
         y := 8
-        int: observed inspect(2; 3)
+        int: observed inspect(2 3)
         return: observed * 100 + x * 10 + y
     named:
         x := 9
@@ -17,4 +17,4 @@ SharedArguments:
     refused:
         x := 9
         y := 8
-        return: inspect("not an int"; 3)
+        return: inspect("not an int" 3)

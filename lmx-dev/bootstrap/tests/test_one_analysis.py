@@ -141,10 +141,10 @@ class OneVerdict(unittest.TestCase):
 
     def test_an_assignment_to_a_bare_name_is_named_supply(self):
         # a compound too: it supplies its value, so the counter rules and double supply apply to it
-        self.assertIsNone(refusal("n := probe\\Pair\\run(x += 1; 5)"))
-        self.assertEqual(refusal("n := probe\\Pair\\run(y += 1; 5)"),
+        self.assertIsNone(refusal("n := probe\\Pair\\run(x += 1, 5)"))
+        self.assertEqual(refusal("n := probe\\Pair\\run(y += 1, 5)"),
                          "positional actual follows a named actual outside the current position")
-        self.assertEqual(refusal("n := probe\\Pair\\run(x += 1; x := 2)"), "argument supplied twice")
+        self.assertEqual(refusal("n := probe\\Pair\\run(x += 1, x := 2)"), "argument supplied twice")
         # += opens no short form, so a semicolon after it ends a segment of two fields
         self.assertEqual(refusal("n := probe\\Pair\\run(11, y += 2; 1)"),
                          "a multi-field semicolon actual segment is outside the bootstrap subset")
@@ -174,21 +174,22 @@ class OneVerdict(unittest.TestCase):
             with self.subTest(statement):
                 self.assertEqual(refusal(statement), message)
 
-    def test_a_comma_does_not_close_an_assignment_form(self):
+    def test_assignment_actuals_accept_space_and_comma_boundaries(self):
         for call in ("probe\\Pair\\run(x := 1, 2)", "probe\\Pair\\run(1 + x := 2, 3)"):
             with self.subTest(call):
-                self.assertEqual(refusal(f"n := {call}"), "comma does not close a := form; use ';' between actuals")
+                self.assertIsNone(refusal(f"n := {call}"))
+                self.assertEqual(body(f"n := {call}"), body(f"n := {call.replace(', ', ' ')}"))
 
     def test_a_call_inside_an_actual_keeps_its_own_places(self):
         # the receiving places belong to the call whose actual is written, not to the methods that actual runs
         for statement in ("int: m probe\\Pair\\run(probe\\Count\\run())",
-                          "int: m probe\\Pair\\run(probe\\Count\\run(1 + (k := 2)); y := 3)",
+                          "int: m probe\\Pair\\run(probe\\Count\\run(1 + (k := 2)), y := 3)",
                           "int: m probe\\Count\\run(1 + (u := 5))"):
             with self.subTest(statement):
                 self.assertIsNone(refusal(statement))
 
     def test_a_call_inside_sizeof_is_admitted_as_in_code(self):
-        for call, message in (("probe\\Pair\\run(1; 2; 3)", "too many actual arguments"),
+        for call, message in (("probe\\Pair\\run(1 2 3)", "too many actual arguments"),
                               ("probe\\Pair\\run(z := 1)", "unknown named argument 'z'"),
                               ("probe\\Pair\\run(p)", "cannot supply @int to int")):
             with self.subTest(call):

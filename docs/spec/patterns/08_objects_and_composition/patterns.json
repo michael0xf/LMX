@@ -288,14 +288,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Small:\n    int: cost 5\n\nLarge:\n    int: cost 9\n\nFactory:\n    int: kind\n    return: @\n    create:\n        if: kind = 0\n            return: (merge(@Small; ()))\n        return: (merge(@Large; ()))\n\nDemo:\n    return: int\n    run:\n        @: a Factory\\create(kind := 0)\n        @: b Factory\\create(kind := 1)\n        return: a\\cost + b\\cost\n",
+          "code": "Small:\n    int: cost 5\n\nLarge:\n    int: cost 9\n\nFactory:\n    int: kind\n    return: @\n    create:\n        if: kind = 0\n            return: (merge(@Small, ()))\n        return: (merge(@Large, ()))\n\nDemo:\n    return: int\n    run:\n        @: a Factory\\create(kind := 0)\n        @: b Factory\\create(kind := 1)\n        return: a\\cost + b\\cost\n",
           "notes_ru": "Вызов Demo\\run(). Явная группа собирает поля copy в один новый продукт. У продукта нет метода, поэтому отдельные слоты группирующего контейнера не создают неоднозначности владельца состояния.",
           "notes_en": "Call Demo\\run(). The explicit group collects copy’s fields into one new product. The product has no method, so grouping slots introduce no method-owner ambiguity.",
           "metrics": {
             "characters": 211,
             "nonblank_lines": 17,
             "utf8_bytes": 336,
-            "sha256": "90574eeefc424297ee1a1b56da6286a2883195a3d403f067458aeda5d8961d6c"
+            "sha256": "ea3e35a935ffd10208fb5f1074fc3b4bdd9139be022fecbdee00aaf9e0bc8a24"
           }
         },
         {
@@ -416,14 +416,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Marker:\n    auditable:\n\nMarked:\n    auditable:\n\nUnmarked:\n    int: value 7\n\nCheck:\n    @: item\n    return: int\n    accepts:\n        return: satisfies(item; @Marker) != 0\n    demo:\n        return: accepts(item := @Marked) * 10 + accepts(item := @Unmarked)\n",
+          "code": "Marker:\n    auditable:\n\nMarked:\n    auditable:\n\nUnmarked:\n    int: value 7\n\nCheck:\n    @: item\n    return: int\n    accepts:\n        return: satisfies(item, @Marker) != 0\n    demo:\n        return: accepts(item := @Marked) * 10 + accepts(item := @Unmarked)\n",
           "notes_ru": "Вызов Check\\demo(). Используется непустой структурный шаблон с именованной ветвью auditable. Совершенно пустая Structure не различала бы наличие метки.",
           "notes_en": "Call Check\\demo(). A nonempty structural requirement contains a named auditable branch. An entirely empty Structure would not distinguish the marker.",
           "metrics": {
             "characters": 178,
             "nonblank_lines": 13,
             "utf8_bytes": 255,
-            "sha256": "c4743d80c097e0664d211c3a1afe6943bc738698e481bd48193eaa88ecacda7b"
+            "sha256": "4373bd3c98ab846b138474d6d489dd00918d51631867dce01e8245e1f3f39331"
           }
         },
         {

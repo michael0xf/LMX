@@ -140,7 +140,7 @@ temporary не требуется. Из прозрачности указате�
 последующее присваивание можно записать без нового синтаксиса адреса вызова:
 
 ```lmx
-@: replacement (merge(source; overlay))
+@: replacement (merge(source overlay))
 selected := replacement
 ```
 

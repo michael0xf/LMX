@@ -4,48 +4,50 @@ Pinned source version: `pinned upstream snapshot 2025-10-03`. License: Unlicense
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_e5b083b5177ef7f8"></a>
 ## `dpper`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e3` | `double` | Parameter of the source C declaration. |
-| `ee2` | `double` | Parameter of the source C declaration. |
-| `peo` | `double` | Parameter of the source C declaration. |
-| `pgho` | `double` | Parameter of the source C declaration. |
-| `pho` | `double` | Parameter of the source C declaration. |
-| `pinco` | `double` | Parameter of the source C declaration. |
-| `plo` | `double` | Parameter of the source C declaration. |
-| `se2` | `double` | Parameter of the source C declaration. |
-| `se3` | `double` | Parameter of the source C declaration. |
-| `sgh2` | `double` | Parameter of the source C declaration. |
-| `sgh3` | `double` | Parameter of the source C declaration. |
-| `sgh4` | `double` | Parameter of the source C declaration. |
-| `sh2` | `double` | Parameter of the source C declaration. |
-| `sh3` | `double` | Parameter of the source C declaration. |
-| `si2` | `double` | Parameter of the source C declaration. |
-| `si3` | `double` | Parameter of the source C declaration. |
-| `sl2` | `double` | Parameter of the source C declaration. |
-| `sl3` | `double` | Parameter of the source C declaration. |
-| `sl4` | `double` | Parameter of the source C declaration. |
-| `t` | `double` | Parameter of the source C declaration. |
-| `xgh2` | `double` | Parameter of the source C declaration. |
-| `xgh3` | `double` | Parameter of the source C declaration. |
-| `xgh4` | `double` | Parameter of the source C declaration. |
-| `xh2` | `double` | Parameter of the source C declaration. |
-| `xh3` | `double` | Parameter of the source C declaration. |
-| `xi2` | `double` | Parameter of the source C declaration. |
-| `xi3` | `double` | Parameter of the source C declaration. |
-| `xl2` | `double` | Parameter of the source C declaration. |
-| `xl3` | `double` | Parameter of the source C declaration. |
-| `xl4` | `double` | Parameter of the source C declaration. |
-| `zmol` | `double` | Parameter of the source C declaration. |
-| `zmos` | `double` | Parameter of the source C declaration. |
-| `init` | `char` | Parameter of the source C declaration. |
-| `rec` | `ElsetRec *` | Parameter of the source C declaration. |
-| `opsmode` | `char` | Parameter of the source C declaration. |
+| `e3` | `double` | — |
+| `ee2` | `double` | — |
+| `peo` | `double` | — |
+| `pgho` | `double` | — |
+| `pho` | `double` | — |
+| `pinco` | `double` | — |
+| `plo` | `double` | — |
+| `se2` | `double` | — |
+| `se3` | `double` | — |
+| `sgh2` | `double` | — |
+| `sgh3` | `double` | — |
+| `sgh4` | `double` | — |
+| `sh2` | `double` | — |
+| `sh3` | `double` | — |
+| `si2` | `double` | — |
+| `si3` | `double` | — |
+| `sl2` | `double` | — |
+| `sl3` | `double` | — |
+| `sl4` | `double` | — |
+| `t` | `double` | — |
+| `xgh2` | `double` | — |
+| `xgh3` | `double` | — |
+| `xgh4` | `double` | — |
+| `xh2` | `double` | — |
+| `xh3` | `double` | — |
+| `xi2` | `double` | — |
+| `xi3` | `double` | — |
+| `xl2` | `double` | — |
+| `xl3` | `double` | — |
+| `xl4` | `double` | — |
+| `zmol` | `double` | — |
+| `zmos` | `double` | — |
+| `init` | `char` | — |
+| `rec` | `@c.ElsetRec` | — |
+| `opsmode` | `char` | — |
 
 ```c
 void dpper ( double e3 , double ee2 , double peo , double pgho , double pho , double pinco , double plo , double se2 , double se3 , double sgh2 , double sgh3 , double sgh4 , double sh2 , double sh3 , double si2 , double si3 , double sl2 , double sl3 , double sl4 , double t , double xgh2 , double xgh3 , double xgh4 , double xh2 , double xh3 , double xi2 , double xi3 , double xl2 , double xl3 , double xl4 , double zmol , double zmos , char init , ElsetRec * rec , char opsmode )
@@ -120,10 +122,10 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dpper`](../orbit.lm2#L104):**
 
 ```lm2
-orbit\sgp4\dpper(e3 := input_e3; ee2 := input_ee2; peo := input_peo; pgho := input_pgho; pho := input_pho; pinco := input_pinco; plo := input_plo; se2 := input_se2; se3 := input_se3; sgh2 := input_sgh2; sgh3 := input_sgh3; sgh4 := input_sgh4; sh2 := input_sh2; sh3 := input_sh3; si2 := input_si2; si3 := input_si3; sl2 := input_sl2; sl3 := input_sl3; sl4 := input_sl4; t := input_t; xgh2 := input_xgh2; xgh3 := input_xgh3; xgh4 := input_xgh4; xh2 := input_xh2; xh3 := input_xh3; xi2 := input_xi2; xi3 := input_xi3; xl2 := input_xl2; xl3 := input_xl3; xl4 := input_xl4; zmol := input_zmol; zmos := input_zmos; init := input_init; rec := input_rec; opsmode := input_opsmode)
+orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -136,16 +138,16 @@ Source: [SGP4.c:63](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `epoch` | `double` | Parameter of the source C declaration. |
-| `ep` | `double` | Parameter of the source C declaration. |
-| `argpp` | `double` | Parameter of the source C declaration. |
-| `tc` | `double` | Parameter of the source C declaration. |
-| `inclp` | `double` | Parameter of the source C declaration. |
-| `nodep` | `double` | Parameter of the source C declaration. |
-| `np` | `double` | Parameter of the source C declaration. |
-| `rec` | `ElsetRec *` | Parameter of the source C declaration. |
+| `epoch` | `double` | — |
+| `ep` | `double` | eccentricity |
+| `argpp` | `double` | argument of perigee |
+| `tc` | `double` | — |
+| `inclp` | `double` | inclination |
+| `nodep` | `double` | right ascension of ascending node |
+| `np` | `double` | mean motion |
+| `rec` | `@c.ElsetRec` | — |
 
 ```c
 void dscom ( double epoch , double ep , double argpp , double tc , double inclp , double nodep , double np , ElsetRec * rec )
@@ -221,15 +223,15 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dscom`](../orbit.lm2#L128):**
 
 ```lm2
-orbit\sgp4\dscom(epoch := input_epoch; ep := input_ep; argpp := input_argpp; tc := input_tc; inclp := input_inclp; nodep := input_nodep; np := input_np; rec := input_rec)
+orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [SGP4.c:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L263) · [SGP4.h:260](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L260)
+Source: [SGP4.c:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L263) · [SGP4.h:260](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L260) · [SGP4.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L276) · [SGP4.c:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L275) · [SGP4.c:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L278) · [SGP4.c:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L279) · [SGP4.c:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L280)
 
 
 <a id="method-capi_fb4d76cc4ddbd5fc"></a>
@@ -237,11 +239,11 @@ Source: [SGP4.c:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tc` | `double` | Parameter of the source C declaration. |
-| `xpidot` | `double` | Parameter of the source C declaration. |
-| `rec` | `ElsetRec *` | Parameter of the source C declaration. |
+| `tc` | `double` | — |
+| `xpidot` | `double` | — |
+| `rec` | `@c.ElsetRec` | — |
 
 ```c
 void dsinit ( double tc , double xpidot , ElsetRec * rec )
@@ -330,10 +332,10 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dsinit`](../orbit.lm2#L142):**
 
 ```lm2
-orbit\sgp4\dsinit(tc := input_tc; xpidot := input_xpidot; rec := input_rec)
+orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -346,10 +348,10 @@ Source: [SGP4.c:513](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tc` | `double` | Parameter of the source C declaration. |
-| `rec` | `ElsetRec *` | Parameter of the source C declaration. |
+| `tc` | `double` | — |
+| `rec` | `@c.ElsetRec` | — |
 
 ```c
 void dspace ( double tc , ElsetRec * rec )
@@ -430,10 +432,10 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dspace`](../orbit.lm2#L165):**
 
 ```lm2
-orbit\sgp4\dspace(tc := input_tc; rec := input_rec)
+orbit\sgp4\dspace(input_tc input_rec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -446,12 +448,12 @@ Source: [SGP4.c:801](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tle` | `TLE *` | Parameter of the source C declaration. |
-| `minutesAfterEpoch` | `double` | Parameter of the source C declaration. |
-| `r` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `v` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `tle` | `@c.TLE` | — |
+| `minutesAfterEpoch` | `double` | — |
+| `r` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
+| `v` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
 
 ```c
 void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 3 ] )
@@ -459,10 +461,10 @@ void getRV ( TLE * tle , double minutesAfterEpoch , double r [ 3 ] , double v [ 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`getRV`](../orbit.lm2#L260):**
 
 ```lm2
-orbit\sgp4\getRV(tle := input_tle; minutesAfterEpoch := input_minutesAfterEpoch; r := input_r; v := input_v)
+orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -477,12 +479,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tle` | `TLE *` | Parameter of the source C declaration. |
-| `millisSince1970` | `long` | Parameter of the source C declaration. |
-| `r` | `double [ 3 ]` | Parameter of the source C declaration. |
-| `v` | `double [ 3 ]` | Parameter of the source C declaration. |
+| `tle` | `@c.TLE` | — |
+| `millisSince1970` | `c.long` | — |
+| `r` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
+| `v` | `c.lmx_orbits_sgp4_double_3_a5a19cfc72` | — |
 
 ```c
 void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v [ 3 ] )
@@ -490,10 +492,10 @@ void getRVForDate ( TLE * tle , long millisSince1970 , double r [ 3 ] , double v
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`getRVForDate`](../orbit.lm2#L245):**
 
 ```lm2
-orbit\sgp4\getRVForDate(tle := input_tle; millisSince1970 := input_millisSince1970; r := input_r; v := input_v)
+orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -508,10 +510,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `whichconst` | `int` | Parameter of the source C declaration. |
-| `rec` | `ElsetRec *` | Parameter of the source C declaration. |
+| `whichconst` | `int` | which set of constants to use wgs72old, wgs72, wgs84 |
+| `rec` | `@c.ElsetRec` | — |
 
 ```c
 void getgravconst ( int whichconst , ElsetRec * rec )
@@ -549,15 +551,15 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`getgravconst`](../orbit.lm2#L201):**
 
 ```lm2
-orbit\sgp4\getgravconst(whichconst := input_whichconst; rec := input_rec)
+orbit\sgp4\getgravconst(input_whichconst input_rec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1829) · [SGP4.h:273](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L273)
+Source: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1829) · [SGP4.h:273](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L273) · [SGP4.c:1839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1839)
 
 
 <a id="method-capi_321d925afa0ec545"></a>
@@ -565,9 +567,9 @@ Source: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jdut1` | `double` | Parameter of the source C declaration. |
+| `jdut1` | `double` | julian date in ut1 days from 4713 bc |
 
 ```c
 double gstime ( double jdut1 )
@@ -609,15 +611,15 @@ orbit\sgp4\gstime(2451545.0)
 
 Source-grounded example from the component help. Expected result: 4.894961212823059. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`gstime`](../orbit.lm2#L13):**
 
 ```lm2
-orbit\sgp4\gstime(jdut1 := input_jdut1)
+orbit\sgp4\gstime(input_jdut1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [SGP4.c:1902](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1902) · [SGP4.h:275](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L275)
+Source: [SGP4.c:1902](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1902) · [SGP4.h:275](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L275) · [SGP4.c:1911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1911)
 
 
 <a id="method-capi_c8c3fa1d86f6a2b3"></a>
@@ -625,10 +627,10 @@ Source: [SGP4.c:1902](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `epoch` | `double` | Parameter of the source C declaration. |
-| `rec` | `ElsetRec *` | Parameter of the source C declaration. |
+| `epoch` | `double` | epoch time in days from jan 0, 1950. 0 hr |
+| `rec` | `@c.ElsetRec` | — |
 
 ```c
 void initl ( double epoch , ElsetRec * rec )
@@ -689,15 +691,15 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`initl`](../orbit.lm2#L154):**
 
 ```lm2
-orbit\sgp4\initl(epoch := input_epoch; rec := input_rec)
+orbit\sgp4\initl(input_epoch input_rec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1013) · [SGP4.h:267](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L267)
+Source: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1013) · [SGP4.h:267](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L267) · [SGP4.c:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1027)
 
 
 <a id="method-capi_66143cc0ee8ca1e7"></a>
@@ -705,16 +707,16 @@ Source: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `year` | `int` | Parameter of the source C declaration. |
-| `mon` | `int` | Parameter of the source C declaration. |
-| `day` | `int` | Parameter of the source C declaration. |
-| `hr` | `int` | Parameter of the source C declaration. |
-| `minute` | `int` | Parameter of the source C declaration. |
-| `sec` | `double` | Parameter of the source C declaration. |
-| `jd` | `double *` | Parameter of the source C declaration. |
-| `jdfrac` | `double *` | Parameter of the source C declaration. |
+| `year` | `int` | year 1900 .. 2100 |
+| `mon` | `int` | month 1 .. 12 |
+| `day` | `int` | day 1 .. 28,29,30,31 |
+| `hr` | `int` | universal time hour 0 .. 23 |
+| `minute` | `int` | — |
+| `sec` | `double` | universal time sec 0.0 .. 59.999 |
+| `jd` | `@double` | julian date days from 4713 bc |
+| `jdfrac` | `@double` | julian date fraction into day days from 4713 bc |
 
 ```c
 void jday ( int year , int mon , int day , int hr , int minute , double sec , double * jd , double * jdfrac )
@@ -755,15 +757,15 @@ vallado       2013, 183, alg 14, ex 3-4
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`jday`](../orbit.lm2#L189):**
 
 ```lm2
-orbit\sgp4\jday(year := input_year; mon := input_mon; day := input_day; hr := input_hr; minute := input_minute; sec := input_sec; jd := input_jd; jdfrac := input_jdfrac)
+orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [SGP4.c:1944](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1944) · [SGP4.h:277](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L277)
+Source: [SGP4.c:1944](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1944) · [SGP4.h:277](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L277) · [SGP4.c:1958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1958) · [SGP4.c:1959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1959) · [SGP4.c:1964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1964) · [SGP4.c:1965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1965) · [SGP4.c:1957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1957) · [SGP4.c:1961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1961) · [SGP4.c:1956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1956)
 
 
 <a id="method-capi_0a7762e8915ff483"></a>
@@ -771,10 +773,10 @@ Source: [SGP4.c:1944](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rec` | `ElsetRec *` | Parameter of the source C declaration. |
-| `str` | `char *` | Parameter of the source C declaration. |
+| `rec` | `@c.ElsetRec` | — |
+| `str` | `@char` | — |
 
 ```c
 long parseEpoch ( ElsetRec * rec , char * str )
@@ -782,10 +784,10 @@ long parseEpoch ( ElsetRec * rec , char * str )
 
 **Native result:** `long`.
 
-**Call shape:**
+**Call shape [`parseEpoch`](../orbit.lm2#L230):**
 
 ```lm2
-orbit\sgp4\parseEpoch(rec := input_rec; str := input_str)
+orbit\sgp4\parseEpoch(input_rec input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -800,11 +802,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tle` | `TLE *` | Parameter of the source C declaration. |
-| `line1` | `char *` | Parameter of the source C declaration. |
-| `line2` | `char *` | Parameter of the source C declaration. |
+| `tle` | `@c.TLE` | — |
+| `line1` | `@char` | — |
+| `line2` | `@char` | — |
 
 ```c
 void parseLines ( TLE * tle , char * line1 , char * line2 )
@@ -812,10 +814,10 @@ void parseLines ( TLE * tle , char * line1 , char * line2 )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`parseLines`](../orbit.lm2#L273):**
 
 ```lm2
-orbit\sgp4\parseLines(tle := input_tle; line1 := input_line1; line2 := input_line2)
+orbit\sgp4\parseLines(input_tle input_line1 input_line2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -830,12 +832,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `satrec` | `ElsetRec *` | Parameter of the source C declaration. |
-| `tsince` | `double` | Parameter of the source C declaration. |
-| `r` | `double *` | Parameter of the source C declaration. |
-| `v` | `double *` | Parameter of the source C declaration. |
+| `satrec` | `@c.ElsetRec` | initialised structure from sgp4init() call. |
+| `tsince` | `double` | time since epoch (minutes) |
+| `r` | `@double` | position vector km |
+| `v` | `@double` | velocity km/sec |
 
 ```c
 bool sgp4 ( ElsetRec * satrec , double tsince , double * r , double * v )
@@ -930,15 +932,15 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sgp4`](../orbit.lm2#L218):**
 
 ```lm2
-orbit\sgp4\sgp4(satrec := input_satrec; tsince := input_tsince; r := input_r; v := input_v)
+orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [SGP4.c:1456](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1456) · [SGP4.h:271](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L271)
+Source: [SGP4.c:1456](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1456) · [SGP4.h:271](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L271) · [SGP4.c:1473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1473) · [SGP4.c:1469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1469) · [SGP4.c:1470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1470) · [SGP4.c:1474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1474)
 
 
 <a id="method-capi_e57a6d2055f8f964"></a>
@@ -946,10 +948,10 @@ Source: [SGP4.c:1456](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opsmode` | `char` | Parameter of the source C declaration. |
-| `satrec` | `ElsetRec *` | Parameter of the source C declaration. |
+| `opsmode` | `char` | mode of operation afspc or improved 'a', 'i' |
+| `satrec` | `@c.ElsetRec` | common values for subsequent calls |
 
 ```c
 bool sgp4init ( char opsmode , ElsetRec * satrec )
@@ -1039,12 +1041,12 @@ vallado, crawford, hujsak, kelso  2006
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`sgp4init`](../orbit.lm2#L26):**
 
 ```lm2
-orbit\sgp4\sgp4init(opsmode := input_opsmode; satrec := input_satrec)
+orbit\sgp4\sgp4init(input_opsmode input_satrec)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [SGP4.c:1129](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1129) · [SGP4.h:269](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L269)
+Source: [SGP4.c:1129](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1129) · [SGP4.h:269](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L269) · [SGP4.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1138) · [SGP4.c:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c#L1151)

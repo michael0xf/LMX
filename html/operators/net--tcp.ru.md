@@ -29,10 +29,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_abort`](../../docs/core_catalog/bindings/net.lm2#L15605)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_abort`](../../docs/core_catalog/bindings/net.lm2#L15605):**
 
   ```lm2
-  net\lwip\altcp_abort(conn := input_conn)
+  net\lwip\altcp_abort(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -43,10 +43,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_accept`](../../docs/core_catalog/bindings/net.lm2#L17038)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_accept`](../../docs/core_catalog/bindings/net.lm2#L17038):**
 
   ```lm2
-  net\lwip\altcp_accept(conn := input_conn; accept := input_accept)
+  net\lwip\altcp_accept(input_conn input_accept)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -57,10 +57,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_bind`](../../docs/core_catalog/bindings/net.lm2#L17137)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_bind`](../../docs/core_catalog/bindings/net.lm2#L17137):**
 
   ```lm2
-  net\lwip\altcp_bind(conn := input_conn; ipaddr := input_ipaddr; port := input_port)
+  net\lwip\altcp_bind(input_conn input_ipaddr input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -71,10 +71,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_close`](../../docs/core_catalog/bindings/net.lm2#L15546)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_close`](../../docs/core_catalog/bindings/net.lm2#L15546):**
 
   ```lm2
-  net\lwip\altcp_close(conn := input_conn)
+  net\lwip\altcp_close(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -85,10 +85,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_connect`](../../docs/core_catalog/bindings/net.lm2#L17123)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_connect`](../../docs/core_catalog/bindings/net.lm2#L17123):**
 
   ```lm2
-  net\lwip\altcp_connect(conn := input_conn; ipaddr := input_ipaddr; port := input_port; connected := input_connected)
+  net\lwip\altcp_connect(input_conn input_ipaddr input_port input_connected)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,10 +101,10 @@ TCP предоставляет упорядоченный поток байто�
 
   вернуть conn для совместимости исходного кода только с callback tcp API
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L17205):**
 
   ```lm2
-  net\lwip\altcp_listen_with_backlog_and_err(conn := input_conn; backlog := input_backlog; err := input_err)
+  net\lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -115,10 +115,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_new`](../../docs/core_catalog/bindings/net.lm2#L20935)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_new`](../../docs/core_catalog/bindings/net.lm2#L20935):**
 
   ```lm2
-  net\lwip\altcp_new(allocator := input_allocator)
+  net\lwip\altcp_new(input_allocator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -129,10 +129,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_new_ip6`](../../docs/core_catalog/bindings/net.lm2#L20940)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_new_ip6`](../../docs/core_catalog/bindings/net.lm2#L20940):**
 
   ```lm2
-  net\lwip\altcp_new_ip6(allocator := input_allocator)
+  net\lwip\altcp_new_ip6(input_allocator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -143,10 +143,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcp_abort`](../../docs/core_catalog/bindings/net.lm2#L16090)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_abort`](../../docs/core_catalog/bindings/net.lm2#L16090):**
 
   ```lm2
-  net\lwip\tcp_abort(pcb := input_pcb)
+  net\lwip\tcp_abort(input_pcb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,10 +157,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcp_accept`](../../docs/core_catalog/bindings/net.lm2#L19342)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_accept`](../../docs/core_catalog/bindings/net.lm2#L19342):**
 
   ```lm2
-  net\lwip\tcp_accept(pcb := input_pcb; accept := input_accept)
+  net\lwip\tcp_accept(input_pcb input_accept)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -171,10 +171,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcp_backlog_accepted`](../../docs/core_catalog/bindings/net.lm2#L16095)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_backlog_accepted`](../../docs/core_catalog/bindings/net.lm2#L16095):**
 
   ```lm2
-  net\lwip\tcp_backlog_accepted(pcb := input_pcb)
+  net\lwip\tcp_backlog_accepted(input_pcb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -187,10 +187,10 @@ TCP предоставляет упорядоченный поток байто�
 
   **Результат:** ERR_USE, если порт уже используется. ERR_VAL, если привязка не удалась, поскольку PCB не находится в допустимом состоянии. ERR_OK, если привязка.
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_bind`](../../docs/core_catalog/bindings/net.lm2#L19292):**
 
   ```lm2
-  net\lwip\tcp_bind(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
+  net\lwip\tcp_bind(input_pcb input_ipaddr input_port)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -203,10 +203,10 @@ TCP предоставляет упорядоченный поток байто�
 
   **Результат:** ERR_OK, если соединение было закрыто, другой err_t, если закрытие не удалось и плата не освобождена
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_close`](../../docs/core_catalog/bindings/net.lm2#L16076):**
 
   ```lm2
-  net\lwip\tcp_close(pcb := input_pcb)
+  net\lwip\tcp_close(input_pcb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -219,10 +219,10 @@ TCP предоставляет упорядоченный поток байто�
 
   **Результат:** ERR_VAL, если указаны недопустимые argument. ERR_OK, если запрос на соединение отправлен. Другие значения err_t, если запрос на соединение не может быть отправлен.
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_connect`](../../docs/core_catalog/bindings/net.lm2#L19330):**
 
   ```lm2
-  net\lwip\tcp_connect(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port; connected := input_connected)
+  net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -235,10 +235,10 @@ TCP предоставляет упорядоченный поток байто�
 
   **Результат:** tcp_pcb используется для прослушивания, потребляет меньше memory.
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L19412):**
 
   ```lm2
-  net\lwip\tcp_listen_with_backlog(pcb := input_pcb; backlog := input_backlog)
+  net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -251,10 +251,10 @@ TCP предоставляет упорядоченный поток байто�
 
   **Результат:** tcp_pcb используется для прослушивания, потребляет меньше memory.
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L19464):**
 
   ```lm2
-  net\lwip\tcp_listen_with_backlog_and_err(pcb := input_pcb; backlog := input_backlog; err := input_err)
+  net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -269,7 +269,7 @@ TCP предоставляет упорядоченный поток байто�
 
   **Результат:** новый tcp_pcb, который изначально находится в состоянии CLOSED
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_new`](../../docs/core_catalog/bindings/net.lm2#L20648):**
 
   ```lm2
   net\lwip\tcp_new()
@@ -296,10 +296,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_arg`](../../docs/core_catalog/bindings/net.lm2#L17269)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_arg`](../../docs/core_catalog/bindings/net.lm2#L17269):**
 
   ```lm2
-  net\lwip\altcp_arg(conn := input_conn; arg := input_arg)
+  net\lwip\altcp_arg(input_conn input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -310,10 +310,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_dbg_get_tcp_state`](../../docs/core_catalog/bindings/net.lm2#L15560)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_dbg_get_tcp_state`](../../docs/core_catalog/bindings/net.lm2#L15560):**
 
   ```lm2
-  net\lwip\altcp_dbg_get_tcp_state(conn := input_conn)
+  net\lwip\altcp_dbg_get_tcp_state(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -324,10 +324,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_err`](../../docs/core_catalog/bindings/net.lm2#L17049)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_err`](../../docs/core_catalog/bindings/net.lm2#L17049):**
 
   ```lm2
-  net\lwip\altcp_err(conn := input_conn; err := input_err)
+  net\lwip\altcp_err(input_conn input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -338,10 +338,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_get_ip`](../../docs/core_catalog/bindings/net.lm2#L17228)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_get_ip`](../../docs/core_catalog/bindings/net.lm2#L17228):**
 
   ```lm2
-  net\lwip\altcp_get_ip(conn := input_conn; local := input_local)
+  net\lwip\altcp_get_ip(input_conn input_local)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -352,10 +352,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_get_port`](../../docs/core_catalog/bindings/net.lm2#L17217)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_get_port`](../../docs/core_catalog/bindings/net.lm2#L17217):**
 
   ```lm2
-  net\lwip\altcp_get_port(conn := input_conn; local := input_local)
+  net\lwip\altcp_get_port(input_conn input_local)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -366,10 +366,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_keepalive_disable`](../../docs/core_catalog/bindings/net.lm2#L15610)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_keepalive_disable`](../../docs/core_catalog/bindings/net.lm2#L15610):**
 
   ```lm2
-  net\lwip\altcp_keepalive_disable(conn := input_conn)
+  net\lwip\altcp_keepalive_disable(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -380,10 +380,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_keepalive_enable`](../../docs/core_catalog/bindings/net.lm2#L17179)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_keepalive_enable`](../../docs/core_catalog/bindings/net.lm2#L17179):**
 
   ```lm2
-  net\lwip\altcp_keepalive_enable(conn := input_conn; idle := input_idle; intvl := input_intvl; count := input_count)
+  net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -394,10 +394,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_mss`](../../docs/core_catalog/bindings/net.lm2#L15569)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_mss`](../../docs/core_catalog/bindings/net.lm2#L15569):**
 
   ```lm2
-  net\lwip\altcp_mss(conn := input_conn)
+  net\lwip\altcp_mss(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -408,10 +408,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_nagle_disable`](../../docs/core_catalog/bindings/net.lm2#L15615)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_nagle_disable`](../../docs/core_catalog/bindings/net.lm2#L15615):**
 
   ```lm2
-  net\lwip\altcp_nagle_disable(conn := input_conn)
+  net\lwip\altcp_nagle_disable(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,10 +422,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_nagle_disabled`](../../docs/core_catalog/bindings/net.lm2#L15588)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_nagle_disabled`](../../docs/core_catalog/bindings/net.lm2#L15588):**
 
   ```lm2
-  net\lwip\altcp_nagle_disabled(conn := input_conn)
+  net\lwip\altcp_nagle_disabled(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -436,10 +436,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_nagle_enable`](../../docs/core_catalog/bindings/net.lm2#L15620)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_nagle_enable`](../../docs/core_catalog/bindings/net.lm2#L15620):**
 
   ```lm2
-  net\lwip\altcp_nagle_enable(conn := input_conn)
+  net\lwip\altcp_nagle_enable(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -450,10 +450,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_poll`](../../docs/core_catalog/bindings/net.lm2#L17062)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_poll`](../../docs/core_catalog/bindings/net.lm2#L17062):**
 
   ```lm2
-  net\lwip\altcp_poll(conn := input_conn; poll := input_poll; interval := input_interval)
+  net\lwip\altcp_poll(input_conn input_poll input_interval)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -464,10 +464,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_sent`](../../docs/core_catalog/bindings/net.lm2#L17084)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_sent`](../../docs/core_catalog/bindings/net.lm2#L17084):**
 
   ```lm2
-  net\lwip\altcp_sent(conn := input_conn; sent := input_sent)
+  net\lwip\altcp_sent(input_conn input_sent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -478,10 +478,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L17190)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L17190):**
 
   ```lm2
-  net\lwip\altcp_setprio(conn := input_conn; prio := input_prio)
+  net\lwip\altcp_setprio(input_conn input_prio)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -492,10 +492,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L17242)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L17242):**
 
   ```lm2
-  net\lwip\altcp_shutdown(conn := input_conn; shut_rx := input_shut_rx; shut_tx := input_shut_tx)
+  net\lwip\altcp_shutdown(input_conn input_shut_rx input_shut_tx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -506,10 +506,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_sndbuf`](../../docs/core_catalog/bindings/net.lm2#L15574)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_sndbuf`](../../docs/core_catalog/bindings/net.lm2#L15574):**
 
   ```lm2
-  net\lwip\altcp_sndbuf(conn := input_conn)
+  net\lwip\altcp_sndbuf(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -520,10 +520,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_sndqueuelen`](../../docs/core_catalog/bindings/net.lm2#L15579)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_sndqueuelen`](../../docs/core_catalog/bindings/net.lm2#L15579):**
 
   ```lm2
-  net\lwip\altcp_sndqueuelen(conn := input_conn)
+  net\lwip\altcp_sndqueuelen(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,10 +536,10 @@ TCP предоставляет упорядоченный поток байто�
 
   function allocator altcp_tcp соответствует `altcp_allocator_t` / `altcp_new`.
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_tcp_alloc`](../../docs/core_catalog/bindings/net.lm2#L20441):**
 
   ```lm2
-  net\lwip\altcp_tcp_alloc(arg := input_arg; ip_type := input_ip_type)
+  net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -550,10 +550,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_tcp_wrap`](../../docs/core_catalog/bindings/net.lm2#L16109)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_tcp_wrap`](../../docs/core_catalog/bindings/net.lm2#L16109):**
 
   ```lm2
-  net\lwip\altcp_tcp_wrap(tpcb := input_tpcb)
+  net\lwip\altcp_tcp_wrap(input_tpcb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -564,10 +564,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\lwip_tcp_event`](../../docs/core_catalog/bindings/net.lm2#L20397)
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_tcp_event`](../../docs/core_catalog/bindings/net.lm2#L20397):**
 
   ```lm2
-  net\lwip\lwip_tcp_event(arg := input_arg; pcb := input_pcb; arg3 := input_arg3; p := input_p; size := input_size; err := input_err)
+  net\lwip\lwip_tcp_event(input_arg input_pcb input_arg3 input_p input_size input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -578,10 +578,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcp_arg`](../../docs/core_catalog/bindings/net.lm2#L19506)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_arg`](../../docs/core_catalog/bindings/net.lm2#L19506):**
 
   ```lm2
-  net\lwip\tcp_arg(pcb := input_pcb; arg := input_arg)
+  net\lwip\tcp_arg(input_pcb input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -592,10 +592,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcp_backlog_delayed`](../../docs/core_catalog/bindings/net.lm2#L16100)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_backlog_delayed`](../../docs/core_catalog/bindings/net.lm2#L16100):**
 
   ```lm2
-  net\lwip\tcp_backlog_delayed(pcb := input_pcb)
+  net\lwip\tcp_backlog_delayed(input_pcb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -608,10 +608,10 @@ TCP предоставляет упорядоченный поток байто�
 
   flag для parameter "apiflags" в tcp_write
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_debug_state_str`](../../docs/core_catalog/bindings/net.lm2#L15268):**
 
   ```lm2
-  net\lwip\tcp_debug_state_str(s := input_s)
+  net\lwip\tcp_debug_state_str(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -622,10 +622,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcp_err`](../../docs/core_catalog/bindings/net.lm2#L19353)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_err`](../../docs/core_catalog/bindings/net.lm2#L19353):**
 
   ```lm2
-  net\lwip\tcp_err(pcb := input_pcb; err := input_err)
+  net\lwip\tcp_err(input_pcb input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -638,7 +638,7 @@ TCP предоставляет упорядоченный поток байто�
 
   для совместимости со старой реализацией
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_ext_arg_alloc_id`](../../docs/core_catalog/bindings/net.lm2#L20700):**
 
   ```lm2
   net\lwip\tcp_ext_arg_alloc_id()
@@ -654,10 +654,10 @@ TCP предоставляет упорядоченный поток байто�
 
   **Результат:** pointer данных по данному index
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_ext_arg_get`](../../docs/core_catalog/bindings/net.lm2#L16939):**
 
   ```lm2
-  net\lwip\tcp_ext_arg_get(pcb := input_pcb; id := input_id)
+  net\lwip\tcp_ext_arg_get(input_pcb input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -668,10 +668,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcp_ext_arg_set`](../../docs/core_catalog/bindings/net.lm2#L19449)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_ext_arg_set`](../../docs/core_catalog/bindings/net.lm2#L19449):**
 
   ```lm2
-  net\lwip\tcp_ext_arg_set(pcb := input_pcb; id := input_id; arg := input_arg)
+  net\lwip\tcp_ext_arg_set(input_pcb input_id input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -682,10 +682,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcp_poll`](../../docs/core_catalog/bindings/net.lm2#L19366)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_poll`](../../docs/core_catalog/bindings/net.lm2#L19366):**
 
   ```lm2
-  net\lwip\tcp_poll(pcb := input_pcb; poll := input_poll; interval := input_interval)
+  net\lwip\tcp_poll(input_pcb input_poll input_interval)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -696,10 +696,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcp_sent`](../../docs/core_catalog/bindings/net.lm2#L19388)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_sent`](../../docs/core_catalog/bindings/net.lm2#L19388):**
 
   ```lm2
-  net\lwip\tcp_sent(pcb := input_pcb; sent := input_sent)
+  net\lwip\tcp_sent(input_pcb input_sent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -710,10 +710,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L19422)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L19422):**
 
   ```lm2
-  net\lwip\tcp_setprio(pcb := input_pcb; prio := input_prio)
+  net\lwip\tcp_setprio(input_pcb input_prio)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -726,10 +726,10 @@ TCP предоставляет упорядоченный поток байто�
 
   **Результат:** ERR_OK, если завершение работы прошло успешно (или PCB уже выключен), еще один err_t при ошибке.
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L19479):**
 
   ```lm2
-  net\lwip\tcp_shutdown(pcb := input_pcb; shut_rx := input_shut_rx; shut_tx := input_shut_tx)
+  net\lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -749,10 +749,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_output`](../../docs/core_catalog/bindings/net.lm2#L15551)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_output`](../../docs/core_catalog/bindings/net.lm2#L15551):**
 
   ```lm2
-  net\lwip\altcp_output(conn := input_conn)
+  net\lwip\altcp_output(input_conn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -763,10 +763,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_recv`](../../docs/core_catalog/bindings/net.lm2#L17073)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_recv`](../../docs/core_catalog/bindings/net.lm2#L17073):**
 
   ```lm2
-  net\lwip\altcp_recv(conn := input_conn; recv := input_recv)
+  net\lwip\altcp_recv(input_conn input_recv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -777,10 +777,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_recved`](../../docs/core_catalog/bindings/net.lm2#L17164)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_recved`](../../docs/core_catalog/bindings/net.lm2#L17164):**
 
   ```lm2
-  net\lwip\altcp_recved(conn := input_conn; len := input_len)
+  net\lwip\altcp_recved(input_conn input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -791,10 +791,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\altcp_write`](../../docs/core_catalog/bindings/net.lm2#L17153)
 
-  **Форма вызова:**
+  **Форма вызова [`altcp_write`](../../docs/core_catalog/bindings/net.lm2#L17153):**
 
   ```lm2
-  net\lwip\altcp_write(conn := input_conn; dataptr := input_dataptr; len := input_len; apiflags := input_apiflags)
+  net\lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -805,10 +805,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\netconn_tcp_recvd`](../../docs/core_catalog/bindings/net.lm2#L17621)
 
-  **Форма вызова:**
+  **Форма вызова [`netconn_tcp_recvd`](../../docs/core_catalog/bindings/net.lm2#L17621):**
 
   ```lm2
-  net\lwip\netconn_tcp_recvd(conn := input_conn; len := input_len)
+  net\lwip\netconn_tcp_recvd(input_conn input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -821,10 +821,10 @@ TCP предоставляет упорядоченный поток байто�
 
   **Результат:** ERR_OK, если данные были отправлены или нечего отправить другой err_t при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_output`](../../docs/core_catalog/bindings/net.lm2#L16082):**
 
   ```lm2
-  net\lwip\tcp_output(pcb := input_pcb)
+  net\lwip\tcp_output(input_pcb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -835,10 +835,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcp_recv`](../../docs/core_catalog/bindings/net.lm2#L19377)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_recv`](../../docs/core_catalog/bindings/net.lm2#L19377):**
 
   ```lm2
-  net\lwip\tcp_recv(pcb := input_pcb; recv := input_recv)
+  net\lwip\tcp_recv(input_pcb input_recv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -849,10 +849,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcp_recved`](../../docs/core_catalog/bindings/net.lm2#L19399)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_recved`](../../docs/core_catalog/bindings/net.lm2#L19399):**
 
   ```lm2
-  net\lwip\tcp_recved(pcb := input_pcb; len := input_len)
+  net\lwip\tcp_recved(input_pcb input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -865,10 +865,10 @@ TCP предоставляет упорядоченный поток байто�
 
   **Результат:** ERR_OK, если поставлен в очередь, другой err_t при ошибке
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_write`](../../docs/core_catalog/bindings/net.lm2#L19311):**
 
   ```lm2
-  net\lwip\tcp_write(pcb := input_pcb; dataptr := input_dataptr; len := input_len; apiflags := input_apiflags)
+  net\lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -890,10 +890,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcp_ext_arg_set_callbacks`](../../docs/core_catalog/bindings/net.lm2#L19436)
 
-  **Форма вызова:**
+  **Форма вызова [`tcp_ext_arg_set_callbacks`](../../docs/core_catalog/bindings/net.lm2#L19436):**
 
   ```lm2
-  net\lwip\tcp_ext_arg_set_callbacks(pcb := input_pcb; id := input_id; callbacks := input_callbacks)
+  net\lwip\tcp_ext_arg_set_callbacks(input_pcb input_id input_callbacks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -904,10 +904,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcpip_callback`](../../docs/core_catalog/bindings/net.lm2#L19882)
 
-  **Форма вызова:**
+  **Форма вызова [`tcpip_callback`](../../docs/core_catalog/bindings/net.lm2#L19882):**
 
   ```lm2
-  net\lwip\tcpip_callback(function := input_function; ctx := input_ctx)
+  net\lwip\tcpip_callback(input_function input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -918,10 +918,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcpip_callback_wait`](../../docs/core_catalog/bindings/net.lm2#L19888)
 
-  **Форма вызова:**
+  **Форма вызова [`tcpip_callback_wait`](../../docs/core_catalog/bindings/net.lm2#L19888):**
 
   ```lm2
-  net\lwip\tcpip_callback_wait(function := input_function; ctx := input_ctx)
+  net\lwip\tcpip_callback_wait(input_function input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -932,10 +932,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcpip_callbackmsg_delete`](../../docs/core_catalog/bindings/net.lm2#L16132)
 
-  **Форма вызова:**
+  **Форма вызова [`tcpip_callbackmsg_delete`](../../docs/core_catalog/bindings/net.lm2#L16132):**
 
   ```lm2
-  net\lwip\tcpip_callbackmsg_delete(msg := input_msg)
+  net\lwip\tcpip_callbackmsg_delete(input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -946,10 +946,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcpip_callbackmsg_new`](../../docs/core_catalog/bindings/net.lm2#L19905)
 
-  **Форма вызова:**
+  **Форма вызова [`tcpip_callbackmsg_new`](../../docs/core_catalog/bindings/net.lm2#L19905):**
 
   ```lm2
-  net\lwip\tcpip_callbackmsg_new(function := input_function; ctx := input_ctx)
+  net\lwip\tcpip_callbackmsg_new(input_function input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -960,10 +960,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcpip_callbackmsg_trycallback`](../../docs/core_catalog/bindings/net.lm2#L16119)
 
-  **Форма вызова:**
+  **Форма вызова [`tcpip_callbackmsg_trycallback`](../../docs/core_catalog/bindings/net.lm2#L16119):**
 
   ```lm2
-  net\lwip\tcpip_callbackmsg_trycallback(msg := input_msg)
+  net\lwip\tcpip_callbackmsg_trycallback(input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -974,10 +974,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcpip_callbackmsg_trycallback_fromisr`](../../docs/core_catalog/bindings/net.lm2#L16124)
 
-  **Форма вызова:**
+  **Форма вызова [`tcpip_callbackmsg_trycallback_fromisr`](../../docs/core_catalog/bindings/net.lm2#L16124):**
 
   ```lm2
-  net\lwip\tcpip_callbackmsg_trycallback_fromisr(msg := input_msg)
+  net\lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -988,10 +988,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcpip_init`](../../docs/core_catalog/bindings/net.lm2#L19916)
 
-  **Форма вызова:**
+  **Форма вызова [`tcpip_init`](../../docs/core_catalog/bindings/net.lm2#L19916):**
 
   ```lm2
-  net\lwip\tcpip_init(tcpip_init_done := input_tcpip_init_done; arg := input_arg)
+  net\lwip\tcpip_init(input_tcpip_init_done input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1002,10 +1002,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcpip_inpkt`](../../docs/core_catalog/bindings/net.lm2#L18451)
 
-  **Форма вызова:**
+  **Форма вызова [`tcpip_inpkt`](../../docs/core_catalog/bindings/net.lm2#L18451):**
 
   ```lm2
-  net\lwip\tcpip_inpkt(p := input_p; inp := input_inp; input_fn := input_input_fn)
+  net\lwip\tcpip_inpkt(input_p input_inp input_input_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1016,10 +1016,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcpip_input`](../../docs/core_catalog/bindings/net.lm2#L18757)
 
-  **Форма вызова:**
+  **Форма вызова [`tcpip_input`](../../docs/core_catalog/bindings/net.lm2#L18757):**
 
   ```lm2
-  net\lwip\tcpip_input(p := input_p; inp := input_inp)
+  net\lwip\tcpip_input(input_p input_inp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1030,7 +1030,7 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcpip_thread_poll_one`](../../docs/core_catalog/bindings/net.lm2#L20708)
 
-  **Форма вызова:**
+  **Форма вызова [`tcpip_thread_poll_one`](../../docs/core_catalog/bindings/net.lm2#L20708):**
 
   ```lm2
   net\lwip\tcpip_thread_poll_one()
@@ -1044,10 +1044,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcpip_timeout`](../../docs/core_catalog/bindings/net.lm2#L19944)
 
-  **Форма вызова:**
+  **Форма вызова [`tcpip_timeout`](../../docs/core_catalog/bindings/net.lm2#L19944):**
 
   ```lm2
-  net\lwip\tcpip_timeout(msecs := input_msecs; h := input_h; arg := input_arg)
+  net\lwip\tcpip_timeout(input_msecs input_h input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1058,10 +1058,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcpip_try_callback`](../../docs/core_catalog/bindings/net.lm2#L19894)
 
-  **Форма вызова:**
+  **Форма вызова [`tcpip_try_callback`](../../docs/core_catalog/bindings/net.lm2#L19894):**
 
   ```lm2
-  net\lwip\tcpip_try_callback(function := input_function; ctx := input_ctx)
+  net\lwip\tcpip_try_callback(input_function input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1072,10 +1072,10 @@ TCP предоставляет упорядоченный поток байто�
 
 - [`net\tcpip_untimeout`](../../docs/core_catalog/bindings/net.lm2#L19858)
 
-  **Форма вызова:**
+  **Форма вызова [`tcpip_untimeout`](../../docs/core_catalog/bindings/net.lm2#L19858):**
 
   ```lm2
-  net\lwip\tcpip_untimeout(h := input_h; arg := input_arg)
+  net\lwip\tcpip_untimeout(input_h input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

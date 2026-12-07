@@ -39,10 +39,10 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Encodes the given binary data to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
 
-  **Call shape:**
+  **Call shape [`qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1764):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_encodeBinary(dataAndTemp := input_dataAndTemp; dataLen := input_dataLen; qrcode := input_qrcode; ecl := input_ecl; minVersion := input_minVersion; maxVersion := input_maxVersion; mask := input_mask; boostEcl := input_boostEcl)
+  image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -75,6 +75,14 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
+  **Call shape [`qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1705):**
+
+  ```lm2
+  image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [qrcodegen.c:195](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L195) · [qrcodegen.h:232](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L232)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_d3a76b5635b38a20).
@@ -83,10 +91,10 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Encodes the given segments to a QR Code, returning true if successful. If the data is too long to fit in any version in the given range at the given ECC level, then false is returned.
 
-  **Call shape:**
+  **Call shape [`qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1685):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(segs := input_segs; len := input_len; ecl := input_ecl; minVersion := input_minVersion; maxVersion := input_maxVersion; mask := input_mask; boostEcl := input_boostEcl; tempBuffer := input_tempBuffer; qrcode := input_qrcode)
+  image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -119,6 +127,14 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
+  **Call shape [`qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1631):**
+
+  ```lm2
+  image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L128) · [qrcodegen.h:150](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L150)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_8accdad006b01311).
@@ -146,6 +162,14 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+
+  **Call shape [`qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1657):**
+
+  ```lm2
+  image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L924) · [qrcodegen.h:349](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L349)
 
@@ -175,6 +199,14 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
+  **Call shape [`qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1738):**
+
+  ```lm2
+  image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [qrcodegen.c:875](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L875) · [qrcodegen.h:335](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_0fd95e0845734005).
@@ -183,10 +215,10 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Returns a segment representing an Extended Channel Interpretation (ECI) designator with the given assignment value.
 
-  **Call shape:**
+  **Call shape [`qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1778):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_makeEci(assignVal := input_assignVal; buf := input_buf)
+  image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,6 +250,14 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+
+  **Call shape [`qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1644):**
+
+  ```lm2
+  image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [qrcodegen.c:890](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L890) · [qrcodegen.h:343](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L343)
 
@@ -262,6 +302,14 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
+  **Call shape [`qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1605):**
+
+  ```lm2
+  image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [qrcodegen.c:831](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L831) · [qrcodegen.h:321](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L321)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_32335b1553244aae).
@@ -287,6 +335,14 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
+
+  **Call shape [`qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1722):**
+
+  ```lm2
+  image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L761) · [qrcodegen.h:375](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L375)
 
@@ -316,6 +372,14 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
+  **Call shape [`qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1589):**
+
+  ```lm2
+  image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [qrcodegen.c:751](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L751) · [qrcodegen.h:366](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L366)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_be22a293de9daf6d).
@@ -324,10 +388,10 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   Resize the QR-code recognizer. The size of an image must be specified before codes can be analyzed.
 
-  **Call shape:**
+  **Call shape [`quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L1893):**
 
   ```lm2
-  image\code\quirc\quirc_resize(q := input_q; w := input_w; h := input_h)
+  image\code\quirc\quirc_resize(input_q input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,10 +418,10 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   Tests whether the given string can be encoded as a segment in alphanumeric mode. A string is encodable iff each character is in the following set: 0 to 9, A to Z (uppercase only), space, dollar, percent, asterisk, plus, hyphen, period, slash, colon.
 
-  **Call shape:**
+  **Call shape [`qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1569):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_isAlphanumeric(text := input_text)
+  image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -370,10 +434,10 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   Tests whether the given string can be encoded as a segment in numeric mode. A string is encodable iff each character is in the range 0 to 9.
 
-  **Call shape:**
+  **Call shape [`qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1576):**
 
   ```lm2
-  image\code\qrcodegen\qrcodegen_isNumeric(text := input_text)
+  image\code\qrcodegen\qrcodegen_isNumeric(input_text)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -386,10 +450,10 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   These functions are used to process images for QR-code recognition. quirc_begin() must first be called to obtain access to a buffer into which the input image should be placed. Optionally, the current width and height may be returned.
 
-  **Call shape:**
+  **Call shape [`quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L1910):**
 
   ```lm2
-  image\code\quirc\quirc_begin(q := input_q; w := input_w; h := input_h)
+  image\code\quirc\quirc_begin(input_q input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -402,10 +466,10 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   Return the number of QR-codes identified in the last processed image.
 
-  **Call shape:**
+  **Call shape [`quirc_count`](../../docs/core_catalog/bindings/image.lm2#L1815):**
 
   ```lm2
-  image\code\quirc\quirc_count(q := input_q)
+  image\code\quirc\quirc_count(input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -418,10 +482,10 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   Decode a QR-code, returning the payload data.
 
-  **Call shape:**
+  **Call shape [`quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L1878):**
 
   ```lm2
-  image\code\quirc\quirc_decode(code := input_code; data := input_data)
+  image\code\quirc\quirc_decode(input_code input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -434,10 +498,10 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   Destroy a QR-code recognizer.
 
-  **Call shape:**
+  **Call shape [`quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L1825):**
 
   ```lm2
-  image\code\quirc\quirc_destroy(q := input_q)
+  image\code\quirc\quirc_destroy(input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +512,10 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
 - [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L1830)
 
-  **Call shape:**
+  **Call shape [`quirc_end`](../../docs/core_catalog/bindings/image.lm2#L1830):**
 
   ```lm2
-  image\code\quirc\quirc_end(q := input_q)
+  image\code\quirc\quirc_end(input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,10 +528,10 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   Extract the QR-code specified by the given index.
 
-  **Call shape:**
+  **Call shape [`quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L1865):**
 
   ```lm2
-  image\code\quirc\quirc_extract(q := input_q; index := input_index; code := input_code)
+  image\code\quirc\quirc_extract(input_q input_index input_code)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,10 +544,10 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   Flip a QR-code according to optional mirror feature of ISO 18004:2015
 
-  **Call shape:**
+  **Call shape [`quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L1840):**
 
   ```lm2
-  image\code\quirc\quirc_flip(code := input_code)
+  image\code\quirc\quirc_flip(input_code)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -496,7 +560,7 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   Construct a new QR-code recognizer. This function will return NULL if sufficient memory could not be allocated.
 
-  **Call shape:**
+  **Call shape [`quirc_new`](../../docs/core_catalog/bindings/image.lm2#L1929):**
 
   ```lm2
   image\code\quirc\quirc_new()
@@ -512,10 +576,10 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   Return a string error message for an error code.
 
-  **Call shape:**
+  **Call shape [`quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L1851):**
 
   ```lm2
-  image\code\quirc\quirc_strerror(err := input_err)
+  image\code\quirc\quirc_strerror(input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -528,7 +592,7 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   Obtain the library version string.
 
-  **Call shape:**
+  **Call shape [`quirc_version`](../../docs/core_catalog/bindings/image.lm2#L1920):**
 
   ```lm2
   image\code\quirc\quirc_version()
@@ -553,7 +617,7 @@ Examples:
         c.lmx_extras_qrcodegen_readonly_char_e2ed270516: text
         return: c.bool
         run:
-            return: image\code\qrcodegen_isNumeric(text := text)
+            return: image\code\qrcodegen_isNumeric(text)
 ```
 
 Native inputs of this example:
@@ -581,7 +645,7 @@ Examples:
         c.lmx_extras_quirc_readonly_struct_quirc_155019fb75: q
         return: int
         run:
-            return: image\code\quirc_count(q := q)
+            return: image\code\quirc_count(q)
 ```
 
 Native inputs of this example:

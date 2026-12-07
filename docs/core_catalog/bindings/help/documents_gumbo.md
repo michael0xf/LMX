@@ -4,15 +4,17 @@ Pinned source version: `v0.10.1`. License: Apache-2.0.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_be734616003b04fd"></a>
 ## `gumbo_destroy_output`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `const GumboOptions *` | Parameter of the source C declaration. |
-| `output` | `GumboOutput *` | Parameter of the source C declaration. |
+| `options` | `c.lmx_documents_gumbo_readonly_GumboOptions_95e5be4ac0` | — |
+| `output` | `@c.GumboOutput` | — |
 
 ```c
 void gumbo_destroy_output ( const GumboOptions * options , GumboOutput * output )
@@ -37,10 +39,10 @@ Release the memory used for the parse tree & parse errors.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: HTML-файл пользователя.
 
-**Call shape:**
+**Call shape [`gumbo_destroy_output`](../document.lm2#L62220):**
 
 ```lm2
-document\markup\gumbo\gumbo_destroy_output(options := input_options; output := input_output)
+document\markup\gumbo\gumbo_destroy_output(input_options input_output)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -53,10 +55,10 @@ Source: [gumbo.h:664](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `attrs` | `const GumboVector *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
+| `attrs` | `c.lmx_documents_gumbo_readonly_GumboVector_8e434446de` | — |
+| `name` | `c.lmx_documents_gumbo_readonly_char_c9efee4f16` | — |
 
 ```c
 GumboAttribute * gumbo_get_attribute ( const GumboVector * attrs , const char * name )
@@ -66,10 +68,10 @@ Given a vector of GumboAttributes, look up the one with the specified name and r
 
 **Native result:** `GumboAttribute *`.
 
-**Call shape:**
+**Call shape [`gumbo_get_attribute`](../document.lm2#L62234):**
 
 ```lm2
-document\markup\gumbo\gumbo_get_attribute(attrs := input_attrs; name := input_name)
+document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -82,9 +84,9 @@ Source: [gumbo.h:280](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tagname` | `const GumboStringPiece *` | Parameter of the source C declaration. |
+| `tagname` | `c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408` | — |
 
 ```c
 const char * gumbo_normalize_svg_tagname ( const GumboStringPiece * tagname )
@@ -94,10 +96,10 @@ Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`gumbo_normalize_svg_tagname`](../document.lm2#L62170):**
 
 ```lm2
-document\markup\gumbo\gumbo_normalize_svg_tagname(tagname := input_tagname)
+document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -110,9 +112,9 @@ Source: [gumbo.h:186](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `GumboTag` | Parameter of the source C declaration. |
+| `tag` | `c.GumboTag` | — |
 
 ```c
 const char * gumbo_normalized_tagname ( GumboTag tag )
@@ -122,10 +124,10 @@ Returns the normalized (usually all-lowercased, except for foreign content) tag 
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`gumbo_normalized_tagname`](../document.lm2#L62137):**
 
 ```lm2
-document\markup\gumbo\gumbo_normalized_tagname(tag := input_tag)
+document\markup\gumbo\gumbo_normalized_tagname(input_tag)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -138,9 +140,9 @@ Source: [gumbo.h:167](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `const char *` | Parameter of the source C declaration. |
+| `buffer` | `c.lmx_documents_gumbo_readonly_char_c9efee4f16` | — |
 
 ```c
 GumboOutput * gumbo_parse ( const char * buffer )
@@ -152,10 +154,10 @@ This doesn't support buffers longer than 4 gigabytes.
 
 **Native result:** `GumboOutput *`.
 
-**Call shape:**
+**Call shape [`gumbo_parse`](../document.lm2#L62182):**
 
 ```lm2
-document\markup\gumbo\gumbo_parse(buffer := input_buffer)
+document\markup\gumbo\gumbo_parse(input_buffer)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -168,11 +170,11 @@ Source: [gumbo.h:648](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `const GumboOptions *` | Parameter of the source C declaration. |
-| `buffer` | `const char *` | Parameter of the source C declaration. |
-| `buffer_length` | `size_t` | Parameter of the source C declaration. |
+| `options` | `c.lmx_documents_gumbo_readonly_GumboOptions_95e5be4ac0` | — |
+| `buffer` | `c.lmx_documents_gumbo_readonly_char_c9efee4f16` | — |
+| `buffer_length` | `size_t` | — |
 
 ```c
 GumboOutput * gumbo_parse_with_options ( const GumboOptions * options , const char * buffer , size_t buffer_length )
@@ -201,10 +203,10 @@ Extended version of gumbo_parse that takes an explicit options structure, buffer
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN. Source prerequisites: HTML-файл пользователя.
 
-**Call shape:**
+**Call shape [`gumbo_parse_with_options`](../document.lm2#L62208):**
 
 ```lm2
-document\markup\gumbo\gumbo_parse_with_options(options := input_options; buffer := input_buffer; buffer_length := input_buffer_length)
+document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -217,10 +219,10 @@ Source: [gumbo.h:657](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `const GumboStringPiece *` | Parameter of the source C declaration. |
-| `str2` | `const GumboStringPiece *` | Parameter of the source C declaration. |
+| `str1` | `c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408` | — |
+| `str2` | `c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408` | — |
 
 ```c
 bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiece * str2 )
@@ -230,10 +232,10 @@ Compares two GumboStringPieces, and returns true if they're equal or false other
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`gumbo_string_equals`](../document.lm2#L62150):**
 
 ```lm2
-document\markup\gumbo\gumbo_string_equals(str1 := input_str1; str2 := input_str2)
+document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -246,10 +248,10 @@ Source: [gumbo.h:99](https://github.com/google/gumbo-parser/blob/3973c58d759574f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `const GumboStringPiece *` | Parameter of the source C declaration. |
-| `str2` | `const GumboStringPiece *` | Parameter of the source C declaration. |
+| `str1` | `c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408` | — |
+| `str2` | `c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408` | — |
 
 ```c
 bool gumbo_string_equals_ignore_case ( const GumboStringPiece * str1 , const GumboStringPiece * str2 )
@@ -259,10 +261,10 @@ Compares two GumboStringPieces ignoring case, and returns true if they're equal 
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`gumbo_string_equals_ignore_case`](../document.lm2#L62157):**
 
 ```lm2
-document\markup\gumbo\gumbo_string_equals_ignore_case(str1 := input_str1; str2 := input_str2)
+document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,9 +277,9 @@ Source: [gumbo.h:106](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tagname` | `const char *` | Parameter of the source C declaration. |
+| `tagname` | `c.lmx_documents_gumbo_readonly_char_c9efee4f16` | — |
 
 ```c
 GumboTag gumbo_tag_enum ( const char * tagname )
@@ -287,10 +289,10 @@ Converts a tag name string (which may be in upper or mixed case) to a tag enum. 
 
 **Native result:** `GumboTag`.
 
-**Call shape:**
+**Call shape [`gumbo_tag_enum`](../document.lm2#L62193):**
 
 ```lm2
-document\markup\gumbo\gumbo_tag_enum(tagname := input_tagname)
+document\markup\gumbo\gumbo_tag_enum(input_tagname)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -303,9 +305,9 @@ Source: [gumbo.h:200](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `GumboStringPiece *` | Parameter of the source C declaration. |
+| `text` | `@c.GumboStringPiece` | — |
 
 ```c
 void gumbo_tag_from_original_text ( GumboStringPiece * text )
@@ -315,10 +317,10 @@ Extracts the tag name from the original_text field of an element or token by str
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`gumbo_tag_from_original_text`](../document.lm2#L62273):**
 
 ```lm2
-document\markup\gumbo\gumbo_tag_from_original_text(text := input_text)
+document\markup\gumbo\gumbo_tag_from_original_text(input_text)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -331,10 +333,10 @@ Source: [gumbo.h:174](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `tagname` | `const char *` | Parameter of the source C declaration. |
-| `length` | `unsigned int` | Parameter of the source C declaration. |
+| `tagname` | `c.lmx_documents_gumbo_readonly_char_c9efee4f16` | — |
+| `length` | `unsigned` | — |
 
 ```c
 GumboTag gumbo_tagn_enum ( const char * tagname , unsigned int length )
@@ -342,10 +344,10 @@ GumboTag gumbo_tagn_enum ( const char * tagname , unsigned int length )
 
 **Native result:** `GumboTag`.
 
-**Call shape:**
+**Call shape [`gumbo_tagn_enum`](../document.lm2#L62246):**
 
 ```lm2
-document\markup\gumbo\gumbo_tagn_enum(tagname := input_tagname; length := input_length)
+document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -360,10 +362,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vector` | `GumboVector *` | Parameter of the source C declaration. |
-| `element` | `const void *` | Parameter of the source C declaration. |
+| `vector` | `@c.GumboVector` | — |
+| `element` | `c.lmx_documents_gumbo_readonly_void_5b3434fd67` | — |
 
 ```c
 int gumbo_vector_index_of ( GumboVector * vector , const void * element )
@@ -373,10 +375,10 @@ Returns the first index at which an element appears in this vector (testing by p
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`gumbo_vector_index_of`](../document.lm2#L62260):**
 
 ```lm2
-document\markup\gumbo\gumbo_vector_index_of(vector := input_vector; element := input_element)
+document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

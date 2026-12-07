@@ -4,21 +4,23 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_7b935e9c40a7af12"></a>
 ## `c99_quad_dqagi`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c99_quad_1d_func` | Параметр исходного C-объявления. |
-| `bound` | `double` | Параметр исходного C-объявления. |
-| `inf` | `int` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
+| `func` | `c.c99_quad_1d_func` | — |
+| `bound` | `double` | — |
+| `inf` | `int` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
 
 ```c
 double c99_quad_dqagi ( c99_quad_1d_func func , double bound , int inf , double epsabs , double epsrel , double * abserr , int * neval , int * ier )
@@ -28,10 +30,10 @@ inf=1: [связанный,+бесконечность); inf=-1: (-бескон�
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`c99_quad_dqagi`](../math.lm2#L2774):**
 
 ```lm2
-math\integrate\cquadpack\c99_quad_dqagi(func := input_func; bound := input_bound; inf := input_inf; epsabs := input_epsabs; epsrel := input_epsrel; abserr := input_abserr; neval := input_neval; ier := input_ier)
+math\integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_epsabs input_epsrel input_abserr input_neval input_ier)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -44,16 +46,16 @@ math\integrate\cquadpack\c99_quad_dqagi(func := input_func; bound := input_bound
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c99_quad_1d_func` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
+| `func` | `c.c99_quad_1d_func` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
 
 ```c
 double c99_quad_dqags ( c99_quad_1d_func func , double a , double b , double epsabs , double epsrel , double * abserr , int * neval , int * ier )
@@ -63,10 +65,10 @@ double c99_quad_dqags ( c99_quad_1d_func func , double a , double b , double eps
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`c99_quad_dqags`](../math.lm2#L2728):**
 
 ```lm2
-math\integrate\cquadpack\c99_quad_dqags(func := input_func; a := input_a; b := input_b; epsabs := input_epsabs; epsrel := input_epsrel; abserr := input_abserr; neval := input_neval; ier := input_ier)
+math\integrate\cquadpack\c99_quad_dqags(input_func input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -79,14 +81,14 @@ math\integrate\cquadpack\c99_quad_dqags(func := input_func; a := input_a; b := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c99_quad_1d_func` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `resabs` | `double *` | Параметр исходного C-объявления. |
-| `resasc` | `double *` | Параметр исходного C-объявления. |
+| `func` | `c.c99_quad_1d_func` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `abserr` | `@double` | — |
+| `resabs` | `@double` | — |
+| `resasc` | `@double` | — |
 
 ```c
 double c99_quad_dqk21 ( c99_quad_1d_func func , double a , double b , double * abserr , double * resabs , double * resasc )
@@ -96,10 +98,10 @@ double c99_quad_dqk21 ( c99_quad_1d_func func , double a , double b , double * a
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`c99_quad_dqk21`](../math.lm2#L2749):**
 
 ```lm2
-math\integrate\cquadpack\c99_quad_dqk21(func := input_func; a := input_a; b := input_b; abserr := input_abserr; resabs := input_resabs; resasc := input_resasc)
+math\integrate\cquadpack\c99_quad_dqk21(input_func input_a input_b input_abserr input_resabs input_resasc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -112,12 +114,12 @@ math\integrate\cquadpack\c99_quad_dqk21(func := input_func; a := input_a; b := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c99_quad_nd_func` | Параметр исходного C-объявления. |
-| `dim` | `int` | Параметр исходного C-объявления. |
-| `num_samples` | `int` | Параметр исходного C-объявления. |
-| `userdata` | `void *` | Параметр исходного C-объявления. |
+| `func` | `c.c99_quad_nd_func` | — |
+| `dim` | `int` | — |
+| `num_samples` | `int` | — |
+| `userdata` | `@` | — |
 
 ```c
 double c99_quad_qmc_sobol ( c99_quad_nd_func func , int dim , int num_samples , void * userdata )
@@ -127,10 +129,10 @@ double c99_quad_qmc_sobol ( c99_quad_nd_func func , int dim , int num_samples , 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`c99_quad_qmc_sobol`](../math.lm2#L2793):**
 
 ```lm2
-math\integrate\cquadpack\c99_quad_qmc_sobol(func := input_func; dim := input_dim; num_samples := input_num_samples; userdata := input_userdata)
+math\integrate\cquadpack\c99_quad_qmc_sobol(input_func input_dim input_num_samples input_userdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -143,15 +145,15 @@ math\integrate\cquadpack\c99_quad_qmc_sobol(func := input_func; dim := input_dim
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `resabs` | `double *` | Параметр исходного C-объявления. |
-| `resasc` | `double *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `abserr` | `@double` | — |
+| `resabs` | `@double` | — |
+| `resasc` | `@double` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_G_K15 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
@@ -161,10 +163,10 @@ double lmx_quadpack_G_K15 ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_G_K15`](../math.lm2#L3302):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_G_K15(f := input_f; a := input_a; b := input_b; abserr := input_abserr; resabs := input_resabs; resasc := input_resasc; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -177,17 +179,17 @@ math\integrate\cquadpack\lmx_quadpack_G_K15(f := input_f; a := input_a; b := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `boun` | `double` | Параметр исходного C-объявления. |
-| `inf` | `int` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `resabs` | `double *` | Параметр исходного C-объявления. |
-| `resasc` | `double *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `boun` | `double` | — |
+| `inf` | `int` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `abserr` | `@double` | — |
+| `resabs` | `@double` | — |
+| `resasc` | `@double` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_G_K15I ( lmx_quadpack_dq_function_type f , double boun , int inf , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
@@ -197,10 +199,10 @@ double lmx_quadpack_G_K15I ( lmx_quadpack_dq_function_type f , double boun , int
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_G_K15I`](../math.lm2#L3410):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_G_K15I(f := input_f; boun := input_boun; inf := input_inf; a := input_a; b := input_b; abserr := input_abserr; resabs := input_resabs; resasc := input_resasc; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_a input_b input_abserr input_resabs input_resasc input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -213,21 +215,21 @@ math\integrate\cquadpack\lmx_quadpack_G_K15I(f := input_f; boun := input_boun; i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `w` | `double ( )` | Параметр исходного C-объявления. |
-| `p1` | `double` | Параметр исходного C-объявления. |
-| `p2` | `double` | Параметр исходного C-объявления. |
-| `p3` | `double` | Параметр исходного C-объявления. |
-| `p4` | `double` | Параметр исходного C-объявления. |
-| `kp` | `int` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `resabs` | `double *` | Параметр исходного C-объявления. |
-| `resasc` | `double *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `w` | `c.lmx_base_cquadpack_double_0ee9ac2f38` | — |
+| `p1` | `double` | — |
+| `p2` | `double` | — |
+| `p3` | `double` | — |
+| `p4` | `double` | — |
+| `kp` | `int` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `abserr` | `@double` | — |
+| `resabs` | `@double` | — |
+| `resasc` | `@double` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_G_K15W ( lmx_quadpack_dq_function_type f , double w ( ) , double p1 , double p2 , double p3 , double p4 , int kp , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
@@ -237,10 +239,10 @@ double lmx_quadpack_G_K15W ( lmx_quadpack_dq_function_type f , double w ( ) , do
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_G_K15W`](../math.lm2#L2828):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_G_K15W(f := input_f; w := input_w; p1 := input_p1; p2 := input_p2; p3 := input_p3; p4 := input_p4; kp := input_kp; a := input_a; b := input_b; abserr := input_abserr; resabs := input_resabs; resasc := input_resasc; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_G_K15W(input_f input_w input_p1 input_p2 input_p3 input_p4 input_kp input_a input_b input_abserr input_resabs input_resasc input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -253,15 +255,15 @@ math\integrate\cquadpack\lmx_quadpack_G_K15W(f := input_f; w := input_w; p1 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `resabs` | `double *` | Параметр исходного C-объявления. |
-| `resasc` | `double *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `abserr` | `@double` | — |
+| `resabs` | `@double` | — |
+| `resasc` | `@double` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_G_K21 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
@@ -269,10 +271,10 @@ double lmx_quadpack_G_K21 ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_G_K21`](../math.lm2#L3313):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_G_K21(f := input_f; a := input_a; b := input_b; abserr := input_abserr; resabs := input_resabs; resasc := input_resasc; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_G_K21(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -287,15 +289,15 @@ math\integrate\cquadpack\lmx_quadpack_G_K21(f := input_f; a := input_a; b := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `resabs` | `double *` | Параметр исходного C-объявления. |
-| `resasc` | `double *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `abserr` | `@double` | — |
+| `resabs` | `@double` | — |
+| `resasc` | `@double` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_G_K31 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
@@ -303,10 +305,10 @@ double lmx_quadpack_G_K31 ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_G_K31`](../math.lm2#L3324):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_G_K31(f := input_f; a := input_a; b := input_b; abserr := input_abserr; resabs := input_resabs; resasc := input_resasc; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_G_K31(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -321,15 +323,15 @@ math\integrate\cquadpack\lmx_quadpack_G_K31(f := input_f; a := input_a; b := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `resabs` | `double *` | Параметр исходного C-объявления. |
-| `resasc` | `double *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `abserr` | `@double` | — |
+| `resabs` | `@double` | — |
+| `resasc` | `@double` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_G_K41 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
@@ -337,10 +339,10 @@ double lmx_quadpack_G_K41 ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_G_K41`](../math.lm2#L3335):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_G_K41(f := input_f; a := input_a; b := input_b; abserr := input_abserr; resabs := input_resabs; resasc := input_resasc; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_G_K41(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -355,15 +357,15 @@ math\integrate\cquadpack\lmx_quadpack_G_K41(f := input_f; a := input_a; b := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `resabs` | `double *` | Параметр исходного C-объявления. |
-| `resasc` | `double *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `abserr` | `@double` | — |
+| `resabs` | `@double` | — |
+| `resasc` | `@double` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_G_K51 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
@@ -371,10 +373,10 @@ double lmx_quadpack_G_K51 ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_G_K51`](../math.lm2#L3346):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_G_K51(f := input_f; a := input_a; b := input_b; abserr := input_abserr; resabs := input_resabs; resasc := input_resasc; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_G_K51(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,15 +391,15 @@ math\integrate\cquadpack\lmx_quadpack_G_K51(f := input_f; a := input_a; b := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `resabs` | `double *` | Параметр исходного C-объявления. |
-| `resasc` | `double *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `abserr` | `@double` | — |
+| `resabs` | `@double` | — |
+| `resasc` | `@double` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_G_K61 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
@@ -405,10 +407,10 @@ double lmx_quadpack_G_K61 ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_G_K61`](../math.lm2#L3357):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_G_K61(f := input_f; a := input_a; b := input_b; abserr := input_abserr; resabs := input_resabs; resasc := input_resasc; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_G_K61(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -423,18 +425,18 @@ math\integrate\cquadpack\lmx_quadpack_G_K61(f := input_f; a := input_a; b := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `irule` | `int` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `irule` | `int` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqag ( lmx_quadpack_dq_function_type f , double a , double b , double epsabs , double epsrel , int irule , double * abserr , int * neval , int * ier , void * user_data )
@@ -442,10 +444,10 @@ double lmx_quadpack_dqag ( lmx_quadpack_dq_function_type f , double a , double b
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqag`](../math.lm2#L2968):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqag(f := input_f; a := input_a; b := input_b; epsabs := input_epsabs; epsrel := input_epsrel; irule := input_irule; abserr := input_abserr; neval := input_neval; ier := input_ier; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqag(input_f input_a input_b input_epsabs input_epsrel input_irule input_abserr input_neval input_ier input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -460,19 +462,19 @@ math\integrate\cquadpack\lmx_quadpack_dqag(f := input_f; a := input_a; b := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `irule` | `int` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `last` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `irule` | `int` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `last` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqage ( lmx_quadpack_dq_function_type f , double a , double b , double epsabs , double epsrel , int irule , double * abserr , int * neval , int * ier , int * last , void * user_data )
@@ -480,10 +482,10 @@ double lmx_quadpack_dqage ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqage`](../math.lm2#L2940):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqage(f := input_f; a := input_a; b := input_b; epsabs := input_epsabs; epsrel := input_epsrel; irule := input_irule; abserr := input_abserr; neval := input_neval; ier := input_ier; last := input_last; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqage(input_f input_a input_b input_epsabs input_epsrel input_irule input_abserr input_neval input_ier input_last input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -498,17 +500,17 @@ math\integrate\cquadpack\lmx_quadpack_dqage(f := input_f; a := input_a; b := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `bound` | `double` | Параметр исходного C-объявления. |
-| `inf` | `int` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `bound` | `double` | — |
+| `inf` | `int` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqagi ( lmx_quadpack_dq_function_type f , double bound , int inf , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
@@ -516,10 +518,10 @@ double lmx_quadpack_dqagi ( lmx_quadpack_dq_function_type f , double bound , int
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqagi`](../math.lm2#L3383):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqagi(f := input_f; bound := input_bound; inf := input_inf; epsabs := input_epsabs; epsrel := input_epsrel; abserr := input_abserr; neval := input_neval; ier := input_ier; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqagi(input_f input_bound input_inf input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -534,19 +536,19 @@ math\integrate\cquadpack\lmx_quadpack_dqagi(f := input_f; bound := input_bound; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `npts2` | `int` | Параметр исходного C-объявления. |
-| `points` | `double *` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `npts2` | `int` | — |
+| `points` | `@double` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqagp ( lmx_quadpack_dq_function_type f , double a , double b , int npts2 , double * points , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
@@ -554,10 +556,10 @@ double lmx_quadpack_dqagp ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqagp`](../math.lm2#L3279):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqagp(f := input_f; a := input_a; b := input_b; npts2 := input_npts2; points := input_points; epsabs := input_epsabs; epsrel := input_epsrel; abserr := input_abserr; neval := input_neval; ier := input_ier; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqagp(input_f input_a input_b input_npts2 input_points input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -572,17 +574,17 @@ math\integrate\cquadpack\lmx_quadpack_dqagp(f := input_f; a := input_a; b := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqags ( lmx_quadpack_dq_function_type f , double a , double b , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
@@ -590,10 +592,10 @@ double lmx_quadpack_dqags ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqags`](../math.lm2#L3042):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqags(f := input_f; a := input_a; b := input_b; epsabs := input_epsabs; epsrel := input_epsrel; abserr := input_abserr; neval := input_neval; ier := input_ier; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqags(input_f input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -608,18 +610,18 @@ math\integrate\cquadpack\lmx_quadpack_dqags(f := input_f; a := input_a; b := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `c` | `double` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `c` | `double` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqawc ( lmx_quadpack_dq_function_type f , double a , double b , double c , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
@@ -627,10 +629,10 @@ double lmx_quadpack_dqawc ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqawc`](../math.lm2#L2856):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqawc(f := input_f; a := input_a; b := input_b; c := input_c; epsabs := input_epsabs; epsrel := input_epsrel; abserr := input_abserr; neval := input_neval; ier := input_ier; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqawc(input_f input_a input_b input_c input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -645,18 +647,18 @@ math\integrate\cquadpack\lmx_quadpack_dqawc(f := input_f; a := input_a; b := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `c` | `double` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `c` | `double` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqawce ( lmx_quadpack_dq_function_type f , double a , double b , double c , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
@@ -664,10 +666,10 @@ double lmx_quadpack_dqawce ( lmx_quadpack_dq_function_type f , double a , double
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqawce`](../math.lm2#L2870):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqawce(f := input_f; a := input_a; b := input_b; c := input_c; epsabs := input_epsabs; epsrel := input_epsrel; abserr := input_abserr; neval := input_neval; ier := input_ier; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqawce(input_f input_a input_b input_c input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -682,17 +684,17 @@ math\integrate\cquadpack\lmx_quadpack_dqawce(f := input_f; a := input_a; b := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `omega` | `double` | Параметр исходного C-объявления. |
-| `integr` | `int` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `omega` | `double` | — |
+| `integr` | `int` | — |
+| `epsabs` | `double` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqawf ( lmx_quadpack_dq_function_type f , double a , double omega , int integr , double epsabs , double * abserr , int * neval , int * ier , void * user_data )
@@ -700,10 +702,10 @@ double lmx_quadpack_dqawf ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqawf`](../math.lm2#L3249):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqawf(f := input_f; a := input_a; omega := input_omega; integr := input_integr; epsabs := input_epsabs; abserr := input_abserr; neval := input_neval; ier := input_ier; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqawf(input_f input_a input_omega input_integr input_epsabs input_abserr input_neval input_ier input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -718,23 +720,23 @@ math\integrate\cquadpack\lmx_quadpack_dqawf(f := input_f; a := input_a; omega :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `omega` | `double` | Параметр исходного C-объявления. |
-| `integr` | `int` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `limlst` | `int` | Параметр исходного C-объявления. |
-| `maxp1` | `int` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `rslst` | `double *` | Параметр исходного C-объявления. |
-| `erlist` | `double *` | Параметр исходного C-объявления. |
-| `ierlst` | `int *` | Параметр исходного C-объявления. |
-| `chebmo` | `double * *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `omega` | `double` | — |
+| `integr` | `int` | — |
+| `epsabs` | `double` | — |
+| `limlst` | `int` | — |
+| `maxp1` | `int` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `rslst` | `@double` | — |
+| `erlist` | `@double` | — |
+| `ierlst` | `@int` | — |
+| `chebmo` | `@@double` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqawfe ( lmx_quadpack_dq_function_type f , double a , double omega , int integr , double epsabs , int limlst , int maxp1 , double * abserr , int * neval , int * ier , double * rslst , double * erlist , int * ierlst , double * * chebmo , void * user_data )
@@ -742,10 +744,10 @@ double lmx_quadpack_dqawfe ( lmx_quadpack_dq_function_type f , double a , double
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqawfe`](../math.lm2#L3223):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqawfe(f := input_f; a := input_a; omega := input_omega; integr := input_integr; epsabs := input_epsabs; limlst := input_limlst; maxp1 := input_maxp1; abserr := input_abserr; neval := input_neval; ier := input_ier; rslst := input_rslst; erlist := input_erlist; ierlst := input_ierlst; chebmo := input_chebmo; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqawfe(input_f input_a input_omega input_integr input_epsabs input_limlst input_maxp1 input_abserr input_neval input_ier input_rslst input_erlist input_ierlst input_chebmo input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -760,19 +762,19 @@ math\integrate\cquadpack\lmx_quadpack_dqawfe(f := input_f; a := input_a; omega :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `omega` | `double` | Параметр исходного C-объявления. |
-| `integr` | `int` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `omega` | `double` | — |
+| `integr` | `int` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqawo ( lmx_quadpack_dq_function_type f , double a , double b , double omega , int integr , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
@@ -780,10 +782,10 @@ double lmx_quadpack_dqawo ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqawo`](../math.lm2#L3085):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqawo(f := input_f; a := input_a; b := input_b; omega := input_omega; integr := input_integr; epsabs := input_epsabs; epsrel := input_epsrel; abserr := input_abserr; neval := input_neval; ier := input_ier; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqawo(input_f input_a input_b input_omega input_integr input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -798,20 +800,20 @@ math\integrate\cquadpack\lmx_quadpack_dqawo(f := input_f; a := input_a; b := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `alfa` | `double` | Параметр исходного C-объявления. |
-| `beta` | `double` | Параметр исходного C-объявления. |
-| `wgtfunc` | `int` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `alfa` | `double` | — |
+| `beta` | `double` | — |
+| `wgtfunc` | `int` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqaws ( lmx_quadpack_dq_function_type f , double a , double b , double alfa , double beta , int wgtfunc , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
@@ -819,10 +821,10 @@ double lmx_quadpack_dqaws ( lmx_quadpack_dq_function_type f , double a , double 
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqaws`](../math.lm2#L3000):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqaws(f := input_f; a := input_a; b := input_b; alfa := input_alfa; beta := input_beta; wgtfunc := input_wgtfunc; epsabs := input_epsabs; epsrel := input_epsrel; abserr := input_abserr; neval := input_neval; ier := input_ier; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqaws(input_f input_a input_b input_alfa input_beta input_wgtfunc input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -837,20 +839,20 @@ math\integrate\cquadpack\lmx_quadpack_dqaws(f := input_f; a := input_a; b := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `alfa` | `double` | Параметр исходного C-объявления. |
-| `beta` | `double` | Параметр исходного C-объявления. |
-| `wgtfunc` | `int` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `alfa` | `double` | — |
+| `beta` | `double` | — |
+| `wgtfunc` | `int` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqawse ( lmx_quadpack_dq_function_type f , double a , double b , double alfa , double beta , int wgtfunc , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
@@ -858,10 +860,10 @@ double lmx_quadpack_dqawse ( lmx_quadpack_dq_function_type f , double a , double
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqawse`](../math.lm2#L3016):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqawse(f := input_f; a := input_a; b := input_b; alfa := input_alfa; beta := input_beta; wgtfunc := input_wgtfunc; epsabs := input_epsabs; epsrel := input_epsrel; abserr := input_abserr; neval := input_neval; ier := input_ier; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqawse(input_f input_a input_b input_alfa input_beta input_wgtfunc input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -876,16 +878,16 @@ math\integrate\cquadpack\lmx_quadpack_dqawse(f := input_f; a := input_a; b := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `c` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `krul` | `int *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `c` | `double` | — |
+| `abserr` | `@double` | — |
+| `krul` | `@int` | — |
+| `neval` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqc25c ( lmx_quadpack_dq_function_type f , double a , double b , double c , double * abserr , int * krul , int * neval , void * user_data )
@@ -893,10 +895,10 @@ double lmx_quadpack_dqc25c ( lmx_quadpack_dq_function_type f , double a , double
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqc25c`](../math.lm2#L3185):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqc25c(f := input_f; a := input_a; b := input_b; c := input_c; abserr := input_abserr; krul := input_krul; neval := input_neval; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqc25c(input_f input_a input_b input_c input_abserr input_krul input_neval input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -911,23 +913,23 @@ math\integrate\cquadpack\lmx_quadpack_dqc25c(f := input_f; a := input_a; b := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `omega` | `double` | Параметр исходного C-объявления. |
-| `integr` | `int` | Параметр исходного C-объявления. |
-| `nrmom` | `int` | Параметр исходного C-объявления. |
-| `maxp1` | `int` | Параметр исходного C-объявления. |
-| `ksave` | `int` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `resabs` | `double *` | Параметр исходного C-объявления. |
-| `resasc` | `double *` | Параметр исходного C-объявления. |
-| `momcom` | `int *` | Параметр исходного C-объявления. |
-| `chebmo` | `double * *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `omega` | `double` | — |
+| `integr` | `int` | — |
+| `nrmom` | `int` | — |
+| `maxp1` | `int` | — |
+| `ksave` | `int` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `resabs` | `@double` | — |
+| `resasc` | `@double` | — |
+| `momcom` | `@int` | — |
+| `chebmo` | `@@double` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqc25o ( lmx_quadpack_dq_function_type f , double a , double b , double omega , int integr , int nrmom , int maxp1 , int ksave , double * abserr , int * neval , double * resabs , double * resasc , int * momcom , double * * chebmo , void * user_data )
@@ -935,10 +937,10 @@ double lmx_quadpack_dqc25o ( lmx_quadpack_dq_function_type f , double a , double
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqc25o`](../math.lm2#L3161):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqc25o(f := input_f; a := input_a; b := input_b; omega := input_omega; integr := input_integr; nrmom := input_nrmom; maxp1 := input_maxp1; ksave := input_ksave; abserr := input_abserr; neval := input_neval; resabs := input_resabs; resasc := input_resasc; momcom := input_momcom; chebmo := input_chebmo; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqc25o(input_f input_a input_b input_omega input_integr input_nrmom input_maxp1 input_ksave input_abserr input_neval input_resabs input_resasc input_momcom input_chebmo input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -953,24 +955,24 @@ math\integrate\cquadpack\lmx_quadpack_dqc25o(f := input_f; a := input_a; b := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `bl` | `double` | Параметр исходного C-объявления. |
-| `br` | `double` | Параметр исходного C-объявления. |
-| `alfa` | `double` | Параметр исходного C-объявления. |
-| `beta` | `double` | Параметр исходного C-объявления. |
-| `ri` | `double [ ]` | Параметр исходного C-объявления. |
-| `rj` | `double [ ]` | Параметр исходного C-объявления. |
-| `rg` | `double [ ]` | Параметр исходного C-объявления. |
-| `rh` | `double [ ]` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `resasc` | `double *` | Параметр исходного C-объявления. |
-| `wgtfunc` | `int` | Параметр исходного C-объявления. |
-| `nev` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `bl` | `double` | — |
+| `br` | `double` | — |
+| `alfa` | `double` | — |
+| `beta` | `double` | — |
+| `ri` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `rj` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `rg` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `rh` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `abserr` | `@double` | — |
+| `resasc` | `@double` | — |
+| `wgtfunc` | `int` | — |
+| `nev` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqc25s ( lmx_quadpack_dq_function_type f , double a , double b , double bl , double br , double alfa , double beta , double ri [ ] , double rj [ ] , double rg [ ] , double rh [ ] , double * abserr , double * resasc , int wgtfunc , int * nev , void * user_data )
@@ -978,10 +980,10 @@ double lmx_quadpack_dqc25s ( lmx_quadpack_dq_function_type f , double a , double
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqc25s`](../math.lm2#L2910):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqc25s(f := input_f; a := input_a; b := input_b; bl := input_bl; br := input_br; alfa := input_alfa; beta := input_beta; ri := input_ri; rj := input_rj; rg := input_rg; rh := input_rh; abserr := input_abserr; resasc := input_resasc; wgtfunc := input_wgtfunc; nev := input_nev; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqc25s(input_f input_a input_b input_bl input_br input_alfa input_beta input_ri input_rj input_rg input_rh input_abserr input_resasc input_wgtfunc input_nev input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -996,12 +998,12 @@ math\integrate\cquadpack\lmx_quadpack_dqc25s(f := input_f; a := input_a; b := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double *` | Параметр исходного C-объявления. |
-| `fval` | `double *` | Параметр исходного C-объявления. |
-| `cheb12` | `double *` | Параметр исходного C-объявления. |
-| `cheb24` | `double *` | Параметр исходного C-объявления. |
+| `x` | `@double` | — |
+| `fval` | `@double` | — |
+| `cheb12` | `@double` | — |
+| `cheb24` | `@double` | — |
 
 ```c
 void lmx_quadpack_dqcheb ( double * x , double * fval , double * cheb12 , double * cheb24 )
@@ -1009,10 +1011,10 @@ void lmx_quadpack_dqcheb ( double * x , double * fval , double * cheb12 , double
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqcheb`](../math.lm2#L3543):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqcheb(x := input_x; fval := input_fval; cheb12 := input_cheb12; cheb24 := input_cheb24)
+math\integrate\cquadpack\lmx_quadpack_dqcheb(input_x input_fval input_cheb12 input_cheb24)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1027,13 +1029,13 @@ math\integrate\cquadpack\lmx_quadpack_dqcheb(x := input_x; fval := input_fval; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int *` | Параметр исходного C-объявления. |
-| `epstab` | `double [ ]` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `res3la` | `double [ ]` | Параметр исходного C-объявления. |
-| `nres` | `int *` | Параметр исходного C-объявления. |
+| `n` | `@int` | — |
+| `epstab` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `abserr` | `@double` | — |
+| `res3la` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `nres` | `@int` | — |
 
 ```c
 double lmx_quadpack_dqext ( int * n , double epstab [ ] , double * abserr , double res3la [ ] , int * nres )
@@ -1041,10 +1043,10 @@ double lmx_quadpack_dqext ( int * n , double epstab [ ] , double * abserr , doub
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqext`](../math.lm2#L3528):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqext(n := input_n; epstab := input_epstab; abserr := input_abserr; res3la := input_res3la; nres := input_nres)
+math\integrate\cquadpack\lmx_quadpack_dqext(input_n input_epstab input_abserr input_res3la input_nres)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1059,23 +1061,23 @@ math\integrate\cquadpack\lmx_quadpack_dqext(n := input_n; epstab := input_epstab
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `omega` | `double` | Параметр исходного C-объявления. |
-| `integr` | `int` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `icall` | `int` | Параметр исходного C-объявления. |
-| `maxp1` | `int` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `momcom` | `int *` | Параметр исходного C-объявления. |
-| `chebmo` | `double * *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `omega` | `double` | — |
+| `integr` | `int` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `icall` | `int` | — |
+| `maxp1` | `int` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `momcom` | `@int` | — |
+| `chebmo` | `@@double` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqfour ( lmx_quadpack_dq_function_type f , double a , double b , double omega , int integr , double epsabs , double epsrel , int icall , int maxp1 , double * abserr , int * neval , int * ier , int * momcom , double * * chebmo , void * user_data )
@@ -1083,10 +1085,10 @@ double lmx_quadpack_dqfour ( lmx_quadpack_dq_function_type f , double a , double
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqfour`](../math.lm2#L3123):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqfour(f := input_f; a := input_a; b := input_b; omega := input_omega; integr := input_integr; epsabs := input_epsabs; epsrel := input_epsrel; icall := input_icall; maxp1 := input_maxp1; abserr := input_abserr; neval := input_neval; ier := input_ier; momcom := input_momcom; chebmo := input_chebmo; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqfour(input_f input_a input_b input_omega input_integr input_epsabs input_epsrel input_icall input_maxp1 input_abserr input_neval input_ier input_momcom input_chebmo input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1101,15 +1103,15 @@ math\integrate\cquadpack\lmx_quadpack_dqfour(f := input_f; a := input_a; b := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alfa` | `double` | Параметр исходного C-объявления. |
-| `beta` | `double` | Параметр исходного C-объявления. |
-| `ri` | `double [ ]` | Параметр исходного C-объявления. |
-| `rj` | `double [ ]` | Параметр исходного C-объявления. |
-| `rg` | `double [ ]` | Параметр исходного C-объявления. |
-| `rh` | `double [ ]` | Параметр исходного C-объявления. |
-| `wgtfunc` | `int` | Параметр исходного C-объявления. |
+| `alfa` | `double` | — |
+| `beta` | `double` | — |
+| `ri` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `rj` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `rg` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `rh` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `wgtfunc` | `int` | — |
 
 ```c
 void lmx_quadpack_dqmomo ( double alfa , double beta , double ri [ ] , double rj [ ] , double rg [ ] , double rh [ ] , int wgtfunc )
@@ -1117,10 +1119,10 @@ void lmx_quadpack_dqmomo ( double alfa , double beta , double ri [ ] , double rj
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqmomo`](../math.lm2#L3431):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqmomo(alfa := input_alfa; beta := input_beta; ri := input_ri; rj := input_rj; rg := input_rg; rh := input_rh; wgtfunc := input_wgtfunc)
+math\integrate\cquadpack\lmx_quadpack_dqmomo(input_alfa input_beta input_ri input_rj input_rg input_rh input_wgtfunc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1135,17 +1137,17 @@ math\integrate\cquadpack\lmx_quadpack_dqmomo(alfa := input_alfa; beta := input_b
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `lmx_quadpack_dq_function_type` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `epsabs` | `double` | Параметр исходного C-объявления. |
-| `epsrel` | `double` | Параметр исходного C-объявления. |
-| `abserr` | `double *` | Параметр исходного C-объявления. |
-| `neval` | `int *` | Параметр исходного C-объявления. |
-| `ier` | `int *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `epsabs` | `double` | — |
+| `epsrel` | `double` | — |
+| `abserr` | `@double` | — |
+| `neval` | `@int` | — |
+| `ier` | `@int` | — |
+| `user_data` | `@` | — |
 
 ```c
 double lmx_quadpack_dqng ( lmx_quadpack_dq_function_type f , double a , double b , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
@@ -1153,10 +1155,10 @@ double lmx_quadpack_dqng ( lmx_quadpack_dq_function_type f , double a , double b
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqng`](../math.lm2#L3055):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqng(f := input_f; a := input_a; b := input_b; epsabs := input_epsabs; epsrel := input_epsrel; abserr := input_abserr; neval := input_neval; ier := input_ier; user_data := input_user_data)
+math\integrate\cquadpack\lmx_quadpack_dqng(input_f input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1171,15 +1173,15 @@ math\integrate\cquadpack\lmx_quadpack_dqng(f := input_f; a := input_a; b := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `limit` | `int` | Параметр исходного C-объявления. |
-| `last` | `int` | Параметр исходного C-объявления. |
-| `maxerr` | `int *` | Параметр исходного C-объявления. |
-| `ermax` | `double *` | Параметр исходного C-объявления. |
-| `elist` | `double [ ]` | Параметр исходного C-объявления. |
-| `iord` | `int [ ]` | Параметр исходного C-объявления. |
-| `nrmax` | `int *` | Параметр исходного C-объявления. |
+| `limit` | `int` | — |
+| `last` | `int` | — |
+| `maxerr` | `@int` | — |
+| `ermax` | `@double` | — |
+| `elist` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `iord` | `c.lmx_base_cquadpack_int_c4fe8fc2d0` | — |
+| `nrmax` | `@int` | — |
 
 ```c
 void lmx_quadpack_dqsort ( int limit , int last , int * maxerr , double * ermax , double elist [ ] , int iord [ ] , int * nrmax )
@@ -1187,10 +1189,10 @@ void lmx_quadpack_dqsort ( int limit , int last , int * maxerr , double * ermax 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqsort`](../math.lm2#L3510):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqsort(limit := input_limit; last := input_last; maxerr := input_maxerr; ermax := input_ermax; elist := input_elist; iord := input_iord; nrmax := input_nrmax)
+math\integrate\cquadpack\lmx_quadpack_dqsort(input_limit input_last input_maxerr input_ermax input_elist input_iord input_nrmax)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1205,14 +1207,14 @@ math\integrate\cquadpack\lmx_quadpack_dqsort(limit := input_limit; last := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `c` | `double` | Параметр исходного C-объявления. |
-| `p2` | `double` | Параметр исходного C-объявления. |
-| `p3` | `double` | Параметр исходного C-объявления. |
-| `p4` | `double` | Параметр исходного C-объявления. |
-| `kp` | `int` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `c` | `double` | — |
+| `p2` | `double` | — |
+| `p3` | `double` | — |
+| `p4` | `double` | — |
+| `kp` | `int` | — |
 
 ```c
 double lmx_quadpack_dqwgtc ( double x , double c , double p2 , double p3 , double p4 , int kp )
@@ -1223,15 +1225,15 @@ double lmx_quadpack_dqwgtc ( double x , double c , double p2 , double p3 , doubl
 **Пример LMX:**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqwgtc(3.0; 1.0; 0.0; 0.0; 0.0; 0)
+math\integrate\cquadpack\lmx_quadpack_dqwgtc(3.0 1.0 0.0 0.0 0.0 0)
 ```
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 0.5. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqwgtc`](../math.lm2#L3470):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqwgtc(x := input_x; c := input_c; p2 := input_p2; p3 := input_p3; p4 := input_p4; kp := input_kp)
+math\integrate\cquadpack\lmx_quadpack_dqwgtc(input_x input_c input_p2 input_p3 input_p4 input_kp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1246,14 +1248,14 @@ math\integrate\cquadpack\lmx_quadpack_dqwgtc(x := input_x; c := input_c; p2 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `omega` | `double` | Параметр исходного C-объявления. |
-| `p2` | `double` | Параметр исходного C-объявления. |
-| `p3` | `double` | Параметр исходного C-объявления. |
-| `p4` | `double` | Параметр исходного C-объявления. |
-| `integr` | `int` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `omega` | `double` | — |
+| `p2` | `double` | — |
+| `p3` | `double` | — |
+| `p4` | `double` | — |
+| `integr` | `int` | — |
 
 ```c
 double lmx_quadpack_dqwgto ( double x , double omega , double p2 , double p3 , double p4 , int integr )
@@ -1261,10 +1263,10 @@ double lmx_quadpack_dqwgto ( double x , double omega , double p2 , double p3 , d
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqwgto`](../math.lm2#L3489):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqwgto(x := input_x; omega := input_omega; p2 := input_p2; p3 := input_p3; p4 := input_p4; integr := input_integr)
+math\integrate\cquadpack\lmx_quadpack_dqwgto(input_x input_omega input_p2 input_p3 input_p4 input_integr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1279,14 +1281,14 @@ math\integrate\cquadpack\lmx_quadpack_dqwgto(x := input_x; omega := input_omega;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `double` | Параметр исходного C-объявления. |
-| `a` | `double` | Параметр исходного C-объявления. |
-| `b` | `double` | Параметр исходного C-объявления. |
-| `alpha` | `double` | Параметр исходного C-объявления. |
-| `beta` | `double` | Параметр исходного C-объявления. |
-| `integr` | `int` | Параметр исходного C-объявления. |
+| `x` | `double` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `alpha` | `double` | — |
+| `beta` | `double` | — |
+| `integr` | `int` | — |
 
 ```c
 double lmx_quadpack_dqwgts ( double x , double a , double b , double alpha , double beta , int integr )
@@ -1294,10 +1296,10 @@ double lmx_quadpack_dqwgts ( double x , double a , double b , double alpha , dou
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`lmx_quadpack_dqwgts`](../math.lm2#L3451):**
 
 ```lm2
-math\integrate\cquadpack\lmx_quadpack_dqwgts(x := input_x; a := input_a; b := input_b; alpha := input_alpha; beta := input_beta; integr := input_integr)
+math\integrate\cquadpack\lmx_quadpack_dqwgts(input_x input_a input_b input_alpha input_beta input_integr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -31,10 +31,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   **Result:** 1 if EOF is present; 0 if not or on I/O error
 
-  **Call shape:**
+  **Call shape [`bgzf_check_EOF`](../../docs/core_catalog/bindings/seq.lm2#L3632):**
 
   ```lm2
-  seq\klib\bgzf_check_EOF(fp := input_fp)
+  seq\klib\bgzf_check_EOF(input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -49,10 +49,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   **Result:** 0 on success and -1 on error
 
-  **Call shape:**
+  **Call shape [`bgzf_close`](../../docs/core_catalog/bindings/seq.lm2#L3639):**
 
   ```lm2
-  seq\klib\bgzf_close(fp := input_fp)
+  seq\klib\bgzf_close(input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,10 +67,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   **Result:** BGZF file handler; 0 on error
 
-  **Call shape:**
+  **Call shape [`bgzf_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2907):**
 
   ```lm2
-  seq\klib\bgzf_dopen(fd := input_fd; mode := input_mode)
+  seq\klib\bgzf_dopen(input_fd input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -83,10 +83,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   Write the data in the buffer to the file.
 
-  **Call shape:**
+  **Call shape [`bgzf_flush`](../../docs/core_catalog/bindings/seq.lm2#L3645):**
 
   ```lm2
-  seq\klib\bgzf_flush(fp := input_fp)
+  seq\klib\bgzf_flush(input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -99,10 +99,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   Flush the file if the remaining buffer size is smaller than _size_
 
-  **Call shape:**
+  **Call shape [`bgzf_flush_try`](../../docs/core_catalog/bindings/seq.lm2#L3202):**
 
   ```lm2
-  seq\klib\bgzf_flush_try(fp := input_fp; size := input_size)
+  seq\klib\bgzf_flush_try(input_fp input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -117,10 +117,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   **Result:** byte read; -1 on end-of-file or error
 
-  **Call shape:**
+  **Call shape [`bgzf_getc`](../../docs/core_catalog/bindings/seq.lm2#L3652):**
 
   ```lm2
-  seq\klib\bgzf_getc(fp := input_fp)
+  seq\klib\bgzf_getc(input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -135,10 +135,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   **Result:** length of the string; 0 on end-of-file; negative on error
 
-  **Call shape:**
+  **Call shape [`bgzf_getline`](../../docs/core_catalog/bindings/seq.lm2#L3230):**
 
   ```lm2
-  seq\klib\bgzf_getline(fp := input_fp; delim := input_delim; str := input_str)
+  seq\klib\bgzf_getline(input_fp input_delim input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -153,10 +153,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   **Result:** 1 if _fn_ is BGZF; 0 if not or on I/O error
 
-  **Call shape:**
+  **Call shape [`bgzf_is_bgzf`](../../docs/core_catalog/bindings/seq.lm2#L2154):**
 
   ```lm2
-  seq\klib\bgzf_is_bgzf(fn := input_fn)
+  seq\klib\bgzf_is_bgzf(input_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,10 +169,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   Open the specified file for reading or writing.
 
-  **Call shape:**
+  **Call shape [`bgzf_open`](../../docs/core_catalog/bindings/seq.lm2#L2175):**
 
   ```lm2
-  seq\klib\bgzf_open(path := input_path; mode := input_mode)
+  seq\klib\bgzf_open(input_path input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -187,10 +187,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   **Result:** number of bytes actually read; 0 on end-of-file and -1 on error
 
-  **Call shape:**
+  **Call shape [`bgzf_read`](../../docs/core_catalog/bindings/seq.lm2#L3246):**
 
   ```lm2
-  seq\klib\bgzf_read(fp := input_fp; data := input_data; length := input_length)
+  seq\klib\bgzf_read(input_fp input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -203,10 +203,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   Read the next BGZF block.
 
-  **Call shape:**
+  **Call shape [`bgzf_read_block`](../../docs/core_catalog/bindings/seq.lm2#L3658):**
 
   ```lm2
-  seq\klib\bgzf_read_block(fp := input_fp)
+  seq\klib\bgzf_read_block(input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -221,10 +221,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   **Result:** 0 on success and -1 on error
 
-  **Call shape:**
+  **Call shape [`bgzf_seek`](../../docs/core_catalog/bindings/seq.lm2#L3173):**
 
   ```lm2
-  seq\klib\bgzf_seek(fp := input_fp; pos := input_pos; whence := input_whence)
+  seq\klib\bgzf_seek(input_fp input_pos input_whence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -239,10 +239,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   **Result:** number of bytes actually written; -1 on error
 
-  **Call shape:**
+  **Call shape [`bgzf_write`](../../docs/core_catalog/bindings/seq.lm2#L3189):**
 
   ```lm2
-  seq\klib\bgzf_write(fp := input_fp; data := input_data; length := input_length)
+  seq\klib\bgzf_write(input_fp input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -262,10 +262,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   get next power of two
 
-  **Call shape:**
+  **Call shape [`c_next_pow2`](../../docs/core_catalog/bindings/seq.lm2#L5030):**
 
   ```lm2
-  seq\stc\c_next_pow2(n := input_n)
+  seq\stc\c_next_pow2(input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -278,10 +278,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   Similar to boost::dynamic_bitset / std::bitset
 
-  **Call shape:**
+  **Call shape [`c_popcount`](../../docs/core_catalog/bindings/seq.lm2#L5299):**
 
   ```lm2
-  seq\stc\c_popcount(x := input_x)
+  seq\stc\c_popcount(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -292,10 +292,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\c_strnstrn`](../../docs/core_catalog/bindings/seq.lm2#L5606)
 
-  **Call shape:**
+  **Call shape [`c_strnstrn`](../../docs/core_catalog/bindings/seq.lm2#L5606):**
 
   ```lm2
-  seq\stc\c_strnstrn(str := input_str; slen := input_slen; needle := input_needle; nlen := input_nlen)
+  seq\stc\c_strnstrn(input_str input_slen input_needle input_nlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -306,10 +306,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\stbds_arrfreef`](../../docs/core_catalog/bindings/seq.lm2#L4858)
 
-  **Call shape:**
+  **Call shape [`stbds_arrfreef`](../../docs/core_catalog/bindings/seq.lm2#L4858):**
 
   ```lm2
-  seq\stb\stbds_arrfreef(a := input_a)
+  seq\stb\stbds_arrfreef(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -322,10 +322,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   stbds_arr implementation
 
-  **Call shape:**
+  **Call shape [`stbds_arrgrowf`](../../docs/core_catalog/bindings/seq.lm2#L4804):**
 
   ```lm2
-  seq\stb\stbds_arrgrowf(a := input_a; elemsize := input_elemsize; addlen := input_addlen; min_cap := input_min_cap)
+  seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -336,10 +336,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\stbds_hmdel_key`](../../docs/core_catalog/bindings/seq.lm2#L4772)
 
-  **Call shape:**
+  **Call shape [`stbds_hmdel_key`](../../docs/core_catalog/bindings/seq.lm2#L4772):**
 
   ```lm2
-  seq\stb\stbds_hmdel_key(a := input_a; elemsize := input_elemsize; key := input_key; keysize := input_keysize; keyoffset := input_keyoffset; mode := input_mode)
+  seq\stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_keyoffset input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -350,10 +350,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\stbds_hmfree_func`](../../docs/core_catalog/bindings/seq.lm2#L4705)
 
-  **Call shape:**
+  **Call shape [`stbds_hmfree_func`](../../docs/core_catalog/bindings/seq.lm2#L4705):**
 
   ```lm2
-  seq\stb\stbds_hmfree_func(p := input_p; elemsize := input_elemsize)
+  seq\stb\stbds_hmfree_func(input_p input_elemsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -364,10 +364,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\stbds_hmget_key`](../../docs/core_catalog/bindings/seq.lm2#L4723)
 
-  **Call shape:**
+  **Call shape [`stbds_hmget_key`](../../docs/core_catalog/bindings/seq.lm2#L4723):**
 
   ```lm2
-  seq\stb\stbds_hmget_key(a := input_a; elemsize := input_elemsize; key := input_key; keysize := input_keysize; mode := input_mode)
+  seq\stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -378,10 +378,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\stbds_hmget_key_ts`](../../docs/core_catalog/bindings/seq.lm2#L4752)
 
-  **Call shape:**
+  **Call shape [`stbds_hmget_key_ts`](../../docs/core_catalog/bindings/seq.lm2#L4752):**
 
   ```lm2
-  seq\stb\stbds_hmget_key_ts(a := input_a; elemsize := input_elemsize; key := input_key; keysize := input_keysize; temp := input_temp; mode := input_mode)
+  seq\stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_temp input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -392,10 +392,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\stbds_hminit_impl`](../../docs/core_catalog/bindings/seq.lm2#L4689)
 
-  **Call shape:**
+  **Call shape [`stbds_hminit_impl`](../../docs/core_catalog/bindings/seq.lm2#L4689):**
 
   ```lm2
-  seq\stb\stbds_hminit_impl(a := input_a; elemsize := input_elemsize)
+  seq\stb\stbds_hminit_impl(input_a input_elemsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -406,10 +406,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\stbds_hmput_default`](../../docs/core_catalog/bindings/seq.lm2#L4695)
 
-  **Call shape:**
+  **Call shape [`stbds_hmput_default`](../../docs/core_catalog/bindings/seq.lm2#L4695):**
 
   ```lm2
-  seq\stb\stbds_hmput_default(a := input_a; elemsize := input_elemsize)
+  seq\stb\stbds_hmput_default(input_a input_elemsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -420,10 +420,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\stbds_hmput_key`](../../docs/core_catalog/bindings/seq.lm2#L4732)
 
-  **Call shape:**
+  **Call shape [`stbds_hmput_key`](../../docs/core_catalog/bindings/seq.lm2#L4732):**
 
   ```lm2
-  seq\stb\stbds_hmput_key(a := input_a; elemsize := input_elemsize; key := input_key; keysize := input_keysize; mode := input_mode)
+  seq\stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -434,10 +434,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\stbds_shmode_func`](../../docs/core_catalog/bindings/seq.lm2#L4840)
 
-  **Call shape:**
+  **Call shape [`stbds_shmode_func`](../../docs/core_catalog/bindings/seq.lm2#L4840):**
 
   ```lm2
-  seq\stb\stbds_shmode_func(elemsize := input_elemsize; mode := input_mode)
+  seq\stb\stbds_shmode_func(input_elemsize input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,10 +448,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\stbds_stralloc`](../../docs/core_catalog/bindings/seq.lm2#L4816)
 
-  **Call shape:**
+  **Call shape [`stbds_stralloc`](../../docs/core_catalog/bindings/seq.lm2#L4816):**
 
   ```lm2
-  seq\stb\stbds_stralloc(a := input_a; str := input_str)
+  seq\stb\stbds_stralloc(input_a input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -462,10 +462,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\stbds_strreset`](../../docs/core_catalog/bindings/seq.lm2#L4867)
 
-  **Call shape:**
+  **Call shape [`stbds_strreset`](../../docs/core_catalog/bindings/seq.lm2#L4867):**
 
   ```lm2
-  seq\stb\stbds_strreset(a := input_a)
+  seq\stb\stbds_strreset(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -478,7 +478,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   have to #define STBDS_UNIT_TESTS to call this
 
-  **Call shape:**
+  **Call shape [`stbds_unit_tests`](../../docs/core_catalog/bindings/seq.lm2#L4849):**
 
   ```lm2
   seq\stb\stbds_unit_tests()
@@ -499,10 +499,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cbits_clone`](../../docs/core_catalog/bindings/seq.lm2#L4918)
 
-  **Call shape:**
+  **Call shape [`cbits_clone`](../../docs/core_catalog/bindings/seq.lm2#L4918):**
 
   ```lm2
-  seq\stc\cbits_clone(other := input_other)
+  seq\stc\cbits_clone(input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -513,10 +513,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cbits_copy`](../../docs/core_catalog/bindings/seq.lm2#L5975)
 
-  **Call shape:**
+  **Call shape [`cbits_copy`](../../docs/core_catalog/bindings/seq.lm2#L5975):**
 
   ```lm2
-  seq\stc\cbits_copy(self := input_self; other := input_other)
+  seq\stc\cbits_copy(input_self input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -527,10 +527,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cbits_drop`](../../docs/core_catalog/bindings/seq.lm2#L6230)
 
-  **Call shape:**
+  **Call shape [`cbits_drop`](../../docs/core_catalog/bindings/seq.lm2#L6230):**
 
   ```lm2
-  seq\stc\cbits_drop(self := input_self)
+  seq\stc\cbits_drop(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -541,10 +541,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cbits_move`](../../docs/core_catalog/bindings/seq.lm2#L6222)
 
-  **Call shape:**
+  **Call shape [`cbits_move`](../../docs/core_catalog/bindings/seq.lm2#L6222):**
 
   ```lm2
-  seq\stc\cbits_move(self := input_self)
+  seq\stc\cbits_move(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -555,10 +555,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cbits_resize`](../../docs/core_catalog/bindings/seq.lm2#L5989)
 
-  **Call shape:**
+  **Call shape [`cbits_resize`](../../docs/core_catalog/bindings/seq.lm2#L5989):**
 
   ```lm2
-  seq\stc\cbits_resize(self := input_self; size := input_size; value := input_value)
+  seq\stc\cbits_resize(input_self input_size input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -569,10 +569,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cbits_size`](../../docs/core_catalog/bindings/seq.lm2#L5040)
 
-  **Call shape:**
+  **Call shape [`cbits_size`](../../docs/core_catalog/bindings/seq.lm2#L5040):**
 
   ```lm2
-  seq\stc\cbits_size(self := input_self)
+  seq\stc\cbits_size(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -583,10 +583,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cbits_take`](../../docs/core_catalog/bindings/seq.lm2#L5952)
 
-  **Call shape:**
+  **Call shape [`cbits_take`](../../docs/core_catalog/bindings/seq.lm2#L5952):**
 
   ```lm2
-  seq\stc\cbits_take(self := input_self; other := input_other)
+  seq\stc\cbits_take(input_self input_other)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -597,10 +597,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cbits_with_pattern`](../../docs/core_catalog/bindings/seq.lm2#L5753)
 
-  **Call shape:**
+  **Call shape [`cbits_with_pattern`](../../docs/core_catalog/bindings/seq.lm2#L5753):**
 
   ```lm2
-  seq\stc\cbits_with_pattern(size := input_size; pattern := input_pattern)
+  seq\stc\cbits_with_pattern(input_size input_pattern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -611,10 +611,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cbits_with_size`](../../docs/core_catalog/bindings/seq.lm2#L5765)
 
-  **Call shape:**
+  **Call shape [`cbits_with_size`](../../docs/core_catalog/bindings/seq.lm2#L5765):**
 
   ```lm2
-  seq\stc\cbits_with_size(size := input_size; value := input_value)
+  seq\stc\cbits_with_size(input_size input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,10 +631,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\GetSystemTimeAsFileTime`](../../docs/core_catalog/bindings/seq.lm2#L5232)
 
-  **Call shape:**
+  **Call shape [`GetSystemTimeAsFileTime`](../../docs/core_catalog/bindings/seq.lm2#L5232):**
 
   ```lm2
-  seq\stc\GetSystemTimeAsFileTime(arg1 := input_arg1)
+  seq\stc\GetSystemTimeAsFileTime(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -645,10 +645,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\Sleep`](../../docs/core_catalog/bindings/seq.lm2#L5252)
 
-  **Call shape:**
+  **Call shape [`Sleep`](../../docs/core_catalog/bindings/seq.lm2#L5252):**
 
   ```lm2
-  seq\stc\Sleep(arg1 := input_arg1)
+  seq\stc\Sleep(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -659,10 +659,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cco_restart_timer`](../../docs/core_catalog/bindings/seq.lm2#L6262)
 
-  **Call shape:**
+  **Call shape [`cco_restart_timer`](../../docs/core_catalog/bindings/seq.lm2#L6262):**
 
   ```lm2
-  seq\stc\cco_restart_timer(tm := input_tm)
+  seq\stc\cco_restart_timer(input_tm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,10 +673,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cco_sleep_sec`](../../docs/core_catalog/bindings/seq.lm2#L5355)
 
-  **Call shape:**
+  **Call shape [`cco_sleep_sec`](../../docs/core_catalog/bindings/seq.lm2#L5355):**
 
   ```lm2
-  seq\stc\cco_sleep_sec(sec := input_sec)
+  seq\stc\cco_sleep_sec(input_sec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -687,10 +687,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cco_start_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L6011)
 
-  **Call shape:**
+  **Call shape [`cco_start_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L6011):**
 
   ```lm2
-  seq\stc\cco_start_timer_sec(tm := input_tm; sec := input_sec)
+  seq\stc\cco_start_timer_sec(input_tm input_sec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -701,10 +701,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cco_taskrunner`](../../docs/core_catalog/bindings/seq.lm2#L5242)
 
-  **Call shape:**
+  **Call shape [`cco_taskrunner`](../../docs/core_catalog/bindings/seq.lm2#L5242):**
 
   ```lm2
-  seq\stc\cco_taskrunner(co := input_co)
+  seq\stc\cco_taskrunner(input_co)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -717,7 +717,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   64-bit value representing 1/10th usecs since Jan 1 1601, 00:00 UTC
 
-  **Call shape:**
+  **Call shape [`cco_time`](../../docs/core_catalog/bindings/seq.lm2#L6202):**
 
   ```lm2
   seq\stc\cco_time()
@@ -731,10 +731,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cco_timer_elapsed_sec`](../../docs/core_catalog/bindings/seq.lm2#L6249)
 
-  **Call shape:**
+  **Call shape [`cco_timer_elapsed_sec`](../../docs/core_catalog/bindings/seq.lm2#L6249):**
 
   ```lm2
-  seq\stc\cco_timer_elapsed_sec(tm := input_tm)
+  seq\stc\cco_timer_elapsed_sec(input_tm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -745,10 +745,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cco_timer_expired`](../../docs/core_catalog/bindings/seq.lm2#L6240)
 
-  **Call shape:**
+  **Call shape [`cco_timer_expired`](../../docs/core_catalog/bindings/seq.lm2#L6240):**
 
   ```lm2
-  seq\stc\cco_timer_expired(tm := input_tm)
+  seq\stc\cco_timer_expired(input_tm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -759,10 +759,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\cco_timer_remaining_sec`](../../docs/core_catalog/bindings/seq.lm2#L6254)
 
-  **Call shape:**
+  **Call shape [`cco_timer_remaining_sec`](../../docs/core_catalog/bindings/seq.lm2#L6254):**
 
   ```lm2
-  seq\stc\cco_timer_remaining_sec(tm := input_tm)
+  seq\stc\cco_timer_remaining_sec(input_tm)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -785,10 +785,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   -1 if argv[] is fully processed; '?' for an unknown option or
   an ambiguous long option; ':' if an option argument is missing
 
-  **Call shape:**
+  **Call shape [`coption_get`](../../docs/core_catalog/bindings/seq.lm2#L6031):**
 
   ```lm2
-  seq\stc\coption_get(opt := input_opt; argc := input_argc; argv := input_argv; shortopts := input_shortopts; longopts := input_longopts)
+  seq\stc\coption_get(input_opt input_argc input_argv input_shortopts input_longopts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -799,7 +799,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\coption_init`](../../docs/core_catalog/bindings/seq.lm2#L6177)
 
-  **Call shape:**
+  **Call shape [`coption_init`](../../docs/core_catalog/bindings/seq.lm2#L6177):**
 
   ```lm2
   seq\stc\coption_init()
@@ -815,10 +815,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   move argv[j] over n elements to the left
 
-  **Call shape:**
+  **Call shape [`coption_permute_`](../../docs/core_catalog/bindings/seq.lm2#L5542):**
 
   ```lm2
-  seq\stc\coption_permute_(argv := input_argv; j := input_j; n := input_n)
+  seq\stc\coption_permute_(input_argv input_j input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -834,10 +834,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   **Result:** pointer to the memory on success; NULL on insufficient memory or
   when len is longer than block length
 
-  **Call shape:**
+  **Call shape [`kba_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3157):**
 
   ```lm2
-  seq\klib\kba_alloc(kba := input_kba; len := input_len; aln := input_aln)
+  seq\klib\kba_alloc(input_kba input_len input_aln)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -850,10 +850,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   Get the capacity in byte
 
-  **Call shape:**
+  **Call shape [`kba_capacity`](../../docs/core_catalog/bindings/seq.lm2#L2267):**
 
   ```lm2
-  seq\klib\kba_capacity(ba_ := input_ba_)
+  seq\klib\kba_capacity(input_ba_)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -866,10 +866,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   Destroy a blocked arena
 
-  **Call shape:**
+  **Call shape [`kba_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3575):**
 
   ```lm2
-  seq\klib\kba_destroy(kba := input_kba)
+  seq\klib\kba_destroy(input_kba)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -884,10 +884,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   **Result:** pointer to a blocked arena
 
-  **Call shape:**
+  **Call shape [`kba_init`](../../docs/core_catalog/bindings/seq.lm2#L3815):**
 
   ```lm2
-  seq\klib\kba_init(blen := input_blen)
+  seq\klib\kba_init(input_blen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -900,10 +900,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   Restore the state (effectively free all memory allocated after the pairing save)
 
-  **Call shape:**
+  **Call shape [`kba_restore`](../../docs/core_catalog/bindings/seq.lm2#L3560):**
 
   ```lm2
-  seq\klib\kba_restore(kba := input_kba)
+  seq\klib\kba_restore(input_kba)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -916,10 +916,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   Save the state
 
-  **Call shape:**
+  **Call shape [`kba_save`](../../docs/core_catalog/bindings/seq.lm2#L3566):**
 
   ```lm2
-  seq\klib\kba_save(kba := input_kba)
+  seq\klib\kba_save(input_kba)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -930,10 +930,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\kcalloc`](../../docs/core_catalog/bindings/seq.lm2#L3141)
 
-  **Call shape:**
+  **Call shape [`kcalloc`](../../docs/core_catalog/bindings/seq.lm2#L3141):**
 
   ```lm2
-  seq\klib\kcalloc(km := input_km; count := input_count; size := input_size)
+  seq\klib\kcalloc(input_km input_count input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -944,10 +944,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\kclose`](../../docs/core_catalog/bindings/seq.lm2#L3550)
 
-  **Call shape:**
+  **Call shape [`kclose`](../../docs/core_catalog/bindings/seq.lm2#L3550):**
 
   ```lm2
-  seq\klib\kclose(handle := input_handle)
+  seq\klib\kclose(input_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -964,10 +964,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   argv[] is fully processed; '?' for an unknown option or an ambiguous
   long option; ':' if an option argument is missing
 
-  **Call shape:**
+  **Call shape [`ketopt`](../../docs/core_catalog/bindings/seq.lm2#L3269):**
 
   ```lm2
-  seq\klib\ketopt(s := input_s; argc := input_argc; argv := input_argv; permute := input_permute; ostr := input_ostr; longopts := input_longopts)
+  seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -978,10 +978,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\ketopt_permute`](../../docs/core_catalog/bindings/seq.lm2#L2446)
 
-  **Call shape:**
+  **Call shape [`ketopt_permute`](../../docs/core_catalog/bindings/seq.lm2#L2446):**
 
   ```lm2
-  seq\klib\ketopt_permute(argv := input_argv; j := input_j; n := input_n)
+  seq\klib\ketopt_permute(input_argv input_j input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -992,10 +992,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\kf_betai`](../../docs/core_catalog/bindings/seq.lm2#L2308)
 
-  **Call shape:**
+  **Call shape [`kf_betai`](../../docs/core_catalog/bindings/seq.lm2#L2308):**
 
   ```lm2
-  seq\klib\kf_betai(a := input_a; b := input_b; x := input_x)
+  seq\klib\kf_betai(input_a input_b input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1016,16 +1016,24 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   Source-grounded example from the component help. Expected result: 1.0. Execution: NOT_RUN.
 
+  **Call shape [`kf_erfc`](../../docs/core_catalog/bindings/seq.lm2#L2336):**
+
+  ```lm2
+  seq\klib\kf_erfc(input_x)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [kmath.c:283](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.c#L283) · [kmath.h:29](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_1d8797c65cb29796).
 
 - [`seq\kf_gammaq`](../../docs/core_catalog/bindings/seq.lm2#L2325)
 
-  **Call shape:**
+  **Call shape [`kf_gammaq`](../../docs/core_catalog/bindings/seq.lm2#L2325):**
 
   ```lm2
-  seq\klib\kf_gammaq(s := input_s; z := input_z)
+  seq\klib\kf_gammaq(input_s input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1038,10 +1046,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   ****************** Special functions * *******************
 
-  **Call shape:**
+  **Call shape [`kf_lgamma`](../../docs/core_catalog/bindings/seq.lm2#L2346):**
 
   ```lm2
-  seq\klib\kf_lgamma(z := input_z)
+  seq\klib\kf_lgamma(input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1052,10 +1060,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\kfree`](../../docs/core_catalog/bindings/seq.lm2#L3585)
 
-  **Call shape:**
+  **Call shape [`kfree`](../../docs/core_catalog/bindings/seq.lm2#L3585):**
 
   ```lm2
-  seq\klib\kfree(km := input_km; ptr := input_ptr)
+  seq\klib\kfree(input_km input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1066,10 +1074,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\km_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3593)
 
-  **Call shape:**
+  **Call shape [`km_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3593):**
 
   ```lm2
-  seq\klib\km_destroy(km := input_km)
+  seq\klib\km_destroy(input_km)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1080,7 +1088,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\km_init`](../../docs/core_catalog/bindings/seq.lm2#L3525)
 
-  **Call shape:**
+  **Call shape [`km_init`](../../docs/core_catalog/bindings/seq.lm2#L3525):**
 
   ```lm2
   seq\klib\km_init()
@@ -1094,10 +1102,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\km_init2`](../../docs/core_catalog/bindings/seq.lm2#L3116)
 
-  **Call shape:**
+  **Call shape [`km_init2`](../../docs/core_catalog/bindings/seq.lm2#L3116):**
 
   ```lm2
-  seq\klib\km_init2(km_par := input_km_par; min_core_size := input_min_core_size)
+  seq\klib\km_init2(input_km_par input_min_core_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1108,10 +1116,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\km_stat`](../../docs/core_catalog/bindings/seq.lm2#L2840)
 
-  **Call shape:**
+  **Call shape [`km_stat`](../../docs/core_catalog/bindings/seq.lm2#L2840):**
 
   ```lm2
-  seq\klib\km_stat(_km := input__km; s := input_s)
+  seq\klib\km_stat(input__km input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1122,10 +1130,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\km_stat_print`](../../docs/core_catalog/bindings/seq.lm2#L2275)
 
-  **Call shape:**
+  **Call shape [`km_stat_print`](../../docs/core_catalog/bindings/seq.lm2#L2275):**
 
   ```lm2
-  seq\klib\km_stat_print(km := input_km)
+  seq\klib\km_stat_print(input_km)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1136,10 +1144,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\kmalloc`](../../docs/core_catalog/bindings/seq.lm2#L3127)
 
-  **Call shape:**
+  **Call shape [`kmalloc`](../../docs/core_catalog/bindings/seq.lm2#L3127):**
 
   ```lm2
-  seq\klib\kmalloc(km := input_km; size := input_size)
+  seq\klib\kmalloc(input_km input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1152,10 +1160,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   I copied this function somewhere several years ago with some of my modifications, but I forgot the source.
 
-  **Call shape:**
+  **Call shape [`kmin_brent`](../../docs/core_catalog/bindings/seq.lm2#L2411):**
 
   ```lm2
-  seq\klib\kmin_brent(func := input_func; a := input_a; b := input_b; data := input_data; tol := input_tol; xmin := input_xmin)
+  seq\klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1166,10 +1174,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\kmin_hj`](../../docs/core_catalog/bindings/seq.lm2#L2433)
 
-  **Call shape:**
+  **Call shape [`kmin_hj`](../../docs/core_catalog/bindings/seq.lm2#L2433):**
 
   ```lm2
-  seq\klib\kmin_hj(func := input_func; n := input_n; x := input_x; data := input_data; r := input_r; eps := input_eps; max_calls := input_max_calls)
+  seq\klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_max_calls)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1180,10 +1188,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\kn_format`](../../docs/core_catalog/bindings/seq.lm2#L2741)
 
-  **Call shape:**
+  **Call shape [`kn_format`](../../docs/core_catalog/bindings/seq.lm2#L2741):**
 
   ```lm2
-  seq\klib\kn_format(node := input_node; root := input_root; s := input_s)
+  seq\klib\kn_format(input_node input_root input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1194,10 +1202,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\kn_parse`](../../docs/core_catalog/bindings/seq.lm2#L2568)
 
-  **Call shape:**
+  **Call shape [`kn_parse`](../../docs/core_catalog/bindings/seq.lm2#L2568):**
 
   ```lm2
-  seq\klib\kn_parse(nhx := input_nhx; _n := input__n; _error := input__error)
+  seq\klib\kn_parse(input_nhx input__n input__error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1208,10 +1216,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\knet_close`](../../docs/core_catalog/bindings/seq.lm2#L3730)
 
-  **Call shape:**
+  **Call shape [`knet_close`](../../docs/core_catalog/bindings/seq.lm2#L3730):**
 
   ```lm2
-  seq\klib\knet_close(fp := input_fp)
+  seq\klib\knet_close(input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1224,10 +1232,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   This only works with local files.
 
-  **Call shape:**
+  **Call shape [`knet_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2919):**
 
   ```lm2
-  seq\klib\knet_dopen(fd := input_fd; mode := input_mode)
+  seq\klib\knet_dopen(input_fd input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1240,10 +1248,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   ***************** Generic routines * ******************
 
-  **Call shape:**
+  **Call shape [`knet_open`](../../docs/core_catalog/bindings/seq.lm2#L2143):**
 
   ```lm2
-  seq\klib\knet_open(fn := input_fn; mode := input_mode)
+  seq\klib\knet_open(input_fn input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1256,10 +1264,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   If ->is_ready==0, this routine updates ->fd; otherwise, it simply reads from ->fd.
 
-  **Call shape:**
+  **Call shape [`knet_read`](../../docs/core_catalog/bindings/seq.lm2#L3373):**
 
   ```lm2
-  seq\klib\knet_read(fp := input_fp; buf := input_buf; len := input_len)
+  seq\klib\knet_read(input_fp input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1272,10 +1280,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   This routine only sets ->offset and ->is_ready=0. It does not communicate with the FTP server.
 
-  **Call shape:**
+  **Call shape [`knet_seek`](../../docs/core_catalog/bindings/seq.lm2#L3358):**
 
   ```lm2
-  seq\klib\knet_seek(fp := input_fp; off := input_off; whence := input_whence)
+  seq\klib\knet_seek(input_fp input_off input_whence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1286,7 +1294,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\knet_win32_destroy`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_d2635788711bcae8)
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `knet_win32_destroy`:** C99 f() does not establish the argument contract
 
   Source: [knetfile.h:48](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L48)
 
@@ -1294,7 +1302,7 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\knet_win32_init`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_55800a160677fdd8)
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `knet_win32_init`:** C99 f() does not establish the argument contract
 
   Source: [knetfile.h:47](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L47)
 
@@ -1302,10 +1310,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\kopen`](../../docs/core_catalog/bindings/seq.lm2#L2554)
 
-  **Call shape:**
+  **Call shape [`kopen`](../../docs/core_catalog/bindings/seq.lm2#L2554):**
 
   ```lm2
-  seq\klib\kopen(filename := input_filename; fd := input_fd)
+  seq\klib\kopen(input_filename input_fd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1316,10 +1324,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\kr_jump_r`](../../docs/core_catalog/bindings/seq.lm2#L3757)
 
-  **Call shape:**
+  **Call shape [`kr_jump_r`](../../docs/core_catalog/bindings/seq.lm2#L3757):**
 
   ```lm2
-  seq\klib\kr_jump_r(r := input_r)
+  seq\klib\kr_jump_r(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1330,10 +1338,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\kr_splitmix64`](../../docs/core_catalog/bindings/seq.lm2#L2285)
 
-  **Call shape:**
+  **Call shape [`kr_splitmix64`](../../docs/core_catalog/bindings/seq.lm2#L2285):**
 
   ```lm2
-  seq\klib\kr_splitmix64(x := input_x)
+  seq\klib\kr_splitmix64(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1344,10 +1352,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\krealloc`](../../docs/core_catalog/bindings/seq.lm2#L3104)
 
-  **Call shape:**
+  **Call shape [`krealloc`](../../docs/core_catalog/bindings/seq.lm2#L3104):**
 
   ```lm2
-  seq\klib\krealloc(km := input_km; ptr := input_ptr; size := input_size)
+  seq\klib\krealloc(input_km input_ptr input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1358,10 +1366,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\krelocate`](../../docs/core_catalog/bindings/seq.lm2#L3091)
 
-  **Call shape:**
+  **Call shape [`krelocate`](../../docs/core_catalog/bindings/seq.lm2#L3091):**
 
   ```lm2
-  seq\klib\krelocate(km := input_km; ap := input_ap; n_bytes := input_n_bytes)
+  seq\klib\krelocate(input_km input_ap input_n_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1372,10 +1380,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\ksa_bwt`](../../docs/core_catalog/bindings/seq.lm2#L2868)
 
-  **Call shape:**
+  **Call shape [`ksa_bwt`](../../docs/core_catalog/bindings/seq.lm2#L2868):**
 
   ```lm2
-  seq\klib\ksa_bwt(text := input_text; n := input_n; k := input_k)
+  seq\klib\ksa_bwt(input_text input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1386,10 +1394,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\ksa_bwt64`](../../docs/core_catalog/bindings/seq.lm2#L2854)
 
-  **Call shape:**
+  **Call shape [`ksa_bwt64`](../../docs/core_catalog/bindings/seq.lm2#L2854):**
 
   ```lm2
-  seq\klib\ksa_bwt64(text := input_text; n := input_n; k := input_k)
+  seq\klib\ksa_bwt64(input_text input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1400,10 +1408,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\ksa_sa`](../../docs/core_catalog/bindings/seq.lm2#L2797)
 
-  **Call shape:**
+  **Call shape [`ksa_sa`](../../docs/core_catalog/bindings/seq.lm2#L2797):**
 
   ```lm2
-  seq\klib\ksa_sa(text := input_text; suffix_array := input_suffix_array; n := input_n; k := input_k)
+  seq\klib\ksa_sa(input_text input_suffix_array input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1414,10 +1422,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\ksa_sa64`](../../docs/core_catalog/bindings/seq.lm2#L2781)
 
-  **Call shape:**
+  **Call shape [`ksa_sa64`](../../docs/core_catalog/bindings/seq.lm2#L2781):**
 
   ```lm2
-  seq\klib\ksa_sa64(text := input_text; suffix_array := input_suffix_array; n := input_n; k := input_k)
+  seq\klib\ksa_sa64(input_text input_suffix_array input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1428,10 +1436,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\kt_for`](../../docs/core_catalog/bindings/seq.lm2#L2976)
 
-  **Call shape:**
+  **Call shape [`kt_for`](../../docs/core_catalog/bindings/seq.lm2#L2976):**
 
   ```lm2
-  seq\klib\kt_for(n_threads := input_n_threads; func := input_func; data := input_data; n := input_n)
+  seq\klib\kt_for(input_n_threads input_func input_data input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1442,10 +1450,10 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
 - [`seq\kt_pipeline`](../../docs/core_catalog/bindings/seq.lm2#L2961)
 
-  **Call shape:**
+  **Call shape [`kt_pipeline`](../../docs/core_catalog/bindings/seq.lm2#L2961):**
 
   ```lm2
-  seq\klib\kt_pipeline(n_threads := input_n_threads; func := input_func; shared_data := input_shared_data; n_steps := input_n_steps)
+  seq\klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1465,7 +1473,7 @@ Examples:
         double: x 0.0
         return: double
         run:
-            return: seq\kf_erfc(x := x)
+            return: seq\kf_erfc(x)
 ```
 
 With these initialized values, the call in CODE is:

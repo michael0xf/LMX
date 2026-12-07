@@ -32,10 +32,10 @@
 
   установить заголовок окна (только на настольных платформах)
 
-  **Форма вызова:**
+  **Форма вызова [`sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L50811):**
 
   ```lm2
-  image\gpu\sokol\sapp_set_window_title(str := input_str)
+  image\gpu\sokol\sapp_set_window_title(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -48,7 +48,7 @@
 
   переключить полноэкранный режим
 
-  **Форма вызова:**
+  **Форма вызова [`sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L54535):**
 
   ```lm2
   image\gpu\sokol\sapp_toggle_fullscreen()
@@ -64,7 +64,7 @@
 
   X11: получить окно
 
-  **Форма вызова:**
+  **Форма вызова [`sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L54044):**
 
   ```lm2
   image\gpu\sokol\sapp_x11_get_window()
@@ -78,7 +78,7 @@
 
 - [`image\gpu\sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L54339)
 
-  **Форма вызова:**
+  **Форма вызова [`sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L54339):**
 
   ```lm2
   image\gpu\sokol\sglue_swapchain()
@@ -103,10 +103,10 @@
 
   восстановить запись перечисления sapp_mouse_cursor до системного вида по умолчанию
 
-  **Форма вызова:**
+  **Форма вызова [`sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L51306):**
 
   ```lm2
-  image\gpu\sokol\sapp_unbind_mouse_cursor_image(cursor := input_cursor)
+  image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -119,7 +119,7 @@
 
   Win32: получите window handle HWND
 
-  **Форма вызова:**
+  **Форма вызова [`sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L54032):**
 
   ```lm2
   image\gpu\sokol\sapp_win32_get_hwnd()
@@ -135,7 +135,7 @@
 
   X11: получить дисплей
 
-  **Форма вызова:**
+  **Форма вызова [`sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L54038):**
 
   ```lm2
   image\gpu\sokol\sapp_x11_get_display()
@@ -151,7 +151,7 @@
 
   D3D11: вернуть ID3D11Device
 
-  **Форма вызова:**
+  **Форма вызова [`sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L54050):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_device()
@@ -167,7 +167,7 @@
 
   D3D11: вернуть ID3D11DeviceContext
 
-  **Форма вызова:**
+  **Форма вызова [`sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L54056):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_device_context()
@@ -183,7 +183,7 @@
 
   WebGPU: вернуть object WGPUDevice
 
-  **Форма вызова:**
+  **Форма вызова [`sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L54098):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_device()
@@ -208,10 +208,10 @@
 
   установить type курсора мыши
 
-  **Форма вызова:**
+  **Форма вызова [`sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L51300):**
 
   ```lm2
-  image\gpu\sokol\sapp_set_mouse_cursor(cursor := input_cursor)
+  image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -224,10 +224,10 @@
 
   показать или скрыть экранную клавиатуру мобильного устройства
 
-  **Форма вызова:**
+  **Форма вызова [`sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L50721):**
 
   ```lm2
-  image\gpu\sokol\sapp_show_keyboard(show := input_show)
+  image\gpu\sokol\sapp_show_keyboard(input_show)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -240,10 +240,10 @@
 
   показать или скрыть курсор мыши
 
-  **Форма вызова:**
+  **Форма вызова [`sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L50727):**
 
   ```lm2
-  image\gpu\sokol\sapp_show_mouse(show := input_show)
+  image\gpu\sokol\sapp_show_mouse(input_show)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -265,10 +265,10 @@
 
   установить значок окна (только в Windows и Linux)
 
-  **Форма вызова:**
+  **Форма вызова [`sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L50885):**
 
   ```lm2
-  image\gpu\sokol\sapp_set_icon(icon_desc := input_icon_desc)
+  image\gpu\sokol\sapp_set_icon(input_icon_desc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -281,7 +281,7 @@
 
   вернуть pointer пользовательских данных, опционально предоставленный в sapp_desc
 
-  **Форма вызова:**
+  **Форма вызова [`sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L54503):**
 
   ```lm2
   image\gpu\sokol\sapp_userdata()
@@ -297,7 +297,7 @@
 
   возвращает текущую ширину фреймбуфера в пикселях
 
-  **Форма вызова:**
+  **Форма вызова [`sapp_width`](../../docs/core_catalog/bindings/image.lm2#L54465):**
 
   ```lm2
   image\gpu\sokol\sapp_width()
@@ -313,7 +313,7 @@
 
   то же, что sapp_width(), но возвращает float
 
-  **Форма вызова:**
+  **Форма вызова [`sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L54426):**
 
   ```lm2
   image\gpu\sokol\sapp_widthf()
@@ -338,7 +338,7 @@
 
   Металл: возврат __bridge, отлитый MTLDevice
 
-  **Форма вызова:**
+  **Форма вызова [`sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L54074):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_device()
@@ -352,7 +352,7 @@
 
 - [`image\gpu\sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L54267)
 
-  **Форма вызова:**
+  **Форма вызова [`sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L54267):**
 
   ```lm2
   image\gpu\sokol\sglue_environment()
@@ -368,10 +368,10 @@
 
   это всего лишь заглушка, поэтому linker не жалуется
 
-  **Форма вызова:**
+  **Форма вызова [`sokol_main`](../../docs/core_catalog/bindings/image.lm2#L53759):**
 
   ```lm2
-  image\gpu\sokol\sokol_main(argc := input_argc; argv := input_argv)
+  image\gpu\sokol\sokol_main(input_argc input_argv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

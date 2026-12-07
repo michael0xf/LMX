@@ -36,7 +36,7 @@ CacheMake:
     return: @
     make:
         @: state (@: values 0; int: dirty 1; int: cached 0; int: rebuilds 0)
-        return: CacheWrite\reset(state; values)
+        return: CacheWrite\reset(state values)
 
 CacheWrite:
     @CachedMaximum: state
@@ -113,7 +113,7 @@ The cache policy is defined once in the shared file. Exactly one definition of `
 
 `CacheRead\get` copies Throws from the selected computation. If the computation fails, assignment to `cached`, flag clearing, and counter increment do not occur; another attempt is still required. A separate catching wrapper for comparing the error is unnecessary.
 
-Operational calls: `@: cache CacheMake\make([3 1 5])`, followed by `CacheRead\get(cache)`. Writing uses named arguments: `CacheWrite\set(state := cache; index := 0; value := 9)`. This matters: `CacheWrite` also declares `values` for `reset`, so three positional arguments for `set` are not shown here. `CacheWrite\reset(cache; [-4 -7])` changes the primary array and defers computation until a read.
+Operational calls: `@: cache CacheMake\make([3 1 5])`, followed by `CacheRead\get(cache)`. Writing uses named arguments: `CacheWrite\set(state := cache, index := 0, value := 9)`. This matters: `CacheWrite` also declares `values` for `reset`, so three positional arguments for `set` are not shown here. `CacheWrite\reset(cache, [-4 -7])` changes the primary array and defers computation until a read.
 
 ## C++
 
@@ -216,8 +216,8 @@ LMX specification: [CORE](../../CORE.md), [semantics](../../LMX_semantics.en.md)
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 832 | 53 |
-| LMX — functional | 776 | 47 |
+| LMX — procedural | 831 | 53 |
+| LMX — functional | 775 | 47 |
 | C++ | 555 | 28 |
 | JavaScript | <span style="color:#176233"><u>438</u></span> | 26 |
 

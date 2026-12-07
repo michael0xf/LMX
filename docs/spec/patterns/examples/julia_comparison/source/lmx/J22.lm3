@@ -3,5 +3,5 @@ Example:
     return: []char
     run:
         throws: copy(@compress\throws) copy(@last\throws)
-        []char: digits \compress(text; (text >= '0') * (text <= '9'))
-        return: \last(digits; 4)
+        []char: digits \compress(text, (text >= '0') * (text <= '9'))
+        return: \last(digits 4)

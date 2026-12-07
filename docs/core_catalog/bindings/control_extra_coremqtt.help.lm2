@@ -49,7 +49,7 @@ C99Help_control_extra_coremqtt:
             @c.MQTTContext_t: pContext
             return: c.uint16_t
             run:
-                return: net\mqtt\MQTT_GetPacketId(pContext := pContext)
+                return: net\mqtt\MQTT_GetPacketId(pContext)
     ---
     Tests:
         []char: file "control_extra_coremqtt.help.lm2"
@@ -71,10 +71,10 @@ C99Help_control_extra_coremqtt:
                 throws: copy(@observeNextPacketId\throws)
                 @C99Help_control_extra_coremqtt\Contracts\ObserveNextPacketId: savedNextPacketId observeNextPacketId
                 @c.MQTTContext_t: input00_00 pContext
-                c.uint16_t: actual00 C99Help_control_extra_coremqtt\Examples\usage\run(pContext := input00_00)
+                c.uint16_t: actual00 C99Help_control_extra_coremqtt\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
-                u16: observed0NextPacketId savedNextPacketId(input0 := input00_00; nativeResult := actual00)
+                u16: observed0NextPacketId savedNextPacketId(input00_00 actual00)
                 if: observed0NextPacketId != (2)
                     return: 0
                 return: 1

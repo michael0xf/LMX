@@ -1,0 +1,18 @@
+FxPartial:
+    @: operation
+    @: prefix
+    return: @
+    partial:
+        throws: copy(@FxThrows\capture)
+        @: target operation
+        @: info FxKernel\signature(subject := target)
+        int: n length(info\inputTypes)
+        int: k length(prefix)
+        if: k > n
+            throw: FxArity()
+        @: captured FxCapturePrefix\capture(info\inputTypes prefix)
+        @: remaining FxSlice\slice(info\inputTypes, k, n - k)
+        @: contract FxSignatures\make(remaining info\resultType)
+        @: policy FxPrefixPolicy\make(target captured)
+        @: emptyPayload ()
+        return: FxWrap\make(contract, @FxForwardEngine\run, emptyPayload, info\throws, policy)

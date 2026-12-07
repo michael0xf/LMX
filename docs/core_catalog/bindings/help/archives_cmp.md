@@ -4,18 +4,20 @@ Pinned source version: `v20`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_3fede6602bf80f33"></a>
 ## `cmp_init`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `buf` | `void *` | Parameter of the source C declaration. |
-| `read` | `cmp_reader` | Parameter of the source C declaration. |
-| `skip` | `cmp_skipper` | Parameter of the source C declaration. |
-| `write` | `cmp_writer` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `buf` | `@` | — |
+| `read` | `c.cmp_reader` | — |
+| `skip` | `c.cmp_skipper` | — |
+| `write` | `c.cmp_writer` | — |
 
 ```c
 void cmp_init ( cmp_ctx_t * ctx , void * buf , cmp_reader read , cmp_skipper skip , cmp_writer write )
@@ -33,10 +35,10 @@ functions will crash; there is no check.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cmp_init`](../document.lm2#L1602):**
 
 ```lm2
-document\binary\cmp\cmp_init(ctx := input_ctx; buf := input_buf; read := input_read; skip := input_skip; write := input_write)
+document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -59,7 +61,7 @@ Returns the MessagePack version employed by CMP
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`cmp_mp_version`](../document.lm2#L2163):**
 
 ```lm2
 document\binary\cmp\cmp_mp_version()
@@ -75,10 +77,10 @@ Source: [cmp.h:144](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `size` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_object_as_array ( const cmp_object_t * obj , uint32_t * size )
@@ -86,10 +88,10 @@ bool cmp_object_as_array ( const cmp_object_t * obj , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_array`](../document.lm2#L823):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_array(obj := input_obj; size := input_size)
+document\binary\cmp\cmp_object_as_array(input_obj input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -104,10 +106,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `size` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_object_as_bin ( const cmp_object_t * obj , uint32_t * size )
@@ -115,10 +117,10 @@ bool cmp_object_as_bin ( const cmp_object_t * obj , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_bin`](../document.lm2#L829):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_bin(obj := input_obj; size := input_size)
+document\binary\cmp\cmp_object_as_bin(input_obj input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,10 +135,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `b` | `bool *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `b` | `@c.bool` | — |
 
 ```c
 bool cmp_object_as_bool ( const cmp_object_t * obj , bool * b )
@@ -144,10 +146,10 @@ bool cmp_object_as_bool ( const cmp_object_t * obj , bool * b )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_bool`](../document.lm2#L720):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_bool(obj := input_obj; b := input_b)
+document\binary\cmp\cmp_object_as_bool(input_obj input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -162,10 +164,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `c` | `int8_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `c` | `@c.int8_t` | — |
 
 ```c
 bool cmp_object_as_char ( const cmp_object_t * obj , int8_t * c )
@@ -173,10 +175,10 @@ bool cmp_object_as_char ( const cmp_object_t * obj , int8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_char`](../document.lm2#L774):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_char(obj := input_obj; c := input_c)
+document\binary\cmp\cmp_object_as_char(input_obj input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -191,10 +193,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `d` | `double *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `d` | `@double` | — |
 
 ```c
 bool cmp_object_as_double ( const cmp_object_t * obj , double * d )
@@ -202,10 +204,10 @@ bool cmp_object_as_double ( const cmp_object_t * obj , double * d )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_double`](../document.lm2#L883):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_double(obj := input_obj; d := input_d)
+document\binary\cmp\cmp_object_as_double(input_obj input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -220,11 +222,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `type` | `@c.int8_t` | — |
+| `size` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_object_as_ext ( const cmp_object_t * obj , int8_t * type , uint32_t * size )
@@ -232,10 +234,10 @@ bool cmp_object_as_ext ( const cmp_object_t * obj , int8_t * type , uint32_t * s
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_ext`](../document.lm2#L788):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_ext(obj := input_obj; type := input_type; size := input_size)
+document\binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,10 +252,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `f` | `float *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `f` | `@float` | — |
 
 ```c
 bool cmp_object_as_float ( const cmp_object_t * obj , float * f )
@@ -261,10 +263,10 @@ bool cmp_object_as_float ( const cmp_object_t * obj , float * f )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_float`](../document.lm2#L895):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_float(obj := input_obj; f := input_f)
+document\binary\cmp\cmp_object_as_float(input_obj input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,10 +281,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `i` | `int32_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `i` | `@c.int32_t` | — |
 
 ```c
 bool cmp_object_as_int ( const cmp_object_t * obj , int32_t * i )
@@ -290,10 +292,10 @@ bool cmp_object_as_int ( const cmp_object_t * obj , int32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_int`](../document.lm2#L744):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_int(obj := input_obj; i := input_i)
+document\binary\cmp\cmp_object_as_int(input_obj input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -308,10 +310,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `d` | `int64_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `d` | `@c.int64_t` | — |
 
 ```c
 bool cmp_object_as_long ( const cmp_object_t * obj , int64_t * d )
@@ -319,10 +321,10 @@ bool cmp_object_as_long ( const cmp_object_t * obj , int64_t * d )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_long`](../document.lm2#L756):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_long(obj := input_obj; d := input_d)
+document\binary\cmp\cmp_object_as_long(input_obj input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -337,10 +339,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `size` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_object_as_map ( const cmp_object_t * obj , uint32_t * size )
@@ -348,10 +350,10 @@ bool cmp_object_as_map ( const cmp_object_t * obj , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_map`](../document.lm2#L835):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_map(obj := input_obj; size := input_size)
+document\binary\cmp\cmp_object_as_map(input_obj input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,10 +368,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `s` | `int16_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `s` | `@c.int16_t` | — |
 
 ```c
 bool cmp_object_as_short ( const cmp_object_t * obj , int16_t * s )
@@ -377,10 +379,10 @@ bool cmp_object_as_short ( const cmp_object_t * obj , int16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_short`](../document.lm2#L732):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_short(obj := input_obj; s := input_s)
+document\binary\cmp\cmp_object_as_short(input_obj input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -395,10 +397,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `d` | `int64_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `d` | `@c.int64_t` | — |
 
 ```c
 bool cmp_object_as_sinteger ( const cmp_object_t * obj , int64_t * d )
@@ -406,10 +408,10 @@ bool cmp_object_as_sinteger ( const cmp_object_t * obj , int64_t * d )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_sinteger`](../document.lm2#L762):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_sinteger(obj := input_obj; d := input_d)
+document\binary\cmp\cmp_object_as_sinteger(input_obj input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -424,10 +426,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `size` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_object_as_str ( const cmp_object_t * obj , uint32_t * size )
@@ -435,10 +437,10 @@ bool cmp_object_as_str ( const cmp_object_t * obj , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_str`](../document.lm2#L841):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_str(obj := input_obj; size := input_size)
+document\binary\cmp\cmp_object_as_str(input_obj input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -453,10 +455,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `c` | `uint8_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `c` | `@c.uint8_t` | — |
 
 ```c
 bool cmp_object_as_uchar ( const cmp_object_t * obj , uint8_t * c )
@@ -464,10 +466,10 @@ bool cmp_object_as_uchar ( const cmp_object_t * obj , uint8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_uchar`](../document.lm2#L871):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_uchar(obj := input_obj; c := input_c)
+document\binary\cmp\cmp_object_as_uchar(input_obj input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -482,10 +484,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `i` | `uint32_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `i` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_object_as_uint ( const cmp_object_t * obj , uint32_t * i )
@@ -493,10 +495,10 @@ bool cmp_object_as_uint ( const cmp_object_t * obj , uint32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_uint`](../document.lm2#L812):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_uint(obj := input_obj; i := input_i)
+document\binary\cmp\cmp_object_as_uint(input_obj input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -511,10 +513,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `u` | `uint64_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `u` | `@c.uint64_t` | — |
 
 ```c
 bool cmp_object_as_uinteger ( const cmp_object_t * obj , uint64_t * u )
@@ -522,10 +524,10 @@ bool cmp_object_as_uinteger ( const cmp_object_t * obj , uint64_t * u )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_uinteger`](../document.lm2#L853):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_uinteger(obj := input_obj; u := input_u)
+document\binary\cmp\cmp_object_as_uinteger(input_obj input_u)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -540,10 +542,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `u` | `uint64_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `u` | `@c.uint64_t` | — |
 
 ```c
 bool cmp_object_as_ulong ( const cmp_object_t * obj , uint64_t * u )
@@ -551,10 +553,10 @@ bool cmp_object_as_ulong ( const cmp_object_t * obj , uint64_t * u )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_ulong`](../document.lm2#L859):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_ulong(obj := input_obj; u := input_u)
+document\binary\cmp\cmp_object_as_ulong(input_obj input_u)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -569,10 +571,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `s` | `uint16_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `s` | `@c.uint16_t` | — |
 
 ```c
 bool cmp_object_as_ushort ( const cmp_object_t * obj , uint16_t * s )
@@ -580,10 +582,10 @@ bool cmp_object_as_ushort ( const cmp_object_t * obj , uint16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_as_ushort`](../document.lm2#L800):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_ushort(obj := input_obj; s := input_s)
+document\binary\cmp\cmp_object_as_ushort(input_obj input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -598,9 +600,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_array ( const cmp_object_t * obj )
@@ -608,10 +610,10 @@ bool cmp_object_is_array ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_array`](../document.lm2#L612):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_array(obj := input_obj)
+document\binary\cmp\cmp_object_is_array(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -626,9 +628,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_bin ( const cmp_object_t * obj )
@@ -636,10 +638,10 @@ bool cmp_object_is_bin ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_bin`](../document.lm2#L617):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_bin(obj := input_obj)
+document\binary\cmp\cmp_object_is_bin(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -654,9 +656,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_bool ( const cmp_object_t * obj )
@@ -664,10 +666,10 @@ bool cmp_object_is_bool ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_bool`](../document.lm2#L622):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_bool(obj := input_obj)
+document\binary\cmp\cmp_object_is_bool(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,9 +684,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_char ( const cmp_object_t * obj )
@@ -692,10 +694,10 @@ bool cmp_object_is_char ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_char`](../document.lm2#L627):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_char(obj := input_obj)
+document\binary\cmp\cmp_object_is_char(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -710,9 +712,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_double ( const cmp_object_t * obj )
@@ -720,10 +722,10 @@ bool cmp_object_is_double ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_double`](../document.lm2#L632):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_double(obj := input_obj)
+document\binary\cmp\cmp_object_is_double(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -738,9 +740,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_ext ( const cmp_object_t * obj )
@@ -748,10 +750,10 @@ bool cmp_object_is_ext ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_ext`](../document.lm2#L637):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_ext(obj := input_obj)
+document\binary\cmp\cmp_object_is_ext(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -766,9 +768,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_float ( const cmp_object_t * obj )
@@ -776,10 +778,10 @@ bool cmp_object_is_float ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_float`](../document.lm2#L642):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_float(obj := input_obj)
+document\binary\cmp\cmp_object_is_float(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -794,9 +796,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_int ( const cmp_object_t * obj )
@@ -804,10 +806,10 @@ bool cmp_object_is_int ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_int`](../document.lm2#L647):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_int(obj := input_obj)
+document\binary\cmp\cmp_object_is_int(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -822,9 +824,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Pointer to an initialized cmp_object_t whose type tag is inspected. The object is not changed. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | Pointer to an initialized cmp_object_t whose type tag is inspected. The object is not changed. |
 
 ```c
 bool cmp_object_is_long ( const cmp_object_t * obj )
@@ -845,10 +847,10 @@ bool is_signed = cmp_object_is_long(&object); /* true */
 
 Written usage example based on the pinned implementation and public object layout. All read fields are initialized. It has not been executed as part of the LMX adapter checks.
 
-**Call shape:**
+**Call shape [`cmp_object_is_long`](../document.lm2#L658):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_long(obj := input_obj)
+document\binary\cmp\cmp_object_is_long(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,9 +863,9 @@ Source: [cmp.c:3066](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62eb
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_map ( const cmp_object_t * obj )
@@ -871,10 +873,10 @@ bool cmp_object_is_map ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_map`](../document.lm2#L663):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_map(obj := input_obj)
+document\binary\cmp\cmp_object_is_map(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -889,9 +891,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_nil ( const cmp_object_t * obj )
@@ -899,10 +901,10 @@ bool cmp_object_is_nil ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_nil`](../document.lm2#L668):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_nil(obj := input_obj)
+document\binary\cmp\cmp_object_is_nil(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -917,9 +919,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_short ( const cmp_object_t * obj )
@@ -927,10 +929,10 @@ bool cmp_object_is_short ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_short`](../document.lm2#L673):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_short(obj := input_obj)
+document\binary\cmp\cmp_object_is_short(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -945,9 +947,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_sinteger ( const cmp_object_t * obj )
@@ -955,10 +957,10 @@ bool cmp_object_is_sinteger ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_sinteger`](../document.lm2#L678):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_sinteger(obj := input_obj)
+document\binary\cmp\cmp_object_is_sinteger(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -973,9 +975,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_str ( const cmp_object_t * obj )
@@ -983,10 +985,10 @@ bool cmp_object_is_str ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_str`](../document.lm2#L683):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_str(obj := input_obj)
+document\binary\cmp\cmp_object_is_str(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1001,9 +1003,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_uchar ( const cmp_object_t * obj )
@@ -1011,10 +1013,10 @@ bool cmp_object_is_uchar ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_uchar`](../document.lm2#L688):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_uchar(obj := input_obj)
+document\binary\cmp\cmp_object_is_uchar(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1029,9 +1031,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_uint ( const cmp_object_t * obj )
@@ -1039,10 +1041,10 @@ bool cmp_object_is_uint ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_uint`](../document.lm2#L693):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_uint(obj := input_obj)
+document\binary\cmp\cmp_object_is_uint(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1057,9 +1059,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_uinteger ( const cmp_object_t * obj )
@@ -1067,10 +1069,10 @@ bool cmp_object_is_uinteger ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_uinteger`](../document.lm2#L698):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_uinteger(obj := input_obj)
+document\binary\cmp\cmp_object_is_uinteger(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1085,9 +1087,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_ulong ( const cmp_object_t * obj )
@@ -1095,10 +1097,10 @@ bool cmp_object_is_ulong ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_ulong`](../document.lm2#L703):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_ulong(obj := input_obj)
+document\binary\cmp\cmp_object_is_ulong(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1113,9 +1115,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_object_is_ushort ( const cmp_object_t * obj )
@@ -1123,10 +1125,10 @@ bool cmp_object_is_ushort ( const cmp_object_t * obj )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_is_ushort`](../document.lm2#L708):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_ushort(obj := input_obj)
+document\binary\cmp\cmp_object_is_ushort(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1141,12 +1143,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
-| `buf_size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `data` | `@` | — |
+| `buf_size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_object_to_bin ( cmp_ctx_t * ctx , const cmp_object_t * obj , void * data , uint32_t buf_size )
@@ -1154,10 +1156,10 @@ bool cmp_object_to_bin ( cmp_ctx_t * ctx , const cmp_object_t * obj , void * dat
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_to_bin`](../document.lm2#L1270):**
 
 ```lm2
-document\binary\cmp\cmp_object_to_bin(ctx := input_ctx; obj := input_obj; data := input_data; buf_size := input_buf_size)
+document\binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1172,12 +1174,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
-| `data` | `char *` | Parameter of the source C declaration. |
-| `buf_size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
+| `data` | `@char` | — |
+| `buf_size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_object_to_str ( cmp_ctx_t * ctx , const cmp_object_t * obj , char * data , uint32_t buf_size )
@@ -1185,10 +1187,10 @@ bool cmp_object_to_str ( cmp_ctx_t * ctx , const cmp_object_t * obj , char * dat
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_object_to_str`](../document.lm2#L1286):**
 
 ```lm2
-document\binary\cmp\cmp_object_to_str(ctx := input_ctx; obj := input_obj; data := input_data; buf_size := input_buf_size)
+document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1203,10 +1205,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_read_array ( cmp_ctx_t * ctx , uint32_t * size )
@@ -1216,10 +1218,10 @@ Reads an array from the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_array`](../document.lm2#L2011):**
 
 ```lm2
-document\binary\cmp\cmp_read_array(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_read_array(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1232,11 +1234,11 @@ Source: [cmp.h:311](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `data` | `@` | — |
+| `size` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_read_bin ( cmp_ctx_t * ctx , void * data , uint32_t * size )
@@ -1246,10 +1248,10 @@ Reads packed binary data from the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_bin`](../document.lm2#L1617):**
 
 ```lm2
-document\binary\cmp\cmp_read_bin(ctx := input_ctx; data := input_data; size := input_size)
+document\binary\cmp\cmp_read_bin(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1262,10 +1264,10 @@ Source: [cmp.h:308](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_read_bin_size ( cmp_ctx_t * ctx , uint32_t * size )
@@ -1275,10 +1277,10 @@ Reads the size of packed binary data from the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_bin_size`](../document.lm2#L2018):**
 
 ```lm2
-document\binary\cmp\cmp_read_bin_size(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_read_bin_size(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1291,10 +1293,10 @@ Source: [cmp.h:305](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `b` | `bool *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `b` | `@c.bool` | — |
 
 ```c
 bool cmp_read_bool ( cmp_ctx_t * ctx , bool * b )
@@ -1304,10 +1306,10 @@ Reads a boolean from the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_bool`](../document.lm2#L1630):**
 
 ```lm2
-document\binary\cmp\cmp_read_bool(ctx := input_ctx; b := input_b)
+document\binary\cmp\cmp_read_bool(input_ctx input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,10 +1322,10 @@ Source: [cmp.h:287](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `b` | `uint8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `b` | `@c.uint8_t` | — |
 
 ```c
 bool cmp_read_bool_as_u8 ( cmp_ctx_t * ctx , uint8_t * b )
@@ -1333,10 +1335,10 @@ Reads a boolean as an unsigned char from the backend; this is useful if your app
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_bool_as_u8`](../document.lm2#L2077):**
 
 ```lm2
-document\binary\cmp\cmp_read_bool_as_u8(ctx := input_ctx; b := input_b)
+document\binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1349,10 +1351,10 @@ Source: [cmp.h:290](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `int8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `@c.int8_t` | — |
 
 ```c
 bool cmp_read_char ( cmp_ctx_t * ctx , int8_t * c )
@@ -1362,10 +1364,10 @@ Reads a signed integer that fits inside a signed char
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_char`](../document.lm2#L1759):**
 
 ```lm2
-document\binary\cmp\cmp_read_char(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_read_char(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1378,10 +1380,10 @@ Source: [cmp.h:246](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `d` | `double *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `d` | `@double` | — |
 
 ```c
 bool cmp_read_decimal ( cmp_ctx_t * ctx , double * d )
@@ -1391,10 +1393,10 @@ Reads a floating point value (either single or double-precision) from the backen
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_decimal`](../document.lm2#L2135):**
 
 ```lm2
-document\binary\cmp\cmp_read_decimal(ctx := input_ctx; d := input_d)
+document\binary\cmp\cmp_read_decimal(input_ctx input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1407,10 +1409,10 @@ Source: [cmp.h:276](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `d` | `double *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `d` | `@double` | — |
 
 ```c
 bool cmp_read_double ( cmp_ctx_t * ctx , double * d )
@@ -1418,10 +1420,10 @@ bool cmp_read_double ( cmp_ctx_t * ctx , double * d )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_double`](../document.lm2#L2141):**
 
 ```lm2
-document\binary\cmp\cmp_read_double(ctx := input_ctx; d := input_d)
+document\binary\cmp\cmp_read_double(input_ctx input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1436,12 +1438,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
+| `size` | `@c.uint32_t` | — |
+| `data` | `@` | — |
 
 ```c
 bool cmp_read_ext ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * data )
@@ -1451,10 +1453,10 @@ Reads an extended type from the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_ext`](../document.lm2#L1923):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+document\binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1467,12 +1469,12 @@ Source: [cmp.h:320](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `size` | `uint16_t *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
+| `size` | `@c.uint16_t` | — |
+| `data` | `@` | — |
 
 ```c
 bool cmp_read_ext16 ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size , void * data )
@@ -1480,10 +1482,10 @@ bool cmp_read_ext16 ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size , void *
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_ext16`](../document.lm2#L1884):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext16(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+document\binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1498,11 +1500,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `size` | `uint16_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
+| `size` | `@c.uint16_t` | — |
 
 ```c
 bool cmp_read_ext16_marker ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size )
@@ -1510,10 +1512,10 @@ bool cmp_read_ext16_marker ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_ext16_marker`](../document.lm2#L1868):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext16_marker(ctx := input_ctx; type := input_type; size := input_size)
+document\binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1528,12 +1530,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
+| `size` | `@c.uint32_t` | — |
+| `data` | `@` | — |
 
 ```c
 bool cmp_read_ext32 ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * data )
@@ -1541,10 +1543,10 @@ bool cmp_read_ext32 ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void *
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_ext32`](../document.lm2#L1931):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext32(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+document\binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1559,11 +1561,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
+| `size` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_read_ext32_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
@@ -1571,10 +1573,10 @@ bool cmp_read_ext32_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_ext32_marker`](../document.lm2#L1898):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext32_marker(ctx := input_ctx; type := input_type; size := input_size)
+document\binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1589,12 +1591,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `size` | `uint8_t *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
+| `size` | `@c.uint8_t` | — |
+| `data` | `@` | — |
 
 ```c
 bool cmp_read_ext8 ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size , void * data )
@@ -1602,10 +1604,10 @@ bool cmp_read_ext8 ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size , void * d
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_ext8`](../document.lm2#L1961):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext8(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+document\binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1620,11 +1622,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `size` | `uint8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
+| `size` | `@c.uint8_t` | — |
 
 ```c
 bool cmp_read_ext8_marker ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size )
@@ -1632,10 +1634,10 @@ bool cmp_read_ext8_marker ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_ext8_marker`](../document.lm2#L1945):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext8_marker(ctx := input_ctx; type := input_type; size := input_size)
+document\binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1650,11 +1652,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
+| `size` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_read_ext_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
@@ -1664,10 +1666,10 @@ Reads the extended type's marker from the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_ext_marker`](../document.lm2#L1906):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext_marker(ctx := input_ctx; type := input_type; size := input_size)
+document\binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1680,11 +1682,11 @@ Source: [cmp.h:317](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
+| `data` | `@` | — |
 
 ```c
 bool cmp_read_fixext1 ( cmp_ctx_t * ctx , int8_t * type , void * data )
@@ -1692,10 +1694,10 @@ bool cmp_read_fixext1 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_fixext1`](../document.lm2#L1826):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext1(ctx := input_ctx; type := input_type; data := input_data)
+document\binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1710,11 +1712,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
+| `data` | `@` | — |
 
 ```c
 bool cmp_read_fixext16 ( cmp_ctx_t * ctx , int8_t * type , void * data )
@@ -1722,10 +1724,10 @@ bool cmp_read_fixext16 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_fixext16`](../document.lm2#L1833):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext16(ctx := input_ctx; type := input_type; data := input_data)
+document\binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1740,10 +1742,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
 
 ```c
 bool cmp_read_fixext16_marker ( cmp_ctx_t * ctx , int8_t * type )
@@ -1751,10 +1753,10 @@ bool cmp_read_fixext16_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_fixext16_marker`](../document.lm2#L1788):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext16_marker(ctx := input_ctx; type := input_type)
+document\binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1769,10 +1771,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
 
 ```c
 bool cmp_read_fixext1_marker ( cmp_ctx_t * ctx , int8_t * type )
@@ -1780,10 +1782,10 @@ bool cmp_read_fixext1_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_fixext1_marker`](../document.lm2#L1794):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext1_marker(ctx := input_ctx; type := input_type)
+document\binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1798,11 +1800,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
+| `data` | `@` | — |
 
 ```c
 bool cmp_read_fixext2 ( cmp_ctx_t * ctx , int8_t * type , void * data )
@@ -1810,10 +1812,10 @@ bool cmp_read_fixext2 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_fixext2`](../document.lm2#L1840):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext2(ctx := input_ctx; type := input_type; data := input_data)
+document\binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1828,10 +1830,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
 
 ```c
 bool cmp_read_fixext2_marker ( cmp_ctx_t * ctx , int8_t * type )
@@ -1839,10 +1841,10 @@ bool cmp_read_fixext2_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_fixext2_marker`](../document.lm2#L1800):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext2_marker(ctx := input_ctx; type := input_type)
+document\binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1857,11 +1859,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
+| `data` | `@` | — |
 
 ```c
 bool cmp_read_fixext4 ( cmp_ctx_t * ctx , int8_t * type , void * data )
@@ -1869,10 +1871,10 @@ bool cmp_read_fixext4 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_fixext4`](../document.lm2#L1847):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext4(ctx := input_ctx; type := input_type; data := input_data)
+document\binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1887,10 +1889,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
 
 ```c
 bool cmp_read_fixext4_marker ( cmp_ctx_t * ctx , int8_t * type )
@@ -1898,10 +1900,10 @@ bool cmp_read_fixext4_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_fixext4_marker`](../document.lm2#L1806):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext4_marker(ctx := input_ctx; type := input_type)
+document\binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1916,11 +1918,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
+| `data` | `@` | — |
 
 ```c
 bool cmp_read_fixext8 ( cmp_ctx_t * ctx , int8_t * type , void * data )
@@ -1928,10 +1930,10 @@ bool cmp_read_fixext8 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_fixext8`](../document.lm2#L1854):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext8(ctx := input_ctx; type := input_type; data := input_data)
+document\binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1946,10 +1948,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `@c.int8_t` | — |
 
 ```c
 bool cmp_read_fixext8_marker ( cmp_ctx_t * ctx , int8_t * type )
@@ -1957,10 +1959,10 @@ bool cmp_read_fixext8_marker ( cmp_ctx_t * ctx , int8_t * type )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_fixext8_marker`](../document.lm2#L1812):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext8_marker(ctx := input_ctx; type := input_type)
+document\binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1975,10 +1977,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `f` | `float *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `f` | `@float` | — |
 
 ```c
 bool cmp_read_float ( cmp_ctx_t * ctx , float * f )
@@ -1986,10 +1988,10 @@ bool cmp_read_float ( cmp_ctx_t * ctx , float * f )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_float`](../document.lm2#L2153):**
 
 ```lm2
-document\binary\cmp\cmp_read_float(ctx := input_ctx; f := input_f)
+document\binary\cmp\cmp_read_float(input_ctx input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2004,10 +2006,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `i` | `int32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `i` | `@c.int32_t` | — |
 
 ```c
 bool cmp_read_int ( cmp_ctx_t * ctx , int32_t * i )
@@ -2017,10 +2019,10 @@ Reads a signed integer that fits inside a signed int
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_int`](../document.lm2#L1709):**
 
 ```lm2
-document\binary\cmp\cmp_read_int(ctx := input_ctx; i := input_i)
+document\binary\cmp\cmp_read_int(input_ctx input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2033,10 +2035,10 @@ Source: [cmp.h:252](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `d` | `int64_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `d` | `@c.int64_t` | — |
 
 ```c
 bool cmp_read_integer ( cmp_ctx_t * ctx , int64_t * d )
@@ -2046,10 +2048,10 @@ Reads a signed integer
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_integer`](../document.lm2#L1728):**
 
 ```lm2
-document\binary\cmp\cmp_read_integer(ctx := input_ctx; d := input_d)
+document\binary\cmp\cmp_read_integer(input_ctx input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2062,10 +2064,10 @@ Source: [cmp.h:258](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `d` | `int64_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `d` | `@c.int64_t` | — |
 
 ```c
 bool cmp_read_long ( cmp_ctx_t * ctx , int64_t * d )
@@ -2075,10 +2077,10 @@ Reads a signed integer that fits inside a signed long
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_long`](../document.lm2#L1735):**
 
 ```lm2
-document\binary\cmp\cmp_read_long(ctx := input_ctx; d := input_d)
+document\binary\cmp\cmp_read_long(input_ctx input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2091,10 +2093,10 @@ Source: [cmp.h:255](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_read_map ( cmp_ctx_t * ctx , uint32_t * size )
@@ -2104,10 +2106,10 @@ Reads a map from the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_map`](../document.lm2#L2025):**
 
 ```lm2
-document\binary\cmp\cmp_read_map(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_read_map(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2120,10 +2122,10 @@ Source: [cmp.h:314](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `int8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `@c.int8_t` | — |
 
 ```c
 bool cmp_read_nfix ( cmp_ctx_t * ctx , int8_t * c )
@@ -2131,10 +2133,10 @@ bool cmp_read_nfix ( cmp_ctx_t * ctx , int8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_nfix`](../document.lm2#L1765):**
 
 ```lm2
-document\binary\cmp\cmp_read_nfix(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_read_nfix(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2149,9 +2151,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
 
 ```c
 bool cmp_read_nil ( cmp_ctx_t * ctx )
@@ -2161,10 +2163,10 @@ bool cmp_read_nil ( cmp_ctx_t * ctx )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_nil`](../document.lm2#L2180):**
 
 ```lm2
-document\binary\cmp\cmp_read_nil(ctx := input_ctx)
+document\binary\cmp\cmp_read_nil(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2177,10 +2179,10 @@ Source: [cmp.h:284](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `obj` | `cmp_object_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `obj` | `@c.cmp_object_t` | — |
 
 ```c
 bool cmp_read_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
@@ -2190,10 +2192,10 @@ Reads an object from the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_object`](../document.lm2#L1643):**
 
 ```lm2
-document\binary\cmp\cmp_read_object(ctx := input_ctx; obj := input_obj)
+document\binary\cmp\cmp_read_object(input_ctx input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2206,10 +2208,10 @@ Source: [cmp.h:323](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `uint8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `@c.uint8_t` | — |
 
 ```c
 bool cmp_read_pfix ( cmp_ctx_t * ctx , uint8_t * c )
@@ -2217,10 +2219,10 @@ bool cmp_read_pfix ( cmp_ctx_t * ctx , uint8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_pfix`](../document.lm2#L2088):**
 
 ```lm2
-document\binary\cmp\cmp_read_pfix(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_read_pfix(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2235,10 +2237,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `s` | `int16_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `s` | `@c.int16_t` | — |
 
 ```c
 bool cmp_read_s16 ( cmp_ctx_t * ctx , int16_t * s )
@@ -2246,10 +2248,10 @@ bool cmp_read_s16 ( cmp_ctx_t * ctx , int16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_s16`](../document.lm2#L1689):**
 
 ```lm2
-document\binary\cmp\cmp_read_s16(ctx := input_ctx; s := input_s)
+document\binary\cmp\cmp_read_s16(input_ctx input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2264,10 +2266,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `i` | `int32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `i` | `@c.int32_t` | — |
 
 ```c
 bool cmp_read_s32 ( cmp_ctx_t * ctx , int32_t * i )
@@ -2275,10 +2277,10 @@ bool cmp_read_s32 ( cmp_ctx_t * ctx , int32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_s32`](../document.lm2#L1715):**
 
 ```lm2
-document\binary\cmp\cmp_read_s32(ctx := input_ctx; i := input_i)
+document\binary\cmp\cmp_read_s32(input_ctx input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2293,10 +2295,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `l` | `int64_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `l` | `@c.int64_t` | — |
 
 ```c
 bool cmp_read_s64 ( cmp_ctx_t * ctx , int64_t * l )
@@ -2304,10 +2306,10 @@ bool cmp_read_s64 ( cmp_ctx_t * ctx , int64_t * l )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_s64`](../document.lm2#L1746):**
 
 ```lm2
-document\binary\cmp\cmp_read_s64(ctx := input_ctx; l := input_l)
+document\binary\cmp\cmp_read_s64(input_ctx input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2322,10 +2324,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `int8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `@c.int8_t` | — |
 
 ```c
 bool cmp_read_s8 ( cmp_ctx_t * ctx , int8_t * c )
@@ -2333,10 +2335,10 @@ bool cmp_read_s8 ( cmp_ctx_t * ctx , int8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_s8`](../document.lm2#L1771):**
 
 ```lm2
-document\binary\cmp\cmp_read_s8(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_read_s8(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2351,10 +2353,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `int8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `@c.int8_t` | — |
 
 ```c
 bool cmp_read_sfix ( cmp_ctx_t * ctx , int8_t * c )
@@ -2362,10 +2364,10 @@ bool cmp_read_sfix ( cmp_ctx_t * ctx , int8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_sfix`](../document.lm2#L1777):**
 
 ```lm2
-document\binary\cmp\cmp_read_sfix(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_read_sfix(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2380,10 +2382,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `s` | `int16_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `s` | `@c.int16_t` | — |
 
 ```c
 bool cmp_read_short ( cmp_ctx_t * ctx , int16_t * s )
@@ -2393,10 +2395,10 @@ Reads a signed integer that fits inside a signed short
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_short`](../document.lm2#L1696):**
 
 ```lm2
-document\binary\cmp\cmp_read_short(ctx := input_ctx; s := input_s)
+document\binary\cmp\cmp_read_short(input_ctx input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2409,11 +2411,11 @@ Source: [cmp.h:249](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `data` | `char *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `data` | `@char` | — |
+| `size` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_read_str ( cmp_ctx_t * ctx , char * data , uint32_t * size )
@@ -2423,10 +2425,10 @@ Reads a string from the backend; according to the spec, the string's data ought 
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_str`](../document.lm2#L2122):**
 
 ```lm2
-document\binary\cmp\cmp_read_str(ctx := input_ctx; data := input_data; size := input_size)
+document\binary\cmp\cmp_read_str(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2439,10 +2441,10 @@ Source: [cmp.h:299](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_read_str_size ( cmp_ctx_t * ctx , uint32_t * size )
@@ -2452,10 +2454,10 @@ Reads a string's size from the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_str_size`](../document.lm2#L2032):**
 
 ```lm2
-document\binary\cmp\cmp_read_str_size(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_read_str_size(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2468,10 +2470,10 @@ Source: [cmp.h:296](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `s` | `uint16_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `s` | `@c.uint16_t` | — |
 
 ```c
 bool cmp_read_u16 ( cmp_ctx_t * ctx , uint16_t * s )
@@ -2479,10 +2481,10 @@ bool cmp_read_u16 ( cmp_ctx_t * ctx , uint16_t * s )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_u16`](../document.lm2#L1973):**
 
 ```lm2
-document\binary\cmp\cmp_read_u16(ctx := input_ctx; s := input_s)
+document\binary\cmp\cmp_read_u16(input_ctx input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2497,10 +2499,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `i` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `i` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_read_u32 ( cmp_ctx_t * ctx , uint32_t * i )
@@ -2508,10 +2510,10 @@ bool cmp_read_u32 ( cmp_ctx_t * ctx , uint32_t * i )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_u32`](../document.lm2#L1992):**
 
 ```lm2
-document\binary\cmp\cmp_read_u32(ctx := input_ctx; i := input_i)
+document\binary\cmp\cmp_read_u32(input_ctx input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2526,10 +2528,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `l` | `uint64_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `l` | `@c.uint64_t` | — |
 
 ```c
 bool cmp_read_u64 ( cmp_ctx_t * ctx , uint64_t * l )
@@ -2537,10 +2539,10 @@ bool cmp_read_u64 ( cmp_ctx_t * ctx , uint64_t * l )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_u64`](../document.lm2#L2044):**
 
 ```lm2
-document\binary\cmp\cmp_read_u64(ctx := input_ctx; l := input_l)
+document\binary\cmp\cmp_read_u64(input_ctx input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2555,10 +2557,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `uint8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `@c.uint8_t` | — |
 
 ```c
 bool cmp_read_u8 ( cmp_ctx_t * ctx , uint8_t * c )
@@ -2566,10 +2568,10 @@ bool cmp_read_u8 ( cmp_ctx_t * ctx , uint8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_u8`](../document.lm2#L2094):**
 
 ```lm2
-document\binary\cmp\cmp_read_u8(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_read_u8(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2584,10 +2586,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `uint8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `@c.uint8_t` | — |
 
 ```c
 bool cmp_read_uchar ( cmp_ctx_t * ctx , uint8_t * c )
@@ -2597,10 +2599,10 @@ Reads an unsigned integer that fits inside an unsigned char
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_uchar`](../document.lm2#L2101):**
 
 ```lm2
-document\binary\cmp\cmp_read_uchar(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_read_uchar(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2613,10 +2615,10 @@ Source: [cmp.h:261](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `uint8_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `@c.uint8_t` | — |
 
 ```c
 bool cmp_read_ufix ( cmp_ctx_t * ctx , uint8_t * c )
@@ -2624,10 +2626,10 @@ bool cmp_read_ufix ( cmp_ctx_t * ctx , uint8_t * c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_ufix`](../document.lm2#L2107):**
 
 ```lm2
-document\binary\cmp\cmp_read_ufix(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_read_ufix(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2642,10 +2644,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `i` | `uint32_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `i` | `@c.uint32_t` | — |
 
 ```c
 bool cmp_read_uint ( cmp_ctx_t * ctx , uint32_t * i )
@@ -2655,10 +2657,10 @@ Reads an unsigned integer that fits inside an unsigned int
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_uint`](../document.lm2#L1999):**
 
 ```lm2
-document\binary\cmp\cmp_read_uint(ctx := input_ctx; i := input_i)
+document\binary\cmp\cmp_read_uint(input_ctx input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2671,10 +2673,10 @@ Source: [cmp.h:267](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `u` | `uint64_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `u` | `@c.uint64_t` | — |
 
 ```c
 bool cmp_read_uinteger ( cmp_ctx_t * ctx , uint64_t * u )
@@ -2684,10 +2686,10 @@ Reads an unsigned integer
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_uinteger`](../document.lm2#L2056):**
 
 ```lm2
-document\binary\cmp\cmp_read_uinteger(ctx := input_ctx; u := input_u)
+document\binary\cmp\cmp_read_uinteger(input_ctx input_u)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2700,10 +2702,10 @@ Source: [cmp.h:273](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `u` | `uint64_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `u` | `@c.uint64_t` | — |
 
 ```c
 bool cmp_read_ulong ( cmp_ctx_t * ctx , uint64_t * u )
@@ -2713,10 +2715,10 @@ Reads an unsigned integer that fits inside an unsigned long
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_ulong`](../document.lm2#L2063):**
 
 ```lm2
-document\binary\cmp\cmp_read_ulong(ctx := input_ctx; u := input_u)
+document\binary\cmp\cmp_read_ulong(input_ctx input_u)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2729,10 +2731,10 @@ Source: [cmp.h:270](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `s` | `uint16_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `s` | `@c.uint16_t` | — |
 
 ```c
 bool cmp_read_ushort ( cmp_ctx_t * ctx , uint16_t * s )
@@ -2742,10 +2744,10 @@ Reads an unsigned integer that fits inside an unsigned short
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_read_ushort`](../document.lm2#L1980):**
 
 ```lm2
-document\binary\cmp\cmp_read_ushort(ctx := input_ctx; s := input_s)
+document\binary\cmp\cmp_read_ushort(input_ctx input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2758,10 +2760,10 @@ Source: [cmp.h:264](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `obj` | `cmp_object_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `obj` | `@c.cmp_object_t` | — |
 
 ```c
 bool cmp_skip_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
@@ -2771,10 +2773,10 @@ Skips the next object from the backend. If that object is an array or map, this 
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_skip_object`](../document.lm2#L1652):**
 
 ```lm2
-document\binary\cmp\cmp_skip_object(ctx := input_ctx; obj := input_obj)
+document\binary\cmp\cmp_skip_object(input_ctx input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2787,10 +2789,10 @@ Source: [cmp.h:326](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `obj` | `cmp_object_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `obj` | `@c.cmp_object_t` | — |
 
 ```c
 bool cmp_skip_object_flat ( cmp_ctx_t * ctx , cmp_object_t * obj )
@@ -2804,10 +2806,10 @@ the data source, you should use `cmp_skip_object`.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_skip_object_flat`](../document.lm2#L1662):**
 
 ```lm2
-document\binary\cmp\cmp_skip_object_flat(ctx := input_ctx; obj := input_obj)
+document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2820,11 +2822,11 @@ Source: [cmp.h:338](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `obj` | `cmp_object_t *` | Parameter of the source C declaration. |
-| `limit` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `obj` | `@c.cmp_object_t` | — |
+| `limit` | `c.uint32_t` | — |
 
 ```c
 bool cmp_skip_object_limit ( cmp_ctx_t * ctx , cmp_object_t * obj , uint32_t limit ) __attribute__ ( ( deprecated ) )
@@ -2852,10 +2854,10 @@ contains 4 arrays that each contain 1 string, you would still call
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_skip_object_limit`](../document.lm2#L1677):**
 
 ```lm2
-document\binary\cmp\cmp_skip_object_limit(ctx := input_ctx; obj := input_obj; limit := input_limit)
+document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2868,9 +2870,9 @@ Source: [cmp.h:365](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
 
 ```c
 bool cmp_skip_object_no_limit ( cmp_ctx_t * ctx )
@@ -2884,10 +2886,10 @@ the data source, you should use `cmp_skip_object`.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_skip_object_no_limit`](../document.lm2#L2186):**
 
 ```lm2
-document\binary\cmp\cmp_skip_object_no_limit(ctx := input_ctx)
+document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2900,9 +2902,9 @@ Source: [cmp.h:355](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
 
 ```c
 const char * cmp_strerror ( cmp_ctx_t * ctx )
@@ -2912,10 +2914,10 @@ Returns a string description of a CMP context's error
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`cmp_strerror`](../document.lm2#L2214):**
 
 ```lm2
-document\binary\cmp\cmp_strerror(ctx := input_ctx)
+document\binary\cmp\cmp_strerror(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2938,7 +2940,7 @@ Returns CMP's version
 
 **Native result:** `uint32_t`.
 
-**Call shape:**
+**Call shape [`cmp_version`](../document.lm2#L2169):**
 
 ```lm2
 document\binary\cmp\cmp_version()
@@ -2954,10 +2956,10 @@ Source: [cmp.h:141](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_array ( cmp_ctx_t * ctx , uint32_t size )
@@ -2967,10 +2969,10 @@ Writes an array to the backend.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_array`](../document.lm2#L1401):**
 
 ```lm2
-document\binary\cmp\cmp_write_array(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_array(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2983,10 +2985,10 @@ Source: [cmp.h:220](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint16_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint16_t` | — |
 
 ```c
 bool cmp_write_array16 ( cmp_ctx_t * ctx , uint16_t size )
@@ -2994,10 +2996,10 @@ bool cmp_write_array16 ( cmp_ctx_t * ctx , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_array16`](../document.lm2#L1359):**
 
 ```lm2
-document\binary\cmp\cmp_write_array16(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_array16(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3012,10 +3014,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_array32 ( cmp_ctx_t * ctx , uint32_t size )
@@ -3023,10 +3025,10 @@ bool cmp_write_array32 ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_array32`](../document.lm2#L1407):**
 
 ```lm2
-document\binary\cmp\cmp_write_array32(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_array32(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3041,11 +3043,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_bin ( cmp_ctx_t * ctx , const void * data , uint32_t size )
@@ -3055,10 +3057,10 @@ Writes binary data to the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_bin`](../document.lm2#L1315):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin(ctx := input_ctx; data := input_data; size := input_size)
+document\binary\cmp\cmp_write_bin(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3071,11 +3073,11 @@ Source: [cmp.h:211](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `size` | `uint16_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `size` | `c.uint16_t` | — |
 
 ```c
 bool cmp_write_bin16 ( cmp_ctx_t * ctx , const void * data , uint16_t size )
@@ -3083,10 +3085,10 @@ bool cmp_write_bin16 ( cmp_ctx_t * ctx , const void * data , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_bin16`](../document.lm2#L1300):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin16(ctx := input_ctx; data := input_data; size := input_size)
+document\binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3101,10 +3103,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint16_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint16_t` | — |
 
 ```c
 bool cmp_write_bin16_marker ( cmp_ctx_t * ctx , uint16_t size )
@@ -3112,10 +3114,10 @@ bool cmp_write_bin16_marker ( cmp_ctx_t * ctx , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_bin16_marker`](../document.lm2#L1365):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin16_marker(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3130,11 +3132,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_bin32 ( cmp_ctx_t * ctx , const void * data , uint32_t size )
@@ -3142,10 +3144,10 @@ bool cmp_write_bin32 ( cmp_ctx_t * ctx , const void * data , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_bin32`](../document.lm2#L1322):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin32(ctx := input_ctx; data := input_data; size := input_size)
+document\binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3160,10 +3162,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_bin32_marker ( cmp_ctx_t * ctx , uint32_t size )
@@ -3171,10 +3173,10 @@ bool cmp_write_bin32_marker ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_bin32_marker`](../document.lm2#L1413):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin32_marker(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3189,11 +3191,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
-| `size` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
+| `size` | `c.uint8_t` | — |
 
 ```c
 bool cmp_write_bin8 ( cmp_ctx_t * ctx , const void * data , uint8_t size )
@@ -3201,10 +3203,10 @@ bool cmp_write_bin8 ( cmp_ctx_t * ctx , const void * data , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_bin8`](../document.lm2#L1336):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin8(ctx := input_ctx; data := input_data; size := input_size)
+document\binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3219,10 +3221,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint8_t` | — |
 
 ```c
 bool cmp_write_bin8_marker ( cmp_ctx_t * ctx , uint8_t size )
@@ -3230,10 +3232,10 @@ bool cmp_write_bin8_marker ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_bin8_marker`](../document.lm2#L1529):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin8_marker(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3248,10 +3250,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_bin_marker ( cmp_ctx_t * ctx , uint32_t size )
@@ -3261,10 +3263,10 @@ Writes the binary data marker to the backend. This is useful if you are writing 
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_bin_marker`](../document.lm2#L1421):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin_marker(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_bin_marker(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3277,10 +3279,10 @@ Source: [cmp.h:214](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `b` | `bool` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `b` | `c.bool` | — |
 
 ```c
 bool cmp_write_bool ( cmp_ctx_t * ctx , bool b )
@@ -3290,10 +3292,10 @@ Writes a boolean value to the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_bool`](../document.lm2#L908):**
 
 ```lm2
-document\binary\cmp\cmp_write_bool(ctx := input_ctx; b := input_b)
+document\binary\cmp\cmp_write_bool(input_ctx input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3306,10 +3308,10 @@ Source: [cmp.h:173](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `d` | `double` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `d` | `double` | — |
 
 ```c
 bool cmp_write_decimal ( cmp_ctx_t * ctx , double d )
@@ -3319,10 +3321,10 @@ Writes a floating-point value (either single or double-precision) to the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_decimal`](../document.lm2#L1566):**
 
 ```lm2
-document\binary\cmp\cmp_write_decimal(ctx := input_ctx; d := input_d)
+document\binary\cmp\cmp_write_decimal(input_ctx input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3335,10 +3337,10 @@ Source: [cmp.h:156](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `d` | `double` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `d` | `double` | — |
 
 ```c
 bool cmp_write_double ( cmp_ctx_t * ctx , double d )
@@ -3346,10 +3348,10 @@ bool cmp_write_double ( cmp_ctx_t * ctx , double d )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_double`](../document.lm2#L1572):**
 
 ```lm2
-document\binary\cmp\cmp_write_double(ctx := input_ctx; d := input_d)
+document\binary\cmp\cmp_write_double(input_ctx input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3364,12 +3366,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
+| `size` | `c.uint32_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
 
 ```c
 bool cmp_write_ext ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void * data )
@@ -3379,10 +3381,10 @@ Writes an extended type to the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_ext`](../document.lm2#L1127):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+document\binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3395,12 +3397,12 @@ Source: [cmp.h:226](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
-| `size` | `uint16_t` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
+| `size` | `c.uint16_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
 
 ```c
 bool cmp_write_ext16 ( cmp_ctx_t * ctx , int8_t type , uint16_t size , const void * data )
@@ -3408,10 +3410,10 @@ bool cmp_write_ext16 ( cmp_ctx_t * ctx , int8_t type , uint16_t size , const voi
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_ext16`](../document.lm2#L1087):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext16(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+document\binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3426,11 +3428,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
-| `size` | `uint16_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
+| `size` | `c.uint16_t` | — |
 
 ```c
 bool cmp_write_ext16_marker ( cmp_ctx_t * ctx , int8_t type , uint16_t size )
@@ -3438,10 +3440,10 @@ bool cmp_write_ext16_marker ( cmp_ctx_t * ctx , int8_t type , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_ext16_marker`](../document.lm2#L1071):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext16_marker(ctx := input_ctx; type := input_type; size := input_size)
+document\binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3456,12 +3458,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
+| `size` | `c.uint32_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
 
 ```c
 bool cmp_write_ext32 ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void * data )
@@ -3469,10 +3471,10 @@ bool cmp_write_ext32 ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const voi
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_ext32`](../document.lm2#L1135):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext32(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+document\binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3487,11 +3489,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_ext32_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
@@ -3499,10 +3501,10 @@ bool cmp_write_ext32_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_ext32_marker`](../document.lm2#L1101):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext32_marker(ctx := input_ctx; type := input_type; size := input_size)
+document\binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3517,12 +3519,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
-| `size` | `uint8_t` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
+| `size` | `c.uint8_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
 
 ```c
 bool cmp_write_ext8 ( cmp_ctx_t * ctx , int8_t type , uint8_t size , const void * data )
@@ -3530,10 +3532,10 @@ bool cmp_write_ext8 ( cmp_ctx_t * ctx , int8_t type , uint8_t size , const void 
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_ext8`](../document.lm2#L1165):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext8(ctx := input_ctx; type := input_type; size := input_size; data := input_data)
+document\binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3548,11 +3550,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
-| `size` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
+| `size` | `c.uint8_t` | — |
 
 ```c
 bool cmp_write_ext8_marker ( cmp_ctx_t * ctx , int8_t type , uint8_t size )
@@ -3560,10 +3562,10 @@ bool cmp_write_ext8_marker ( cmp_ctx_t * ctx , int8_t type , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_ext8_marker`](../document.lm2#L1149):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext8_marker(ctx := input_ctx; type := input_type; size := input_size)
+document\binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3578,11 +3580,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_ext_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
@@ -3592,10 +3594,10 @@ Writes the extended type marker to the backend. This is useful if you want to wr
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_ext_marker`](../document.lm2#L1110):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext_marker(ctx := input_ctx; type := input_type; size := input_size)
+document\binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3608,9 +3610,9 @@ Source: [cmp.h:230](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
 
 ```c
 bool cmp_write_false ( cmp_ctx_t * ctx )
@@ -3620,10 +3622,10 @@ Writes false to the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_false`](../document.lm2#L2192):**
 
 ```lm2
-document\binary\cmp\cmp_write_false(ctx := input_ctx)
+document\binary\cmp\cmp_write_false(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3636,10 +3638,10 @@ Source: [cmp.h:170](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint8_t` | — |
 
 ```c
 bool cmp_write_fixarray ( cmp_ctx_t * ctx , uint8_t size )
@@ -3647,10 +3649,10 @@ bool cmp_write_fixarray ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixarray`](../document.lm2#L1535):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixarray(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_fixarray(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3665,11 +3667,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
 
 ```c
 bool cmp_write_fixext1 ( cmp_ctx_t * ctx , int8_t type , const void * data )
@@ -3677,10 +3679,10 @@ bool cmp_write_fixext1 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixext1`](../document.lm2#L1029):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext1(ctx := input_ctx; type := input_type; data := input_data)
+document\binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3695,11 +3697,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
 
 ```c
 bool cmp_write_fixext16 ( cmp_ctx_t * ctx , int8_t type , const void * data )
@@ -3707,10 +3709,10 @@ bool cmp_write_fixext16 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixext16`](../document.lm2#L1036):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext16(ctx := input_ctx; type := input_type; data := input_data)
+document\binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3725,10 +3727,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
 
 ```c
 bool cmp_write_fixext16_marker ( cmp_ctx_t * ctx , int8_t type )
@@ -3736,10 +3738,10 @@ bool cmp_write_fixext16_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixext16_marker`](../document.lm2#L991):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext16_marker(ctx := input_ctx; type := input_type)
+document\binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3754,10 +3756,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
 
 ```c
 bool cmp_write_fixext1_marker ( cmp_ctx_t * ctx , int8_t type )
@@ -3765,10 +3767,10 @@ bool cmp_write_fixext1_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixext1_marker`](../document.lm2#L997):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext1_marker(ctx := input_ctx; type := input_type)
+document\binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3783,11 +3785,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
 
 ```c
 bool cmp_write_fixext2 ( cmp_ctx_t * ctx , int8_t type , const void * data )
@@ -3795,10 +3797,10 @@ bool cmp_write_fixext2 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixext2`](../document.lm2#L1043):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext2(ctx := input_ctx; type := input_type; data := input_data)
+document\binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3813,10 +3815,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
 
 ```c
 bool cmp_write_fixext2_marker ( cmp_ctx_t * ctx , int8_t type )
@@ -3824,10 +3826,10 @@ bool cmp_write_fixext2_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixext2_marker`](../document.lm2#L1003):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext2_marker(ctx := input_ctx; type := input_type)
+document\binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3842,11 +3844,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
 
 ```c
 bool cmp_write_fixext4 ( cmp_ctx_t * ctx , int8_t type , const void * data )
@@ -3854,10 +3856,10 @@ bool cmp_write_fixext4 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixext4`](../document.lm2#L1050):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext4(ctx := input_ctx; type := input_type; data := input_data)
+document\binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3872,10 +3874,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
 
 ```c
 bool cmp_write_fixext4_marker ( cmp_ctx_t * ctx , int8_t type )
@@ -3883,10 +3885,10 @@ bool cmp_write_fixext4_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixext4_marker`](../document.lm2#L1009):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext4_marker(ctx := input_ctx; type := input_type)
+document\binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3901,11 +3903,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
-| `data` | `const void *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_void_363916af90` | — |
 
 ```c
 bool cmp_write_fixext8 ( cmp_ctx_t * ctx , int8_t type , const void * data )
@@ -3913,10 +3915,10 @@ bool cmp_write_fixext8 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixext8`](../document.lm2#L1057):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext8(ctx := input_ctx; type := input_type; data := input_data)
+document\binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3931,10 +3933,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `type` | `int8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `type` | `c.int8_t` | — |
 
 ```c
 bool cmp_write_fixext8_marker ( cmp_ctx_t * ctx , int8_t type )
@@ -3942,10 +3944,10 @@ bool cmp_write_fixext8_marker ( cmp_ctx_t * ctx , int8_t type )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixext8_marker`](../document.lm2#L1015):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext8_marker(ctx := input_ctx; type := input_type)
+document\binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3960,10 +3962,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint8_t` | — |
 
 ```c
 bool cmp_write_fixmap ( cmp_ctx_t * ctx , uint8_t size )
@@ -3971,10 +3973,10 @@ bool cmp_write_fixmap ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixmap`](../document.lm2#L1541):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixmap(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_fixmap(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3989,11 +3991,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `data` | `const char *` | Parameter of the source C declaration. |
-| `size` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
+| `size` | `c.uint8_t` | — |
 
 ```c
 bool cmp_write_fixstr ( cmp_ctx_t * ctx , const char * data , uint8_t size )
@@ -4001,10 +4003,10 @@ bool cmp_write_fixstr ( cmp_ctx_t * ctx , const char * data , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixstr`](../document.lm2#L1226):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixstr(ctx := input_ctx; data := input_data; size := input_size)
+document\binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4019,10 +4021,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint8_t` | — |
 
 ```c
 bool cmp_write_fixstr_marker ( cmp_ctx_t * ctx , uint8_t size )
@@ -4030,10 +4032,10 @@ bool cmp_write_fixstr_marker ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_fixstr_marker`](../document.lm2#L1547):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixstr_marker(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4048,10 +4050,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `f` | `float` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `f` | `float` | — |
 
 ```c
 bool cmp_write_float ( cmp_ctx_t * ctx , float f )
@@ -4059,10 +4061,10 @@ bool cmp_write_float ( cmp_ctx_t * ctx , float f )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_float`](../document.lm2#L1584):**
 
 ```lm2
-document\binary\cmp\cmp_write_float(ctx := input_ctx; f := input_f)
+document\binary\cmp\cmp_write_float(input_ctx input_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4077,10 +4079,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `d` | `int64_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `d` | `c.int64_t` | — |
 
 ```c
 bool cmp_write_integer ( cmp_ctx_t * ctx , int64_t d )
@@ -4090,10 +4092,10 @@ Writes a signed integer to the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_integer`](../document.lm2#L945):**
 
 ```lm2
-document\binary\cmp\cmp_write_integer(ctx := input_ctx; d := input_d)
+document\binary\cmp\cmp_write_integer(input_ctx input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4106,10 +4108,10 @@ Source: [cmp.h:150](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_map ( cmp_ctx_t * ctx , uint32_t size )
@@ -4119,10 +4121,10 @@ Writes a map to the backend.
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_map`](../document.lm2#L1428):**
 
 ```lm2
-document\binary\cmp\cmp_write_map(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_map(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4135,10 +4137,10 @@ Source: [cmp.h:223](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint16_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint16_t` | — |
 
 ```c
 bool cmp_write_map16 ( cmp_ctx_t * ctx , uint16_t size )
@@ -4146,10 +4148,10 @@ bool cmp_write_map16 ( cmp_ctx_t * ctx , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_map16`](../document.lm2#L1371):**
 
 ```lm2
-document\binary\cmp\cmp_write_map16(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_map16(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4164,10 +4166,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_map32 ( cmp_ctx_t * ctx , uint32_t size )
@@ -4175,10 +4177,10 @@ bool cmp_write_map32 ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_map32`](../document.lm2#L1434):**
 
 ```lm2
-document\binary\cmp\cmp_write_map32(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_map32(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4193,10 +4195,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `int8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `c.int8_t` | — |
 
 ```c
 bool cmp_write_nfix ( cmp_ctx_t * ctx , int8_t c )
@@ -4204,10 +4206,10 @@ bool cmp_write_nfix ( cmp_ctx_t * ctx , int8_t c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_nfix`](../document.lm2#L968):**
 
 ```lm2
-document\binary\cmp\cmp_write_nfix(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_write_nfix(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4222,9 +4224,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
 
 ```c
 bool cmp_write_nil ( cmp_ctx_t * ctx )
@@ -4234,10 +4236,10 @@ Writes NULL to the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_nil`](../document.lm2#L2198):**
 
 ```lm2
-document\binary\cmp\cmp_write_nil(ctx := input_ctx)
+document\binary\cmp\cmp_write_nil(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4250,10 +4252,10 @@ Source: [cmp.h:164](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_write_object ( cmp_ctx_t * ctx , const cmp_object_t * obj )
@@ -4263,10 +4265,10 @@ Writes an object to the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_object`](../document.lm2#L1246):**
 
 ```lm2
-document\binary\cmp\cmp_write_object(ctx := input_ctx; obj := input_obj)
+document\binary\cmp\cmp_write_object(input_ctx input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4279,10 +4281,10 @@ Source: [cmp.h:236](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `obj` | `const cmp_object_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `obj` | `c.lmx_archives_cmp_readonly_cmp_object_t_915827c87a` | — |
 
 ```c
 bool cmp_write_object_v4 ( cmp_ctx_t * ctx , const cmp_object_t * obj )
@@ -4292,10 +4294,10 @@ Writes an object to the backend. This avoids using the STR8 marker, which is uns
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_object_v4`](../document.lm2#L1254):**
 
 ```lm2
-document\binary\cmp\cmp_write_object_v4(ctx := input_ctx; obj := input_obj)
+document\binary\cmp\cmp_write_object_v4(input_ctx input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4308,10 +4310,10 @@ Source: [cmp.h:239](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `c.uint8_t` | — |
 
 ```c
 bool cmp_write_pfix ( cmp_ctx_t * ctx , uint8_t c )
@@ -4319,10 +4321,10 @@ bool cmp_write_pfix ( cmp_ctx_t * ctx , uint8_t c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_pfix`](../document.lm2#L1506):**
 
 ```lm2
-document\binary\cmp\cmp_write_pfix(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_write_pfix(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4337,10 +4339,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `s` | `int16_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `s` | `c.int16_t` | — |
 
 ```c
 bool cmp_write_s16 ( cmp_ctx_t * ctx , int16_t s )
@@ -4348,10 +4350,10 @@ bool cmp_write_s16 ( cmp_ctx_t * ctx , int16_t s )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_s16`](../document.lm2#L920):**
 
 ```lm2
-document\binary\cmp\cmp_write_s16(ctx := input_ctx; s := input_s)
+document\binary\cmp\cmp_write_s16(input_ctx input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4366,10 +4368,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `i` | `int32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `i` | `c.int32_t` | — |
 
 ```c
 bool cmp_write_s32 ( cmp_ctx_t * ctx , int32_t i )
@@ -4377,10 +4379,10 @@ bool cmp_write_s32 ( cmp_ctx_t * ctx , int32_t i )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_s32`](../document.lm2#L932):**
 
 ```lm2
-document\binary\cmp\cmp_write_s32(ctx := input_ctx; i := input_i)
+document\binary\cmp\cmp_write_s32(input_ctx input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4395,10 +4397,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `l` | `int64_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `l` | `c.int64_t` | — |
 
 ```c
 bool cmp_write_s64 ( cmp_ctx_t * ctx , int64_t l )
@@ -4406,10 +4408,10 @@ bool cmp_write_s64 ( cmp_ctx_t * ctx , int64_t l )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_s64`](../document.lm2#L956):**
 
 ```lm2
-document\binary\cmp\cmp_write_s64(ctx := input_ctx; l := input_l)
+document\binary\cmp\cmp_write_s64(input_ctx input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4424,10 +4426,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `int8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `c.int8_t` | — |
 
 ```c
 bool cmp_write_s8 ( cmp_ctx_t * ctx , int8_t c )
@@ -4435,10 +4437,10 @@ bool cmp_write_s8 ( cmp_ctx_t * ctx , int8_t c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_s8`](../document.lm2#L974):**
 
 ```lm2
-document\binary\cmp\cmp_write_s8(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_write_s8(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4453,10 +4455,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `int8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `c.int8_t` | — |
 
 ```c
 bool cmp_write_sfix ( cmp_ctx_t * ctx , int8_t c )
@@ -4464,10 +4466,10 @@ bool cmp_write_sfix ( cmp_ctx_t * ctx , int8_t c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_sfix`](../document.lm2#L980):**
 
 ```lm2
-document\binary\cmp\cmp_write_sfix(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_write_sfix(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4482,11 +4484,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `data` | `const char *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_str ( cmp_ctx_t * ctx , const char * data , uint32_t size )
@@ -4496,10 +4498,10 @@ Writes a string to the backend; according to the MessagePack spec, this must be 
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_str`](../document.lm2#L1195):**
 
 ```lm2
-document\binary\cmp\cmp_write_str(ctx := input_ctx; data := input_data; size := input_size)
+document\binary\cmp\cmp_write_str(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4512,11 +4514,11 @@ Source: [cmp.h:182](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `data` | `const char *` | Parameter of the source C declaration. |
-| `size` | `uint16_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
+| `size` | `c.uint16_t` | — |
 
 ```c
 bool cmp_write_str16 ( cmp_ctx_t * ctx , const char * data , uint16_t size )
@@ -4524,10 +4526,10 @@ bool cmp_write_str16 ( cmp_ctx_t * ctx , const char * data , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_str16`](../document.lm2#L1179):**
 
 ```lm2
-document\binary\cmp\cmp_write_str16(ctx := input_ctx; data := input_data; size := input_size)
+document\binary\cmp\cmp_write_str16(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4542,10 +4544,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint16_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint16_t` | — |
 
 ```c
 bool cmp_write_str16_marker ( cmp_ctx_t * ctx , uint16_t size )
@@ -4553,10 +4555,10 @@ bool cmp_write_str16_marker ( cmp_ctx_t * ctx , uint16_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_str16_marker`](../document.lm2#L1377):**
 
 ```lm2
-document\binary\cmp\cmp_write_str16_marker(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_str16_marker(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4571,11 +4573,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `data` | `const char *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_str32 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
@@ -4583,10 +4585,10 @@ bool cmp_write_str32 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_str32`](../document.lm2#L1202):**
 
 ```lm2
-document\binary\cmp\cmp_write_str32(ctx := input_ctx; data := input_data; size := input_size)
+document\binary\cmp\cmp_write_str32(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4601,10 +4603,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_str32_marker ( cmp_ctx_t * ctx , uint32_t size )
@@ -4612,10 +4614,10 @@ bool cmp_write_str32_marker ( cmp_ctx_t * ctx , uint32_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_str32_marker`](../document.lm2#L1440):**
 
 ```lm2
-document\binary\cmp\cmp_write_str32_marker(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_str32_marker(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4630,11 +4632,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `data` | `const char *` | Parameter of the source C declaration. |
-| `size` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
+| `size` | `c.uint8_t` | — |
 
 ```c
 bool cmp_write_str8 ( cmp_ctx_t * ctx , const char * data , uint8_t size )
@@ -4642,10 +4644,10 @@ bool cmp_write_str8 ( cmp_ctx_t * ctx , const char * data , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_str8`](../document.lm2#L1233):**
 
 ```lm2
-document\binary\cmp\cmp_write_str8(ctx := input_ctx; data := input_data; size := input_size)
+document\binary\cmp\cmp_write_str8(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4660,10 +4662,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint8_t` | — |
 
 ```c
 bool cmp_write_str8_marker ( cmp_ctx_t * ctx , uint8_t size )
@@ -4671,10 +4673,10 @@ bool cmp_write_str8_marker ( cmp_ctx_t * ctx , uint8_t size )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_str8_marker`](../document.lm2#L1553):**
 
 ```lm2
-document\binary\cmp\cmp_write_str8_marker(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4689,10 +4691,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_str_marker ( cmp_ctx_t * ctx , uint32_t size )
@@ -4702,10 +4704,10 @@ Writes the string marker to the backend. This is useful if you are writing data 
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_str_marker`](../document.lm2#L1448):**
 
 ```lm2
-document\binary\cmp\cmp_write_str_marker(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4718,10 +4720,10 @@ Source: [cmp.h:196](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_str_marker_v4 ( cmp_ctx_t * ctx , uint32_t size )
@@ -4731,10 +4733,10 @@ Writes the string marker to the backend. This is useful if you are writing data 
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_str_marker_v4`](../document.lm2#L1457):**
 
 ```lm2
-document\binary\cmp\cmp_write_str_marker_v4(ctx := input_ctx; size := input_size)
+document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4747,11 +4749,11 @@ Source: [cmp.h:202](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `data` | `const char *` | Parameter of the source C declaration. |
-| `size` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `data` | `c.lmx_archives_cmp_readonly_char_0e6c96ce46` | — |
+| `size` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_str_v4 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
@@ -4761,10 +4763,10 @@ Writes a string to the backend. This avoids using the STR8 marker, which is unsu
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_str_v4`](../document.lm2#L1212):**
 
 ```lm2
-document\binary\cmp\cmp_write_str_v4(ctx := input_ctx; data := input_data; size := input_size)
+document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4777,9 +4779,9 @@ Source: [cmp.h:188](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
 
 ```c
 bool cmp_write_true ( cmp_ctx_t * ctx )
@@ -4789,10 +4791,10 @@ Writes true to the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_true`](../document.lm2#L2204):**
 
 ```lm2
-document\binary\cmp\cmp_write_true(ctx := input_ctx)
+document\binary\cmp\cmp_write_true(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4805,10 +4807,10 @@ Source: [cmp.h:167](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `s` | `uint16_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `s` | `c.uint16_t` | — |
 
 ```c
 bool cmp_write_u16 ( cmp_ctx_t * ctx , uint16_t s )
@@ -4816,10 +4818,10 @@ bool cmp_write_u16 ( cmp_ctx_t * ctx , uint16_t s )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_u16`](../document.lm2#L1348):**
 
 ```lm2
-document\binary\cmp\cmp_write_u16(ctx := input_ctx; s := input_s)
+document\binary\cmp\cmp_write_u16(input_ctx input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4834,10 +4836,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `i` | `uint32_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `i` | `c.uint32_t` | — |
 
 ```c
 bool cmp_write_u32 ( cmp_ctx_t * ctx , uint32_t i )
@@ -4845,10 +4847,10 @@ bool cmp_write_u32 ( cmp_ctx_t * ctx , uint32_t i )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_u32`](../document.lm2#L1389):**
 
 ```lm2
-document\binary\cmp\cmp_write_u32(ctx := input_ctx; i := input_i)
+document\binary\cmp\cmp_write_u32(input_ctx input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4863,10 +4865,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `l` | `uint64_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `l` | `c.uint64_t` | — |
 
 ```c
 bool cmp_write_u64 ( cmp_ctx_t * ctx , uint64_t l )
@@ -4874,10 +4876,10 @@ bool cmp_write_u64 ( cmp_ctx_t * ctx , uint64_t l )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_u64`](../document.lm2#L1469):**
 
 ```lm2
-document\binary\cmp\cmp_write_u64(ctx := input_ctx; l := input_l)
+document\binary\cmp\cmp_write_u64(input_ctx input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4892,10 +4894,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `c.uint8_t` | — |
 
 ```c
 bool cmp_write_u8 ( cmp_ctx_t * ctx , uint8_t c )
@@ -4903,10 +4905,10 @@ bool cmp_write_u8 ( cmp_ctx_t * ctx , uint8_t c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_u8`](../document.lm2#L1512):**
 
 ```lm2
-document\binary\cmp\cmp_write_u8(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_write_u8(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4921,10 +4923,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `b` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `b` | `c.uint8_t` | — |
 
 ```c
 bool cmp_write_u8_as_bool ( cmp_ctx_t * ctx , uint8_t b )
@@ -4934,10 +4936,10 @@ Writes an unsigned char's value to the backend as a boolean. This is useful if y
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_u8_as_bool`](../document.lm2#L1495):**
 
 ```lm2
-document\binary\cmp\cmp_write_u8_as_bool(ctx := input_ctx; b := input_b)
+document\binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4950,10 +4952,10 @@ Source: [cmp.h:176](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `c` | `uint8_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `c` | `c.uint8_t` | — |
 
 ```c
 bool cmp_write_ufix ( cmp_ctx_t * ctx , uint8_t c )
@@ -4961,10 +4963,10 @@ bool cmp_write_ufix ( cmp_ctx_t * ctx , uint8_t c )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_ufix`](../document.lm2#L1518):**
 
 ```lm2
-document\binary\cmp\cmp_write_ufix(ctx := input_ctx; c := input_c)
+document\binary\cmp\cmp_write_ufix(input_ctx input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4979,10 +4981,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `cmp_ctx_t *` | Parameter of the source C declaration. |
-| `u` | `uint64_t` | Parameter of the source C declaration. |
+| `ctx` | `@c.cmp_ctx_t` | — |
+| `u` | `c.uint64_t` | — |
 
 ```c
 bool cmp_write_uinteger ( cmp_ctx_t * ctx , uint64_t u )
@@ -4992,10 +4994,10 @@ Writes an unsigned integer to the backend
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cmp_write_uinteger`](../document.lm2#L1481):**
 
 ```lm2
-document\binary\cmp\cmp_write_uinteger(ctx := input_ctx; u := input_u)
+document\binary\cmp\cmp_write_uinteger(input_ctx input_u)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -4,19 +4,21 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_cef05ddcb09d3baa"></a>
 ## `ZDICT_addEntropyTablesFromBuffer`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dictContentSize` | `size_t` | Параметр исходного C-объявления. |
-| `dictBufferCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `samplesBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `samplesSizes` | `const size_t *` | Параметр исходного C-объявления. |
-| `nbSamples` | `unsigned` | Параметр исходного C-объявления. |
+| `dictBuffer` | `@` | — |
+| `dictContentSize` | `size_t` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
 
 ```c
 ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) ZDICTLIB_STATIC_API size_t ZDICT_addEntropyTablesFromBuffer ( void * dictBuffer , size_t dictContentSize , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples )
@@ -24,7 +26,7 @@ ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) ZDICTLIB_STATIC_AP
 
 **Native result:** `ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZDICT_addEntropyTablesFromBuffer`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zdict.h:474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L474)
 
@@ -36,16 +38,16 @@ ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) ZDICTLIB_STATIC_AP
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dstDictBuffer` | `void *` | Параметр исходного C-объявления. |
-| `maxDictSize` | `size_t` | Параметр исходного C-объявления. |
-| `dictContent` | `const void *` | Параметр исходного C-объявления. |
-| `dictContentSize` | `size_t` | Параметр исходного C-объявления. |
-| `samplesBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `samplesSizes` | `const size_t *` | Параметр исходного C-объявления. |
-| `nbSamples` | `unsigned` | Параметр исходного C-объявления. |
-| `parameters` | `ZDICT_params_t` | Параметр исходного C-объявления. |
+| `dstDictBuffer` | `@` | — |
+| `maxDictSize` | `size_t` | — |
+| `dictContent` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictContentSize` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
+| `parameters` | `c.ZDICT_params_t` | — |
 
 ```c
 ZDICTLIB_API size_t ZDICT_finalizeDictionary ( void * dstDictBuffer , size_t maxDictSize , const void * dictContent , size_t dictContentSize , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_params_t parameters )
@@ -65,10 +67,10 @@ dstDictBuffer и dictContent могут перекрываться, и соде�
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZDICT_finalizeDictionary`](../archive.lm2#L12110):**
 
 ```lm2
-archive\zstd\ZDICT_finalizeDictionary(dstDictBuffer := input_dstDictBuffer; maxDictSize := input_maxDictSize; dictContent := input_dictContent; dictContentSize := input_dictContentSize; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -81,10 +83,10 @@ archive\zstd\ZDICT_finalizeDictionary(dstDictBuffer := input_dstDictBuffer; maxD
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZDICTLIB_API size_t ZDICT_getDictHeaderSize ( const void * dictBuffer , size_t dictSize )
@@ -94,10 +96,10 @@ ZDICTLIB_API size_t ZDICT_getDictHeaderSize ( const void * dictBuffer , size_t d
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZDICT_getDictHeaderSize`](../archive.lm2#L11634):**
 
 ```lm2
-archive\zstd\ZDICT_getDictHeaderSize(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -110,10 +112,10 @@ archive\zstd\ZDICT_getDictHeaderSize(dictBuffer := input_dictBuffer; dictSize :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSize )
@@ -123,10 +125,10 @@ ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSiz
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`ZDICT_getDictID`](../archive.lm2#L11646):**
 
 ```lm2
-archive\zstd\ZDICT_getDictID(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -139,9 +141,9 @@ archive\zstd\ZDICT_getDictID(dictBuffer := input_dictBuffer; dictSize := input_d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `errorCode` | `size_t` | Параметр исходного C-объявления. |
+| `errorCode` | `size_t` | — |
 
 ```c
 ZDICTLIB_API const char * ZDICT_getErrorName ( size_t errorCode )
@@ -149,10 +151,10 @@ ZDICTLIB_API const char * ZDICT_getErrorName ( size_t errorCode )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ZDICT_getErrorName`](../archive.lm2#L13502):**
 
 ```lm2
-archive\zstd\ZDICT_getErrorName(errorCode := input_errorCode)
+archive\zstd\ZDICT_getErrorName(input_errorCode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -167,9 +169,9 @@ archive\zstd\ZDICT_getErrorName(errorCode := input_errorCode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `errorCode` | `size_t` | Параметр исходного C-объявления. |
+| `errorCode` | `size_t` | — |
 
 ```c
 ZDICTLIB_API unsigned ZDICT_isError ( size_t errorCode )
@@ -177,10 +179,10 @@ ZDICTLIB_API unsigned ZDICT_isError ( size_t errorCode )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`ZDICT_isError`](../archive.lm2#L13511):**
 
 ```lm2
-archive\zstd\ZDICT_isError(errorCode := input_errorCode)
+archive\zstd\ZDICT_isError(input_errorCode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,14 +197,14 @@ archive\zstd\ZDICT_isError(errorCode := input_errorCode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dictBufferCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `samplesBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `samplesSizes` | `const size_t *` | Параметр исходного C-объявления. |
-| `nbSamples` | `unsigned` | Параметр исходного C-объявления. |
-| `parameters` | `ZDICT_cover_params_t *` | Параметр исходного C-объявления. |
+| `dictBuffer` | `@` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
+| `parameters` | `@c.ZDICT_cover_params_t` | — |
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_cover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_cover_params_t * parameters )
@@ -217,10 +219,10 @@ ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_cover ( void * dictBuff
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L12038):**
 
 ```lm2
-archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -233,14 +235,14 @@ archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(dictBuffer := input_dictBuffer;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dictBufferCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `samplesBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `samplesSizes` | `const size_t *` | Параметр исходного C-объявления. |
-| `nbSamples` | `unsigned` | Параметр исходного C-объявления. |
-| `parameters` | `ZDICT_fastCover_params_t *` | Параметр исходного C-объявления. |
+| `dictBuffer` | `@` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
+| `parameters` | `@c.ZDICT_fastCover_params_t` | — |
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_fastCover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_fastCover_params_t * parameters )
@@ -250,10 +252,10 @@ ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_fastCover ( void * dict
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L12084):**
 
 ```lm2
-archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -266,13 +268,13 @@ archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(dictBuffer := input_dictBuf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dictBufferCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `samplesBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `samplesSizes` | `const size_t *` | Параметр исходного C-объявления. |
-| `nbSamples` | `unsigned` | Параметр исходного C-объявления. |
+| `dictBuffer` | `@` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
 
 ```c
 ZDICTLIB_API size_t ZDICT_trainFromBuffer ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples )
@@ -282,10 +284,10 @@ ZDICTLIB_API size_t ZDICT_trainFromBuffer ( void * dictBuffer , size_t dictBuffe
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZDICT_trainFromBuffer`](../archive.lm2#L12060):**
 
 ```lm2
-archive\zstd\ZDICT_trainFromBuffer(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples)
+archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -298,14 +300,14 @@ archive\zstd\ZDICT_trainFromBuffer(dictBuffer := input_dictBuffer; dictBufferCap
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dictBufferCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `samplesBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `samplesSizes` | `const size_t *` | Параметр исходного C-объявления. |
-| `nbSamples` | `unsigned` | Параметр исходного C-объявления. |
-| `parameters` | `ZDICT_cover_params_t` | Параметр исходного C-объявления. |
+| `dictBuffer` | `@` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
+| `parameters` | `c.ZDICT_cover_params_t` | — |
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_cover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_cover_params_t parameters )
@@ -315,10 +317,10 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_cover ( void * dictBuffer , siz
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZDICT_trainFromBuffer_cover`](../archive.lm2#L12015):**
 
 ```lm2
-archive\zstd\ZDICT_trainFromBuffer_cover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -331,14 +333,14 @@ archive\zstd\ZDICT_trainFromBuffer_cover(dictBuffer := input_dictBuffer; dictBuf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dictBufferCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `samplesBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `samplesSizes` | `const size_t *` | Параметр исходного C-объявления. |
-| `nbSamples` | `unsigned` | Параметр исходного C-объявления. |
-| `parameters` | `ZDICT_fastCover_params_t` | Параметр исходного C-объявления. |
+| `dictBuffer` | `@` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
+| `parameters` | `c.ZDICT_fastCover_params_t` | — |
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_fastCover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_fastCover_params_t parameters )
@@ -348,10 +350,10 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_fastCover ( void * dictBuffer ,
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZDICT_trainFromBuffer_fastCover`](../archive.lm2#L11968):**
 
 ```lm2
-archive\zstd\ZDICT_trainFromBuffer_fastCover(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -364,14 +366,14 @@ archive\zstd\ZDICT_trainFromBuffer_fastCover(dictBuffer := input_dictBuffer; dic
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dictBufferCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `samplesBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `samplesSizes` | `const size_t *` | Параметр исходного C-объявления. |
-| `nbSamples` | `unsigned` | Параметр исходного C-объявления. |
-| `parameters` | `ZDICT_legacy_params_t` | Параметр исходного C-объявления. |
+| `dictBuffer` | `@` | — |
+| `dictBufferCapacity` | `size_t` | — |
+| `samplesBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `samplesSizes` | `c.lmx_archives_zstd_readonly_size_t_5624c768ed` | — |
+| `nbSamples` | `unsigned` | — |
+| `parameters` | `c.ZDICT_legacy_params_t` | — |
 
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_legacy ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_legacy_params_t parameters )
@@ -381,10 +383,10 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_legacy ( void * dictBuffer , si
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZDICT_trainFromBuffer_legacy`](../archive.lm2#L11992):**
 
 ```lm2
-archive\zstd\ZDICT_trainFromBuffer_legacy(dictBuffer := input_dictBuffer; dictBufferCapacity := input_dictBufferCapacity; samplesBuffer := input_samplesBuffer; samplesSizes := input_samplesSizes; nbSamples := input_nbSamples; parameters := input_parameters)
+archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -397,11 +399,11 @@ archive\zstd\ZDICT_trainFromBuffer_legacy(dictBuffer := input_dictBuffer; dictBu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `const ZSTD_CCtx_params *` | Параметр исходного C-объявления. |
-| `param` | `ZSTD_cParameter` | Параметр исходного C-объявления. |
-| `value` | `int *` | Параметр исходного C-объявления. |
+| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
+| `param` | `c.ZSTD_cParameter` | — |
+| `value` | `@int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_getParameter ( const ZSTD_CCtx_params * params , ZSTD_cParameter param , int * value )
@@ -411,10 +413,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_getParameter ( const ZSTD_CCtx_params 
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtxParams_getParameter`](../archive.lm2#L11578):**
 
 ```lm2
-archive\zstd\CCtxParams_getParameter(params := input_params; param := input_param; value := input_value)
+archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -427,10 +429,10 @@ archive\zstd\CCtxParams_getParameter(params := input_params; param := input_para
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctxParams` | `ZSTD_CCtx_params *` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `cctxParams` | `@c.ZSTD_CCtx_params` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init ( ZSTD_CCtx_params * cctxParams , int compressionLevel )
@@ -440,10 +442,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init ( ZSTD_CCtx_params * cctxParams ,
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtxParams_init`](../archive.lm2#L12519):**
 
 ```lm2
-archive\zstd\CCtxParams_init(cctxParams := input_cctxParams; compressionLevel := input_compressionLevel)
+archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -456,10 +458,10 @@ archive\zstd\CCtxParams_init(cctxParams := input_cctxParams; compressionLevel :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctxParams` | `ZSTD_CCtx_params *` | Существующий object parameter, например возвращаемый ZSTD_createCCtxParams. Этот вызов обновляет его; выпустите его с помощью ZSTD_freeCCtxParams, когда он больше не нужен. |
-| `params` | `ZSTD_parameters` | Значение ZSTD_parameters, содержащее выбранные настройки сжатия и frame, передаваемое по значению. ZSTD_getParams может выдавать начальное значение. |
+| `cctxParams` | `@c.ZSTD_CCtx_params` | Существующий object parameter, например возвращаемый ZSTD_createCCtxParams. Этот вызов обновляет его; выпустите его с помощью ZSTD_freeCCtxParams, когда он больше не нужен. |
+| `params` | `c.ZSTD_parameters` | Значение ZSTD_parameters, содержащее выбранные настройки сжатия и frame, передаваемое по значению. ZSTD_getParams может выдавать начальное значение. |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init_advanced ( ZSTD_CCtx_params * cctxParams , ZSTD_parameters params )
@@ -480,18 +482,18 @@ Example:
         @c.ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
         if: options = 0
             return: 0
-        c.ZSTD_parameters: parameters c.ZSTD_getParams(3; 0U; 0U)
-        size_t: status archive\zstd\CCtxParams_init_advanced(options; parameters)
+        c.ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
+        size_t: status archive\zstd\CCtxParams_init_advanced(options parameters)
         c.ZSTD_freeCCtxParams(options)
         return: c.ZSTD_isError(status) = 0
 ```
 
 Подготовленный пример LMX: создаёт и освобождает собственный native object parameter и проверяет native код состояния. Загрузите binding zstd с профилем native заголовка для расширенного API. Пример только настраивает parameter и не сжимает данные. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtxParams_init_advanced`](../archive.lm2#L12505):**
 
 ```lm2
-archive\zstd\CCtxParams_init_advanced(cctxParams := input_cctxParams; params := input_params)
+archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -504,11 +506,11 @@ archive\zstd\CCtxParams_init_advanced(cctxParams := input_cctxParams; params := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `ZSTD_CCtx_params *` | Параметр исходного C-объявления. |
-| `sequenceProducerState` | `void *` | Параметр исходного C-объявления. |
-| `sequenceProducer` | `ZSTD_sequenceProducer_F` | Параметр исходного C-объявления. |
+| `params` | `@c.ZSTD_CCtx_params` | — |
+| `sequenceProducerState` | `@` | — |
+| `sequenceProducer` | `c.ZSTD_sequenceProducer_F` | — |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_params * params , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
@@ -522,10 +524,10 @@ ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_par
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L12535):**
 
 ```lm2
-archive\zstd\CCtxParams_registerSequenceProducer(params := input_params; sequenceProducerState := input_sequenceProducerState; sequenceProducer := input_sequenceProducer)
+archive\zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -538,9 +540,9 @@ archive\zstd\CCtxParams_registerSequenceProducer(params := input_params; sequenc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `ZSTD_CCtx_params *` | Параметр исходного C-объявления. |
+| `params` | `@c.ZSTD_CCtx_params` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_reset ( ZSTD_CCtx_params * params )
@@ -550,10 +552,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_reset ( ZSTD_CCtx_params * params )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtxParams_reset`](../archive.lm2#L13391):**
 
 ```lm2
-archive\zstd\CCtxParams_reset(params := input_params)
+archive\zstd\CCtxParams_reset(input_params)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -566,11 +568,11 @@ archive\zstd\CCtxParams_reset(params := input_params)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `ZSTD_CCtx_params *` | Параметр исходного C-объявления. |
-| `param` | `ZSTD_cParameter` | Параметр исходного C-объявления. |
-| `value` | `int` | Параметр исходного C-объявления. |
+| `params` | `@c.ZSTD_CCtx_params` | — |
+| `param` | `c.ZSTD_cParameter` | — |
+| `value` | `int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_setParameter ( ZSTD_CCtx_params * params , ZSTD_cParameter param , int value )
@@ -580,10 +582,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_setParameter ( ZSTD_CCtx_params * para
 
 **Результат:** : код, обозначающий успех или неудачу (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtxParams_setParameter`](../archive.lm2#L12486):**
 
 ```lm2
-archive\zstd\CCtxParams_setParameter(params := input_params; param := input_param; value := input_value)
+archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -596,11 +598,11 @@ archive\zstd\CCtxParams_setParameter(params := input_params; param := input_para
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `const ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `param` | `ZSTD_cParameter` | Параметр исходного C-объявления. |
-| `value` | `int *` | Параметр исходного C-объявления. |
+| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
+| `param` | `c.ZSTD_cParameter` | — |
+| `value` | `@int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_getParameter ( const ZSTD_CCtx * cctx , ZSTD_cParameter param , int * value )
@@ -610,10 +612,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_getParameter ( const ZSTD_CCtx * cctx , ZSTD
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_getParameter`](../archive.lm2#L11561):**
 
 ```lm2
-archive\zstd\CCtx_getParameter(cctx := input_cctx; param := input_param; value := input_value)
+archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -626,11 +628,11 @@ archive\zstd\CCtx_getParameter(cctx := input_cctx; param := input_param; value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize )
@@ -651,10 +653,10 @@ ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary ( ZSTD_CCtx * cctx , const void * di
 Примечание 5: Этот method не использует LDM (режим междугородной связи).
 Если вы хотите использовать LDM для большого содержимого словаря, предпочитайте использовать ZSTD_CCtx_refPrefix(), описанный ниже.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L12414):**
 
 ```lm2
-archive\zstd\CCtx_loadDictionary(cctx := input_cctx; dict := input_dict; dictSize := input_dictSize)
+archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -667,13 +669,13 @@ archive\zstd\CCtx_loadDictionary(cctx := input_cctx; dict := input_dict; dictSiz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Параметр исходного C-объявления. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
@@ -683,10 +685,10 @@ ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary_advanced ( ZSTD_CCtx * cctx , const 
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_loadDictionary_advanced`](../archive.lm2#L12370):**
 
 ```lm2
-archive\zstd\CCtx_loadDictionary_advanced(cctx := input_cctx; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType)
+archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -699,11 +701,11 @@ archive\zstd\CCtx_loadDictionary_advanced(cctx := input_cctx; dict := input_dict
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_loadDictionary_byReference ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize )
@@ -713,10 +715,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_loadDictionary_byReference ( ZSTD_CCtx * cct
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_loadDictionary_byReference`](../archive.lm2#L12423):**
 
 ```lm2
-archive\zstd\CCtx_loadDictionary_byReference(cctx := input_cctx; dict := input_dict; dictSize := input_dictSize)
+archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -729,10 +731,10 @@ archive\zstd\CCtx_loadDictionary_byReference(cctx := input_cctx; dict := input_d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `cdict` | `const ZSTD_CDict *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_refCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cdict )
@@ -746,10 +748,10 @@ ZSTDLIB_API size_t ZSTD_CCtx_refCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cd
 Ссылка на новый словарь эффективно "discards" на любой предыдущий.
 Примечание 2: CDict просто упоминается, срок его службы должен пережить его использование в CCtx.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_refCDict`](../archive.lm2#L12350):**
 
 ```lm2
-archive\zstd\CCtx_refCDict(cctx := input_cctx; cdict := input_cdict)
+archive\zstd\CCtx_refCDict(input_cctx input_cdict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -762,11 +764,11 @@ archive\zstd\CCtx_refCDict(cctx := input_cctx; cdict := input_cdict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `prefix` | `const void *` | Параметр исходного C-объявления. |
-| `prefixSize` | `size_t` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `prefixSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_refPrefix ( ZSTD_CCtx * cctx , const void * prefix , size_t prefixSize )
@@ -785,10 +787,10 @@ ZSTDLIB_API size_t ZSTD_CCtx_refPrefix ( ZSTD_CCtx * cctx , const void * prefix 
 Примечание 4: по умолчанию префикс интерпретируется как необработанное содержимое (ZSTD_dct_rawContent).
 Используйте экспериментальную функцию ZSTD_CCtx_refPrefix_advanced(), чтобы изменить интерпретацию словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_refPrefix`](../archive.lm2#L12448):**
 
 ```lm2
-archive\zstd\CCtx_refPrefix(cctx := input_cctx; prefix := input_prefix; prefixSize := input_prefixSize)
+archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -801,12 +803,12 @@ archive\zstd\CCtx_refPrefix(cctx := input_cctx; prefix := input_prefix; prefixSi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `prefix` | `const void *` | Параметр исходного C-объявления. |
-| `prefixSize` | `size_t` | Параметр исходного C-объявления. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `prefixSize` | `size_t` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refPrefix_advanced ( ZSTD_CCtx * cctx , const void * prefix , size_t prefixSize , ZSTD_dictContentType_e dictContentType )
@@ -816,10 +818,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refPrefix_advanced ( ZSTD_CCtx * cctx , cons
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_refPrefix_advanced`](../archive.lm2#L12388):**
 
 ```lm2
-archive\zstd\CCtx_refPrefix_advanced(cctx := input_cctx; prefix := input_prefix; prefixSize := input_prefixSize; dictContentType := input_dictContentType)
+archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -832,10 +834,10 @@ archive\zstd\CCtx_refPrefix_advanced(cctx := input_cctx; prefix := input_prefix;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `pool` | `ZSTD_threadPool *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `pool` | `@c.ZSTD_threadPool` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refThreadPool ( ZSTD_CCtx * cctx , ZSTD_threadPool * pool )
@@ -843,10 +845,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refThreadPool ( ZSTD_CCtx * cctx , ZSTD_thre
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_refThreadPool`](../archive.lm2#L12762):**
 
 ```lm2
-archive\zstd\CCtx_refThreadPool(cctx := input_cctx; pool := input_pool)
+archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -861,10 +863,10 @@ archive\zstd\CCtx_refThreadPool(cctx := input_cctx; pool := input_pool)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `reset` | `ZSTD_ResetDirective` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `reset` | `c.ZSTD_ResetDirective` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_reset ( ZSTD_CCtx * cctx , ZSTD_ResetDirective reset )
@@ -874,10 +876,10 @@ ZSTDLIB_API size_t ZSTD_CCtx_reset ( ZSTD_CCtx * cctx , ZSTD_ResetDirective rese
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_reset`](../archive.lm2#L12253):**
 
 ```lm2
-archive\zstd\CCtx_reset(cctx := input_cctx; reset := input_reset)
+archive\zstd\CCtx_reset(input_cctx input_reset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -890,10 +892,10 @@ archive\zstd\CCtx_reset(cctx := input_cctx; reset := input_reset)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `cparams` | `ZSTD_compressionParameters` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cparams` | `c.ZSTD_compressionParameters` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setCParams ( ZSTD_CCtx * cctx , ZSTD_compressionParameters cparams )
@@ -904,10 +906,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setCParams ( ZSTD_CCtx * cctx , ZSTD_compres
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 В случае сбоя никакие parameter не обновляются.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_setCParams`](../archive.lm2#L12287):**
 
 ```lm2
-archive\zstd\CCtx_setCParams(cctx := input_cctx; cparams := input_cparams)
+archive\zstd\CCtx_setCParams(input_cctx input_cparams)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -920,10 +922,10 @@ archive\zstd\CCtx_setCParams(cctx := input_cctx; cparams := input_cparams)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `fparams` | `ZSTD_frameParameters` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `fparams` | `c.ZSTD_frameParameters` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setFParams ( ZSTD_CCtx * cctx , ZSTD_frameParameters fparams )
@@ -933,10 +935,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setFParams ( ZSTD_CCtx * cctx , ZSTD_framePa
 
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_setFParams`](../archive.lm2#L12301):**
 
 ```lm2
-archive\zstd\CCtx_setFParams(cctx := input_cctx; fparams := input_fparams)
+archive\zstd\CCtx_setFParams(input_cctx input_fparams)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -949,11 +951,11 @@ archive\zstd\CCtx_setFParams(cctx := input_cctx; fparams := input_fparams)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `param` | `ZSTD_cParameter` | Параметр исходного C-объявления. |
-| `value` | `int` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `param` | `c.ZSTD_cParameter` | — |
+| `value` | `int` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_setParameter ( ZSTD_CCtx * cctx , ZSTD_cParameter param , int value )
@@ -983,10 +985,10 @@ if (nbThreads > 1) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_setParameter`](../archive.lm2#L12271):**
 
 ```lm2
-archive\zstd\CCtx_setParameter(cctx := input_cctx; param := input_param; value := input_value)
+archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -999,10 +1001,10 @@ archive\zstd\CCtx_setParameter(cctx := input_cctx; param := input_param; value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `params` | `const ZSTD_CCtx_params *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParametersUsingCCtxParams ( ZSTD_CCtx * cctx , const ZSTD_CCtx_params * params )
@@ -1012,10 +1014,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParametersUsingCCtxParams ( ZSTD_CCtx * c
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_setParametersUsingCCtxParams`](../archive.lm2#L12330):**
 
 ```lm2
-archive\zstd\CCtx_setParametersUsingCCtxParams(cctx := input_cctx; params := input_params)
+archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1028,10 +1030,10 @@ archive\zstd\CCtx_setParametersUsingCCtxParams(cctx := input_cctx; params := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `params` | `ZSTD_parameters` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `params` | `c.ZSTD_parameters` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParams ( ZSTD_CCtx * cctx , ZSTD_parameters params )
@@ -1041,10 +1043,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParams ( ZSTD_CCtx * cctx , ZSTD_paramete
 
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_setParams`](../archive.lm2#L12315):**
 
 ```lm2
-archive\zstd\CCtx_setParams(cctx := input_cctx; params := input_params)
+archive\zstd\CCtx_setParams(input_cctx input_params)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1057,10 +1059,10 @@ archive\zstd\CCtx_setParams(cctx := input_cctx; params := input_params)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `pledgedSrcSize` | `unsigned long long` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_setPledgedSrcSize ( ZSTD_CCtx * cctx , unsigned long long pledgedSrcSize )
@@ -1077,10 +1079,10 @@ ZSTD_CONTENTSIZE_UNKNOWN  — значение по умолчанию для л
 Примечание 3: всякий раз, когда все входные данные предоставляются и используются в одном раунде, например, с помощью ZSTD_compress2() или немедленного вызова ZSTD_compressStream2(,,,ZSTD_e_end),
 , вместо этого это значение автоматически переопределяется srcSize.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CCtx_setPledgedSrcSize`](../archive.lm2#L12469):**
 
 ```lm2
-archive\zstd\CCtx_setPledgedSrcSize(cctx := input_cctx; pledgedSrcSize := input_pledgedSrcSize)
+archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1128,7 +1130,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CStreamInSize`](../archive.lm2#L13325):**
 
 ```lm2
 archive\zstd\CStreamInSize()
@@ -1174,7 +1176,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_CStreamOutSize`](../archive.lm2#L13331):**
 
 ```lm2
 archive\zstd\CStreamOutSize()
@@ -1190,11 +1192,11 @@ archive\zstd\CStreamOutSize()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `param` | `ZSTD_dParameter` | Параметр исходного C-объявления. |
-| `value` | `int *` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `param` | `c.ZSTD_dParameter` | — |
+| `value` | `@int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_getParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter param , int * value )
@@ -1204,10 +1206,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_getParameter ( ZSTD_DCtx * dctx , ZSTD_dPara
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_DCtx_getParameter`](../archive.lm2#L12863):**
 
 ```lm2
-archive\zstd\DCtx_getParameter(dctx := input_dctx; param := input_param; value := input_value)
+archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1220,11 +1222,11 @@ archive\zstd\DCtx_getParameter(dctx := input_dctx; param := input_param; value :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
@@ -1240,10 +1242,10 @@ ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary ( ZSTD_DCtx * dctx , const void * di
 Вместо этого используйте ZSTD_DCtx_loadDictionary_byReference() для ссылки на содержимое словаря.
 Примечание 3: используйте ZSTD_DCtx_loadDictionary_advanced(), чтобы контролировать загрузку и интерпретацию содержимого словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_DCtx_loadDictionary`](../archive.lm2#L12949):**
 
 ```lm2
-archive\zstd\DCtx_loadDictionary(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize)
+archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1256,13 +1258,13 @@ archive\zstd\DCtx_loadDictionary(dctx := input_dctx; dict := input_dict; dictSiz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Параметр исходного C-объявления. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary_advanced ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
@@ -1272,10 +1274,10 @@ ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary_advanced ( ZSTD_DCtx * dctx , const 
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_DCtx_loadDictionary_advanced`](../archive.lm2#L12925):**
 
 ```lm2
-archive\zstd\DCtx_loadDictionary_advanced(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType)
+archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1288,11 +1290,11 @@ archive\zstd\DCtx_loadDictionary_advanced(dctx := input_dctx; dict := input_dict
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_loadDictionary_byReference ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
@@ -1302,10 +1304,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_loadDictionary_byReference ( ZSTD_DCtx * dct
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_DCtx_loadDictionary_byReference`](../archive.lm2#L12959):**
 
 ```lm2
-archive\zstd\DCtx_loadDictionary_byReference(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize)
+archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1318,10 +1320,10 @@ archive\zstd\DCtx_loadDictionary_byReference(dctx := input_dctx; dict := input_d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `ddict` | `const ZSTD_DDict *` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_refDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * ddict )
@@ -1341,10 +1343,10 @@ memory для таблицы выделяется при первом вызов
 Специально: ссылка на NULL DDict означает "return to no-dictionary mode".
 Примечание. 2: DDict только что упоминается, срок его службы должен пережить его использование из DCtx.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_DCtx_refDDict`](../archive.lm2#L12880):**
 
 ```lm2
-archive\zstd\DCtx_refDDict(dctx := input_dctx; ddict := input_ddict)
+archive\zstd\DCtx_refDDict(input_dctx input_ddict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1357,11 +1359,11 @@ archive\zstd\DCtx_refDDict(dctx := input_dctx; ddict := input_ddict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `prefix` | `const void *` | Параметр исходного C-объявления. |
-| `prefixSize` | `size_t` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `prefixSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_refPrefix ( ZSTD_DCtx * dctx , const void * prefix , size_t prefixSize )
@@ -1381,10 +1383,10 @@ ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only) сохраняет неиспол
 Используйте ZSTD_DCtx_refPrefix_advanced() для изменения dictMode (Экспериментальный раздел). Примечание 4: Ссылка на префикс необработанного содержимого практически не требует затрат ни процессора, ни memory.
 Полный словарь обходится дороже, так как требует построения таблиц.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_DCtx_refPrefix`](../archive.lm2#L12991):**
 
 ```lm2
-archive\zstd\DCtx_refPrefix(dctx := input_dctx; prefix := input_prefix; prefixSize := input_prefixSize)
+archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1397,12 +1399,12 @@ archive\zstd\DCtx_refPrefix(dctx := input_dctx; prefix := input_prefix; prefixSi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `prefix` | `const void *` | Параметр исходного C-объявления. |
-| `prefixSize` | `size_t` | Параметр исходного C-объявления. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `prefix` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `prefixSize` | `size_t` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_refPrefix_advanced ( ZSTD_DCtx * dctx , const void * prefix , size_t prefixSize , ZSTD_dictContentType_e dictContentType )
@@ -1412,10 +1414,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_refPrefix_advanced ( ZSTD_DCtx * dctx , cons
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_DCtx_refPrefix_advanced`](../archive.lm2#L12905):**
 
 ```lm2
-archive\zstd\DCtx_refPrefix_advanced(dctx := input_dctx; prefix := input_prefix; prefixSize := input_prefixSize; dictContentType := input_dictContentType)
+archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1428,10 +1430,10 @@ archive\zstd\DCtx_refPrefix_advanced(dctx := input_dctx; prefix := input_prefix;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `reset` | `ZSTD_ResetDirective` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `reset` | `c.ZSTD_ResetDirective` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_reset ( ZSTD_DCtx * dctx , ZSTD_ResetDirective reset )
@@ -1441,10 +1443,10 @@ ZSTDLIB_API size_t ZSTD_DCtx_reset ( ZSTD_DCtx * dctx , ZSTD_ResetDirective rese
 
 **Результат:** : 0 или error code, который можно проверить с помощью ZSTD_isError().
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_DCtx_reset`](../archive.lm2#L12829):**
 
 ```lm2
-archive\zstd\DCtx_reset(dctx := input_dctx; reset := input_reset)
+archive\zstd\DCtx_reset(input_dctx input_reset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1457,10 +1459,10 @@ archive\zstd\DCtx_reset(dctx := input_dctx; reset := input_reset)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `format` | `ZSTD_format_e` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `format` | `c.ZSTD_format_e` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setFormat ( ZSTD_DCtx * dctx , ZSTD_format_e format )
@@ -1468,7 +1470,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API si
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_DCtx_setFormat`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:2677](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2677)
 
@@ -1480,10 +1482,10 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API si
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `maxWindowSize` | `size_t` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `maxWindowSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setMaxWindowSize ( ZSTD_DCtx * dctx , size_t maxWindowSize )
@@ -1493,10 +1495,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setMaxWindowSize ( ZSTD_DCtx * dctx , size_t
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_DCtx_setMaxWindowSize`](../archive.lm2#L13112):**
 
 ```lm2
-archive\zstd\DCtx_setMaxWindowSize(dctx := input_dctx; maxWindowSize := input_maxWindowSize)
+archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1509,11 +1511,11 @@ archive\zstd\DCtx_setMaxWindowSize(dctx := input_dctx; maxWindowSize := input_ma
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `param` | `ZSTD_dParameter` | Параметр исходного C-объявления. |
-| `value` | `int` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `param` | `c.ZSTD_dParameter` | — |
+| `value` | `int` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_setParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter param , int value )
@@ -1523,10 +1525,10 @@ ZSTDLIB_API size_t ZSTD_DCtx_setParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter p
 
 **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_DCtx_setParameter`](../archive.lm2#L12847):**
 
 ```lm2
-archive\zstd\DCtx_setParameter(dctx := input_dctx; param := input_param; value := input_value)
+archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1569,7 +1571,7 @@ static void decompressFile_orDie(const char* fname)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_DStreamInSize`](../archive.lm2#L13337):**
 
 ```lm2
 archive\zstd\DStreamInSize()
@@ -1615,7 +1617,7 @@ ZSTDLIB_API size_t ZSTD_DStreamOutSize ( void )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_DStreamOutSize`](../archive.lm2#L13344):**
 
 ```lm2
 archive\zstd\DStreamOutSize()
@@ -1631,11 +1633,11 @@ archive\zstd\DStreamOutSize()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cPar` | `ZSTD_compressionParameters` | Параметр исходного C-объявления. |
-| `srcSize` | `unsigned long long` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `cPar` | `c.ZSTD_compressionParameters` | — |
+| `srcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_adjustCParams ( ZSTD_compressionParameters cPar , unsigned long long srcSize , size_t dictSize )
@@ -1645,10 +1647,10 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_adjustCParams ( ZSTD_compress
 
 **Native result:** `ZSTD_compressionParameters`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_adjustCParams`](../archive.lm2#L11545):**
 
 ```lm2
-archive\zstd\adjustCParams(cPar := input_cPar; srcSize := input_srcSize; dictSize := input_dictSize)
+archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1661,9 +1663,9 @@ archive\zstd\adjustCParams(cPar := input_cPar; srcSize := input_srcSize; dictSiz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cParam` | `ZSTD_cParameter` | Параметр исходного C-объявления. |
+| `cParam` | `c.ZSTD_cParameter` | — |
 
 ```c
 ZSTDLIB_API ZSTD_bounds ZSTD_cParam_getBounds ( ZSTD_cParameter cParam )
@@ -1675,10 +1677,10 @@ ZSTDLIB_API ZSTD_bounds ZSTD_cParam_getBounds ( ZSTD_cParameter cParam )
 - field статуса ошибки, которое необходимо проверить с помощью ZSTD_isError().
 - нижняя и верхняя границы, оба включительно
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_cParam_getBounds`](../archive.lm2#L11303):**
 
 ```lm2
-archive\zstd\cParam_getBounds(cParam := input_cParam)
+archive\zstd\cParam_getBounds(input_cParam)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1691,9 +1693,9 @@ archive\zstd\cParam_getBounds(cParam := input_cParam)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `ZSTD_compressionParameters` | Параметр исходного C-объявления. |
+| `params` | `c.ZSTD_compressionParameters` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_checkCParams ( ZSTD_compressionParameters params )
@@ -1703,10 +1705,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_checkCParams ( ZSTD_compressionParameters params 
 
 **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError())
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_checkCParams`](../archive.lm2#L11329):**
 
 ```lm2
-archive\zstd\checkCParams(params := input_params)
+archive\zstd\checkCParams(input_params)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1719,13 +1721,13 @@ archive\zstd\checkCParams(params := input_params)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress ( void * dst , size_t dstCapacity , const void * src , size_t srcSize , int compressionLevel )
@@ -1755,10 +1757,10 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_compress`](../archive.lm2#L12197):**
 
 ```lm2
-archive\zstd\compress(dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; compressionLevel := input_compressionLevel)
+archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1771,13 +1773,13 @@ archive\zstd\compress(dst := input_dst; dstCapacity := input_dstCapacity; src :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress2 ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -1787,10 +1789,10 @@ ZSTDLIB_API size_t ZSTD_compress2 ( ZSTD_CCtx * cctx , void * dst , size_t dstCa
 
 **Результат:** : сжатый размер, записанный в `dst` (<= `dstCapacity), или error code в случае сбоя (который можно проверить с помощью ZSTD_isError()).
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_compress2`](../archive.lm2#L12704):**
 
 ```lm2
-archive\zstd\compress2(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize)
+archive\zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1803,10 +1805,10 @@ archive\zstd\compress2(cctx := input_cctx; dst := input_dst; dstCapacity := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin ( ZSTD_CCtx * cctx , int compressionLevel )
@@ -1814,7 +1816,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_compressBegin`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:3100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3100)
 
@@ -1826,13 +1828,13 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `params` | `ZSTD_parameters` | Параметр исходного C-объявления. |
-| `pledgedSrcSize` | `unsigned long long` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `params` | `c.ZSTD_parameters` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )
@@ -1842,7 +1844,7 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 
 **Native result:** `ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_compressBegin_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114) · [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3114)
 
@@ -1852,10 +1854,10 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `cdict` | `const ZSTD_CDict *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cdict )
@@ -1865,7 +1867,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_compressBegin_usingCDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104) · [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3104)
 
@@ -1875,12 +1877,12 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx * const` | Параметр исходного C-объявления. |
-| `cdict` | `const ZSTD_CDict * const` | Параметр исходного C-объявления. |
-| `fParams` | `ZSTD_frameParameters const` | Параметр исходного C-объявления. |
-| `pledgedSrcSize` | `unsigned long long const` | Параметр исходного C-объявления. |
+| `cctx` | `c.lmx_archives_zstd_ZSTD_CCtx_const_0561fc1a9c` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_const_1e298ba293` | — |
+| `fParams` | `c.lmx_archives_zstd_ZSTD_frameParameters_const_88d9896050` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_const_06b6ef316a` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict_advanced ( ZSTD_CCtx * const cctx , const ZSTD_CDict * const cdict , ZSTD_frameParameters const fParams , unsigned long long const pledgedSrcSize )
@@ -1890,7 +1892,7 @@ parameter сжатия уже установлены в cdict. pledgedSrcSize д
 
 **Native result:** `ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_compressBegin_usingCDict_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117) · [zstd.h:3117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3117)
 
@@ -1900,12 +1902,12 @@ parameter сжатия уже установлены в cdict. pledgedSrcSize д
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingDict ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , int compressionLevel )
@@ -1913,7 +1915,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_compressBegin_usingDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:3102](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3102)
 
@@ -1925,13 +1927,13 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBlock ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -1939,7 +1941,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **Native result:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_compressBlock`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:3285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3285)
 
@@ -1951,9 +1953,9 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressBound ( size_t srcSize )
@@ -1983,10 +1985,10 @@ static void compress_orDie(const char* fname, const char* oname)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_compressBound`](../archive.lm2#L13570):**
 
 ```lm2
-archive\zstd\compressBound(srcSize := input_srcSize)
+archive\zstd\compressBound(input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1999,14 +2001,14 @@ archive\zstd\compressBound(srcSize := input_srcSize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressCCtx ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , int compressionLevel )
@@ -2016,10 +2018,10 @@ ZSTDLIB_API size_t ZSTD_compressCCtx ( ZSTD_CCtx * cctx , void * dst , size_t ds
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_compressCCtx`](../archive.lm2#L12630):**
 
 ```lm2
-archive\zstd\compressCCtx(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; compressionLevel := input_compressionLevel)
+archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2032,13 +2034,13 @@ archive\zstd\compressCCtx(cctx := input_cctx; dst := input_dst; dstCapacity := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressContinue ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -2046,7 +2048,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_compressContinue`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:3107](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3107)
 
@@ -2058,13 +2060,13 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressEnd ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -2072,7 +2074,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_compressEnd`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:3109](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3109)
 
@@ -2084,15 +2086,15 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `inSeqs` | `const ZSTD_Sequence *` | Параметр исходного C-объявления. |
-| `inSeqsSize` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `inSeqs` | `c.lmx_archives_zstd_readonly_ZSTD_Sequence_42a1f56c57` | — |
+| `inSeqsSize` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_compressSequences ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const ZSTD_Sequence * inSeqs , size_t inSeqsSize , const void * src , size_t srcSize )
@@ -2121,10 +2123,10 @@ ZSTD_c_repcodeResolution , что позволяет напрямую управ
 
 **Результат:** : окончательный сжатый размер или error code ZSTD.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_compressSequences`](../archive.lm2#L12576):**
 
 ```lm2
-archive\zstd\compressSequences(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; inSeqs := input_inSeqs; inSeqsSize := input_inSeqsSize; src := input_src; srcSize := input_srcSize)
+archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2137,17 +2139,17 @@ archive\zstd\compressSequences(cctx := input_cctx; dst := input_dst; dstCapacity
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `inSeqs` | `const ZSTD_Sequence *` | Параметр исходного C-объявления. |
-| `nbSequences` | `size_t` | Параметр исходного C-объявления. |
-| `literals` | `const void *` | Параметр исходного C-объявления. |
-| `litSize` | `size_t` | Параметр исходного C-объявления. |
-| `litBufCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `decompressedSize` | `size_t` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `inSeqs` | `c.lmx_archives_zstd_readonly_ZSTD_Sequence_42a1f56c57` | — |
+| `nbSequences` | `size_t` | — |
+| `literals` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `litSize` | `size_t` | — |
+| `litBufCapacity` | `size_t` | — |
+| `decompressedSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_compressSequencesAndLiterals ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const ZSTD_Sequence * inSeqs , size_t nbSequences , const void * literals , size_t litSize , size_t litBufCapacity , size_t decompressedSize )
@@ -2157,10 +2159,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressSequencesAndLiterals ( ZSTD_CCtx * cctx ,
 
 **Результат:** : окончательный сжатый размер или error code ZSTD.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L12607):**
 
 ```lm2
-archive\zstd\compressSequencesAndLiterals(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; inSeqs := input_inSeqs; nbSequences := input_nbSequences; literals := input_literals; litSize := input_litSize; litBufCapacity := input_litBufCapacity; decompressedSize := input_decompressedSize)
+archive\zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2173,11 +2175,11 @@ archive\zstd\compressSequencesAndLiterals(cctx := input_cctx; dst := input_dst; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Параметр исходного C-объявления. |
-| `output` | `ZSTD_outBuffer *` | Параметр исходного C-объявления. |
-| `input` | `ZSTD_inBuffer *` | Параметр исходного C-объявления. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `output` | `@c.ZSTD_outBuffer` | — |
+| `input` | `@c.ZSTD_inBuffer` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output , ZSTD_inBuffer * input )
@@ -2187,10 +2189,10 @@ ZSTDLIB_API size_t ZSTD_compressStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * o
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_compressStream`](../archive.lm2#L12812):**
 
 ```lm2
-archive\zstd\compressStream(zcs := input_zcs; output := input_output; input := input_input)
+archive\zstd\compressStream(input_zcs input_output input_input)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2203,12 +2205,12 @@ archive\zstd\compressStream(zcs := input_zcs; output := input_output; input := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `output` | `ZSTD_outBuffer *` | Параметр исходного C-объявления. |
-| `input` | `ZSTD_inBuffer *` | Параметр исходного C-объявления. |
-| `endOp` | `ZSTD_EndDirective` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `output` | `@c.ZSTD_outBuffer` | — |
+| `input` | `@c.ZSTD_inBuffer` | — |
+| `endOp` | `c.ZSTD_EndDirective` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compressStream2 ( ZSTD_CCtx * cctx , ZSTD_outBuffer * output , ZSTD_inBuffer * input , ZSTD_EndDirective endOp )
@@ -2238,10 +2240,10 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_compressStream2`](../archive.lm2#L12750):**
 
 ```lm2
-archive\zstd\compressStream2(cctx := input_cctx; output := input_output; input := input_input; endOp := input_endOp)
+archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2254,16 +2256,16 @@ archive\zstd\compressStream2(cctx := input_cctx; output := input_output; input :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `dstPos` | `size_t *` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `srcPos` | `size_t *` | Параметр исходного C-объявления. |
-| `endOp` | `ZSTD_EndDirective` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `dstPos` | `@size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `srcPos` | `@size_t` | — |
+| `endOp` | `c.ZSTD_EndDirective` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_compressStream2_simpleArgs ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , size_t * dstPos , const void * src , size_t srcSize , size_t * srcPos , ZSTD_EndDirective endOp )
@@ -2273,10 +2275,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressStream2_simpleArgs ( ZSTD_CCtx * cctx , v
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_compressStream2_simpleArgs`](../archive.lm2#L12730):**
 
 ```lm2
-archive\zstd\compressStream2_simpleArgs(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; dstPos := input_dstPos; src := input_src; srcSize := input_srcSize; srcPos := input_srcPos; endOp := input_endOp)
+archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos input_endOp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2289,16 +2291,16 @@ archive\zstd\compressStream2_simpleArgs(cctx := input_cctx; dst := input_dst; ds
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `params` | `ZSTD_parameters` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `params` | `c.ZSTD_parameters` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_compress2" ) ZSTDLIB_STATIC_API size_t ZSTD_compress_advanced ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize , ZSTD_parameters params )
@@ -2306,7 +2308,7 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2" ) ZSTDLIB_STATIC_API size_t ZSTD_compress
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_compress2" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_compress_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:2067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2067)
 
@@ -2318,14 +2320,14 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2" ) ZSTDLIB_STATIC_API size_t ZSTD_compress
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `cdict` | `const ZSTD_CDict *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress_usingCDict ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_CDict * cdict )
@@ -2355,10 +2357,10 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_compress_usingCDict`](../archive.lm2#L12681):**
 
 ```lm2
-archive\zstd\compress_usingCDict(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; cdict := input_cdict)
+archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2371,15 +2373,15 @@ archive\zstd\compress_usingCDict(cctx := input_cctx; dst := input_dst; dstCapaci
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `cdict` | `const ZSTD_CDict *` | Параметр исходного C-объявления. |
-| `fParams` | `ZSTD_frameParameters` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `fParams` | `c.ZSTD_frameParameters` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_STATIC_API size_t ZSTD_compress_usingCDict_advanced ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams )
@@ -2387,7 +2389,7 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_S
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_compress_usingCDict_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:2079](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2079)
 
@@ -2399,16 +2401,16 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_S
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `ctx` | `@c.ZSTD_CCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_compress_usingDict ( ZSTD_CCtx * ctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize , int compressionLevel )
@@ -2418,10 +2420,10 @@ ZSTDLIB_API size_t ZSTD_compress_usingDict ( ZSTD_CCtx * ctx , void * dst , size
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_compress_usingDict`](../archive.lm2#L12658):**
 
 ```lm2
-archive\zstd\compress_usingDict(ctx := input_ctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; dict := input_dict; dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2462,7 +2464,7 @@ saveFile_orDie(oname, cBuff, cSize);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createCCtx`](../archive.lm2#L13277):**
 
 ```lm2
 archive\zstd\createCCtx()
@@ -2492,7 +2494,7 @@ ZSTD_CCtx_params : Краткое руководство : - ZSTD_createCCtxPara
 
 **Native result:** `ZSTD_CCtx_params *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createCCtxParams`](../archive.lm2#L13289):**
 
 ```lm2
 archive\zstd\createCCtxParams()
@@ -2508,9 +2510,9 @@ archive\zstd\createCCtxParams()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `ZSTD_customMem` | Параметр исходного C-объявления. |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_createCCtx_advanced ( ZSTD_customMem customMem )
@@ -2518,10 +2520,10 @@ ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_createCCtx_advanced ( ZSTD_customMem customM
 
 **Native result:** `ZSTD_CCtx *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createCCtx_advanced`](../archive.lm2#L11339):**
 
 ```lm2
-archive\zstd\createCCtx_advanced(customMem := input_customMem)
+archive\zstd\createCCtx_advanced(input_customMem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2536,11 +2538,11 @@ archive\zstd\createCCtx_advanced(customMem := input_customMem)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_API ZSTD_CDict * ZSTD_createCDict ( const void * dictBuffer , size_t dictSize , int compressionLevel )
@@ -2570,10 +2572,10 @@ static void compress(const char* fname, const char* oname, const ZSTD_CDict* cdi
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createCDict`](../archive.lm2#L11844):**
 
 ```lm2
-archive\zstd\createCDict(dictBuffer := input_dictBuffer; dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2586,14 +2588,14 @@ archive\zstd\createCDict(dictBuffer := input_dictBuffer; dictSize := input_dictS
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Параметр исходного C-объявления. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Параметр исходного C-объявления. |
-| `cParams` | `ZSTD_compressionParameters` | Параметр исходного C-объявления. |
-| `customMem` | `ZSTD_customMem` | Параметр исходного C-объявления. |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `cParams` | `c.ZSTD_compressionParameters` | — |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_compressionParameters cParams , ZSTD_customMem customMem )
@@ -2601,10 +2603,10 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced ( const void * dict , 
 
 **Native result:** `ZSTD_CDict *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createCDict_advanced`](../archive.lm2#L11805):**
 
 ```lm2
-archive\zstd\createCDict_advanced(dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; cParams := input_cParams; customMem := input_customMem)
+archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2619,14 +2621,14 @@ archive\zstd\createCDict_advanced(dict := input_dict; dictSize := input_dictSize
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Параметр исходного C-объявления. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Параметр исходного C-объявления. |
-| `cctxParams` | `const ZSTD_CCtx_params *` | Параметр исходного C-объявления. |
-| `customMem` | `ZSTD_customMem` | Параметр исходного C-объявления. |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `cctxParams` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced2 ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , const ZSTD_CCtx_params * cctxParams , ZSTD_customMem customMem )
@@ -2636,10 +2638,10 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced2 ( const void * dict ,
 
 **Native result:** `ZSTD_CDict *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createCDict_advanced2`](../archive.lm2#L11826):**
 
 ```lm2
-archive\zstd\createCDict_advanced2(dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; cctxParams := input_cctxParams; customMem := input_customMem)
+archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2652,11 +2654,11 @@ archive\zstd\createCDict_advanced2(dict := input_dict; dictSize := input_dictSiz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_byReference ( const void * dictBuffer , size_t dictSize , int compressionLevel )
@@ -2666,10 +2668,10 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_byReference ( const void * dict
 
 **Native result:** `ZSTD_CDict *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createCDict_byReference`](../archive.lm2#L11854):**
 
 ```lm2
-archive\zstd\createCDict_byReference(dictBuffer := input_dictBuffer; dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2690,7 +2692,7 @@ ZSTDLIB_API ZSTD_CStream * ZSTD_createCStream ( void )
 
 **Native result:** `ZSTD_CStream *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createCStream`](../archive.lm2#L13297):**
 
 ```lm2
 archive\zstd\createCStream()
@@ -2708,9 +2710,9 @@ archive\zstd\createCStream()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `ZSTD_customMem` | Параметр исходного C-объявления. |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_createCStream_advanced ( ZSTD_customMem customMem )
@@ -2718,10 +2720,10 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_createCStream_advanced ( ZSTD_customMem c
 
 **Native result:** `ZSTD_CStream *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createCStream_advanced`](../archive.lm2#L11348):**
 
 ```lm2
-archive\zstd\createCStream_advanced(customMem := input_customMem)
+archive\zstd\createCStream_advanced(input_customMem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2764,7 +2766,7 @@ CHECK(dSize == rSize, "Impossible because zstd will check this condition!");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createDCtx`](../archive.lm2#L13305):**
 
 ```lm2
 archive\zstd\createDCtx()
@@ -2782,9 +2784,9 @@ archive\zstd\createDCtx()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `ZSTD_customMem` | Параметр исходного C-объявления. |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_createDCtx_advanced ( ZSTD_customMem customMem )
@@ -2792,10 +2794,10 @@ ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_createDCtx_advanced ( ZSTD_customMem customM
 
 **Native result:** `ZSTD_DCtx *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createDCtx_advanced`](../archive.lm2#L11357):**
 
 ```lm2
-archive\zstd\createDCtx_advanced(customMem := input_customMem)
+archive\zstd\createDCtx_advanced(input_customMem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2810,10 +2812,10 @@ archive\zstd\createDCtx_advanced(customMem := input_customMem)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict ( const void * dictBuffer , size_t dictSize )
@@ -2843,10 +2845,10 @@ static void decompress(const char* fname, const ZSTD_DDict* ddict)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createDDict`](../archive.lm2#L11613):**
 
 ```lm2
-archive\zstd\createDDict(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+archive\zstd\createDDict(input_dictBuffer input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2859,13 +2861,13 @@ archive\zstd\createDDict(dictBuffer := input_dictBuffer; dictSize := input_dictS
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Параметр исходного C-объявления. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Параметр исходного C-объявления. |
-| `customMem` | `ZSTD_customMem` | Параметр исходного C-объявления. |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DDict * ZSTD_createDDict_advanced ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_customMem customMem )
@@ -2873,10 +2875,10 @@ ZSTDLIB_STATIC_API ZSTD_DDict * ZSTD_createDDict_advanced ( const void * dict , 
 
 **Native result:** `ZSTD_DDict *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createDDict_advanced`](../archive.lm2#L11785):**
 
 ```lm2
-archive\zstd\createDDict_advanced(dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; customMem := input_customMem)
+archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2891,10 +2893,10 @@ archive\zstd\createDDict_advanced(dict := input_dict; dictSize := input_dictSize
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `dictBuffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict_byReference ( const void * dictBuffer , size_t dictSize )
@@ -2904,10 +2906,10 @@ ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict_byReference ( const void * dictBuffer 
 
 **Native result:** `ZSTD_DDict *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createDDict_byReference`](../archive.lm2#L11622):**
 
 ```lm2
-archive\zstd\createDDict_byReference(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2928,7 +2930,7 @@ ZSTDLIB_API ZSTD_DStream * ZSTD_createDStream ( void )
 
 **Native result:** `ZSTD_DStream *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createDStream`](../archive.lm2#L13313):**
 
 ```lm2
 archive\zstd\createDStream()
@@ -2946,9 +2948,9 @@ archive\zstd\createDStream()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `ZSTD_customMem` | Параметр исходного C-объявления. |
+| `customMem` | `c.ZSTD_customMem` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_createDStream_advanced ( ZSTD_customMem customMem )
@@ -2956,10 +2958,10 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_createDStream_advanced ( ZSTD_customMem c
 
 **Native result:** `ZSTD_DStream *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createDStream_advanced`](../archive.lm2#L11366):**
 
 ```lm2
-archive\zstd\createDStream_advanced(customMem := input_customMem)
+archive\zstd\createDStream_advanced(input_customMem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2974,9 +2976,9 @@ archive\zstd\createDStream_advanced(customMem := input_customMem)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `numThreads` | `size_t` | Параметр исходного C-объявления. |
+| `numThreads` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_threadPool * ZSTD_createThreadPool ( size_t numThreads )
@@ -2984,10 +2986,10 @@ ZSTDLIB_STATIC_API ZSTD_threadPool * ZSTD_createThreadPool ( size_t numThreads )
 
 **Native result:** `ZSTD_threadPool *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_createThreadPool`](../archive.lm2#L13539):**
 
 ```lm2
-archive\zstd\createThreadPool(numThreads := input_numThreads)
+archive\zstd\createThreadPool(input_numThreads)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3002,9 +3004,9 @@ archive\zstd\createThreadPool(numThreads := input_numThreads)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dParam` | `ZSTD_dParameter` | Параметр исходного C-объявления. |
+| `dParam` | `c.ZSTD_dParameter` | — |
 
 ```c
 ZSTDLIB_API ZSTD_bounds ZSTD_dParam_getBounds ( ZSTD_dParameter dParam )
@@ -3016,10 +3018,10 @@ ZSTDLIB_API ZSTD_bounds ZSTD_dParam_getBounds ( ZSTD_dParameter dParam )
 - field статуса ошибки, которое необходимо проверить с помощью ZSTD_isError().
 - как нижняя, так и верхняя границы включительно
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_dParam_getBounds`](../archive.lm2#L11380):**
 
 ```lm2
-archive\zstd\dParam_getBounds(dParam := input_dParam)
+archive\zstd\dParam_getBounds(input_dParam)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3032,10 +3034,10 @@ archive\zstd\dParam_getBounds(dParam := input_dParam)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `windowSize` | `unsigned long long` | Параметр исходного C-объявления. |
-| `frameContentSize` | `unsigned long long` | Параметр исходного C-объявления. |
+| `windowSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `frameContentSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windowSize , unsigned long long frameContentSize )
@@ -3045,10 +3047,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windo
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_decodingBufferSize_min`](../archive.lm2#L11506):**
 
 ```lm2
-archive\zstd\decodingBufferSize_min(windowSize := input_windowSize; frameContentSize := input_frameContentSize)
+archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3061,12 +3063,12 @@ archive\zstd\decodingBufferSize_min(windowSize := input_windowSize; frameContent
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `compressedSize` | `size_t` | Параметр исходного C-объявления. |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `compressedSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompress ( void * dst , size_t dstCapacity , const void * src , size_t compressedSize )
@@ -3097,10 +3099,10 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_decompress`](../archive.lm2#L12174):**
 
 ```lm2
-archive\zstd\decompress(dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; compressedSize := input_compressedSize)
+archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3113,9 +3115,9 @@ archive\zstd\decompress(dst := input_dst; dstCapacity := input_dstCapacity; src 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin ( ZSTD_DCtx * dctx )
@@ -3125,10 +3127,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin ( ZSTD_DCtx * dctx )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_decompressBegin`](../archive.lm2#L13442):**
 
 ```lm2
-archive\zstd\decompressBegin(dctx := input_dctx)
+archive\zstd\decompressBegin(input_dctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3141,10 +3143,10 @@ archive\zstd\decompressBegin(dctx := input_dctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `ddict` | `const ZSTD_DDict *` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * ddict )
@@ -3152,10 +3154,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDDict ( ZSTD_DCtx * dctx , c
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_decompressBegin_usingDDict`](../archive.lm2#L12886):**
 
 ```lm2
-archive\zstd\decompressBegin_usingDDict(dctx := input_dctx; ddict := input_ddict)
+archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3170,11 +3172,11 @@ archive\zstd\decompressBegin_usingDDict(dctx := input_dctx; ddict := input_ddict
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDict ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
@@ -3182,10 +3184,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDict ( ZSTD_DCtx * dctx , co
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_decompressBegin_usingDict`](../archive.lm2#L12966):**
 
 ```lm2
-archive\zstd\decompressBegin_usingDict(dctx := input_dctx; dict := input_dict; dictSize := input_dictSize)
+archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3200,13 +3202,13 @@ archive\zstd\decompressBegin_usingDict(dctx := input_dctx; dict := input_dict; d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_decompressBlock ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -3214,7 +3216,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **Native result:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_decompressBlock`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:3287](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3287)
 
@@ -3226,10 +3228,10 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API unsigned long long ZSTD_decompressBound ( const void * src , size_t srcSize )
@@ -3246,10 +3248,10 @@ note 2 : верхняя граница является точной, когда
 примечание 3: если field размера в распакованном виде недоступно, верхняя граница для этого frame рассчитывается по формуле:
 верхняя граница = # блоков * мин(128 KB, Window_Size)
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_decompressBound`](../archive.lm2#L11679):**
 
 ```lm2
-archive\zstd\decompressBound(src := input_src; srcSize := input_srcSize)
+archive\zstd\decompressBound(input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3262,13 +3264,13 @@ archive\zstd\decompressBound(src := input_src; srcSize := input_srcSize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | Должен точно совпадать с ожидаемым числом bytes (см. ZSTD_nextSrcSizeToDecompress()). |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressContinue ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -3278,15 +3280,15 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressContinue ( ZSTD_DCtx * dctx , void * ds
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_decompressContinue`](../archive.lm2#L13037):**
 
 ```lm2
-archive\zstd\decompressContinue(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize)
+archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [zstd.h:3212](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3212) · [zstd.h:3218](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3218)
+Источник: [zstd.h:3212](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3212) · [zstd.h:3218](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3218) · [zstd.c:44444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L44444)
 
 
 <a id="method-capi_bfaccc708e5dbecf"></a>
@@ -3294,13 +3296,13 @@ archive\zstd\decompressContinue(dctx := input_dctx; dst := input_dst; dstCapacit
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompressDCtx ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
@@ -3310,10 +3312,10 @@ ZSTDLIB_API size_t ZSTD_decompressDCtx ( ZSTD_DCtx * dctx , void * dst , size_t 
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_decompressDCtx`](../archive.lm2#L13049):**
 
 ```lm2
-archive\zstd\decompressDCtx(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize)
+archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3326,11 +3328,11 @@ archive\zstd\decompressDCtx(dctx := input_dctx; dst := input_dst; dstCapacity :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `ZSTD_DStream *` | Параметр исходного C-объявления. |
-| `output` | `ZSTD_outBuffer *` | Параметр исходного C-объявления. |
-| `input` | `ZSTD_inBuffer *` | Параметр исходного C-объявления. |
+| `zds` | `@c.ZSTD_DStream` | — |
+| `output` | `@c.ZSTD_outBuffer` | — |
+| `input` | `@c.ZSTD_inBuffer` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompressStream ( ZSTD_DStream * zds , ZSTD_outBuffer * output , ZSTD_inBuffer * input )
@@ -3366,10 +3368,10 @@ if (isEmpty) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_decompressStream`](../archive.lm2#L13138):**
 
 ```lm2
-archive\zstd\decompressStream(zds := input_zds; output := input_output; input := input_input)
+archive\zstd\decompressStream(input_zds input_output input_input)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3382,15 +3384,15 @@ archive\zstd\decompressStream(zds := input_zds; output := input_output; input :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `dstPos` | `size_t *` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `srcPos` | `size_t *` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `dstPos` | `@size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `srcPos` | `@size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressStream_simpleArgs ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , size_t * dstPos , const void * src , size_t srcSize , size_t * srcPos )
@@ -3400,10 +3402,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressStream_simpleArgs ( ZSTD_DCtx * dctx , 
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L13096):**
 
 ```lm2
-archive\zstd\decompressStream_simpleArgs(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; dstPos := input_dstPos; src := input_src; srcSize := input_srcSize; srcPos := input_srcPos)
+archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3416,14 +3418,14 @@ archive\zstd\decompressStream_simpleArgs(dctx := input_dctx; dst := input_dst; d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `ddict` | `const ZSTD_DDict *` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompress_usingDDict ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_DDict * ddict )
@@ -3453,10 +3455,10 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_decompress_usingDDict`](../archive.lm2#L13072):**
 
 ```lm2
-archive\zstd\decompress_usingDDict(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; ddict := input_ddict)
+archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3469,15 +3471,15 @@ archive\zstd\decompress_usingDDict(dctx := input_dctx; dst := input_dst; dstCapa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_decompress_usingDict ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize )
@@ -3487,10 +3489,10 @@ ZSTDLIB_API size_t ZSTD_decompress_usingDict ( ZSTD_DCtx * dctx , void * dst , s
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_decompress_usingDict`](../archive.lm2#L13016):**
 
 ```lm2
-archive\zstd\decompress_usingDict(dctx := input_dctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; dict := input_dict; dictSize := input_dictSize)
+archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3503,9 +3505,9 @@ archive\zstd\decompress_usingDict(dctx := input_dctx; dst := input_dst; dstCapac
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const void *` | Сжатый frame(ы) |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | Сжатый frame(ы) |
 | `srcSize` | `size_t` | Размер сжатого frame(ов) |
 
 ```c
@@ -3529,10 +3531,10 @@ v v v
 
 **Результат:** Запас декомпрессии или ошибка, которую можно проверить с помощью ZSTD_isError().
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_decompressionMargin`](../archive.lm2#L11725):**
 
 ```lm2
-archive\zstd\decompressionMargin(src := input_src; srcSize := input_srcSize)
+archive\zstd\decompressionMargin(input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3555,7 +3557,7 @@ ZSTDLIB_API int ZSTD_defaultCLevel ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_defaultCLevel`](../archive.lm2#L13248):**
 
 ```lm2
 archive\zstd\defaultCLevel()
@@ -3571,10 +3573,10 @@ archive\zstd\defaultCLevel()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Параметр исходного C-объявления. |
-| `output` | `ZSTD_outBuffer *` | Параметр исходного C-объявления. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `output` | `@c.ZSTD_outBuffer` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_endStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output )
@@ -3584,10 +3586,10 @@ ZSTDLIB_API size_t ZSTD_endStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_endStream`](../archive.lm2#L12788):**
 
 ```lm2
-archive\zstd\endStream(zcs := input_zcs; output := input_output)
+archive\zstd\endStream(input_zcs input_output)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3600,9 +3602,9 @@ archive\zstd\endStream(zcs := input_zcs; output := input_output)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `maxCompressionLevel` | `int` | Параметр исходного C-объявления. |
+| `maxCompressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize ( int maxCompressionLevel )
@@ -3624,10 +3626,10 @@ ZSTD_estimateCCtxSize_usingCCtxParams() вернет error code, если ZSTD_c
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_estimateCCtxSize`](../archive.lm2#L11519):**
 
 ```lm2
-archive\zstd\estimateCCtxSize(maxCompressionLevel := input_maxCompressionLevel)
+archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3640,9 +3642,9 @@ archive\zstd\estimateCCtxSize(maxCompressionLevel := input_maxCompressionLevel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `const ZSTD_CCtx_params *` | Параметр исходного C-объявления. |
+| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCCtxParams ( const ZSTD_CCtx_params * params )
@@ -3650,10 +3652,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCCtxParams ( const ZSTD_CCt
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_estimateCCtxSize_usingCCtxParams`](../archive.lm2#L11414):**
 
 ```lm2
-archive\zstd\estimateCCtxSize_usingCCtxParams(params := input_params)
+archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3668,9 +3670,9 @@ archive\zstd\estimateCCtxSize_usingCCtxParams(params := input_params)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cParams` | `ZSTD_compressionParameters` | Параметр исходного C-объявления. |
+| `cParams` | `c.ZSTD_compressionParameters` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCParams ( ZSTD_compressionParameters cParams )
@@ -3678,10 +3680,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCParams ( ZSTD_compressionP
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_estimateCCtxSize_usingCParams`](../archive.lm2#L11313):**
 
 ```lm2
-archive\zstd\estimateCCtxSize_usingCParams(cParams := input_cParams)
+archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3696,10 +3698,10 @@ archive\zstd\estimateCCtxSize_usingCParams(cParams := input_cParams)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `dictSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize ( size_t dictSize , int compressionLevel )
@@ -3709,10 +3711,10 @@ ZSTD_estimate?DictSize() : ZSTD_estimateCDictSize() будет делать ст
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_estimateCDictSize`](../archive.lm2#L13229):**
 
 ```lm2
-archive\zstd\estimateCDictSize(dictSize := input_dictSize; compressionLevel := input_compressionLevel)
+archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3725,11 +3727,11 @@ archive\zstd\estimateCDictSize(dictSize := input_dictSize; compressionLevel := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `cParams` | `ZSTD_compressionParameters` | Параметр исходного C-объявления. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Параметр исходного C-объявления. |
+| `dictSize` | `size_t` | — |
+| `cParams` | `c.ZSTD_compressionParameters` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize_advanced ( size_t dictSize , ZSTD_compressionParameters cParams , ZSTD_dictLoadMethod_e dictLoadMethod )
@@ -3737,10 +3739,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize_advanced ( size_t dictSize , ZS
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_estimateCDictSize_advanced`](../archive.lm2#L13201):**
 
 ```lm2
-archive\zstd\estimateCDictSize_advanced(dictSize := input_dictSize; cParams := input_cParams; dictLoadMethod := input_dictLoadMethod)
+archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3755,9 +3757,9 @@ archive\zstd\estimateCDictSize_advanced(dictSize := input_dictSize; cParams := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `maxCompressionLevel` | `int` | Параметр исходного C-объявления. |
+| `maxCompressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize ( int maxCompressionLevel )
@@ -3772,10 +3774,10 @@ ZSTD_estimateCStreamSize() предоставит достаточно боль�
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_estimateCStreamSize`](../archive.lm2#L11528):**
 
 ```lm2
-archive\zstd\estimateCStreamSize(maxCompressionLevel := input_maxCompressionLevel)
+archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3788,9 +3790,9 @@ archive\zstd\estimateCStreamSize(maxCompressionLevel := input_maxCompressionLeve
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `const ZSTD_CCtx_params *` | Параметр исходного C-объявления. |
+| `params` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_params_7642bcfafc` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCCtxParams ( const ZSTD_CCtx_params * params )
@@ -3798,10 +3800,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCCtxParams ( const ZSTD_
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_estimateCStreamSize_usingCCtxParams`](../archive.lm2#L11419):**
 
 ```lm2
-archive\zstd\estimateCStreamSize_usingCCtxParams(params := input_params)
+archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3816,9 +3818,9 @@ archive\zstd\estimateCStreamSize_usingCCtxParams(params := input_params)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cParams` | `ZSTD_compressionParameters` | Параметр исходного C-объявления. |
+| `cParams` | `c.ZSTD_compressionParameters` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCParams ( ZSTD_compressionParameters cParams )
@@ -3826,10 +3828,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCParams ( ZSTD_compressi
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_estimateCStreamSize_usingCParams`](../archive.lm2#L11318):**
 
 ```lm2
-archive\zstd\estimateCStreamSize_usingCParams(cParams := input_cParams)
+archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3852,7 +3854,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDCtxSize ( void )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_estimateDCtxSize`](../archive.lm2#L13349):**
 
 ```lm2
 archive\zstd\estimateDCtxSize()
@@ -3870,10 +3872,10 @@ archive\zstd\estimateDCtxSize()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Параметр исходного C-объявления. |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDDictSize ( size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod )
@@ -3881,10 +3883,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDDictSize ( size_t dictSize , ZSTD_dictLo
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_estimateDDictSize`](../archive.lm2#L13213):**
 
 ```lm2
-archive\zstd\estimateDDictSize(dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod)
+archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3899,9 +3901,9 @@ archive\zstd\estimateDDictSize(dictSize := input_dictSize; dictLoadMethod := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `maxWindowSize` | `size_t` | Параметр исходного C-объявления. |
+| `maxWindowSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize ( size_t maxWindowSize )
@@ -3909,10 +3911,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize ( size_t maxWindowSize )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_estimateDStreamSize`](../archive.lm2#L13530):**
 
 ```lm2
-archive\zstd\estimateDStreamSize(maxWindowSize := input_maxWindowSize)
+archive\zstd\estimateDStreamSize(input_maxWindowSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3927,10 +3929,10 @@ archive\zstd\estimateDStreamSize(maxWindowSize := input_maxWindowSize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize_fromFrame ( const void * src , size_t srcSize )
@@ -3938,10 +3940,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize_fromFrame ( const void * src 
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_estimateDStreamSize_fromFrame`](../archive.lm2#L11731):**
 
 ```lm2
-archive\zstd\estimateDStreamSize_fromFrame(src := input_src; srcSize := input_srcSize)
+archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3956,10 +3958,10 @@ archive\zstd\estimateDStreamSize_fromFrame(src := input_src; srcSize := input_sr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API unsigned long long ZSTD_findDecompressedSize ( const void * src , size_t srcSize )
@@ -3981,10 +3983,10 @@ note 2 : распакованный размер всегда присутств
 Каждое приложение может устанавливать свои собственные ограничения.
 Примечание. 5 : ZSTD_findDecompressedSize  обрабатывает несколько frame, поэтому он должен пройти через вход, чтобы прочитать каждый содержащийся заголовок frame.  Это быстро, поскольку большая часть данных пропускается, однако это означает, что все данные frame должны присутствовать и действительны.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_findDecompressedSize`](../archive.lm2#L11699):**
 
 ```lm2
-archive\zstd\findDecompressedSize(src := input_src; srcSize := input_srcSize)
+archive\zstd\findDecompressedSize(input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3997,10 +3999,10 @@ archive\zstd\findDecompressedSize(src := input_src; srcSize := input_srcSize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_findFrameCompressedSize ( const void * src , size_t srcSize )
@@ -4011,10 +4013,10 @@ ZSTDLIB_API size_t ZSTD_findFrameCompressedSize ( const void * src , size_t srcS
 **Результат:** : сжатый размер первого frame, начиная с `src`, подходящий для передачи от `srcSize` до `ZSTD_decompress` или аналогичного, или error code, если введенные данные недействительны. Примечание 1: этот method называется _find*(), потому что недостаточно прочитать заголовок, возможно, ему придется сканировать содержимое frame, чтобы достичь его конца.
 Примечание 2: этот method также работает с пропускаемыми frame. В этом случае он возвращает размер всего пропускаемого frame, который всегда равен размеру его содержимого + 8 byte для заголовков.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_findFrameCompressedSize`](../archive.lm2#L11744):**
 
 ```lm2
-archive\zstd\findFrameCompressedSize(src := input_src; srcSize := input_srcSize)
+archive\zstd\findFrameCompressedSize(input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4027,10 +4029,10 @@ archive\zstd\findFrameCompressedSize(src := input_src; srcSize := input_srcSize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Параметр исходного C-объявления. |
-| `output` | `ZSTD_outBuffer *` | Параметр исходного C-объявления. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `output` | `@c.ZSTD_outBuffer` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_flushStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output )
@@ -4040,10 +4042,10 @@ ZSTDLIB_API size_t ZSTD_flushStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * outp
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_flushStream`](../archive.lm2#L12795):**
 
 ```lm2
-archive\zstd\flushStream(zcs := input_zcs; output := input_output)
+archive\zstd\flushStream(input_zcs input_output)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4056,10 +4058,10 @@ archive\zstd\flushStream(zcs := input_zcs; output := input_output)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_frameHeaderSize ( const void * src , size_t srcSize )
@@ -4069,10 +4071,10 @@ srcSize должен быть достаточно большим, то есть
 
 **Результат:** : размер заголовка frame или error code (если srcSize слишком мал)
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_frameHeaderSize`](../archive.lm2#L11752):**
 
 ```lm2
-archive\zstd\frameHeaderSize(src := input_src; srcSize := input_srcSize)
+archive\zstd\frameHeaderSize(input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4085,9 +4087,9 @@ archive\zstd\frameHeaderSize(src := input_src; srcSize := input_srcSize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeCCtx ( ZSTD_CCtx * cctx )
@@ -4117,10 +4119,10 @@ static char* createOutFilename_orDie(const char* filename)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_freeCCtx`](../archive.lm2#L13369):**
 
 ```lm2
-archive\zstd\freeCCtx(cctx := input_cctx)
+archive\zstd\freeCCtx(input_cctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4133,9 +4135,9 @@ archive\zstd\freeCCtx(cctx := input_cctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `ZSTD_CCtx_params *` | Параметр исходного C-объявления. |
+| `params` | `@c.ZSTD_CCtx_params` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_freeCCtxParams ( ZSTD_CCtx_params * params )
@@ -4145,10 +4147,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_freeCCtxParams ( ZSTD_CCtx_params * params )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_freeCCtxParams`](../archive.lm2#L13397):**
 
 ```lm2
-archive\zstd\freeCCtxParams(params := input_params)
+archive\zstd\freeCCtxParams(input_params)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4161,9 +4163,9 @@ archive\zstd\freeCCtxParams(params := input_params)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `CDict` | `ZSTD_CDict *` | Параметр исходного C-объявления. |
+| `CDict` | `@c.ZSTD_CDict` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeCDict ( ZSTD_CDict * CDict )
@@ -4189,10 +4191,10 @@ function освобождает memory, выделенную ZSTD_createCDict().
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_freeCDict`](../archive.lm2#L13408):**
 
 ```lm2
-archive\zstd\freeCDict(CDict := input_CDict)
+archive\zstd\freeCDict(input_CDict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4205,9 +4207,9 @@ archive\zstd\freeCDict(CDict := input_CDict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Параметр исходного C-объявления. |
+| `zcs` | `@c.ZSTD_CStream` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeCStream ( ZSTD_CStream * zcs )
@@ -4217,10 +4219,10 @@ ZSTDLIB_API size_t ZSTD_freeCStream ( ZSTD_CStream * zcs )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_freeCStream`](../archive.lm2#L13419):**
 
 ```lm2
-archive\zstd\freeCStream(zcs := input_zcs)
+archive\zstd\freeCStream(input_zcs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4233,9 +4235,9 @@ archive\zstd\freeCStream(zcs := input_zcs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeDCtx ( ZSTD_DCtx * dctx )
@@ -4265,10 +4267,10 @@ int main(int argc, const char** argv)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_freeDCtx`](../archive.lm2#L13448):**
 
 ```lm2
-archive\zstd\freeDCtx(dctx := input_dctx)
+archive\zstd\freeDCtx(input_dctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4281,9 +4283,9 @@ archive\zstd\freeDCtx(dctx := input_dctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ddict` | `ZSTD_DDict *` | Параметр исходного C-объявления. |
+| `ddict` | `@c.ZSTD_DDict` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeDDict ( ZSTD_DDict * ddict )
@@ -4309,10 +4311,10 @@ function освобождает memory, выделенную с помощью Z
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_freeDDict`](../archive.lm2#L13464):**
 
 ```lm2
-archive\zstd\freeDDict(ddict := input_ddict)
+archive\zstd\freeDDict(input_ddict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4325,9 +4327,9 @@ archive\zstd\freeDDict(ddict := input_ddict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `ZSTD_DStream *` | Параметр исходного C-объявления. |
+| `zds` | `@c.ZSTD_DStream` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_freeDStream ( ZSTD_DStream * zds )
@@ -4337,10 +4339,10 @@ ZSTDLIB_API size_t ZSTD_freeDStream ( ZSTD_DStream * zds )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_freeDStream`](../archive.lm2#L13475):**
 
 ```lm2
-archive\zstd\freeDStream(zds := input_zds)
+archive\zstd\freeDStream(input_zds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4353,9 +4355,9 @@ archive\zstd\freeDStream(zds := input_zds)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `ZSTD_threadPool *` | Параметр исходного C-объявления. |
+| `pool` | `@c.ZSTD_threadPool` | — |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )
@@ -4365,10 +4367,10 @@ ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_freeThreadPool`](../archive.lm2#L13492):**
 
 ```lm2
-archive\zstd\freeThreadPool(pool := input_pool)
+archive\zstd\freeThreadPool(input_pool)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4381,13 +4383,13 @@ archive\zstd\freeThreadPool(pool := input_pool)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zc` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `outSeqs` | `ZSTD_Sequence *` | Параметр исходного C-объявления. |
-| `outSeqsCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `zc` | `@c.ZSTD_CCtx` | Compression context для ZSTD_compress2(). Установите на нём необходимые параметры compression. |
+| `outSeqs` | `@c.ZSTD_Sequence` | Выходной buffer sequences размером `outSeqsSize` |
+| `outSeqsCapacity` | `size_t` | Размер выходного buffer sequences. ZSTD_sequenceBound(srcSize) задаёт верхнюю границу числа sequences, которые могут быть созданы. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | Source buffer размером `srcSize.`, из которого создаются sequences. |
+| `srcSize` | `size_t` | Размер source buffer. |
 
 ```c
 ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences()" ) ZSTDLIB_STATIC_API size_t ZSTD_generateSequences ( ZSTD_CCtx * zc , ZSTD_Sequence * outSeqs , size_t outSeqsCapacity , const void * src , size_t srcSize )
@@ -4395,11 +4397,9 @@ ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences
 
 **Native result:** `ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences()" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_generateSequences`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
-Источник: [zstd.h:1695](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1695)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [zstd.h:1695](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1695) · [zstd.c:6089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6089) · [zstd.c:6090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6090) · [zstd.c:6093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6093) · [zstd.c:6094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6094) · [zstd.c:6087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L6087)
 
 
 <a id="method-capi_6d220f0cceac8118"></a>
@@ -4407,9 +4407,9 @@ ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `const ZSTD_CCtx *` | Параметр исходного C-объявления. |
+| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_getBlockSize ( const ZSTD_CCtx * cctx )
@@ -4417,7 +4417,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **Native result:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_getBlockSize`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:3283](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3283)
 
@@ -4429,11 +4429,11 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
-| `estimatedSrcSize` | `unsigned long long` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `compressionLevel` | `int` | — |
+| `estimatedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_getCParams ( int compressionLevel , unsigned long long estimatedSrcSize , size_t dictSize )
@@ -4442,10 +4442,10 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_getCParams ( int compressionL
 **Результат:** structure ZSTD_compressionParameters для выбранного уровня сжатия и расчетное значение srcSize.
 `estimatedSrcSize`  не являются обязательными, выберите 0, если неизвестно.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_getCParams`](../archive.lm2#L11870):**
 
 ```lm2
-archive\zstd\getCParams(compressionLevel := input_compressionLevel; estimatedSrcSize := input_estimatedSrcSize; dictSize := input_dictSize)
+archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4458,10 +4458,10 @@ archive\zstd\getCParams(compressionLevel := input_compressionLevel; estimatedSrc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) ZSTDLIB_API unsigned long long ZSTD_getDecompressedSize ( const void * src , size_t srcSize )
@@ -4469,7 +4469,7 @@ ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) ZSTDLIB_API unsigned 
 
 **Native result:** `ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) unsigned long long`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_getDecompressedSize`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:214](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L214)
 
@@ -4481,9 +4481,9 @@ ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) ZSTDLIB_API unsigned 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdict` | `const ZSTD_CDict *` | Параметр исходного C-объявления. |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromCDict ( const ZSTD_CDict * cdict )
@@ -4493,10 +4493,10 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromCDict ( const ZSTD_CDict * cdict )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_getDictID_fromCDict`](../archive.lm2#L11441):**
 
 ```lm2
-archive\zstd\getDictID_fromCDict(cdict := input_cdict)
+archive\zstd\getDictID_fromCDict(input_cdict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4509,9 +4509,9 @@ archive\zstd\getDictID_fromCDict(cdict := input_cdict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ddict` | `const ZSTD_DDict *` | Параметр исходного C-объявления. |
+| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromDDict ( const ZSTD_DDict * ddict )
@@ -4541,10 +4541,10 @@ CHECK(actualDictID == expectedDictID,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_getDictID_fromDDict`](../archive.lm2#L11483):**
 
 ```lm2
-archive\zstd\getDictID_fromDDict(ddict := input_ddict)
+archive\zstd\getDictID_fromDDict(input_ddict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4557,10 +4557,10 @@ archive\zstd\getDictID_fromDDict(ddict := input_ddict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromDict ( const void * dict , size_t dictSize )
@@ -4570,10 +4570,10 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromDict ( const void * dict , size_t dictSi
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_getDictID_fromDict`](../archive.lm2#L11659):**
 
 ```lm2
-archive\zstd\getDictID_fromDict(dict := input_dict; dictSize := input_dictSize)
+archive\zstd\getDictID_fromDict(input_dict input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4586,10 +4586,10 @@ archive\zstd\getDictID_fromDict(dict := input_dict; dictSize := input_dictSize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromFrame ( const void * src , size_t srcSize )
@@ -4619,10 +4619,10 @@ CHECK(actualDictID == expectedDictID,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_getDictID_fromFrame`](../archive.lm2#L11767):**
 
 ```lm2
-archive\zstd\getDictID_fromFrame(src := input_src; srcSize := input_srcSize)
+archive\zstd\getDictID_fromFrame(input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4635,9 +4635,9 @@ archive\zstd\getDictID_fromFrame(src := input_src; srcSize := input_srcSize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `functionResult` | `size_t` | Параметр исходного C-объявления. |
+| `functionResult` | `size_t` | — |
 
 ```c
 ZSTDLIB_API ZSTD_ErrorCode ZSTD_getErrorCode ( size_t functionResult )
@@ -4647,10 +4647,10 @@ ZSTDLIB_API ZSTD_ErrorCode ZSTD_getErrorCode ( size_t functionResult )
 
 **Native result:** `ZSTD_ErrorCode`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_getErrorCode`](../archive.lm2#L13521):**
 
 ```lm2
-archive\zstd\getErrorCode(functionResult := input_functionResult)
+archive\zstd\getErrorCode(input_functionResult)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4663,9 +4663,9 @@ archive\zstd\getErrorCode(functionResult := input_functionResult)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `size_t` | Параметр исходного C-объявления. |
+| `result` | `size_t` | — |
 
 ```c
 ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )
@@ -4675,10 +4675,10 @@ ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_getErrorName`](../archive.lm2#L13549):**
 
 ```lm2
-archive\zstd\getErrorName(result := input_result)
+archive\zstd\getErrorName(input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4691,9 +4691,9 @@ archive\zstd\getErrorName(result := input_result)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `ZSTD_ErrorCode` | Параметр исходного C-объявления. |
+| `code` | `c.ZSTD_ErrorCode` | — |
 
 ```c
 ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
@@ -4703,10 +4703,10 @@ ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_getErrorString`](../archive.lm2#L11289):**
 
 ```lm2
-archive\zstd\getErrorString(code := input_code)
+archive\zstd\getErrorString(input_code)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4719,9 +4719,9 @@ archive\zstd\getErrorString(code := input_code)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const void *` | pointer на начало frame, закодированного ZSTD. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | pointer на начало frame, закодированного ZSTD. |
 | `srcSize` | `size_t` | Размер buffer, на который указывает `src.`. Он должен быть не меньше заголовка frame. Достаточно любого значения, большего или равного `ZSTD_frameHeaderSize_max`. |
 
 ```c
@@ -4764,10 +4764,10 @@ void* const rBuff = malloc_orDie((size_t)rSize);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_getFrameContentSize`](../archive.lm2#L11710):**
 
 ```lm2
-archive\zstd\getFrameContentSize(src := input_src; srcSize := input_srcSize)
+archive\zstd\getFrameContentSize(input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4780,11 +4780,11 @@ archive\zstd\getFrameContentSize(src := input_src; srcSize := input_srcSize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zfhPtr` | `ZSTD_FrameHeader *` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `zfhPtr` | `@c.ZSTD_FrameHeader` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_getFrameHeader ( ZSTD_FrameHeader * zfhPtr , const void * src , size_t srcSize )
@@ -4795,10 +4795,10 @@ ZSTDLIB_API size_t ZSTD_getFrameHeader ( ZSTD_FrameHeader * zfhPtr , const void 
 **Результат:** : 0 => заголовок заполнен, `zfhPtr` заполнен правильно,
 >0 => `srcSize`  слишком мал, @return value — это желаемая сумма `srcSize`, `zfhPtr` не заполнен или error code, который можно проверить с помощью ZSTD_isError().
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_getFrameHeader`](../archive.lm2#L13155):**
 
 ```lm2
-archive\zstd\getFrameHeader(zfhPtr := input_zfhPtr; src := input_src; srcSize := input_srcSize)
+archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4811,12 +4811,12 @@ archive\zstd\getFrameHeader(zfhPtr := input_zfhPtr; src := input_src; srcSize :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zfhPtr` | `ZSTD_FrameHeader *` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `format` | `ZSTD_format_e` | Параметр исходного C-объявления. |
+| `zfhPtr` | `@c.ZSTD_FrameHeader` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `format` | `c.ZSTD_format_e` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_getFrameHeader_advanced ( ZSTD_FrameHeader * zfhPtr , const void * src , size_t srcSize , ZSTD_format_e format )
@@ -4826,10 +4826,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_getFrameHeader_advanced ( ZSTD_FrameHeader * zfhP
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_getFrameHeader_advanced`](../archive.lm2#L13172):**
 
 ```lm2
-archive\zstd\getFrameHeader_advanced(zfhPtr := input_zfhPtr; src := input_src; srcSize := input_srcSize; format := input_format)
+archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4842,9 +4842,9 @@ archive\zstd\getFrameHeader_advanced(zfhPtr := input_zfhPtr; src := input_src; s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `const ZSTD_CCtx *` | Параметр исходного C-объявления. |
+| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_frameProgression ZSTD_getFrameProgression ( const ZSTD_CCtx * cctx )
@@ -4854,10 +4854,10 @@ ZSTDLIB_STATIC_API ZSTD_frameProgression ZSTD_getFrameProgression ( const ZSTD_C
 
 **Native result:** `ZSTD_frameProgression`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_getFrameProgression`](../archive.lm2#L11393):**
 
 ```lm2
-archive\zstd\getFrameProgression(cctx := input_cctx)
+archive\zstd\getFrameProgression(input_cctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4870,11 +4870,11 @@ archive\zstd\getFrameProgression(cctx := input_cctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
-| `estimatedSrcSize` | `unsigned long long` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `compressionLevel` | `int` | — |
+| `estimatedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_parameters ZSTD_getParams ( int compressionLevel , unsigned long long estimatedSrcSize , size_t dictSize )
@@ -4884,10 +4884,10 @@ ZSTDLIB_STATIC_API ZSTD_parameters ZSTD_getParams ( int compressionLevel , unsig
 
 **Native result:** `ZSTD_parameters`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_getParams`](../archive.lm2#L11886):**
 
 ```lm2
-archive\zstd\getParams(compressionLevel := input_compressionLevel; estimatedSrcSize := input_estimatedSrcSize; dictSize := input_dictSize)
+archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4900,10 +4900,10 @@ archive\zstd\getParams(compressionLevel := input_compressionLevel; estimatedSrcS
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_initCStream ( ZSTD_CStream * zcs , int compressionLevel )
@@ -4918,10 +4918,10 @@ ZSTD_CCtx_refCDict(zcs, NULL); // очищаем словарь (если ест
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_initCStream`](../archive.lm2#L12775):**
 
 ```lm2
-archive\zstd\initCStream(zcs := input_zcs; compressionLevel := input_compressionLevel)
+archive\zstd\initCStream(input_zcs input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4934,13 +4934,13 @@ archive\zstd\initCStream(zcs := input_zcs; compressionLevel := input_compression
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `params` | `ZSTD_parameters` | Параметр исходного C-объявления. |
-| `pledgedSrcSize` | `unsigned long long` | Параметр исходного C-объявления. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `params` | `c.ZSTD_parameters` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_advanced ( ZSTD_CStream * zcs , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )
@@ -4948,7 +4948,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_initCStream_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:2750](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2750)
 
@@ -4960,11 +4960,11 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
-| `pledgedSrcSize` | `unsigned long long` | Параметр исходного C-объявления. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `compressionLevel` | `int` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_srcSize ( ZSTD_CStream * zcs , int compressionLevel , unsigned long long pledgedSrcSize )
@@ -4972,7 +4972,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_initCStream_srcSize`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:2714](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2714)
 
@@ -4984,10 +4984,10 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Параметр исходного C-объявления. |
-| `cdict` | `const ZSTD_CDict *` | Параметр исходного C-объявления. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingCDict ( ZSTD_CStream * zcs , const ZSTD_CDict * cdict )
@@ -4995,7 +4995,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_initCStream_usingCDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:2765](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2765)
 
@@ -5007,12 +5007,12 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Параметр исходного C-объявления. |
-| `cdict` | `const ZSTD_CDict *` | Параметр исходного C-объявления. |
-| `fParams` | `ZSTD_frameParameters` | Параметр исходного C-объявления. |
-| `pledgedSrcSize` | `unsigned long long` | Параметр исходного C-объявления. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
+| `fParams` | `c.ZSTD_frameParameters` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingCDict_advanced ( ZSTD_CStream * zcs , const ZSTD_CDict * cdict , ZSTD_frameParameters fParams , unsigned long long pledgedSrcSize )
@@ -5020,7 +5020,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for detailed instructions" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_initCStream_usingCDict_advanced`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:2781](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2781)
 
@@ -5032,12 +5032,12 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initCStream_usingDict ( ZSTD_CStream * zcs , const void * dict , size_t dictSize , int compressionLevel )
@@ -5045,7 +5045,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_initCStream_usingDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:2732](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2732)
 
@@ -5057,9 +5057,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `ZSTD_DStream *` | Параметр исходного C-объявления. |
+| `zds` | `@c.ZSTD_DStream` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_initDStream ( ZSTD_DStream * zds )
@@ -5073,10 +5073,10 @@ ZSTD_DCtx_refDDict(zds, NULL);
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_initDStream`](../archive.lm2#L13482):**
 
 ```lm2
-archive\zstd\initDStream(zds := input_zds)
+archive\zstd\initDStream(input_zds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5089,10 +5089,10 @@ archive\zstd\initDStream(zds := input_zds)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `ZSTD_DStream *` | Параметр исходного C-объявления. |
-| `ddict` | `const ZSTD_DDict *` | Параметр исходного C-объявления. |
+| `zds` | `@c.ZSTD_DStream` | — |
+| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initDStream_usingDDict ( ZSTD_DStream * zds , const ZSTD_DDict * ddict )
@@ -5100,7 +5100,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for deta
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for detailed instructions" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_initDStream_usingDDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:2864](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2864)
 
@@ -5112,11 +5112,11 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for deta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `ZSTD_DStream *` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `zds` | `@c.ZSTD_DStream` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_initDStream_usingDict ( ZSTD_DStream * zds , const void * dict , size_t dictSize )
@@ -5124,7 +5124,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h fo
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h for detailed instructions" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_initDStream_usingDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:2853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2853)
 
@@ -5136,9 +5136,9 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h fo
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `workspace` | `void *` | Область memory, в которую будет помещен object. |
+| `workspace` | `@` | Область memory, в которую будет помещен object. |
 | `workspaceSize` | `size_t` | Используйте ZSTD_estimate*Size(), чтобы определить |
 
 ```c
@@ -5159,10 +5159,10 @@ ZSTD_initCStream_usingDict()  или ZSTD_initDStream_usingDict().
 Ограничение 2: статический cctx в настоящее время несовместим с многопоточностью.
 Ограничение 3: статический dctx несовместим с устаревшей поддержкой.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_initStaticCCtx`](../archive.lm2#L11910):**
 
 ```lm2
-archive\zstd\initStaticCCtx(workspace := input_workspace; workspaceSize := input_workspaceSize)
+archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5175,15 +5175,15 @@ archive\zstd\initStaticCCtx(workspace := input_workspace; workspaceSize := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `workspace` | `void *` | Параметр исходного C-объявления. |
-| `workspaceSize` | `size_t` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Параметр исходного C-объявления. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Параметр исходного C-объявления. |
-| `cParams` | `ZSTD_compressionParameters` | Параметр исходного C-объявления. |
+| `workspace` | `@` | Область memory для размещения dictionary. Заданный pointer должен иметь выравнивание 8-bytes. Область должна существовать всё время использования dictionary. |
+| `workspaceSize` | `size_t` | Используйте ZSTD_estimateCDictSize(), чтобы определить необходимый размер workspace. |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
+| `cParams` | `c.ZSTD_compressionParameters` | Используйте ZSTD_getCParams() для преобразования compression level в соответствующие cParams. |
 
 ```c
 ZSTDLIB_STATIC_API const ZSTD_CDict * ZSTD_initStaticCDict ( void * workspace , size_t workspaceSize , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , ZSTD_compressionParameters cParams )
@@ -5191,17 +5191,15 @@ ZSTDLIB_STATIC_API const ZSTD_CDict * ZSTD_initStaticCDict ( void * workspace , 
 
 **Native result:** `const ZSTD_CDict *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_initStaticCDict`](../archive.lm2#L12132):**
 
 ```lm2
-archive\zstd\initStaticCDict(workspace := input_workspace; workspaceSize := input_workspaceSize; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType; cParams := input_cParams)
+archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [zstd.h:1925](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1925)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [zstd.h:1925](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1925) · [zstd.c:29349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L29349) · [zstd.c:29344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L29344) · [zstd.c:29347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L29347)
 
 
 <a id="method-capi_bcd3b262c5c0ff73"></a>
@@ -5209,10 +5207,10 @@ archive\zstd\initStaticCDict(workspace := input_workspace; workspaceSize := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `workspace` | `void *` | Параметр исходного C-объявления. |
-| `workspaceSize` | `size_t` | Параметр исходного C-объявления. |
+| `workspace` | `@` | Область memory, в которую будет помещен object. |
+| `workspaceSize` | `size_t` | Используйте ZSTD_estimate*Size(), чтобы определить |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_initStaticCStream ( void * workspace , size_t workspaceSize )
@@ -5222,15 +5220,15 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_initStaticCStream ( void * workspace , si
 
 **Native result:** `ZSTD_CStream *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_initStaticCStream`](../archive.lm2#L11922):**
 
 ```lm2
-archive\zstd\initStaticCStream(workspace := input_workspace; workspaceSize := input_workspaceSize)
+archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [zstd.h:1920](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1920) · [zstd.h:1920](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1920)
+Источник: [zstd.h:1920](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1920) · [zstd.h:1920](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1920) · [zstd.c:29525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L29525) · [zstd.h:1895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zstd/lib/zstd.h#L1895)
 
 
 <a id="method-capi_eb12b2fe87c7e12e"></a>
@@ -5238,10 +5236,10 @@ archive\zstd\initStaticCStream(workspace := input_workspace; workspaceSize := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `workspace` | `void *` | Параметр исходного C-объявления. |
-| `workspaceSize` | `size_t` | Параметр исходного C-объявления. |
+| `workspace` | `@` | — |
+| `workspaceSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_initStaticDCtx ( void * workspace , size_t workspaceSize )
@@ -5249,10 +5247,10 @@ ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_initStaticDCtx ( void * workspace , size_t w
 
 **Native result:** `ZSTD_DCtx *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_initStaticDCtx`](../archive.lm2#L11933):**
 
 ```lm2
-archive\zstd\initStaticDCtx(workspace := input_workspace; workspaceSize := input_workspaceSize)
+archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5267,14 +5265,14 @@ archive\zstd\initStaticDCtx(workspace := input_workspace; workspaceSize := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `workspace` | `void *` | Параметр исходного C-объявления. |
-| `workspaceSize` | `size_t` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `dictLoadMethod` | `ZSTD_dictLoadMethod_e` | Параметр исходного C-объявления. |
-| `dictContentType` | `ZSTD_dictContentType_e` | Параметр исходного C-объявления. |
+| `workspace` | `@` | — |
+| `workspaceSize` | `size_t` | — |
+| `dict` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `dictSize` | `size_t` | — |
+| `dictLoadMethod` | `c.ZSTD_dictLoadMethod_e` | — |
+| `dictContentType` | `c.ZSTD_dictContentType_e` | — |
 
 ```c
 ZSTDLIB_STATIC_API const ZSTD_DDict * ZSTD_initStaticDDict ( void * workspace , size_t workspaceSize , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
@@ -5282,10 +5280,10 @@ ZSTDLIB_STATIC_API const ZSTD_DDict * ZSTD_initStaticDDict ( void * workspace , 
 
 **Native result:** `const ZSTD_DDict *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_initStaticDDict`](../archive.lm2#L12152):**
 
 ```lm2
-archive\zstd\initStaticDDict(workspace := input_workspace; workspaceSize := input_workspaceSize; dict := input_dict; dictSize := input_dictSize; dictLoadMethod := input_dictLoadMethod; dictContentType := input_dictContentType)
+archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5300,10 +5298,10 @@ archive\zstd\initStaticDDict(workspace := input_workspace; workspaceSize := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `workspace` | `void *` | Параметр исходного C-объявления. |
-| `workspaceSize` | `size_t` | Параметр исходного C-объявления. |
+| `workspace` | `@` | — |
+| `workspaceSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_initStaticDStream ( void * workspace , size_t workspaceSize )
@@ -5313,10 +5311,10 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_initStaticDStream ( void * workspace , si
 
 **Native result:** `ZSTD_DStream *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_initStaticDStream`](../archive.lm2#L11945):**
 
 ```lm2
-archive\zstd\initStaticDStream(workspace := input_workspace; workspaceSize := input_workspaceSize)
+archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5329,11 +5327,11 @@ archive\zstd\initStaticDStream(workspace := input_workspace; workspaceSize := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
-| `blockStart` | `const void *` | Параметр исходного C-объявления. |
-| `blockSize` | `size_t` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
+| `blockStart` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `blockSize` | `size_t` | — |
 
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_insertBlock ( ZSTD_DCtx * dctx , const void * blockStart , size_t blockSize )
@@ -5343,7 +5341,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **Native result:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_insertBlock`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:3289](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3289) · [zstd.h:3289](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L3289)
 
@@ -5363,7 +5361,7 @@ ZSTDLIB_API int ZSTD_isDeterministicBuild ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_isDeterministicBuild`](../archive.lm2#L13257):**
 
 ```lm2
 archive\zstd\isDeterministicBuild()
@@ -5379,9 +5377,9 @@ archive\zstd\isDeterministicBuild()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `size_t` | Параметр исходного C-объявления. |
+| `result` | `size_t` | — |
 
 ```c
 ZSTDLIB_API unsigned ZSTD_isError ( size_t result )
@@ -5411,10 +5409,10 @@ if (nbThreads > 1) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_isError`](../archive.lm2#L13560):**
 
 ```lm2
-archive\zstd\isError(result := input_result)
+archive\zstd\isError(input_result)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5427,10 +5425,10 @@ archive\zstd\isError(result := input_result)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `size` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API unsigned ZSTD_isFrame ( const void * buffer , size_t size )
@@ -5440,10 +5438,10 @@ ZSTDLIB_STATIC_API unsigned ZSTD_isFrame ( const void * buffer , size_t size )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_isFrame`](../archive.lm2#L11593):**
 
 ```lm2
-archive\zstd\isFrame(buffer := input_buffer; size := input_size)
+archive\zstd\isFrame(input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5456,10 +5454,10 @@ archive\zstd\isFrame(buffer := input_buffer; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `size` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API unsigned ZSTD_isSkippableFrame ( const void * buffer , size_t size )
@@ -5469,10 +5467,10 @@ ZSTDLIB_STATIC_API unsigned ZSTD_isSkippableFrame ( const void * buffer , size_t
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_isSkippableFrame`](../archive.lm2#L11600):**
 
 ```lm2
-archive\zstd\isSkippableFrame(buffer := input_buffer; size := input_size)
+archive\zstd\isSkippableFrame(input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5495,7 +5493,7 @@ ZSTDLIB_API int ZSTD_maxCLevel ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_maxCLevel`](../archive.lm2#L13263):**
 
 ```lm2
 archive\zstd\maxCLevel()
@@ -5511,10 +5509,10 @@ archive\zstd\maxCLevel()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sequences` | `ZSTD_Sequence *` | Параметр исходного C-объявления. |
-| `seqsSize` | `size_t` | Параметр исходного C-объявления. |
+| `sequences` | `@c.ZSTD_Sequence` | — |
+| `seqsSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_mergeBlockDelimiters ( ZSTD_Sequence * sequences , size_t seqsSize )
@@ -5528,10 +5526,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_mergeBlockDelimiters ( ZSTD_Sequence * sequences 
 
 **Результат:** : количество последовательностей, оставшихся после слияния
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L13187):**
 
 ```lm2
-archive\zstd\mergeBlockDelimiters(sequences := input_sequences; seqsSize := input_seqsSize)
+archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5554,7 +5552,7 @@ ZSTDLIB_API int ZSTD_minCLevel ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_minCLevel`](../archive.lm2#L13269):**
 
 ```lm2
 archive\zstd\minCLevel()
@@ -5570,9 +5568,9 @@ archive\zstd\minCLevel()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
 
 ```c
 ZSTDLIB_STATIC_API ZSTD_nextInputType_e ZSTD_nextInputType ( ZSTD_DCtx * dctx )
@@ -5580,10 +5578,10 @@ ZSTDLIB_STATIC_API ZSTD_nextInputType_e ZSTD_nextInputType ( ZSTD_DCtx * dctx )
 
 **Native result:** `ZSTD_nextInputType_e`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_nextInputType`](../archive.lm2#L13429):**
 
 ```lm2
-archive\zstd\nextInputType(dctx := input_dctx)
+archive\zstd\nextInputType(input_dctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5598,9 +5596,9 @@ archive\zstd\nextInputType(dctx := input_dctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `ZSTD_DCtx *` | Параметр исходного C-объявления. |
+| `dctx` | `@c.ZSTD_DCtx` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_nextSrcSizeToDecompress ( ZSTD_DCtx * dctx )
@@ -5608,10 +5606,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_nextSrcSizeToDecompress ( ZSTD_DCtx * dctx )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_nextSrcSizeToDecompress`](../archive.lm2#L13453):**
 
 ```lm2
-archive\zstd\nextSrcSizeToDecompress(dctx := input_dctx)
+archive\zstd\nextSrcSizeToDecompress(input_dctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5626,13 +5624,13 @@ archive\zstd\nextSrcSizeToDecompress(dctx := input_dctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `magicVariant` | `unsigned *` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `magicVariant` | `@unsigned` | Получает вариант magicVariant, заданный при записи кадра: magicNumber − ZSTD_MAGIC_SKIPPABLE_START. Допускается NULL, если вызывающей стороне это значение не нужно. |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_readSkippableFrame ( void * dst , size_t dstCapacity , unsigned * magicVariant , const void * src , size_t srcSize )
@@ -5647,15 +5645,15 @@ parameter @magicVariant получит magicVariant, который был пр�
 
 **Результат:** : количество записанных byte или ошибка ZSTD.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_readSkippableFrame`](../archive.lm2#L12237):**
 
 ```lm2
-archive\zstd\readSkippableFrame(dst := input_dst; dstCapacity := input_dstCapacity; magicVariant := input_magicVariant; src := input_src; srcSize := input_srcSize)
+archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [zstd.h:1800](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1800) · [zstd.h:1811](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1811)
+Источник: [zstd.h:1800](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1800) · [zstd.h:1811](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1811) · [zstd.c:43749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L43749)
 
 
 <a id="method-capi_0204a01127fc15e3"></a>
@@ -5663,11 +5661,11 @@ archive\zstd\readSkippableFrame(dst := input_dst; dstCapacity := input_dstCapaci
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
-| `sequenceProducerState` | `void *` | Параметр исходного C-объявления. |
-| `sequenceProducer` | `ZSTD_sequenceProducer_F` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
+| `sequenceProducerState` | `@` | — |
+| `sequenceProducer` | `c.ZSTD_sequenceProducer_F` | — |
 
 ```c
 ZSTDLIB_STATIC_API void ZSTD_registerSequenceProducer ( ZSTD_CCtx * cctx , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
@@ -5686,10 +5684,10 @@ sequenceProducerState должен быть инициализирован вы�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_registerSequenceProducer`](../archive.lm2#L12549):**
 
 ```lm2
-archive\zstd\registerSequenceProducer(cctx := input_cctx; sequenceProducerState := input_sequenceProducerState; sequenceProducer := input_sequenceProducer)
+archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5702,10 +5700,10 @@ archive\zstd\registerSequenceProducer(cctx := input_cctx; sequenceProducerState 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `ZSTD_CStream *` | Параметр исходного C-объявления. |
-| `pledgedSrcSize` | `unsigned long long` | Параметр исходного C-объявления. |
+| `zcs` | `@c.ZSTD_CStream` | — |
+| `pledgedSrcSize` | `c.lmx_archives_zstd_unsigned_long_long_c0da5f00a9` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_resetCStream ( ZSTD_CStream * zcs , unsigned long long pledgedSrcSize )
@@ -5713,7 +5711,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_resetCStream`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:2806](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2806)
 
@@ -5725,9 +5723,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `ZSTD_DStream *` | Параметр исходного C-объявления. |
+| `zds` | `@c.ZSTD_DStream` | — |
 
 ```c
 ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) ZSTDLIB_STATIC_API size_t ZSTD_resetDStream ( ZSTD_DStream * zds )
@@ -5735,7 +5733,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) 
 
 **Native result:** `ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `ZSTD_resetDStream`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [zstd.h:2874](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2874)
 
@@ -5747,9 +5745,9 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `srcSize` | `size_t` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_sequenceBound ( size_t srcSize )
@@ -5761,10 +5759,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_sequenceBound ( size_t srcSize )
 
 примечание: возвращает количество последовательностей — чтобы получить byte, умножьте на sizeof(ZSTD_Sequence).
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_sequenceBound`](../archive.lm2#L13578):**
 
 ```lm2
-archive\zstd\sequenceBound(srcSize := input_srcSize)
+archive\zstd\sequenceBound(input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5777,9 +5775,9 @@ archive\zstd\sequenceBound(srcSize := input_srcSize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `const ZSTD_CCtx *` | Параметр исходного C-объявления. |
+| `cctx` | `c.lmx_archives_zstd_readonly_ZSTD_CCtx_909a5b2f0a` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_CCtx ( const ZSTD_CCtx * cctx )
@@ -5789,10 +5787,10 @@ ZSTD_sizeof_*() : требуется версия 1.4.0+. Эти function опр
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_sizeof_CCtx`](../archive.lm2#L11404):**
 
 ```lm2
-archive\zstd\sizeof_CCtx(cctx := input_cctx)
+archive\zstd\sizeof_CCtx(input_cctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5805,9 +5803,9 @@ archive\zstd\sizeof_CCtx(cctx := input_cctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdict` | `const ZSTD_CDict *` | Параметр исходного C-объявления. |
+| `cdict` | `c.lmx_archives_zstd_readonly_ZSTD_CDict_af5627bf5a` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_CDict ( const ZSTD_CDict * cdict )
@@ -5815,10 +5813,10 @@ ZSTDLIB_API size_t ZSTD_sizeof_CDict ( const ZSTD_CDict * cdict )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_sizeof_CDict`](../archive.lm2#L11429):**
 
 ```lm2
-archive\zstd\sizeof_CDict(cdict := input_cdict)
+archive\zstd\sizeof_CDict(input_cdict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5833,9 +5831,9 @@ archive\zstd\sizeof_CDict(cdict := input_cdict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zcs` | `const ZSTD_CStream *` | Параметр исходного C-объявления. |
+| `zcs` | `c.lmx_archives_zstd_readonly_ZSTD_CStream_f2e7b957a3` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_CStream ( const ZSTD_CStream * zcs )
@@ -5843,10 +5841,10 @@ ZSTDLIB_API size_t ZSTD_sizeof_CStream ( const ZSTD_CStream * zcs )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_sizeof_CStream`](../archive.lm2#L11451):**
 
 ```lm2
-archive\zstd\sizeof_CStream(zcs := input_zcs)
+archive\zstd\sizeof_CStream(input_zcs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5861,9 +5859,9 @@ archive\zstd\sizeof_CStream(zcs := input_zcs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `const ZSTD_DCtx *` | Параметр исходного C-объявления. |
+| `dctx` | `c.lmx_archives_zstd_readonly_ZSTD_DCtx_e9fe7ee755` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_DCtx ( const ZSTD_DCtx * dctx )
@@ -5871,10 +5869,10 @@ ZSTDLIB_API size_t ZSTD_sizeof_DCtx ( const ZSTD_DCtx * dctx )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_sizeof_DCtx`](../archive.lm2#L11461):**
 
 ```lm2
-archive\zstd\sizeof_DCtx(dctx := input_dctx)
+archive\zstd\sizeof_DCtx(input_dctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5889,9 +5887,9 @@ archive\zstd\sizeof_DCtx(dctx := input_dctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ddict` | `const ZSTD_DDict *` | Параметр исходного C-объявления. |
+| `ddict` | `c.lmx_archives_zstd_readonly_ZSTD_DDict_1f8949998d` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_DDict ( const ZSTD_DDict * ddict )
@@ -5899,10 +5897,10 @@ ZSTDLIB_API size_t ZSTD_sizeof_DDict ( const ZSTD_DDict * ddict )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_sizeof_DDict`](../archive.lm2#L11471):**
 
 ```lm2
-archive\zstd\sizeof_DDict(ddict := input_ddict)
+archive\zstd\sizeof_DDict(input_ddict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5917,9 +5915,9 @@ archive\zstd\sizeof_DDict(ddict := input_ddict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `zds` | `const ZSTD_DStream *` | Параметр исходного C-объявления. |
+| `zds` | `c.lmx_archives_zstd_readonly_ZSTD_DStream_9517e6b9ee` | — |
 
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_DStream ( const ZSTD_DStream * zds )
@@ -5927,10 +5925,10 @@ ZSTDLIB_API size_t ZSTD_sizeof_DStream ( const ZSTD_DStream * zds )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_sizeof_DStream`](../archive.lm2#L11493):**
 
 ```lm2
-archive\zstd\sizeof_DStream(zds := input_zds)
+archive\zstd\sizeof_DStream(input_zds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5945,9 +5943,9 @@ archive\zstd\sizeof_DStream(zds := input_zds)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `ZSTD_CCtx *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.ZSTD_CCtx` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_toFlushNow ( ZSTD_CCtx * cctx )
@@ -5959,10 +5957,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_toFlushNow ( ZSTD_CCtx * cctx )
 если @return == 0, это означает либо:
 + нет активного задания (можно проверить с помощью ZSTD_frameProgression()), или + самое старое задание все еще активно сжимает данные, но все, что оно создало, также было сброшено, поэтому скорость очистки ограничена скоростью производства самого старого задания, независимо от скорости параллельных (и более новых) заданий.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_toFlushNow`](../archive.lm2#L13380):**
 
 ```lm2
-archive\zstd\toFlushNow(cctx := input_cctx)
+archive\zstd\toFlushNow(input_cctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5993,7 +5991,7 @@ archive\zstd\versionNumber()
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 10600. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_versionNumber`](../archive.lm2#L13358):**
 
 ```lm2
 archive\zstd\versionNumber()
@@ -6019,7 +6017,7 @@ ZSTDLIB_API const char * ZSTD_versionString ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_versionString`](../archive.lm2#L13239):**
 
 ```lm2
 archive\zstd\versionString()
@@ -6035,13 +6033,13 @@ archive\zstd\versionString()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `magicVariant` | `unsigned` | Параметр исходного C-объявления. |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_archives_zstd_readonly_void_aaf0d7300a` | — |
+| `srcSize` | `size_t` | — |
+| `magicVariant` | `unsigned` | — |
 
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_writeSkippableFrame ( void * dst , size_t dstCapacity , const void * src , size_t srcSize , unsigned magicVariant )
@@ -6056,10 +6054,10 @@ ZSTDLIB_STATIC_API size_t ZSTD_writeSkippableFrame ( void * dst , size_t dstCapa
 
 **Результат:** : количество записанных byte или ошибка ZSTD.
 
-**Форма вызова:**
+**Форма вызова [`ZSTD_writeSkippableFrame`](../archive.lm2#L12217):**
 
 ```lm2
-archive\zstd\writeSkippableFrame(dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; magicVariant := input_magicVariant)
+archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

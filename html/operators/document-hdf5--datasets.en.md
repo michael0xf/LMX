@@ -10,7 +10,7 @@ Group: `document\hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L36111) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L36115) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
 
 <a id="purpose-datasets"></a>
 ## Datasets
@@ -28,7 +28,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 | `size`, `dst_buf` | Read/write data or a fill value with separate types. Read fills a destination, while write takes a source; buffer capacity and element size are separate. |
 | `idx`, `dsid`, `label`, `dim`, `dimname`, `with_new_ref` | Dimension number, label and scale dataset. These arguments associate a dataset dimension with its descriptive scale. |
 
-- [`document\hdf5\H5DSattach_scale`](../../docs/core_catalog/bindings/document.lm2#L40922)
+- [`document\hdf5\H5DSattach_scale`](../../docs/core_catalog/bindings/document.lm2#L40926)
 
   -------------------------------------------------------------------------- Define Dimension Scale `dsid` to be associated with dimension `idx` of dataset `did.`
 
@@ -43,10 +43,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5DSattach_scale`](../../docs/core_catalog/bindings/document.lm2#L40926):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSattach_scale(did := input_did; dsid := input_dsid; idx := input_idx)
+  document\hdf5\hdf5\H5DSattach_scale(input_did input_dsid input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -55,7 +55,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1c28e43967f3e2c0).
 
-- [`document\hdf5\H5DSdetach_scale`](../../docs/core_catalog/bindings/document.lm2#L40936)
+- [`document\hdf5\H5DSdetach_scale`](../../docs/core_catalog/bindings/document.lm2#L40940)
 
   -------------------------------------------------------------------------- If possible, deletes association of Dimension Scale `dsid` with dimension `idx` of dataset `did.` This deletes the entries in the #DIMENSION_LIST and #REFERENCE_LIST attributes, as defined in `subsec_dim_scales_spec_store` section of the `H5DS_UG`.
 
@@ -73,10 +73,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5DSdetach_scale`](../../docs/core_catalog/bindings/document.lm2#L40940):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSdetach_scale(did := input_did; dsid := input_dsid; idx := input_idx)
+  document\hdf5\hdf5\H5DSdetach_scale(input_did input_dsid input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -85,7 +85,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9a1814225ac4680f).
 
-- [`document\hdf5\H5DSget_label`](../../docs/core_catalog/bindings/document.lm2#L49172)
+- [`document\hdf5\H5DSget_label`](../../docs/core_catalog/bindings/document.lm2#L49176)
 
   -------------------------------------------------------------------------- Returns the value of the #DIMENSION_LABELS for dimension `idx` of dataset `did`, if set. Up to `size` characters of the name are copied into the buffer `label.` If the label is longer than size, it will be truncated to fit. The parameter size is set to the size of the returned `label.`
 
@@ -96,10 +96,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5DSget_label`](../../docs/core_catalog/bindings/document.lm2#L49176):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSget_label(did := input_did; idx := input_idx; label := input_label; size := input_size)
+  document\hdf5\hdf5\H5DSget_label(input_did input_idx input_label input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -108,7 +108,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c6a40b2c8be2b300).
 
-- [`document\hdf5\H5DSget_num_scales`](../../docs/core_catalog/bindings/document.lm2#L48666)
+- [`document\hdf5\H5DSget_num_scales`](../../docs/core_catalog/bindings/document.lm2#L48670)
 
   -------------------------------------------------------------------------- H5DSget_num_scales() determines how many Dimension Scales are attached to dimension `idx` of dataset `did.`
 
@@ -121,10 +121,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5DSget_num_scales`](../../docs/core_catalog/bindings/document.lm2#L48670):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSget_num_scales(did := input_did; idx := input_idx)
+  document\hdf5\hdf5\H5DSget_num_scales(input_did input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,7 +133,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7c70ae63a6457ee4).
 
-- [`document\hdf5\H5DSget_scale_name`](../../docs/core_catalog/bindings/document.lm2#L47172)
+- [`document\hdf5\H5DSget_scale_name`](../../docs/core_catalog/bindings/document.lm2#L47176)
 
   -------------------------------------------------------------------------- H5DSget_scale_name() retrieves the name attribute for scale `did.`
 
@@ -144,10 +144,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5DSget_scale_name`](../../docs/core_catalog/bindings/document.lm2#L47176):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSget_scale_name(did := input_did; name := input_name; size := input_size)
+  document\hdf5\hdf5\H5DSget_scale_name(input_did input_name input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -156,7 +156,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0fd128f704c2599a).
 
-- [`document\hdf5\H5DSis_attached`](../../docs/core_catalog/bindings/document.lm2#L40954)
+- [`document\hdf5\H5DSis_attached`](../../docs/core_catalog/bindings/document.lm2#L40958)
 
   -------------------------------------------------------------------------- Report if dimension scale `dsid` is currently attached to dimension `idx` of dataset `did.`
 
@@ -172,10 +172,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5DSis_attached`](../../docs/core_catalog/bindings/document.lm2#L40958):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSis_attached(did := input_did; dsid := input_dsid; idx := input_idx)
+  document\hdf5\hdf5\H5DSis_attached(input_did input_dsid input_idx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,7 +184,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7d411276bdc6ba6c).
 
-- [`document\hdf5\H5DSis_scale`](../../docs/core_catalog/bindings/document.lm2#L36468)
+- [`document\hdf5\H5DSis_scale`](../../docs/core_catalog/bindings/document.lm2#L36472)
 
   -------------------------------------------------------------------------- H5DSis_scale() determines if `did` is a Dimension Scale, i.e., has class="DIMENSION_SCALE").
 
@@ -194,10 +194,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5DSis_scale`](../../docs/core_catalog/bindings/document.lm2#L36472):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSis_scale(did := input_did)
+  document\hdf5\hdf5\H5DSis_scale(input_did)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -206,17 +206,17 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_83b26a7b8da7a3c7).
 
-- [`document\hdf5\H5DSiterate_scales`](../../docs/core_catalog/bindings/document.lm2#L49195)
+- [`document\hdf5\H5DSiterate_scales`](../../docs/core_catalog/bindings/document.lm2#L49199)
 
   -------------------------------------------------------------------------- H5DSiterate_scales() iterates over the scales attached to dimension `dim` of dataset `did.` For each scale in the list, the `visitor_data` and some additional information, specified below, are passed to the `visitor` function. The iteration begins with the `idx` object in the group and the next element to be processed by the operator is returned in `idx.` If `idx` is NULL, then the iterator starts at the first group member; since no stopping point is returned in this case, the iterator cannot be restarted if one of the calls to its operator returns non-zero.
 
   **Result:** Returns the return value of the last operator if it was
   non-zero, or zero if all scales were processed.
 
-  **Call shape:**
+  **Call shape [`H5DSiterate_scales`](../../docs/core_catalog/bindings/document.lm2#L49199):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSiterate_scales(did := input_did; dim := input_dim; idx := input_idx; visitor := input_visitor; visitor_data := input_visitor_data)
+  document\hdf5\hdf5\H5DSiterate_scales(input_did input_dim input_idx input_visitor input_visitor_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -225,7 +225,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4a600f0464de1016).
 
-- [`document\hdf5\H5DSset_label`](../../docs/core_catalog/bindings/document.lm2#L49038)
+- [`document\hdf5\H5DSset_label`](../../docs/core_catalog/bindings/document.lm2#L49042)
 
   -------------------------------------------------------------------------- Sets the #DIMENSION_LABELS for dimension `idx` of dataset `did.` If the dimension had a label, the new value replaces the old.
 
@@ -235,10 +235,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5DSset_label`](../../docs/core_catalog/bindings/document.lm2#L49042):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSset_label(did := input_did; idx := input_idx; label := input_label)
+  document\hdf5\hdf5\H5DSset_label(input_did input_idx input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -247,7 +247,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_69d38e326bd7d584).
 
-- [`document\hdf5\H5DSset_scale`](../../docs/core_catalog/bindings/document.lm2#L41512)
+- [`document\hdf5\H5DSset_scale`](../../docs/core_catalog/bindings/document.lm2#L41516)
 
   -------------------------------------------------------------------------- The dataset `dsid` is converted to a Dimension Scale dataset, as defined above. Creates the CLASS attribute, set to the value "DIMENSION_SCALE" and an empty #REFERENCE_LIST attribute, as described in `subsec_dim_scales_spec_store` section of the `H5DS_UG`.
 
@@ -257,10 +257,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5DSset_scale`](../../docs/core_catalog/bindings/document.lm2#L41516):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSset_scale(dsid := input_dsid; dimname := input_dimname)
+  document\hdf5\hdf5\H5DSset_scale(input_dsid input_dimname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -269,7 +269,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2c1c0d2767e2189c).
 
-- [`document\hdf5\H5DSwith_new_ref`](../../docs/core_catalog/bindings/document.lm2#L46520)
+- [`document\hdf5\H5DSwith_new_ref`](../../docs/core_catalog/bindings/document.lm2#L46524)
 
   -------------------------------------------------------------------------- H5DSwith_new_ref() takes any object identifier and checks if new references are used for dimension scales. Currently, new references are used when the object's terminal VOL connector is not the native one -- a pass-through connector stacked over the native connector still has a native terminal connector, and so does not count -- or when H5_DIMENSION_SCALES_WITH_NEW_REF is set up via configure option.
 
@@ -279,10 +279,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5DSwith_new_ref`](../../docs/core_catalog/bindings/document.lm2#L46524):**
 
   ```lm2
-  document\hdf5\hdf5\H5DSwith_new_ref(obj_id := input_obj_id; with_new_ref := input_with_new_ref)
+  document\hdf5\hdf5\H5DSwith_new_ref(input_obj_id input_with_new_ref)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -291,16 +291,16 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9f6ea9808700f8a0).
 
-- [`document\hdf5\H5Dscatter`](../../docs/core_catalog/bindings/document.lm2#L38303)
+- [`document\hdf5\H5Dscatter`](../../docs/core_catalog/bindings/document.lm2#L38307)
 
   -------------------------------------------------------------------------- H5Dscatter() retrieves data from the supplied callback op and scatters it to the supplied buffer `dst_buf` in a manner similar to data being written to a dataset.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Dscatter`](../../docs/core_catalog/bindings/document.lm2#L38307):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dscatter(op := input_op; op_data := input_op_data; type_id := input_type_id; dst_space_id := input_dst_space_id; dst_buf := input_dst_buf)
+  document\hdf5\hdf5\H5Dscatter(input_op input_op_data input_type_id input_dst_space_id input_dst_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -309,7 +309,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9489667bf54c8b81).
 
-- [`document\hdf5\H5Dset_extent`](../../docs/core_catalog/bindings/document.lm2#L45092)
+- [`document\hdf5\H5Dset_extent`](../../docs/core_catalog/bindings/document.lm2#L45096)
 
   -------------------------------------------------------------------------- H5Dset_extent() sets the current dimensions of the chunked dataset `dset_id` to the sizes specified in size.
 
@@ -319,10 +319,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dset_extent`](../../docs/core_catalog/bindings/document.lm2#L45096):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dset_extent(dset_id := input_dset_id; size := input_size)
+  document\hdf5\hdf5\H5Dset_extent(input_dset_id input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -331,7 +331,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_137ce6b1ee518e4b).
 
-- [`document\hdf5\H5Dset_extent_async`](../../docs/core_catalog/bindings/document.lm2#L50047)
+- [`document\hdf5\H5Dset_extent_async`](../../docs/core_catalog/bindings/document.lm2#L50051)
 
   ------------------------------------------------------------------------- Function: H5Dset_extent_async
 
@@ -339,10 +339,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dset_extent_async`](../../docs/core_catalog/bindings/document.lm2#L50051):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dset_extent_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; dset_id := input_dset_id; size := input_size; es_id := input_es_id)
+  document\hdf5\hdf5\H5Dset_extent_async(input_app_file input_app_func input_app_line input_dset_id input_size input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -363,7 +363,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 | `buf`, `size`, `data_size`, `buf_size` | Read/write data or a fill value with separate types. Read fills a destination, while write takes a source; buffer capacity and element size are separate. |
 | `offset`, `filters`, `filter_mask`, `addr`, `size`, `chk_idx`, `chunk_bytes`, `nchunks` | Chunk coordinates/index, applied-filter mask and byte size. Axis/extension selects the dimension and amount by which to extend the dataset. |
 
-- [`document\hdf5\H5DOappend`](../../docs/core_catalog/bindings/document.lm2#L40979)
+- [`document\hdf5\H5DOappend`](../../docs/core_catalog/bindings/document.lm2#L40983)
 
   -------------------------------------------------------------------------- The H5DOappend() routine extends a dataset by `extension` number of elements along a dimension specified by a dimension `axis` and writes `buf` of elements to the dataset. Dimension `axis` is 0-based. Elements’ type is described by `memtype.`
 
@@ -373,10 +373,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5DOappend`](../../docs/core_catalog/bindings/document.lm2#L40983):**
 
   ```lm2
-  document\hdf5\hdf5\H5DOappend(dset_id := input_dset_id; dxpl_id := input_dxpl_id; axis := input_axis; extension := input_extension; memtype := input_memtype; buf := input_buf)
+  document\hdf5\hdf5\H5DOappend(input_dset_id input_dxpl_id input_axis input_extension input_memtype input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -385,7 +385,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cd74acb08dbccf5b).
 
-- [`document\hdf5\H5DOread_chunk`](../../docs/core_catalog/bindings/document.lm2#L40541)
+- [`document\hdf5\H5DOread_chunk`](../../docs/core_catalog/bindings/document.lm2#L40545)
 
   -------------------------------------------------------------------------- The H5DOread_chunk() reads a raw data chunk as specified by its logical `offset` in a chunked dataset `dset_id` from the dataset in the file into the application memory buffer `buf.` The data in `buf` is read directly from the file bypassing the library's internal data transfer pipeline, including filters.
 
@@ -395,10 +395,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   ---------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5DOread_chunk`](../../docs/core_catalog/bindings/document.lm2#L40545):**
 
   ```lm2
-  document\hdf5\hdf5\H5DOread_chunk(dset_id := input_dset_id; dxpl_id := input_dxpl_id; offset := input_offset; filters := input_filters; buf := input_buf)
+  document\hdf5\hdf5\H5DOread_chunk(input_dset_id input_dxpl_id input_offset input_filters input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -407,7 +407,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b0dacd73f1207d05).
 
-- [`document\hdf5\H5DOwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L40773)
+- [`document\hdf5\H5DOwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L40777)
 
   -------------------------------------------------------------------------- The H5DOwrite_chunk() writes a raw data chunk as specified by its logical `offset` in a chunked dataset `dset_id` from the application memory buffer `buf` to the dataset in the file. Typically, the data in `buf` is preprocessed in memory by a custom transformation, such as compression. The chunk will bypass the library's internal data transfer pipeline, including filters, and will be written directly to the file.
 
@@ -417,10 +417,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5DOwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L40777):**
 
   ```lm2
-  document\hdf5\hdf5\H5DOwrite_chunk(dset_id := input_dset_id; dxpl_id := input_dxpl_id; filters := input_filters; offset := input_offset; data_size := input_data_size; buf := input_buf)
+  document\hdf5\hdf5\H5DOwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -429,7 +429,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c9990ad43b017f51).
 
-- [`document\hdf5\H5Dchunk_iter`](../../docs/core_catalog/bindings/document.lm2#L40250)
+- [`document\hdf5\H5Dchunk_iter`](../../docs/core_catalog/bindings/document.lm2#L40254)
 
   -------------------------------------------------------------------------- H5Dchunk_iter iterates over all chunks in the dataset, calling the user supplied callback with the details of the chunk and the supplied context `op_data.`
 
@@ -439,10 +439,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dchunk_iter`](../../docs/core_catalog/bindings/document.lm2#L40254):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dchunk_iter(dset_id := input_dset_id; dxpl_id := input_dxpl_id; cb := input_cb; op_data := input_op_data)
+  document\hdf5\hdf5\H5Dchunk_iter(input_dset_id input_dxpl_id input_cb input_op_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -451,12 +451,12 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_66864263f89ba23f).
 
-- [`document\hdf5\H5Dget_chunk_index_type`](../../docs/core_catalog/bindings/document.lm2#L45652)
+- [`document\hdf5\H5Dget_chunk_index_type`](../../docs/core_catalog/bindings/document.lm2#L45656)
 
-  **Call shape:**
+  **Call shape [`H5Dget_chunk_index_type`](../../docs/core_catalog/bindings/document.lm2#L45656):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_chunk_index_type(did := input_did; idx_type := input_idx_type)
+  document\hdf5\hdf5\H5Dget_chunk_index_type(input_did input_idx_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -465,16 +465,16 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e888192cef6e8d64).
 
-- [`document\hdf5\H5Dget_chunk_info`](../../docs/core_catalog/bindings/document.lm2#L40428)
+- [`document\hdf5\H5Dget_chunk_info`](../../docs/core_catalog/bindings/document.lm2#L40432)
 
   -------------------------------------------------------------------------- H5Dget_chunk_info() retrieves the offset coordinates, offset, filter mask, `filter_mask`, size, `size`, and address addr for the dataset specified by the identifier `dset_id` and the chunk specified by the index `index.` The chunk belongs to a set of chunks in the selection specified by `fspace_id.` If the queried chunk does not exist in the file, the size will be set to 0 and address to #HADDR_UNDEF. The value pointed to by filter_mask will not be modified. `NULL` can be passed in for any `out` parameters.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Dget_chunk_info`](../../docs/core_catalog/bindings/document.lm2#L40432):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_chunk_info(dset_id := input_dset_id; fspace_id := input_fspace_id; chk_idx := input_chk_idx; offset := input_offset; filter_mask := input_filter_mask; addr := input_addr; size := input_size)
+  document\hdf5\hdf5\H5Dget_chunk_info(input_dset_id input_fspace_id input_chk_idx input_offset input_filter_mask input_addr input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -483,16 +483,16 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f69e274a69adfa74).
 
-- [`document\hdf5\H5Dget_chunk_info_by_coord`](../../docs/core_catalog/bindings/document.lm2#L45024)
+- [`document\hdf5\H5Dget_chunk_info_by_coord`](../../docs/core_catalog/bindings/document.lm2#L45028)
 
   -------------------------------------------------------------------------- H5Dget_chunk_info_by_coord() retrieves the `filter_mask`, `size`, and `addr` for a chunk in the dataset specified by `dset_id`, using the coordinates specified by `offset.`
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Dget_chunk_info_by_coord`](../../docs/core_catalog/bindings/document.lm2#L45028):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_chunk_info_by_coord(dset_id := input_dset_id; offset := input_offset; filter_mask := input_filter_mask; addr := input_addr; size := input_size)
+  document\hdf5\hdf5\H5Dget_chunk_info_by_coord(input_dset_id input_offset input_filter_mask input_addr input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -501,16 +501,16 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_56ea129504df02b1).
 
-- [`document\hdf5\H5Dget_chunk_storage_size`](../../docs/core_catalog/bindings/document.lm2#L45065)
+- [`document\hdf5\H5Dget_chunk_storage_size`](../../docs/core_catalog/bindings/document.lm2#L45069)
 
   -------------------------------------------------------------------------- H5Dget_chunk_storage_size() returns the size in bytes allocated in the file for a raw data chunk as specified by its logical `offset` in the dataset `dset_id.` The size is returned in `chunk_nbytes.` It is the size of the compressed data if the chunk is filtered and the size may be zero if no storage is allocated yet for the dataset.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Dget_chunk_storage_size`](../../docs/core_catalog/bindings/document.lm2#L45069):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_chunk_storage_size(dset_id := input_dset_id; offset := input_offset; chunk_bytes := input_chunk_bytes)
+  document\hdf5\hdf5\H5Dget_chunk_storage_size(input_dset_id input_offset input_chunk_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -519,16 +519,16 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f91c20a53d63a804).
 
-- [`document\hdf5\H5Dget_num_chunks`](../../docs/core_catalog/bindings/document.lm2#L40842)
+- [`document\hdf5\H5Dget_num_chunks`](../../docs/core_catalog/bindings/document.lm2#L40846)
 
   -------------------------------------------------------------------------- H5Dget_num_chunks() retrieves the number of chunks nchunks in a set of selected elements specified by `fspace_id` for a dataset specified by the identifier `dset_id.` If \p fspace_id is #H5S_ALL, the function will retrieve the total number of chunks stored for the dataset.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Dget_num_chunks`](../../docs/core_catalog/bindings/document.lm2#L40846):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_num_chunks(dset_id := input_dset_id; fspace_id := input_fspace_id; nchunks := input_nchunks)
+  document\hdf5\hdf5\H5Dget_num_chunks(input_dset_id input_fspace_id input_nchunks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -537,7 +537,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b4f86ceac6ec246b).
 
-- [`document\hdf5\H5Dopen1`](../../docs/core_catalog/bindings/document.lm2#L41603)
+- [`document\hdf5\H5Dopen1`](../../docs/core_catalog/bindings/document.lm2#L41607)
 
   -------------------------------------------------------------------------- H5Dopen1() opens an existing dataset for access at the location specified by `loc_id.` `loc_id` may be a file, group, dataset, named datatype or attribute. If an attribute, dataset, or named datatype is specified for loc_id then the dataset will be opened at the location where the attribute, dataset, or named datatype is attached. name is a dataset name and is used to identify the dataset in the file.
 
@@ -550,10 +550,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dopen1`](../../docs/core_catalog/bindings/document.lm2#L41607):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dopen1(loc_id := input_loc_id; name := input_name)
+  document\hdf5\hdf5\H5Dopen1(input_loc_id input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -562,7 +562,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f5b154323dc826cd).
 
-- [`document\hdf5\H5Dopen2`](../../docs/core_catalog/bindings/document.lm2#L43890)
+- [`document\hdf5\H5Dopen2`](../../docs/core_catalog/bindings/document.lm2#L43894)
 
   -------------------------------------------------------------------------- H5Dopen2() opens the existing dataset specified by a location identifier and name, `loc_id` and `name`, respectively.
 
@@ -574,10 +574,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dopen2`](../../docs/core_catalog/bindings/document.lm2#L43894):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dopen2(loc_id := input_loc_id; name := input_name; dapl_id := input_dapl_id)
+  document\hdf5\hdf5\H5Dopen2(input_loc_id input_name input_dapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -586,7 +586,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ab8b0176e0528d47).
 
-- [`document\hdf5\H5Dopen_async`](../../docs/core_catalog/bindings/document.lm2#L49792)
+- [`document\hdf5\H5Dopen_async`](../../docs/core_catalog/bindings/document.lm2#L49796)
 
   ------------------------------------------------------------------------- Function: H5Dopen_async
 
@@ -595,10 +595,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dopen_async`](../../docs/core_catalog/bindings/document.lm2#L49796):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dopen_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; name := input_name; dapl_id := input_dapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Dopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_dapl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -607,7 +607,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_da7fba976bad53f7).
 
-- [`document\hdf5\H5Dread_chunk1`](../../docs/core_catalog/bindings/document.lm2#L40519)
+- [`document\hdf5\H5Dread_chunk1`](../../docs/core_catalog/bindings/document.lm2#L40523)
 
   -------------------------------------------------------------------------- H5Dread_chunk1() reads a raw data chunk as specified by its logical offset `offset` in a chunked dataset `dset_id` from the dataset in the file into the application memory buffer `buf.` The data in `buf` is read directly from the file bypassing the library's internal data transfer pipeline, including filters.
 
@@ -615,10 +615,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   \deprecation_note{H5Dread_chunk2() or the macro H5Dread_chunk()}
 
-  **Call shape:**
+  **Call shape [`H5Dread_chunk1`](../../docs/core_catalog/bindings/document.lm2#L40523):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_chunk1(dset_id := input_dset_id; dxpl_id := input_dxpl_id; offset := input_offset; filters := input_filters; buf := input_buf)
+  document\hdf5\hdf5\H5Dread_chunk1(input_dset_id input_dxpl_id input_offset input_filters input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -627,16 +627,16 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8ac616c4cfeaa621).
 
-- [`document\hdf5\H5Dread_chunk2`](../../docs/core_catalog/bindings/document.lm2#L40566)
+- [`document\hdf5\H5Dread_chunk2`](../../docs/core_catalog/bindings/document.lm2#L40570)
 
   -------------------------------------------------------------------------- H5Dread_chunk2() reads a raw data chunk as specified by its logical offset `offset` in a chunked dataset `dset_id` from the dataset in the file into the application memory buffer `buf.` The data in `buf` is read directly from the file bypassing the library's internal data transfer pipeline, including filters.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Dread_chunk2`](../../docs/core_catalog/bindings/document.lm2#L40570):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_chunk2(dset_id := input_dset_id; dxpl_id := input_dxpl_id; offset := input_offset; filters := input_filters; buf := input_buf; buf_size := input_buf_size)
+  document\hdf5\hdf5\H5Dread_chunk2(input_dset_id input_dxpl_id input_offset input_filters input_buf input_buf_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -645,7 +645,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ee93ff2a44ad44d6).
 
-- [`document\hdf5\H5Dwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L40749)
+- [`document\hdf5\H5Dwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L40753)
 
   -------------------------------------------------------------------------- H5Dwrite_chunk() writes a raw data chunk as specified by its logical offset `offset` in a chunked dataset `dset_id` from the application memory buffer `buf` to the dataset in the file. Typically, the data in `buf` is preprocessed in memory by a custom transformation, such as compression. The chunk will bypass the library's internal data transfer pipeline, including filters, and will be written directly to the file. Only one chunk can be written with this function.
 
@@ -655,10 +655,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dwrite_chunk`](../../docs/core_catalog/bindings/document.lm2#L40753):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite_chunk(dset_id := input_dset_id; dxpl_id := input_dxpl_id; filters := input_filters; offset := input_offset; data_size := input_data_size; buf := input_buf)
+  document\hdf5\hdf5\H5Dwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -667,7 +667,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_99a557f42e75a702).
 
-- [`document\hdf5\H5dont_atexit`](../../docs/core_catalog/bindings/document.lm2#L53503)
+- [`document\hdf5\H5dont_atexit`](../../docs/core_catalog/bindings/document.lm2#L53507)
 
   ------------------------------------------------------------------------- Function: H5dont_atexit
 
@@ -678,7 +678,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5dont_atexit`](../../docs/core_catalog/bindings/document.lm2#L53507):**
 
   ```lm2
   document\hdf5\hdf5\H5dont_atexit()
@@ -701,16 +701,16 @@ A dataset associates values with an element type and dataspace. Reads and writes
 | `operator_data` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `buf`, `fill`, `fill_type_id`, `buf_type_id`, `size` | Read/write data or a fill value with separate types. Read fills a destination, while write takes a source; buffer capacity and element size are separate. |
 
-- [`document\hdf5\H5Dfill`](../../docs/core_catalog/bindings/document.lm2#L51393)
+- [`document\hdf5\H5Dfill`](../../docs/core_catalog/bindings/document.lm2#L51397)
 
   -------------------------------------------------------------------------- H5Dfill() fills the dataspace selection, `space_id`, in memory with the fill value specified in `fill.` If `fill` is NULL, a fill value of 0 (zero) is used.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Dfill`](../../docs/core_catalog/bindings/document.lm2#L51397):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dfill(fill := input_fill; fill_type_id := input_fill_type_id; buf := input_buf; buf_type_id := input_buf_type_id; space_id := input_space_id)
+  document\hdf5\hdf5\H5Dfill(input_fill input_fill_type_id input_buf input_buf_type_id input_space_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -719,7 +719,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_103bd66a352cb855).
 
-- [`document\hdf5\H5Diterate`](../../docs/core_catalog/bindings/document.lm2#L51706)
+- [`document\hdf5\H5Diterate`](../../docs/core_catalog/bindings/document.lm2#L51710)
 
   -------------------------------------------------------------------------- H5Diterate() iterates over all the data elements in the memory buffer `buf`, executing the callback function op once for each such data element.
 
@@ -735,10 +735,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Diterate`](../../docs/core_catalog/bindings/document.lm2#L51710):**
 
   ```lm2
-  document\hdf5\hdf5\H5Diterate(buf := input_buf; type_id := input_type_id; space_id := input_space_id; op := input_op; operator_data := input_operator_data)
+  document\hdf5\hdf5\H5Diterate(input_buf input_type_id input_space_id input_op input_operator_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -747,16 +747,16 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0bc5f03784190de8).
 
-- [`document\hdf5\H5Dread`](../../docs/core_catalog/bindings/document.lm2#L40340)
+- [`document\hdf5\H5Dread`](../../docs/core_catalog/bindings/document.lm2#L40344)
 
   -------------------------------------------------------------------------- H5Dread() reads a dataset, specified by its identifier dset_id, from the file into an application memory buffer \p buf. Data transfer properties are defined by the argument \p dxpl_id. The memory datatype of the (partial) dataset is identified by the identifier `mem_type_id.` The part of the dataset to read is defined by `mem_space_id` and \p file_space_id.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Dread`](../../docs/core_catalog/bindings/document.lm2#L40344):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread(dset_id := input_dset_id; mem_type_id := input_mem_type_id; mem_space_id := input_mem_space_id; file_space_id := input_file_space_id; dxpl_id := input_dxpl_id; buf := input_buf)
+  document\hdf5\hdf5\H5Dread(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -765,12 +765,12 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c8fc3c00ee71a347).
 
-- [`document\hdf5\H5Dread_async`](../../docs/core_catalog/bindings/document.lm2#L50366)
+- [`document\hdf5\H5Dread_async`](../../docs/core_catalog/bindings/document.lm2#L50370)
 
-  **Call shape:**
+  **Call shape [`H5Dread_async`](../../docs/core_catalog/bindings/document.lm2#L50370):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; dset_id := input_dset_id; mem_type_id := input_mem_type_id; mem_space_id := input_mem_space_id; file_space_id := input_file_space_id; dxpl_id := input_dxpl_id; buf := input_buf; es_id := input_es_id)
+  document\hdf5\hdf5\H5Dread_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -779,16 +779,16 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1a9a8602fac331af).
 
-- [`document\hdf5\H5Dread_multi`](../../docs/core_catalog/bindings/document.lm2#L53329)
+- [`document\hdf5\H5Dread_multi`](../../docs/core_catalog/bindings/document.lm2#L53333)
 
   -------------------------------------------------------------------------- H5Dread_multi() reads data from `count` datasets, whose identifiers are listed in the `dset_id` array, from the file into multiple application memory buffers listed in the `buf` array. Data transfer properties are defined by the argument `dxpl_id.` The memory datatypes of each dataset are listed by identifier in the \p mem_type_id array. The parts of each dataset to read are listed by identifier in the `file_space_id` array, and the parts of each application memory buffer to read to are listed by identifier in the mem_space_id array. All array parameters have length `count.`
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Dread_multi`](../../docs/core_catalog/bindings/document.lm2#L53333):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_multi(count := input_count; dset_id := input_dset_id; mem_type_id := input_mem_type_id; mem_space_id := input_mem_space_id; file_space_id := input_file_space_id; dxpl_id := input_dxpl_id; buf := input_buf)
+  document\hdf5\hdf5\H5Dread_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -797,12 +797,12 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_57f0eec12f5f8042).
 
-- [`document\hdf5\H5Dread_multi_async`](../../docs/core_catalog/bindings/document.lm2#L50603)
+- [`document\hdf5\H5Dread_multi_async`](../../docs/core_catalog/bindings/document.lm2#L50607)
 
-  **Call shape:**
+  **Call shape [`H5Dread_multi_async`](../../docs/core_catalog/bindings/document.lm2#L50607):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dread_multi_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; count := input_count; dset_id := input_dset_id; mem_type_id := input_mem_type_id; mem_space_id := input_mem_space_id; file_space_id := input_file_space_id; dxpl_id := input_dxpl_id; buf := input_buf; es_id := input_es_id)
+  document\hdf5\hdf5\H5Dread_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -811,16 +811,16 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c4ed27cdac5ff92b).
 
-- [`document\hdf5\H5Dvlen_get_buf_size`](../../docs/core_catalog/bindings/document.lm2#L40401)
+- [`document\hdf5\H5Dvlen_get_buf_size`](../../docs/core_catalog/bindings/document.lm2#L40405)
 
   -------------------------------------------------------------------------- H5Dvlen_get_buf_size() determines the number of bytes required to store the VL data from the dataset, using \p space_id for the selection in the dataset on disk and the \p type_id for the memory representation of the VL data in memory. size is returned with the number of bytes required to store the VL data in memory.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Dvlen_get_buf_size`](../../docs/core_catalog/bindings/document.lm2#L40405):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dvlen_get_buf_size(dset_id := input_dset_id; type_id := input_type_id; space_id := input_space_id; size := input_size)
+  document\hdf5\hdf5\H5Dvlen_get_buf_size(input_dset_id input_type_id input_space_id input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -829,7 +829,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_29bbc2ca4004d2cb).
 
-- [`document\hdf5\H5Dvlen_reclaim`](../../docs/core_catalog/bindings/document.lm2#L40360)
+- [`document\hdf5\H5Dvlen_reclaim`](../../docs/core_catalog/bindings/document.lm2#L40364)
 
   -------------------------------------------------------------------------- H5Dvlen_reclaim() reclaims memory buffers created to store VL datatypes.
 
@@ -841,10 +841,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dvlen_reclaim`](../../docs/core_catalog/bindings/document.lm2#L40364):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dvlen_reclaim(type_id := input_type_id; space_id := input_space_id; dxpl_id := input_dxpl_id; buf := input_buf)
+  document\hdf5\hdf5\H5Dvlen_reclaim(input_type_id input_space_id input_dxpl_id input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -853,7 +853,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_311b16c29a2c052b).
 
-- [`document\hdf5\H5Dwrite`](../../docs/core_catalog/bindings/document.lm2#L40315)
+- [`document\hdf5\H5Dwrite`](../../docs/core_catalog/bindings/document.lm2#L40319)
 
   -------------------------------------------------------------------------- H5Dwrite() writes a (partial) dataset, specified by its identifier `dset_id`, from the application memory buffer \p buf into the file. Data transfer properties are defined by the argument `dxpl_id.` The memory datatype of the (partial) dataset is identified by the identifier `mem_type_id.` The part of the dataset to write is defined by `mem_space_id` and `file_space_id.`
 
@@ -863,10 +863,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dwrite`](../../docs/core_catalog/bindings/document.lm2#L40319):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite(dset_id := input_dset_id; mem_type_id := input_mem_type_id; mem_space_id := input_mem_space_id; file_space_id := input_file_space_id; dxpl_id := input_dxpl_id; buf := input_buf)
+  document\hdf5\hdf5\H5Dwrite(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,7 +875,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_90def09158f4d107).
 
-- [`document\hdf5\H5Dwrite_async`](../../docs/core_catalog/bindings/document.lm2#L50426)
+- [`document\hdf5\H5Dwrite_async`](../../docs/core_catalog/bindings/document.lm2#L50430)
 
   ------------------------------------------------------------------------- Function: H5Dwrite_async
 
@@ -883,10 +883,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dwrite_async`](../../docs/core_catalog/bindings/document.lm2#L50430):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; dset_id := input_dset_id; mem_type_id := input_mem_type_id; mem_space_id := input_mem_space_id; file_space_id := input_file_space_id; dxpl_id := input_dxpl_id; buf := input_buf; es_id := input_es_id)
+  document\hdf5\hdf5\H5Dwrite_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -895,7 +895,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a3e9487251c6ce12).
 
-- [`document\hdf5\H5Dwrite_multi`](../../docs/core_catalog/bindings/document.lm2#L53357)
+- [`document\hdf5\H5Dwrite_multi`](../../docs/core_catalog/bindings/document.lm2#L53361)
 
   -------------------------------------------------------------------------- H5Dwrite_multi() writes data to `count` datasets, whose identifiers are listed in the `dset_id` array, from multiple application memory buffers listed in the `buf` array. Data transfer properties are defined by the argument `dxpl_id.` The memory datatypes of each dataset are listed by identifier in the `mem_type_id` array. The parts of each dataset to write are listed by identifier in the \p file_space_id array, and the parts of each application memory buffer to write from are listed by identifier in the `mem_space_id` array. All array parameters have length `count.`
 
@@ -905,10 +905,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dwrite_multi`](../../docs/core_catalog/bindings/document.lm2#L53361):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite_multi(count := input_count; dset_id := input_dset_id; mem_type_id := input_mem_type_id; mem_space_id := input_mem_space_id; file_space_id := input_file_space_id; dxpl_id := input_dxpl_id; buf := input_buf)
+  document\hdf5\hdf5\H5Dwrite_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -917,7 +917,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_966b54bc358fdcf2).
 
-- [`document\hdf5\H5Dwrite_multi_async`](../../docs/core_catalog/bindings/document.lm2#L50891)
+- [`document\hdf5\H5Dwrite_multi_async`](../../docs/core_catalog/bindings/document.lm2#L50895)
 
   ------------------------------------------------------------------------- Function: H5Dwrite_multi_async
 
@@ -925,10 +925,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dwrite_multi_async`](../../docs/core_catalog/bindings/document.lm2#L50895):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dwrite_multi_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; count := input_count; dset_id := input_dset_id; mem_type_id := input_mem_type_id; mem_space_id := input_mem_space_id; file_space_id := input_file_space_id; dxpl_id := input_dxpl_id; buf := input_buf; es_id := input_es_id)
+  document\hdf5\hdf5\H5Dwrite_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -949,7 +949,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 | `op_data` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `src_buf`, `dst_buf`, `size`, `dst_buf_size` | Read/write data or a fill value with separate types. Read fills a destination, while write takes a source; buffer capacity and element size are separate. |
 
-- [`document\hdf5\H5Dclose`](../../docs/core_catalog/bindings/document.lm2#L36539)
+- [`document\hdf5\H5Dclose`](../../docs/core_catalog/bindings/document.lm2#L36543)
 
   ------------------------------------------------------------------------- Function: H5Dclose
 
@@ -957,10 +957,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dclose`](../../docs/core_catalog/bindings/document.lm2#L36543):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dclose(dset_id := input_dset_id)
+  document\hdf5\hdf5\H5Dclose(input_dset_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -969,7 +969,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6febc02ca9f8a542).
 
-- [`document\hdf5\H5Dclose_async`](../../docs/core_catalog/bindings/document.lm2#L50951)
+- [`document\hdf5\H5Dclose_async`](../../docs/core_catalog/bindings/document.lm2#L50955)
 
   ------------------------------------------------------------------------- Function: H5Dclose_async
 
@@ -977,10 +977,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dclose_async`](../../docs/core_catalog/bindings/document.lm2#L50955):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dclose_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; dset_id := input_dset_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Dclose_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -989,7 +989,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fc1bcb2841a922a5).
 
-- [`document\hdf5\H5Dcreate1`](../../docs/core_catalog/bindings/document.lm2#L42381)
+- [`document\hdf5\H5Dcreate1`](../../docs/core_catalog/bindings/document.lm2#L42385)
 
   -------------------------------------------------------------------------- H5Dcreate1() creates a data set with a name, `name`, in the location specified by the identifier `loc_id.` `loc_id` may be a file, group, dataset, named datatype or attribute. If an attribute, dataset, or named datatype is specified for `loc_id` then the dataset will be created at the location where the attribute, dataset, or named datatype is attached.
 
@@ -1008,10 +1008,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dcreate1`](../../docs/core_catalog/bindings/document.lm2#L42385):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dcreate1(loc_id := input_loc_id; name := input_name; type_id := input_type_id; space_id := input_space_id; dcpl_id := input_dcpl_id)
+  document\hdf5\hdf5\H5Dcreate1(input_loc_id input_name input_type_id input_space_id input_dcpl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1020,7 +1020,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a91500c86416c558).
 
-- [`document\hdf5\H5Dcreate2`](../../docs/core_catalog/bindings/document.lm2#L42674)
+- [`document\hdf5\H5Dcreate2`](../../docs/core_catalog/bindings/document.lm2#L42678)
 
   -------------------------------------------------------------------------- H5Dcreate2() creates a new dataset named `name` at the location specified by `loc_id`, and associates constant and initial persistent properties with that dataset, including the datatype `dtype_id`, the dataspace `space_id`, and other properties as specified by the dataset creation property list `dcpl_id` and the access property list `dapl_id`, respectively. Once created, the dataset is opened for access.
 
@@ -1037,10 +1037,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dcreate2`](../../docs/core_catalog/bindings/document.lm2#L42678):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dcreate2(loc_id := input_loc_id; name := input_name; type_id := input_type_id; space_id := input_space_id; lcpl_id := input_lcpl_id; dcpl_id := input_dcpl_id; dapl_id := input_dapl_id)
+  document\hdf5\hdf5\H5Dcreate2(input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1049,7 +1049,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_aa81feb52d639e90).
 
-- [`document\hdf5\H5Dcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L37035)
+- [`document\hdf5\H5Dcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L37039)
 
   -------------------------------------------------------------------------- loc_id may specify a file, group, dataset, named datatype, or attribute. If an attribute, dataset, or named datatype is specified, then the dataset will be created at the location where the attribute, dataset, or named datatype is attached.
 
@@ -1067,10 +1067,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L37039):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dcreate_anon(loc_id := input_loc_id; type_id := input_type_id; space_id := input_space_id; dcpl_id := input_dcpl_id; dapl_id := input_dapl_id)
+  document\hdf5\hdf5\H5Dcreate_anon(input_loc_id input_type_id input_space_id input_dcpl_id input_dapl_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1079,7 +1079,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_01dcc2738ca9c1cb).
 
-- [`document\hdf5\H5Dcreate_async`](../../docs/core_catalog/bindings/document.lm2#L50315)
+- [`document\hdf5\H5Dcreate_async`](../../docs/core_catalog/bindings/document.lm2#L50319)
 
   ------------------------------------------------------------------------- Function: H5Dcreate_async
 
@@ -1088,10 +1088,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dcreate_async`](../../docs/core_catalog/bindings/document.lm2#L50319):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dcreate_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; loc_id := input_loc_id; name := input_name; type_id := input_type_id; space_id := input_space_id; lcpl_id := input_lcpl_id; dcpl_id := input_dcpl_id; dapl_id := input_dapl_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Dcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1100,7 +1100,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_92fb554fc0933dda).
 
-- [`document\hdf5\H5Ddebug`](../../docs/core_catalog/bindings/document.lm2#L36546)
+- [`document\hdf5\H5Ddebug`](../../docs/core_catalog/bindings/document.lm2#L36550)
 
   Internal API routines
 
@@ -1108,10 +1108,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Ddebug`](../../docs/core_catalog/bindings/document.lm2#L36550):**
 
   ```lm2
-  document\hdf5\hdf5\H5Ddebug(dset_id := input_dset_id)
+  document\hdf5\hdf5\H5Ddebug(input_dset_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1120,7 +1120,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e61a33257dbe5454).
 
-- [`document\hdf5\H5Dextend`](../../docs/core_catalog/bindings/document.lm2#L45082)
+- [`document\hdf5\H5Dextend`](../../docs/core_catalog/bindings/document.lm2#L45086)
 
   -------------------------------------------------------------------------- H5Dextend() verifies that the dataset is at least of size `size`, extending it if necessary. The length of `size` is the same as that of the dataspace of the dataset being changed.
 
@@ -1132,10 +1132,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dextend`](../../docs/core_catalog/bindings/document.lm2#L45086):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dextend(dset_id := input_dset_id; size := input_size)
+  document\hdf5\hdf5\H5Dextend(input_dset_id input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1144,7 +1144,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08f60e28328ff5f7).
 
-- [`document\hdf5\H5Dflush`](../../docs/core_catalog/bindings/document.lm2#L36554)
+- [`document\hdf5\H5Dflush`](../../docs/core_catalog/bindings/document.lm2#L36558)
 
   ------------------------------------------------------------------------- Function: H5Dflush
 
@@ -1152,10 +1152,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dflush`](../../docs/core_catalog/bindings/document.lm2#L36558):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dflush(dset_id := input_dset_id)
+  document\hdf5\hdf5\H5Dflush(input_dset_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1164,7 +1164,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fceb3cc9d2c7b373).
 
-- [`document\hdf5\H5Dformat_convert`](../../docs/core_catalog/bindings/document.lm2#L36562)
+- [`document\hdf5\H5Dformat_convert`](../../docs/core_catalog/bindings/document.lm2#L36566)
 
   ------------------------------------------------------------------------- Function: H5Dformat_convert (Internal)
 
@@ -1172,10 +1172,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dformat_convert`](../../docs/core_catalog/bindings/document.lm2#L36566):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dformat_convert(dset_id := input_dset_id)
+  document\hdf5\hdf5\H5Dformat_convert(input_dset_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1184,16 +1184,16 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6871b91b1aa51b75).
 
-- [`document\hdf5\H5Dgather`](../../docs/core_catalog/bindings/document.lm2#L45147)
+- [`document\hdf5\H5Dgather`](../../docs/core_catalog/bindings/document.lm2#L45151)
 
   -------------------------------------------------------------------------- H5Dgather() retrieves data from a selection within the supplied buffer src_buf and passes it to the supplied callback function op in a contiguous form.
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Dgather`](../../docs/core_catalog/bindings/document.lm2#L45151):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dgather(src_space_id := input_src_space_id; src_buf := input_src_buf; type_id := input_type_id; dst_buf_size := input_dst_buf_size; dst_buf := input_dst_buf; op := input_op; op_data := input_op_data)
+  document\hdf5\hdf5\H5Dgather(input_src_space_id input_src_buf input_type_id input_dst_buf_size input_dst_buf input_op input_op_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1202,7 +1202,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_446f4fc0e25fb30e).
 
-- [`document\hdf5\H5Dget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L36491)
+- [`document\hdf5\H5Dget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L36495)
 
   ------------------------------------------------------------------------- Function: H5Dget_access_plist
 
@@ -1214,10 +1214,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L36495):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_access_plist(dset_id := input_dset_id)
+  document\hdf5\hdf5\H5Dget_access_plist(input_dset_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1226,7 +1226,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_daab6f9dd632aff6).
 
-- [`document\hdf5\H5Dget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36499)
+- [`document\hdf5\H5Dget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36503)
 
   ------------------------------------------------------------------------- Function: H5Dget_create_plist
 
@@ -1238,10 +1238,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36503):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_create_plist(dset_id := input_dset_id)
+  document\hdf5\hdf5\H5Dget_create_plist(input_dset_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1250,7 +1250,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ab20eed975c4a66d).
 
-- [`document\hdf5\H5Dget_offset`](../../docs/core_catalog/bindings/document.lm2#L36527)
+- [`document\hdf5\H5Dget_offset`](../../docs/core_catalog/bindings/document.lm2#L36531)
 
   ------------------------------------------------------------------------- Function: H5Dget_offset
 
@@ -1260,10 +1260,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dget_offset`](../../docs/core_catalog/bindings/document.lm2#L36531):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_offset(dset_id := input_dset_id)
+  document\hdf5\hdf5\H5Dget_offset(input_dset_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1272,7 +1272,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_409fe26fb32392ad).
 
-- [`document\hdf5\H5Dget_space`](../../docs/core_catalog/bindings/document.lm2#L36507)
+- [`document\hdf5\H5Dget_space`](../../docs/core_catalog/bindings/document.lm2#L36511)
 
   ------------------------------------------------------------------------- Function: H5Dget_space
 
@@ -1284,10 +1284,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dget_space`](../../docs/core_catalog/bindings/document.lm2#L36511):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_space(dset_id := input_dset_id)
+  document\hdf5\hdf5\H5Dget_space(input_dset_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1296,7 +1296,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_70fa8944cb0cd9da).
 
-- [`document\hdf5\H5Dget_space_async`](../../docs/core_catalog/bindings/document.lm2#L50971)
+- [`document\hdf5\H5Dget_space_async`](../../docs/core_catalog/bindings/document.lm2#L50975)
 
   ------------------------------------------------------------------------- Function: H5Dget_space_async
 
@@ -1308,10 +1308,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dget_space_async`](../../docs/core_catalog/bindings/document.lm2#L50975):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_space_async(app_file := input_app_file; app_func := input_app_func; app_line := input_app_line; dset_id := input_dset_id; es_id := input_es_id)
+  document\hdf5\hdf5\H5Dget_space_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,16 +1320,16 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_95d39270edf32678).
 
-- [`document\hdf5\H5Dget_space_status`](../../docs/core_catalog/bindings/document.lm2#L45747)
+- [`document\hdf5\H5Dget_space_status`](../../docs/core_catalog/bindings/document.lm2#L45751)
 
   -------------------------------------------------------------------------- H5Dget_space_status() determines whether space has been allocated for the dataset `dset_id.`
 
   **Result:** \herr_t
 
-  **Call shape:**
+  **Call shape [`H5Dget_space_status`](../../docs/core_catalog/bindings/document.lm2#L45751):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_space_status(dset_id := input_dset_id; allocation := input_allocation)
+  document\hdf5\hdf5\H5Dget_space_status(input_dset_id input_allocation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1338,7 +1338,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c9dd2def1f4998fc).
 
-- [`document\hdf5\H5Dget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L36585)
+- [`document\hdf5\H5Dget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L36589)
 
   -------------------------------------------------------------------------- For contiguous datasets, the returned size equals the current allocated size of the raw data. For unfiltered chunked datasets, the returned size is the number of allocated chunks times the chunk size. For filtered chunked datasets, the returned size is the space required to store the filtered data. For example, if a compression filter is in use, H5Dget_storage_size() will return the total space required to store the compressed chunks.
 
@@ -1350,10 +1350,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L36589):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_storage_size(dset_id := input_dset_id)
+  document\hdf5\hdf5\H5Dget_storage_size(input_dset_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1362,7 +1362,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08a1add6458fb598).
 
-- [`document\hdf5\H5Dget_type`](../../docs/core_catalog/bindings/document.lm2#L36515)
+- [`document\hdf5\H5Dget_type`](../../docs/core_catalog/bindings/document.lm2#L36519)
 
   ------------------------------------------------------------------------- Function: H5Dget_type
 
@@ -1374,10 +1374,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Dget_type`](../../docs/core_catalog/bindings/document.lm2#L36519):**
 
   ```lm2
-  document\hdf5\hdf5\H5Dget_type(dset_id := input_dset_id)
+  document\hdf5\hdf5\H5Dget_type(input_dset_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1386,7 +1386,7 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_172feab45dbe0796).
 
-- [`document\hdf5\H5Drefresh`](../../docs/core_catalog/bindings/document.lm2#L36570)
+- [`document\hdf5\H5Drefresh`](../../docs/core_catalog/bindings/document.lm2#L36574)
 
   ------------------------------------------------------------------------- Function: H5Drefresh
 
@@ -1394,10 +1394,10 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`H5Drefresh`](../../docs/core_catalog/bindings/document.lm2#L36574):**
 
   ```lm2
-  document\hdf5\hdf5\H5Drefresh(dset_id := input_dset_id)
+  document\hdf5\hdf5\H5Drefresh(input_dset_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

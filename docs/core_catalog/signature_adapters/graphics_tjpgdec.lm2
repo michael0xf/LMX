@@ -9,7 +9,7 @@ C99CallbackAdapters_graphics_tjpgdec:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_tjpgdec\Callbacks\infunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_tjpgdec\capi_913075ebae79659c; sourceId := "capi_913075ebae79659c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_graphics_tjpgdec\Callbacks\infunc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_graphics_tjpgdec\capi_913075ebae79659c, sourceId := "capi_913075ebae79659c", context := context, owner := owner, lifetime := lifetime)
         ---
         jd_decomp__arg_outfunc:
             @C99Signatures_graphics_tjpgdec\Callbacks\jd_decomp__arg_outfunc: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_graphics_tjpgdec:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_tjpgdec\Callbacks\jd_decomp__arg_outfunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_tjpgdec\capi_ad25fd77f65640fe_arg1; sourceId := "capi_ad25fd77f65640fe"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_graphics_tjpgdec\Callbacks\jd_decomp__arg_outfunc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_graphics_tjpgdec\capi_ad25fd77f65640fe_arg1, sourceId := "capi_ad25fd77f65640fe", context := context, owner := owner, lifetime := lifetime)
         ---
         jd_prepare__arg_infunc:
             @C99Signatures_graphics_tjpgdec\Callbacks\jd_prepare__arg_infunc: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_graphics_tjpgdec:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_tjpgdec\Callbacks\jd_prepare__arg_infunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_tjpgdec\capi_2d369764c2d816c7_arg1; sourceId := "capi_2d369764c2d816c7"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_graphics_tjpgdec\Callbacks\jd_prepare__arg_infunc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_graphics_tjpgdec\capi_2d369764c2d816c7_arg1, sourceId := "capi_2d369764c2d816c7", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_graphics_tjpgdec:
     Callbacks:

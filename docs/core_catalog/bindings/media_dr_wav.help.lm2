@@ -43,7 +43,7 @@ C99Help_media_dr_wav:
             c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5: data
             return: c.drwav_int16
             run:
-                return: audio\drwav_bytes_to_s16(data := data)
+                return: audio\drwav_bytes_to_s16(data)
     ---
     Tests:
         []char: file "media_dr_wav.help.lm2"
@@ -57,7 +57,7 @@ C99Help_media_dr_wav:
             return: int
             check:
                 c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5: input00_00 data
-                c.drwav_int16: actual00 C99Help_media_dr_wav\Examples\usage\run(data := input00_00)
+                c.drwav_int16: actual00 C99Help_media_dr_wav\Examples\usage\run(input00_00)
                 if: actual00 != (4660)
                     return: 0
                 return: 1

@@ -1,13 +1,24 @@
 #!/usr/bin/env python3
 """Check the narrow regeneration boundary without extracting native sources."""
 import gzip
+from copy import deepcopy
+import importlib.util
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import build_method_help as build
 import method_help
+import argument_help
+import refresh_argument_types as types
+
+
+site_spec = importlib.util.spec_from_file_location(
+    "method_help_site_fixture", Path(__file__).resolve().parents[3] / "tools/build_site_index.py")
+site = importlib.util.module_from_spec(site_spec)
+site_spec.loader.exec_module(site)
 
 
 class MethodHelpBuildTests(unittest.TestCase):
@@ -20,13 +31,13 @@ class MethodHelpBuildTests(unittest.TestCase):
         self.root = self.project / "docs/core_catalog"
         self.record = {
             "id": "capi_test", "component": "test:lib", "symbol": "read_bytes",
-            "arguments": [{"name": "buffer", "c_type": "char *", "description": "Output buffer."}],
+            "arguments": [{"name": "buffer", "c_name": "buffer", "type": "@char", "c_type": "char *", "description": "Output buffer."}],
             "argument_contract": "fixed", "signature": "int read_bytes(char *buffer)",
             "summary": "Read bytes.", "details": "", "returns": "Number of bytes.",
             "notes": "", "available": True, "limitations": [],
             "native_build_requirements": [], "return_type": "int",
             "examples": [{"kind": "call_shape", "language": "lm2",
-                          "code": "io\\read_bytes(buffer := input_buffer)", "note": "Prepared arguments."}],
+                          "code": "io\\read_bytes(input_buffer)", "note": "Prepared arguments."}],
             "sources": [{"path": "api.h", "line": 1, "url": "https://example.org/api.h#L1"}],
             "help_anchor": "method-capi_test", "help_file": "bindings/help/test_lib.md",
             "documentation": "declaration_comment",
@@ -44,13 +55,18 @@ class MethodHelpBuildTests(unittest.TestCase):
         source.write_bytes(build.json_bytes({"components": list(self.components.values())}))
         self.write("bindings/help/index.json.gz", gzip.compress(build.json_bytes(self.help_index), mtime=0))
         self.write("bindings/method_help.ru.json", build.json_bytes(self.translation_document))
-        english = method_help.render_help_pages(self.help_index["entries"], self.components, languages=("en",))
+        english = {"bindings/help/test_lib.md": "# Previous English edition\n\n| Name | Native type | Meaning |\n| buffer | char * | Output buffer. |\n"}
         for name, text in english.items():
             self.write(name, text.encode())
-        self.write("bindings/test.lm2", b"Native:\n    read:\n        return: c.read_bytes()\n")
+        self.write("bindings/test.lm2", b"Native:\n    @char: buffer\n    return: int\n    read:\n        return: c.read_bytes(buffer)\n")
         self.write("bindings/verification/generation.json", b'{"runtime":"NOT_RUN","mode":"fixture"}\n')
         self.binding = {
-            "format": "lmx.native-bindings.v2", "entries": {"kept": {"data": 42}},
+            "format": "lmx.native-bindings.v2", "entries": {"capi_test": {
+                "component": "test:lib", "symbol": "read_bytes",
+                "data": [{"name": "buffer", "type": "@char"}],
+                "parameter_mapping": [{"name": "buffer", "c_name": "buffer", "c_type": "char *"}],
+                "adapter_file": "bindings/test.lm2", "body_path": "Native\\read", "body_line": 4,
+            }}, "unavailable": {},
             "old_routes": {"original": "kept"}, "counts": {"entries": 1},
             "generated_files": {**{name: build.digest(text.encode()) for name, text in english.items()},
                                 "bindings/test.lm2": build.digest((self.root / "bindings/test.lm2").read_bytes()),
@@ -67,20 +83,23 @@ class MethodHelpBuildTests(unittest.TestCase):
         return {path.relative_to(self.root).as_posix(): path.read_bytes()
                 for path in self.root.rglob("*") if path.is_file()}
 
-    def test_generation_only_changes_russian_help_index_and_own_report(self):
+    def test_generation_changes_both_help_editions_and_preserves_native_sources(self):
         before = self.snapshot()
         report, changed = build.run(self.root, generate=True)
-        self.assertEqual(changed, 3)
+        self.assertEqual(changed, 4)
         after = self.snapshot()
         for name, content in before.items():
-            if name != build.INDEX:
+            if name not in (build.INDEX, "bindings/help/test_lib.md"):
                 self.assertEqual(after[name], content, name)
         self.assertEqual(set(after) - set(before), {"bindings/help/test_lib.ru.md", build.REPORT})
         current = json.loads(gzip.decompress(after[build.INDEX]))
         self.assertEqual({key: value for key, value in current.items() if key != "generated_files"},
                          {key: value for key, value in self.binding.items() if key != "generated_files"})
         for name, value in self.binding["generated_files"].items():
-            self.assertEqual(current["generated_files"][name], value)
+            if name != "bindings/help/test_lib.md":
+                self.assertEqual(current["generated_files"][name], value)
+        self.assertIn("| `buffer` | `@char` | Output buffer. |", after["bindings/help/test_lib.md"].decode())
+        self.assertIn("**Call shape [`read_bytes`](../test.lm2#L4):**", after["bindings/help/test_lib.md"].decode())
         self.assertIn("Чтение байтов.", after["bindings/help/test_lib.ru.md"].decode())
         self.assertEqual(report["coverage"]["methods"], 1)
         self.assertEqual(report["scope"]["native_compilation"], "NOT_RUN")
@@ -96,6 +115,18 @@ class MethodHelpBuildTests(unittest.TestCase):
             build.run(self.root)
         self.assertEqual(self.snapshot(), before)
 
+    def test_type_refresh_does_not_invalidate_help_report_when_keys_are_reordered(self):
+        build.run(self.root, generate=True)
+        before = self.snapshot()
+        reordered = json.loads(gzip.decompress(before[build.INDEX]),
+                               object_pairs_hook=lambda pairs: dict(reversed(pairs)))
+        # Both the compressed index and the report's output digest must survive
+        # a later type refresh of semantically identical, differently ordered DATA.
+        self.write(build.INDEX, types.gz(reordered))
+        self.assertEqual((self.root / build.INDEX).read_bytes(), before[build.INDEX])
+        self.assertEqual(build.run(self.root)[1], 0)
+        self.assertEqual(self.snapshot(), before)
+
     def test_missing_translation_fails_before_any_output_write(self):
         del self.translation_document["translations"]["Read bytes."]
         self.write("bindings/method_help.ru.json", build.json_bytes(self.translation_document))
@@ -104,15 +135,136 @@ class MethodHelpBuildTests(unittest.TestCase):
             build.run(self.root, generate=True)
         self.assertEqual(self.snapshot(), before)
 
-    def test_changed_english_record_cannot_overwrite_original_edition(self):
+    def test_changed_retained_record_updates_both_editions_and_recorded_hashes(self):
         self.record["summary"] = "Changed source."
         self.translation_document["translations"]["Changed source."] = "Изменённый источник."
         self.write("bindings/help/index.json.gz", gzip.compress(build.json_bytes(self.help_index), mtime=0))
         self.write("bindings/method_help.ru.json", build.json_bytes(self.translation_document))
+        native = (self.root / "bindings/test.lm2").read_bytes()
+        report, _ = build.run(self.root, generate=True)
+        self.assertIn("Changed source.", (self.root / "bindings/help/test_lib.md").read_text())
+        self.assertIn("Изменённый источник.", (self.root / "bindings/help/test_lib.ru.md").read_text())
+        current = json.loads(gzip.decompress((self.root / build.INDEX).read_bytes()))
+        for name in ("bindings/help/test_lib.md", "bindings/help/test_lib.ru.md", "bindings/help/index.json.gz"):
+            self.assertEqual(current["generated_files"][name], build.digest((self.root / name).read_bytes()))
+        self.assertEqual((self.root / "bindings/test.lm2").read_bytes(), native)
+        self.assertNotIn("english_invariance", report)
+        self.assertEqual(build.run(self.root)[1], 0)
+
+    def test_adapter_hash_and_first_body_location_are_checked_before_writes(self):
+        self.write("bindings/test.lm2", (self.root / "bindings/test.lm2").read_bytes() + b"# changed\n")
         before = self.snapshot()
-        with self.assertRaisesRegex(ValueError, "English method help differs"):
+        with self.assertRaisesRegex(ValueError, "adapter differs from its recorded hash"):
             build.run(self.root, generate=True)
         self.assertEqual(self.snapshot(), before)
+        self.binding["generated_files"]["bindings/test.lm2"] = build.digest((self.root / "bindings/test.lm2").read_bytes())
+        self.binding["entries"]["capi_test"]["body_line"] = 5
+        self.write(build.INDEX, gzip.compress(build.json_bytes(self.binding), mtime=0))
+        before = self.snapshot()
+        with self.assertRaisesRegex(ValueError, "first adapter body"):
+            build.run(self.root, generate=True)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_offline_argument_supplement_supplies_both_languages_without_catalogue_fallback(self):
+        self.record["arguments"][0]["description"] = ""
+        self.record["documentation"] = "declaration_only"
+        self.write("bindings/help/index.json.gz", gzip.compress(build.json_bytes(self.help_index), mtime=0))
+        del self.translation_document["translations"]["Output buffer."]
+        self.write("bindings/method_help.ru.json", build.json_bytes(self.translation_document))
+        supplement = {
+            "format": argument_help.FORMAT,
+            "sources": {"api": {"path": "api.h", "line": 7, "sha256": "fixture-hash",
+                                 "url": "https://example.org/api.h#L7", "role": "parameter_documentation"}},
+            "entries": {"capi_test": {
+                "component": self.record["component"], "symbol": self.record["symbol"],
+                "signature": self.record["signature"],
+                "arguments": {"buffer": {"c_type": "char *", "description": "Destination for input bytes.",
+                                          "description_ru": "Buffer для входных bytes.", "sources": ["api"]}},
+            }},
+        }
+        self.write(argument_help.SUPPLEMENT.as_posix(), gzip.compress(build.json_bytes(supplement), mtime=0))
+        report, _ = build.run(self.root, generate=True)
+        english = (self.root / "bindings/help/test_lib.md").read_text()
+        russian = (self.root / "bindings/help/test_lib.ru.md").read_text()
+        self.assertIn("Destination for input bytes.", english)
+        self.assertIn("Buffer для входных bytes.", russian)
+        self.assertNotIn("no individual prose comment", english)
+        self.assertIn("https://example.org/api.h#L7", english)
+        self.assertEqual(report["coverage"]["arguments_with_local_russian_meaning"], 1)
+        self.assertIn(argument_help.SUPPLEMENT.as_posix(), report["inputs"])
+        compact = site.current_method_help(self.root, self.binding, self.help_index)["capi_test"]
+        self.assertEqual(compact["arguments"][0]["description_ru"], "Buffer для входных bytes.")
+        self.assertEqual(compact["adapter_source"]["line"], 4)
+        self.assertEqual(build.run(self.root)[1], 0)
+
+    def test_compact_help_refreshes_stale_projection_and_rejects_missing_body(self):
+        self.record["adapter_source"] = {"path": "bindings/old.lm2", "line": 999, "body_path": "Old\\read"}
+        self.record["arguments"][0]["type"] = "char *"
+        before = self.snapshot()
+        projected = site.current_method_help(self.root, self.binding, self.help_index)["capi_test"]
+        self.assertEqual(projected["adapter_source"]["line"], 4)
+        self.assertEqual(projected["arguments"][0]["type"], "@char")
+        self.assertEqual(self.record["adapter_source"]["line"], 999)
+        self.binding["entries"]["capi_test"]["body_line"] = 5
+        with self.assertRaisesRegex(ValueError, "first adapter body"):
+            site.current_method_help(self.root, self.binding, self.help_index)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_native_symbol_links_preserve_distinct_bodies_and_prefixed_paths(self):
+        row = self.binding["entries"]["capi_test"]
+        row.update(library_path="Native", library_line=1, package="Native", prefixed_path="Native\\lib_read")
+        other = deepcopy(row)
+        other.update(body_path="Native\\other", body_line=6)
+        other.pop("prefixed_path")
+        self.binding["entries"]["capi_other"] = other
+        self.write("bindings/test.lm2", (self.root / "bindings/test.lm2").read_bytes() +
+                   b"    other:\n        return: c.read_bytes(buffer)\n")
+        self.write(build.INDEX, gzip.compress(build.json_bytes(self.binding), mtime=0))
+        page = self.project / "html/operators/example.en.md"
+        page.parent.mkdir(parents=True)
+        page.write_text("# Links\n\n[read_bytes](../../docs/core_catalog/bindings/test.lm2#L4)\n\n"
+                        "[read_bytes](../../docs/core_catalog/bindings/test.lm2#L6)\n\n"
+                        "[Native\\lib_read](../../docs/core_catalog/bindings/test.lm2#L4)\n")
+        before = page.read_bytes()
+        with patch.object(site, "ROOT", self.project):
+            result = site.adapter_source_links("https://example.org/LMX/")
+            self.assertEqual(result["method_links"], 3)
+            self.assertEqual(page.read_bytes(), before)
+            page.write_text("[read_bytes](../../docs/core_catalog/bindings/test.lm2#L1)\n")
+            with self.assertRaisesRegex(ValueError, "ambiguous native method link"):
+                site.adapter_source_links("https://example.org/LMX/")
+
+    def test_source_identity_migration_keeps_old_help_anchors_and_canonical_links(self):
+        self.record["available"] = False
+        self.record["legacy_help_anchors"] = ["method-capi_old", "method-capi_old"]
+        self.binding["unavailable"] = {"capi_test": self.binding["entries"].pop("capi_test")}
+        row = self.binding["unavailable"]["capi_test"]
+        row.update(help_file=self.record["help_file"], help_anchor=self.record["help_anchor"],
+                   public_path="Native\\read_bytes", old_routes=["Native\\old_name"])
+        self.binding["legacy_ids"] = {"capi_old": "capi_test"}
+        self.write("bindings/help/index.json.gz", gzip.compress(build.json_bytes(self.help_index), mtime=0))
+        self.write(build.INDEX, gzip.compress(build.json_bytes(self.binding), mtime=0))
+        build.run(self.root, generate=True)
+        for language in ("", ".ru"):
+            text = (self.root / ("bindings/help/test_lib" + language + ".md")).read_text()
+            self.assertEqual(text.count('<a id="method-capi_old"></a>'), 1)
+            self.assertEqual(text.count('<a id="method-capi_test"></a>'), 1)
+        with patch.object(site, "ROOT", self.project):
+            self.assertEqual(site.method_help_sources(), {
+                Path("docs/core_catalog/bindings/help/test_lib.md"): {"method-capi_test", "method-capi_old"}})
+        page = self.project / "html/operators/example.en.md"
+        page.parent.mkdir(parents=True)
+        page.write_text("- [`Native\\old_name`](../../docs/core_catalog/bindings/help/test_lib.md#method-capi_old)\n")
+        with patch.object(site, "ROOT", self.project):
+            report = site.adapter_source_links("https://example.org/LMX/", refresh=True)
+        self.assertEqual(report["updated_links"], 1)
+        self.assertIn("#method-capi_test)", page.read_text())
+        self.assertNotIn("#method-capi_old)", page.read_text())
+        self.assertIn("[`Native\\read_bytes`]", page.read_text())
+        self.assertNotIn("`Native\\old_name`", page.read_text())
+        self.binding["legacy_ids"]["capi_test"] = "capi_old"
+        with self.assertRaisesRegex(ValueError, "Cyclic"):
+            site.canonical_method_id(self.binding, "capi_old")
 
 
 if __name__ == "__main__":

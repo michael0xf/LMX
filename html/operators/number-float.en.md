@@ -38,10 +38,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13405)
 
-  **Call shape:**
+  **Call shape [`extF80M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13405):**
 
   ```lm2
-  number\float\softfloat\extF80M_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\float\softfloat\extF80M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -52,10 +52,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80M_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13566)
 
-  **Call shape:**
+  **Call shape [`extF80M_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13566):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80M_to_f128M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,10 +66,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12525)
 
-  **Call shape:**
+  **Call shape [`extF80M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12525):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_f16(arg1 := input_arg1)
+  number\float\softfloat\extF80M_to_f16(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +80,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12534)
 
-  **Call shape:**
+  **Call shape [`extF80M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12534):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_f32(arg1 := input_arg1)
+  number\float\softfloat\extF80M_to_f32(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,10 +94,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12543)
 
-  **Call shape:**
+  **Call shape [`extF80M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12543):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_f64(arg1 := input_arg1)
+  number\float\softfloat\extF80M_to_f64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -108,10 +108,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13464)
 
-  **Call shape:**
+  **Call shape [`extF80M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13464):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80M_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,10 +122,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13417)
 
-  **Call shape:**
+  **Call shape [`extF80M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13417):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80M_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -136,10 +136,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13477)
 
-  **Call shape:**
+  **Call shape [`extF80M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13477):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80M_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -150,10 +150,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13428)
 
-  **Call shape:**
+  **Call shape [`extF80M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13428):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80M_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -164,10 +164,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13490)
 
-  **Call shape:**
+  **Call shape [`extF80M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13490):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80M_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -178,10 +178,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13439)
 
-  **Call shape:**
+  **Call shape [`extF80M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13439):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80M_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -192,10 +192,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13503)
 
-  **Call shape:**
+  **Call shape [`extF80M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13503):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80M_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -206,10 +206,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13450)
 
-  **Call shape:**
+  **Call shape [`extF80M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13450):**
 
   ```lm2
-  number\float\softfloat\extF80M_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80M_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -220,10 +220,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L12784)
 
-  **Call shape:**
+  **Call shape [`extF80_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L12784):**
 
   ```lm2
-  number\float\softfloat\extF80_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80_roundToInt(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,10 +234,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80_to_f128`](../../docs/core_catalog/bindings/number.lm2#L11770)
 
-  **Call shape:**
+  **Call shape [`extF80_to_f128`](../../docs/core_catalog/bindings/number.lm2#L11770):**
 
   ```lm2
-  number\float\softfloat\extF80_to_f128(arg1 := input_arg1)
+  number\float\softfloat\extF80_to_f128(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -248,10 +248,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80_to_f16`](../../docs/core_catalog/bindings/number.lm2#L11779)
 
-  **Call shape:**
+  **Call shape [`extF80_to_f16`](../../docs/core_catalog/bindings/number.lm2#L11779):**
 
   ```lm2
-  number\float\softfloat\extF80_to_f16(arg1 := input_arg1)
+  number\float\softfloat\extF80_to_f16(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -262,10 +262,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80_to_f32`](../../docs/core_catalog/bindings/number.lm2#L11788)
 
-  **Call shape:**
+  **Call shape [`extF80_to_f32`](../../docs/core_catalog/bindings/number.lm2#L11788):**
 
   ```lm2
-  number\float\softfloat\extF80_to_f32(arg1 := input_arg1)
+  number\float\softfloat\extF80_to_f32(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -276,10 +276,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80_to_f64`](../../docs/core_catalog/bindings/number.lm2#L11797)
 
-  **Call shape:**
+  **Call shape [`extF80_to_f64`](../../docs/core_catalog/bindings/number.lm2#L11797):**
 
   ```lm2
-  number\float\softfloat\extF80_to_f64(arg1 := input_arg1)
+  number\float\softfloat\extF80_to_f64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -290,10 +290,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80_to_i32`](../../docs/core_catalog/bindings/number.lm2#L12797)
 
-  **Call shape:**
+  **Call shape [`extF80_to_i32`](../../docs/core_catalog/bindings/number.lm2#L12797):**
 
   ```lm2
-  number\float\softfloat\extF80_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -304,10 +304,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12737)
 
-  **Call shape:**
+  **Call shape [`extF80_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12737):**
 
   ```lm2
-  number\float\softfloat\extF80_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -318,10 +318,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80_to_i64`](../../docs/core_catalog/bindings/number.lm2#L12810)
 
-  **Call shape:**
+  **Call shape [`extF80_to_i64`](../../docs/core_catalog/bindings/number.lm2#L12810):**
 
   ```lm2
-  number\float\softfloat\extF80_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -332,10 +332,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12748)
 
-  **Call shape:**
+  **Call shape [`extF80_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12748):**
 
   ```lm2
-  number\float\softfloat\extF80_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -346,10 +346,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L12823)
 
-  **Call shape:**
+  **Call shape [`extF80_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L12823):**
 
   ```lm2
-  number\float\softfloat\extF80_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -360,10 +360,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12759)
 
-  **Call shape:**
+  **Call shape [`extF80_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12759):**
 
   ```lm2
-  number\float\softfloat\extF80_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -374,10 +374,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L12836)
 
-  **Call shape:**
+  **Call shape [`extF80_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L12836):**
 
   ```lm2
-  number\float\softfloat\extF80_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -388,10 +388,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\extF80_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12770)
 
-  **Call shape:**
+  **Call shape [`extF80_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12770):**
 
   ```lm2
-  number\float\softfloat\extF80_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -411,10 +411,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13596)
 
-  **Call shape:**
+  **Call shape [`f128M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13596):**
 
   ```lm2
-  number\float\softfloat\f128M_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\float\softfloat\f128M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -425,10 +425,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128M_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13746)
 
-  **Call shape:**
+  **Call shape [`f128M_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13746):**
 
   ```lm2
-  number\float\softfloat\f128M_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128M_to_extF80M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -439,10 +439,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12603)
 
-  **Call shape:**
+  **Call shape [`f128M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12603):**
 
   ```lm2
-  number\float\softfloat\f128M_to_f16(arg1 := input_arg1)
+  number\float\softfloat\f128M_to_f16(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -453,10 +453,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12612)
 
-  **Call shape:**
+  **Call shape [`f128M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12612):**
 
   ```lm2
-  number\float\softfloat\f128M_to_f32(arg1 := input_arg1)
+  number\float\softfloat\f128M_to_f32(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -467,10 +467,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12621)
 
-  **Call shape:**
+  **Call shape [`f128M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12621):**
 
   ```lm2
-  number\float\softfloat\f128M_to_f64(arg1 := input_arg1)
+  number\float\softfloat\f128M_to_f64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -481,10 +481,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13696)
 
-  **Call shape:**
+  **Call shape [`f128M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13696):**
 
   ```lm2
-  number\float\softfloat\f128M_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128M_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -495,10 +495,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13608)
 
-  **Call shape:**
+  **Call shape [`f128M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13608):**
 
   ```lm2
-  number\float\softfloat\f128M_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128M_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -509,10 +509,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13709)
 
-  **Call shape:**
+  **Call shape [`f128M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13709):**
 
   ```lm2
-  number\float\softfloat\f128M_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128M_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -523,10 +523,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13619)
 
-  **Call shape:**
+  **Call shape [`f128M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13619):**
 
   ```lm2
-  number\float\softfloat\f128M_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128M_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -537,10 +537,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13722)
 
-  **Call shape:**
+  **Call shape [`f128M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13722):**
 
   ```lm2
-  number\float\softfloat\f128M_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128M_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -551,10 +551,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13630)
 
-  **Call shape:**
+  **Call shape [`f128M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13630):**
 
   ```lm2
-  number\float\softfloat\f128M_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128M_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -565,10 +565,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13735)
 
-  **Call shape:**
+  **Call shape [`f128M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13735):**
 
   ```lm2
-  number\float\softfloat\f128M_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128M_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -579,10 +579,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13641)
 
-  **Call shape:**
+  **Call shape [`f128M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13641):**
 
   ```lm2
-  number\float\softfloat\f128M_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128M_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -593,10 +593,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L12895)
 
-  **Call shape:**
+  **Call shape [`f128_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L12895):**
 
   ```lm2
-  number\float\softfloat\f128_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128_roundToInt(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -607,10 +607,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L11914)
 
-  **Call shape:**
+  **Call shape [`f128_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L11914):**
 
   ```lm2
-  number\float\softfloat\f128_to_extF80(arg1 := input_arg1)
+  number\float\softfloat\f128_to_extF80(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -621,10 +621,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128_to_f16`](../../docs/core_catalog/bindings/number.lm2#L11923)
 
-  **Call shape:**
+  **Call shape [`f128_to_f16`](../../docs/core_catalog/bindings/number.lm2#L11923):**
 
   ```lm2
-  number\float\softfloat\f128_to_f16(arg1 := input_arg1)
+  number\float\softfloat\f128_to_f16(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -635,10 +635,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128_to_f32`](../../docs/core_catalog/bindings/number.lm2#L11932)
 
-  **Call shape:**
+  **Call shape [`f128_to_f32`](../../docs/core_catalog/bindings/number.lm2#L11932):**
 
   ```lm2
-  number\float\softfloat\f128_to_f32(arg1 := input_arg1)
+  number\float\softfloat\f128_to_f32(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -649,10 +649,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128_to_f64`](../../docs/core_catalog/bindings/number.lm2#L11941)
 
-  **Call shape:**
+  **Call shape [`f128_to_f64`](../../docs/core_catalog/bindings/number.lm2#L11941):**
 
   ```lm2
-  number\float\softfloat\f128_to_f64(arg1 := input_arg1)
+  number\float\softfloat\f128_to_f64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -663,10 +663,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128_to_i32`](../../docs/core_catalog/bindings/number.lm2#L12908)
 
-  **Call shape:**
+  **Call shape [`f128_to_i32`](../../docs/core_catalog/bindings/number.lm2#L12908):**
 
   ```lm2
-  number\float\softfloat\f128_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -677,10 +677,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12848)
 
-  **Call shape:**
+  **Call shape [`f128_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12848):**
 
   ```lm2
-  number\float\softfloat\f128_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -691,10 +691,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128_to_i64`](../../docs/core_catalog/bindings/number.lm2#L12921)
 
-  **Call shape:**
+  **Call shape [`f128_to_i64`](../../docs/core_catalog/bindings/number.lm2#L12921):**
 
   ```lm2
-  number\float\softfloat\f128_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -705,10 +705,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12859)
 
-  **Call shape:**
+  **Call shape [`f128_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12859):**
 
   ```lm2
-  number\float\softfloat\f128_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -719,10 +719,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L12934)
 
-  **Call shape:**
+  **Call shape [`f128_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L12934):**
 
   ```lm2
-  number\float\softfloat\f128_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -733,10 +733,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12870)
 
-  **Call shape:**
+  **Call shape [`f128_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12870):**
 
   ```lm2
-  number\float\softfloat\f128_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -747,10 +747,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L12947)
 
-  **Call shape:**
+  **Call shape [`f128_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L12947):**
 
   ```lm2
-  number\float\softfloat\f128_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -761,10 +761,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f128_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12881)
 
-  **Call shape:**
+  **Call shape [`f128_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12881):**
 
   ```lm2
-  number\float\softfloat\f128_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -785,10 +785,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13006)
 
-  **Call shape:**
+  **Call shape [`f16_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13006):**
 
   ```lm2
-  number\float\softfloat\f16_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f16_roundToInt(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -799,10 +799,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12058)
 
-  **Call shape:**
+  **Call shape [`f16_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12058):**
 
   ```lm2
-  number\float\softfloat\f16_to_extF80(arg1 := input_arg1)
+  number\float\softfloat\f16_to_extF80(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -813,10 +813,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13069)
 
-  **Call shape:**
+  **Call shape [`f16_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13069):**
 
   ```lm2
-  number\float\softfloat\f16_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_to_extF80M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -827,10 +827,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12067)
 
-  **Call shape:**
+  **Call shape [`f16_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12067):**
 
   ```lm2
-  number\float\softfloat\f16_to_f128(arg1 := input_arg1)
+  number\float\softfloat\f16_to_f128(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -841,10 +841,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13080)
 
-  **Call shape:**
+  **Call shape [`f16_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13080):**
 
   ```lm2
-  number\float\softfloat\f16_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_to_f128M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -855,10 +855,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12076)
 
-  **Call shape:**
+  **Call shape [`f16_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12076):**
 
   ```lm2
-  number\float\softfloat\f16_to_f32(arg1 := input_arg1)
+  number\float\softfloat\f16_to_f32(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -869,10 +869,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12085)
 
-  **Call shape:**
+  **Call shape [`f16_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12085):**
 
   ```lm2
-  number\float\softfloat\f16_to_f64(arg1 := input_arg1)
+  number\float\softfloat\f16_to_f64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -883,10 +883,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13019)
 
-  **Call shape:**
+  **Call shape [`f16_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13019):**
 
   ```lm2
-  number\float\softfloat\f16_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f16_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -897,10 +897,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12959)
 
-  **Call shape:**
+  **Call shape [`f16_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12959):**
 
   ```lm2
-  number\float\softfloat\f16_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -911,10 +911,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13032)
 
-  **Call shape:**
+  **Call shape [`f16_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13032):**
 
   ```lm2
-  number\float\softfloat\f16_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f16_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,10 +925,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12970)
 
-  **Call shape:**
+  **Call shape [`f16_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12970):**
 
   ```lm2
-  number\float\softfloat\f16_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -939,10 +939,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13045)
 
-  **Call shape:**
+  **Call shape [`f16_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13045):**
 
   ```lm2
-  number\float\softfloat\f16_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f16_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -953,10 +953,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12981)
 
-  **Call shape:**
+  **Call shape [`f16_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12981):**
 
   ```lm2
-  number\float\softfloat\f16_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -967,10 +967,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13058)
 
-  **Call shape:**
+  **Call shape [`f16_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13058):**
 
   ```lm2
-  number\float\softfloat\f16_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f16_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -981,10 +981,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\f16_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12992)
 
-  **Call shape:**
+  **Call shape [`f16_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L12992):**
 
   ```lm2
-  number\float\softfloat\f16_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -997,10 +997,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   Convert a 32-bit floating-point number in IEEE single-precision format to a 16-bit floating-point number in ARM alternative half-precision format, in bit representation.
 
-  **Call shape:**
+  **Call shape [`fp16_alt_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L11629):**
 
   ```lm2
-  number\float\fp16\fp16_alt_from_fp32_value(f := input_f)
+  number\float\fp16\fp16_alt_from_fp32_value(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1013,10 +1013,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   Convert a 16-bit floating-point number in ARM alternative half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format, in bit representation.
 
-  **Call shape:**
+  **Call shape [`fp16_alt_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L11592):**
 
   ```lm2
-  number\float\fp16\fp16_alt_to_fp32_bits(h := input_h)
+  number\float\fp16\fp16_alt_to_fp32_bits(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1029,10 +1029,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   Convert a 16-bit floating-point number in ARM alternative half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format.
 
-  **Call shape:**
+  **Call shape [`fp16_alt_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L11610):**
 
   ```lm2
-  number\float\fp16\fp16_alt_to_fp32_value(h := input_h)
+  number\float\fp16\fp16_alt_to_fp32_value(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1045,10 +1045,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   Convert a 32-bit floating-point number in IEEE single-precision format to a 16-bit floating-point number in IEEE half-precision format, in bit representation.
 
-  **Call shape:**
+  **Call shape [`fp16_ieee_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L11636):**
 
   ```lm2
-  number\float\fp16\fp16_ieee_from_fp32_value(f := input_f)
+  number\float\fp16\fp16_ieee_from_fp32_value(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1061,10 +1061,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   Convert a 16-bit floating-point number in IEEE half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format, in bit representation.
 
-  **Call shape:**
+  **Call shape [`fp16_ieee_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L11599):**
 
   ```lm2
-  number\float\fp16\fp16_ieee_to_fp32_bits(h := input_h)
+  number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1077,10 +1077,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   Convert a 16-bit floating-point number in IEEE half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format.
 
-  **Call shape:**
+  **Call shape [`fp16_ieee_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L11617):**
 
   ```lm2
-  number\float\fp16\fp16_ieee_to_fp32_value(h := input_h)
+  number\float\fp16\fp16_ieee_to_fp32_value(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1091,10 +1091,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\lmx_fp16_alt_from_float`](../../docs/core_catalog/bindings/number.lm2#L11645)
 
-  **Call shape:**
+  **Call shape [`lmx_fp16_alt_from_float`](../../docs/core_catalog/bindings/number.lm2#L11645):**
 
   ```lm2
-  number\float\fp16\lmx_fp16_alt_from_float(value := input_value)
+  number\float\fp16\lmx_fp16_alt_from_float(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1105,10 +1105,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\lmx_fp16_alt_to_float`](../../docs/core_catalog/bindings/number.lm2#L11575)
 
-  **Call shape:**
+  **Call shape [`lmx_fp16_alt_to_float`](../../docs/core_catalog/bindings/number.lm2#L11575):**
 
   ```lm2
-  number\float\fp16\lmx_fp16_alt_to_float(encoded := input_encoded)
+  number\float\fp16\lmx_fp16_alt_to_float(input_encoded)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1119,10 +1119,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 - [`number\float\lmx_fp16_ieee_from_float`](../../docs/core_catalog/bindings/number.lm2#L11650)
 
-  **Call shape:**
+  **Call shape [`lmx_fp16_ieee_from_float`](../../docs/core_catalog/bindings/number.lm2#L11650):**
 
   ```lm2
-  number\float\fp16\lmx_fp16_ieee_from_float(value := input_value)
+  number\float\fp16\lmx_fp16_ieee_from_float(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1135,10 +1135,10 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
   Explicit scalar C entries for header-only FP16; no native half ABI needed.
 
-  **Call shape:**
+  **Call shape [`lmx_fp16_ieee_to_float`](../../docs/core_catalog/bindings/number.lm2#L11581):**
 
   ```lm2
-  number\float\fp16\lmx_fp16_ieee_to_float(encoded := input_encoded)
+  number\float\fp16\lmx_fp16_ieee_to_float(input_encoded)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1160,7 +1160,7 @@ Examples:
         c.uint16_t: encoded
         return: float
         run:
-            return: number\float\lmx_fp16_ieee_to_float(encoded := encoded)
+            return: number\float\lmx_fp16_ieee_to_float(encoded)
 ```
 
 Native inputs of this example:
@@ -1186,10 +1186,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13139)
 
-  **Call shape:**
+  **Call shape [`f32_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13139):**
 
   ```lm2
-  number\float\softfloat\f32_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f32_roundToInt(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1200,10 +1200,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12202)
 
-  **Call shape:**
+  **Call shape [`f32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12202):**
 
   ```lm2
-  number\float\softfloat\f32_to_extF80(arg1 := input_arg1)
+  number\float\softfloat\f32_to_extF80(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1214,10 +1214,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13202)
 
-  **Call shape:**
+  **Call shape [`f32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13202):**
 
   ```lm2
-  number\float\softfloat\f32_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_to_extF80M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1228,10 +1228,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12211)
 
-  **Call shape:**
+  **Call shape [`f32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12211):**
 
   ```lm2
-  number\float\softfloat\f32_to_f128(arg1 := input_arg1)
+  number\float\softfloat\f32_to_f128(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1242,10 +1242,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13213)
 
-  **Call shape:**
+  **Call shape [`f32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13213):**
 
   ```lm2
-  number\float\softfloat\f32_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_to_f128M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1256,10 +1256,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12220)
 
-  **Call shape:**
+  **Call shape [`f32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12220):**
 
   ```lm2
-  number\float\softfloat\f32_to_f16(arg1 := input_arg1)
+  number\float\softfloat\f32_to_f16(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1270,10 +1270,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12229)
 
-  **Call shape:**
+  **Call shape [`f32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12229):**
 
   ```lm2
-  number\float\softfloat\f32_to_f64(arg1 := input_arg1)
+  number\float\softfloat\f32_to_f64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1284,10 +1284,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13152)
 
-  **Call shape:**
+  **Call shape [`f32_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13152):**
 
   ```lm2
-  number\float\softfloat\f32_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f32_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1298,10 +1298,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13092)
 
-  **Call shape:**
+  **Call shape [`f32_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13092):**
 
   ```lm2
-  number\float\softfloat\f32_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1312,10 +1312,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13165)
 
-  **Call shape:**
+  **Call shape [`f32_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13165):**
 
   ```lm2
-  number\float\softfloat\f32_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f32_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1326,10 +1326,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13103)
 
-  **Call shape:**
+  **Call shape [`f32_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13103):**
 
   ```lm2
-  number\float\softfloat\f32_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1340,10 +1340,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13178)
 
-  **Call shape:**
+  **Call shape [`f32_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13178):**
 
   ```lm2
-  number\float\softfloat\f32_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f32_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1354,10 +1354,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13114)
 
-  **Call shape:**
+  **Call shape [`f32_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13114):**
 
   ```lm2
-  number\float\softfloat\f32_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1368,10 +1368,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13191)
 
-  **Call shape:**
+  **Call shape [`f32_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13191):**
 
   ```lm2
-  number\float\softfloat\f32_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f32_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1382,10 +1382,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13125)
 
-  **Call shape:**
+  **Call shape [`f32_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13125):**
 
   ```lm2
-  number\float\softfloat\f32_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1405,10 +1405,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13272)
 
-  **Call shape:**
+  **Call shape [`f64_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L13272):**
 
   ```lm2
-  number\float\softfloat\f64_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f64_roundToInt(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1419,10 +1419,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12346)
 
-  **Call shape:**
+  **Call shape [`f64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12346):**
 
   ```lm2
-  number\float\softfloat\f64_to_extF80(arg1 := input_arg1)
+  number\float\softfloat\f64_to_extF80(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1433,10 +1433,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13335)
 
-  **Call shape:**
+  **Call shape [`f64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13335):**
 
   ```lm2
-  number\float\softfloat\f64_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_to_extF80M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1447,10 +1447,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12355)
 
-  **Call shape:**
+  **Call shape [`f64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12355):**
 
   ```lm2
-  number\float\softfloat\f64_to_f128(arg1 := input_arg1)
+  number\float\softfloat\f64_to_f128(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1461,10 +1461,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13346)
 
-  **Call shape:**
+  **Call shape [`f64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13346):**
 
   ```lm2
-  number\float\softfloat\f64_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_to_f128M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1475,10 +1475,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12364)
 
-  **Call shape:**
+  **Call shape [`f64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12364):**
 
   ```lm2
-  number\float\softfloat\f64_to_f16(arg1 := input_arg1)
+  number\float\softfloat\f64_to_f16(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1489,10 +1489,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12373)
 
-  **Call shape:**
+  **Call shape [`f64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12373):**
 
   ```lm2
-  number\float\softfloat\f64_to_f32(arg1 := input_arg1)
+  number\float\softfloat\f64_to_f32(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1503,10 +1503,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13285)
 
-  **Call shape:**
+  **Call shape [`f64_to_i32`](../../docs/core_catalog/bindings/number.lm2#L13285):**
 
   ```lm2
-  number\float\softfloat\f64_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f64_to_i32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1517,10 +1517,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13225)
 
-  **Call shape:**
+  **Call shape [`f64_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13225):**
 
   ```lm2
-  number\float\softfloat\f64_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_to_i32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1531,10 +1531,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13298)
 
-  **Call shape:**
+  **Call shape [`f64_to_i64`](../../docs/core_catalog/bindings/number.lm2#L13298):**
 
   ```lm2
-  number\float\softfloat\f64_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f64_to_i64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1545,10 +1545,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13236)
 
-  **Call shape:**
+  **Call shape [`f64_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13236):**
 
   ```lm2
-  number\float\softfloat\f64_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_to_i64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1559,10 +1559,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13311)
 
-  **Call shape:**
+  **Call shape [`f64_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L13311):**
 
   ```lm2
-  number\float\softfloat\f64_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f64_to_ui32(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1573,10 +1573,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13247)
 
-  **Call shape:**
+  **Call shape [`f64_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13247):**
 
   ```lm2
-  number\float\softfloat\f64_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_to_ui32_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1587,10 +1587,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13324)
 
-  **Call shape:**
+  **Call shape [`f64_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L13324):**
 
   ```lm2
-  number\float\softfloat\f64_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f64_to_ui64(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1601,10 +1601,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13258)
 
-  **Call shape:**
+  **Call shape [`f64_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L13258):**
 
   ```lm2
-  number\float\softfloat\f64_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_to_ui64_r_minMag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1623,10 +1623,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12383)
 
-  **Call shape:**
+  **Call shape [`i32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12383):**
 
   ```lm2
-  number\float\softfloat\i32_to_extF80(arg1 := input_arg1)
+  number\float\softfloat\i32_to_extF80(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1637,10 +1637,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13357)
 
-  **Call shape:**
+  **Call shape [`i32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13357):**
 
   ```lm2
-  number\float\softfloat\i32_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\i32_to_extF80M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1651,10 +1651,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12392)
 
-  **Call shape:**
+  **Call shape [`i32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12392):**
 
   ```lm2
-  number\float\softfloat\i32_to_f128(arg1 := input_arg1)
+  number\float\softfloat\i32_to_f128(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1665,10 +1665,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13368)
 
-  **Call shape:**
+  **Call shape [`i32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13368):**
 
   ```lm2
-  number\float\softfloat\i32_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\i32_to_f128M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1679,10 +1679,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12401)
 
-  **Call shape:**
+  **Call shape [`i32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12401):**
 
   ```lm2
-  number\float\softfloat\i32_to_f16(arg1 := input_arg1)
+  number\float\softfloat\i32_to_f16(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1693,10 +1693,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12410)
 
-  **Call shape:**
+  **Call shape [`i32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12410):**
 
   ```lm2
-  number\float\softfloat\i32_to_f32(arg1 := input_arg1)
+  number\float\softfloat\i32_to_f32(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1707,10 +1707,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12419)
 
-  **Call shape:**
+  **Call shape [`i32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12419):**
 
   ```lm2
-  number\float\softfloat\i32_to_f64(arg1 := input_arg1)
+  number\float\softfloat\i32_to_f64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1721,10 +1721,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12429)
 
-  **Call shape:**
+  **Call shape [`i64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12429):**
 
   ```lm2
-  number\float\softfloat\i64_to_extF80(arg1 := input_arg1)
+  number\float\softfloat\i64_to_extF80(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1735,10 +1735,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13379)
 
-  **Call shape:**
+  **Call shape [`i64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13379):**
 
   ```lm2
-  number\float\softfloat\i64_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\i64_to_extF80M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1749,10 +1749,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12438)
 
-  **Call shape:**
+  **Call shape [`i64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12438):**
 
   ```lm2
-  number\float\softfloat\i64_to_f128(arg1 := input_arg1)
+  number\float\softfloat\i64_to_f128(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1763,10 +1763,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13390)
 
-  **Call shape:**
+  **Call shape [`i64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13390):**
 
   ```lm2
-  number\float\softfloat\i64_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\i64_to_f128M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1777,10 +1777,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12447)
 
-  **Call shape:**
+  **Call shape [`i64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12447):**
 
   ```lm2
-  number\float\softfloat\i64_to_f16(arg1 := input_arg1)
+  number\float\softfloat\i64_to_f16(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1791,10 +1791,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12456)
 
-  **Call shape:**
+  **Call shape [`i64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12456):**
 
   ```lm2
-  number\float\softfloat\i64_to_f32(arg1 := input_arg1)
+  number\float\softfloat\i64_to_f32(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1805,10 +1805,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\i64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12465)
 
-  **Call shape:**
+  **Call shape [`i64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12465):**
 
   ```lm2
-  number\float\softfloat\i64_to_f64(arg1 := input_arg1)
+  number\float\softfloat\i64_to_f64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1819,10 +1819,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12631)
 
-  **Call shape:**
+  **Call shape [`ui32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12631):**
 
   ```lm2
-  number\float\softfloat\ui32_to_extF80(arg1 := input_arg1)
+  number\float\softfloat\ui32_to_extF80(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1833,10 +1833,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13768)
 
-  **Call shape:**
+  **Call shape [`ui32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13768):**
 
   ```lm2
-  number\float\softfloat\ui32_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\ui32_to_extF80M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1847,10 +1847,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12640)
 
-  **Call shape:**
+  **Call shape [`ui32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12640):**
 
   ```lm2
-  number\float\softfloat\ui32_to_f128(arg1 := input_arg1)
+  number\float\softfloat\ui32_to_f128(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1861,10 +1861,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13779)
 
-  **Call shape:**
+  **Call shape [`ui32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13779):**
 
   ```lm2
-  number\float\softfloat\ui32_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\ui32_to_f128M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1875,10 +1875,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12649)
 
-  **Call shape:**
+  **Call shape [`ui32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12649):**
 
   ```lm2
-  number\float\softfloat\ui32_to_f16(arg1 := input_arg1)
+  number\float\softfloat\ui32_to_f16(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1889,10 +1889,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12658)
 
-  **Call shape:**
+  **Call shape [`ui32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12658):**
 
   ```lm2
-  number\float\softfloat\ui32_to_f32(arg1 := input_arg1)
+  number\float\softfloat\ui32_to_f32(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1903,10 +1903,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12667)
 
-  **Call shape:**
+  **Call shape [`ui32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12667):**
 
   ```lm2
-  number\float\softfloat\ui32_to_f64(arg1 := input_arg1)
+  number\float\softfloat\ui32_to_f64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1917,10 +1917,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12677)
 
-  **Call shape:**
+  **Call shape [`ui64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L12677):**
 
   ```lm2
-  number\float\softfloat\ui64_to_extF80(arg1 := input_arg1)
+  number\float\softfloat\ui64_to_extF80(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1931,10 +1931,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13790)
 
-  **Call shape:**
+  **Call shape [`ui64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L13790):**
 
   ```lm2
-  number\float\softfloat\ui64_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\ui64_to_extF80M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1945,10 +1945,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12686)
 
-  **Call shape:**
+  **Call shape [`ui64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L12686):**
 
   ```lm2
-  number\float\softfloat\ui64_to_f128(arg1 := input_arg1)
+  number\float\softfloat\ui64_to_f128(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1959,10 +1959,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13801)
 
-  **Call shape:**
+  **Call shape [`ui64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L13801):**
 
   ```lm2
-  number\float\softfloat\ui64_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\ui64_to_f128M(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1973,10 +1973,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12695)
 
-  **Call shape:**
+  **Call shape [`ui64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L12695):**
 
   ```lm2
-  number\float\softfloat\ui64_to_f16(arg1 := input_arg1)
+  number\float\softfloat\ui64_to_f16(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1987,10 +1987,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12704)
 
-  **Call shape:**
+  **Call shape [`ui64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L12704):**
 
   ```lm2
-  number\float\softfloat\ui64_to_f32(arg1 := input_arg1)
+  number\float\softfloat\ui64_to_f32(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2001,10 +2001,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\ui64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12713)
 
-  **Call shape:**
+  **Call shape [`ui64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L12713):**
 
   ```lm2
-  number\float\softfloat\ui64_to_f64(arg1 := input_arg1)
+  number\float\softfloat\ui64_to_f64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2024,10 +2024,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80M_eq`](../../docs/core_catalog/bindings/number.lm2#L12477)
 
-  **Call shape:**
+  **Call shape [`extF80M_eq`](../../docs/core_catalog/bindings/number.lm2#L12477):**
 
   ```lm2
-  number\float\softfloat\extF80M_eq(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80M_eq(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2038,10 +2038,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12483)
 
-  **Call shape:**
+  **Call shape [`extF80M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12483):**
 
   ```lm2
-  number\float\softfloat\extF80M_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80M_eq_signaling(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2052,10 +2052,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12516)
 
-  **Call shape:**
+  **Call shape [`extF80M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12516):**
 
   ```lm2
-  number\float\softfloat\extF80M_isSignalingNaN(arg1 := input_arg1)
+  number\float\softfloat\extF80M_isSignalingNaN(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2066,10 +2066,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80M_le`](../../docs/core_catalog/bindings/number.lm2#L12489)
 
-  **Call shape:**
+  **Call shape [`extF80M_le`](../../docs/core_catalog/bindings/number.lm2#L12489):**
 
   ```lm2
-  number\float\softfloat\extF80M_le(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80M_le(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2080,10 +2080,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12495)
 
-  **Call shape:**
+  **Call shape [`extF80M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12495):**
 
   ```lm2
-  number\float\softfloat\extF80M_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80M_le_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2094,10 +2094,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80M_lt`](../../docs/core_catalog/bindings/number.lm2#L12501)
 
-  **Call shape:**
+  **Call shape [`extF80M_lt`](../../docs/core_catalog/bindings/number.lm2#L12501):**
 
   ```lm2
-  number\float\softfloat\extF80M_lt(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80M_lt(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2108,10 +2108,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12507)
 
-  **Call shape:**
+  **Call shape [`extF80M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12507):**
 
   ```lm2
-  number\float\softfloat\extF80M_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80M_lt_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2122,10 +2122,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80_eq`](../../docs/core_catalog/bindings/number.lm2#L11722)
 
-  **Call shape:**
+  **Call shape [`extF80_eq`](../../docs/core_catalog/bindings/number.lm2#L11722):**
 
   ```lm2
-  number\float\softfloat\extF80_eq(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_eq(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2136,10 +2136,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L11728)
 
-  **Call shape:**
+  **Call shape [`extF80_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L11728):**
 
   ```lm2
-  number\float\softfloat\extF80_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_eq_signaling(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2150,10 +2150,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L11761)
 
-  **Call shape:**
+  **Call shape [`extF80_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L11761):**
 
   ```lm2
-  number\float\softfloat\extF80_isSignalingNaN(arg1 := input_arg1)
+  number\float\softfloat\extF80_isSignalingNaN(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2164,10 +2164,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80_le`](../../docs/core_catalog/bindings/number.lm2#L11734)
 
-  **Call shape:**
+  **Call shape [`extF80_le`](../../docs/core_catalog/bindings/number.lm2#L11734):**
 
   ```lm2
-  number\float\softfloat\extF80_le(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_le(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2178,10 +2178,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L11740)
 
-  **Call shape:**
+  **Call shape [`extF80_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L11740):**
 
   ```lm2
-  number\float\softfloat\extF80_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_le_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2192,10 +2192,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80_lt`](../../docs/core_catalog/bindings/number.lm2#L11746)
 
-  **Call shape:**
+  **Call shape [`extF80_lt`](../../docs/core_catalog/bindings/number.lm2#L11746):**
 
   ```lm2
-  number\float\softfloat\extF80_lt(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_lt(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2206,10 +2206,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\extF80_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L11752)
 
-  **Call shape:**
+  **Call shape [`extF80_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L11752):**
 
   ```lm2
-  number\float\softfloat\extF80_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_lt_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2225,10 +2225,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128M_eq`](../../docs/core_catalog/bindings/number.lm2#L12555)
 
-  **Call shape:**
+  **Call shape [`f128M_eq`](../../docs/core_catalog/bindings/number.lm2#L12555):**
 
   ```lm2
-  number\float\softfloat\f128M_eq(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128M_eq(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2239,10 +2239,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12561)
 
-  **Call shape:**
+  **Call shape [`f128M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12561):**
 
   ```lm2
-  number\float\softfloat\f128M_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128M_eq_signaling(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2253,10 +2253,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12594)
 
-  **Call shape:**
+  **Call shape [`f128M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12594):**
 
   ```lm2
-  number\float\softfloat\f128M_isSignalingNaN(arg1 := input_arg1)
+  number\float\softfloat\f128M_isSignalingNaN(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2267,10 +2267,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128M_le`](../../docs/core_catalog/bindings/number.lm2#L12567)
 
-  **Call shape:**
+  **Call shape [`f128M_le`](../../docs/core_catalog/bindings/number.lm2#L12567):**
 
   ```lm2
-  number\float\softfloat\f128M_le(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128M_le(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2281,10 +2281,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12573)
 
-  **Call shape:**
+  **Call shape [`f128M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12573):**
 
   ```lm2
-  number\float\softfloat\f128M_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128M_le_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2295,10 +2295,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128M_lt`](../../docs/core_catalog/bindings/number.lm2#L12579)
 
-  **Call shape:**
+  **Call shape [`f128M_lt`](../../docs/core_catalog/bindings/number.lm2#L12579):**
 
   ```lm2
-  number\float\softfloat\f128M_lt(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128M_lt(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2309,10 +2309,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12585)
 
-  **Call shape:**
+  **Call shape [`f128M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12585):**
 
   ```lm2
-  number\float\softfloat\f128M_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128M_lt_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2323,10 +2323,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128_eq`](../../docs/core_catalog/bindings/number.lm2#L11866)
 
-  **Call shape:**
+  **Call shape [`f128_eq`](../../docs/core_catalog/bindings/number.lm2#L11866):**
 
   ```lm2
-  number\float\softfloat\f128_eq(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_eq(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2337,10 +2337,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L11872)
 
-  **Call shape:**
+  **Call shape [`f128_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L11872):**
 
   ```lm2
-  number\float\softfloat\f128_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_eq_signaling(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2351,10 +2351,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L11905)
 
-  **Call shape:**
+  **Call shape [`f128_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L11905):**
 
   ```lm2
-  number\float\softfloat\f128_isSignalingNaN(arg1 := input_arg1)
+  number\float\softfloat\f128_isSignalingNaN(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2365,10 +2365,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128_le`](../../docs/core_catalog/bindings/number.lm2#L11878)
 
-  **Call shape:**
+  **Call shape [`f128_le`](../../docs/core_catalog/bindings/number.lm2#L11878):**
 
   ```lm2
-  number\float\softfloat\f128_le(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_le(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2379,10 +2379,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L11884)
 
-  **Call shape:**
+  **Call shape [`f128_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L11884):**
 
   ```lm2
-  number\float\softfloat\f128_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_le_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2393,10 +2393,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128_lt`](../../docs/core_catalog/bindings/number.lm2#L11890)
 
-  **Call shape:**
+  **Call shape [`f128_lt`](../../docs/core_catalog/bindings/number.lm2#L11890):**
 
   ```lm2
-  number\float\softfloat\f128_lt(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_lt(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2407,10 +2407,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f128_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L11896)
 
-  **Call shape:**
+  **Call shape [`f128_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L11896):**
 
   ```lm2
-  number\float\softfloat\f128_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_lt_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2426,10 +2426,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f16_eq`](../../docs/core_catalog/bindings/number.lm2#L12010)
 
-  **Call shape:**
+  **Call shape [`f16_eq`](../../docs/core_catalog/bindings/number.lm2#L12010):**
 
   ```lm2
-  number\float\softfloat\f16_eq(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_eq(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2440,10 +2440,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f16_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12016)
 
-  **Call shape:**
+  **Call shape [`f16_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12016):**
 
   ```lm2
-  number\float\softfloat\f16_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_eq_signaling(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2454,10 +2454,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f16_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12049)
 
-  **Call shape:**
+  **Call shape [`f16_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12049):**
 
   ```lm2
-  number\float\softfloat\f16_isSignalingNaN(arg1 := input_arg1)
+  number\float\softfloat\f16_isSignalingNaN(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2468,10 +2468,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f16_le`](../../docs/core_catalog/bindings/number.lm2#L12022)
 
-  **Call shape:**
+  **Call shape [`f16_le`](../../docs/core_catalog/bindings/number.lm2#L12022):**
 
   ```lm2
-  number\float\softfloat\f16_le(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_le(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2482,10 +2482,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f16_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12028)
 
-  **Call shape:**
+  **Call shape [`f16_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12028):**
 
   ```lm2
-  number\float\softfloat\f16_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_le_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2496,10 +2496,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f16_lt`](../../docs/core_catalog/bindings/number.lm2#L12034)
 
-  **Call shape:**
+  **Call shape [`f16_lt`](../../docs/core_catalog/bindings/number.lm2#L12034):**
 
   ```lm2
-  number\float\softfloat\f16_lt(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_lt(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2510,10 +2510,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f16_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12040)
 
-  **Call shape:**
+  **Call shape [`f16_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12040):**
 
   ```lm2
-  number\float\softfloat\f16_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_lt_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2529,10 +2529,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_eq`](../../docs/core_catalog/bindings/number.lm2#L12154)
 
-  **Call shape:**
+  **Call shape [`f32_eq`](../../docs/core_catalog/bindings/number.lm2#L12154):**
 
   ```lm2
-  number\float\softfloat\f32_eq(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_eq(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2543,10 +2543,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12160)
 
-  **Call shape:**
+  **Call shape [`f32_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12160):**
 
   ```lm2
-  number\float\softfloat\f32_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_eq_signaling(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2557,10 +2557,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12193)
 
-  **Call shape:**
+  **Call shape [`f32_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12193):**
 
   ```lm2
-  number\float\softfloat\f32_isSignalingNaN(arg1 := input_arg1)
+  number\float\softfloat\f32_isSignalingNaN(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2571,10 +2571,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_le`](../../docs/core_catalog/bindings/number.lm2#L12166)
 
-  **Call shape:**
+  **Call shape [`f32_le`](../../docs/core_catalog/bindings/number.lm2#L12166):**
 
   ```lm2
-  number\float\softfloat\f32_le(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_le(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2585,10 +2585,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12172)
 
-  **Call shape:**
+  **Call shape [`f32_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12172):**
 
   ```lm2
-  number\float\softfloat\f32_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_le_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2599,10 +2599,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_lt`](../../docs/core_catalog/bindings/number.lm2#L12178)
 
-  **Call shape:**
+  **Call shape [`f32_lt`](../../docs/core_catalog/bindings/number.lm2#L12178):**
 
   ```lm2
-  number\float\softfloat\f32_lt(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_lt(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2613,10 +2613,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f32_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12184)
 
-  **Call shape:**
+  **Call shape [`f32_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12184):**
 
   ```lm2
-  number\float\softfloat\f32_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_lt_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2639,7 +2639,7 @@ Examples:
         c.float32_t: arg2
         return: c.bool
         run:
-            return: number\float\f32_eq(arg1 := arg1; arg2 := arg2)
+            return: number\float\f32_eq(arg1 arg2)
 ```
 
 Native inputs of this example:
@@ -2666,10 +2666,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_eq`](../../docs/core_catalog/bindings/number.lm2#L12298)
 
-  **Call shape:**
+  **Call shape [`f64_eq`](../../docs/core_catalog/bindings/number.lm2#L12298):**
 
   ```lm2
-  number\float\softfloat\f64_eq(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_eq(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2680,10 +2680,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12304)
 
-  **Call shape:**
+  **Call shape [`f64_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L12304):**
 
   ```lm2
-  number\float\softfloat\f64_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_eq_signaling(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2694,10 +2694,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12337)
 
-  **Call shape:**
+  **Call shape [`f64_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L12337):**
 
   ```lm2
-  number\float\softfloat\f64_isSignalingNaN(arg1 := input_arg1)
+  number\float\softfloat\f64_isSignalingNaN(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2708,10 +2708,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_le`](../../docs/core_catalog/bindings/number.lm2#L12310)
 
-  **Call shape:**
+  **Call shape [`f64_le`](../../docs/core_catalog/bindings/number.lm2#L12310):**
 
   ```lm2
-  number\float\softfloat\f64_le(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_le(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2722,10 +2722,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12316)
 
-  **Call shape:**
+  **Call shape [`f64_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L12316):**
 
   ```lm2
-  number\float\softfloat\f64_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_le_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2736,10 +2736,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_lt`](../../docs/core_catalog/bindings/number.lm2#L12322)
 
-  **Call shape:**
+  **Call shape [`f64_lt`](../../docs/core_catalog/bindings/number.lm2#L12322):**
 
   ```lm2
-  number\float\softfloat\f64_lt(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_lt(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2750,10 +2750,10 @@ Test execution status: `NOT_RUN`.
 
 - [`number\float\f64_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12328)
 
-  **Call shape:**
+  **Call shape [`f64_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L12328):**
 
   ```lm2
-  number\float\softfloat\f64_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_lt_quiet(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2778,10 +2778,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\extF80M_add`](../../docs/core_catalog/bindings/number.lm2#L13516)
 
-  **Call shape:**
+  **Call shape [`extF80M_add`](../../docs/core_catalog/bindings/number.lm2#L13516):**
 
   ```lm2
-  number\float\softfloat\extF80M_add(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80M_add(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2792,10 +2792,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\extF80M_div`](../../docs/core_catalog/bindings/number.lm2#L13523)
 
-  **Call shape:**
+  **Call shape [`extF80M_div`](../../docs/core_catalog/bindings/number.lm2#L13523):**
 
   ```lm2
-  number\float\softfloat\extF80M_div(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80M_div(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2806,10 +2806,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\extF80M_mul`](../../docs/core_catalog/bindings/number.lm2#L13530)
 
-  **Call shape:**
+  **Call shape [`extF80M_mul`](../../docs/core_catalog/bindings/number.lm2#L13530):**
 
   ```lm2
-  number\float\softfloat\extF80M_mul(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80M_mul(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2820,10 +2820,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\extF80M_rem`](../../docs/core_catalog/bindings/number.lm2#L13537)
 
-  **Call shape:**
+  **Call shape [`extF80M_rem`](../../docs/core_catalog/bindings/number.lm2#L13537):**
 
   ```lm2
-  number\float\softfloat\extF80M_rem(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80M_rem(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2834,10 +2834,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\extF80M_sub`](../../docs/core_catalog/bindings/number.lm2#L13544)
 
-  **Call shape:**
+  **Call shape [`extF80M_sub`](../../docs/core_catalog/bindings/number.lm2#L13544):**
 
   ```lm2
-  number\float\softfloat\extF80M_sub(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\extF80M_sub(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2848,10 +2848,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\extF80_add`](../../docs/core_catalog/bindings/number.lm2#L11687)
 
-  **Call shape:**
+  **Call shape [`extF80_add`](../../docs/core_catalog/bindings/number.lm2#L11687):**
 
   ```lm2
-  number\float\softfloat\extF80_add(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_add(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2862,10 +2862,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\extF80_div`](../../docs/core_catalog/bindings/number.lm2#L11693)
 
-  **Call shape:**
+  **Call shape [`extF80_div`](../../docs/core_catalog/bindings/number.lm2#L11693):**
 
   ```lm2
-  number\float\softfloat\extF80_div(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_div(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2876,10 +2876,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\extF80_mul`](../../docs/core_catalog/bindings/number.lm2#L11699)
 
-  **Call shape:**
+  **Call shape [`extF80_mul`](../../docs/core_catalog/bindings/number.lm2#L11699):**
 
   ```lm2
-  number\float\softfloat\extF80_mul(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_mul(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2890,10 +2890,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\extF80_rem`](../../docs/core_catalog/bindings/number.lm2#L11705)
 
-  **Call shape:**
+  **Call shape [`extF80_rem`](../../docs/core_catalog/bindings/number.lm2#L11705):**
 
   ```lm2
-  number\float\softfloat\extF80_rem(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_rem(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2904,10 +2904,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\extF80_sub`](../../docs/core_catalog/bindings/number.lm2#L11711)
 
-  **Call shape:**
+  **Call shape [`extF80_sub`](../../docs/core_catalog/bindings/number.lm2#L11711):**
 
   ```lm2
-  number\float\softfloat\extF80_sub(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80_sub(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2926,10 +2926,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128M_add`](../../docs/core_catalog/bindings/number.lm2#L13654)
 
-  **Call shape:**
+  **Call shape [`f128M_add`](../../docs/core_catalog/bindings/number.lm2#L13654):**
 
   ```lm2
-  number\float\softfloat\f128M_add(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128M_add(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2940,10 +2940,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128M_div`](../../docs/core_catalog/bindings/number.lm2#L13661)
 
-  **Call shape:**
+  **Call shape [`f128M_div`](../../docs/core_catalog/bindings/number.lm2#L13661):**
 
   ```lm2
-  number\float\softfloat\f128M_div(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128M_div(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2954,10 +2954,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128M_mul`](../../docs/core_catalog/bindings/number.lm2#L13668)
 
-  **Call shape:**
+  **Call shape [`f128M_mul`](../../docs/core_catalog/bindings/number.lm2#L13668):**
 
   ```lm2
-  number\float\softfloat\f128M_mul(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128M_mul(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2968,10 +2968,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128M_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13581)
 
-  **Call shape:**
+  **Call shape [`f128M_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L13581):**
 
   ```lm2
-  number\float\softfloat\f128M_mulAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  number\float\softfloat\f128M_mulAdd(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2982,10 +2982,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128M_rem`](../../docs/core_catalog/bindings/number.lm2#L13675)
 
-  **Call shape:**
+  **Call shape [`f128M_rem`](../../docs/core_catalog/bindings/number.lm2#L13675):**
 
   ```lm2
-  number\float\softfloat\f128M_rem(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128M_rem(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2996,10 +2996,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128M_sub`](../../docs/core_catalog/bindings/number.lm2#L13682)
 
-  **Call shape:**
+  **Call shape [`f128M_sub`](../../docs/core_catalog/bindings/number.lm2#L13682):**
 
   ```lm2
-  number\float\softfloat\f128M_sub(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128M_sub(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3010,10 +3010,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128_add`](../../docs/core_catalog/bindings/number.lm2#L11818)
 
-  **Call shape:**
+  **Call shape [`f128_add`](../../docs/core_catalog/bindings/number.lm2#L11818):**
 
   ```lm2
-  number\float\softfloat\f128_add(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_add(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3024,10 +3024,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128_div`](../../docs/core_catalog/bindings/number.lm2#L11824)
 
-  **Call shape:**
+  **Call shape [`f128_div`](../../docs/core_catalog/bindings/number.lm2#L11824):**
 
   ```lm2
-  number\float\softfloat\f128_div(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_div(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3038,10 +3038,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128_mul`](../../docs/core_catalog/bindings/number.lm2#L11830)
 
-  **Call shape:**
+  **Call shape [`f128_mul`](../../docs/core_catalog/bindings/number.lm2#L11830):**
 
   ```lm2
-  number\float\softfloat\f128_mul(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_mul(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3052,10 +3052,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L11855)
 
-  **Call shape:**
+  **Call shape [`f128_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L11855):**
 
   ```lm2
-  number\float\softfloat\f128_mulAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f128_mulAdd(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3066,10 +3066,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128_rem`](../../docs/core_catalog/bindings/number.lm2#L11836)
 
-  **Call shape:**
+  **Call shape [`f128_rem`](../../docs/core_catalog/bindings/number.lm2#L11836):**
 
   ```lm2
-  number\float\softfloat\f128_rem(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_rem(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3080,10 +3080,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128_sub`](../../docs/core_catalog/bindings/number.lm2#L11842)
 
-  **Call shape:**
+  **Call shape [`f128_sub`](../../docs/core_catalog/bindings/number.lm2#L11842):**
 
   ```lm2
-  number\float\softfloat\f128_sub(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128_sub(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3102,10 +3102,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f16_add`](../../docs/core_catalog/bindings/number.lm2#L11962)
 
-  **Call shape:**
+  **Call shape [`f16_add`](../../docs/core_catalog/bindings/number.lm2#L11962):**
 
   ```lm2
-  number\float\softfloat\f16_add(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_add(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3116,10 +3116,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f16_div`](../../docs/core_catalog/bindings/number.lm2#L11968)
 
-  **Call shape:**
+  **Call shape [`f16_div`](../../docs/core_catalog/bindings/number.lm2#L11968):**
 
   ```lm2
-  number\float\softfloat\f16_div(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_div(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3130,10 +3130,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f16_mul`](../../docs/core_catalog/bindings/number.lm2#L11974)
 
-  **Call shape:**
+  **Call shape [`f16_mul`](../../docs/core_catalog/bindings/number.lm2#L11974):**
 
   ```lm2
-  number\float\softfloat\f16_mul(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_mul(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3144,10 +3144,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f16_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L11999)
 
-  **Call shape:**
+  **Call shape [`f16_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L11999):**
 
   ```lm2
-  number\float\softfloat\f16_mulAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f16_mulAdd(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3158,10 +3158,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f16_rem`](../../docs/core_catalog/bindings/number.lm2#L11980)
 
-  **Call shape:**
+  **Call shape [`f16_rem`](../../docs/core_catalog/bindings/number.lm2#L11980):**
 
   ```lm2
-  number\float\softfloat\f16_rem(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_rem(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3172,10 +3172,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f16_sub`](../../docs/core_catalog/bindings/number.lm2#L11986)
 
-  **Call shape:**
+  **Call shape [`f16_sub`](../../docs/core_catalog/bindings/number.lm2#L11986):**
 
   ```lm2
-  number\float\softfloat\f16_sub(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f16_sub(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3194,10 +3194,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f32_add`](../../docs/core_catalog/bindings/number.lm2#L12106)
 
-  **Call shape:**
+  **Call shape [`f32_add`](../../docs/core_catalog/bindings/number.lm2#L12106):**
 
   ```lm2
-  number\float\softfloat\f32_add(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_add(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3208,10 +3208,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f32_div`](../../docs/core_catalog/bindings/number.lm2#L12112)
 
-  **Call shape:**
+  **Call shape [`f32_div`](../../docs/core_catalog/bindings/number.lm2#L12112):**
 
   ```lm2
-  number\float\softfloat\f32_div(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_div(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3222,10 +3222,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f32_mul`](../../docs/core_catalog/bindings/number.lm2#L12118)
 
-  **Call shape:**
+  **Call shape [`f32_mul`](../../docs/core_catalog/bindings/number.lm2#L12118):**
 
   ```lm2
-  number\float\softfloat\f32_mul(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_mul(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3236,10 +3236,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f32_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L12143)
 
-  **Call shape:**
+  **Call shape [`f32_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L12143):**
 
   ```lm2
-  number\float\softfloat\f32_mulAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f32_mulAdd(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3250,10 +3250,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f32_rem`](../../docs/core_catalog/bindings/number.lm2#L12124)
 
-  **Call shape:**
+  **Call shape [`f32_rem`](../../docs/core_catalog/bindings/number.lm2#L12124):**
 
   ```lm2
-  number\float\softfloat\f32_rem(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_rem(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3264,10 +3264,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f32_sub`](../../docs/core_catalog/bindings/number.lm2#L12130)
 
-  **Call shape:**
+  **Call shape [`f32_sub`](../../docs/core_catalog/bindings/number.lm2#L12130):**
 
   ```lm2
-  number\float\softfloat\f32_sub(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f32_sub(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3286,10 +3286,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f64_add`](../../docs/core_catalog/bindings/number.lm2#L12250)
 
-  **Call shape:**
+  **Call shape [`f64_add`](../../docs/core_catalog/bindings/number.lm2#L12250):**
 
   ```lm2
-  number\float\softfloat\f64_add(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_add(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3300,10 +3300,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f64_div`](../../docs/core_catalog/bindings/number.lm2#L12256)
 
-  **Call shape:**
+  **Call shape [`f64_div`](../../docs/core_catalog/bindings/number.lm2#L12256):**
 
   ```lm2
-  number\float\softfloat\f64_div(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_div(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3314,10 +3314,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f64_mul`](../../docs/core_catalog/bindings/number.lm2#L12262)
 
-  **Call shape:**
+  **Call shape [`f64_mul`](../../docs/core_catalog/bindings/number.lm2#L12262):**
 
   ```lm2
-  number\float\softfloat\f64_mul(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_mul(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3328,10 +3328,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f64_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L12287)
 
-  **Call shape:**
+  **Call shape [`f64_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L12287):**
 
   ```lm2
-  number\float\softfloat\f64_mulAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  number\float\softfloat\f64_mulAdd(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3342,10 +3342,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f64_rem`](../../docs/core_catalog/bindings/number.lm2#L12268)
 
-  **Call shape:**
+  **Call shape [`f64_rem`](../../docs/core_catalog/bindings/number.lm2#L12268):**
 
   ```lm2
-  number\float\softfloat\f64_rem(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_rem(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3356,10 +3356,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f64_sub`](../../docs/core_catalog/bindings/number.lm2#L12274)
 
-  **Call shape:**
+  **Call shape [`f64_sub`](../../docs/core_catalog/bindings/number.lm2#L12274):**
 
   ```lm2
-  number\float\softfloat\f64_sub(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f64_sub(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3378,10 +3378,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\extF80M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13555)
 
-  **Call shape:**
+  **Call shape [`extF80M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13555):**
 
   ```lm2
-  number\float\softfloat\extF80M_sqrt(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\extF80M_sqrt(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3392,10 +3392,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\extF80_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11676)
 
-  **Call shape:**
+  **Call shape [`extF80_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11676):**
 
   ```lm2
-  number\float\softfloat\extF80_sqrt(arg1 := input_arg1)
+  number\float\softfloat\extF80_sqrt(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3406,10 +3406,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13757)
 
-  **Call shape:**
+  **Call shape [`f128M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L13757):**
 
   ```lm2
-  number\float\softfloat\f128M_sqrt(arg1 := input_arg1; arg2 := input_arg2)
+  number\float\softfloat\f128M_sqrt(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3420,10 +3420,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f128_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11807)
 
-  **Call shape:**
+  **Call shape [`f128_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11807):**
 
   ```lm2
-  number\float\softfloat\f128_sqrt(arg1 := input_arg1)
+  number\float\softfloat\f128_sqrt(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3434,10 +3434,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11951)
 
-  **Call shape:**
+  **Call shape [`f16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11951):**
 
   ```lm2
-  number\float\softfloat\f16_sqrt(arg1 := input_arg1)
+  number\float\softfloat\f16_sqrt(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3448,10 +3448,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f32_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12095)
 
-  **Call shape:**
+  **Call shape [`f32_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12095):**
 
   ```lm2
-  number\float\softfloat\f32_sqrt(arg1 := input_arg1)
+  number\float\softfloat\f32_sqrt(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3462,10 +3462,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
 - [`number\float\f64_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12239)
 
-  **Call shape:**
+  **Call shape [`f64_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12239):**
 
   ```lm2
-  number\float\softfloat\f64_sqrt(arg1 := input_arg1)
+  number\float\softfloat\f64_sqrt(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3483,10 +3483,10 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 
   ---------------------------------------------------------------------------- | Raises the exceptions specified by `flags'. Floating-point traps can be | defined here if desired. It is currently not possible for such a trap | to substitute a result value. If traps are not implemented, this routine | should be simply `softfloat_exceptionFlags |= flags;'. ----------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`softfloat_raiseFlags`](../../docs/core_catalog/bindings/number.lm2#L12725):**
 
   ```lm2
-  number\float\softfloat\softfloat_raiseFlags(arg1 := input_arg1)
+  number\float\softfloat\softfloat_raiseFlags(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

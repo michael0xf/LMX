@@ -4,19 +4,21 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_dd7db9a5c2d6654c"></a>
 ## `jo_read_mp1`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void *` | Параметр исходного C-объявления. |
-| `inputSize` | `int` | Параметр исходного C-объявления. |
-| `output` | `short * *` | Параметр исходного C-объявления. |
-| `outputSize` | `int *` | Параметр исходного C-объявления. |
-| `hz` | `int *` | Параметр исходного C-объявления. |
-| `channels` | `int *` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_media_jo_mp1_readonly_void_076ce333ff` | — |
+| `inputSize` | `int` | — |
+| `output` | `@@c.short` | — |
+| `outputSize` | `@int` | — |
+| `hz` | `@int` | — |
+| `channels` | `@int` | — |
 
 ```c
 extern bool jo_read_mp1 ( const void * input , int inputSize , short ** output , int * outputSize , int * hz , int * channels )
@@ -36,10 +38,10 @@ free(output);
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`jo_read_mp1`](../audio.lm2#L37144):**
 
 ```lm2
-audio\jo_mp1\jo_read_mp1(input := input_input; inputSize := input_inputSize; output := input_output; outputSize := input_outputSize; hz := input_hz; channels := input_channels)
+audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

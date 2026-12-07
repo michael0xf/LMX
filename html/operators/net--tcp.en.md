@@ -29,10 +29,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\altcp_abort`](../../docs/core_catalog/bindings/net.lm2#L15605)
 
-  **Call shape:**
+  **Call shape [`altcp_abort`](../../docs/core_catalog/bindings/net.lm2#L15605):**
 
   ```lm2
-  net\lwip\altcp_abort(conn := input_conn)
+  net\lwip\altcp_abort(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -43,10 +43,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\altcp_accept`](../../docs/core_catalog/bindings/net.lm2#L17038)
 
-  **Call shape:**
+  **Call shape [`altcp_accept`](../../docs/core_catalog/bindings/net.lm2#L17038):**
 
   ```lm2
-  net\lwip\altcp_accept(conn := input_conn; accept := input_accept)
+  net\lwip\altcp_accept(input_conn input_accept)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -57,10 +57,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\altcp_bind`](../../docs/core_catalog/bindings/net.lm2#L17137)
 
-  **Call shape:**
+  **Call shape [`altcp_bind`](../../docs/core_catalog/bindings/net.lm2#L17137):**
 
   ```lm2
-  net\lwip\altcp_bind(conn := input_conn; ipaddr := input_ipaddr; port := input_port)
+  net\lwip\altcp_bind(input_conn input_ipaddr input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -71,10 +71,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\altcp_close`](../../docs/core_catalog/bindings/net.lm2#L15546)
 
-  **Call shape:**
+  **Call shape [`altcp_close`](../../docs/core_catalog/bindings/net.lm2#L15546):**
 
   ```lm2
-  net\lwip\altcp_close(conn := input_conn)
+  net\lwip\altcp_close(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -85,10 +85,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\altcp_connect`](../../docs/core_catalog/bindings/net.lm2#L17123)
 
-  **Call shape:**
+  **Call shape [`altcp_connect`](../../docs/core_catalog/bindings/net.lm2#L17123):**
 
   ```lm2
-  net\lwip\altcp_connect(conn := input_conn; ipaddr := input_ipaddr; port := input_port; connected := input_connected)
+  net\lwip\altcp_connect(input_conn input_ipaddr input_port input_connected)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,10 +101,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   return conn for source code compatibility to tcp callback API only
 
-  **Call shape:**
+  **Call shape [`altcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L17205):**
 
   ```lm2
-  net\lwip\altcp_listen_with_backlog_and_err(conn := input_conn; backlog := input_backlog; err := input_err)
+  net\lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -115,10 +115,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\altcp_new`](../../docs/core_catalog/bindings/net.lm2#L20935)
 
-  **Call shape:**
+  **Call shape [`altcp_new`](../../docs/core_catalog/bindings/net.lm2#L20935):**
 
   ```lm2
-  net\lwip\altcp_new(allocator := input_allocator)
+  net\lwip\altcp_new(input_allocator)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -129,10 +129,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\altcp_new_ip6`](../../docs/core_catalog/bindings/net.lm2#L20940)
 
-  **Call shape:**
+  **Call shape [`altcp_new_ip6`](../../docs/core_catalog/bindings/net.lm2#L20940):**
 
   ```lm2
-  net\lwip\altcp_new_ip6(allocator := input_allocator)
+  net\lwip\altcp_new_ip6(input_allocator)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -143,10 +143,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\tcp_abort`](../../docs/core_catalog/bindings/net.lm2#L16090)
 
-  **Call shape:**
+  **Call shape [`tcp_abort`](../../docs/core_catalog/bindings/net.lm2#L16090):**
 
   ```lm2
-  net\lwip\tcp_abort(pcb := input_pcb)
+  net\lwip\tcp_abort(input_pcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,10 +157,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\tcp_accept`](../../docs/core_catalog/bindings/net.lm2#L19342)
 
-  **Call shape:**
+  **Call shape [`tcp_accept`](../../docs/core_catalog/bindings/net.lm2#L19342):**
 
   ```lm2
-  net\lwip\tcp_accept(pcb := input_pcb; accept := input_accept)
+  net\lwip\tcp_accept(input_pcb input_accept)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -171,10 +171,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
 - [`net\tcp_backlog_accepted`](../../docs/core_catalog/bindings/net.lm2#L16095)
 
-  **Call shape:**
+  **Call shape [`tcp_backlog_accepted`](../../docs/core_catalog/bindings/net.lm2#L16095):**
 
   ```lm2
-  net\lwip\tcp_backlog_accepted(pcb := input_pcb)
+  net\lwip\tcp_backlog_accepted(input_pcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -189,10 +189,10 @@ Creation, address binding and connect or listen prepare a connection for communi
   ERR_VAL if bind failed because the PCB is not in a valid state
   ERR_OK if bound
 
-  **Call shape:**
+  **Call shape [`tcp_bind`](../../docs/core_catalog/bindings/net.lm2#L19292):**
 
   ```lm2
-  net\lwip\tcp_bind(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port)
+  net\lwip\tcp_bind(input_pcb input_ipaddr input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -206,10 +206,10 @@ Creation, address binding and connect or listen prepare a connection for communi
   **Result:** ERR_OK if connection has been closed
   another err_t if closing failed and pcb is not freed
 
-  **Call shape:**
+  **Call shape [`tcp_close`](../../docs/core_catalog/bindings/net.lm2#L16076):**
 
   ```lm2
-  net\lwip\tcp_close(pcb := input_pcb)
+  net\lwip\tcp_close(input_pcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -224,10 +224,10 @@ Creation, address binding and connect or listen prepare a connection for communi
   ERR_OK if connect request has been sent
   other err_t values if connect request couldn't be sent
 
-  **Call shape:**
+  **Call shape [`tcp_connect`](../../docs/core_catalog/bindings/net.lm2#L19330):**
 
   ```lm2
-  net\lwip\tcp_connect(pcb := input_pcb; ipaddr := input_ipaddr; port := input_port; connected := input_connected)
+  net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,10 +240,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   **Result:** tcp_pcb used for listening, consumes less memory.
 
-  **Call shape:**
+  **Call shape [`tcp_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L19412):**
 
   ```lm2
-  net\lwip\tcp_listen_with_backlog(pcb := input_pcb; backlog := input_backlog)
+  net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -256,10 +256,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   **Result:** tcp_pcb used for listening, consumes less memory.
 
-  **Call shape:**
+  **Call shape [`tcp_listen_with_backlog_and_err`](../../docs/core_catalog/bindings/net.lm2#L19464):**
 
   ```lm2
-  net\lwip\tcp_listen_with_backlog_and_err(pcb := input_pcb; backlog := input_backlog; err := input_err)
+  net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -274,7 +274,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   **Result:** a new tcp_pcb that initially is in state CLOSED
 
-  **Call shape:**
+  **Call shape [`tcp_new`](../../docs/core_catalog/bindings/net.lm2#L20648):**
 
   ```lm2
   net\lwip\tcp_new()
@@ -301,10 +301,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_arg`](../../docs/core_catalog/bindings/net.lm2#L17269)
 
-  **Call shape:**
+  **Call shape [`altcp_arg`](../../docs/core_catalog/bindings/net.lm2#L17269):**
 
   ```lm2
-  net\lwip\altcp_arg(conn := input_conn; arg := input_arg)
+  net\lwip\altcp_arg(input_conn input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -315,10 +315,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_dbg_get_tcp_state`](../../docs/core_catalog/bindings/net.lm2#L15560)
 
-  **Call shape:**
+  **Call shape [`altcp_dbg_get_tcp_state`](../../docs/core_catalog/bindings/net.lm2#L15560):**
 
   ```lm2
-  net\lwip\altcp_dbg_get_tcp_state(conn := input_conn)
+  net\lwip\altcp_dbg_get_tcp_state(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -329,10 +329,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_err`](../../docs/core_catalog/bindings/net.lm2#L17049)
 
-  **Call shape:**
+  **Call shape [`altcp_err`](../../docs/core_catalog/bindings/net.lm2#L17049):**
 
   ```lm2
-  net\lwip\altcp_err(conn := input_conn; err := input_err)
+  net\lwip\altcp_err(input_conn input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -343,10 +343,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_get_ip`](../../docs/core_catalog/bindings/net.lm2#L17228)
 
-  **Call shape:**
+  **Call shape [`altcp_get_ip`](../../docs/core_catalog/bindings/net.lm2#L17228):**
 
   ```lm2
-  net\lwip\altcp_get_ip(conn := input_conn; local := input_local)
+  net\lwip\altcp_get_ip(input_conn input_local)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -357,10 +357,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_get_port`](../../docs/core_catalog/bindings/net.lm2#L17217)
 
-  **Call shape:**
+  **Call shape [`altcp_get_port`](../../docs/core_catalog/bindings/net.lm2#L17217):**
 
   ```lm2
-  net\lwip\altcp_get_port(conn := input_conn; local := input_local)
+  net\lwip\altcp_get_port(input_conn input_local)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -371,10 +371,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_keepalive_disable`](../../docs/core_catalog/bindings/net.lm2#L15610)
 
-  **Call shape:**
+  **Call shape [`altcp_keepalive_disable`](../../docs/core_catalog/bindings/net.lm2#L15610):**
 
   ```lm2
-  net\lwip\altcp_keepalive_disable(conn := input_conn)
+  net\lwip\altcp_keepalive_disable(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -385,10 +385,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_keepalive_enable`](../../docs/core_catalog/bindings/net.lm2#L17179)
 
-  **Call shape:**
+  **Call shape [`altcp_keepalive_enable`](../../docs/core_catalog/bindings/net.lm2#L17179):**
 
   ```lm2
-  net\lwip\altcp_keepalive_enable(conn := input_conn; idle := input_idle; intvl := input_intvl; count := input_count)
+  net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -399,10 +399,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_mss`](../../docs/core_catalog/bindings/net.lm2#L15569)
 
-  **Call shape:**
+  **Call shape [`altcp_mss`](../../docs/core_catalog/bindings/net.lm2#L15569):**
 
   ```lm2
-  net\lwip\altcp_mss(conn := input_conn)
+  net\lwip\altcp_mss(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -413,10 +413,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_nagle_disable`](../../docs/core_catalog/bindings/net.lm2#L15615)
 
-  **Call shape:**
+  **Call shape [`altcp_nagle_disable`](../../docs/core_catalog/bindings/net.lm2#L15615):**
 
   ```lm2
-  net\lwip\altcp_nagle_disable(conn := input_conn)
+  net\lwip\altcp_nagle_disable(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -427,10 +427,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_nagle_disabled`](../../docs/core_catalog/bindings/net.lm2#L15588)
 
-  **Call shape:**
+  **Call shape [`altcp_nagle_disabled`](../../docs/core_catalog/bindings/net.lm2#L15588):**
 
   ```lm2
-  net\lwip\altcp_nagle_disabled(conn := input_conn)
+  net\lwip\altcp_nagle_disabled(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -441,10 +441,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_nagle_enable`](../../docs/core_catalog/bindings/net.lm2#L15620)
 
-  **Call shape:**
+  **Call shape [`altcp_nagle_enable`](../../docs/core_catalog/bindings/net.lm2#L15620):**
 
   ```lm2
-  net\lwip\altcp_nagle_enable(conn := input_conn)
+  net\lwip\altcp_nagle_enable(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -455,10 +455,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_poll`](../../docs/core_catalog/bindings/net.lm2#L17062)
 
-  **Call shape:**
+  **Call shape [`altcp_poll`](../../docs/core_catalog/bindings/net.lm2#L17062):**
 
   ```lm2
-  net\lwip\altcp_poll(conn := input_conn; poll := input_poll; interval := input_interval)
+  net\lwip\altcp_poll(input_conn input_poll input_interval)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -469,10 +469,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_sent`](../../docs/core_catalog/bindings/net.lm2#L17084)
 
-  **Call shape:**
+  **Call shape [`altcp_sent`](../../docs/core_catalog/bindings/net.lm2#L17084):**
 
   ```lm2
-  net\lwip\altcp_sent(conn := input_conn; sent := input_sent)
+  net\lwip\altcp_sent(input_conn input_sent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -483,10 +483,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L17190)
 
-  **Call shape:**
+  **Call shape [`altcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L17190):**
 
   ```lm2
-  net\lwip\altcp_setprio(conn := input_conn; prio := input_prio)
+  net\lwip\altcp_setprio(input_conn input_prio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -497,10 +497,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L17242)
 
-  **Call shape:**
+  **Call shape [`altcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L17242):**
 
   ```lm2
-  net\lwip\altcp_shutdown(conn := input_conn; shut_rx := input_shut_rx; shut_tx := input_shut_tx)
+  net\lwip\altcp_shutdown(input_conn input_shut_rx input_shut_tx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -511,10 +511,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_sndbuf`](../../docs/core_catalog/bindings/net.lm2#L15574)
 
-  **Call shape:**
+  **Call shape [`altcp_sndbuf`](../../docs/core_catalog/bindings/net.lm2#L15574):**
 
   ```lm2
-  net\lwip\altcp_sndbuf(conn := input_conn)
+  net\lwip\altcp_sndbuf(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -525,10 +525,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_sndqueuelen`](../../docs/core_catalog/bindings/net.lm2#L15579)
 
-  **Call shape:**
+  **Call shape [`altcp_sndqueuelen`](../../docs/core_catalog/bindings/net.lm2#L15579):**
 
   ```lm2
-  net\lwip\altcp_sndqueuelen(conn := input_conn)
+  net\lwip\altcp_sndqueuelen(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -541,10 +541,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   altcp_tcp allocator function fitting to `altcp_allocator_t` / `altcp_new`.
 
-  **Call shape:**
+  **Call shape [`altcp_tcp_alloc`](../../docs/core_catalog/bindings/net.lm2#L20441):**
 
   ```lm2
-  net\lwip\altcp_tcp_alloc(arg := input_arg; ip_type := input_ip_type)
+  net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -555,10 +555,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\altcp_tcp_wrap`](../../docs/core_catalog/bindings/net.lm2#L16109)
 
-  **Call shape:**
+  **Call shape [`altcp_tcp_wrap`](../../docs/core_catalog/bindings/net.lm2#L16109):**
 
   ```lm2
-  net\lwip\altcp_tcp_wrap(tpcb := input_tpcb)
+  net\lwip\altcp_tcp_wrap(input_tpcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -569,10 +569,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\lwip_tcp_event`](../../docs/core_catalog/bindings/net.lm2#L20397)
 
-  **Call shape:**
+  **Call shape [`lwip_tcp_event`](../../docs/core_catalog/bindings/net.lm2#L20397):**
 
   ```lm2
-  net\lwip\lwip_tcp_event(arg := input_arg; pcb := input_pcb; arg3 := input_arg3; p := input_p; size := input_size; err := input_err)
+  net\lwip\lwip_tcp_event(input_arg input_pcb input_arg3 input_p input_size input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -583,10 +583,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\tcp_arg`](../../docs/core_catalog/bindings/net.lm2#L19506)
 
-  **Call shape:**
+  **Call shape [`tcp_arg`](../../docs/core_catalog/bindings/net.lm2#L19506):**
 
   ```lm2
-  net\lwip\tcp_arg(pcb := input_pcb; arg := input_arg)
+  net\lwip\tcp_arg(input_pcb input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -597,10 +597,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\tcp_backlog_delayed`](../../docs/core_catalog/bindings/net.lm2#L16100)
 
-  **Call shape:**
+  **Call shape [`tcp_backlog_delayed`](../../docs/core_catalog/bindings/net.lm2#L16100):**
 
   ```lm2
-  net\lwip\tcp_backlog_delayed(pcb := input_pcb)
+  net\lwip\tcp_backlog_delayed(input_pcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -613,10 +613,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Flags for "apiflags" parameter in tcp_write
 
-  **Call shape:**
+  **Call shape [`tcp_debug_state_str`](../../docs/core_catalog/bindings/net.lm2#L15268):**
 
   ```lm2
-  net\lwip\tcp_debug_state_str(s := input_s)
+  net\lwip\tcp_debug_state_str(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -627,10 +627,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\tcp_err`](../../docs/core_catalog/bindings/net.lm2#L19353)
 
-  **Call shape:**
+  **Call shape [`tcp_err`](../../docs/core_catalog/bindings/net.lm2#L19353):**
 
   ```lm2
-  net\lwip\tcp_err(pcb := input_pcb; err := input_err)
+  net\lwip\tcp_err(input_pcb input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -643,7 +643,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   for compatibility with older implementation
 
-  **Call shape:**
+  **Call shape [`tcp_ext_arg_alloc_id`](../../docs/core_catalog/bindings/net.lm2#L20700):**
 
   ```lm2
   net\lwip\tcp_ext_arg_alloc_id()
@@ -659,10 +659,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   **Result:** data pointer at the given index
 
-  **Call shape:**
+  **Call shape [`tcp_ext_arg_get`](../../docs/core_catalog/bindings/net.lm2#L16939):**
 
   ```lm2
-  net\lwip\tcp_ext_arg_get(pcb := input_pcb; id := input_id)
+  net\lwip\tcp_ext_arg_get(input_pcb input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -673,10 +673,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\tcp_ext_arg_set`](../../docs/core_catalog/bindings/net.lm2#L19449)
 
-  **Call shape:**
+  **Call shape [`tcp_ext_arg_set`](../../docs/core_catalog/bindings/net.lm2#L19449):**
 
   ```lm2
-  net\lwip\tcp_ext_arg_set(pcb := input_pcb; id := input_id; arg := input_arg)
+  net\lwip\tcp_ext_arg_set(input_pcb input_id input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -687,10 +687,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\tcp_poll`](../../docs/core_catalog/bindings/net.lm2#L19366)
 
-  **Call shape:**
+  **Call shape [`tcp_poll`](../../docs/core_catalog/bindings/net.lm2#L19366):**
 
   ```lm2
-  net\lwip\tcp_poll(pcb := input_pcb; poll := input_poll; interval := input_interval)
+  net\lwip\tcp_poll(input_pcb input_poll input_interval)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -701,10 +701,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\tcp_sent`](../../docs/core_catalog/bindings/net.lm2#L19388)
 
-  **Call shape:**
+  **Call shape [`tcp_sent`](../../docs/core_catalog/bindings/net.lm2#L19388):**
 
   ```lm2
-  net\lwip\tcp_sent(pcb := input_pcb; sent := input_sent)
+  net\lwip\tcp_sent(input_pcb input_sent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -715,10 +715,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
 - [`net\tcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L19422)
 
-  **Call shape:**
+  **Call shape [`tcp_setprio`](../../docs/core_catalog/bindings/net.lm2#L19422):**
 
   ```lm2
-  net\lwip\tcp_setprio(pcb := input_pcb; prio := input_prio)
+  net\lwip\tcp_setprio(input_pcb input_prio)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -732,10 +732,10 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   **Result:** ERR_OK if shutdown succeeded (or the PCB has already been shut down)
   another err_t on error.
 
-  **Call shape:**
+  **Call shape [`tcp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L19479):**
 
   ```lm2
-  net\lwip\tcp_shutdown(pcb := input_pcb; shut_rx := input_shut_rx; shut_tx := input_shut_tx)
+  net\lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -755,10 +755,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\altcp_output`](../../docs/core_catalog/bindings/net.lm2#L15551)
 
-  **Call shape:**
+  **Call shape [`altcp_output`](../../docs/core_catalog/bindings/net.lm2#L15551):**
 
   ```lm2
-  net\lwip\altcp_output(conn := input_conn)
+  net\lwip\altcp_output(input_conn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -769,10 +769,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\altcp_recv`](../../docs/core_catalog/bindings/net.lm2#L17073)
 
-  **Call shape:**
+  **Call shape [`altcp_recv`](../../docs/core_catalog/bindings/net.lm2#L17073):**
 
   ```lm2
-  net\lwip\altcp_recv(conn := input_conn; recv := input_recv)
+  net\lwip\altcp_recv(input_conn input_recv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -783,10 +783,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\altcp_recved`](../../docs/core_catalog/bindings/net.lm2#L17164)
 
-  **Call shape:**
+  **Call shape [`altcp_recved`](../../docs/core_catalog/bindings/net.lm2#L17164):**
 
   ```lm2
-  net\lwip\altcp_recved(conn := input_conn; len := input_len)
+  net\lwip\altcp_recved(input_conn input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -797,10 +797,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\altcp_write`](../../docs/core_catalog/bindings/net.lm2#L17153)
 
-  **Call shape:**
+  **Call shape [`altcp_write`](../../docs/core_catalog/bindings/net.lm2#L17153):**
 
   ```lm2
-  net\lwip\altcp_write(conn := input_conn; dataptr := input_dataptr; len := input_len; apiflags := input_apiflags)
+  net\lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -811,10 +811,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\netconn_tcp_recvd`](../../docs/core_catalog/bindings/net.lm2#L17621)
 
-  **Call shape:**
+  **Call shape [`netconn_tcp_recvd`](../../docs/core_catalog/bindings/net.lm2#L17621):**
 
   ```lm2
-  net\lwip\netconn_tcp_recvd(conn := input_conn; len := input_len)
+  net\lwip\netconn_tcp_recvd(input_conn input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -828,10 +828,10 @@ Operations transfer the next chunk or report received data; interpret the result
   **Result:** ERR_OK if data has been sent or nothing to send
   another err_t on error
 
-  **Call shape:**
+  **Call shape [`tcp_output`](../../docs/core_catalog/bindings/net.lm2#L16082):**
 
   ```lm2
-  net\lwip\tcp_output(pcb := input_pcb)
+  net\lwip\tcp_output(input_pcb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -842,10 +842,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\tcp_recv`](../../docs/core_catalog/bindings/net.lm2#L19377)
 
-  **Call shape:**
+  **Call shape [`tcp_recv`](../../docs/core_catalog/bindings/net.lm2#L19377):**
 
   ```lm2
-  net\lwip\tcp_recv(pcb := input_pcb; recv := input_recv)
+  net\lwip\tcp_recv(input_pcb input_recv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -856,10 +856,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
 - [`net\tcp_recved`](../../docs/core_catalog/bindings/net.lm2#L19399)
 
-  **Call shape:**
+  **Call shape [`tcp_recved`](../../docs/core_catalog/bindings/net.lm2#L19399):**
 
   ```lm2
-  net\lwip\tcp_recved(pcb := input_pcb; len := input_len)
+  net\lwip\tcp_recved(input_pcb input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -872,10 +872,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   **Result:** ERR_OK if enqueued, another err_t on error
 
-  **Call shape:**
+  **Call shape [`tcp_write`](../../docs/core_catalog/bindings/net.lm2#L19311):**
 
   ```lm2
-  net\lwip\tcp_write(pcb := input_pcb; dataptr := input_dataptr; len := input_len; apiflags := input_apiflags)
+  net\lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -897,10 +897,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcp_ext_arg_set_callbacks`](../../docs/core_catalog/bindings/net.lm2#L19436)
 
-  **Call shape:**
+  **Call shape [`tcp_ext_arg_set_callbacks`](../../docs/core_catalog/bindings/net.lm2#L19436):**
 
   ```lm2
-  net\lwip\tcp_ext_arg_set_callbacks(pcb := input_pcb; id := input_id; callbacks := input_callbacks)
+  net\lwip\tcp_ext_arg_set_callbacks(input_pcb input_id input_callbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -911,10 +911,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcpip_callback`](../../docs/core_catalog/bindings/net.lm2#L19882)
 
-  **Call shape:**
+  **Call shape [`tcpip_callback`](../../docs/core_catalog/bindings/net.lm2#L19882):**
 
   ```lm2
-  net\lwip\tcpip_callback(function := input_function; ctx := input_ctx)
+  net\lwip\tcpip_callback(input_function input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,10 +925,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcpip_callback_wait`](../../docs/core_catalog/bindings/net.lm2#L19888)
 
-  **Call shape:**
+  **Call shape [`tcpip_callback_wait`](../../docs/core_catalog/bindings/net.lm2#L19888):**
 
   ```lm2
-  net\lwip\tcpip_callback_wait(function := input_function; ctx := input_ctx)
+  net\lwip\tcpip_callback_wait(input_function input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -939,10 +939,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcpip_callbackmsg_delete`](../../docs/core_catalog/bindings/net.lm2#L16132)
 
-  **Call shape:**
+  **Call shape [`tcpip_callbackmsg_delete`](../../docs/core_catalog/bindings/net.lm2#L16132):**
 
   ```lm2
-  net\lwip\tcpip_callbackmsg_delete(msg := input_msg)
+  net\lwip\tcpip_callbackmsg_delete(input_msg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -953,10 +953,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcpip_callbackmsg_new`](../../docs/core_catalog/bindings/net.lm2#L19905)
 
-  **Call shape:**
+  **Call shape [`tcpip_callbackmsg_new`](../../docs/core_catalog/bindings/net.lm2#L19905):**
 
   ```lm2
-  net\lwip\tcpip_callbackmsg_new(function := input_function; ctx := input_ctx)
+  net\lwip\tcpip_callbackmsg_new(input_function input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -967,10 +967,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcpip_callbackmsg_trycallback`](../../docs/core_catalog/bindings/net.lm2#L16119)
 
-  **Call shape:**
+  **Call shape [`tcpip_callbackmsg_trycallback`](../../docs/core_catalog/bindings/net.lm2#L16119):**
 
   ```lm2
-  net\lwip\tcpip_callbackmsg_trycallback(msg := input_msg)
+  net\lwip\tcpip_callbackmsg_trycallback(input_msg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -981,10 +981,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcpip_callbackmsg_trycallback_fromisr`](../../docs/core_catalog/bindings/net.lm2#L16124)
 
-  **Call shape:**
+  **Call shape [`tcpip_callbackmsg_trycallback_fromisr`](../../docs/core_catalog/bindings/net.lm2#L16124):**
 
   ```lm2
-  net\lwip\tcpip_callbackmsg_trycallback_fromisr(msg := input_msg)
+  net\lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -995,10 +995,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcpip_init`](../../docs/core_catalog/bindings/net.lm2#L19916)
 
-  **Call shape:**
+  **Call shape [`tcpip_init`](../../docs/core_catalog/bindings/net.lm2#L19916):**
 
   ```lm2
-  net\lwip\tcpip_init(tcpip_init_done := input_tcpip_init_done; arg := input_arg)
+  net\lwip\tcpip_init(input_tcpip_init_done input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1009,10 +1009,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcpip_inpkt`](../../docs/core_catalog/bindings/net.lm2#L18451)
 
-  **Call shape:**
+  **Call shape [`tcpip_inpkt`](../../docs/core_catalog/bindings/net.lm2#L18451):**
 
   ```lm2
-  net\lwip\tcpip_inpkt(p := input_p; inp := input_inp; input_fn := input_input_fn)
+  net\lwip\tcpip_inpkt(input_p input_inp input_input_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1023,10 +1023,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcpip_input`](../../docs/core_catalog/bindings/net.lm2#L18757)
 
-  **Call shape:**
+  **Call shape [`tcpip_input`](../../docs/core_catalog/bindings/net.lm2#L18757):**
 
   ```lm2
-  net\lwip\tcpip_input(p := input_p; inp := input_inp)
+  net\lwip\tcpip_input(input_p input_inp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1037,7 +1037,7 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcpip_thread_poll_one`](../../docs/core_catalog/bindings/net.lm2#L20708)
 
-  **Call shape:**
+  **Call shape [`tcpip_thread_poll_one`](../../docs/core_catalog/bindings/net.lm2#L20708):**
 
   ```lm2
   net\lwip\tcpip_thread_poll_one()
@@ -1051,10 +1051,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcpip_timeout`](../../docs/core_catalog/bindings/net.lm2#L19944)
 
-  **Call shape:**
+  **Call shape [`tcpip_timeout`](../../docs/core_catalog/bindings/net.lm2#L19944):**
 
   ```lm2
-  net\lwip\tcpip_timeout(msecs := input_msecs; h := input_h; arg := input_arg)
+  net\lwip\tcpip_timeout(input_msecs input_h input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1065,10 +1065,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcpip_try_callback`](../../docs/core_catalog/bindings/net.lm2#L19894)
 
-  **Call shape:**
+  **Call shape [`tcpip_try_callback`](../../docs/core_catalog/bindings/net.lm2#L19894):**
 
   ```lm2
-  net\lwip\tcpip_try_callback(function := input_function; ctx := input_ctx)
+  net\lwip\tcpip_try_callback(input_function input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1079,10 +1079,10 @@ Queues retain pending work and event servicing advances communication.
 
 - [`net\tcpip_untimeout`](../../docs/core_catalog/bindings/net.lm2#L19858)
 
-  **Call shape:**
+  **Call shape [`tcpip_untimeout`](../../docs/core_catalog/bindings/net.lm2#L19858):**
 
   ```lm2
-  net\lwip\tcpip_untimeout(h := input_h; arg := input_arg)
+  net\lwip\tcpip_untimeout(input_h input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

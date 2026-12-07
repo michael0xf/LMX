@@ -36,10 +36,10 @@
 
 - [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L8646)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L8646):**
 
   ```lm2
-  text\unicode\gb\utf8_decode(str := input_str; str_len := input_str_len; codepoint := input_codepoint)
+  text\unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -50,10 +50,10 @@
 
 - [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L8609)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L8609):**
 
   ```lm2
-  text\unicode\gb\utf8_encode_rune(buf := input_buf; r := input_r)
+  text\unicode\gb\utf8_encode_rune(input_buf input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,10 +66,10 @@
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова:**
+  **Форма вызова [`gb_utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L8661):**
 
   ```lm2
-  text\unicode\gb\utf8_to_ucs2(buffer := input_buffer; len := input_len; str := input_str)
+  text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -80,10 +80,10 @@
 
 - [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L8597)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L8597):**
 
   ```lm2
-  text\unicode\gb\utf8_to_ucs2_buf(str := input_str)
+  text\unicode\gb\utf8_to_ucs2_buf(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -102,10 +102,10 @@
 
   Вызовите это с исходной длиной 0, чтобы очистить все buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L9053):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_decode(codec := input_codec; source := input_source; sourcelen := input_sourcelen; dest := input_dest; destlen := input_destlen)
+  text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,10 +122,10 @@
 
   source, sourcelen, dest и destlen будут соответствующим образом обновлены при выходе
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L9065):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_encode(codec := input_codec; source := input_source; sourcelen := input_sourcelen; dest := input_dest; destlen := input_destlen)
+  text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,10 +140,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8845):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(s := input_s; len := input_len; ucs4 := input_ucs4; clen := input_clen)
+  text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -158,10 +158,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8855):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(s := input_s; len := input_len; ucs4 := input_ucs4; clen := input_clen)
+  text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,10 +176,10 @@
 
   **Результат:** pointer на текущий элемент или NULL, если его больше нет.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L8802):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_iterate(vector := input_vector; ctx := input_ctx)
+  text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -204,10 +204,10 @@
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L9820):**
 
   ```lm2
-  text\unicode\sdl\wcscasecmp(str1 := input_str1; str2 := input_str2)
+  text\unicode\sdl\wcscasecmp(input_str1 input_str2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -222,10 +222,10 @@
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L9977):**
 
   ```lm2
-  text\unicode\sdl\wcsncasecmp(str1 := input_str1; str2 := input_str2; maxlen := input_maxlen)
+  text\unicode\sdl\wcsncasecmp(input_str1 input_str2 input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -236,10 +236,10 @@
 
 - [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L8519)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L8519):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswlower(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -250,10 +250,10 @@
 
 - [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L8539)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L8539):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswupper(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -264,10 +264,10 @@
 
 - [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L8475)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L8475):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_towlower(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -278,10 +278,10 @@
 
 - [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L8480)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L8480):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_towupper(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -304,10 +304,10 @@
 
   Целью apr_xlate_conv_char является перевод одного символа за раз. Это необходимо написать осторожно, чтобы оно работало с наборами символов double-byte.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L8401):**
 
   ```lm2
-  text\unicode\apr_util\xlate_conv_char(convset := input_convset; inchar := input_inchar; outchar := input_outchar)
+  text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -320,7 +320,7 @@
 
   Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
 
-  **Форма вызова:**
+  **Форма вызова [`init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L9714):**
 
   ```lm2
   text\unicode\libunibreak\init_graphemebreak()
@@ -334,10 +334,10 @@
 
 - [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L8494)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L8494):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswalpha(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -348,10 +348,10 @@
 
 - [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L8509)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L8509):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswdigit(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -362,10 +362,10 @@
 
 - [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L8534)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L8534):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswspace(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -376,10 +376,10 @@
 
 - [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L8544)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L8544):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswxdigit(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -390,10 +390,10 @@
 
 - [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L8556)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L8556):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_wcswidth(text := input_text; count := input_count)
+  text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -404,10 +404,10 @@
 
 - [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L8465)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L8465):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_wcwidth(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,10 +422,10 @@
 
   **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory, PARSERUTILS_BADENCODING при неподдерживаемой кодировке
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L8747):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_create(charset := input_charset; codec := input_codec)
+  text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -440,10 +440,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L9312):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_destroy(codec := input_codec)
+  text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -458,10 +458,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L9319):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_reset(codec := input_codec)
+  text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -476,10 +476,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L9081):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_setopt(codec := input_codec; type := input_type; params := input_params)
+  text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -494,10 +494,10 @@
 
   **Результат:** Значение перечисления MIB или 0, если не найдено.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L8761):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_mibenum_from_name(alias := input_alias; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -512,10 +512,10 @@
 
   **Результат:** true, если вариант Unicode, и false в противном случае
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L8700):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(mibenum := input_mibenum)
+  text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -530,10 +530,10 @@
 
   **Результат:** pointer на каноническое имя или NULL, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L8711):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum := input_mibenum)
+  text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -548,10 +548,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8917):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(s := input_s; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -566,10 +566,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8966):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(ucs4 := input_ucs4; s := input_s; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -584,10 +584,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L8941):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_length(s := input_s; max := input_max; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -602,10 +602,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L8873):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_next(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+  text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -620,10 +620,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8883):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+  text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -638,10 +638,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L8818):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_prev(s := input_s; off := input_off; prevoff := input_prevoff)
+  text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -656,10 +656,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8925):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(s := input_s; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -674,10 +674,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8982):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(ucs4 := input_ucs4; s := input_s; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -692,10 +692,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L8950):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_length(s := input_s; max := input_max; len := input_len)
+  text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -710,10 +710,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L8893):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_next(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+  text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -728,10 +728,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8903):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(s := input_s; len := input_len; off := input_off; nextoff := input_nextoff)
+  text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -746,10 +746,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L8827):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_prev(s := input_s; off := input_off; prevoff := input_prevoff)
+  text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -764,10 +764,10 @@
 
   **Результат:** PARSERUTILS_OK в случае успеха, PARSERUTILS_BADPARM в случае неверных parameter, PARSERUTILS_INVALID, если вызывается после чтения данных из stream, PARSERUTILS_BADENCODING, если кодировка не поддерживается, PARSERUTILS_NOMEM в случае исчерпания memory.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L9124):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_change_charset(stream := input_stream; enc := input_enc; source := input_source)
+  text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -782,10 +782,10 @@
 
   **Результат:** pointer на имя кодировки (постоянный; не освобождать)
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L9138):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_read_charset(stream := input_stream; source := input_source)
+  text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -798,10 +798,10 @@
 
   Устанавливает информацию о разрыве графемы для входной string UTF-16 .
 
-  **Форма вызова:**
+  **Форма вызова [`set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9522):**
 
   ```lm2
-  text\unicode\libunibreak\set_graphemebreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -814,10 +814,10 @@
 
   Устанавливает информацию о разрыве графемы для входной string UTF-32 .
 
-  **Форма вызова:**
+  **Форма вызова [`set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9560):**
 
   ```lm2
-  text\unicode\libunibreak\set_graphemebreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -830,10 +830,10 @@
 
   Устанавливает информацию о разрыве графемы для входной string UTF-8 .
 
-  **Форма вызова:**
+  **Форма вызова [`set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9616):**
 
   ```lm2
-  text\unicode\libunibreak\set_graphemebreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -849,10 +849,10 @@
   **Результат:** символ Юникода, начинающийся с index; или
   #EOS, если обнаружен конец ввода
 
-  **Форма вызова:**
+  **Форма вызова [`ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L9653):**
 
   ```lm2
-  text\unicode\libunibreak\ub_get_next_char_utf16(sv := input_sv; len := input_len; ip := input_ip)
+  text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -868,10 +868,10 @@
   **Результат:** символ Юникода, начинающийся с index; или
   #EOS, если обнаружен конец ввода
 
-  **Форма вызова:**
+  **Форма вызова [`ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L9662):**
 
   ```lm2
-  text\unicode\libunibreak\ub_get_next_char_utf32(sv := input_sv; len := input_len; ip := input_ip)
+  text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -887,10 +887,10 @@
   **Результат:** символ Юникода, начинающийся с index; или
   #EOS, если обнаружен конец ввода
 
-  **Форма вызова:**
+  **Форма вызова [`ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L9671):**
 
   ```lm2
-  text\unicode\libunibreak\ub_get_next_char_utf8(sv := input_sv; len := input_len; ip := input_ip)
+  text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -913,7 +913,7 @@ Examples:
         size_t: len
         return: c.uint16_t
         run:
-            return: text\unicode\parserutils_charset_mibenum_from_name(alias := alias; len := len)
+            return: text\unicode\parserutils_charset_mibenum_from_name(alias len)
 ```
 
 Нативные входы этого примера:
@@ -948,10 +948,10 @@ Examples:
 
   **Результат:** первый byte после недавно записанной последовательности UTF-8 .
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L9885):**
 
   ```lm2
-  text\unicode\sdl\UCS4ToUTF8(codepoint := input_codepoint; dst := input_dst)
+  text\unicode\sdl\UCS4ToUTF8(input_codepoint input_dst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -966,10 +966,10 @@ Examples:
 
   **Результат:** количество успешных конверсий или отрицательный error code.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_iconv`](../../docs/core_catalog/bindings/text.lm2#L9871):**
 
   ```lm2
-  text\unicode\sdl\iconv(cd := input_cd; inbuf := input_inbuf; inbytesleft := input_inbytesleft; outbuf := input_outbuf; outbytesleft := input_outbytesleft)
+  text\unicode\sdl\iconv(input_cd input_inbuf input_inbytesleft input_outbuf input_outbytesleft)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -984,10 +984,10 @@ Examples:
 
   **Результат:** 0 в случае успеха или -1 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_iconv_close`](../../docs/core_catalog/bindings/text.lm2#L9767):**
 
   ```lm2
-  text\unicode\sdl\iconv_close(cd := input_cd)
+  text\unicode\sdl\iconv_close(input_cd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1002,10 +1002,10 @@ Examples:
 
   **Результат:** handle, который должен быть освобожден с помощью SDL_iconv_close или SDL_ICONV_ERROR в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_iconv_open`](../../docs/core_catalog/bindings/text.lm2#L9792):**
 
   ```lm2
-  text\unicode\sdl\iconv_open(tocode := input_tocode; fromcode := input_fromcode)
+  text\unicode\sdl\iconv_open(input_tocode input_fromcode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1020,10 +1020,10 @@ Examples:
 
   **Результат:** новая string, преобразованная в новую кодировку, или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_iconv_string`](../../docs/core_catalog/bindings/text.lm2#L9917):**
 
   ```lm2
-  text\unicode\sdl\iconv_string(tocode := input_tocode; fromcode := input_fromcode; inbuf := input_inbuf; inbytesleft := input_inbytesleft)
+  text\unicode\sdl\iconv_string(input_tocode input_fromcode input_inbuf input_inbytesleft)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1036,10 +1036,10 @@ Examples:
 
   Преобразование buffer текста из одной кодовой страницы в другую.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L8372):**
 
   ```lm2
-  text\unicode\apr_util\xlate_conv_buffer(convset := input_convset; inbuf := input_inbuf; inbytes_left := input_inbytes_left; outbuf := input_outbuf; outbytes_left := input_outbytes_left)
+  text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1052,10 +1052,10 @@ Examples:
 
   Преобразование однобайтового символа из одной кодировки в другую.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L8385):**
 
   ```lm2
-  text\unicode\apr_util\xlate_conv_byte(convset := input_convset; inchar := input_inchar)
+  text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1078,10 +1078,10 @@ Examples:
 
   **Результат:** предыдущий код Unicode в string.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L9899):**
 
   ```lm2
-  text\unicode\sdl\StepBackUTF8(start := input_start; pstr := input_pstr)
+  text\unicode\sdl\StepBackUTF8(input_start input_pstr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1096,10 +1096,10 @@ Examples:
 
   **Результат:** первый код Unicode в string.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L9945):**
 
   ```lm2
-  text\unicode\sdl\StepUTF8(pstr := input_pstr; pslen := input_pslen)
+  text\unicode\sdl\StepUTF8(input_pstr input_pslen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1114,7 +1114,7 @@ Examples:
 
   **Результат:** количество записанных byte, исключая нулевой терминатор.
 
-  **Форма вызова:** argument dst: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_utf8strlcpy`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [SDL_stdinc.h:3092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3092) · [SDL_stdinc.h:3118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3118)
 
@@ -1126,10 +1126,10 @@ Examples:
 
   **Результат:** Длина (в кодовых точках, исключая нулевой терминатор) `src`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L9779):**
 
   ```lm2
-  text\unicode\sdl\utf8strlen(str := input_str)
+  text\unicode\sdl\utf8strlen(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1144,10 +1144,10 @@ Examples:
 
   **Результат:** Длина (в кодовых точках, исключая нулевой терминатор) `src`, но не более `maxlen`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L9931):**
 
   ```lm2
-  text\unicode\sdl\utf8strnlen(str := input_str; bytes := input_bytes)
+  text\unicode\sdl\utf8strnlen(input_str input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1162,10 +1162,10 @@ Examples:
 
   **Результат:** длина (в значениях wchar_t, исключая нулевой терминатор) `wstr`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_wcslen`](../../docs/core_catalog/bindings/text.lm2#L9851):**
 
   ```lm2
-  text\unicode\sdl\wcslen(wstr := input_wstr)
+  text\unicode\sdl\wcslen(input_wstr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1180,10 +1180,10 @@ Examples:
 
   **Результат:** длина (широкими символами, исключая нулевой терминатор) `wstr`, но не более `maxlen`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L10019):**
 
   ```lm2
-  text\unicode\sdl\wcsnlen(wstr := input_wstr; maxlen := input_maxlen)
+  text\unicode\sdl\wcsnlen(input_wstr input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1194,10 +1194,10 @@ Examples:
 
 - [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L8632)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L8632):**
 
   ```lm2
-  text\unicode\gb\utf8_codepoint_size(str := input_str; str_len := input_str_len)
+  text\unicode\gb\utf8_codepoint_size(input_str input_str_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1210,10 +1210,10 @@ Examples:
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова:**
+  **Форма вызова [`gb_utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L8588):**
 
   ```lm2
-  text\unicode\gb\utf8_strlen(str := input_str)
+  text\unicode\gb\utf8_strlen(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1224,10 +1224,10 @@ Examples:
 
 - [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8621)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8621):**
 
   ```lm2
-  text\unicode\gb\utf8_strnlen(str := input_str; max_len := input_max_len)
+  text\unicode\gb\utf8_strnlen(input_str input_max_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1240,10 +1240,10 @@ Examples:
 
   Устанавливает информацию о разрыве строки для входной строки UTF-8 .
 
-  **Форма вызова:**
+  **Форма вызова [`set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9626):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1258,10 +1258,10 @@ Examples:
 
   **Результат:** Количество заполненных записей в brks. Это равно количеству кодовых точек в исходной string.
 
-  **Форма вызова:**
+  **Форма вызова [`set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9599):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1274,10 +1274,10 @@ Examples:
 
   Устанавливает информацию о разбиении на слова для входной string UTF-8 .
 
-  **Форма вызова:**
+  **Форма вызова [`set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9636):**
 
   ```lm2
-  text\unicode\libunibreak\set_wordbreaks_utf8(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1298,10 +1298,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L8998):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_append(buffer := input_buffer; data := input_data; len := input_len)
+  text\unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1312,9 +1312,9 @@ Examples:
 
 - [`text\unicode\parserutils_buffer_appendv`](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1e156a884096905a)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `parserutils_buffer_appendv`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [buffer.h:33](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L33)
+  Источник: [buffer.h:33](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/buffer.h#L33) · [buffer.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libparserutils/src/utils/buffer.c#L139)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_1e156a884096905a).
 
@@ -1324,10 +1324,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter, PARSERUTILS_NOMEM при нехватке memory.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L9392):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_create(buffer := input_buffer)
+  text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1342,10 +1342,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L9288):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_destroy(buffer := input_buffer)
+  text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1360,10 +1360,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L9032):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_discard(buffer := input_buffer; offset := input_offset; len := input_len)
+  text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1378,10 +1378,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L9295):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_grow(buffer := input_buffer)
+  text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1396,10 +1396,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L9016):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_insert(buffer := input_buffer; offset := input_offset; data := input_data; len := input_len)
+  text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1410,10 +1410,10 @@ Examples:
 
 - [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L9300)
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L9300):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_randomise(buffer := input_buffer)
+  text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1426,10 +1426,10 @@ Examples:
 
   Переместить текущую позицию stream
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L9150):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_advance(stream := input_stream; bytes := input_bytes)
+  text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1444,10 +1444,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L9097):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_append(stream := input_stream; data := input_data; len := input_len)
+  text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1464,10 +1464,10 @@ Examples:
 
   Значение 0 определяется как источник кодирования с самым низким приоритетом (т. е. резервная кодировка по умолчанию). Помимо этого, никакая дальнейшая интерпретация источника кодирования не производится.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L8732):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_create(enc := input_enc; encsrc := input_encsrc; csdetect := input_csdetect; stream := input_stream)
+  text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1482,10 +1482,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L9331):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_destroy(stream := input_stream)
+  text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1500,10 +1500,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L9106):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_insert(stream := input_stream; data := input_data; len := input_len)
+  text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1525,10 +1525,10 @@ Examples:
 
   После того как курсор stream пройдёт символ, на который указывает результат этого вызова (то есть parserutils_inputstream_advance передвинет курсор за этот символ), действительность данных по возвращённому pointer больше не гарантируется. Поэтому разыменовывать pointer после того, как курсор прошёл соответствующие данные, — ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L9173):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_peek(stream := input_stream; offset := input_offset; ptr := input_ptr; length := input_length)
+  text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1550,10 +1550,10 @@ Examples:
 
   После того как курсор stream пройдёт символ, на который указывает результат этого вызова (то есть parserutils_inputstream_advance передвинет курсор за этот символ), действительность данных по возвращённому pointer больше не гарантируется. Поэтому разыменовывать pointer после того, как курсор прошёл соответствующие данные, — ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L9188):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_peek_slow(stream := input_stream; offset := input_offset; ptr := input_ptr; length := input_length)
+  text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1568,10 +1568,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L9230):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_append(vector := input_vector; item := input_item)
+  text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1586,10 +1586,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L9366):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_clear(vector := input_vector)
+  text\unicode\libparserutils\parserutils_vector_clear(input_vector)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1604,10 +1604,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L9276):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_create(item_size := input_item_size; chunk_size := input_chunk_size; vector := input_vector)
+  text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1622,10 +1622,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L9373):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_destroy(vector := input_vector)
+  text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1640,10 +1640,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L9244):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_get_length(vector := input_vector; length := input_length)
+  text\unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1658,10 +1658,10 @@ Examples:
 
   **Результат:** pointer на элемент или NULL, если его больше нет.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L8788):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_peek(vector := input_vector; ctx := input_ctx)
+  text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1676,10 +1676,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L9380):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_remove_last(vector := input_vector)
+  text\unicode\libparserutils\parserutils_vector_remove_last(input_vector)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1702,10 +1702,10 @@ Examples:
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_wcscmp`](../../docs/core_catalog/bindings/text.lm2#L9829):**
 
   ```lm2
-  text\unicode\sdl\wcscmp(str1 := input_str1; str2 := input_str2)
+  text\unicode\sdl\wcscmp(input_str1 input_str2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1720,10 +1720,10 @@ Examples:
 
   **Результат:** pointer на вновь выделенную широкую string.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_wcsdup`](../../docs/core_catalog/bindings/text.lm2#L9840):**
 
   ```lm2
-  text\unicode\sdl\wcsdup(wstr := input_wstr)
+  text\unicode\sdl\wcsdup(input_wstr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1738,7 +1738,7 @@ Examples:
 
   **Результат:** длина (в широких символах, без null terminator-терминатора) string в `dst` плюс длина `src`.
 
-  **Форма вызова:** argument dst: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_wcslcat`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [SDL_stdinc.h:2778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2778) · [SDL_stdinc.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2805)
 
@@ -1750,7 +1750,7 @@ Examples:
 
   **Результат:** длина (широкими символами, исключая нулевой терминатор) `src`.
 
-  **Форма вызова:** argument dst: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_wcslcpy`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [SDL_stdinc.h:2751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2751) · [SDL_stdinc.h:2776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2776)
 
@@ -1762,10 +1762,10 @@ Examples:
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L9987):**
 
   ```lm2
-  text\unicode\sdl\wcsncmp(str1 := input_str1; str2 := input_str2; maxlen := input_maxlen)
+  text\unicode\sdl\wcsncmp(input_str1 input_str2 input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1780,10 +1780,10 @@ Examples:
 
   **Результат:** pointer на первый instance `needle` в string или NULL, если он не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L9961):**
 
   ```lm2
-  text\unicode\sdl\wcsnstr(haystack := input_haystack; needle := input_needle; maxlen := input_maxlen)
+  text\unicode\sdl\wcsnstr(input_haystack input_needle input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1798,10 +1798,10 @@ Examples:
 
   **Результат:** pointer на первый instance `needle` в string или NULL, если он не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_wcsstr`](../../docs/core_catalog/bindings/text.lm2#L9806):**
 
   ```lm2
-  text\unicode\sdl\wcsstr(haystack := input_haystack; needle := input_needle)
+  text\unicode\sdl\wcsstr(input_haystack input_needle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1816,10 +1816,10 @@ Examples:
 
   **Результат:** проанализированный `long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_wcstol`](../../docs/core_catalog/bindings/text.lm2#L10005):**
 
   ```lm2
-  text\unicode\sdl\wcstol(str := input_str; endp := input_endp; base := input_base)
+  text\unicode\sdl\wcstol(input_str input_endp input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1832,10 +1832,10 @@ Examples:
 
   Закройте handle перевода кодовой страницы.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_xlate_close`](../../docs/core_catalog/bindings/text.lm2#L8442):**
 
   ```lm2
-  text\unicode\apr_util\xlate_close(convset := input_convset)
+  text\unicode\apr_util\xlate_close(input_convset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1848,10 +1848,10 @@ Examples:
 
   Настройте преобразование текста из одной кодировки в другую.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_xlate_open`](../../docs/core_catalog/bindings/text.lm2#L8431):**
 
   ```lm2
-  text\unicode\apr_util\xlate_open(convset := input_convset; topage := input_topage; frompage := input_frompage; pool := input_pool)
+  text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1864,10 +1864,10 @@ Examples:
 
   Узнайте, является ли указанное преобразование однобайтовым.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L8414):**
 
   ```lm2
-  text\unicode\apr_util\xlate_sb_get(convset := input_convset; onoff := input_onoff)
+  text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1880,7 +1880,7 @@ Examples:
 
   Ничего не делает. Это сохранено для двоичной совместимости.
 
-  **Форма вызова:**
+  **Форма вызова [`init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L9720):**
 
   ```lm2
   text\unicode\libunibreak\init_linebreak()
@@ -1896,7 +1896,7 @@ Examples:
 
   Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
 
-  **Форма вызова:**
+  **Форма вызова [`init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L9726):**
 
   ```lm2
   text\unicode\libunibreak\init_wordbreak()
@@ -1915,10 +1915,10 @@ Examples:
   **Результат:** один из #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
   #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR
 
-  **Форма вызова:**
+  **Форма вызова [`is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L9705):**
 
   ```lm2
-  text\unicode\libunibreak\is_line_breakable(char1 := input_char1; char2 := input_char2; lang := input_lang)
+  text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1929,10 +1929,10 @@ Examples:
 
 - [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L8489)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L8489):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswalnum(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1943,10 +1943,10 @@ Examples:
 
 - [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L8499)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L8499):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswblank(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1957,10 +1957,10 @@ Examples:
 
 - [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L8504)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L8504):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswcntrl(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1971,10 +1971,10 @@ Examples:
 
 - [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L8514)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L8514):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswgraph(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1985,10 +1985,10 @@ Examples:
 
 - [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L8524)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L8524):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswprint(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1999,10 +1999,10 @@ Examples:
 
 - [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L8529)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L8529):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswpunct(codepoint := input_codepoint)
+  text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2017,10 +2017,10 @@ Examples:
 
   **Результат:** error code или PARSERUTILS_OK, если неизвестен.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L8774):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_error_from_string(str := input_str; len := input_len)
+  text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2035,10 +2035,10 @@ Examples:
 
   **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L8688):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_error_to_string(error := input_error)
+  text\unicode\libparserutils\parserutils_error_to_string(input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2053,10 +2053,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter PARSERUTILS_NOMEM при нехватке memory
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L9260):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_create(item_size := input_item_size; chunk_size := input_chunk_size; stack := input_stack)
+  text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2071,10 +2071,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L9343):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_destroy(stack := input_stack)
+  text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2089,10 +2089,10 @@ Examples:
 
   **Результат:** pointer на элемент в stack или NULL, если его нет.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L9354):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_get_current(stack := input_stack)
+  text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2107,10 +2107,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L9216):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_pop(stack := input_stack; item := input_item)
+  text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2125,10 +2125,10 @@ Examples:
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L9202):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_push(stack := input_stack; item := input_item)
+  text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2141,10 +2141,10 @@ Examples:
 
   Устанавливает информацию о разрыве строки для входной строки UTF-16 .
 
-  **Форма вызова:**
+  **Форма вызова [`set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9532):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2159,10 +2159,10 @@ Examples:
 
   **Результат:** Количество заполненных записей в brks. Это равно количеству кодовых точек в исходной string.
 
-  **Форма вызова:**
+  **Форма вызова [`set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9505):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2175,10 +2175,10 @@ Examples:
 
   Устанавливает информацию о разрыве строки для входной строки UTF-32 .
 
-  **Форма вызова:**
+  **Форма вызова [`set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9570):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2191,10 +2191,10 @@ Examples:
 
   Устанавливает информацию о разбиении на слова для входной string UTF-16 .
 
-  **Форма вызова:**
+  **Форма вызова [`set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9542):**
 
   ```lm2
-  text\unicode\libunibreak\set_wordbreaks_utf16(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2207,10 +2207,10 @@ Examples:
 
   Устанавливает информацию о разбиении на слова для входной string UTF-32 .
 
-  **Форма вызова:**
+  **Форма вызова [`set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9580):**
 
   ```lm2
-  text\unicode\libunibreak\set_wordbreaks_utf32(s := input_s; len := input_len; lang := input_lang; brks := input_brks)
+  text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2221,10 +2221,10 @@ Examples:
 
 - [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L9687)
 
-  **Форма вызова:**
+  **Форма вызова [`ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L9687):**
 
   ```lm2
-  text\unicode\libunibreak\ub_bsearch(ch := input_ch; ptr := input_ptr; count := input_count; size := input_size)
+  text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2248,7 +2248,7 @@ Examples:
         c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b: lang
         return: int
         run:
-            return: text\unicode\is_line_breakable(char1 := char1; char2 := char2; lang := lang)
+            return: text\unicode\is_line_breakable(char1 char2 lang)
 ```
 
 Нативные входы этого примера:

@@ -8,7 +8,7 @@
 
 ## 1. Обязательные правила
 
-1. **Одно значение операции — одно основное имя.** Обычная запись `name(a; b)` и запись операндом `a name b` используют один алгоритм. Если прежний операнд и прежний ресивер уже делают одно и то же, их свести к этому имени.
+1. **Одно значение операции — одно основное имя.** Обычная запись `name(a b)` и запись операндом `a name b` используют один алгоритм. Если прежний операнд и прежний ресивер уже делают одно и то же, их свести к этому имени.
 2. **Прежние имена не оставлять вызываемыми.** Не нужны алиасы, устаревшие экспорты, совместимые обёртки или скрытые вторые входы. Старое имя допустимо в таблице миграции и объяснении истории; код, импорты, тесты и основные примеры переводятся целиком.
 3. Новые словесные имена имеют форму `lowerCamelCase`; приоритет у привычного осмысленного имени исходной операции. Существующие символьные имена сохраняются и доступны как точные идентификаторы в обратных кавычках. Для монад установлено имя **`bind`**.
 4. «Для всех типов» означает все значения, для которых определён данный контракт. Обобщённый обход не навязывает `int` пользовательскому элементу. Декодирование текста, целочисленное деление и объявление типа сохраняют свою осмысленную область; общий механизм над ними принимает соответствующий профиль.
@@ -101,7 +101,7 @@ FxForms:
         throws: copy(@FxThrows\selection)
         @: forms (@: call 0; @: operand 0)
         forms\call := operation
-        forms\operand := FxAsOperand\asOperand(operation; priority)
+        forms\operand := FxAsOperand\asOperand(operation priority)
         return: forms
 ```
 
@@ -109,7 +109,7 @@ FxForms:
 
 ```lmx
 StandardForms:
-    const: @: unique FxForms\make(@FxUnique\unique; sys\priority("+"))
+    const: @: unique FxForms\make(@FxUnique\unique, sys\priority("+"))
 ```
 
 Этот фрагмент показывает создание записей `FxOperationForms`. `StandardForms\unique` — **описание двух входов**, не автоматически исполнимая замена публичного `unique`. Реальные публичные формы подключаются по следующему пункту. Для специальных принимающих ролей, например `type`, далее дан собственный точный вход, который переиспользует общий захват значения.
@@ -150,7 +150,7 @@ Infix объявляет left/depth/right, prefix — depth/right, suffix — le
 
 | Исходная запись | Смысл | Основное имя LMX и обычная форма | Операндная форма | Решение |
 | --- | --- | --- | --- | --- |
-| Scala `.flatMap(f)`, Haskell `>>=` | Применить продолжение, возвращающее контейнер того же семейства, и связать результат на один уровень | `bind(m; f)` | `m bind f` | Уже есть алгоритмы; объединить имена и формы. |
+| Scala `.flatMap(f)`, Haskell `>>=` | Применить продолжение, возвращающее контейнер того же семейства, и связать результат на один уровень | `bind(m f)` | `m bind f` | Уже есть алгоритмы; объединить имена и формы. |
 | Haskell `x :: T` | Аннотация типа | Существующее объявление `T: x` | Не вводить второй смысл LMX `::` | `type(x)` — отдельный запрос фактического типа, а не эквивалент статической аннотации. |
 | Запрос фактического типа | Получить каноническую ссылку на описание действительного типа значения | `type(x)` | `x type` | Добавить общий вход поверх `sys\typeof`. |
 | Haskell `A -> B` | Тип функции со входом A и результатом B | `` `->`(tokens := (A B)) `` | `A -> B` | Добавить короткий вход к существующему построителю сигнатуры. |
@@ -238,8 +238,8 @@ FxSequenceDifference:
         int: i 0
         while: i < heldCount
             if: FxValueSame\test(
-                FxSeqRead\read(heldFirst; heldFirstStart + i);
-                FxSeqRead\read(heldSecond; heldSecondStart + i);
+                FxSeqRead\read(heldFirst, heldFirstStart + i),
+                FxSeqRead\read(heldSecond, heldSecondStart + i),
                 heldSame
             ) = 0
                 return: i
@@ -258,9 +258,9 @@ FxEqualFields:
         if: length(first) != length(second)
             return: 0
         return: FxSequenceDifference\find(
-            first := first;
-            second := second;
-            same := same;
+            first := first,
+            second := second,
+            same := same,
             count := length(first)
         ) < 0
 ```
@@ -285,7 +285,7 @@ FxKeyIndex:
         throws: copy(@FxThrows\predicate) FxShape
         @: heldSource source
         int: heldStride stride
-        int: size FxKeyShape\count(heldSource; heldStride)
+        int: size FxKeyShape\count(heldSource heldStride)
         if: size = 0
             return: -1
         @: heldKey key
@@ -293,17 +293,17 @@ FxKeyIndex:
         int: heldField field
         int: i 0
         while: i < size
-            @: candidate FxSeqRead\read(heldSource; i)
+            @: candidate FxSeqRead\read(heldSource i)
             int: usable 1
             if: heldField >= 0
                 FxSeqInfo\get(candidate)
                 if: length(candidate) = 0
                     usable := 0
                 else:
-                    candidate := FxSeqRead\read(candidate; heldField)
+                    candidate := FxSeqRead\read(candidate heldField)
             ---
             if: usable != 0
-                if: FxValueSame\test(heldKey; candidate; heldSame) != 0
+                if: FxValueSame\test(heldKey candidate heldSame) != 0
                     return: i
             ---
             i += heldStride
@@ -388,7 +388,7 @@ RxTextLiteralUnits:
     make:
         throws: copy(@FxThrows\pattern)
         []char: text \value
-        @: prepared RxTextBuild\make(text; profile\profile)
+        @: prepared RxTextBuild\make(text profile\profile)
         return: prepared\units
 
 RxArrayDomain:
@@ -408,9 +408,9 @@ RxArrayPrepare:
         throws: copy(@FxThrows\pattern)
         FxSeqInfo\get(source\items)
         return: RxSourceMake\make(
-            source;
-            source\items;
-            @RxArrayDomain;
+            source,
+            source\items,
+            @RxArrayDomain,
             @RxArrayProfile
         )
 
@@ -420,7 +420,7 @@ RxTextPrepareSource:
     make:
         throws: copy(@FxThrows\pattern)
         @: text RxPrepare\make(source)
-        return: RxSourceMake\make(source; text\units; @RxTextDomain; text)
+        return: RxSourceMake\make(source, text\units, @RxTextDomain, text)
 ```
 
 `units` у Array указывает на исходную типизированную последовательность; преобразование всех элементов в `int` или все плотные Arrays в `[]@` не выполняется. `int position` — координата, а не тип содержимого. Пустой `RxArrayProfile` — явное состояние профиля, а не отсутствие источника.
@@ -438,7 +438,7 @@ RxLiteral:
     @: value
     return: @
     literal:
-        return: RxPrimitiveMake\make(@RxLiteralProbe\probe; value)
+        return: RxPrimitiveMake\make(@RxLiteralProbe\probe, value)
 
 RxLiteralProbe:
     @: payload
@@ -453,11 +453,11 @@ RxLiteralProbe:
         int: heldPosition position
         @: heldCaptures captures
         @: prepare heldSource\domain\literalUnits
-        @: part prepare(value := heldPayload; profile := heldSource\profile)
+        @: part prepare(value := heldPayload, profile := heldSource\profile)
         int: count length(part)
         if: count > length(heldSource\units) - heldPosition
             return: -1
-        if: FxSequenceDifference\find(heldSource\units; part; 0; heldPosition; count) >= 0
+        if: FxSequenceDifference\find(heldSource\units part 0 heldPosition count) >= 0
             return: -1
         return: heldPosition + count
 ```
@@ -471,7 +471,7 @@ RxElement:
     @: value
     return: @
     element:
-        return: RxPrimitiveMake\make(@RxElementProbe\probe; value)
+        return: RxPrimitiveMake\make(@RxElementProbe\probe, value)
 
 RxElementProbe:
     @: payload
@@ -487,7 +487,7 @@ RxElementProbe:
         @: heldCaptures captures
         if: heldPosition = length(heldSource\units)
             return: -1
-        if: FxValueSame\test(FxSeqRead\read(heldSource\units; heldPosition); heldPayload) = 0
+        if: FxValueSame\test(FxSeqRead\read(heldSource\units heldPosition), heldPayload) = 0
             return: -1
         return: heldPosition + 1
 ```
@@ -524,7 +524,7 @@ RxSatisfy:
     satisfy:
         throws: copy(@FxThrows\pattern)
         return: RxPrimitiveMake\make(
-            @RxPredicateProbe\probe;
+            @RxPredicateProbe\probe,
             FxUnaryPredicate\check(predicate)
         )
 
@@ -542,8 +542,8 @@ RxPredicateProbe:
         @: heldCaptures captures
         if: heldPosition = length(heldSource\units)
             return: -1
-        @: item FxSeqRead\read(heldSource\units; heldPosition)
-        @: accepted FxApply\apply(heldPayload; FxOne\make(item))
+        @: item FxSeqRead\read(heldSource\units heldPosition)
+        @: accepted FxApply\apply(heldPayload, FxOne\make(item))
         if: FxSeqPredicate\truth(accepted) = 0
             return: -1
         return: heldPosition + 1
@@ -568,15 +568,15 @@ RxClassMake:
         @: config (@: values 0; int: inverted 0)
         config\values := values
         config\inverted := inverted
-        return: RxPrimitiveMake\make(@RxClassProbe\probe; config)
+        return: RxPrimitiveMake\make(@RxClassProbe\probe, config)
 
 RxMembers:
     @: values
     return: @
     oneOf:
-        return: RxClassMake\make(values; 0)
+        return: RxClassMake\make(values 0)
     noneOf:
-        return: RxClassMake\make(values; 1)
+        return: RxClassMake\make(values 1)
 
 RxClassProbe:
     @RxClassConfig: payload
@@ -591,11 +591,11 @@ RxClassProbe:
         int: heldPosition position
         @: heldCaptures captures
         @: prepare heldSource\domain\literalUnits
-        @: values prepare(value := heldPayload\values; profile := heldSource\profile)
+        @: values prepare(value := heldPayload\values, profile := heldSource\profile)
         if: heldPosition = length(heldSource\units)
             return: -1
-        @: item FxSeqRead\read(heldSource\units; heldPosition)
-        int: found FxKeyIndex\find(values; item) >= 0
+        @: item FxSeqRead\read(heldSource\units heldPosition)
+        int: found FxKeyIndex\find(values item) >= 0
         if: found = heldPayload\inverted
             return: -1
         return: heldPosition + 1
@@ -679,10 +679,10 @@ FxStdCycle:
             return: FxSeqEmpty\make(items)
         if: count > info\maxLength / length(items)
             throw: SequenceSize()
-        return: FxSeqConcat\concat(FxStdReplicate\replicate(items; count))
+        return: FxSeqConcat\concat(FxStdReplicate\replicate(items count))
 ```
 
-Прежний вызов `repeatText(text; n)` мигрирует в `cycle(text; n; rejectNegative := 1)`, если требуется сохранить его отрицательную границу. Это один дополнительный аргумент политики, не копия реализации. При доказанном неотрицательном n используется `cycle(text; n)`. Публичное текстовое представление сохраняет результат `[]char` через точное требование, а не выдаёт пользователю служебную ссылку на запись.
+Прежний вызов `repeatText(text n)` мигрирует в `cycle(text, n, rejectNegative := 1)`, если требуется сохранить его отрицательную границу. Это один дополнительный аргумент политики, не копия реализации. При доказанном неотрицательном n используется `cycle(text n)`. Публичное текстовое представление сохраняет результат `[]char` через точное требование, а не выдаёт пользователю служебную ссылку на запись.
 
 ### 7.3. Числа и упорядоченные значения
 
@@ -700,7 +700,7 @@ FxStdCycle:
 
 Действующий контракт:
 
-- **`compose`** строит функцию; обе формы используют текущий `FxCompose`. Старый вызов `pipe(first; second)`, создававший функцию, становится `compose(outer := second; inner := first)`. Прежнего перенаправляющего тела и callable-псевдонима нет.
+- **`compose`** строит функцию; обе формы используют текущий `FxCompose`. Старый вызов `pipe(first second)`, создававший функцию, становится `compose(outer := second, inner := first)`. Прежнего перенаправляющего тела и callable-псевдонима нет.
 - **`pipe`** применяет последовательность стадий к исходному значению. Полезное значение и результаты стадий имеют их фактические типы; каждая стадия получает целую запись предыдущего результата. Операнд и обычный вызов используют одну реализацию в [coreGenericOperations.lmx](patterns/LMX_Fn_Receivers/src/coreGenericOperations.lmx).
 - Если стадии меняют тип, построитель готового `pipe` извлекает итоговое требование последней стадии и использует существующий `FxWrap`. Универсальная внутренняя ссылка на запись не должна стать ложным публичным типом результата `@`.
 
@@ -811,7 +811,7 @@ Throws:
 
 Для текста отдельно проверить Unicode/байтовые профили и исходные смещения; для Arrays — целостность вложенного элемента и требования результата `replace/split`. Неверный predicate должен отвергаться при построении `satisfy`, в том числе перед сопоставлением с пустым источником. Неверный литерал проверяется в документированной фазе.
 
-Для `times`, `atLeast`, `atMost`, `optional` и `repeated` сохранить границы и порядок кандидатов. Нельзя считать семантически одинаковыми `times(p; n)` и `repeated(p; minimum := n)`.
+Для `times`, `atLeast`, `atMost`, `optional` и `repeated` сохранить границы и порядок кандидатов. Нельзя считать семантически одинаковыми `times(p n)` и `repeated(p, minimum := n)`.
 
 ### 10.4. Режимы исполнения и статусы
 

@@ -65,7 +65,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 434 | 717 | 22 |
+| LMX процедурный | 432 | 715 | 22 |
 | LMX функциональный | 229 | 329 | 16 |
 | Perl | <span style="color:#176233"><u>218</u></span> | 305 | 12 |
 
@@ -83,7 +83,7 @@ Example:
         []@: out []
         int: i 0
         while: i < length(items)
-            @: held FxSeqRead\read(items; i)
+            @: held FxSeqRead\read(items i)
             @: event \held
             int: key event\kind
             int: j 0
@@ -91,14 +91,14 @@ Example:
                 j += 1
             if: j = length(out)
                 @: group (copy(()))
-                FxSeqPush\append(out; ((key; group) record))
+                FxSeqPush\append(out, ((key; group) record))
             @: group \out[j]\[1]
-            FxSeqPush\append(group; held)
+            FxSeqPush\append(group held)
             i += 1
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/P11.lm3). 434 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P11.lm3). 432 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -120,7 +120,7 @@ Example:
     return: @
     run:
         throws: copy(@map\throws) copy(@groupBy\throws)
-        return: map(groupBy(items; @Key\get); @GroupRow\row)
+        return: map(groupBy(items, @Key\get), @GroupRow\row)
 ```
 
 [Полный исходник](source/lmx/P11.lm3). 229 непробельных символов; 16 непустых строк. Все объявления и Throws включены.

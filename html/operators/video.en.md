@@ -39,7 +39,7 @@ A container is first split into streams and packets; a decoder then receives com
 
 - [`video\h264bsdAlloc`](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_5951aef988d939ad)
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `h264bsdAlloc`:** C99 f() does not establish the argument contract
 
   Source: [h264bsd_decoder.h:88](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L88)
 
@@ -53,10 +53,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1596):**
 
   ```lm2
-  video\h264bsd\h264bsdAllocateDpbImage(dpb := input_dpb)
+  video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -74,10 +74,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L867):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckFrameNum(pStrmData := input_pStrmData; maxFrameNum := input_maxFrameNum; frameNum := input_frameNum)
+  video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,10 +97,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L200):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckGapsInFrameNum(dpb := input_dpb; frameNum := input_frameNum; isRefPic := input_isRefPic; gapsAllowed := input_gapsAllowed)
+  video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -118,10 +118,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1659):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckValidParamSets(pStorage := input_pStorage)
+  video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -138,10 +138,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L145):**
 
   ```lm2
-  video\h264bsd\h264bsdConvertToBGRA(width := input_width; height := input_height; data := input_data; pOutput := input_pOutput)
+  video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -158,10 +158,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L155):**
 
   ```lm2
-  video\h264bsd\h264bsdConvertToRGBA(width := input_width; height := input_height; data := input_data; pOutput := input_pOutput)
+  video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -178,10 +178,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L165):**
 
   ```lm2
-  video\h264bsd\h264bsdConvertToYCbCrA(width := input_width; height := input_height; data := input_data; pOutput := input_pOutput)
+  video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -198,10 +198,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L784):**
 
   ```lm2
-  video\h264bsd\h264bsdCroppingParams(pStorage := input_pStorage; croppingFlag := input_croppingFlag; left := input_left; width := input_width; top := input_top; height := input_height)
+  video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -224,10 +224,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L807):**
 
   ```lm2
-  video\h264bsd\h264bsdDecode(pStorage := input_pStorage; byteStrm := input_byteStrm; len := input_len; picId := input_picId; readBytes := input_readBytes)
+  video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,10 +245,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1186):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombMapped(pStrmData := input_pStrmData; value := input_value; isIntra := input_isIntra)
+  video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,10 +266,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L882):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombSigned(pStrmData := input_pStrmData; value := input_value)
+  video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -287,10 +287,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1170):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombTruncated(pStrmData := input_pStrmData; value := input_value; greaterThanOne := input_greaterThanOne)
+  video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -309,10 +309,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1153):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeExpGolombUnsigned(pStrmData := input_pStrmData; value := input_value)
+  video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +330,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L505):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeMacroblock(pMb := input_pMb; pMbLayer := input_pMbLayer; currImage := input_currImage; dpb := input_dpb; qpY := input_qpY; mbNum := input_mbNum; constrainedIntraPredFlag := input_constrainedIntraPredFlag; data := input_data)
+  video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -351,10 +351,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L923):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeMacroblockLayer(pStrmData := input_pStrmData; pMbLayer := input_pMbLayer; pMb := input_pMb; sliceType := input_sliceType; numRefIdxActive := input_numRefIdxActive)
+  video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,10 +372,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L938):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeNalUnit(pStrmData := input_pStrmData; pNalUnit := input_pNalUnit)
+  video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -392,10 +392,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L588):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodePicOrderCnt(poc := input_poc; sps := input_sps; sliceHeader := input_sliceHeader; pNalUnit := input_pNalUnit)
+  video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -414,10 +414,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L972):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodePicParamSet(pStrmData := input_pStrmData; pPicParamSet := input_pPicParamSet)
+  video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -438,10 +438,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L902):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeResidualBlockCavlc(pStrmData := input_pStrmData; coeffLevel := input_coeffLevel; nc := input_nc; maxNumCoeff := input_maxNumCoeff)
+  video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -454,10 +454,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1084):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSeiMessage(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; pSeiMessage := input_pSeiMessage; numSliceGroups := input_numSliceGroups)
+  video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -476,10 +476,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L987):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSeqParamSet(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet)
+  video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -497,10 +497,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1124):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSliceData(pStrmData := input_pStrmData; pStorage := input_pStorage; currImage := input_currImage; pSliceHeader := input_pSliceHeader)
+  video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -517,10 +517,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1256):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSliceGroupMap(map := input_map; pps := input_pps; sliceGroupChangeCycle := input_sliceGroupChangeCycle; picWidth := input_picWidth; picHeight := input_picHeight)
+  video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -538,10 +538,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1105):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeSliceHeader(pStrmData := input_pStrmData; pSliceHeader := input_pSliceHeader; pSeqParamSet := input_pSeqParamSet; pPicParamSet := input_pPicParamSet; pNalUnit := input_pNalUnit)
+  video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -559,10 +559,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1201):**
 
   ```lm2
-  video\h264bsd\h264bsdDecodeVuiParameters(pStrmData := input_pStrmData; pVuiParameters := input_pVuiParameters)
+  video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -580,10 +580,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1584):**
 
   ```lm2
-  video\h264bsd\h264bsdDpbOutputPicture(dpb := input_dpb)
+  video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -594,10 +594,10 @@ A container is first split into streams and packets; a decoder then receives com
 
 - [`video\h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L361)
 
-  **Call shape:**
+  **Call shape [`h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L361):**
 
   ```lm2
-  video\h264bsd\h264bsdFilterPicture(image := input_image; mb := input_mb)
+  video\h264bsd\h264bsdFilterPicture(input_image input_mb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -610,10 +610,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1726):**
 
   ```lm2
-  video\h264bsd\h264bsdFlushBuffer(pStorage := input_pStorage)
+  video\h264bsd\h264bsdFlushBuffer(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -630,10 +630,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1733):**
 
   ```lm2
-  video\h264bsd\h264bsdFree(pStorage := input_pStorage)
+  video\h264bsd\h264bsdFree(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -650,10 +650,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L614):**
 
   ```lm2
-  video\h264bsd\h264bsdInit(pStorage := input_pStorage; noOutputReordering := input_noOutputReordering)
+  video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -671,10 +671,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1667):**
 
   ```lm2
-  video\h264bsd\h264bsdIsEndOfPicture(pStorage := input_pStorage)
+  video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -692,10 +692,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1675):**
 
   ```lm2
-  video\h264bsd\h264bsdIsStartOfPicture(pStorage := input_pStorage)
+  video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -708,10 +708,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1681):**
 
   ```lm2
-  video\h264bsd\h264bsdMatrixCoefficients(pStorage := input_pStorage)
+  video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -729,10 +729,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L763):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPicture(pStorage := input_pStorage; picId := input_picId; isIdrPic := input_isIdrPic; numErrMbs := input_numErrMbs)
+  video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -750,10 +750,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L723):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPictureBGRA(pStorage := input_pStorage; picId := input_picId; isIdrPic := input_isIdrPic; numErrMbs := input_numErrMbs)
+  video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -771,10 +771,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L734):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPictureRGBA(pStorage := input_pStorage; picId := input_picId; isIdrPic := input_isIdrPic; numErrMbs := input_numErrMbs)
+  video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -792,10 +792,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L745):**
 
   ```lm2
-  video\h264bsd\h264bsdNextOutputPictureYCbCrA(pStorage := input_pStorage; picId := input_picId; isIdrPic := input_isIdrPic; numErrMbs := input_numErrMbs)
+  video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -813,10 +813,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1689):**
 
   ```lm2
-  video\h264bsd\h264bsdPicHeight(pStorage := input_pStorage)
+  video\h264bsd\h264bsdPicHeight(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -834,10 +834,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1697):**
 
   ```lm2
-  video\h264bsd\h264bsdPicWidth(pStorage := input_pStorage)
+  video\h264bsd\h264bsdPicWidth(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -850,10 +850,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1703):**
 
   ```lm2
-  video\h264bsd\h264bsdProfile(pStorage := input_pStorage)
+  video\h264bsd\h264bsdProfile(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -866,10 +866,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L704):**
 
   ```lm2
-  video\h264bsd\h264bsdSampleAspectRatio(pStorage := input_pStorage; sarWidth := input_sarWidth; sarHeight := input_sarHeight)
+  video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -885,10 +885,10 @@ A container is first split into streams and packets; a decoder then receives com
   **Result:** none
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L333):**
 
   ```lm2
-  video\h264bsd\h264bsdSetCurrImageMbPointers(image := input_image; mbNum := input_mbNum)
+  video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -905,10 +905,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1754):**
 
   ```lm2
-  video\h264bsd\h264bsdShutdown(pStorage := input_pStorage)
+  video\h264bsd\h264bsdShutdown(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -926,10 +926,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1717):**
 
   ```lm2
-  video\h264bsd\h264bsdVideoRange(pStorage := input_pStorage)
+  video\h264bsd\h264bsdVideoRange(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -946,10 +946,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L374):**
 
   ```lm2
-  video\h264bsd\h264bsdWriteMacroblock(image := input_image; data := input_data)
+  video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -966,10 +966,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L350):**
 
   ```lm2
-  video\h264bsd\h264bsdWriteOutputBlocks(image := input_image; mbNum := input_mbNum; data := input_data; residual := input_residual)
+  video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -985,10 +985,10 @@ A container is first split into streams and packets; a decoder then receives com
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2160):**
 
   ```lm2
-  video\nestegg\nestegg_offset_seek(context := input_context; offset := input_offset)
+  video\nestegg\nestegg_offset_seek(input_context input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1006,10 +1006,10 @@ A container is first split into streams and packets; a decoder then receives com
   #NESTEGG_PACKET_HAS_KEYFRAME_UNKNOWN Unknown packet keyframe content.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2651):**
 
   ```lm2
-  video\nestegg\nestegg_packet_has_keyframe(packet := input_packet)
+  video\nestegg\nestegg_packet_has_keyframe(input_packet)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1025,10 +1025,10 @@ A container is first split into streams and packets; a decoder then receives com
   **Result:** 0         Success.
   -1        Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2357):**
 
   ```lm2
-  video\nestegg\nestegg_read_total_frames_count(context := input_context; frames_out := input_frames_out)
+  video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1044,10 +1044,10 @@ A container is first split into streams and packets; a decoder then receives com
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2495):**
 
   ```lm2
-  video\nestegg\nestegg_track_seek(context := input_context; track := input_track; tstamp := input_tstamp)
+  video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1060,10 +1060,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Decode and return one "frame" of audio and advance the internal time by (PLM_AUDIO_SAMPLES_PER_FRAME/samplerate) seconds. The returned samples_t is valid until the next call of plm_audio_decode() or until the audio decoder is destroyed.
 
-  **Call shape:**
+  **Call shape [`plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3243):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_decode(self := input_self)
+  video\pl_mpeg\plm_audio_decode(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1076,10 +1076,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Advance the internal timer by seconds and decode video/audio up to this time. This will call the video_decode_callback and audio_decode_callback any number of times. A frame-skip is not implemented, i.e. everything up to current time will be decoded.
 
-  **Call shape:**
+  **Call shape [`plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3056):**
 
   ```lm2
-  video\pl_mpeg\plm_decode(self := input_self; seconds := input_seconds)
+  video\pl_mpeg\plm_decode(input_self input_seconds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1092,10 +1092,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Decode and return one audio frame. Returns NULL if no frame could be decoded (either because the source ended or data is corrupt). If you only want to decode audio, you should disable video via plm_set_video_enabled(). The returned plm_samples_t is valid until the next call to plm_decode_audio() or until plm_destroy() is called.
 
-  **Call shape:**
+  **Call shape [`plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3493):**
 
   ```lm2
-  video\pl_mpeg\plm_decode_audio(self := input_self)
+  video\pl_mpeg\plm_decode_audio(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1108,10 +1108,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Decode and return one video frame. Returns NULL if no frame could be decoded (either because the source ended or data is corrupt). If you only want to decode video, you should disable audio via plm_set_audio_enabled(). The returned plm_frame_t is valid until the next call to plm_decode_video() or until plm_destroy() is called.
 
-  **Call shape:**
+  **Call shape [`plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3481):**
 
   ```lm2
-  video\pl_mpeg\plm_decode_video(self := input_self)
+  video\pl_mpeg\plm_decode_video(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1124,10 +1124,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Decode and return the next packet. The returned packet_t is valid until the next call to plm_demux_decode() or until the demuxer is destroyed.
 
-  **Call shape:**
+  **Call shape [`plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3353):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_decode(self := input_self)
+  video\pl_mpeg\plm_demux_decode(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1140,10 +1140,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Seek to a packet of the specified type with a PTS just before specified time. If force_intra is TRUE, only packets containing an intra frame will be considered - this only makes sense when the type is PLM_DEMUX_PACKET_VIDEO_1. Note that the specified time is considered 0-based, regardless of the first PTS in the data source.
 
-  **Call shape:**
+  **Call shape [`plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L2915):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_seek(self := input_self; time := input_time; type := input_type; force_intra := input_force_intra)
+  video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1154,10 +1154,10 @@ A container is first split into streams and packets; a decoder then receives com
 
 - [`video\plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L2963)
 
-  **Call shape:**
+  **Call shape [`plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L2963):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_abgr(frame := input_frame; dest := input_dest; stride := input_stride)
+  video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1168,10 +1168,10 @@ A container is first split into streams and packets; a decoder then receives com
 
 - [`video\plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L2970)
 
-  **Call shape:**
+  **Call shape [`plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L2970):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_argb(frame := input_frame; dest := input_dest; stride := input_stride)
+  video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1182,10 +1182,10 @@ A container is first split into streams and packets; a decoder then receives com
 
 - [`video\plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L2977)
 
-  **Call shape:**
+  **Call shape [`plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L2977):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_bgr(frame := input_frame; dest := input_dest; stride := input_stride)
+  video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1196,10 +1196,10 @@ A container is first split into streams and packets; a decoder then receives com
 
 - [`video\plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L2984)
 
-  **Call shape:**
+  **Call shape [`plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L2984):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_bgra(frame := input_frame; dest := input_dest; stride := input_stride)
+  video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1212,10 +1212,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Convert the YCrCb data of a frame into interleaved R G B data. The stride specifies the width in bytes of the destination buffer. I.e. the number of bytes from one line to the next. The stride must be at least (frame->width * bytes_per_pixel). The buffer pointed to by *dest must have a size of at least (stride * frame->height). Note that the alpha component of the dest buffer is always left untouched.
 
-  **Call shape:**
+  **Call shape [`plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L2995):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_rgb(frame := input_frame; dest := input_dest; stride := input_stride)
+  video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1226,10 +1226,10 @@ A container is first split into streams and packets; a decoder then receives com
 
 - [`video\plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3002)
 
-  **Call shape:**
+  **Call shape [`plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3002):**
 
   ```lm2
-  video\pl_mpeg\plm_frame_to_rgba(frame := input_frame; dest := input_dest; stride := input_stride)
+  video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1242,10 +1242,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Get the framerate of the video stream in frames per second.
 
-  **Call shape:**
+  **Call shape [`plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3393):**
 
   ```lm2
-  video\pl_mpeg\plm_get_framerate(self := input_self)
+  video\pl_mpeg\plm_get_framerate(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1258,10 +1258,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Seek to the specified time, clamped between 0 -- duration. This can only be used when the underlying plm_buffer is seekable, i.e. for files, fixed memory buffers or _for_appending buffers. If seek_exact is TRUE this will seek to the exact time, otherwise it will seek to the last intra frame just before the desired time. Exact seeking can be slow, because all frames up to the seeked one have to be decoded on top of the previous intra frame. If seeking succeeds, this function will call the video_decode_callback exactly once with the target frame. If audio is enabled, it will also call the audio_decode_callback any number of times, until the audio_lead_time is satisfied. Returns TRUE if seeking succeeded or FALSE if no frame could be found.
 
-  **Call shape:**
+  **Call shape [`plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3074):**
 
   ```lm2
-  video\pl_mpeg\plm_seek(self := input_self; time := input_time; seek_exact := input_seek_exact)
+  video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1274,10 +1274,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Similar to plm_seek(), but will not call the video_decode_callback, audio_decode_callback or make any attempts to sync audio. Returns the found frame or NULL if no frame could be found.
 
-  **Call shape:**
+  **Call shape [`plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3089):**
 
   ```lm2
-  video\pl_mpeg\plm_seek_frame(self := input_self; time := input_time; seek_exact := input_seek_exact)
+  video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1290,10 +1290,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Set the callback for decoded audio samples used with plm_decode(). If no callback is set, audio data will be ignored and not be decoded. The *user Parameter will be passed to your callback.
 
-  **Call shape:**
+  **Call shape [`plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3017):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_decode_callback(self := input_self; fp := input_fp; user := input_user)
+  video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,10 +1306,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Set the callback for decoded video frames used with plm_decode(). If no callback is set, video data will be ignored and not be decoded. The *user Parameter will be passed to your callback.
 
-  **Call shape:**
+  **Call shape [`plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3032):**
 
   ```lm2
-  video\pl_mpeg\plm_set_video_decode_callback(self := input_self; fp := input_fp; user := input_user)
+  video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1322,10 +1322,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Decode and return one frame of video and advance the internal time by 1/framerate seconds. The returned frame_t is valid until the next call of plm_video_decode() or until the video decoder is destroyed.
 
-  **Call shape:**
+  **Call shape [`plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3568):**
 
   ```lm2
-  video\pl_mpeg\plm_video_decode(self := input_self)
+  video\pl_mpeg\plm_video_decode(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1338,10 +1338,10 @@ A container is first split into streams and packets; a decoder then receives com
 
   Get the framerate in frames per second.
 
-  **Call shape:**
+  **Call shape [`plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3519):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_framerate(self := input_self)
+  video\pl_mpeg\plm_video_get_framerate(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1368,10 +1368,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** -zero in case of success
   -error code (H264E_STATUS_*), if fails
 
-  **Call shape:**
+  **Call shape [`H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2100):**
 
   ```lm2
-  video\minih264\H264E_encode(enc := input_enc; scratch := input_scratch; run_param := input_run_param; frame := input_frame; coded_data := input_coded_data; sizeof_coded_data := input_sizeof_coded_data)
+  video\minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1401,10 +1401,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1275):**
 
   ```lm2
-  video\h264bsd\h264bsdExtractNalUnit(pByteStream := input_pByteStream; len := input_len; pStrmData := input_pStrmData; readBytes := input_readBytes)
+  video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1422,10 +1422,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L822):**
 
   ```lm2
-  video\h264bsd\h264bsdFlushBits(pStrmData := input_pStrmData; numBits := input_numBits)
+  video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1443,10 +1443,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L831):**
 
   ```lm2
-  video\h264bsd\h264bsdGetBits(pStrmData := input_pStrmData; numBits := input_numBits)
+  video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1464,10 +1464,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1767):**
 
   ```lm2
-  video\h264bsd\h264bsdIsByteAligned(arg1 := input_arg1)
+  video\h264bsd\h264bsdIsByteAligned(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1480,10 +1480,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1301):**
 
   ```lm2
-  video\h264bsd\h264bsdPredictSamples(data := input_data; mv := input_mv; refPic := input_refPic; xA := input_xA; yA := input_yA; partX := input_partX; partY := input_partY; partWidth := input_partWidth; partHeight := input_partHeight)
+  video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1500,10 +1500,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1778):**
 
   ```lm2
-  video\h264bsd\h264bsdShowBits32(pStrmData := input_pStrmData)
+  video\h264bsd\h264bsdShowBits32(input_pStrmData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1516,10 +1516,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   To get a header file for this, either cut and paste the header, or create jo_mpeg.h, #define JO_MPEG_HEADER_FILE_ONLY, and then include jo_mpeg.c from it.
 
-  **Call shape:**
+  **Call shape [`jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2026):**
 
   ```lm2
-  video\jo_mpeg\jo_write_mpeg(fp := input_fp; rgbx := input_rgbx; width := input_width; height := input_height; fps := input_fps)
+  video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1532,10 +1532,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Destroy a nestegg_packet and free associated memory.
 
-  **Call shape:**
+  **Call shape [`nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L2660):**
 
   ```lm2
-  video\nestegg\nestegg_free_packet(packet := input_packet)
+  video\nestegg\nestegg_free_packet(input_packet)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1551,10 +1551,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2311):**
 
   ```lm2
-  video\nestegg\nestegg_packet_additional_data(packet := input_packet; id := input_id; data := input_data; length := input_length)
+  video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1570,10 +1570,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2208):**
 
   ```lm2
-  video\nestegg\nestegg_packet_count(packet := input_packet; count := input_count)
+  video\nestegg\nestegg_packet_count(input_packet input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1589,10 +1589,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2329):**
 
   ```lm2
-  video\nestegg\nestegg_packet_data(packet := input_packet; item := input_item; data := input_data; length := input_length)
+  video\nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1608,10 +1608,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2235):**
 
   ```lm2
-  video\nestegg\nestegg_packet_discard_padding(packet := input_packet; discard_padding := input_discard_padding)
+  video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1627,10 +1627,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2277):**
 
   ```lm2
-  video\nestegg\nestegg_packet_duration(packet := input_packet; duration := input_duration)
+  video\nestegg\nestegg_packet_duration(input_packet input_duration)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1653,10 +1653,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   encryption and parition information read from packet.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2643):**
 
   ```lm2
-  video\nestegg\nestegg_packet_encryption(packet := input_packet)
+  video\nestegg\nestegg_packet_encryption(input_packet)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1672,10 +1672,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2250):**
 
   ```lm2
-  video\nestegg\nestegg_packet_end_offset(packet := input_packet; end_offset := input_end_offset)
+  video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1691,10 +1691,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2194):**
 
   ```lm2
-  video\nestegg\nestegg_packet_iv(packet := input_packet; iv := input_iv; length := input_length)
+  video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1710,10 +1710,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2177):**
 
   ```lm2
-  video\nestegg\nestegg_packet_offsets(packet := input_packet; partition_offsets := input_partition_offsets; num_offsets := input_num_offsets)
+  video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1729,10 +1729,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2263):**
 
   ```lm2
-  video\nestegg\nestegg_packet_reference_block(packet := input_packet; reference_block := input_reference_block)
+  video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1748,10 +1748,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2221):**
 
   ```lm2
-  video\nestegg\nestegg_packet_track(packet := input_packet; track := input_track)
+  video\nestegg\nestegg_packet_track(input_packet input_track)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1767,10 +1767,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2290):**
 
   ```lm2
-  video\nestegg\nestegg_packet_tstamp(packet := input_packet; tstamp := input_tstamp)
+  video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1786,10 +1786,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0       Success.
   -1      Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2560):**
 
   ```lm2
-  video\nestegg\nestegg_read_last_packet(context := input_context; track := input_track; packet := input_packet)
+  video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1806,10 +1806,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   0 End of stream.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2386):**
 
   ```lm2
-  video\nestegg\nestegg_read_packet(context := input_context; packet := input_packet)
+  video\nestegg\nestegg_read_packet(input_context input_packet)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1825,10 +1825,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2511):**
 
   ```lm2
-  video\nestegg\nestegg_track_audio_params(context := input_context; track := input_track; params := input_params)
+  video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1844,10 +1844,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2580):**
 
   ```lm2
-  video\nestegg\nestegg_track_codec_data(context := input_context; track := input_track; item := input_item; data := input_data; length := input_length)
+  video\nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1863,10 +1863,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2478):**
 
   ```lm2
-  video\nestegg\nestegg_track_codec_data_count(context := input_context; track := input_track; count := input_count)
+  video\nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1887,10 +1887,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   #NESTEGG_CODEC_UNKNOWN Track codec is unknown.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2402):**
 
   ```lm2
-  video\nestegg\nestegg_track_codec_id(context := input_context; track := input_track)
+  video\nestegg\nestegg_track_codec_id(input_context input_track)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1906,10 +1906,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2461):**
 
   ```lm2
-  video\nestegg\nestegg_track_content_enc_key_id(context := input_context; track := input_track; content_enc_key_id := input_content_enc_key_id; content_enc_key_id_length := input_content_enc_key_id_length)
+  video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1925,10 +1925,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2145):**
 
   ```lm2
-  video\nestegg\nestegg_track_count(context := input_context; tracks := input_tracks)
+  video\nestegg\nestegg_track_count(input_context input_tracks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1944,10 +1944,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2544):**
 
   ```lm2
-  video\nestegg\nestegg_track_default_duration(context := input_context; track := input_track; duration := input_duration)
+  video\nestegg\nestegg_track_default_duration(input_context input_track input_duration)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1964,10 +1964,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   #NESTEGG_ENCODING_ENCRYPTION The track is encrypted and compressed.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2411):**
 
   ```lm2
-  video\nestegg\nestegg_track_encoding(context := input_context; track := input_track)
+  video\nestegg\nestegg_track_encoding(input_context input_track)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1985,10 +1985,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   #NESTEGG_TRACK_UNKNOWN Track type is unknown.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2420):**
 
   ```lm2
-  video\nestegg\nestegg_track_type(context := input_context; track := input_track)
+  video\nestegg\nestegg_track_type(input_context input_track)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2004,10 +2004,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2527):**
 
   ```lm2
-  video\nestegg\nestegg_track_video_params(context := input_context; track := input_track; params := input_params)
+  video\nestegg\nestegg_track_video_params(input_context input_track input_params)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2020,10 +2020,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ----------------------------------------------------------------------------- plm_audio public API Decode MPEG-1 Audio Layer II ("mp2") data into raw samples
 
-  **Call shape:**
+  **Call shape [`plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2839):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+  video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2036,10 +2036,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Destroy an audio decoder and free all data.
 
-  **Call shape:**
+  **Call shape [`plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3252):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_destroy(self := input_self)
+  video\pl_mpeg\plm_audio_destroy(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2052,10 +2052,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the samplerate in samples per second.
 
-  **Call shape:**
+  **Call shape [`plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3219):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_get_samplerate(self := input_self)
+  video\pl_mpeg\plm_audio_get_samplerate(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2068,10 +2068,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the current internal time in seconds.
 
-  **Call shape:**
+  **Call shape [`plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3209):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_get_time(self := input_self)
+  video\pl_mpeg\plm_audio_get_time(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2084,10 +2084,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get whether the file has ended. This will be cleared on rewind.
 
-  **Call shape:**
+  **Call shape [`plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3225):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_has_ended(self := input_self)
+  video\pl_mpeg\plm_audio_has_ended(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2100,10 +2100,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get whether a frame header was found and we can accurately report on samplerate.
 
-  **Call shape:**
+  **Call shape [`plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3231):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_has_header(self := input_self)
+  video\pl_mpeg\plm_audio_has_header(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2116,10 +2116,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Rewind the internal buffer. See plm_buffer_rewind().
 
-  **Call shape:**
+  **Call shape [`plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3258):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_rewind(self := input_self)
+  video\pl_mpeg\plm_audio_rewind(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2132,10 +2132,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Set the current internal time in seconds. This is only useful when you manipulate the underlying video buffer and want to enforce a correct timestamps.
 
-  **Call shape:**
+  **Call shape [`plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L2811):**
 
   ```lm2
-  video\pl_mpeg\plm_audio_set_time(self := input_self; time := input_time)
+  video\pl_mpeg\plm_audio_set_time(input_self input_time)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2148,10 +2148,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Create an empty buffer with an initial capacity. The buffer will grow as needed. Decoded data will *not* be discarded. This can be used when loading a file over the network, without needing to throttle the download. It also allows for seeking in the already loaded data.
 
-  **Call shape:**
+  **Call shape [`plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3607):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_for_appending(initial_capacity := input_initial_capacity)
+  video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2162,10 +2162,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
 - [`video\plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L2771)
 
-  **Call shape:**
+  **Call shape [`plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L2771):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_callbacks(load_callback := input_load_callback; seek_callback := input_seek_callback; tell_callback := input_tell_callback; length := input_length; user := input_user)
+  video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2178,10 +2178,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Create an empty buffer with an initial capacity. The buffer will grow as needed. Data that has already been read, will be discarded.
 
-  **Call shape:**
+  **Call shape [`plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3595):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_capacity(capacity := input_capacity)
+  video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2194,10 +2194,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Create a buffer instance with a file handle. Pass TRUE to close_when_done to let plmpeg call fclose() on the handle when plm_destroy() is called.
 
-  **Call shape:**
+  **Call shape [`plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L2785):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_file(fh := input_fh; close_when_done := input_close_when_done)
+  video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2210,10 +2210,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Create a buffer instance with a filename. Returns NULL if the file could not be opened.
 
-  **Call shape:**
+  **Call shape [`plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L2743):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_filename(filename := input_filename)
+  video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2226,10 +2226,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Create a buffer instance with a pointer to memory as source. This assumes the whole file is in memory. The bytes are not copied. Pass 1 to free_when_done to let plmpeg call free() on the pointer when plm_destroy() is called.
 
-  **Call shape:**
+  **Call shape [`plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3185):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_create_with_memory(bytes := input_bytes; length := input_length; free_when_done := input_free_when_done)
+  video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2242,10 +2242,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Destroy a buffer instance and free all data
 
-  **Call shape:**
+  **Call shape [`plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3295):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_destroy(self := input_self)
+  video\pl_mpeg\plm_buffer_destroy(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2258,10 +2258,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the number of remaining (yet unread) bytes in the buffer. This can be useful to throttle writing.
 
-  **Call shape:**
+  **Call shape [`plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3279):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_get_remaining(self := input_self)
+  video\pl_mpeg\plm_buffer_get_remaining(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2274,10 +2274,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the total size. For files, this returns the file size. For all other types it returns the number of bytes currently in the buffer.
 
-  **Call shape:**
+  **Call shape [`plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3286):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_get_size(self := input_self)
+  video\pl_mpeg\plm_buffer_get_size(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2290,10 +2290,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get whether the read position of the buffer is at the end and no more data is expected.
 
-  **Call shape:**
+  **Call shape [`plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3269):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_has_ended(self := input_self)
+  video\pl_mpeg\plm_buffer_has_ended(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2306,10 +2306,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Rewind the buffer back to the beginning. When loading from a file handle, this also seeks to the beginning of the file.
 
-  **Call shape:**
+  **Call shape [`plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3302):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_rewind(self := input_self)
+  video\pl_mpeg\plm_buffer_rewind(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2322,10 +2322,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Set a callback that is called whenever the buffer needs more data
 
-  **Call shape:**
+  **Call shape [`plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L2825):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_set_load_callback(self := input_self; fp := input_fp; user := input_user)
+  video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2338,10 +2338,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Mark the current byte length as the end of this buffer and signal that no more data is expected to be written to it. This function should be called just after the last plm_buffer_write(). For _with_capacity buffers, this is cleared on a plm_buffer_rewind().
 
-  **Call shape:**
+  **Call shape [`plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3310):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_signal_end(self := input_self)
+  video\pl_mpeg\plm_buffer_signal_end(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2354,10 +2354,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Copy data into the buffer. If the data to be written is larger than the available space, the buffer will realloc() with a larger capacity. Returns the number of bytes written. This will always be the same as the passed in length, except when the buffer was created _with_memory() for which _write() is forbidden.
 
-  **Call shape:**
+  **Call shape [`plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L2895):**
 
   ```lm2
-  video\pl_mpeg\plm_buffer_write(self := input_self; bytes := input_bytes; length := input_length)
+  video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2370,10 +2370,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Create a plmpeg instance with a plm_buffer as source. Pass TRUE to destroy_when_done to let plmpeg call plm_buffer_destroy() on the buffer when plm_destroy() is called.
 
-  **Call shape:**
+  **Call shape [`plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2865):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+  video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2386,10 +2386,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Create a plmpeg instance with a file handle. Pass TRUE to close_when_done to let plmpeg call fclose() on the handle when plm_destroy() is called.
 
-  **Call shape:**
+  **Call shape [`plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L2798):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_file(fh := input_fh; close_when_done := input_close_when_done)
+  video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2402,10 +2402,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Create a plmpeg instance with a filename. Returns NULL if the file could not be opened.
 
-  **Call shape:**
+  **Call shape [`plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L2753):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_filename(filename := input_filename)
+  video\pl_mpeg\plm_create_with_filename(input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2416,10 +2416,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
 - [`video\plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3198)
 
-  **Call shape:**
+  **Call shape [`plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3198):**
 
   ```lm2
-  video\pl_mpeg\plm_create_with_memory(bytes := input_bytes; length := input_length; free_when_done := input_free_when_done)
+  video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2432,10 +2432,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Create a demuxer with a plm_buffer as source. This will also attempt to read the pack and system headers from the buffer.
 
-  **Call shape:**
+  **Call shape [`plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L2852):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_create(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+  video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2448,10 +2448,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Destroy a demuxer and free all data.
 
-  **Call shape:**
+  **Call shape [`plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3362):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_destroy(self := input_self)
+  video\pl_mpeg\plm_demux_destroy(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2464,10 +2464,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the duration for the specified packet type - i.e. the span between the the first PTS and the last PTS in the data source. This only makes sense when the underlying data source is a file or fixed memory.
 
-  **Call shape:**
+  **Call shape [`plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L2929):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_duration(self := input_self; type := input_type)
+  video\pl_mpeg\plm_demux_get_duration(input_self input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2480,10 +2480,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Returns the number of audio streams found in the system header. This will attempt to read the system header if non is present yet.
 
-  **Call shape:**
+  **Call shape [`plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3322):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_num_audio_streams(self := input_self)
+  video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2496,10 +2496,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Returns the number of video streams found in the system header. This will attempt to read the system header if non is present yet.
 
-  **Call shape:**
+  **Call shape [`plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3329):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_num_video_streams(self := input_self)
+  video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2512,10 +2512,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the PTS of the first packet of this type. Returns PLM_PACKET_INVALID_TS if not packet of this packet type can be found.
 
-  **Call shape:**
+  **Call shape [`plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L2937):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_get_start_time(self := input_self; type := input_type)
+  video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2528,10 +2528,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get whether the file has ended. This will be cleared on seeking or rewind.
 
-  **Call shape:**
+  **Call shape [`plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3335):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_has_ended(self := input_self)
+  video\pl_mpeg\plm_demux_has_ended(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2544,10 +2544,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Returns TRUE/FALSE whether pack and system headers have been found. This will attempt to read the headers if non are present yet.
 
-  **Call shape:**
+  **Call shape [`plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3342):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_has_headers(self := input_self)
+  video\pl_mpeg\plm_demux_has_headers(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2560,10 +2560,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Probe the file for the actual number of video/audio streams. See plm_probe() for the details.
 
-  **Call shape:**
+  **Call shape [`plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L2950):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_probe(self := input_self; probesize := input_probesize)
+  video\pl_mpeg\plm_demux_probe(input_self input_probesize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2576,10 +2576,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Rewind the internal buffer. See plm_buffer_rewind().
 
-  **Call shape:**
+  **Call shape [`plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3368):**
 
   ```lm2
-  video\pl_mpeg\plm_demux_rewind(self := input_self)
+  video\pl_mpeg\plm_demux_rewind(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2592,10 +2592,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Destroy a plmpeg instance and free all data.
 
-  **Call shape:**
+  **Call shape [`plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3502):**
 
   ```lm2
-  video\pl_mpeg\plm_destroy(self := input_self)
+  video\pl_mpeg\plm_destroy(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2608,10 +2608,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get or set whether audio decoding is enabled. Default TRUE.
 
-  **Call shape:**
+  **Call shape [`plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3414):**
 
   ```lm2
-  video\pl_mpeg\plm_get_audio_enabled(self := input_self)
+  video\pl_mpeg\plm_get_audio_enabled(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2624,10 +2624,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get or set the audio lead time in seconds - the time in which audio samples are decoded in advance (or behind) the video decode time. Typically this should be set to the duration of the buffer of the audio API that you use for output. E.g. for SDL2: (SDL_AudioSpec.samples / samplerate)
 
-  **Call shape:**
+  **Call shape [`plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3381):**
 
   ```lm2
-  video\pl_mpeg\plm_get_audio_lead_time(self := input_self)
+  video\pl_mpeg\plm_get_audio_lead_time(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2640,10 +2640,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the video duration of the underlying source in seconds.
 
-  **Call shape:**
+  **Call shape [`plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3387):**
 
   ```lm2
-  video\pl_mpeg\plm_get_duration(self := input_self)
+  video\pl_mpeg\plm_get_duration(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2654,10 +2654,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
 - [`video\plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3419)
 
-  **Call shape:**
+  **Call shape [`plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3419):**
 
   ```lm2
-  video\pl_mpeg\plm_get_height(self := input_self)
+  video\pl_mpeg\plm_get_height(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2670,10 +2670,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get or set looping. Default FALSE.
 
-  **Call shape:**
+  **Call shape [`plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3425):**
 
   ```lm2
-  video\pl_mpeg\plm_get_loop(self := input_self)
+  video\pl_mpeg\plm_get_loop(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2686,10 +2686,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the number of audio streams (0--4) reported in the system header.
 
-  **Call shape:**
+  **Call shape [`plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3431):**
 
   ```lm2
-  video\pl_mpeg\plm_get_num_audio_streams(self := input_self)
+  video\pl_mpeg\plm_get_num_audio_streams(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2702,10 +2702,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the number of video streams (0--1) reported in the system header.
 
-  **Call shape:**
+  **Call shape [`plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3437):**
 
   ```lm2
-  video\pl_mpeg\plm_get_num_video_streams(self := input_self)
+  video\pl_mpeg\plm_get_num_video_streams(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2716,10 +2716,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
 - [`video\plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3398)
 
-  **Call shape:**
+  **Call shape [`plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3398):**
 
   ```lm2
-  video\pl_mpeg\plm_get_pixel_aspect_ratio(self := input_self)
+  video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2732,10 +2732,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the samplerate of the audio stream in samples per second.
 
-  **Call shape:**
+  **Call shape [`plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3443):**
 
   ```lm2
-  video\pl_mpeg\plm_get_samplerate(self := input_self)
+  video\pl_mpeg\plm_get_samplerate(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2748,10 +2748,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the current internal time in seconds.
 
-  **Call shape:**
+  **Call shape [`plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3404):**
 
   ```lm2
-  video\pl_mpeg\plm_get_time(self := input_self)
+  video\pl_mpeg\plm_get_time(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2764,10 +2764,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get or set whether video decoding is enabled. Default TRUE.
 
-  **Call shape:**
+  **Call shape [`plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3449):**
 
   ```lm2
-  video\pl_mpeg\plm_get_video_enabled(self := input_self)
+  video\pl_mpeg\plm_get_video_enabled(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2780,10 +2780,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the display width/height of the video stream.
 
-  **Call shape:**
+  **Call shape [`plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3455):**
 
   ```lm2
-  video\pl_mpeg\plm_get_width(self := input_self)
+  video\pl_mpeg\plm_get_width(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2796,10 +2796,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get whether the file has ended. If looping is enabled, this will always return FALSE.
 
-  **Call shape:**
+  **Call shape [`plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3461):**
 
   ```lm2
-  video\pl_mpeg\plm_has_ended(self := input_self)
+  video\pl_mpeg\plm_has_ended(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2812,10 +2812,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get whether we have headers on all available streams and we can report the number of video/audio streams, video dimensions, framerate and audio samplerate. This returns FALSE if the file is not an MPEG-PS file or - when not using a file as source - when not enough data is available yet.
 
-  **Call shape:**
+  **Call shape [`plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3469):**
 
   ```lm2
-  video\pl_mpeg\plm_has_headers(self := input_self)
+  video\pl_mpeg\plm_has_headers(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2828,10 +2828,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Probe the MPEG-PS data to find the actual number of video and audio streams within the buffer. For certain files (e.g. VideoCD) this can be more accurate than just reading the number of streams from the headers. This should only be used when the underlying plm_buffer is seekable, i.e. for files, fixed memory buffers or _for_appending buffers. If used with dynamic memory buffers it will skip decoding the probesize! The necessary probesize is dependent on the files you expect to read. Usually a few hundred KB should be enough to find all streams. Use plm_get_num_{audio|video}_streams() afterwards to get the number of streams in the file. Returns TRUE if any streams were found within the probesize.
 
-  **Call shape:**
+  **Call shape [`plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3143):**
 
   ```lm2
-  video\pl_mpeg\plm_probe(self := input_self; probesize := input_probesize)
+  video\pl_mpeg\plm_probe(input_self input_probesize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2844,10 +2844,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Rewind all buffers back to the beginning.
 
-  **Call shape:**
+  **Call shape [`plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3508):**
 
   ```lm2
-  video\pl_mpeg\plm_rewind(self := input_self)
+  video\pl_mpeg\plm_rewind(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2858,10 +2858,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
 - [`video\plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3100)
 
-  **Call shape:**
+  **Call shape [`plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3100):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_enabled(self := input_self; enabled := input_enabled)
+  video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2872,10 +2872,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
 - [`video\plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3043)
 
-  **Call shape:**
+  **Call shape [`plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3043):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_lead_time(self := input_self; lead_time := input_lead_time)
+  video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2888,10 +2888,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Set the desired audio stream (0--3). Default 0.
 
-  **Call shape:**
+  **Call shape [`plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3127):**
 
   ```lm2
-  video\pl_mpeg\plm_set_audio_stream(self := input_self; stream_index := input_stream_index)
+  video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2902,10 +2902,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
 - [`video\plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3116)
 
-  **Call shape:**
+  **Call shape [`plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3116):**
 
   ```lm2
-  video\pl_mpeg\plm_set_loop(self := input_self; loop := input_loop)
+  video\pl_mpeg\plm_set_loop(input_self input_loop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2916,10 +2916,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
 - [`video\plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3106)
 
-  **Call shape:**
+  **Call shape [`plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3106):**
 
   ```lm2
-  video\pl_mpeg\plm_set_video_enabled(self := input_self; enabled := input_enabled)
+  video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2932,10 +2932,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ----------------------------------------------------------------------------- plm_video public API Decode MPEG1 Video ("mpeg1") data into raw YCrCb frames
 
-  **Call shape:**
+  **Call shape [`plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2878):**
 
   ```lm2
-  video\pl_mpeg\plm_video_create_with_buffer(buffer := input_buffer; destroy_when_done := input_destroy_when_done)
+  video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2948,10 +2948,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Destroy a video decoder and free all data.
 
-  **Call shape:**
+  **Call shape [`plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3577):**
 
   ```lm2
-  video\pl_mpeg\plm_video_destroy(self := input_self)
+  video\pl_mpeg\plm_video_destroy(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2962,10 +2962,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
 - [`video\plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3539)
 
-  **Call shape:**
+  **Call shape [`plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3539):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_height(self := input_self)
+  video\pl_mpeg\plm_video_get_height(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2976,10 +2976,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
 - [`video\plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3524)
 
-  **Call shape:**
+  **Call shape [`plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3524):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_pixel_aspect_ratio(self := input_self)
+  video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2992,10 +2992,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the current internal time in seconds.
 
-  **Call shape:**
+  **Call shape [`plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3530):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_time(self := input_self)
+  video\pl_mpeg\plm_video_get_time(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3008,10 +3008,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get the display width/height.
 
-  **Call shape:**
+  **Call shape [`plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3545):**
 
   ```lm2
-  video\pl_mpeg\plm_video_get_width(self := input_self)
+  video\pl_mpeg\plm_video_get_width(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3024,10 +3024,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get whether the file has ended. This will be cleared on rewind.
 
-  **Call shape:**
+  **Call shape [`plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3551):**
 
   ```lm2
-  video\pl_mpeg\plm_video_has_ended(self := input_self)
+  video\pl_mpeg\plm_video_has_ended(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3040,10 +3040,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Get whether a sequence header was found and we can accurately report on dimensions and framerate.
 
-  **Call shape:**
+  **Call shape [`plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3557):**
 
   ```lm2
-  video\pl_mpeg\plm_video_has_header(self := input_self)
+  video\pl_mpeg\plm_video_has_header(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3056,10 +3056,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Rewind the internal buffer. See plm_buffer_rewind().
 
-  **Call shape:**
+  **Call shape [`plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3583):**
 
   ```lm2
-  video\pl_mpeg\plm_video_rewind(self := input_self)
+  video\pl_mpeg\plm_video_rewind(input_self)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3072,10 +3072,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Set "no delay" mode. When enabled, the decoder assumes that the video does *not* contain any B-Frames. This is useful for reducing lag when streaming. The default is FALSE.
 
-  **Call shape:**
+  **Call shape [`plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3169):**
 
   ```lm2
-  video\pl_mpeg\plm_video_set_no_delay(self := input_self; no_delay := input_no_delay)
+  video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3088,10 +3088,10 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   Set the current internal time in seconds. This is only useful when you manipulate the underlying video buffer and want to enforce a correct timestamps.
 
-  **Call shape:**
+  **Call shape [`plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3156):**
 
   ```lm2
-  video\pl_mpeg\plm_video_set_time(self := input_self; time := input_time)
+  video\pl_mpeg\plm_video_set_time(input_self input_time)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3116,7 +3116,7 @@ Examples:
         int: height
         int: fps
         run:
-            video\jo_write_mpeg(fp := fp; rgbx := rgbx; width := width; height := height; fps := fps)
+            video\jo_write_mpeg(fp rgbx width height fps)
 ```
 
 Native inputs of this example:
@@ -3161,7 +3161,7 @@ Examples:
         @c.plm_buffer_t: self
         return: size_t
         run:
-            return: video\plm_buffer_get_remaining(self := self)
+            return: video\plm_buffer_get_remaining(self)
 ```
 
 Native inputs of this example:
@@ -3194,10 +3194,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L2618):**
 
   ```lm2
-  video\nestegg\nestegg_read_reset(context := input_context)
+  video\nestegg\nestegg_read_reset(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3227,10 +3227,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Result:** -zero in case of success
   -error code (H264E_STATUS_*), if fails
 
-  **Call shape:**
+  **Call shape [`H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2062):**
 
   ```lm2
-  video\minih264\H264E_init(enc := input_enc; param := input_param)
+  video\minih264\H264E_init(input_enc input_param)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3243,10 +3243,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   This is a "hack" function to set internal rate-control state Note that encoder allows application to completely override rate-control, so this function should be used only by lazy coders, who just want to change VBV size, without implementing custom rate-control.
 
-  **Call shape:**
+  **Call shape [`H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2078):**
 
   ```lm2
-  video\minih264\H264E_set_vbv_state(enc := input_enc; vbv_size_bytes := input_vbv_size_bytes; vbv_fullness_bytes := input_vbv_fullness_bytes)
+  video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3276,10 +3276,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   error = H264E_init(enc, param);
   }
 
-  **Call shape:**
+  **Call shape [`H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2048):**
 
   ```lm2
-  video\minih264\H264E_sizeof(param := input_param; sizeof_persist := input_sizeof_persist; sizeof_scratch := input_sizeof_scratch)
+  video\minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3290,10 +3290,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
 - [`video\abs`](../../docs/core_catalog/bindings/video.lm2#L16)
 
-  **Call shape:**
+  **Call shape [`abs`](../../docs/core_catalog/bindings/video.lm2#L16):**
 
   ```lm2
-  video\h264bsd\abs(a := input_a)
+  video\h264bsd\abs(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3304,10 +3304,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
 - [`video\clip`](../../docs/core_catalog/bindings/video.lm2#L29)
 
-  **Call shape:**
+  **Call shape [`clip`](../../docs/core_catalog/bindings/video.lm2#L29):**
 
   ```lm2
-  video\h264bsd\clip(x := input_x; y := input_y; z := input_z)
+  video\h264bsd\clip(input_x input_y input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3327,10 +3327,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L644):**
 
   ```lm2
-  video\h264bsd\h264bsdActivateParamSets(pStorage := input_pStorage; ppsId := input_ppsId; isIdr := input_isIdr)
+  video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3349,10 +3349,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L957):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckAccessUnitBoundary(strm := input_strm; nuNext := input_nuNext; storage := input_storage; accessUnitBoundaryFlag := input_accessUnitBoundaryFlag)
+  video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3370,10 +3370,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L1008):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckDeltaPicOrderCnt(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; nalUnitType := input_nalUnitType; picOrderPresentFlag := input_picOrderPresentFlag; deltaPicOrderCnt := input_deltaPicOrderCnt)
+  video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3391,10 +3391,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L1027):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; nalUnitType := input_nalUnitType; deltaPicOrderCntBottom := input_deltaPicOrderCntBottom)
+  video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3412,10 +3412,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L850):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckIdrPicId(pStrmData := input_pStrmData; maxFrameNum := input_maxFrameNum; nalUnitType := input_nalUnitType; idrPicId := input_idrPicId)
+  video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3433,10 +3433,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L1046):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckPicOrderCntLsb(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; nalUnitType := input_nalUnitType; picOrderCntLsb := input_picOrderCntLsb)
+  video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3454,10 +3454,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1139):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckPpsId(pStrmData := input_pStrmData; ppsId := input_ppsId)
+  video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3470,10 +3470,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   lint -e715 disable lint info nalUnitType not referenced
 
-  **Call shape:**
+  **Call shape [`h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1220):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckPriorPicsFlag(noOutputOfPriorPicsFlag := input_noOutputOfPriorPicsFlag; pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; pPicParamSet := input_pPicParamSet; nalUnitType := input_nalUnitType)
+  video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3491,10 +3491,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1067):**
 
   ```lm2
-  video\h264bsd\h264bsdCheckRedundantPicCnt(pStrmData := input_pStrmData; pSeqParamSet := input_pSeqParamSet; pPicParamSet := input_pPicParamSet; nalUnitType := input_nalUnitType; redundantPicCnt := input_redundantPicCnt)
+  video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3505,10 +3505,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
 - [`video\h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L402)
 
-  **Call shape:**
+  **Call shape [`h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L402):**
 
   ```lm2
-  video\h264bsd\h264bsdClearMbLayer(pMbLayer := input_pMbLayer; size := input_size)
+  video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3521,10 +3521,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1646):**
 
   ```lm2
-  video\h264bsd\h264bsdCompareSeqParamSets(pSps1 := input_pSps1; pSps2 := input_pSps2)
+  video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3541,10 +3541,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L626):**
 
   ```lm2
-  video\h264bsd\h264bsdComputeSliceGroupMap(pStorage := input_pStorage; sliceGroupChangeCycle := input_sliceGroupChangeCycle)
+  video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3561,10 +3561,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L660):**
 
   ```lm2
-  video\h264bsd\h264bsdConceal(pStorage := input_pStorage; currImage := input_currImage; sliceType := input_sliceType)
+  video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3581,10 +3581,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L128):**
 
   ```lm2
-  video\h264bsd\h264bsdCountLeadingZeros(value := input_value; length := input_length)
+  video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3597,10 +3597,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1445):**
 
   ```lm2
-  video\h264bsd\h264bsdFillBlock(ref := input_ref; fill := input_fill; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; blockWidth := input_blockWidth; blockHeight := input_blockHeight; fillScanLength := input_fillScanLength)
+  video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3613,10 +3613,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1319):**
 
   ```lm2
-  video\h264bsd\h264bsdFillRow7(ref := input_ref; fill := input_fill; left := input_left; center := input_center; right := input_right)
+  video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3629,10 +3629,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1605):**
 
   ```lm2
-  video\h264bsd\h264bsdFlushDpb(dpb := input_dpb)
+  video\h264bsd\h264bsdFlushDpb(input_dpb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3645,10 +3645,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1611):**
 
   ```lm2
-  video\h264bsd\h264bsdFreeDpb(dpb := input_dpb)
+  video\h264bsd\h264bsdFreeDpb(input_dpb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3666,10 +3666,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L417):**
 
   ```lm2
-  video\h264bsd\h264bsdGetNeighbourMb(pMb := input_pMb; neighbour := input_neighbour)
+  video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3682,10 +3682,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L390):**
 
   ```lm2
-  video\h264bsd\h264bsdGetNeighbourPels(image := input_image; above := input_above; left := input_left; mbNum := input_mbNum)
+  video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3703,10 +3703,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L180):**
 
   ```lm2
-  video\h264bsd\h264bsdGetRefPicData(dpb := input_dpb; index := input_index)
+  video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3724,10 +3724,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L223):**
 
   ```lm2
-  video\h264bsd\h264bsdInitDpb(dpb := input_dpb; picSizeInMbs := input_picSizeInMbs; dpbSize := input_dpbSize; numRefFrames := input_numRefFrames; maxFrameNum := input_maxFrameNum; noReordering := input_noReordering)
+  video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3744,10 +3744,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L432):**
 
   ```lm2
-  video\h264bsd\h264bsdInitMbNeighbours(pMbStorage := input_pMbStorage; picWidth := input_picWidth; picSizeInMbs := input_picSizeInMbs)
+  video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3764,10 +3764,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1618):**
 
   ```lm2
-  video\h264bsd\h264bsdInitRefPicList(dpb := input_dpb)
+  video\h264bsd\h264bsdInitRefPicList(input_dpb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3784,10 +3784,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1740):**
 
   ```lm2
-  video\h264bsd\h264bsdInitStorage(pStorage := input_pStorage)
+  video\h264bsd\h264bsdInitStorage(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3805,10 +3805,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L455):**
 
   ```lm2
-  video\h264bsd\h264bsdInterPrediction(pMb := input_pMb; pMbLayer := input_pMbLayer; dpb := input_dpb; mbNum := input_mbNum; image := input_image; data := input_data)
+  video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3821,10 +3821,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1395):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateChromaHor(pRef := input_pRef; predPartChroma := input_predPartChroma; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; xFrac := input_xFrac; chromaPartWidth := input_chromaPartWidth; chromaPartHeight := input_chromaPartHeight)
+  video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3837,10 +3837,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1571):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateChromaHorVer(ref := input_ref; predPartChroma := input_predPartChroma; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; xFrac := input_xFrac; yFrac := input_yFrac; chromaPartWidth := input_chromaPartWidth; chromaPartHeight := input_chromaPartHeight)
+  video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3853,10 +3853,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1420):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateChromaVer(pRef := input_pRef; predPartChroma := input_predPartChroma; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; yFrac := input_yFrac; chromaPartWidth := input_chromaPartWidth; chromaPartHeight := input_chromaPartHeight)
+  video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3869,10 +3869,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1343):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateHorHalf(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight)
+  video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3883,10 +3883,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
 - [`video\h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1469)
 
-  **Call shape:**
+  **Call shape [`h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1469):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateHorQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; horOffset := input_horOffset)
+  video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3897,10 +3897,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
 - [`video\h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1506)
 
-  **Call shape:**
+  **Call shape [`h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1506):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateHorVerQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; horVerOffset := input_horVerOffset)
+  video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3913,10 +3913,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1356):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateMidHalf(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight)
+  video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3927,10 +3927,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
 - [`video\h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1482)
 
-  **Call shape:**
+  **Call shape [`h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1482):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateMidHorQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; horOffset := input_horOffset)
+  video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3941,10 +3941,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
 - [`video\h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1530)
 
-  **Call shape:**
+  **Call shape [`h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1530):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateMidVerQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; verOffset := input_verOffset)
+  video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3957,10 +3957,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1369):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateVerHalf(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight)
+  video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3971,10 +3971,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
 - [`video\h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1543)
 
-  **Call shape:**
+  **Call shape [`h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1543):**
 
   ```lm2
-  video\h264bsd\h264bsdInterpolateVerQuarter(ref := input_ref; mb := input_mb; x0 := input_x0; y0 := input_y0; width := input_width; height := input_height; partWidth := input_partWidth; partHeight := input_partHeight; verOffset := input_verOffset)
+  video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3987,10 +3987,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L549):**
 
   ```lm2
-  video\h264bsd\h264bsdIntra16x16Prediction(pMb := input_pMb; data := input_data; residual := input_residual; above := input_above; left := input_left; constrainedIntraPred := input_constrainedIntraPred)
+  video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4003,10 +4003,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L570):**
 
   ```lm2
-  video\h264bsd\h264bsdIntra4x4Prediction(pMb := input_pMb; data := input_data; mbLayer := input_mbLayer; above := input_above; left := input_left; constrainedIntraPred := input_constrainedIntraPred)
+  video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4019,10 +4019,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L528):**
 
   ```lm2
-  video\h264bsd\h264bsdIntraChromaPrediction(pMb := input_pMb; data := input_data; residual := input_residual; above := input_above; left := input_left; predMode := input_predMode; constrainedIntraPred := input_constrainedIntraPred)
+  video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4040,10 +4040,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L478):**
 
   ```lm2
-  video\h264bsd\h264bsdIntraPrediction(pMb := input_pMb; mbLayer := input_mbLayer; image := input_image; mbNum := input_mbNum; constrainedIntraPred := input_constrainedIntraPred; data := input_data)
+  video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4061,10 +4061,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1633):**
 
   ```lm2
-  video\h264bsd\h264bsdIsNeighbourAvailable(pMb := input_pMb; pNeighbour := input_pNeighbour)
+  video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4082,10 +4082,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L261):**
 
   ```lm2
-  video\h264bsd\h264bsdMarkDecRefPic(dpb := input_dpb; mark := input_mark; image := input_image; frameNum := input_frameNum; picOrderCnt := input_picOrderCnt; isIdr := input_isIdr; picId := input_picId; numErrMbs := input_numErrMbs)
+  video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4102,10 +4102,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L601):**
 
   ```lm2
-  video\h264bsd\h264bsdMarkSliceCorrupted(pStorage := input_pStorage; firstMbInSlice := input_firstMbInSlice)
+  video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4118,10 +4118,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L40):**
 
   ```lm2
-  video\h264bsd\h264bsdMbPartPredMode(mbType := input_mbType)
+  video\h264bsd\h264bsdMbPartPredMode(input_mbType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4139,10 +4139,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1790):**
 
   ```lm2
-  video\h264bsd\h264bsdMoreRbspData(strmData := input_strmData)
+  video\h264bsd\h264bsdMoreRbspData(input_strmData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4159,10 +4159,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L90):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockA(blockIndex := input_blockIndex)
+  video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4179,10 +4179,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L98):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockB(blockIndex := input_blockIndex)
+  video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4199,10 +4199,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L106):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockC(blockIndex := input_blockIndex)
+  video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4219,10 +4219,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L114):**
 
   ```lm2
-  video\h264bsd\h264bsdNeighbour4x4BlockD(blockIndex := input_blockIndex)
+  video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4241,10 +4241,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1237):**
 
   ```lm2
-  video\h264bsd\h264bsdNextMbAddress(pSliceGroupMap := input_pSliceGroupMap; picSizeInMbs := input_picSizeInMbs; currMbAddr := input_currMbAddr)
+  video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4257,10 +4257,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L50):**
 
   ```lm2
-  video\h264bsd\h264bsdNumMbPart(mbType := input_mbType)
+  video\h264bsd\h264bsdNumMbPart(input_mbType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4273,10 +4273,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L77):**
 
   ```lm2
-  video\h264bsd\h264bsdNumSubMbPart(subMbType := input_subMbType)
+  video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4289,10 +4289,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L56):**
 
   ```lm2
-  video\h264bsd\h264bsdPredModeIntra16x16(mbType := input_mbType)
+  video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4310,10 +4310,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L320):**
 
   ```lm2
-  video\h264bsd\h264bsdProcessBlock(data := input_data; qp := input_qp; skip := input_skip; coeffMap := input_coeffMap)
+  video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4330,10 +4330,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L293):**
 
   ```lm2
-  video\h264bsd\h264bsdProcessChromaDc(data := input_data; qp := input_qp)
+  video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4350,10 +4350,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L301):**
 
   ```lm2
-  video\h264bsd\h264bsdProcessLumaDc(data := input_data; qp := input_qp)
+  video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4371,10 +4371,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1798):**
 
   ```lm2
-  video\h264bsd\h264bsdRbspTrailingBits(strmData := input_strmData)
+  video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4393,10 +4393,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L280):**
 
   ```lm2
-  video\h264bsd\h264bsdReorderRefPicList(dpb := input_dpb; order := input_order; currFrameNum := input_currFrameNum; numRefIdxActive := input_numRefIdxActive)
+  video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4409,10 +4409,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L234):**
 
   ```lm2
-  video\h264bsd\h264bsdResetDpb(dpb := input_dpb; picSizeInMbs := input_picSizeInMbs; dpbSize := input_dpbSize; numRefFrames := input_numRefFrames; maxFrameNum := input_maxFrameNum; noReordering := input_noReordering)
+  video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4429,10 +4429,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1747):**
 
   ```lm2
-  video\h264bsd\h264bsdResetStorage(pStorage := input_pStorage)
+  video\h264bsd\h264bsdResetStorage(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4450,10 +4450,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L675):**
 
   ```lm2
-  video\h264bsd\h264bsdStorePicParamSet(pStorage := input_pStorage; pPicParamSet := input_pPicParamSet)
+  video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4471,10 +4471,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L690):**
 
   ```lm2
-  video\h264bsd\h264bsdStoreSeqParamSet(pStorage := input_pStorage; pSeqParamSet := input_pSeqParamSet)
+  video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4487,10 +4487,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L67):**
 
   ```lm2
-  video\h264bsd\h264bsdSubMbPartMode(subMbType := input_subMbType)
+  video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4503,10 +4503,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1709):**
 
   ```lm2
-  video\h264bsd\h264bsdValidParamSets(pStorage := input_pStorage)
+  video\h264bsd\h264bsdValidParamSets(input_pStorage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4519,10 +4519,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   Destroy a nestegg context and free associated memory.
 
-  **Call shape:**
+  **Call shape [`nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2627):**
 
   ```lm2
-  video\nestegg\nestegg_destroy(context := input_context)
+  video\nestegg\nestegg_destroy(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4538,10 +4538,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2343):**
 
   ```lm2
-  video\nestegg\nestegg_duration(context := input_context; duration := input_duration)
+  video\nestegg\nestegg_duration(input_context input_duration)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4557,10 +4557,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2442):**
 
   ```lm2
-  video\nestegg\nestegg_get_cue_point(context := input_context; cluster_num := input_cluster_num; max_offset := input_max_offset; start_pos := input_start_pos; end_pos := input_end_pos; tstamp := input_tstamp)
+  video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4576,10 +4576,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Result:** 0 The media has no cues.
   1 The media has cues.
 
-  **Call shape:**
+  **Call shape [`nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2611):**
 
   ```lm2
-  video\nestegg\nestegg_has_cues(context := input_context)
+  video\nestegg\nestegg_has_cues(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4595,10 +4595,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2599):**
 
   ```lm2
-  video\nestegg\nestegg_init(context := input_context; io := input_io; callback := input_callback; max_offset := input_max_offset)
+  video\nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4614,10 +4614,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Result:** 0 The file is not a Mkv file.
   1 The file is a Mkv Mkv.
 
-  **Call shape:**
+  **Call shape [`nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2123):**
 
   ```lm2
-  video\nestegg\nestegg_sniff_mkv(buffer := input_buffer; length := input_length)
+  video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4633,10 +4633,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Result:** 0 The file is not a WebM file.
   1 The file is a WebM file.
 
-  **Call shape:**
+  **Call shape [`nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2131):**
 
   ```lm2
-  video\nestegg\nestegg_sniff_webm(buffer := input_buffer; length := input_length)
+  video\nestegg\nestegg_sniff_webm(input_buffer input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4652,10 +4652,10 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape:**
+  **Call shape [`nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2370):**
 
   ```lm2
-  video\nestegg\nestegg_tstamp_scale(context := input_context; scale := input_scale)
+  video\nestegg\nestegg_tstamp_scale(input_context input_scale)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4679,7 +4679,7 @@ Examples:
         @int: sizeof_scratch
         return: int
         run:
-            return: video\H264E_sizeof(param := param; sizeof_persist := sizeof_persist; sizeof_scratch := sizeof_scratch)
+            return: video\H264E_sizeof(param sizeof_persist sizeof_scratch)
 ```
 
 Native inputs of this example:
@@ -4717,7 +4717,7 @@ Examples:
         c.u32: length
         return: c.u32
         run:
-            return: video\h264bsdCountLeadingZeros(value := value; length := length)
+            return: video\h264bsdCountLeadingZeros(value length)
 ```
 
 Native inputs of this example:
@@ -4751,7 +4751,7 @@ Examples:
         size_t: length
         return: int
         run:
-            return: video\nestegg_sniff_webm(buffer := buffer; length := length)
+            return: video\nestegg_sniff_webm(buffer length)
 ```
 
 Native inputs of this example:

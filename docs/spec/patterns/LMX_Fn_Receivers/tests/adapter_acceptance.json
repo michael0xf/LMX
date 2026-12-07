@@ -147,7 +147,7 @@
     },
     {
       "id": "A11",
-      "scenario": "F(x; y), the default of y depends on x; partial accepts x = 5, y is omitted",
+      "scenario": "F(x y), the default of y depends on x; partial accepts x = 5, y is omitted",
       "expected": "The default sees the accepted prefix and the correct DATA/lexical context",
       "source": "../../../LMX_semantics.en.md#adapter-observations",
       "fixture": "adapter_semantics.lmx",

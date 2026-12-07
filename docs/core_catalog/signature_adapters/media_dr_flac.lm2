@@ -9,7 +9,7 @@ C99CallbackAdapters_media_dr_flac:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_flac\Callbacks\drflac_meta_proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_flac\capi_3eeb75d68def64b8; sourceId := "capi_3eeb75d68def64b8"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_dr_flac\Callbacks\drflac_meta_proc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_dr_flac\capi_3eeb75d68def64b8, sourceId := "capi_3eeb75d68def64b8", context := context, owner := owner, lifetime := lifetime)
         ---
         drflac_read_proc:
             @C99Signatures_media_dr_flac\Callbacks\drflac_read_proc: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_media_dr_flac:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_flac\Callbacks\drflac_read_proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_flac\capi_5b2b237cfc9fa7d9; sourceId := "capi_5b2b237cfc9fa7d9"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_dr_flac\Callbacks\drflac_read_proc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_dr_flac\capi_5b2b237cfc9fa7d9, sourceId := "capi_5b2b237cfc9fa7d9", context := context, owner := owner, lifetime := lifetime)
         ---
         drflac_seek_proc:
             @C99Signatures_media_dr_flac\Callbacks\drflac_seek_proc: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_media_dr_flac:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_flac\Callbacks\drflac_seek_proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_flac\capi_21245932a692484a; sourceId := "capi_21245932a692484a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_dr_flac\Callbacks\drflac_seek_proc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_dr_flac\capi_21245932a692484a, sourceId := "capi_21245932a692484a", context := context, owner := owner, lifetime := lifetime)
         ---
         drflac_tell_proc:
             @C99Signatures_media_dr_flac\Callbacks\drflac_tell_proc: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_media_dr_flac:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_flac\Callbacks\drflac_tell_proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_flac\capi_522b8899b1896250; sourceId := "capi_522b8899b1896250"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_dr_flac\Callbacks\drflac_tell_proc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_dr_flac\capi_522b8899b1896250, sourceId := "capi_522b8899b1896250", context := context, owner := owner, lifetime := lifetime)
         ---
         onFree:
             @C99Signatures_media_dr_flac\Callbacks\onFree: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_media_dr_flac:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_flac\Callbacks\onFree; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_flac\capi_3fcf538f8cda24eb; sourceId := "capi_3fcf538f8cda24eb"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_dr_flac\Callbacks\onFree, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_dr_flac\capi_3fcf538f8cda24eb, sourceId := "capi_3fcf538f8cda24eb", context := context, owner := owner, lifetime := lifetime)
         ---
         onMalloc:
             @C99Signatures_media_dr_flac\Callbacks\onMalloc: target
@@ -64,7 +64,7 @@ C99CallbackAdapters_media_dr_flac:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_flac\Callbacks\onMalloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_flac\capi_36cb61275d0ef336; sourceId := "capi_36cb61275d0ef336"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_dr_flac\Callbacks\onMalloc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_dr_flac\capi_36cb61275d0ef336, sourceId := "capi_36cb61275d0ef336", context := context, owner := owner, lifetime := lifetime)
         ---
         onRealloc:
             @C99Signatures_media_dr_flac\Callbacks\onRealloc: target
@@ -75,7 +75,7 @@ C99CallbackAdapters_media_dr_flac:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_flac\Callbacks\onRealloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_flac\capi_d1684afaf697fd38; sourceId := "capi_d1684afaf697fd38"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_media_dr_flac\Callbacks\onRealloc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_media_dr_flac\capi_d1684afaf697fd38, sourceId := "capi_d1684afaf697fd38", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_media_dr_flac:
     Callbacks:

@@ -10,8 +10,8 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96098) | Additional APR services: encoding, containers, XML and data access. |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96313) | XML parsing, creation and editing, XPath queries and document validation. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96102) | Additional APR services: encoding, containers, XML and data access. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96317) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-tree"></a>
 ## Nodes, attributes and tree structure
@@ -26,17 +26,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 | `name`, `content`, `ns`, `value`, `len`, `parent`, `target`, `prefix` | A node/attribute name, text and namespace; len bounds text in bytes. Parent/target selects a new node’s location or a processing-instruction target. |
 | `recursive` | Tree-copy/transfer source and destination, clone-result storage and copy depth. Old selects a replaced node; list supplies a node chain to append. |
 
-- [`document\xml\xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L101375)
+- [`document\xml\xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L101379)
 
   Copy a document. If recursive, the content tree will be copied too as well as DTD, namespaces and entities.
 
   **Result:** the copied document or NULL if a memory allocation
   failed.
 
-  **Call shape:**
+  **Call shape [`xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L101379):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyDoc(doc := input_doc; recursive := input_recursive)
+  document\xml\libxml2\xmlCopyDoc(input_doc input_recursive)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -45,17 +45,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_362d2ee17578207c).
 
-- [`document\xml\xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L107693)
+- [`document\xml\xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L107697)
 
   Copy a namespace.
 
   **Result:** the copied namespace or NULL if a memory allocation
   failed.
 
-  **Call shape:**
+  **Call shape [`xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L107697):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNamespace(cur := input_cur)
+  document\xml\libxml2\xmlCopyNamespace(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -64,17 +64,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9b007b1501d98a2a).
 
-- [`document\xml\xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L107700)
+- [`document\xml\xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L107704)
 
   Copy a namespace list.
 
   **Result:** the head of the copied list or NULL if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L107704):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNamespaceList(cur := input_cur)
+  document\xml\libxml2\xmlCopyNamespaceList(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -83,16 +83,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a687f9584769418f).
 
-- [`document\xml\xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102774)
+- [`document\xml\xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102778)
 
   Copy a node.
 
   **Result:** the copied node or NULL if a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102778):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNode(node := input_node; recursive := input_recursive)
+  document\xml\libxml2\xmlCopyNode(input_node input_recursive)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,17 +101,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f6b30f8cf82abf26).
 
-- [`document\xml\xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L107570)
+- [`document\xml\xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L107574)
 
   Copy a node list and all children.
 
   **Result:** the head of the copied list or NULL if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L107574):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNodeList(node := input_node)
+  document\xml\libxml2\xmlCopyNodeList(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -120,17 +120,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cbfff7a2776f7d24).
 
-- [`document\xml\xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L102820)
+- [`document\xml\xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L102824)
 
   Create a copy of the attribute. This function sets the parent pointer of the copy to `target` but doesn't set the attribute on the target element. Users should consider to set the attribute by calling #xmlAddChild afterwards or reset the parent pointer to NULL.
 
   **Result:** the copied attribute or NULL if a memory allocation
   failed.
 
-  **Call shape:**
+  **Call shape [`xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L102824):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyProp(target := input_target; cur := input_cur)
+  document\xml\libxml2\xmlCopyProp(input_target input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -139,17 +139,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a1a3aab78f856a88).
 
-- [`document\xml\xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L102829)
+- [`document\xml\xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L102833)
 
   Create a copy of an attribute list. This function sets the parent pointers of the copied attributes to `target` but doesn't set the attributes on the target element.
 
   **Result:** the head of the copied list or NULL if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L102833):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyPropList(target := input_target; cur := input_cur)
+  document\xml\libxml2\xmlCopyPropList(input_target input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -158,14 +158,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_decbb92826787090).
 
-- [`document\xml\xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L107131)
+- [`document\xml\xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L107135)
 
   Free a document including all children and associated DTDs.
 
-  **Call shape:**
+  **Call shape [`xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L107135):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeDoc(cur := input_cur)
+  document\xml\libxml2\xmlFreeDoc(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -174,14 +174,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_58eee0b058b54235).
 
-- [`document\xml\xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L107533)
+- [`document\xml\xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L107537)
 
   Free a node including all the children.
 
-  **Call shape:**
+  **Call shape [`xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L107537):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNode(cur := input_cur)
+  document\xml\libxml2\xmlFreeNode(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -190,14 +190,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cf6bdbf4393c2e37).
 
-- [`document\xml\xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L107539)
+- [`document\xml\xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L107543)
 
   Free a node list including all children.
 
-  **Call shape:**
+  **Call shape [`xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L107543):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNodeList(cur := input_cur)
+  document\xml\libxml2\xmlFreeNodeList(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -206,14 +206,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_210620a1046dbd97).
 
-- [`document\xml\xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L107709)
+- [`document\xml\xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L107713)
 
   Free an xmlNs object.
 
-  **Call shape:**
+  **Call shape [`xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L107713):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNs(cur := input_cur)
+  document\xml\libxml2\xmlFreeNs(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -222,14 +222,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fa34eab07bf93660).
 
-- [`document\xml\xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L107715)
+- [`document\xml\xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L107719)
 
   Free a list of xmlNs objects.
 
-  **Call shape:**
+  **Call shape [`xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L107719):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNsList(cur := input_cur)
+  document\xml\libxml2\xmlFreeNsList(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -238,14 +238,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_810a66e05e377a6c).
 
-- [`document\xml\xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L106869)
+- [`document\xml\xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L106873)
 
   Free an attribute including all children.
 
-  **Call shape:**
+  **Call shape [`xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L106873):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeProp(cur := input_cur)
+  document\xml\libxml2\xmlFreeProp(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -254,14 +254,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7c60e24626d7b66a).
 
-- [`document\xml\xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L106875)
+- [`document\xml\xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L106879)
 
   Free an attribute list including all children.
 
-  **Call shape:**
+  **Call shape [`xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L106879):**
 
   ```lm2
-  document\xml\libxml2\xmlFreePropList(cur := input_cur)
+  document\xml\libxml2\xmlFreePropList(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -270,17 +270,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fc5fa3e0cde695c5).
 
-- [`document\xml\xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L101163)
+- [`document\xml\xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L101167)
 
   Create a CDATA section node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L101167):**
 
   ```lm2
-  document\xml\libxml2\xmlNewCDataBlock(doc := input_doc; content := input_content; len := input_len)
+  document\xml\libxml2\xmlNewCDataBlock(input_doc input_content input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -289,17 +289,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_643fd01d692fad97).
 
-- [`document\xml\xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L101147)
+- [`document\xml\xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L101151)
 
   Create an empty entity reference node.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L101151):**
 
   ```lm2
-  document\xml\libxml2\xmlNewCharRef(doc := input_doc; name := input_name)
+  document\xml\libxml2\xmlNewCharRef(input_doc input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -308,17 +308,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6910af5cb1030580).
 
-- [`document\xml\xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L102966)
+- [`document\xml\xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L102970)
 
   Create a new child element and append it to a parent element.
 
   **Result:** a pointer to the new node object or NULL if arguments
   are invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L102970):**
 
   ```lm2
-  document\xml\libxml2\xmlNewChild(parent := input_parent; ns := input_ns; name := input_name; content := input_content)
+  document\xml\libxml2\xmlNewChild(input_parent input_ns input_name input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -327,17 +327,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_233de1a197a957ff).
 
-- [`document\xml\xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L96691)
+- [`document\xml\xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L96695)
 
   Use of this function is DISCOURAGED in favor of #xmlNewDocComment.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L96695):**
 
   ```lm2
-  document\xml\libxml2\xmlNewComment(content := input_content)
+  document\xml\libxml2\xmlNewComment(input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -346,16 +346,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a4f77305ad0a6b04).
 
-- [`document\xml\xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L97124)
+- [`document\xml\xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L97128)
 
   Creates a new XML document. If version is NULL, `"1.0"` is used.
 
   **Result:** a new document or NULL if a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L97128):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDoc(version := input_version)
+  document\xml\libxml2\xmlNewDoc(input_version)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -364,17 +364,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_612297b875ffd79a).
 
-- [`document\xml\xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L101086)
+- [`document\xml\xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L101090)
 
   Create a comment node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L101090):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocComment(doc := input_doc; content := input_content)
+  document\xml\libxml2\xmlNewDocComment(input_doc input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -383,17 +383,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bfc52e4f8a7ce335).
 
-- [`document\xml\xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L107153)
+- [`document\xml\xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L107157)
 
   Create a document fragment node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L107157):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocFragment(doc := input_doc)
+  document\xml\libxml2\xmlNewDocFragment(input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -402,17 +402,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_945ac14c1292e53b).
 
-- [`document\xml\xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L101735)
+- [`document\xml\xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L101739)
 
   Creating new nodes.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L101739):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocNode(doc := input_doc; ns := input_ns; name := input_name; content := input_content)
+  document\xml\libxml2\xmlNewDocNode(input_doc input_ns input_name input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,17 +421,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_117267ba699ea44c).
 
-- [`document\xml\xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L101763)
+- [`document\xml\xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L101767)
 
   Create an element node.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L101767):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocNodeEatName(doc := input_doc; ns := input_ns; name := input_name; content := input_content)
+  document\xml\libxml2\xmlNewDocNodeEatName(input_doc input_ns input_name input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -440,17 +440,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_623c92447acb685b).
 
-- [`document\xml\xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L101263)
+- [`document\xml\xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L101267)
 
   Create a processing instruction object.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L101267):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocPI(doc := input_doc; name := input_name; content := input_content)
+  document\xml\libxml2\xmlNewDocPI(input_doc input_name input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -459,17 +459,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa7c61aad075ca7d).
 
-- [`document\xml\xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L101278)
+- [`document\xml\xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L101282)
 
   Create an attribute node.
 
   **Result:** a pointer to the attribute or NULL if arguments are invalid
   or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L101282):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocProp(doc := input_doc; name := input_name; value := input_value)
+  document\xml\libxml2\xmlNewDocProp(input_doc input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -478,17 +478,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8368aa78900eeb54).
 
-- [`document\xml\xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L101745)
+- [`document\xml\xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L101749)
 
   Create an element node.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L101749):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocRawNode(doc := input_doc; ns := input_ns; name := input_name; content := input_content)
+  document\xml\libxml2\xmlNewDocRawNode(input_doc input_ns input_name input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -497,17 +497,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_026fec5d18c4ade0).
 
-- [`document\xml\xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L98724)
+- [`document\xml\xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L98728)
 
   Create a new text node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L98728):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocText(doc := input_doc; content := input_content)
+  document\xml\libxml2\xmlNewDocText(input_doc input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -516,17 +516,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e3e60398fafe5fec).
 
-- [`document\xml\xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L101172)
+- [`document\xml\xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L101176)
 
   Create a new text node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L101176):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocTextLen(doc := input_doc; content := input_content; len := input_len)
+  document\xml\libxml2\xmlNewDocTextLen(input_doc input_content input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,17 +535,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4806befefb8d720c).
 
-- [`document\xml\xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L103008)
+- [`document\xml\xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L103012)
 
   Create an element node.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L103012):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNode(ns := input_ns; name := input_name)
+  document\xml\libxml2\xmlNewNode(input_ns input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -554,17 +554,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de4d722575bfbf6d).
 
-- [`document\xml\xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L103022)
+- [`document\xml\xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L103026)
 
   Create an element node.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L103026):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNodeEatName(ns := input_ns; name := input_name)
+  document\xml\libxml2\xmlNewNodeEatName(input_ns input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -573,17 +573,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_81da2fd7c7441b17).
 
-- [`document\xml\xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L102611)
+- [`document\xml\xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L102615)
 
   Create a new namespace. For a default namespace, `prefix` should be NULL. The namespace URI in `href` is not checked. You should make sure to pass a valid URI.
 
   **Result:** a new namespace pointer or NULL if arguments are invalid,
   the prefix is already in use or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L102615):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNs(node := input_node; href := input_href; prefix := input_prefix)
+  document\xml\libxml2\xmlNewNs(input_node input_href input_prefix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -592,17 +592,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_85ce1f72e8fc56ca).
 
-- [`document\xml\xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L102939)
+- [`document\xml\xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L102943)
 
   Create an attribute node.
 
   **Result:** a pointer to the attribute or NULL if arguments are invalid
   or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L102943):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNsProp(node := input_node; ns := input_ns; name := input_name; value := input_value)
+  document\xml\libxml2\xmlNewNsProp(input_node input_ns input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -611,17 +611,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4ae9c86d7615a1b5).
 
-- [`document\xml\xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L102994)
+- [`document\xml\xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L102998)
 
   Create an attribute node.
 
   **Result:** a pointer to the attribute or NULL if arguments are invalid
   or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L102998):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNsPropEatName(node := input_node; ns := input_ns; name := input_name; value := input_value)
+  document\xml\libxml2\xmlNewNsPropEatName(input_node input_ns input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -630,17 +630,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1a6ab7d1dfb54753).
 
-- [`document\xml\xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L96766)
+- [`document\xml\xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L96770)
 
   Create a processing instruction node.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L96770):**
 
   ```lm2
-  document\xml\libxml2\xmlNewPI(name := input_name; content := input_content)
+  document\xml\libxml2\xmlNewPI(input_name input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -649,17 +649,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fbca59987603ebe6).
 
-- [`document\xml\xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L102626)
+- [`document\xml\xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L102630)
 
   Create an attribute node.
 
   **Result:** a pointer to the attribute or NULL if arguments are invalid
   or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L102630):**
 
   ```lm2
-  document\xml\libxml2\xmlNewProp(node := input_node; name := input_name; value := input_value)
+  document\xml\libxml2\xmlNewProp(input_node input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -668,17 +668,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e591237b2c542fda).
 
-- [`document\xml\xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L98761)
+- [`document\xml\xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L98765)
 
   Create a new entity reference node, linking the result with the entity in `doc` if found.
 
   **Result:** a pointer to the new node object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L98765):**
 
   ```lm2
-  document\xml\libxml2\xmlNewReference(doc := input_doc; name := input_name)
+  document\xml\libxml2\xmlNewReference(input_doc input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -687,17 +687,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7e8d4021d11e9c26).
 
-- [`document\xml\xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L96698)
+- [`document\xml\xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L96702)
 
   Create a text node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L96702):**
 
   ```lm2
-  document\xml\libxml2\xmlNewText(content := input_content)
+  document\xml\libxml2\xmlNewText(input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -706,17 +706,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7aa8315f405f0aaa).
 
-- [`document\xml\xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L102976)
+- [`document\xml\xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L102980)
 
   Create a new child element and append it to a parent element.
 
   **Result:** a pointer to the new node object or NULL if arguments
   are invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L102980):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextChild(parent := input_parent; ns := input_ns; name := input_name; content := input_content)
+  document\xml\libxml2\xmlNewTextChild(input_parent input_ns input_name input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -725,17 +725,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4896354661031693).
 
-- [`document\xml\xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L98478)
+- [`document\xml\xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L98482)
 
   Create a new text node.
 
   **Result:** a pointer to the new node object or NULL if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L98482):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextLen(content := input_content; len := input_len)
+  document\xml\libxml2\xmlNewTextLen(input_content input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -752,17 +752,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 | `parent` | A node/attribute name, text and namespace; len bounds text in bytes. Parent/target selects a new node’s location or a processing-instruction target. |
 | `options`, `sourceDoc`, `destDoc`, `destParent`, `tree`, `clonedNode`, `deep`, `old` | Tree-copy/transfer source and destination, clone-result storage and copy depth. Old selects a replaced node; list supplies a node chain to append. |
 
-- [`document\xml\xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L107629)
+- [`document\xml\xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L107633)
 
   Unlink `cur` and append it to the children of `parent`.
 
   **Result:** `cur` or a sibling if `cur` was merged. Returns NULL
   if arguments are invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L107633):**
 
   ```lm2
-  document\xml\libxml2\xmlAddChild(parent := input_parent; cur := input_cur)
+  document\xml\libxml2\xmlAddChild(input_parent input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -771,16 +771,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e810c89c2d8f8eed).
 
-- [`document\xml\xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L107637)
+- [`document\xml\xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L107641)
 
   Append a node list to another node.
 
   **Result:** the last child or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L107641):**
 
   ```lm2
-  document\xml\libxml2\xmlAddChildList(parent := input_parent; cur := input_cur)
+  document\xml\libxml2\xmlAddChildList(input_parent input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -789,17 +789,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a3b623e67a4d18fe).
 
-- [`document\xml\xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L107506)
+- [`document\xml\xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L107510)
 
   Unlinks `cur` and inserts it as next sibling after `prev`.
 
   **Result:** `cur` or a sibling if `cur` was merged. Returns NULL
   if arguments are invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L107510):**
 
   ```lm2
-  document\xml\libxml2\xmlAddNextSibling(cur := input_cur; elem := input_elem)
+  document\xml\libxml2\xmlAddNextSibling(input_cur input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -808,17 +808,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3d022b4a751bace1).
 
-- [`document\xml\xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L107515)
+- [`document\xml\xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L107519)
 
   Unlinks `cur` and inserts it as previous sibling before `next`.
 
   **Result:** `cur` or a sibling if `cur` was merged. Returns NULL
   if arguments are invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L107519):**
 
   ```lm2
-  document\xml\libxml2\xmlAddPrevSibling(cur := input_cur; elem := input_elem)
+  document\xml\libxml2\xmlAddPrevSibling(input_cur input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -827,17 +827,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8a7fc318d1ffc2d3).
 
-- [`document\xml\xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L107524)
+- [`document\xml\xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L107528)
 
   Unlinks `cur` and inserts it as last sibling of `node`.
 
   **Result:** `cur` or a sibling if `cur` was merged. Returns NULL
   if arguments are invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L107528):**
 
   ```lm2
-  document\xml\libxml2\xmlAddSibling(cur := input_cur; elem := input_elem)
+  document\xml\libxml2\xmlAddSibling(input_cur input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -846,7 +846,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_82ef6d6387bca684).
 
-- [`document\xml\xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L100939)
+- [`document\xml\xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L100943)
 
   Fix up namespaces before moving a node.
 
@@ -855,10 +855,10 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   2 if a node of not yet supported type was given and
   -1 on API/internal errors.
 
-  **Call shape:**
+  **Call shape [`xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L100943):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapAdoptNode(ctxt := input_ctxt; sourceDoc := input_sourceDoc; node := input_node; destDoc := input_destDoc; destParent := input_destParent; options := input_options)
+  document\xml\libxml2\xmlDOMWrapAdoptNode(input_ctxt input_sourceDoc input_node input_destDoc input_destParent input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -867,12 +867,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f431d60a2e69a6d4).
 
-- [`document\xml\xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L100963)
+- [`document\xml\xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L100967)
 
-  **Call shape:**
+  **Call shape [`xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L100967):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapCloneNode(ctxt := input_ctxt; sourceDoc := input_sourceDoc; node := input_node; clonedNode := input_clonedNode; destDoc := input_destDoc; destParent := input_destParent; deep := input_deep; options := input_options)
+  document\xml\libxml2\xmlDOMWrapCloneNode(input_ctxt input_sourceDoc input_node input_clonedNode input_destDoc input_destParent input_deep input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -881,12 +881,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0a45bf50ceda98da).
 
-- [`document\xml\xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L100977)
+- [`document\xml\xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L100981)
 
-  **Call shape:**
+  **Call shape [`xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L100981):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapReconcileNamespaces(ctxt := input_ctxt; elem := input_elem; options := input_options)
+  document\xml\libxml2\xmlDOMWrapReconcileNamespaces(input_ctxt input_elem input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -895,12 +895,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cf53da052fbdc93f).
 
-- [`document\xml\xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L100916)
+- [`document\xml\xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L100920)
 
-  **Call shape:**
+  **Call shape [`xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L100920):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapRemoveNode(ctxt := input_ctxt; doc := input_doc; node := input_node; options := input_options)
+  document\xml\libxml2\xmlDOMWrapRemoveNode(input_ctxt input_doc input_node input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -909,16 +909,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2d270488828b092c).
 
-- [`document\xml\xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L101525)
+- [`document\xml\xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L101529)
 
   Namespace handling.
 
   **Result:** 0 on success or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L101529):**
 
   ```lm2
-  document\xml\libxml2\xmlReconciliateNs(doc := input_doc; tree := input_tree)
+  document\xml\libxml2\xmlReconciliateNs(input_doc input_tree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -927,17 +927,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_154a0b6a8da96057).
 
-- [`document\xml\xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L107597)
+- [`document\xml\xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L107601)
 
   Unlink the old node. If `cur` is provided, it is unlinked and inserted in place of `old`.
 
   **Result:** `old` or NULL if arguments are invalid or a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L107601):**
 
   ```lm2
-  document\xml\libxml2\xmlReplaceNode(old := input_old; cur := input_cur)
+  document\xml\libxml2\xmlReplaceNode(input_old input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -946,7 +946,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3e14a8dc91065243).
 
-- [`document\xml\xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L102844)
+- [`document\xml\xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L102848)
 
   Associate all subtrees in `list` with a new document.
 
@@ -954,10 +954,10 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   All subtrees will be updated on failure but some strings
   may be lost.
 
-  **Call shape:**
+  **Call shape [`xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L102848):**
 
   ```lm2
-  document\xml\libxml2\xmlSetListDoc(list := input_list; doc := input_doc)
+  document\xml\libxml2\xmlSetListDoc(input_list input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -966,7 +966,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_33d3de11931247e3).
 
-- [`document\xml\xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L102858)
+- [`document\xml\xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L102862)
 
   Associate all nodes in a tree with a new document.
 
@@ -974,10 +974,10 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   The whole tree will be updated on failure but some strings
   may be lost.
 
-  **Call shape:**
+  **Call shape [`xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L102862):**
 
   ```lm2
-  document\xml\libxml2\xmlSetTreeDoc(tree := input_tree; doc := input_doc)
+  document\xml\libxml2\xmlSetTreeDoc(input_tree input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -986,14 +986,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e58a70a53e13e6f5).
 
-- [`document\xml\xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L107545)
+- [`document\xml\xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L107549)
 
   Unlink a node from its tree.
 
-  **Call shape:**
+  **Call shape [`xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L107549):**
 
   ```lm2
-  document\xml\libxml2\xmlUnlinkNode(cur := input_cur)
+  document\xml\libxml2\xmlUnlinkNode(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1010,12 +1010,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 | `name`, `content`, `len`, `ns`, `nameSpace`, `value`, `prefix`, `href` | A node/attribute name, text and namespace; len bounds text in bytes. Parent/target selects a new node’s location or a processing-instruction target. |
 | `buf`, `buffer`, `data`, `string`, `l` | A text buffer or node/data list. Walker/func traverses it, compare sets ordering, and deallocator releases list contents. |
 
-- [`document\xml\xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L100563)
+- [`document\xml\xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L100567)
 
-  **Call shape:**
+  **Call shape [`xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L100567):**
 
   ```lm2
-  document\xml\libxml2\xmlAttrSerializeTxtContent(buf := input_buf; doc := input_doc; attr := input_attr; string := input_string)
+  document\xml\libxml2\xmlAttrSerializeTxtContent(input_buf input_doc input_attr input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1024,16 +1024,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_10b95cb24a3d620a).
 
-- [`document\xml\xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L96607)
+- [`document\xml\xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L96611)
 
   A few public routines for xmlBuf. As those are expected to be used mostly internally the bulk of the routines are internal in buf.h
 
   **Result:** the internal content or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L96611):**
 
   ```lm2
-  document\xml\libxml2\xmlBufContent(buf := input_buf)
+  document\xml\libxml2\xmlBufContent(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1042,16 +1042,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4a27e3ad0e5b2275).
 
-- [`document\xml\xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L100338)
+- [`document\xml\xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L100342)
 
   Append the string value of a node to `buf`. For text nodes, the string value is the text content. Otherwise, the string value is the concatenation of the string values of the node's descendants.
 
   **Result:** 0 in case of success and -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L100342):**
 
   ```lm2
-  document\xml\libxml2\xmlBufGetNodeContent(buf := input_buf; cur := input_cur)
+  document\xml\libxml2\xmlBufGetNodeContent(input_buf input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1060,16 +1060,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_38c358ab9c666103).
 
-- [`document\xml\xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L96619)
+- [`document\xml\xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L96623)
 
   Get pointer into buffer content.
 
   **Result:** the internal content
 
-  **Call shape:**
+  **Call shape [`xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L96623):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferContent(buf := input_buf)
+  document\xml\libxml2\xmlBufferContent(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1078,12 +1078,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c9c1519b020cc15a).
 
-- [`document\xml\xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L100496)
+- [`document\xml\xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L100500)
 
-  **Call shape:**
+  **Call shape [`xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L100500):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferSetAllocationScheme(buf := input_buf; scheme := input_scheme)
+  document\xml\libxml2\xmlBufferSetAllocationScheme(input_buf input_scheme)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1092,17 +1092,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_06d777ba0c1ebf75).
 
-- [`document\xml\xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L98359)
+- [`document\xml\xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L98363)
 
   Build a QName from prefix and local name.
 
   **Result:** the new string which must be freed by the caller if different from
   `memory` and `ncname` or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L98363):**
 
   ```lm2
-  document\xml\libxml2\xmlBuildQName(ncname := input_ncname; prefix := input_prefix; memory := input_memory; len := input_len)
+  document\xml\libxml2\xmlBuildQName(input_ncname input_prefix input_memory input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1111,13 +1111,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_31a3ba2f5777c1fb).
 
-- [`document\xml\xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L106401)
+- [`document\xml\xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L106405)
 
   Get the buffer allocation scheme.
 
   **Result:** the current allocation scheme
 
-  **Call shape:**
+  **Call shape [`xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L106405):**
 
   ```lm2
   document\xml\libxml2\xmlGetBufferAllocationScheme()
@@ -1129,17 +1129,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a1ad5f505f91d61f).
 
-- [`document\xml\xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L98926)
+- [`document\xml\xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L98930)
 
   Look up the value of an element's attribute.
 
   **Result:** the attribute value or NULL if not found or a memory allocation
   failed.
 
-  **Call shape:**
+  **Call shape [`xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L98930):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNoNsProp(node := input_node; name := input_name)
+  document\xml\libxml2\xmlGetNoNsProp(input_node input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1148,17 +1148,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f13a976b1f496095).
 
-- [`document\xml\xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L97230)
+- [`document\xml\xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L97234)
 
   Build a structure based Path for the given node
 
   **Result:** the new path or NULL in case of error. The caller must free
   the returned string
 
-  **Call shape:**
+  **Call shape [`xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L97234):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNodePath(node := input_node)
+  document\xml\libxml2\xmlGetNodePath(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1167,7 +1167,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_20fe6e352dc588d8).
 
-- [`document\xml\xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L98710)
+- [`document\xml\xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L98714)
 
   Find all in-scope namespaces of a node.
 
@@ -1175,10 +1175,10 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   be freed by the caller or NULL if no namespaces were found or
   a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L98714):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNsList(doc := input_doc; node := input_node)
+  document\xml\libxml2\xmlGetNsList(input_doc input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1187,12 +1187,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a080036cde7666a3).
 
-- [`document\xml\xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L98824)
+- [`document\xml\xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L98828)
 
-  **Call shape:**
+  **Call shape [`xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L98828):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNsListSafe(doc := input_doc; node := input_node; out := input_out)
+  document\xml\libxml2\xmlGetNsListSafe(input_doc input_node input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1201,17 +1201,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d2b41c5357b82bf4).
 
-- [`document\xml\xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L98898)
+- [`document\xml\xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L98902)
 
   Look up the value of an element's attribute.
 
   **Result:** the attribute value or NULL if not found or a memory allocation
   failed.
 
-  **Call shape:**
+  **Call shape [`xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L98902):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNsProp(node := input_node; name := input_name; nameSpace := input_nameSpace)
+  document\xml\libxml2\xmlGetNsProp(input_node input_name input_nameSpace)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1220,17 +1220,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c8281eaee4990e73).
 
-- [`document\xml\xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L98934)
+- [`document\xml\xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L98938)
 
   Look up the value of an element's attribute.
 
   **Result:** the attribute value or NULL if not found or a memory allocation
   failed.
 
-  **Call shape:**
+  **Call shape [`xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L98938):**
 
   ```lm2
-  document\xml\libxml2\xmlGetProp(node := input_node; name := input_name)
+  document\xml\libxml2\xmlGetProp(input_node input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1239,7 +1239,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eda37b504d2f9dd3).
 
-- [`document\xml\xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L98883)
+- [`document\xml\xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L98887)
 
   Search for an attribute of an element.
 
@@ -1247,10 +1247,10 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   neither was found. Also returns NULL if a memory allocation failed
   making this function unreliable.
 
-  **Call shape:**
+  **Call shape [`xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L98887):**
 
   ```lm2
-  document\xml\libxml2\xmlHasNsProp(node := input_node; name := input_name; nameSpace := input_nameSpace)
+  document\xml\libxml2\xmlHasNsProp(input_node input_name input_nameSpace)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,7 +1259,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b21980932d1a9fcd).
 
-- [`document\xml\xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L98913)
+- [`document\xml\xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L98917)
 
   Search for an attribute of an element.
 
@@ -1267,10 +1267,10 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   neither was found. Also returns NULL if a memory allocation failed,
   making this function unreliable.
 
-  **Call shape:**
+  **Call shape [`xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L98917):**
 
   ```lm2
-  document\xml\libxml2\xmlHasProp(node := input_node; name := input_name)
+  document\xml\libxml2\xmlHasProp(input_node input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1279,16 +1279,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3af0b5befaa7e28a).
 
-- [`document\xml\xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L102496)
+- [`document\xml\xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L102500)
 
   Insert data in the ordered list at the beginning for this value
 
   **Result:** 0 in case of success, 1 in case of failure
 
-  **Call shape:**
+  **Call shape [`xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L102500):**
 
   ```lm2
-  document\xml\libxml2\xmlListInsert(l := input_l; data := input_data)
+  document\xml\libxml2\xmlListInsert(input_l input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1297,16 +1297,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8bdb11ba485aaa1c).
 
-- [`document\xml\xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L102649)
+- [`document\xml\xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L102653)
 
   Append the extra substring to the node content.
 
   **Result:** 0 on success, 1 on error, -1 if a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L102653):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeAddContent(cur := input_cur; content := input_content)
+  document\xml\libxml2\xmlNodeAddContent(input_cur input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1315,16 +1315,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bc0583d9d7c5b24a).
 
-- [`document\xml\xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L102723)
+- [`document\xml\xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L102727)
 
   Append the extra substring to the node content.
 
   **Result:** 0 on success, 1 on error, -1 if a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L102727):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeAddContentLen(cur := input_cur; content := input_content; len := input_len)
+  document\xml\libxml2\xmlNodeAddContentLen(input_cur input_content input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1333,16 +1333,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c1a29d6c5171b1e0).
 
-- [`document\xml\xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L100485)
+- [`document\xml\xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L100489)
 
   Append the string value of a node to `buffer`. For text nodes, the string value is the text content. Otherwise, the string value is the concatenation of the string values of the node's descendants.
 
   **Result:** 0 in case of success and -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L100489):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeBufGetContent(buffer := input_buffer; cur := input_cur)
+  document\xml\libxml2\xmlNodeBufGetContent(input_buffer input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1351,17 +1351,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e27155650db86d27).
 
-- [`document\xml\xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L98696)
+- [`document\xml\xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L98700)
 
   See #xmlNodeGetBaseSafe. This function doesn't allow to distinguish memory allocation failures from a non-existing base.
 
   **Result:** a pointer to the base URL, or NULL if not found
   It's up to the caller to free the memory with #xmlFree.
 
-  **Call shape:**
+  **Call shape [`xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L98700):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetBase(doc := input_doc; cur := input_cur)
+  document\xml\libxml2\xmlNodeGetBase(input_doc input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1370,17 +1370,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_68bf15bda58e9a97).
 
-- [`document\xml\xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L98810)
+- [`document\xml\xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L98814)
 
   Searches for the base URI. The code should work on both XML and HTML document even if base mechanisms are completely different. It returns the base as defined in RFC 2396 sections "5.1.1. Base URI within Document Content" and "5.1.2. Base URI from the Encapsulating Entity". However it does not return the document base (5.1.3), use `doc->URL` in this case.
 
   **Result:** 0 in case of success, 1 if a URI or argument is invalid, -1 if a
   memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L98814):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetBaseSafe(doc := input_doc; cur := input_cur; baseOut := input_baseOut)
+  document\xml\libxml2\xmlNodeGetBaseSafe(input_doc input_cur input_baseOut)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1389,17 +1389,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ddc52ad64555798).
 
-- [`document\xml\xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L97182)
+- [`document\xml\xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L97186)
 
   Returns the string value of a node. For text nodes, the string value is the text content. Otherwise, the string value is the concatenation of the string values of the node's descendants.
 
   **Result:** a new string or NULL if arguments are invalid or a
   memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L97186):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetContent(cur := input_cur)
+  document\xml\libxml2\xmlNodeGetContent(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1408,17 +1408,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_207febc115002191).
 
-- [`document\xml\xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L97190)
+- [`document\xml\xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L97194)
 
   Find the `xml:lang` of a node.
 
   **Result:** a pointer to the lang value, or NULL if not found
   It's up to the caller to free the memory with #xmlFree.
 
-  **Call shape:**
+  **Call shape [`xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L97194):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetLang(cur := input_cur)
+  document\xml\libxml2\xmlNodeGetLang(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1427,16 +1427,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9652c9315852e7e5).
 
-- [`document\xml\xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L97170)
+- [`document\xml\xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L97174)
 
   Find the `xml:space` of a node.
 
   **Result:** -1 if xml:space is not inherited, 0 if "default", 1 if "preserve"
 
-  **Call shape:**
+  **Call shape [`xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L97174):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetSpacePreserve(cur := input_cur)
+  document\xml\libxml2\xmlNodeGetSpacePreserve(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1445,16 +1445,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b0e69b27be3bec73).
 
-- [`document\xml\xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L97219)
+- [`document\xml\xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L97223)
 
   Check whether the node is a text node.
 
   **Result:** 1 if yes, 0 if no
 
-  **Call shape:**
+  **Call shape [`xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L97223):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeIsText(node := input_node)
+  document\xml\libxml2\xmlNodeIsText(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1463,16 +1463,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d34cc029fb98d2ef).
 
-- [`document\xml\xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L102694)
+- [`document\xml\xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L102698)
 
   Set (or reset) the base URI of a node, i.e. the value of the `xml:base` attribute.
 
   **Result:** 0 on success, -1 on error.
 
-  **Call shape:**
+  **Call shape [`xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L102698):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetBase(cur := input_cur; uri := input_uri)
+  document\xml\libxml2\xmlNodeSetBase(input_cur input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1481,16 +1481,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c788e92078ff3b15).
 
-- [`document\xml\xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L102657)
+- [`document\xml\xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L102661)
 
   Replace the text content of a node.
 
   **Result:** 0 on success, 1 on error, -1 if a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L102661):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetContent(cur := input_cur; content := input_content)
+  document\xml\libxml2\xmlNodeSetContent(input_cur input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1499,16 +1499,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_24e421ca2ac13082).
 
-- [`document\xml\xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L102732)
+- [`document\xml\xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L102736)
 
   See #xmlNodeSetContent.
 
   **Result:** 0 on success, 1 on error, -1 if a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L102736):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetContentLen(cur := input_cur; content := input_content; len := input_len)
+  document\xml\libxml2\xmlNodeSetContentLen(input_cur input_content input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1517,17 +1517,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4e56e5d873457238).
 
-- [`document\xml\xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L102670)
+- [`document\xml\xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L102674)
 
   Set the `xml:lang` attribute of a node.
 
   **Result:** 0 on success, 1 if arguments are invalid, -1 if a
   memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L102674):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetLang(cur := input_cur; lang := input_lang)
+  document\xml\libxml2\xmlNodeSetLang(input_cur input_lang)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1536,14 +1536,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4874c81071585da8).
 
-- [`document\xml\xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L102681)
+- [`document\xml\xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L102685)
 
   Set (or reset) the name of a node.
 
-  **Call shape:**
+  **Call shape [`xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L102685):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetName(cur := input_cur; name := input_name)
+  document\xml\libxml2\xmlNodeSetName(input_cur input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1552,17 +1552,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8aa0507e42beaf94).
 
-- [`document\xml\xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L102761)
+- [`document\xml\xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L102765)
 
   Set the `xml:space` attribute of a node.
 
   **Result:** 0 on success, 1 if arguments are invalid, -1 if a
   memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L102765):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetSpacePreserve(cur := input_cur; val := input_val)
+  document\xml\libxml2\xmlNodeSetSpacePreserve(input_cur input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1571,14 +1571,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_983d8bc87ba74f8c).
 
-- [`document\xml\xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L96798)
+- [`document\xml\xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L96802)
 
   **Result:** a copy of path.
 
-  **Call shape:**
+  **Call shape [`xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L96802):**
 
   ```lm2
-  document\xml\libxml2\xmlNormalizeWindowsPath(path := input_path)
+  document\xml\libxml2\xmlNormalizeWindowsPath(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1587,17 +1587,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a0931b0b4a8b8168).
 
-- [`document\xml\xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L106860)
+- [`document\xml\xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L106864)
 
   Removing content.
 
   **Result:** 0 on success or -1 if the attribute was not found or
   arguments are invalid.
 
-  **Call shape:**
+  **Call shape [`xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L106864):**
 
   ```lm2
-  document\xml\libxml2\xmlRemoveProp(cur := input_cur)
+  document\xml\libxml2\xmlRemoveProp(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1606,14 +1606,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5887a685a9d9afe4).
 
-- [`document\xml\xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L101633)
+- [`document\xml\xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L101637)
 
   Namespaces.
 
-  **Call shape:**
+  **Call shape [`xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L101637):**
 
   ```lm2
-  document\xml\libxml2\xmlSearchNs(doc := input_doc; node := input_node; nameSpace := input_nameSpace)
+  document\xml\libxml2\xmlSearchNs(input_doc input_node input_nameSpace)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1622,12 +1622,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0d30f49e006b02e6).
 
-- [`document\xml\xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L101619)
+- [`document\xml\xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L101623)
 
-  **Call shape:**
+  **Call shape [`xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L101623):**
 
   ```lm2
-  document\xml\libxml2\xmlSearchNsByHref(doc := input_doc; node := input_node; href := input_href)
+  document\xml\libxml2\xmlSearchNsByHref(input_doc input_node input_href)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1636,14 +1636,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9b55b33478962373).
 
-- [`document\xml\xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L97279)
+- [`document\xml\xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L97283)
 
   Handling Buffers, the old ones see `xmlBuf` for the new ones.
 
-  **Call shape:**
+  **Call shape [`xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L97283):**
 
   ```lm2
-  document\xml\libxml2\xmlSetBufferAllocationScheme(scheme := input_scheme)
+  document\xml\libxml2\xmlSetBufferAllocationScheme(input_scheme)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1652,14 +1652,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1823b9ed6107343a).
 
-- [`document\xml\xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L102905)
+- [`document\xml\xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L102909)
 
   Set the namespace of an element or attribute node. Passing a NULL namespace unsets the namespace.
 
-  **Call shape:**
+  **Call shape [`xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L102909):**
 
   ```lm2
-  document\xml\libxml2\xmlSetNs(node := input_node; ns := input_ns)
+  document\xml\libxml2\xmlSetNs(input_node input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1668,16 +1668,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a7edda7f0eedad58).
 
-- [`document\xml\xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102949)
+- [`document\xml\xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102953)
 
   Set (or reset) an element's attribute.
 
   **Result:** the attribute pointer.
 
-  **Call shape:**
+  **Call shape [`xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102953):**
 
   ```lm2
-  document\xml\libxml2\xmlSetNsProp(node := input_node; ns := input_ns; name := input_name; value := input_value)
+  document\xml\libxml2\xmlSetNsProp(input_node input_ns input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1686,16 +1686,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_255eeb24fa1a7c95).
 
-- [`document\xml\xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L102635)
+- [`document\xml\xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L102639)
 
   Changing the content.
 
   **Result:** the attribute pointer.
 
-  **Call shape:**
+  **Call shape [`xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L102639):**
 
   ```lm2
-  document\xml\libxml2\xmlSetProp(node := input_node; name := input_name; value := input_value)
+  document\xml\libxml2\xmlSetProp(input_node input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1704,7 +1704,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bfed8d67ea5aea2a).
 
-- [`document\xml\xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L98681)
+- [`document\xml\xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L98685)
 
   Parse an XML qualified name.
 
@@ -1712,10 +1712,10 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   local part, and prefix is updated to get the Prefix. Both the return value
   and the prefix must be freed by the caller.
 
-  **Call shape:**
+  **Call shape [`xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L98685):**
 
   ```lm2
-  document\xml\libxml2\xmlSplitQName2(name := input_name; prefix := input_prefix)
+  document\xml\libxml2\xmlSplitQName2(input_name input_prefix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1724,7 +1724,7 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eac9586dfbb34768).
 
-- [`document\xml\xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L98666)
+- [`document\xml\xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L98670)
 
   Parse an XML qualified name.
 
@@ -1732,10 +1732,10 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   with the length in byte of the prefix and return a pointer
   to the start of the name without the prefix
 
-  **Call shape:**
+  **Call shape [`xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L98670):**
 
   ```lm2
-  document\xml\libxml2\xmlSplitQName3(name := input_name; len := input_len)
+  document\xml\libxml2\xmlSplitQName3(input_name input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1744,16 +1744,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c75fcd53c857967b).
 
-- [`document\xml\xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L102747)
+- [`document\xml\xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L102751)
 
   Concat the given string at the end of the existing node content.
 
   **Result:** -1 in case of error, 0 otherwise
 
-  **Call shape:**
+  **Call shape [`xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L102751):**
 
   ```lm2
-  document\xml\libxml2\xmlTextConcat(node := input_node; content := input_content; len := input_len)
+  document\xml\libxml2\xmlTextConcat(input_node input_content input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1762,16 +1762,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a324026620d48ad4).
 
-- [`document\xml\xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L107559)
+- [`document\xml\xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L107563)
 
   Merge the second text node into the first. If `first` is NULL, `second` is returned. Otherwise, the second node is unlinked and freed.
 
   **Result:** the first text node augmented or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L107563):**
 
   ```lm2
-  document\xml\libxml2\xmlTextMerge(first := input_first; second := input_second)
+  document\xml\libxml2\xmlTextMerge(input_first input_second)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1780,16 +1780,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2da667415b690500).
 
-- [`document\xml\xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102921)
+- [`document\xml\xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102925)
 
   Remove an attribute of an element.
 
   **Result:** 0 if successful, -1 if not found
 
-  **Call shape:**
+  **Call shape [`xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L102925):**
 
   ```lm2
-  document\xml\libxml2\xmlUnsetNsProp(node := input_node; ns := input_ns; name := input_name)
+  document\xml\libxml2\xmlUnsetNsProp(input_node input_ns input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1798,16 +1798,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6345106a7104f26b).
 
-- [`document\xml\xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L102707)
+- [`document\xml\xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L102711)
 
   Remove an attribute of an element. This handles only attributes in no namespace.
 
   **Result:** 0 if successful, -1 if not found
 
-  **Call shape:**
+  **Call shape [`xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L102711):**
 
   ```lm2
-  document\xml\libxml2\xmlUnsetProp(node := input_node; name := input_name)
+  document\xml\libxml2\xmlUnsetProp(input_node input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1824,16 +1824,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 | `len`, `parent`, `name` | A node/attribute name, text and namespace; len bounds text in bytes. Parent/target selects a new node’s location or a processing-instruction target. |
 | `l`, `buf`, `data`, `str`, `func`, `size`, `string`, `list` | A text buffer or node/data list. Walker/func traverses it, compare sets ordering, and deallocator releases list contents. |
 
-- [`document\xml\xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L96148)
+- [`document\xml\xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L96152)
 
   empty XML element
 
   **Result:** the string that was stored in the XML element
 
-  **Call shape:**
+  **Call shape [`apr_xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L96152):**
 
   ```lm2
-  document\xml\apr_util\xml_empty_elem(p := input_p; elem := input_elem)
+  document\xml\apr_util\xml_empty_elem(input_p input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1842,16 +1842,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e46d889bb6962659).
 
-- [`document\xml\xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L106960)
+- [`document\xml\xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L106964)
 
   Return a pointer to the end of the buffer content.
 
   **Result:** the end of the internal content or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L106964):**
 
   ```lm2
-  document\xml\libxml2\xmlBufEnd(buf := input_buf)
+  document\xml\libxml2\xmlBufEnd(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1860,16 +1860,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_37fe281ae9d9b916).
 
-- [`document\xml\xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L100372)
+- [`document\xml\xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L100376)
 
   Discard bytes at the start of a buffer.
 
   **Result:** the number of bytes removed or 0 in case of failure
 
-  **Call shape:**
+  **Call shape [`xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L100376):**
 
   ```lm2
-  document\xml\libxml2\xmlBufShrink(buf := input_buf; len := input_len)
+  document\xml\libxml2\xmlBufShrink(input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1878,16 +1878,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9fe41b7e9098ea75).
 
-- [`document\xml\xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L106971)
+- [`document\xml\xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L106975)
 
   Return the size of the buffer content.
 
   **Result:** size of buffer content in bytes
 
-  **Call shape:**
+  **Call shape [`xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L106975):**
 
   ```lm2
-  document\xml\libxml2\xmlBufUse(buf := input_buf)
+  document\xml\libxml2\xmlBufUse(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1896,16 +1896,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac33e5f686318138).
 
-- [`document\xml\xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L100461)
+- [`document\xml\xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L100465)
 
   Append bytes to a buffer.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape:**
+  **Call shape [`xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L100465):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferAdd(buf := input_buf; str := input_str; len := input_len)
+  document\xml\libxml2\xmlBufferAdd(input_buf input_str input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1914,16 +1914,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3fce3b12059354f7).
 
-- [`document\xml\xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L100470)
+- [`document\xml\xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L100474)
 
   Prepend bytes to a buffer.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape:**
+  **Call shape [`xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L100474):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferAddHead(buf := input_buf; str := input_str; len := input_len)
+  document\xml\libxml2\xmlBufferAddHead(input_buf input_str input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1932,16 +1932,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7caff9283cb21a3f).
 
-- [`document\xml\xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L100386)
+- [`document\xml\xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L100390)
 
   Append a zero-terminated C string to a buffer.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape:**
+  **Call shape [`xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L100390):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCCat(buf := input_buf; str := input_str)
+  document\xml\libxml2\xmlBufferCCat(input_buf input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1950,16 +1950,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fdd9f8997ebce483).
 
-- [`document\xml\xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L100427)
+- [`document\xml\xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L100431)
 
   Append a zero-terminated string to a buffer.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape:**
+  **Call shape [`xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L100431):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCat(buf := input_buf; str := input_str)
+  document\xml\libxml2\xmlBufferCat(input_buf input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1968,13 +1968,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7cf899629239825b).
 
-- [`document\xml\xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L106500)
+- [`document\xml\xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L106504)
 
   Create a buffer.
 
   **Result:** the new structure.
 
-  **Call shape:**
+  **Call shape [`xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L106504):**
 
   ```lm2
   document\xml\libxml2\xmlBufferCreate()
@@ -1986,16 +1986,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5ec3676a55289b06).
 
-- [`document\xml\xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L109116)
+- [`document\xml\xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L109120)
 
   Create a buffer with an initial size.
 
   **Result:** the new structure.
 
-  **Call shape:**
+  **Call shape [`xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L109120):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCreateSize(size := input_size)
+  document\xml\libxml2\xmlBufferCreateSize(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2004,16 +2004,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_35caf0a3dea541df).
 
-- [`document\xml\xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L99793)
+- [`document\xml\xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L99797)
 
   Create a static buffer.
 
   **Result:** a new buffer
 
-  **Call shape:**
+  **Call shape [`xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L99797):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCreateStatic(mem := input_mem; size := input_size)
+  document\xml\libxml2\xmlBufferCreateStatic(input_mem input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2022,16 +2022,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_798ecfcbac03192f).
 
-- [`document\xml\xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L106983)
+- [`document\xml\xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L106987)
 
   Extract buffer content.
 
   **Result:** the buffer content
 
-  **Call shape:**
+  **Call shape [`xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L106987):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferDetach(buf := input_buf)
+  document\xml\libxml2\xmlBufferDetach(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2040,14 +2040,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6d3082f9daf68cf8).
 
-- [`document\xml\xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L106992)
+- [`document\xml\xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L106996)
 
   Empty a buffer.
 
-  **Call shape:**
+  **Call shape [`xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L106996):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferEmpty(buf := input_buf)
+  document\xml\libxml2\xmlBufferEmpty(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2056,14 +2056,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f94a80a391745223).
 
-- [`document\xml\xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L106998)
+- [`document\xml\xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L107002)
 
   Free a buffer.
 
-  **Call shape:**
+  **Call shape [`xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L107002):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferFree(buf := input_buf)
+  document\xml\libxml2\xmlBufferFree(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2072,16 +2072,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_77e0e4a8d590a5da).
 
-- [`document\xml\xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L100674)
+- [`document\xml\xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L100678)
 
   Grow a buffer.
 
   **Result:** the new available space or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L100678):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferGrow(buf := input_buf; len := input_len)
+  document\xml\libxml2\xmlBufferGrow(input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2090,16 +2090,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ca9a772d45800c93).
 
-- [`document\xml\xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L96630)
+- [`document\xml\xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L96634)
 
   Get the size of the buffer content.
 
   **Result:** the size of the buffer content in bytes
 
-  **Call shape:**
+  **Call shape [`xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L96634):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferLength(buf := input_buf)
+  document\xml\libxml2\xmlBufferLength(input_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2108,16 +2108,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b8bb7fb377a45fe1).
 
-- [`document\xml\xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L100695)
+- [`document\xml\xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L100699)
 
   Resize a buffer to a minimum size.
 
   **Result:** 1 on succes, 0 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L100699):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferResize(buf := input_buf; size := input_size)
+  document\xml\libxml2\xmlBufferResize(input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2126,16 +2126,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c4d4505d4304f7ab).
 
-- [`document\xml\xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L100682)
+- [`document\xml\xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L100686)
 
   Discard bytes at the start of a buffer.
 
   **Result:** the number of bytes removed, or -1 in case of failure.
 
-  **Call shape:**
+  **Call shape [`xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L100686):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferShrink(buf := input_buf; len := input_len)
+  document\xml\libxml2\xmlBufferShrink(input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2144,14 +2144,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8100bc4227b5dd4f).
 
-- [`document\xml\xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L100438)
+- [`document\xml\xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L100442)
 
   Append a zero-terminated `xmlChar` string to a buffer.
 
-  **Call shape:**
+  **Call shape [`xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L100442):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferWriteCHAR(buf := input_buf; string := input_string)
+  document\xml\libxml2\xmlBufferWriteCHAR(input_buf input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2160,14 +2160,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_df1ac4c71d490c73).
 
-- [`document\xml\xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L100397)
+- [`document\xml\xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L100401)
 
   Append a zero-terminated C string to a buffer.
 
-  **Call shape:**
+  **Call shape [`xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L100401):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferWriteChar(buf := input_buf; string := input_string)
+  document\xml\libxml2\xmlBufferWriteChar(input_buf input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2176,14 +2176,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_af2df7785542db3f).
 
-- [`document\xml\xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L100445)
+- [`document\xml\xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L100449)
 
   Append a quoted string to a buffer.
 
-  **Call shape:**
+  **Call shape [`xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L100449):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferWriteQuotedString(buf := input_buf; string := input_string)
+  document\xml\libxml2\xmlBufferWriteQuotedString(input_buf input_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2192,17 +2192,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_33d0d91c021e0d75).
 
-- [`document\xml\xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L107648)
+- [`document\xml\xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L107652)
 
   5 interfaces from DOM ElementTraversal, but different in entities traversal.
 
   **Result:** the number of element children or 0 if arguments are
   invalid.
 
-  **Call shape:**
+  **Call shape [`xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L107652):**
 
   ```lm2
-  document\xml\libxml2\xmlChildElementCount(parent := input_parent)
+  document\xml\libxml2\xmlChildElementCount(input_parent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2211,17 +2211,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f945f92604669908).
 
-- [`document\xml\xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L101237)
+- [`document\xml\xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L101241)
 
   Creating/freeing new structures.
 
   **Result:** a pointer to the new or existing DTD object or NULL if
   arguments are invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L101241):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateIntSubset(doc := input_doc; name := input_name; publicId := input_publicId; systemId := input_systemId)
+  document\xml\libxml2\xmlCreateIntSubset(input_doc input_name input_publicId input_systemId)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2230,16 +2230,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0e9995ed59ef22fc).
 
-- [`document\xml\xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L99950)
+- [`document\xml\xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L99954)
 
   ************************************************************* * Checking routines * * **************************************************************
 
   **Result:** the number of errors found
 
-  **Call shape:**
+  **Call shape [`xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L99954):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugCheckDocument(output := input_output; doc := input_doc)
+  document\xml\libxml2\xmlDebugCheckDocument(input_output input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2248,16 +2248,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b97a4c3b8556d9d3).
 
-- [`document\xml\xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97348)
+- [`document\xml\xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97352)
 
   Registers a callback for node destruction
 
   **Result:** the previous value of the deregistration function
 
-  **Call shape:**
+  **Call shape [`xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97352):**
 
   ```lm2
-  document\xml\libxml2\xmlDeregisterNodeDefault(func := input_func)
+  document\xml\libxml2\xmlDeregisterNodeDefault(input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2266,16 +2266,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d30e1ca0408e3caf).
 
-- [`document\xml\xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102874)
+- [`document\xml\xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102878)
 
   Copy a node into another document.
 
   **Result:** the copied node or NULL if a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L102878):**
 
   ```lm2
-  document\xml\libxml2\xmlDocCopyNode(node := input_node; doc := input_doc; recursive := input_recursive)
+  document\xml\libxml2\xmlDocCopyNode(input_node input_doc input_recursive)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2284,17 +2284,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_efa3a17c9bbc8fd1).
 
-- [`document\xml\xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L101498)
+- [`document\xml\xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L101502)
 
   Copy a node list and all children into a new document.
 
   **Result:** the head of the copied list or NULL if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L101502):**
 
   ```lm2
-  document\xml\libxml2\xmlDocCopyNodeList(doc := input_doc; node := input_node)
+  document\xml\libxml2\xmlDocCopyNodeList(input_doc input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2303,16 +2303,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_46d8362b7bc42e26).
 
-- [`document\xml\xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L97158)
+- [`document\xml\xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L97162)
 
   Get the root element of the document.
 
   **Result:** the root element or NULL if no element was found.
 
-  **Call shape:**
+  **Call shape [`xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L97162):**
 
   ```lm2
-  document\xml\libxml2\xmlDocGetRootElement(doc := input_doc)
+  document\xml\libxml2\xmlDocGetRootElement(input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2321,17 +2321,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_efcca4a5c796efa5).
 
-- [`document\xml\xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L101512)
+- [`document\xml\xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L101516)
 
   Changing the structure.
 
   **Result:** the unlinked old root element or NULL if the document
   didn't have a root element or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L101516):**
 
   ```lm2
-  document\xml\libxml2\xmlDocSetRootElement(doc := input_doc; root := input_root)
+  document\xml\libxml2\xmlDocSetRootElement(input_doc input_root)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2340,16 +2340,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_edb4b4a158c953f3).
 
-- [`document\xml\xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L107608)
+- [`document\xml\xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L107612)
 
   Find the first child node which is an element.
 
   **Result:** the first element or NULL if parent has no children.
 
-  **Call shape:**
+  **Call shape [`xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L107612):**
 
   ```lm2
-  document\xml\libxml2\xmlFirstElementChild(parent := input_parent)
+  document\xml\libxml2\xmlFirstElementChild(input_parent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2358,13 +2358,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a85d53356e05ce59).
 
-- [`document\xml\xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L106266)
+- [`document\xml\xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L106270)
 
   Get the global compression level, ZLIB based.
 
   **Result:** 0 (uncompressed) to 9 (max compression)
 
-  **Call shape:**
+  **Call shape [`xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L106270):**
 
   ```lm2
   document\xml\libxml2\xmlGetCompressMode()
@@ -2376,16 +2376,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d3b4bb3fcec33fc7).
 
-- [`document\xml\xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97136)
+- [`document\xml\xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97140)
 
   Compression.
 
   **Result:** 0 (uncompressed) to 9 (max compression)
 
-  **Call shape:**
+  **Call shape [`xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97140):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDocCompressMode(doc := input_doc)
+  document\xml\libxml2\xmlGetDocCompressMode(input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2394,16 +2394,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de56f59d945a0b40).
 
-- [`document\xml\xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L97147)
+- [`document\xml\xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L97151)
 
   Get the internal subset of a document.
 
   **Result:** a pointer to the DTD object or NULL if not found.
 
-  **Call shape:**
+  **Call shape [`xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L97151):**
 
   ```lm2
-  document\xml\libxml2\xmlGetIntSubset(doc := input_doc)
+  document\xml\libxml2\xmlGetIntSubset(input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2412,16 +2412,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7abab45e48a83dc3).
 
-- [`document\xml\xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L97241)
+- [`document\xml\xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L97245)
 
   Find the last child of a node.
 
   **Result:** the last child or NULL if parent has no children.
 
-  **Call shape:**
+  **Call shape [`xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L97245):**
 
   ```lm2
-  document\xml\libxml2\xmlGetLastChild(parent := input_parent)
+  document\xml\libxml2\xmlGetLastChild(input_parent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2430,16 +2430,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bc5622246e128726).
 
-- [`document\xml\xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L97201)
+- [`document\xml\xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L97205)
 
   Navigating.
 
   **Result:** the line number if successful, -1 otherwise
 
-  **Call shape:**
+  **Call shape [`xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L97205):**
 
   ```lm2
-  document\xml\libxml2\xmlGetLineNo(node := input_node)
+  document\xml\libxml2\xmlGetLineNo(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2448,16 +2448,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2ac751e8234a0dff).
 
-- [`document\xml\xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L97212)
+- [`document\xml\xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L97216)
 
   Checks whether this node is an empty or whitespace-only text node.
 
   **Result:** 1 if yes, 0 if no
 
-  **Call shape:**
+  **Call shape [`xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L97216):**
 
   ```lm2
-  document\xml\libxml2\xmlIsBlankNode(node := input_node)
+  document\xml\libxml2\xmlIsBlankNode(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2466,16 +2466,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7359481f57609280).
 
-- [`document\xml\xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L97014)
+- [`document\xml\xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L97018)
 
   XHTML
 
   **Result:** 1 if true, 0 if not and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L97018):**
 
   ```lm2
-  document\xml\libxml2\xmlIsXHTML(systemID := input_systemID; publicID := input_publicID)
+  document\xml\libxml2\xmlIsXHTML(input_systemID input_publicID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2484,16 +2484,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ce1d550483d97bfb).
 
-- [`document\xml\xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L107615)
+- [`document\xml\xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L107619)
 
   Find the last child node which is an element.
 
   **Result:** the last element or NULL if parent has no children.
 
-  **Call shape:**
+  **Call shape [`xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L107619):**
 
   ```lm2
-  document\xml\libxml2\xmlLastElementChild(parent := input_parent)
+  document\xml\libxml2\xmlLastElementChild(input_parent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2502,16 +2502,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fcd0b9f31fb59b31).
 
-- [`document\xml\xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L107338)
+- [`document\xml\xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L107342)
 
   Link operators
 
   **Result:** a pointer to the data referenced from this link
 
-  **Call shape:**
+  **Call shape [`xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L107342):**
 
   ```lm2
-  document\xml\libxml2\xmlLinkGetData(lk := input_lk)
+  document\xml\libxml2\xmlLinkGetData(input_lk)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2520,16 +2520,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_25ba63f15b6abe4b).
 
-- [`document\xml\xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L102488)
+- [`document\xml\xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L102492)
 
   Insert data in the ordered list at the end for this value
 
   **Result:** 0 in case of success, 1 in case of failure
 
-  **Call shape:**
+  **Call shape [`xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L102492):**
 
   ```lm2
-  document\xml\libxml2\xmlListAppend(l := input_l; data := input_data)
+  document\xml\libxml2\xmlListAppend(input_l input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2538,14 +2538,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d9c1511116b8a62a).
 
-- [`document\xml\xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L107408)
+- [`document\xml\xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L107412)
 
   Remove the all data in the list
 
-  **Call shape:**
+  **Call shape [`xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L107412):**
 
   ```lm2
-  document\xml\libxml2\xmlListClear(l := input_l)
+  document\xml\libxml2\xmlListClear(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2554,16 +2554,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e517b3bfd524ba4b).
 
-- [`document\xml\xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L107352)
+- [`document\xml\xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L107356)
 
   Move all the element from the old list in the new list
 
   **Result:** 0 in case of success 1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L107356):**
 
   ```lm2
-  document\xml\libxml2\xmlListCopy(cur := input_cur; old := input_old)
+  document\xml\libxml2\xmlListCopy(input_cur input_old)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2572,16 +2572,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d2915a8b2e0be1ae).
 
-- [`document\xml\xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L99158)
+- [`document\xml\xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L99162)
 
   Creation/Deletion
 
   **Result:** the new list or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L99162):**
 
   ```lm2
-  document\xml\libxml2\xmlListCreate(deallocator := input_deallocator; compare := input_compare)
+  document\xml\libxml2\xmlListCreate(input_deallocator input_compare)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2590,14 +2590,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b1cdb64d6e074ee3).
 
-- [`document\xml\xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L107414)
+- [`document\xml\xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L107418)
 
   Deletes the list and its associated data
 
-  **Call shape:**
+  **Call shape [`xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L107418):**
 
   ```lm2
-  document\xml\libxml2\xmlListDelete(l := input_l)
+  document\xml\libxml2\xmlListDelete(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2606,16 +2606,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ddf02709b68228b).
 
-- [`document\xml\xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L107449)
+- [`document\xml\xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L107453)
 
   Duplicate the list
 
   **Result:** a new copy of the list or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L107453):**
 
   ```lm2
-  document\xml\libxml2\xmlListDup(old := input_old)
+  document\xml\libxml2\xmlListDup(input_old)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2624,16 +2624,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b05e23c503bb82f7).
 
-- [`document\xml\xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L107374)
+- [`document\xml\xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L107378)
 
   Is the list empty ?
 
   **Result:** 1 if the list is empty, 0 if not empty and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L107378):**
 
   ```lm2
-  document\xml\libxml2\xmlListEmpty(l := input_l)
+  document\xml\libxml2\xmlListEmpty(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2642,16 +2642,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2a928c05878d4772).
 
-- [`document\xml\xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L107392)
+- [`document\xml\xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L107396)
 
   Get the last element in the list
 
   **Result:** the last element in the list, or NULL
 
-  **Call shape:**
+  **Call shape [`xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L107396):**
 
   ```lm2
-  document\xml\libxml2\xmlListEnd(l := input_l)
+  document\xml\libxml2\xmlListEnd(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2660,16 +2660,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44f8253e70013515).
 
-- [`document\xml\xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L107399)
+- [`document\xml\xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L107403)
 
   Get the first element in the list
 
   **Result:** the first element in the list, or NULL
 
-  **Call shape:**
+  **Call shape [`xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L107403):**
 
   ```lm2
-  document\xml\libxml2\xmlListFront(l := input_l)
+  document\xml\libxml2\xmlListFront(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2678,14 +2678,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b8a2bca09bc70f6f).
 
-- [`document\xml\xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L107363)
+- [`document\xml\xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L107367)
 
   include all the elements of the second list in the first one and clear the second list
 
-  **Call shape:**
+  **Call shape [`xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L107367):**
 
   ```lm2
-  document\xml\libxml2\xmlListMerge(l1 := input_l1; l2 := input_l2)
+  document\xml\libxml2\xmlListMerge(input_l1 input_l2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2694,14 +2694,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa0c8dcd62ab022b).
 
-- [`document\xml\xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L107420)
+- [`document\xml\xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L107424)
 
   Removes the last element in the list
 
-  **Call shape:**
+  **Call shape [`xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L107424):**
 
   ```lm2
-  document\xml\libxml2\xmlListPopBack(l := input_l)
+  document\xml\libxml2\xmlListPopBack(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2710,14 +2710,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9bb4819c59764b94).
 
-- [`document\xml\xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L107426)
+- [`document\xml\xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L107430)
 
   Removes the first element in the list
 
-  **Call shape:**
+  **Call shape [`xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L107430):**
 
   ```lm2
-  document\xml\libxml2\xmlListPopFront(l := input_l)
+  document\xml\libxml2\xmlListPopFront(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2726,16 +2726,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1d151ff89bdc870e).
 
-- [`document\xml\xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L102504)
+- [`document\xml\xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L102508)
 
   add the new data at the end of the list
 
   **Result:** 1 if successful, 0 otherwise
 
-  **Call shape:**
+  **Call shape [`xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L102508):**
 
   ```lm2
-  document\xml\libxml2\xmlListPushBack(l := input_l; data := input_data)
+  document\xml\libxml2\xmlListPushBack(input_l input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2744,16 +2744,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d66b6b366bd8ac57).
 
-- [`document\xml\xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L102512)
+- [`document\xml\xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L102516)
 
   add the new data at the beginning of the list
 
   **Result:** 1 if successful, 0 otherwise
 
-  **Call shape:**
+  **Call shape [`xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L102516):**
 
   ```lm2
-  document\xml\libxml2\xmlListPushFront(l := input_l; data := input_data)
+  document\xml\libxml2\xmlListPushFront(input_l input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2762,16 +2762,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_53fe4fdaf0d80857).
 
-- [`document\xml\xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L102520)
+- [`document\xml\xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L102524)
 
   Remove the all instance associated to data in the list
 
   **Result:** the number of deallocation, or 0 if not found
 
-  **Call shape:**
+  **Call shape [`xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L102524):**
 
   ```lm2
-  document\xml\libxml2\xmlListRemoveAll(l := input_l; data := input_data)
+  document\xml\libxml2\xmlListRemoveAll(input_l input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2780,16 +2780,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9964e6832b790735).
 
-- [`document\xml\xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L102528)
+- [`document\xml\xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L102532)
 
   Remove the first instance associated to data in the list
 
   **Result:** 1 if a deallocation occurred, or 0 if not found
 
-  **Call shape:**
+  **Call shape [`xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L102532):**
 
   ```lm2
-  document\xml\libxml2\xmlListRemoveFirst(l := input_l; data := input_data)
+  document\xml\libxml2\xmlListRemoveFirst(input_l input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2798,16 +2798,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_07fa8117a66ff0ef).
 
-- [`document\xml\xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L102536)
+- [`document\xml\xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L102540)
 
   Remove the last instance associated to data in the list
 
   **Result:** 1 if a deallocation occurred, or 0 if not found
 
-  **Call shape:**
+  **Call shape [`xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L102540):**
 
   ```lm2
-  document\xml\libxml2\xmlListRemoveLast(l := input_l; data := input_data)
+  document\xml\libxml2\xmlListRemoveLast(input_l input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2816,14 +2816,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aff2217952b0ae4e).
 
-- [`document\xml\xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L107432)
+- [`document\xml\xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L107436)
 
   Advanced Operators
 
-  **Call shape:**
+  **Call shape [`xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L107436):**
 
   ```lm2
-  document\xml\libxml2\xmlListReverse(l := input_l)
+  document\xml\libxml2\xmlListReverse(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2832,16 +2832,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c3d0263c692fface).
 
-- [`document\xml\xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L102549)
+- [`document\xml\xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L102553)
 
   Search the list in reverse order for an existing value of `data`
 
   **Result:** the value associated to `data` or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L102553):**
 
   ```lm2
-  document\xml\libxml2\xmlListReverseSearch(l := input_l; data := input_data)
+  document\xml\libxml2\xmlListReverseSearch(input_l input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2850,14 +2850,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_84c5fd96decfcd75).
 
-- [`document\xml\xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L102466)
+- [`document\xml\xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L102470)
 
   Walk all the element of the list in reverse order and apply the walker function to it
 
-  **Call shape:**
+  **Call shape [`xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L102470):**
 
   ```lm2
-  document\xml\libxml2\xmlListReverseWalk(l := input_l; walker := input_walker; user := input_user)
+  document\xml\libxml2\xmlListReverseWalk(input_l input_walker input_user)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2866,16 +2866,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bebdd7bae9e56a3d).
 
-- [`document\xml\xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L102557)
+- [`document\xml\xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L102561)
 
   Basic Operators
 
   **Result:** the value associated to `data` or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L102561):**
 
   ```lm2
-  document\xml\libxml2\xmlListSearch(l := input_l; data := input_data)
+  document\xml\libxml2\xmlListSearch(input_l input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2884,16 +2884,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4e62dc7e33ef2e39).
 
-- [`document\xml\xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L107381)
+- [`document\xml\xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L107385)
 
   Get the number of elements in the list
 
   **Result:** the number of elements in the list or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L107385):**
 
   ```lm2
-  document\xml\libxml2\xmlListSize(l := input_l)
+  document\xml\libxml2\xmlListSize(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2902,14 +2902,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e298523fd350acf0).
 
-- [`document\xml\xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L107438)
+- [`document\xml\xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L107442)
 
   Sort all the elements in the list
 
-  **Call shape:**
+  **Call shape [`xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L107442):**
 
   ```lm2
-  document\xml\libxml2\xmlListSort(l := input_l)
+  document\xml\libxml2\xmlListSort(input_l)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2918,14 +2918,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c5071cd40d29234a).
 
-- [`document\xml\xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L102474)
+- [`document\xml\xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L102478)
 
   Walk all the element of the first from first to last and apply the walker function to it
 
-  **Call shape:**
+  **Call shape [`xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L102478):**
 
   ```lm2
-  document\xml\libxml2\xmlListWalk(l := input_l; walker := input_walker; user := input_user)
+  document\xml\libxml2\xmlListWalk(input_l input_walker input_user)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2934,16 +2934,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f889536a71a16cb6).
 
-- [`document\xml\xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107577)
+- [`document\xml\xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107581)
 
   Find the closest following sibling which is a element.
 
   **Result:** the sibling or NULL if no sibling was found.
 
-  **Call shape:**
+  **Call shape [`xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107581):**
 
   ```lm2
-  document\xml\libxml2\xmlNextElementSibling(node := input_node)
+  document\xml\libxml2\xmlNextElementSibling(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2952,17 +2952,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_11d076afb9fd2934).
 
-- [`document\xml\xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L98952)
+- [`document\xml\xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L98956)
 
   Look up the value of an element's attribute.
 
   **Result:** 0 on success, 1 if no attribute was found, -1 if a
   memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L98956):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetAttrValue(node := input_node; name := input_name; nsUri := input_nsUri; out := input_out)
+  document\xml\libxml2\xmlNodeGetAttrValue(input_node input_name input_nsUri input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2971,12 +2971,12 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_58a3c5d2c8e46b7b).
 
-- [`document\xml\xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L98838)
+- [`document\xml\xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L98842)
 
-  **Call shape:**
+  **Call shape [`xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L98842):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeListGetRawString(doc := input_doc; list := input_list; inLine := input_inLine)
+  document\xml\libxml2\xmlNodeListGetRawString(input_doc input_list input_inLine)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2985,16 +2985,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1b99f6d78876c52c).
 
-- [`document\xml\xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L101310)
+- [`document\xml\xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L101314)
 
   Serializes attribute children (text and entity reference nodes) into a string.
 
   **Result:** a string or NULL if a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L101314):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeListGetString(doc := input_doc; list := input_list; inLine := input_inLine)
+  document\xml\libxml2\xmlNodeListGetString(input_doc input_list input_inLine)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3003,16 +3003,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b2c0f8e199313aa7).
 
-- [`document\xml\xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107584)
+- [`document\xml\xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107588)
 
   Find the closest preceding sibling which is a element.
 
   **Result:** the sibling or NULL if no sibling was found.
 
-  **Call shape:**
+  **Call shape [`xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L107588):**
 
   ```lm2
-  document\xml\libxml2\xmlPreviousElementSibling(node := input_node)
+  document\xml\libxml2\xmlPreviousElementSibling(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3021,16 +3021,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_05f5caae212c3efe).
 
-- [`document\xml\xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97435)
+- [`document\xml\xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97439)
 
   Registers a callback for node creation
 
   **Result:** the old value of the registration function
 
-  **Call shape:**
+  **Call shape [`xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97439):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterNodeDefault(func := input_func)
+  document\xml\libxml2\xmlRegisterNodeDefault(input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3039,14 +3039,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9c320ab06c29508f).
 
-- [`document\xml\xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97498)
+- [`document\xml\xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97502)
 
   Set the global compression level, ZLIB based.
 
-  **Call shape:**
+  **Call shape [`xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L97502):**
 
   ```lm2
-  document\xml\libxml2\xmlSetCompressMode(mode := input_mode)
+  document\xml\libxml2\xmlSetCompressMode(input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3055,14 +3055,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_758a2676e851b5fe).
 
-- [`document\xml\xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L101362)
+- [`document\xml\xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L101366)
 
   Set the compression level of a document, ZLIB based.
 
-  **Call shape:**
+  **Call shape [`xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L101366):**
 
   ```lm2
-  document\xml\libxml2\xmlSetDocCompressMode(doc := input_doc; mode := input_mode)
+  document\xml\libxml2\xmlSetDocCompressMode(input_doc input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3071,16 +3071,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1c5b10f7c878c64a).
 
-- [`document\xml\xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97355)
+- [`document\xml\xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97359)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape:**
+  **Call shape [`xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97359):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefDeregisterNodeDefault(func := input_func)
+  document\xml\libxml2\xmlThrDefDeregisterNodeDefault(input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3089,16 +3089,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_902b576e1bd8f084).
 
-- [`document\xml\xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97442)
+- [`document\xml\xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97446)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape:**
+  **Call shape [`xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L97446):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefRegisterNodeDefault(func := input_func)
+  document\xml\libxml2\xmlThrDefRegisterNodeDefault(input_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -1,6 +1,6 @@
 # 099. General partial-application implementation
 
-Shared partial(F;prefix) implementation: an arbitrary mixed signature, 0≤k≤N, an exact residual contract, and the original return.
+Shared partial(F prefix) implementation: an arbitrary mixed signature, 0≤k≤N, an exact residual contract, and the original return.
 
 ## Common scenario
 
@@ -25,12 +25,12 @@ FxPartial:
         int: k length(prefix)
         if: k > n
             throw: FxArity()
-        @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
-        @: remaining FxSlice\slice(info\inputTypes; k; n - k)
-        @: contract FxSignatures\make(remaining; info\resultType)
-        @: policy FxPrefixPolicy\make(target; captured)
+        @: captured FxCapturePrefix\capture(info\inputTypes prefix)
+        @: remaining FxSlice\slice(info\inputTypes, k, n - k)
+        @: contract FxSignatures\make(remaining info\resultType)
+        @: policy FxPrefixPolicy\make(target captured)
         @: emptyPayload ()
-        return: FxWrap\make(contract; @FxForwardEngine\run; emptyPayload; info\throws; policy)
+        return: FxWrap\make(contract, @FxForwardEngine\run, emptyPayload, info\throws, policy)
 ```
 
 [Source](examples/lmx/099_integer_partial_application_implementation.lm3)
@@ -89,7 +89,7 @@ A standalone, complete implementation of the API declared below for comparison w
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — shared implementation | 500 | 18 |
+| LMX — shared implementation | 497 | 18 |
 | Haskell | 699 | 17 |
 | Scala | <span style="color:#176233"><u>263</u></span> | 7 |
 
@@ -105,7 +105,7 @@ All three implementations support an empty/full prefix, heterogeneous values, in
 
 ## English explanation
 
-General partial(F;prefix): an arbitrary heterogeneous signature, 0≤k≤N, exact residual contract and original return.
+General partial(F prefix): an arbitrary heterogeneous signature, 0≤k≤N, exact residual contract and original return.
 
 **Scenario.** Implement arbitrary typed prefix binding with no int-only values or fixed binary arity. Capture k of N inputs in order and return an ordinary callable for N-k inputs without calling the target. Haskell Args/Callable and Scala Tuple/Callable encode input vectors explicitly; LMX reflects existing callable DATA and preserves its richer defaults/binding contract.
 

@@ -4,15 +4,17 @@ Pinned source version: `snapshot 2025-12-12`. License: BSD-3-Clause.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_211e472aa0d2e50a"></a>
 ## `conv_init`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
-| `L` | `int` | Parameter of the source C declaration. |
+| `N` | `int` | — |
+| `L` | `int` | — |
 
 ```c
 conv_object conv_init ( int N , int L )
@@ -20,10 +22,10 @@ conv_object conv_init ( int N , int L )
 
 **Native result:** `conv_object`.
 
-**Call shape:**
+**Call shape [`conv_init`](../math.lm2#L38417):**
 
 ```lm2
-math\transform\wavelib\conv_init(N := input_N; L := input_L)
+math\transform\wavelib\conv_init(input_N input_L)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,10 +40,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `cwt_object` | Parameter of the source C declaration. |
-| `inp` | `const double *` | Parameter of the source C declaration. |
+| `wt` | `c.cwt_object` | — |
+| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
 
 ```c
 void cwt ( cwt_object wt , const double * inp )
@@ -49,10 +51,10 @@ void cwt ( cwt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cwt`](../math.lm2#L38452):**
 
 ```lm2
-math\transform\wavelib\cwt(wt := input_wt; inp := input_inp)
+math\transform\wavelib\cwt(input_wt input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,9 +69,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `cwt_object` | Parameter of the source C declaration. |
+| `object` | `c.cwt_object` | — |
 
 ```c
 void cwt_free ( cwt_object object )
@@ -77,10 +79,10 @@ void cwt_free ( cwt_object object )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cwt_free`](../math.lm2#L38296):**
 
 ```lm2
-math\transform\wavelib\cwt_free(object := input_object)
+math\transform\wavelib\cwt_free(input_object)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,13 +97,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `const char *` | Parameter of the source C declaration. |
-| `param` | `double` | Parameter of the source C declaration. |
-| `siglength` | `int` | Parameter of the source C declaration. |
-| `dt` | `double` | Parameter of the source C declaration. |
-| `J` | `int` | Parameter of the source C declaration. |
+| `wave` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `param` | `double` | — |
+| `siglength` | `int` | — |
+| `dt` | `double` | — |
+| `J` | `int` | — |
 
 ```c
 cwt_object cwt_init ( const char * wave , double param , int siglength , double dt , int J )
@@ -109,10 +111,10 @@ cwt_object cwt_init ( const char * wave , double param , int siglength , double 
 
 **Native result:** `cwt_object`.
 
-**Call shape:**
+**Call shape [`cwt_init`](../math.lm2#L38526):**
 
 ```lm2
-math\transform\wavelib\cwt_init(wave := input_wave; param := input_param; siglength := input_siglength; dt := input_dt; J := input_J)
+math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,9 +129,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `cwt_object` | Parameter of the source C declaration. |
+| `wt` | `c.cwt_object` | — |
 
 ```c
 void cwt_summary ( cwt_object wt )
@@ -137,10 +139,10 @@ void cwt_summary ( cwt_object wt )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cwt_summary`](../math.lm2#L38304):**
 
 ```lm2
-math\transform\wavelib\cwt_summary(wt := input_wt)
+math\transform\wavelib\cwt_summary(input_wt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,11 +157,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `denoise_object` | Parameter of the source C declaration. |
-| `signal` | `double *` | Parameter of the source C declaration. |
-| `denoised` | `double *` | Parameter of the source C declaration. |
+| `obj` | `c.denoise_object` | — |
+| `signal` | `@double` | — |
+| `denoised` | `@double` | — |
 
 ```c
 void denoise ( denoise_object obj , double * signal , double * denoised )
@@ -167,7 +169,7 @@ void denoise ( denoise_object obj , double * signal , double * denoised )
 
 **Native result:** `void`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `denoise`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [wauxlib.h:37](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L37)
 
@@ -179,9 +181,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `denoise_object` | Parameter of the source C declaration. |
+| `object` | `c.denoise_object` | — |
 
 ```c
 void denoise_free ( denoise_object object )
@@ -189,7 +191,7 @@ void denoise_free ( denoise_object object )
 
 **Native result:** `void`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `denoise_free`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [wauxlib.h:47](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L47)
 
@@ -201,11 +203,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `length` | `int` | Parameter of the source C declaration. |
-| `J` | `int` | Parameter of the source C declaration. |
-| `wname` | `const char *` | Parameter of the source C declaration. |
+| `length` | `int` | — |
+| `J` | `int` | — |
+| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 denoise_object denoise_init ( int length , int J , const char * wname )
@@ -213,7 +215,7 @@ denoise_object denoise_init ( int length , int J , const char * wname )
 
 **Native result:** `denoise_object`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `denoise_init`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [wauxlib.h:15](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L15)
 
@@ -225,11 +227,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `double *` | Parameter of the source C declaration. |
-| `row` | `int` | Parameter of the source C declaration. |
-| `col` | `int` | Parameter of the source C declaration. |
+| `A` | `@double` | — |
+| `row` | `int` | — |
+| `col` | `int` | — |
 
 ```c
 void dispWT2Coeffs ( double * A , int row , int col )
@@ -237,10 +239,10 @@ void dispWT2Coeffs ( double * A , int row , int col )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dispWT2Coeffs`](../math.lm2#L38907):**
 
 ```lm2
-math\transform\wavelib\dispWT2Coeffs(A := input_A; row := input_row; col := input_col)
+math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -255,10 +257,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | Parameter of the source C declaration. |
-| `inp` | `const double *` | Parameter of the source C declaration. |
+| `wt` | `c.wpt_object` | — |
+| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
 
 ```c
 void dwpt ( wpt_object wt , const double * inp )
@@ -266,10 +268,10 @@ void dwpt ( wpt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dwpt`](../math.lm2#L38622):**
 
 ```lm2
-math\transform\wavelib\dwpt(wt := input_wt; inp := input_inp)
+math\transform\wavelib\dwpt(input_wt input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -284,10 +286,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | Parameter of the source C declaration. |
-| `inp` | `const double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt_object` | — |
+| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
 
 ```c
 void dwt ( wt_object wt , const double * inp )
@@ -295,10 +297,10 @@ void dwt ( wt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`dwt`](../math.lm2#L38781):**
 
 ```lm2
-math\transform\wavelib\dwt(wt := input_wt; inp := input_inp)
+math\transform\wavelib\dwt(input_wt input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -313,10 +315,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | Parameter of the source C declaration. |
-| `inp` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt2_object` | — |
+| `inp` | `@double` | — |
 
 ```c
 double * dwt2 ( wt2_object wt , double * inp )
@@ -324,10 +326,10 @@ double * dwt2 ( wt2_object wt , double * inp )
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`dwt2`](../math.lm2#L38685):**
 
 ```lm2
-math\transform\wavelib\dwt2(wt := input_wt; inp := input_inp)
+math\transform\wavelib\dwt2(input_wt input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -342,10 +344,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
-| `sgn` | `int` | Parameter of the source C declaration. |
+| `N` | `int` | — |
+| `sgn` | `int` | — |
 
 ```c
 fft_object fft_init ( int N , int sgn )
@@ -358,10 +360,10 @@ Author: Rafat Hussain
 
 **Native result:** `fft_object`.
 
-**Call shape:**
+**Call shape [`fft_init`](../math.lm2#L38429):**
 
 ```lm2
-math\transform\wavelib\fft_init(N := input_N; sgn := input_sgn)
+math\transform\wavelib\fft_init(input_N input_sgn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -374,10 +376,10 @@ Source: [hsfft.c:1](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d81
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
-| `sgn` | `int` | Parameter of the source C declaration. |
+| `N` | `int` | — |
+| `sgn` | `int` | — |
 
 ```c
 fft_real_object fft_real_init ( int N , int sgn )
@@ -390,10 +392,10 @@ Author: Rafat Hussain
 
 **Native result:** `fft_real_object`.
 
-**Call shape:**
+**Call shape [`fft_real_init`](../math.lm2#L38441):**
 
 ```lm2
-math\transform\wavelib\fft_real_init(N := input_N; sgn := input_sgn)
+math\transform\wavelib\fft_real_init(input_N input_sgn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -406,9 +408,9 @@ Source: [real.c:1](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d819
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `N` | `int` | Parameter of the source C declaration. |
+| `N` | `int` | — |
 
 ```c
 int getCWTScaleLength ( int N )
@@ -424,10 +426,10 @@ math\transform\wavelib\getCWTScaleLength(8)
 
 Source-grounded example from the component help. Expected result: 4. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`getCWTScaleLength`](../math.lm2#L38406):**
 
 ```lm2
-math\transform\wavelib\getCWTScaleLength(N := input_N)
+math\transform\wavelib\getCWTScaleLength(input_N)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,13 +444,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | Parameter of the source C declaration. |
-| `X` | `int` | Parameter of the source C declaration. |
-| `Y` | `int` | Parameter of the source C declaration. |
-| `coeffs` | `double *` | Parameter of the source C declaration. |
-| `N` | `int` | Parameter of the source C declaration. |
+| `wt` | `c.wpt_object` | — |
+| `X` | `int` | — |
+| `Y` | `int` | — |
+| `coeffs` | `@double` | — |
+| `N` | `int` | — |
 
 ```c
 void getDWPTCoeffs ( wpt_object wt , int X , int Y , double * coeffs , int N )
@@ -456,10 +458,10 @@ void getDWPTCoeffs ( wpt_object wt , int X , int Y , double * coeffs , int N )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`getDWPTCoeffs`](../math.lm2#L38651):**
 
 ```lm2
-math\transform\wavelib\getDWPTCoeffs(wt := input_wt; X := input_X; Y := input_Y; coeffs := input_coeffs; N := input_N)
+math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -474,10 +476,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | Parameter of the source C declaration. |
-| `X` | `int` | Parameter of the source C declaration. |
+| `wt` | `c.wpt_object` | — |
+| `X` | `int` | — |
 
 ```c
 int getDWPTNodelength ( wpt_object wt , int X )
@@ -485,10 +487,10 @@ int getDWPTNodelength ( wpt_object wt , int X )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`getDWPTNodelength`](../math.lm2#L38634):**
 
 ```lm2
-math\transform\wavelib\getDWPTNodelength(wt := input_wt; X := input_X)
+math\transform\wavelib\getDWPTNodelength(input_wt input_X)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -503,19 +505,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `coeff` | `double *` | Parameter of the source C declaration. |
-| `length` | `int *` | Parameter of the source C declaration. |
-| `ctype` | `const char *` | Parameter of the source C declaration. |
-| `ext` | `const char *` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `J` | `int` | Parameter of the source C declaration. |
-| `lpr` | `double *` | Parameter of the source C declaration. |
-| `hpr` | `double *` | Parameter of the source C declaration. |
-| `lf` | `int` | Parameter of the source C declaration. |
-| `siglength` | `int` | Parameter of the source C declaration. |
-| `reccoeff` | `double *` | Parameter of the source C declaration. |
+| `coeff` | `@double` | — |
+| `length` | `@int` | — |
+| `ctype` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `level` | `int` | — |
+| `J` | `int` | — |
+| `lpr` | `@double` | — |
+| `hpr` | `@double` | — |
+| `lf` | `int` | — |
+| `siglength` | `int` | — |
+| `reccoeff` | `@double` | — |
 
 ```c
 void getDWTRecCoeff ( double * coeff , int * length , const char * ctype , const char * ext , int level , int J , double * lpr , double * hpr , int lf , int siglength , double * reccoeff )
@@ -523,7 +525,7 @@ void getDWTRecCoeff ( double * coeff , int * length , const char * ctype , const
 
 **Native result:** `void`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `getDWTRecCoeff`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [wauxlib.h:49](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L49)
 
@@ -535,10 +537,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | Parameter of the source C declaration. |
-| `wavecoeffs` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt_object` | — |
+| `wavecoeffs` | `@double` | — |
 
 ```c
 double * getDWTmra ( wt_object wt , double * wavecoeffs )
@@ -546,10 +548,10 @@ double * getDWTmra ( wt_object wt , double * wavecoeffs )
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`getDWTmra`](../math.lm2#L38831):**
 
 ```lm2
-math\transform\wavelib\getDWTmra(wt := input_wt; wavecoeffs := input_wavecoeffs)
+math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -564,10 +566,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | Parameter of the source C declaration. |
-| `wavecoeffs` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt_object` | — |
+| `wavecoeffs` | `@double` | — |
 
 ```c
 double * getMODWTmra ( wt_object wt , double * wavecoeffs )
@@ -575,10 +577,10 @@ double * getMODWTmra ( wt_object wt , double * wavecoeffs )
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`getMODWTmra`](../math.lm2#L38837):**
 
 ```lm2
-math\transform\wavelib\getMODWTmra(wt := input_wt; wavecoeffs := input_wavecoeffs)
+math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -593,10 +595,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | Parameter of the source C declaration. |
-| `wavecoeffs` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt_object` | — |
+| `wavecoeffs` | `@double` | — |
 
 ```c
 double * getSWTmra ( wt_object wt , double * wavecoeffs )
@@ -604,10 +606,10 @@ double * getSWTmra ( wt_object wt , double * wavecoeffs )
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`getSWTmra`](../math.lm2#L38843):**
 
 ```lm2
-math\transform\wavelib\getSWTmra(wt := input_wt; wavecoeffs := input_wavecoeffs)
+math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -622,14 +624,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | Parameter of the source C declaration. |
-| `wcoeffs` | `double *` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `type` | `char *` | Parameter of the source C declaration. |
-| `rows` | `int *` | Parameter of the source C declaration. |
-| `cols` | `int *` | Parameter of the source C declaration. |
+| `wt` | `c.wt2_object` | — |
+| `wcoeffs` | `@double` | — |
+| `level` | `int` | — |
+| `type` | `@char` | — |
+| `rows` | `@int` | — |
+| `cols` | `@int` | — |
 
 ```c
 double * getWT2Coeffs ( wt2_object wt , double * wcoeffs , int level , char * type , int * rows , int * cols )
@@ -637,10 +639,10 @@ double * getWT2Coeffs ( wt2_object wt , double * wcoeffs , int level , char * ty
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`getWT2Coeffs`](../math.lm2#L38717):**
 
 ```lm2
-math\transform\wavelib\getWT2Coeffs(wt := input_wt; wcoeffs := input_wcoeffs; level := input_level; type := input_type; rows := input_rows; cols := input_cols)
+math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -655,13 +657,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wtree_object` | Parameter of the source C declaration. |
-| `X` | `int` | Parameter of the source C declaration. |
-| `Y` | `int` | Parameter of the source C declaration. |
-| `coeffs` | `double *` | Parameter of the source C declaration. |
-| `N` | `int` | Parameter of the source C declaration. |
+| `wt` | `c.wtree_object` | — |
+| `X` | `int` | — |
+| `Y` | `int` | — |
+| `coeffs` | `@double` | — |
+| `N` | `int` | — |
 
 ```c
 void getWTREECoeffs ( wtree_object wt , int X , int Y , double * coeffs , int N )
@@ -669,10 +671,10 @@ void getWTREECoeffs ( wtree_object wt , int X , int Y , double * coeffs , int N 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`getWTREECoeffs`](../math.lm2#L38894):**
 
 ```lm2
-math\transform\wavelib\getWTREECoeffs(wt := input_wt; X := input_X; Y := input_Y; coeffs := input_coeffs; N := input_N)
+math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -687,10 +689,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wtree_object` | Parameter of the source C declaration. |
-| `X` | `int` | Parameter of the source C declaration. |
+| `wt` | `c.wtree_object` | — |
+| `X` | `int` | — |
 
 ```c
 int getWTREENodelength ( wtree_object wt , int X )
@@ -698,10 +700,10 @@ int getWTREENodelength ( wtree_object wt , int X )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`getWTREENodelength`](../math.lm2#L38877):**
 
 ```lm2
-math\transform\wavelib\getWTREENodelength(wt := input_wt; X := input_X)
+math\transform\wavelib\getWTREENodelength(input_wt input_X)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -716,10 +718,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `cwt_object` | Parameter of the source C declaration. |
-| `cwtop` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.cwt_object` | — |
+| `cwtop` | `@double` | — |
 
 ```c
 void icwt ( cwt_object wt , double * cwtop )
@@ -727,10 +729,10 @@ void icwt ( cwt_object wt , double * cwtop )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`icwt`](../math.lm2#L38508):**
 
 ```lm2
-math\transform\wavelib\icwt(wt := input_wt; cwtop := input_cwtop)
+math\transform\wavelib\icwt(input_wt input_cwtop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -745,10 +747,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | Parameter of the source C declaration. |
-| `dwtop` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.wpt_object` | — |
+| `dwtop` | `@double` | — |
 
 ```c
 void idwpt ( wpt_object wt , double * dwtop )
@@ -756,10 +758,10 @@ void idwpt ( wpt_object wt , double * dwtop )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`idwpt`](../math.lm2#L38662):**
 
 ```lm2
-math\transform\wavelib\idwpt(wt := input_wt; dwtop := input_dwtop)
+math\transform\wavelib\idwpt(input_wt input_dwtop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,10 +776,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | Parameter of the source C declaration. |
-| `dwtop` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt_object` | — |
+| `dwtop` | `@double` | — |
 
 ```c
 void idwt ( wt_object wt , double * dwtop )
@@ -785,10 +787,10 @@ void idwt ( wt_object wt , double * dwtop )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`idwt`](../math.lm2#L38804):**
 
 ```lm2
-math\transform\wavelib\idwt(wt := input_wt; dwtop := input_dwtop)
+math\transform\wavelib\idwt(input_wt input_dwtop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,11 +805,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | Parameter of the source C declaration. |
-| `wavecoeff` | `double *` | Parameter of the source C declaration. |
-| `oup` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt2_object` | — |
+| `wavecoeff` | `@double` | — |
+| `oup` | `@double` | — |
 
 ```c
 void idwt2 ( wt2_object wt , double * wavecoeff , double * oup )
@@ -815,10 +817,10 @@ void idwt2 ( wt2_object wt , double * wavecoeff , double * oup )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`idwt2`](../math.lm2#L38730):**
 
 ```lm2
-math\transform\wavelib\idwt2(wt := input_wt; wavecoeff := input_wavecoeff; oup := input_oup)
+math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -833,10 +835,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | Parameter of the source C declaration. |
-| `dwtop` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt_object` | — |
+| `dwtop` | `@double` | — |
 
 ```c
 void imodwt ( wt_object wt , double * dwtop )
@@ -844,10 +846,10 @@ void imodwt ( wt_object wt , double * dwtop )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`imodwt`](../math.lm2#L38810):**
 
 ```lm2
-math\transform\wavelib\imodwt(wt := input_wt; dwtop := input_dwtop)
+math\transform\wavelib\imodwt(input_wt input_dwtop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -862,11 +864,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | Parameter of the source C declaration. |
-| `wavecoeff` | `double *` | Parameter of the source C declaration. |
-| `oup` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt2_object` | — |
+| `wavecoeff` | `@double` | — |
+| `oup` | `@double` | — |
 
 ```c
 void imodwt2 ( wt2_object wt , double * wavecoeff , double * oup )
@@ -874,10 +876,10 @@ void imodwt2 ( wt2_object wt , double * wavecoeff , double * oup )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`imodwt2`](../math.lm2#L38737):**
 
 ```lm2
-math\transform\wavelib\imodwt2(wt := input_wt; wavecoeff := input_wavecoeff; oup := input_oup)
+math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -892,10 +894,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | Parameter of the source C declaration. |
-| `swtop` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt_object` | — |
+| `swtop` | `@double` | — |
 
 ```c
 void iswt ( wt_object wt , double * swtop )
@@ -903,10 +905,10 @@ void iswt ( wt_object wt , double * swtop )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`iswt`](../math.lm2#L38820):**
 
 ```lm2
-math\transform\wavelib\iswt(wt := input_wt; swtop := input_swtop)
+math\transform\wavelib\iswt(input_wt input_swtop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -921,11 +923,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | Parameter of the source C declaration. |
-| `wavecoeffs` | `double *` | Parameter of the source C declaration. |
-| `oup` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt2_object` | — |
+| `wavecoeffs` | `@double` | — |
+| `oup` | `@double` | — |
 
 ```c
 void iswt2 ( wt2_object wt , double * wavecoeffs , double * oup )
@@ -933,10 +935,10 @@ void iswt2 ( wt2_object wt , double * wavecoeffs , double * oup )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`iswt2`](../math.lm2#L38749):**
 
 ```lm2
-math\transform\wavelib\iswt2(wt := input_wt; wavecoeffs := input_wavecoeffs; oup := input_oup)
+math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -951,10 +953,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `double *` | Parameter of the source C declaration. |
-| `N` | `int` | Parameter of the source C declaration. |
+| `x` | `@double` | — |
+| `N` | `int` | — |
 
 ```c
 double mad ( double * x , int N )
@@ -962,7 +964,7 @@ double mad ( double * x , int N )
 
 **Native result:** `double`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `mad`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [wauxlib.h:52](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L52)
 
@@ -974,10 +976,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | Parameter of the source C declaration. |
-| `inp` | `const double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt_object` | — |
+| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
 
 ```c
 void modwt ( wt_object wt , const double * inp )
@@ -985,10 +987,10 @@ void modwt ( wt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`modwt`](../math.lm2#L38787):**
 
 ```lm2
-math\transform\wavelib\modwt(wt := input_wt; inp := input_inp)
+math\transform\wavelib\modwt(input_wt input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1003,10 +1005,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | Parameter of the source C declaration. |
-| `inp` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt2_object` | — |
+| `inp` | `@double` | — |
 
 ```c
 double * modwt2 ( wt2_object wt , double * inp )
@@ -1014,10 +1016,10 @@ double * modwt2 ( wt2_object wt , double * inp )
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`modwt2`](../math.lm2#L38691):**
 
 ```lm2
-math\transform\wavelib\modwt2(wt := input_wt; inp := input_inp)
+math\transform\wavelib\modwt2(input_wt input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1032,16 +1034,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `signal` | `double *` | Parameter of the source C declaration. |
-| `N` | `int` | Parameter of the source C declaration. |
-| `J` | `int` | Parameter of the source C declaration. |
-| `wname` | `const char *` | Parameter of the source C declaration. |
-| `cmethod` | `const char *` | Parameter of the source C declaration. |
-| `ext` | `const char *` | Parameter of the source C declaration. |
-| `thresh` | `const char *` | Parameter of the source C declaration. |
-| `denoised` | `double *` | Parameter of the source C declaration. |
+| `signal` | `@double` | — |
+| `N` | `int` | — |
+| `J` | `int` | — |
+| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `cmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `denoised` | `@double` | — |
 
 ```c
 void modwtshrink ( double * signal , int N , int J , const char * wname , const char * cmethod , const char * ext , const char * thresh , double * denoised )
@@ -1049,7 +1051,7 @@ void modwtshrink ( double * signal , int N , int J , const char * wname , const 
 
 **Native result:** `void`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `modwtshrink`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [wauxlib.h:35](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L35)
 
@@ -1061,10 +1063,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `cwt_object` | Parameter of the source C declaration. |
-| `pad` | `int` | Parameter of the source C declaration. |
+| `wt` | `c.cwt_object` | — |
+| `pad` | `int` | — |
 
 ```c
 void setCWTPadding ( cwt_object wt , int pad )
@@ -1072,10 +1074,10 @@ void setCWTPadding ( cwt_object wt , int pad )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`setCWTPadding`](../math.lm2#L38497):**
 
 ```lm2
-math\transform\wavelib\setCWTPadding(wt := input_wt; pad := input_pad)
+math\transform\wavelib\setCWTPadding(input_wt input_pad)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1090,13 +1092,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `cwt_object` | Parameter of the source C declaration. |
-| `scale` | `const double *` | Parameter of the source C declaration. |
-| `J` | `int` | Parameter of the source C declaration. |
-| `s0` | `double` | Parameter of the source C declaration. |
-| `dj` | `double` | Parameter of the source C declaration. |
+| `wt` | `c.cwt_object` | — |
+| `scale` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `J` | `int` | — |
+| `s0` | `double` | — |
+| `dj` | `double` | — |
 
 ```c
 void setCWTScaleVector ( cwt_object wt , const double * scale , int J , double s0 , double dj )
@@ -1104,10 +1106,10 @@ void setCWTScaleVector ( cwt_object wt , const double * scale , int J , double s
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`setCWTScaleVector`](../math.lm2#L38469):**
 
 ```lm2
-math\transform\wavelib\setCWTScaleVector(wt := input_wt; scale := input_scale; J := input_J; s0 := input_s0; dj := input_dj)
+math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1122,13 +1124,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `cwt_object` | Parameter of the source C declaration. |
-| `s0` | `double` | Parameter of the source C declaration. |
-| `dj` | `double` | Parameter of the source C declaration. |
-| `type` | `const char *` | Parameter of the source C declaration. |
-| `power` | `int` | Parameter of the source C declaration. |
+| `wt` | `c.cwt_object` | — |
+| `s0` | `double` | — |
+| `dj` | `double` | — |
+| `type` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `power` | `int` | — |
 
 ```c
 void setCWTScales ( cwt_object wt , double s0 , double dj , const char * type , int power )
@@ -1136,10 +1138,10 @@ void setCWTScales ( cwt_object wt , double s0 , double dj , const char * type , 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`setCWTScales`](../math.lm2#L38486):**
 
 ```lm2
-math\transform\wavelib\setCWTScales(wt := input_wt; s0 := input_s0; dj := input_dj; type := input_type; power := input_power)
+math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1154,11 +1156,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | Parameter of the source C declaration. |
-| `entropy` | `const char *` | Parameter of the source C declaration. |
-| `eparam` | `double` | Parameter of the source C declaration. |
+| `wt` | `c.wpt_object` | — |
+| `entropy` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `eparam` | `double` | — |
 
 ```c
 void setDWPTEntropy ( wpt_object wt , const char * entropy , double eparam )
@@ -1166,10 +1168,10 @@ void setDWPTEntropy ( wpt_object wt , const char * entropy , double eparam )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`setDWPTEntropy`](../math.lm2#L38611):**
 
 ```lm2
-math\transform\wavelib\setDWPTEntropy(wt := input_wt; entropy := input_entropy; eparam := input_eparam)
+math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1184,10 +1186,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | Parameter of the source C declaration. |
-| `extension` | `const char *` | Parameter of the source C declaration. |
+| `wt` | `c.wpt_object` | — |
+| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDWPTExtension ( wpt_object wt , const char * extension )
@@ -1195,10 +1197,10 @@ void setDWPTExtension ( wpt_object wt , const char * extension )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`setDWPTExtension`](../math.lm2#L38598):**
 
 ```lm2
-math\transform\wavelib\setDWPTExtension(wt := input_wt; extension := input_extension)
+math\transform\wavelib\setDWPTExtension(input_wt input_extension)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1213,10 +1215,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | Parameter of the source C declaration. |
-| `extension` | `const char *` | Parameter of the source C declaration. |
+| `wt` | `c.wt2_object` | — |
+| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDWT2Extension ( wt2_object wt , const char * extension )
@@ -1224,10 +1226,10 @@ void setDWT2Extension ( wt2_object wt , const char * extension )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`setDWT2Extension`](../math.lm2#L38673):**
 
 ```lm2
-math\transform\wavelib\setDWT2Extension(wt := input_wt; extension := input_extension)
+math\transform\wavelib\setDWT2Extension(input_wt input_extension)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1242,10 +1244,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | Parameter of the source C declaration. |
-| `extension` | `const char *` | Parameter of the source C declaration. |
+| `wt` | `c.wt_object` | — |
+| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDWTExtension ( wt_object wt , const char * extension )
@@ -1253,10 +1255,10 @@ void setDWTExtension ( wt_object wt , const char * extension )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`setDWTExtension`](../math.lm2#L38770):**
 
 ```lm2
-math\transform\wavelib\setDWTExtension(wt := input_wt; extension := input_extension)
+math\transform\wavelib\setDWTExtension(input_wt input_extension)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1271,10 +1273,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `denoise_object` | Parameter of the source C declaration. |
-| `dmethod` | `const char *` | Parameter of the source C declaration. |
+| `obj` | `c.denoise_object` | — |
+| `dmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDenoiseMethod ( denoise_object obj , const char * dmethod )
@@ -1282,7 +1284,7 @@ void setDenoiseMethod ( denoise_object obj , const char * dmethod )
 
 **Native result:** `void`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `setDenoiseMethod`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [wauxlib.h:39](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L39)
 
@@ -1294,11 +1296,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `denoise_object` | Parameter of the source C declaration. |
-| `thresh` | `const char *` | Parameter of the source C declaration. |
-| `level` | `const char *` | Parameter of the source C declaration. |
+| `obj` | `c.denoise_object` | — |
+| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `level` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDenoiseParameters ( denoise_object obj , const char * thresh , const char * level )
@@ -1306,7 +1308,7 @@ void setDenoiseParameters ( denoise_object obj , const char * thresh , const cha
 
 **Native result:** `void`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `setDenoiseParameters`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [wauxlib.h:45](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L45)
 
@@ -1318,10 +1320,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `denoise_object` | Parameter of the source C declaration. |
-| `extension` | `const char *` | Parameter of the source C declaration. |
+| `obj` | `c.denoise_object` | — |
+| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDenoiseWTExtension ( denoise_object obj , const char * extension )
@@ -1329,7 +1331,7 @@ void setDenoiseWTExtension ( denoise_object obj , const char * extension )
 
 **Native result:** `void`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `setDenoiseWTExtension`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [wauxlib.h:43](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L43)
 
@@ -1341,10 +1343,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `denoise_object` | Parameter of the source C declaration. |
-| `wmethod` | `const char *` | Parameter of the source C declaration. |
+| `obj` | `c.denoise_object` | — |
+| `wmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )
@@ -1352,7 +1354,7 @@ void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )
 
 **Native result:** `void`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `setDenoiseWTMethod`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [wauxlib.h:41](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L41)
 
@@ -1364,10 +1366,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | Parameter of the source C declaration. |
-| `cmethod` | `const char *` | Parameter of the source C declaration. |
+| `wt` | `c.wt_object` | — |
+| `cmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setWTConv ( wt_object wt , const char * cmethod )
@@ -1375,10 +1377,10 @@ void setWTConv ( wt_object wt , const char * cmethod )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`setWTConv`](../math.lm2#L38760):**
 
 ```lm2
-math\transform\wavelib\setWTConv(wt := input_wt; cmethod := input_cmethod)
+math\transform\wavelib\setWTConv(input_wt input_cmethod)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1393,10 +1395,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wtree_object` | Parameter of the source C declaration. |
-| `extension` | `const char *` | Parameter of the source C declaration. |
+| `wt` | `c.wtree_object` | — |
+| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 void setWTREEExtension ( wtree_object wt , const char * extension )
@@ -1404,10 +1406,10 @@ void setWTREEExtension ( wtree_object wt , const char * extension )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`setWTREEExtension`](../math.lm2#L38854):**
 
 ```lm2
-math\transform\wavelib\setWTREEExtension(wt := input_wt; extension := input_extension)
+math\transform\wavelib\setWTREEExtension(input_wt input_extension)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1422,17 +1424,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `signal` | `double *` | Parameter of the source C declaration. |
-| `N` | `int` | Parameter of the source C declaration. |
-| `J` | `int` | Parameter of the source C declaration. |
-| `wname` | `const char *` | Parameter of the source C declaration. |
-| `method` | `const char *` | Parameter of the source C declaration. |
-| `ext` | `const char *` | Parameter of the source C declaration. |
-| `thresh` | `const char *` | Parameter of the source C declaration. |
-| `level` | `const char *` | Parameter of the source C declaration. |
-| `denoised` | `double *` | Parameter of the source C declaration. |
+| `signal` | `@double` | — |
+| `N` | `int` | — |
+| `J` | `int` | — |
+| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `level` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `denoised` | `@double` | — |
 
 ```c
 void sureshrink ( double * signal , int N , int J , const char * wname , const char * method , const char * ext , const char * thresh , const char * level , double * denoised )
@@ -1440,7 +1442,7 @@ void sureshrink ( double * signal , int N , int J , const char * wname , const c
 
 **Native result:** `void`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `sureshrink`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [wauxlib.h:33](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L33)
 
@@ -1452,10 +1454,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | Parameter of the source C declaration. |
-| `inp` | `const double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt_object` | — |
+| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
 
 ```c
 void swt ( wt_object wt , const double * inp )
@@ -1463,10 +1465,10 @@ void swt ( wt_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`swt`](../math.lm2#L38793):**
 
 ```lm2
-math\transform\wavelib\swt(wt := input_wt; inp := input_inp)
+math\transform\wavelib\swt(input_wt input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1481,10 +1483,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | Parameter of the source C declaration. |
-| `inp` | `double *` | Parameter of the source C declaration. |
+| `wt` | `c.wt2_object` | — |
+| `inp` | `@double` | — |
 
 ```c
 double * swt2 ( wt2_object wt , double * inp )
@@ -1492,10 +1494,10 @@ double * swt2 ( wt2_object wt , double * inp )
 
 **Native result:** `double *`.
 
-**Call shape:**
+**Call shape [`swt2`](../math.lm2#L38697):**
 
 ```lm2
-math\transform\wavelib\swt2(wt := input_wt; inp := input_inp)
+math\transform\wavelib\swt2(input_wt input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1510,17 +1512,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `signal` | `double *` | Parameter of the source C declaration. |
-| `N` | `int` | Parameter of the source C declaration. |
-| `J` | `int` | Parameter of the source C declaration. |
-| `wname` | `const char *` | Parameter of the source C declaration. |
-| `method` | `const char *` | Parameter of the source C declaration. |
-| `ext` | `const char *` | Parameter of the source C declaration. |
-| `thresh` | `const char *` | Parameter of the source C declaration. |
-| `level` | `const char *` | Parameter of the source C declaration. |
-| `denoised` | `double *` | Parameter of the source C declaration. |
+| `signal` | `@double` | — |
+| `N` | `int` | — |
+| `J` | `int` | — |
+| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `level` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `denoised` | `@double` | — |
 
 ```c
 void visushrink ( double * signal , int N , int J , const char * wname , const char * method , const char * ext , const char * thresh , const char * level , double * denoised )
@@ -1528,7 +1530,7 @@ void visushrink ( double * signal , int N , int J , const char * wname , const c
 
 **Native result:** `void`.
 
-**Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+**Call form `visushrink`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
 Source: [wauxlib.h:31](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wauxlib.h#L31)
 
@@ -1540,9 +1542,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `wave_object` | Parameter of the source C declaration. |
+| `object` | `c.wave_object` | — |
 
 ```c
 void wave_free ( wave_object object )
@@ -1550,10 +1552,10 @@ void wave_free ( wave_object object )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`wave_free`](../math.lm2#L38331):**
 
 ```lm2
-math\transform\wavelib\wave_free(object := input_object)
+math\transform\wavelib\wave_free(input_object)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1568,9 +1570,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wname` | `const char *` | Parameter of the source C declaration. |
+| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
 
 ```c
 wave_object wave_init ( const char * wname )
@@ -1578,10 +1580,10 @@ wave_object wave_init ( const char * wname )
 
 **Native result:** `wave_object`.
 
-**Call shape:**
+**Call shape [`wave_init`](../math.lm2#L38314):**
 
 ```lm2
-math\transform\wavelib\wave_init(wname := input_wname)
+math\transform\wavelib\wave_init(input_wname)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1596,9 +1598,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `wave_object` | Parameter of the source C declaration. |
+| `obj` | `c.wave_object` | — |
 
 ```c
 void wave_summary ( wave_object obj )
@@ -1606,10 +1608,10 @@ void wave_summary ( wave_object obj )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`wave_summary`](../math.lm2#L38323):**
 
 ```lm2
-math\transform\wavelib\wave_summary(obj := input_obj)
+math\transform\wavelib\wave_summary(input_obj)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1624,9 +1626,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `wpt_object` | Parameter of the source C declaration. |
+| `object` | `c.wpt_object` | — |
 
 ```c
 void wpt_free ( wpt_object object )
@@ -1634,10 +1636,10 @@ void wpt_free ( wpt_object object )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`wpt_free`](../math.lm2#L38340):**
 
 ```lm2
-math\transform\wavelib\wpt_free(object := input_object)
+math\transform\wavelib\wpt_free(input_object)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1652,11 +1654,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `wave_object` | Parameter of the source C declaration. |
-| `siglength` | `int` | Parameter of the source C declaration. |
-| `J` | `int` | Parameter of the source C declaration. |
+| `wave` | `c.wave_object` | — |
+| `siglength` | `int` | — |
+| `J` | `int` | — |
 
 ```c
 wpt_object wpt_init ( wave_object wave , int siglength , int J )
@@ -1664,10 +1666,10 @@ wpt_object wpt_init ( wave_object wave , int siglength , int J )
 
 **Native result:** `wpt_object`.
 
-**Call shape:**
+**Call shape [`wpt_init`](../math.lm2#L38574):**
 
 ```lm2
-math\transform\wavelib\wpt_init(wave := input_wave; siglength := input_siglength; J := input_J)
+math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1682,9 +1684,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wpt_object` | Parameter of the source C declaration. |
+| `wt` | `c.wpt_object` | — |
 
 ```c
 void wpt_summary ( wpt_object wt )
@@ -1692,10 +1694,10 @@ void wpt_summary ( wpt_object wt )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`wpt_summary`](../math.lm2#L38348):**
 
 ```lm2
-math\transform\wavelib\wpt_summary(wt := input_wt)
+math\transform\wavelib\wpt_summary(input_wt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1710,9 +1712,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | Parameter of the source C declaration. |
+| `wt` | `c.wt2_object` | — |
 
 ```c
 void wt2_free ( wt2_object wt )
@@ -1720,10 +1722,10 @@ void wt2_free ( wt2_object wt )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`wt2_free`](../math.lm2#L38357):**
 
 ```lm2
-math\transform\wavelib\wt2_free(wt := input_wt)
+math\transform\wavelib\wt2_free(input_wt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1738,13 +1740,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `wave_object` | Parameter of the source C declaration. |
-| `method` | `const char *` | Parameter of the source C declaration. |
-| `rows` | `int` | Parameter of the source C declaration. |
-| `cols` | `int` | Parameter of the source C declaration. |
-| `J` | `int` | Parameter of the source C declaration. |
+| `wave` | `c.wave_object` | — |
+| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `rows` | `int` | — |
+| `cols` | `int` | — |
+| `J` | `int` | — |
 
 ```c
 wt2_object wt2_init ( wave_object wave , const char * method , int rows , int cols , int J )
@@ -1752,10 +1754,10 @@ wt2_object wt2_init ( wave_object wave , const char * method , int rows , int co
 
 **Native result:** `wt2_object`.
 
-**Call shape:**
+**Call shape [`wt2_init`](../math.lm2#L38560):**
 
 ```lm2
-math\transform\wavelib\wt2_init(wave := input_wave; method := input_method; rows := input_rows; cols := input_cols; J := input_J)
+math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1770,9 +1772,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt2_object` | Parameter of the source C declaration. |
+| `wt` | `c.wt2_object` | — |
 
 ```c
 void wt2_summary ( wt2_object wt )
@@ -1780,10 +1782,10 @@ void wt2_summary ( wt2_object wt )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`wt2_summary`](../math.lm2#L38362):**
 
 ```lm2
-math\transform\wavelib\wt2_summary(wt := input_wt)
+math\transform\wavelib\wt2_summary(input_wt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1798,9 +1800,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `wt_object` | Parameter of the source C declaration. |
+| `object` | `c.wt_object` | — |
 
 ```c
 void wt_free ( wt_object object )
@@ -1808,10 +1810,10 @@ void wt_free ( wt_object object )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`wt_free`](../math.lm2#L38371):**
 
 ```lm2
-math\transform\wavelib\wt_free(object := input_object)
+math\transform\wavelib\wt_free(input_object)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1826,12 +1828,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `wave_object` | Parameter of the source C declaration. |
-| `method` | `const char *` | Parameter of the source C declaration. |
-| `siglength` | `int` | Parameter of the source C declaration. |
-| `J` | `int` | Parameter of the source C declaration. |
+| `wave` | `c.wave_object` | — |
+| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `siglength` | `int` | — |
+| `J` | `int` | — |
 
 ```c
 wt_object wt_init ( wave_object wave , const char * method , int siglength , int J )
@@ -1839,10 +1841,10 @@ wt_object wt_init ( wave_object wave , const char * method , int siglength , int
 
 **Native result:** `wt_object`.
 
-**Call shape:**
+**Call shape [`wt_init`](../math.lm2#L38542):**
 
 ```lm2
-math\transform\wavelib\wt_init(wave := input_wave; method := input_method; siglength := input_siglength; J := input_J)
+math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1857,9 +1859,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wt_object` | Parameter of the source C declaration. |
+| `wt` | `c.wt_object` | — |
 
 ```c
 void wt_summary ( wt_object wt )
@@ -1867,10 +1869,10 @@ void wt_summary ( wt_object wt )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`wt_summary`](../math.lm2#L38379):**
 
 ```lm2
-math\transform\wavelib\wt_summary(wt := input_wt)
+math\transform\wavelib\wt_summary(input_wt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1885,10 +1887,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wtree_object` | Parameter of the source C declaration. |
-| `inp` | `const double *` | Parameter of the source C declaration. |
+| `wt` | `c.wtree_object` | — |
+| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
 
 ```c
 void wtree ( wtree_object wt , const double * inp )
@@ -1896,10 +1898,10 @@ void wtree ( wtree_object wt , const double * inp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`wtree`](../math.lm2#L38865):**
 
 ```lm2
-math\transform\wavelib\wtree(wt := input_wt; inp := input_inp)
+math\transform\wavelib\wtree(input_wt input_inp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1914,9 +1916,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `object` | `wtree_object` | Parameter of the source C declaration. |
+| `object` | `c.wtree_object` | — |
 
 ```c
 void wtree_free ( wtree_object object )
@@ -1924,10 +1926,10 @@ void wtree_free ( wtree_object object )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`wtree_free`](../math.lm2#L38388):**
 
 ```lm2
-math\transform\wavelib\wtree_free(object := input_object)
+math\transform\wavelib\wtree_free(input_object)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1942,11 +1944,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wave` | `wave_object` | Parameter of the source C declaration. |
-| `siglength` | `int` | Parameter of the source C declaration. |
-| `J` | `int` | Parameter of the source C declaration. |
+| `wave` | `c.wave_object` | — |
+| `siglength` | `int` | — |
+| `J` | `int` | — |
 
 ```c
 wtree_object wtree_init ( wave_object wave , int siglength , int J )
@@ -1954,10 +1956,10 @@ wtree_object wtree_init ( wave_object wave , int siglength , int J )
 
 **Native result:** `wtree_object`.
 
-**Call shape:**
+**Call shape [`wtree_init`](../math.lm2#L38587):**
 
 ```lm2
-math\transform\wavelib\wtree_init(wave := input_wave; siglength := input_siglength; J := input_J)
+math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1972,9 +1974,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `wt` | `wtree_object` | Parameter of the source C declaration. |
+| `wt` | `c.wtree_object` | — |
 
 ```c
 void wtree_summary ( wtree_object wt )
@@ -1982,10 +1984,10 @@ void wtree_summary ( wtree_object wt )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`wtree_summary`](../math.lm2#L38396):**
 
 ```lm2
-math\transform\wavelib\wtree_summary(wt := input_wt)
+math\transform\wavelib\wtree_summary(input_wt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

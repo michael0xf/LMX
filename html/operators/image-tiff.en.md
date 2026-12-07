@@ -44,10 +44,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Read the specified image into an ABGR-format raster. Use bottom left origin for raster by default.
 
-  **Call shape:**
+  **Call shape [`TIFFReadRGBAImage`](../../docs/core_catalog/bindings/image.lm2#L71781):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAImage(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+  image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -60,10 +60,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Read the specified image into an ABGR-format rastertaking in account specified orientation.
 
-  **Call shape:**
+  **Call shape [`TIFFReadRGBAImageOriented`](../../docs/core_catalog/bindings/image.lm2#L71819):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAImageOriented(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+  image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -76,10 +76,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Read a whole strip off data from the file, and convert to RGBA form. If this is the last strip, then it will only contain the portion of the strip that is actually within the image space. The result is organized in bottom to top form.
 
-  **Call shape:**
+  **Call shape [`TIFFReadRGBAStrip`](../../docs/core_catalog/bindings/image.lm2#L72002):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAStrip(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -90,10 +90,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
 - [`image\tiff\TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L72018)
 
-  **Call shape:**
+  **Call shape [`TIFFReadRGBAStripExt`](../../docs/core_catalog/bindings/image.lm2#L72018):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBAStripExt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; stop_on_error := input_stop_on_error)
+  image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -106,10 +106,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Read a whole tile off data from the file, and convert to RGBA form. The returned RGBA data is organized from bottom to top of tile, and may include zeroed areas if the tile extends off the image.
 
-  **Call shape:**
+  **Call shape [`TIFFReadRGBATile`](../../docs/core_catalog/bindings/image.lm2#L71762):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBATile(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -120,10 +120,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
 - [`image\tiff\TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L71798)
 
-  **Call shape:**
+  **Call shape [`TIFFReadRGBATileExt`](../../docs/core_catalog/bindings/image.lm2#L71798):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRGBATileExt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; stop_on_error := input_stop_on_error)
+  image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -147,10 +147,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Return nonzero if file is organized in tiles; zero if organized as strips.
 
-  **Call shape:**
+  **Call shape [`TIFFIsTiled`](../../docs/core_catalog/bindings/image.lm2#L72619):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsTiled(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsTiled(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -163,10 +163,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Read a tile of data and decompress the specified amount into the user-supplied buffer.
 
-  **Call shape:**
+  **Call shape [`TIFFReadEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L71925):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadEncodedTile(tif := input_tif; tile := input_tile; buf := input_buf; size := input_size)
+  image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,10 +179,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Read a tile of data from the file.
 
-  **Call shape:**
+  **Call shape [`TIFFReadRawTile`](../../docs/core_catalog/bindings/image.lm2#L71934):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRawTile(tif := input_tif; tile := input_tile; buf := input_buf; size := input_size)
+  image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,10 +195,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Read and decompress a tile of data. The tile is selected by the (x,y,z,s) coordinates.
 
-  **Call shape:**
+  **Call shape [`TIFFReadTile`](../../docs/core_catalog/bindings/image.lm2#L72185):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadTile(tif := input_tif; buf := input_buf; x := input_x; y := input_y; z := input_z; s := input_s)
+  image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -222,10 +222,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Read a strip of data and decompress the specified amount into the user-supplied buffer.
 
-  **Call shape:**
+  **Call shape [`TIFFReadEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L71875):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadEncodedStrip(tif := input_tif; strip := input_strip; buf := input_buf; size := input_size)
+  image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -238,10 +238,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Read a strip of data from the file.
 
-  **Call shape:**
+  **Call shape [`TIFFReadRawStrip`](../../docs/core_catalog/bindings/image.lm2#L71884):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadRawStrip(tif := input_tif; strip := input_strip; buf := input_buf; size := input_size)
+  image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,10 +266,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Return pointer to file read method.
 
-  **Call shape:**
+  **Call shape [`TIFFGetReadProc`](../../docs/core_catalog/bindings/image.lm2#L72415):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetReadProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetReadProc(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -280,10 +280,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
 - [`image\tiff\TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L72680)
 
-  **Call shape:**
+  **Call shape [`TIFFRasterScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L72680):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRasterScanlineSize(tif := input_tif)
+  image\tiff\libtiff\TIFFRasterScanlineSize(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -296,10 +296,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Return the number of bytes required to store a complete decoded and packed raster scanline (as opposed to the I/O size returned by TIFFScanlineSize which may be less if data is store as separate planes).
 
-  **Call shape:**
+  **Call shape [`TIFFRasterScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L72726):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRasterScanlineSize64(tif := input_tif)
+  image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -312,10 +312,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Setup the raw data buffer in preparation for reading a strip of raw data. If the buffer is specified as zero, then a buffer of appropriate size is allocated by the library. Otherwise, the client must guarantee that the buffer is large enough to hold any individual strip of raw data.
 
-  **Call shape:**
+  **Call shape [`TIFFReadBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L72132):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadBufferSetup(tif := input_tif; bp := input_bp; size := input_size)
+  image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -328,10 +328,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Use the provided input buffer (inbuf, insize) and decompress it into (outbuf, outsize). This function replaces the use of TIFFReadEncodedStrip()/TIFFReadEncodedTile() when the user can provide the buffer for the input data, for example when he wants to avoid libtiff to read the strile offset/count values from the [Strip|Tile][Offsets/ByteCounts] array. inbuf content must be writable (if bit reversal is needed) Returns 1 in case of success, 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`TIFFReadFromUserBuffer`](../../docs/core_catalog/bindings/image.lm2#L71985):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadFromUserBuffer(tif := input_tif; strile := input_strile; inbuf := input_inbuf; insize := input_insize; outbuf := input_outbuf; outsize := input_outsize)
+  image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -342,10 +342,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
 - [`image\tiff\TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L72156)
 
-  **Call shape:**
+  **Call shape [`TIFFReadScanline`](../../docs/core_catalog/bindings/image.lm2#L72156):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadScanline(tif := input_tif; buf := input_buf; row := input_row; sample := input_sample)
+  image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -369,10 +369,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Read custom directory from the arbitrary offset. The code is very similar to TIFFReadDirectory().
 
-  **Call shape:**
+  **Call shape [`TIFFReadCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L71563):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadCustomDirectory(tif := input_tif; diroff := input_diroff; infoarray := input_infoarray)
+  image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -385,10 +385,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   Read the next TIFF directory from a file and convert it to the internal format. We read directories sequentially.
 
-  **Call shape:**
+  **Call shape [`TIFFReadDirectory`](../../docs/core_catalog/bindings/image.lm2#L72776):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadDirectory(tif := input_tif)
+  image\tiff\libtiff\TIFFReadDirectory(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -401,10 +401,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   EXIF is important special case of custom IFD, so we have a special function to read it.
 
-  **Call shape:**
+  **Call shape [`TIFFReadEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L71529):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadEXIFDirectory(tif := input_tif; diroff := input_diroff)
+  image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -417,10 +417,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
   --: EXIF-GPS custom directory reading as another special case of custom IFD.
 
-  **Call shape:**
+  **Call shape [`TIFFReadGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L71536):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReadGPSDirectory(tif := input_tif; diroff := input_diroff)
+  image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -441,10 +441,10 @@ Read TIFF by scanlines, strips or tiles according to the file layout. Choose the
 
 - [`image\tiff\uv_decode`](../../docs/core_catalog/bindings/image.lm2#L72316)
 
-  **Call shape:**
+  **Call shape [`uv_decode`](../../docs/core_catalog/bindings/image.lm2#L72316):**
 
   ```lm2
-  image\tiff\libtiff\uv_decode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -473,10 +473,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   Encode the supplied data and write it to the specified tile. There must be space for the data. The function clamps individual writes to a tile to the tile size, but does not (and can not) check that multiple writes to the same tile do not write more than tile size data.
 
-  **Call shape:**
+  **Call shape [`TIFFWriteEncodedTile`](../../docs/core_catalog/bindings/image.lm2#L71952):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteEncodedTile(tif := input_tif; tile := input_tile; data := input_data; cc := input_cc)
+  image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -489,10 +489,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   Write the supplied data to the specified strip. There must be space for the data; we don't check if strips overlap!
 
-  **Call shape:**
+  **Call shape [`TIFFWriteRawTile`](../../docs/core_catalog/bindings/image.lm2#L71962):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteRawTile(tif := input_tif; tile := input_tile; data := input_data; cc := input_cc)
+  image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -505,10 +505,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   Write and compress a tile of data. The tile is selected by the (x,y,z,s) coordinates.
 
-  **Call shape:**
+  **Call shape [`TIFFWriteTile`](../../docs/core_catalog/bindings/image.lm2#L72196):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteTile(tif := input_tif; buf := input_buf; x := input_x; y := input_y; z := input_z; s := input_s)
+  image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -532,10 +532,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   Encode the supplied data and write it to the specified strip.
 
-  **Call shape:**
+  **Call shape [`TIFFWriteEncodedStrip`](../../docs/core_catalog/bindings/image.lm2#L71900):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteEncodedStrip(tif := input_tif; strip := input_strip; data := input_data; cc := input_cc)
+  image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -548,10 +548,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   Write the supplied data to the specified strip.
 
-  **Call shape:**
+  **Call shape [`TIFFWriteRawStrip`](../../docs/core_catalog/bindings/image.lm2#L71909):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteRawStrip(tif := input_tif; strip := input_strip; data := input_data; cc := input_cc)
+  image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -575,10 +575,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   Return pointer to file write method.
 
-  **Call shape:**
+  **Call shape [`TIFFGetWriteProc`](../../docs/core_catalog/bindings/image.lm2#L72421):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetWriteProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetWriteProc(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -591,10 +591,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   Setup the raw data buffer used for encoding.
 
-  **Call shape:**
+  **Call shape [`TIFFWriteBufferSetup`](../../docs/core_catalog/bindings/image.lm2#L72140):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteBufferSetup(tif := input_tif; bp := input_bp; size := input_size)
+  image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -605,10 +605,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
 - [`image\tiff\TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L72164)
 
-  **Call shape:**
+  **Call shape [`TIFFWriteScanline`](../../docs/core_catalog/bindings/image.lm2#L72164):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteScanline(tif := input_tif; buf := input_buf; row := input_row; sample := input_sample)
+  image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,10 +631,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   Similar to TIFFWriteDirectory(), but if the directory has already been written once, it is relocated to the end of the file, in case it has changed in size. Note that this will result in the loss of the previously used directory space.
 
-  **Call shape:**
+  **Call shape [`TIFFRewriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L72639):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRewriteDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFRewriteDirectory(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -645,10 +645,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
 - [`image\tiff\TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L72237)
 
-  **Call shape:**
+  **Call shape [`TIFFWriteCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L72237):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteCustomDirectory(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -661,10 +661,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   Write the contents of the current directory to the specified file. This routine doesn't handle overwriting a directory with auxiliary storage that's been changed.
 
-  **Call shape:**
+  **Call shape [`TIFFWriteDirectory`](../../docs/core_catalog/bindings/image.lm2#L72651):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -688,10 +688,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   TIFF Library.
 
-  **Call shape:**
+  **Call shape [`TIFFFlush`](../../docs/core_catalog/bindings/image.lm2#L72763):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFlush(tif := input_tif)
+  image\tiff\libtiff\TIFFFlush(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -704,10 +704,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   Flush buffered data to the file.
 
-  **Call shape:**
+  **Call shape [`TIFFFlushData`](../../docs/core_catalog/bindings/image.lm2#L72769):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFlushData(tif := input_tif)
+  image\tiff\libtiff\TIFFFlushData(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -720,10 +720,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   Set the current write offset. This should only be used to set the offset to a known previous location (very carefully), or to 0 so that the next write gets appended to the end of the file.
 
-  **Call shape:**
+  **Call shape [`TIFFSetWriteOffset`](../../docs/core_catalog/bindings/image.lm2#L71548):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetWriteOffset(tif := input_tif; off := input_off)
+  image\tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -736,10 +736,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
   Verify file is writable and that the directory information is setup properly. In doing the latter we also "freeze" the state of the directory so that important information is not changed.
 
-  **Call shape:**
+  **Call shape [`TIFFWriteCheck`](../../docs/core_catalog/bindings/image.lm2#L72102):**
 
   ```lm2
-  image\tiff\libtiff\TIFFWriteCheck(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -760,10 +760,10 @@ Before writing, set dimensions, sample types and data organization through tags.
 
 - [`image\tiff\uv_encode`](../../docs/core_catalog/bindings/image.lm2#L71170)
 
-  **Call shape:**
+  **Call shape [`uv_encode`](../../docs/core_catalog/bindings/image.lm2#L71170):**
 
   ```lm2
-  image\tiff\libtiff\uv_encode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -798,10 +798,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   * This provides read/write access to the TIFFTagMethods within the TIFF * structure to application code without giving access to the private * TIFF structure.
 
-  **Call shape:**
+  **Call shape [`TIFFAccessTagMethods`](../../docs/core_catalog/bindings/image.lm2#L72662):**
 
   ```lm2
-  image\tiff\libtiff\TIFFAccessTagMethods(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -812,10 +812,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L70911)
 
-  **Call shape:**
+  **Call shape [`TIFFFieldDataType`](../../docs/core_catalog/bindings/image.lm2#L70911):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldDataType(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldDataType(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -826,10 +826,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L70938)
 
-  **Call shape:**
+  **Call shape [`TIFFFieldIsAnonymous`](../../docs/core_catalog/bindings/image.lm2#L70938):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldIsAnonymous(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -840,10 +840,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L70920)
 
-  **Call shape:**
+  **Call shape [`TIFFFieldName`](../../docs/core_catalog/bindings/image.lm2#L70920):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldName(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldName(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -854,10 +854,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L70943)
 
-  **Call shape:**
+  **Call shape [`TIFFFieldPassCount`](../../docs/core_catalog/bindings/image.lm2#L70943):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldPassCount(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldPassCount(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -870,10 +870,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Return size of count parameter of TIFFSetField() and TIFFGetField() and also if it is required: 0=none, 2=uint16_t, 4=uint32_t
 
-  **Call shape:**
+  **Call shape [`TIFFFieldSetGetCountSize`](../../docs/core_catalog/bindings/image.lm2#L70955):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldSetGetCountSize(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,10 +886,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Return internal storage size of TIFFSetGetFieldType in bytes. TIFFSetField() and TIFFGetField() have to provide the parameter accordingly. Replaces internal functions _TIFFDataSize() and _TIFFSetGetFieldSize() with now extern available function TIFFFieldSetGetSize().
 
-  **Call shape:**
+  **Call shape [`TIFFFieldSetGetSize`](../../docs/core_catalog/bindings/image.lm2#L70963):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldSetGetSize(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -900,10 +900,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L70929)
 
-  **Call shape:**
+  **Call shape [`TIFFFieldTag`](../../docs/core_catalog/bindings/image.lm2#L70929):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldTag(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldTag(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -914,10 +914,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L71459)
 
-  **Call shape:**
+  **Call shape [`TIFFFieldWithName`](../../docs/core_catalog/bindings/image.lm2#L71459):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldWithName(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -928,10 +928,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L71575)
 
-  **Call shape:**
+  **Call shape [`TIFFFieldWithTag`](../../docs/core_catalog/bindings/image.lm2#L71575):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldWithTag(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -942,10 +942,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L71692)
 
-  **Call shape:**
+  **Call shape [`TIFFFindField`](../../docs/core_catalog/bindings/image.lm2#L71692):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFindField(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -956,7 +956,7 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFGetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_2b008a5394fb44b1)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `TIFFGetField`:** variadic arguments require a finite typed specialization
 
   Source: [tiffio.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L388)
 
@@ -964,7 +964,7 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFGetFieldDefaulted`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_b4fcd502ccb905ce)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `TIFFGetFieldDefaulted`:** variadic arguments require a finite typed specialization
 
   Source: [tiffio.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L390)
 
@@ -974,10 +974,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   * Stuff, related to tag handling and creating custom tags.
 
-  **Call shape:**
+  **Call shape [`TIFFGetTagListCount`](../../docs/core_catalog/bindings/image.lm2#L72589):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetTagListCount(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -988,10 +988,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L72086)
 
-  **Call shape:**
+  **Call shape [`TIFFGetTagListEntry`](../../docs/core_catalog/bindings/image.lm2#L72086):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetTagListEntry(arg1 := input_arg1; tag_index := input_tag_index)
+  image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1002,10 +1002,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L71447)
 
-  **Call shape:**
+  **Call shape [`TIFFMergeFieldInfo`](../../docs/core_catalog/bindings/image.lm2#L71447):**
 
   ```lm2
-  image\tiff\libtiff\TIFFMergeFieldInfo(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1018,10 +1018,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Whether a warning should be emitted when encountering a unknown tag. Default is FALSE since libtiff 4.7.1
 
-  **Call shape:**
+  **Call shape [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../../docs/core_catalog/bindings/image.lm2#L71341):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(opts := input_opts; warn_about_unknown_tags := input_warn_about_unknown_tags)
+  image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1032,7 +1032,7 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFSetField`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_ab3690704a5f8f8a)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `TIFFSetField`:** variadic arguments require a finite typed specialization
 
   Source: [tiffio.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L453)
 
@@ -1040,10 +1040,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L70901)
 
-  **Call shape:**
+  **Call shape [`TIFFSetTagExtender`](../../docs/core_catalog/bindings/image.lm2#L70901):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetTagExtender(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1056,10 +1056,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Clear the contents of the field in the internal structure.
 
-  **Call shape:**
+  **Call shape [`TIFFUnsetField`](../../docs/core_catalog/bindings/image.lm2#L71587):**
 
   ```lm2
-  image\tiff\libtiff\TIFFUnsetField(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1072,10 +1072,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Like TIFFGetField, but taking a varargs parameter list. This routine is useful for building higher-level interfaces on top of the library.
 
-  **Call shape:**
+  **Call shape [`TIFFVGetField`](../../docs/core_catalog/bindings/image.lm2#L71850):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVGetField(tif := input_tif; tag := input_tag; ap := input_ap)
+  image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1088,10 +1088,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Like TIFFGetField, but return any default value if the tag is not present in the directory.
 
-  **Call shape:**
+  **Call shape [`TIFFVGetFieldDefaulted`](../../docs/core_catalog/bindings/image.lm2#L71858):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVGetFieldDefaulted(tif := input_tif; tag := input_tag; ap := input_ap)
+  image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1104,10 +1104,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Like TIFFSetField, but taking a varargs parameter list. This routine is useful for building higher-level interfaces on top of the library.
 
-  **Call shape:**
+  **Call shape [`TIFFVSetField`](../../docs/core_catalog/bindings/image.lm2#L71835):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVSetField(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1118,10 +1118,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L70948)
 
-  **Call shape:**
+  **Call shape [`TIFFFieldReadCount`](../../docs/core_catalog/bindings/image.lm2#L70948):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldReadCount(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1132,10 +1132,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L70968)
 
-  **Call shape:**
+  **Call shape [`TIFFFieldWriteCount`](../../docs/core_catalog/bindings/image.lm2#L70968):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFieldWriteCount(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1162,10 +1162,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Similar to TIFFWriteDirectory(), writes the directory out but leaves all data structures in memory so that it can be written again. This will make a partially written TIFF file readable before it is successfully completed/closed.
 
-  **Call shape:**
+  **Call shape [`TIFFCheckpointDirectory`](../../docs/core_catalog/bindings/image.lm2#L72537):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCheckpointDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1176,10 +1176,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L71433)
 
-  **Call shape:**
+  **Call shape [`TIFFCreateCustomDirectory`](../../docs/core_catalog/bindings/image.lm2#L71433):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateCustomDirectory(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1192,10 +1192,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Setup for a new directory. Should we automatically call TIFFWriteDirectory() if the current one is dirty?
 
-  **Call shape:**
+  **Call shape [`TIFFCreateDirectory`](../../docs/core_catalog/bindings/image.lm2#L72543):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1206,10 +1206,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L72548)
 
-  **Call shape:**
+  **Call shape [`TIFFCreateEXIFDirectory`](../../docs/core_catalog/bindings/image.lm2#L72548):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateEXIFDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1222,10 +1222,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Creates the EXIF GPS custom directory
 
-  **Call shape:**
+  **Call shape [`TIFFCreateGPSDirectory`](../../docs/core_catalog/bindings/image.lm2#L72554):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCreateGPSDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1238,10 +1238,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Return file offset of the current directory.
 
-  **Call shape:**
+  **Call shape [`TIFFCurrentDirOffset`](../../docs/core_catalog/bindings/image.lm2#L72525):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentDirOffset(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1254,10 +1254,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Return index of the current directory.
 
-  **Call shape:**
+  **Call shape [`TIFFCurrentDirectory`](../../docs/core_catalog/bindings/image.lm2#L72471):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1270,10 +1270,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Release storage associated with a directory.
 
-  **Call shape:**
+  **Call shape [`TIFFFreeDirectory`](../../docs/core_catalog/bindings/image.lm2#L72671):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFreeDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1286,10 +1286,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Return the value of the TileOffsets/StripOffsets array for the specified tile/strile
 
-  **Call shape:**
+  **Call shape [`TIFFGetStrileOffset`](../../docs/core_catalog/bindings/image.lm2#L71655):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileOffset(tif := input_tif; strile := input_strile)
+  image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1302,10 +1302,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Return the value of the TileOffsets/StripOffsets array for the specified tile/strile
 
-  **Call shape:**
+  **Call shape [`TIFFGetStrileOffsetWithErr`](../../docs/core_catalog/bindings/image.lm2#L72041):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileOffsetWithErr(tif := input_tif; strile := input_strile; pbErr := input_pbErr)
+  image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1318,10 +1318,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Return an indication of whether or not we are at the last directory in the file.
 
-  **Call shape:**
+  **Call shape [`TIFFLastDirectory`](../../docs/core_catalog/bindings/image.lm2#L72631):**
 
   ```lm2
-  image\tiff\libtiff\TIFFLastDirectory(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFLastDirectory(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1334,10 +1334,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Print the contents of the current directory to the specified stdio file stream.
 
-  **Call shape:**
+  **Call shape [`TIFFPrintDirectory`](../../docs/core_catalog/bindings/image.lm2#L72210):**
 
   ```lm2
-  image\tiff\libtiff\TIFFPrintDirectory(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1350,10 +1350,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Set the n-th directory as the current directory. NB: Directories are numbered starting at 0.
 
-  **Call shape:**
+  **Call shape [`TIFFSetDirectory`](../../docs/core_catalog/bindings/image.lm2#L71495):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetDirectory(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1366,10 +1366,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Set the current directory to be the directory located at the specified file offset. This interface is used mainly to access directories linked with the SubIFD tag (e.g. thumbnail images).
 
-  **Call shape:**
+  **Call shape [`TIFFSetSubDirectory`](../../docs/core_catalog/bindings/image.lm2#L72055):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetSubDirectory(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1382,10 +1382,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Unlink the specified directory from the directory chain. Note: First directory starts with number dirn=1. This is different to TIFFSetDirectory() where the first directory starts with zero.
 
-  **Call shape:**
+  **Call shape [`TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L71503):**
 
   ```lm2
-  image\tiff\libtiff\TIFFUnlinkDirectory(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1408,10 +1408,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   This is an advanced writing function that must be used in a particular sequence, and generally together with TIFFForceStrileArrayWriting(), to make its intended effect. Its aim is to modify the location where the [Strip/Tile][Offsets/ByteCounts] arrays are located in the file. More precisely, when TIFFWriteCheck() will be called, the tag entries for those arrays will be written with type = count = offset = 0 as a temporary value.
 
-  **Call shape:**
+  **Call shape [`TIFFDeferStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L72563):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDeferStrileArrayWriting(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1424,10 +1424,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   This is an advanced writing function that must be used in a particular sequence, and together with TIFFDeferStrileArrayWriting(), to make its intended effect. Its aim is to force the writing of the [Strip/Tile][Offsets/ByteCounts] arrays at the end of the file, when they have not yet been rewritten.
 
-  **Call shape:**
+  **Call shape [`TIFFForceStrileArrayWriting`](../../docs/core_catalog/bindings/image.lm2#L72577):**
 
   ```lm2
-  image\tiff\libtiff\TIFFForceStrileArrayWriting(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1440,10 +1440,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Return the value of the TileByteCounts/StripByteCounts array for the specified tile/strile
 
-  **Call shape:**
+  **Call shape [`TIFFGetStrileByteCount`](../../docs/core_catalog/bindings/image.lm2#L71648):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileByteCount(tif := input_tif; strile := input_strile)
+  image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1456,10 +1456,10 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   Return the value of the TileByteCounts/StripByteCounts array for the specified tile/strile
 
-  **Call shape:**
+  **Call shape [`TIFFGetStrileByteCountWithErr`](../../docs/core_catalog/bindings/image.lm2#L72033):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetStrileByteCountWithErr(tif := input_tif; strile := input_strile; pbErr := input_pbErr)
+  image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1487,10 +1487,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Check an (x,y,z,s) coordinate against the image bounds.
 
-  **Call shape:**
+  **Call shape [`TIFFCheckTile`](../../docs/core_catalog/bindings/image.lm2#L71744):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCheckTile(tif := input_tif; x := input_x; y := input_y; z := input_z; s := input_s)
+  image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1503,10 +1503,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Compute which strip a (row,sample) value is in.
 
-  **Call shape:**
+  **Call shape [`TIFFComputeStrip`](../../docs/core_catalog/bindings/image.lm2#L71707):**
 
   ```lm2
-  image\tiff\libtiff\TIFFComputeStrip(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1519,10 +1519,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Compute which tile an (x,y,z,s) value is in.
 
-  **Call shape:**
+  **Call shape [`TIFFComputeTile`](../../docs/core_catalog/bindings/image.lm2#L71726):**
 
   ```lm2
-  image\tiff\libtiff\TIFFComputeTile(tif := input_tif; x := input_x; y := input_y; z := input_z; s := input_s)
+  image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1535,10 +1535,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Return current row being read/written.
 
-  **Call shape:**
+  **Call shape [`TIFFCurrentRow`](../../docs/core_catalog/bindings/image.lm2#L72497):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentRow(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCurrentRow(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1551,10 +1551,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Return current strip.
 
-  **Call shape:**
+  **Call shape [`TIFFCurrentStrip`](../../docs/core_catalog/bindings/image.lm2#L72503):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentStrip(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1567,10 +1567,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Return current tile.
 
-  **Call shape:**
+  **Call shape [`TIFFCurrentTile`](../../docs/core_catalog/bindings/image.lm2#L72710):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCurrentTile(tif := input_tif)
+  image\tiff\libtiff\TIFFCurrentTile(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1583,10 +1583,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Compute a default strip size based on the image characteristics and a requested value. If the request is <1 then we choose a strip size according to certain heuristics.
 
-  **Call shape:**
+  **Call shape [`TIFFDefaultStripSize`](../../docs/core_catalog/bindings/image.lm2#L71636):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDefaultStripSize(tif := input_tif; request := input_request)
+  image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1599,10 +1599,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Compute a default tile size based on the image characteristics and a requested value. If a request is <1 then we choose a size according to certain heuristics.
 
-  **Call shape:**
+  **Call shape [`TIFFDefaultTileSize`](../../docs/core_catalog/bindings/image.lm2#L72225):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDefaultTileSize(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1615,10 +1615,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Return pointer to file size requesting method.
 
-  **Call shape:**
+  **Call shape [`TIFFGetSizeProc`](../../docs/core_catalog/bindings/image.lm2#L72441):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetSizeProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1631,10 +1631,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Count the number of directories in a file.
 
-  **Call shape:**
+  **Call shape [`TIFFNumberOfDirectories`](../../docs/core_catalog/bindings/image.lm2#L72477):**
 
   ```lm2
-  image\tiff\libtiff\TIFFNumberOfDirectories(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1647,10 +1647,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Compute how many strips are in an image.
 
-  **Call shape:**
+  **Call shape [`TIFFNumberOfStrips`](../../docs/core_catalog/bindings/image.lm2#L72509):**
 
   ```lm2
-  image\tiff\libtiff\TIFFNumberOfStrips(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1663,10 +1663,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Compute how many tiles are in an image.
 
-  **Call shape:**
+  **Call shape [`TIFFNumberOfTiles`](../../docs/core_catalog/bindings/image.lm2#L72515):**
 
   ```lm2
-  image\tiff\libtiff\TIFFNumberOfTiles(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1677,10 +1677,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
 - [`image\tiff\TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L71666)
 
-  **Call shape:**
+  **Call shape [`TIFFRawStripSize`](../../docs/core_catalog/bindings/image.lm2#L71666):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRawStripSize(tif := input_tif; strip := input_strip)
+  image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1693,10 +1693,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Compute the # bytes in a raw strip.
 
-  **Call shape:**
+  **Call shape [`TIFFRawStripSize64`](../../docs/core_catalog/bindings/image.lm2#L71678):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRawStripSize64(tif := input_tif; strip := input_strip)
+  image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1707,10 +1707,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
 - [`image\tiff\TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L72685)
 
-  **Call shape:**
+  **Call shape [`TIFFScanlineSize`](../../docs/core_catalog/bindings/image.lm2#L72685):**
 
   ```lm2
-  image\tiff\libtiff\TIFFScanlineSize(tif := input_tif)
+  image\tiff\libtiff\TIFFScanlineSize(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1723,10 +1723,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Return the number of bytes to read/write in a call to one of the scanline-oriented i/o routines. Note that this number may be 1/samples-per-pixel if data is stored as separate planes. The ScanlineSize in case of YCbCrSubsampling is defined as the strip size divided by the strip height, i.e. the size of a pack of vertical subsampling lines divided by vertical subsampling. It should thus make sense when multiplied by a multiple of vertical subsampling.
 
-  **Call shape:**
+  **Call shape [`TIFFScanlineSize64`](../../docs/core_catalog/bindings/image.lm2#L72735):**
 
   ```lm2
-  image\tiff\libtiff\TIFFScanlineSize64(tif := input_tif)
+  image\tiff\libtiff\TIFFScanlineSize64(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1737,10 +1737,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
 - [`image\tiff\TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L72644)
 
-  **Call shape:**
+  **Call shape [`TIFFSetupStrips`](../../docs/core_catalog/bindings/image.lm2#L72644):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetupStrips(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSetupStrips(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1751,10 +1751,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
 - [`image\tiff\TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L72690)
 
-  **Call shape:**
+  **Call shape [`TIFFStripSize`](../../docs/core_catalog/bindings/image.lm2#L72690):**
 
   ```lm2
-  image\tiff\libtiff\TIFFStripSize(tif := input_tif)
+  image\tiff\libtiff\TIFFStripSize(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1767,10 +1767,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Compute the # bytes in a (row-aligned) strip.
 
-  **Call shape:**
+  **Call shape [`TIFFStripSize64`](../../docs/core_catalog/bindings/image.lm2#L72741):**
 
   ```lm2
-  image\tiff\libtiff\TIFFStripSize64(tif := input_tif)
+  image\tiff\libtiff\TIFFStripSize64(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1781,10 +1781,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
 - [`image\tiff\TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L72695)
 
-  **Call shape:**
+  **Call shape [`TIFFTileRowSize`](../../docs/core_catalog/bindings/image.lm2#L72695):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileRowSize(tif := input_tif)
+  image\tiff\libtiff\TIFFTileRowSize(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1797,10 +1797,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Compute the # bytes in each row of a tile.
 
-  **Call shape:**
+  **Call shape [`TIFFTileRowSize64`](../../docs/core_catalog/bindings/image.lm2#L72747):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileRowSize64(tif := input_tif)
+  image\tiff\libtiff\TIFFTileRowSize64(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1811,10 +1811,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
 - [`image\tiff\TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L72700)
 
-  **Call shape:**
+  **Call shape [`TIFFTileSize`](../../docs/core_catalog/bindings/image.lm2#L72700):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileSize(tif := input_tif)
+  image\tiff\libtiff\TIFFTileSize(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1827,10 +1827,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Compute the # bytes in a row-aligned tile.
 
-  **Call shape:**
+  **Call shape [`TIFFTileSize64`](../../docs/core_catalog/bindings/image.lm2#L72753):**
 
   ```lm2
-  image\tiff\libtiff\TIFFTileSize64(tif := input_tif)
+  image\tiff\libtiff\TIFFTileSize64(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1841,10 +1841,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
 - [`image\tiff\TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L71598)
 
-  **Call shape:**
+  **Call shape [`TIFFVStripSize`](../../docs/core_catalog/bindings/image.lm2#L71598):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVStripSize(tif := input_tif; nrows := input_nrows)
+  image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1857,10 +1857,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Compute the # bytes in a variable height, row-aligned strip.
 
-  **Call shape:**
+  **Call shape [`TIFFVStripSize64`](../../docs/core_catalog/bindings/image.lm2#L71616):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVStripSize64(tif := input_tif; nrows := input_nrows)
+  image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1871,10 +1871,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
 - [`image\tiff\TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L71604)
 
-  **Call shape:**
+  **Call shape [`TIFFVTileSize`](../../docs/core_catalog/bindings/image.lm2#L71604):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVTileSize(tif := input_tif; nrows := input_nrows)
+  image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1887,10 +1887,10 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
 
   Compute the # bytes in a variable length, row-aligned tile.
 
-  **Call shape:**
+  **Call shape [`TIFFVTileSize64`](../../docs/core_catalog/bindings/image.lm2#L71623):**
 
   ```lm2
-  image\tiff\libtiff\TIFFVTileSize64(tif := input_tif; nrows := input_nrows)
+  image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1924,10 +1924,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   Allocate conversion state structures and make look_up tables for the Yr,Yb,Yg <=> r,g,b conversions.
 
-  **Call shape:**
+  **Call shape [`TIFFCIELabToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L71233):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCIELabToRGBInit(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1940,10 +1940,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   Convert color value from the CIE L*a*b* 1976 space to CIE XYZ.
 
-  **Call shape:**
+  **Call shape [`TIFFCIELabToXYZ`](../../docs/core_catalog/bindings/image.lm2#L71255):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCIELabToXYZ(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1954,10 +1954,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L71357)
 
-  **Call shape:**
+  **Call shape [`TIFFRGBAImageBegin`](../../docs/core_catalog/bindings/image.lm2#L71357):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageBegin(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1968,10 +1968,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L72820)
 
-  **Call shape:**
+  **Call shape [`TIFFRGBAImageEnd`](../../docs/core_catalog/bindings/image.lm2#L72820):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageEnd(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1982,10 +1982,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L71373)
 
-  **Call shape:**
+  **Call shape [`TIFFRGBAImageGet`](../../docs/core_catalog/bindings/image.lm2#L71373):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageGet(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+  image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1996,10 +1996,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L71421)
 
-  **Call shape:**
+  **Call shape [`TIFFRGBAImageOK`](../../docs/core_catalog/bindings/image.lm2#L71421):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRGBAImageOK(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2010,10 +2010,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L72281)
 
-  **Call shape:**
+  **Call shape [`TIFFReverseBits`](../../docs/core_catalog/bindings/image.lm2#L72281):**
 
   ```lm2
-  image\tiff\libtiff\TIFFReverseBits(cp := input_cp; n := input_n)
+  image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2024,10 +2024,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L72302)
 
-  **Call shape:**
+  **Call shape [`TIFFSwabArrayOfDouble`](../../docs/core_catalog/bindings/image.lm2#L72302):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfDouble(dp := input_dp; n := input_n)
+  image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2038,10 +2038,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L72327)
 
-  **Call shape:**
+  **Call shape [`TIFFSwabArrayOfFloat`](../../docs/core_catalog/bindings/image.lm2#L72327):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfFloat(fp := input_fp; n := input_n)
+  image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2052,10 +2052,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L72259)
 
-  **Call shape:**
+  **Call shape [`TIFFSwabArrayOfLong`](../../docs/core_catalog/bindings/image.lm2#L72259):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfLong(lp := input_lp; n := input_n)
+  image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2066,10 +2066,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L72270)
 
-  **Call shape:**
+  **Call shape [`TIFFSwabArrayOfLong8`](../../docs/core_catalog/bindings/image.lm2#L72270):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfLong8(lp := input_lp; n := input_n)
+  image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2080,10 +2080,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L72248)
 
-  **Call shape:**
+  **Call shape [`TIFFSwabArrayOfShort`](../../docs/core_catalog/bindings/image.lm2#L72248):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfShort(wp := input_wp; n := input_n)
+  image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2094,10 +2094,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L72291)
 
-  **Call shape:**
+  **Call shape [`TIFFSwabArrayOfTriples`](../../docs/core_catalog/bindings/image.lm2#L72291):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabArrayOfTriples(tp := input_tp; n := input_n)
+  image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2108,10 +2108,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L72857)
 
-  **Call shape:**
+  **Call shape [`TIFFSwabDouble`](../../docs/core_catalog/bindings/image.lm2#L72857):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabDouble(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSwabDouble(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2122,10 +2122,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L72866)
 
-  **Call shape:**
+  **Call shape [`TIFFSwabFloat`](../../docs/core_catalog/bindings/image.lm2#L72866):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabFloat(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSwabFloat(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2136,10 +2136,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L72839)
 
-  **Call shape:**
+  **Call shape [`TIFFSwabLong`](../../docs/core_catalog/bindings/image.lm2#L72839):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabLong(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSwabLong(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2150,10 +2150,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L72848)
 
-  **Call shape:**
+  **Call shape [`TIFFSwabLong8`](../../docs/core_catalog/bindings/image.lm2#L72848):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabLong8(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSwabLong8(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2166,10 +2166,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   TIFF Library Bit & Byte Swapping Support.
 
-  **Call shape:**
+  **Call shape [`TIFFSwabShort`](../../docs/core_catalog/bindings/image.lm2#L72830):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSwabShort(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSwabShort(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2182,10 +2182,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   Convert color value from the XYZ space to RGB.
 
-  **Call shape:**
+  **Call shape [`TIFFXYZToRGB`](../../docs/core_catalog/bindings/image.lm2#L71277):**
 
   ```lm2
-  image\tiff\libtiff\TIFFXYZToRGB(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2198,10 +2198,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   Initialize the YCbCr->RGB conversion tables. The conversion is done according to the 6.0 spec:
 
-  **Call shape:**
+  **Call shape [`TIFFYCbCrToRGBInit`](../../docs/core_catalog/bindings/image.lm2#L71409):**
 
   ```lm2
-  image\tiff\libtiff\TIFFYCbCrToRGBInit(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2212,10 +2212,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L71394)
 
-  **Call shape:**
+  **Call shape [`TIFFYCbCrtoRGB`](../../docs/core_catalog/bindings/image.lm2#L71394):**
 
   ```lm2
-  image\tiff\libtiff\TIFFYCbCrtoRGB(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+  image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2226,10 +2226,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L72356)
 
-  **Call shape:**
+  **Call shape [`XYZtoRGB24`](../../docs/core_catalog/bindings/image.lm2#L72356):**
 
   ```lm2
-  image\tiff\libtiff\XYZtoRGB24(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2240,10 +2240,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L71182)
 
-  **Call shape:**
+  **Call shape [`LogL10fromY`](../../docs/core_catalog/bindings/image.lm2#L71182):**
 
   ```lm2
-  image\tiff\libtiff\LogL10fromY(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2262,16 +2262,24 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
   Source-grounded example from the component help. Expected result: 0.0. Execution: NOT_RUN.
 
+  **Call shape [`LogL10toY`](../../docs/core_catalog/bindings/image.lm2#L71021):**
+
+  ```lm2
+  image\tiff\libtiff\LogL10toY(input_arg1)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [tiffio.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L617)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_a5bc24f63861b7ce).
 
 - [`image\tiff\LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L71188)
 
-  **Call shape:**
+  **Call shape [`LogL16fromY`](../../docs/core_catalog/bindings/image.lm2#L71188):**
 
   ```lm2
-  image\tiff\libtiff\LogL16fromY(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2282,10 +2290,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L71026)
 
-  **Call shape:**
+  **Call shape [`LogL16toY`](../../docs/core_catalog/bindings/image.lm2#L71026):**
 
   ```lm2
-  image\tiff\libtiff\LogL16toY(arg1 := input_arg1)
+  image\tiff\libtiff\LogL16toY(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2296,10 +2304,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L72339)
 
-  **Call shape:**
+  **Call shape [`LogLuv24fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L72339):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv24fromXYZ(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2310,10 +2318,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L71150)
 
-  **Call shape:**
+  **Call shape [`LogLuv24toXYZ`](../../docs/core_catalog/bindings/image.lm2#L71150):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv24toXYZ(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2324,10 +2332,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L72345)
 
-  **Call shape:**
+  **Call shape [`LogLuv32fromXYZ`](../../docs/core_catalog/bindings/image.lm2#L72345):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv32fromXYZ(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2338,10 +2346,10 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
 
 - [`image\tiff\LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L71156)
 
-  **Call shape:**
+  **Call shape [`LogLuv32toXYZ`](../../docs/core_catalog/bindings/image.lm2#L71156):**
 
   ```lm2
-  image\tiff\libtiff\LogLuv32toXYZ(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2361,7 +2369,7 @@ Examples:
         int: arg1 0
         return: double
         run:
-            return: image\tiff\LogL10toY(arg1 := arg1)
+            return: image\tiff\LogL10toY(arg1)
 ```
 
 With these initialized values, the call in CODE is:
@@ -2411,10 +2419,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Auxiliary function to free the TIFF structure. Given structure will be completely freed, so you should save opened file handle and pointer to the close procedure in external variables before calling _TIFFCleanup(), if you will need these ones to close the file.
 
-  **Call shape:**
+  **Call shape [`TIFFCleanup`](../../docs/core_catalog/bindings/image.lm2#L72787):**
 
   ```lm2
-  image\tiff\libtiff\TIFFCleanup(tif := input_tif)
+  image\tiff\libtiff\TIFFCleanup(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2425,10 +2433,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L71054)
 
-  **Call shape:**
+  **Call shape [`TIFFClientOpen`](../../docs/core_catalog/bindings/image.lm2#L71054):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClientOpen(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9; arg10 := input_arg10)
+  image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2439,10 +2447,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71084)
 
-  **Call shape:**
+  **Call shape [`TIFFClientOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71084):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClientOpenExt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9; arg10 := input_arg10; opts := input_opts)
+  image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2455,10 +2463,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return open file's clientdata.
 
-  **Call shape:**
+  **Call shape [`TIFFClientdata`](../../docs/core_catalog/bindings/image.lm2#L72487):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClientdata(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFClientdata(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2471,10 +2479,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Close a previously opened TIFF file.
 
-  **Call shape:**
+  **Call shape [`TIFFClose`](../../docs/core_catalog/bindings/image.lm2#L72793):**
 
   ```lm2
-  image\tiff\libtiff\TIFFClose(tif := input_tif)
+  image\tiff\libtiff\TIFFClose(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2485,10 +2493,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L71202)
 
-  **Call shape:**
+  **Call shape [`TIFFFdOpen`](../../docs/core_catalog/bindings/image.lm2#L71202):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFdOpen(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2499,10 +2507,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71218)
 
-  **Call shape:**
+  **Call shape [`TIFFFdOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71218):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFdOpenExt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; opts := input_opts)
+  image\tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2515,10 +2523,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return open file's name.
 
-  **Call shape:**
+  **Call shape [`TIFFFileName`](../../docs/core_catalog/bindings/image.lm2#L72461):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFileName(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFileName(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2531,10 +2539,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return open file's I/O descriptor.
 
-  **Call shape:**
+  **Call shape [`TIFFFileno`](../../docs/core_catalog/bindings/image.lm2#L72569):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFileno(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFileno(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2545,10 +2553,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L71482)
 
-  **Call shape:**
+  **Call shape [`TIFFGetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L71482):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetClientInfo(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2561,10 +2569,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return pointer to file close method.
 
-  **Call shape:**
+  **Call shape [`TIFFGetCloseProc`](../../docs/core_catalog/bindings/image.lm2#L72395):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetCloseProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2577,10 +2585,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return read/write mode.
 
-  **Call shape:**
+  **Call shape [`TIFFGetMode`](../../docs/core_catalog/bindings/image.lm2#L72583):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetMode(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetMode(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2593,10 +2601,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Open a TIFF file for read/writing.
 
-  **Call shape:**
+  **Call shape [`TIFFOpen`](../../docs/core_catalog/bindings/image.lm2#L70981):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpen(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2607,10 +2615,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71098)
 
-  **Call shape:**
+  **Call shape [`TIFFOpenExt`](../../docs/core_catalog/bindings/image.lm2#L71098):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenExt(arg1 := input_arg1; arg2 := input_arg2; opts := input_opts)
+  image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2621,7 +2629,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L72384)
 
-  **Call shape:**
+  **Call shape [`TIFFOpenOptionsAlloc`](../../docs/core_catalog/bindings/image.lm2#L72384):**
 
   ```lm2
   image\tiff\libtiff\TIFFOpenOptionsAlloc()
@@ -2635,10 +2643,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L72811)
 
-  **Call shape:**
+  **Call shape [`TIFFOpenOptionsFree`](../../docs/core_catalog/bindings/image.lm2#L72811):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsFree(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2649,10 +2657,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L71290)
 
-  **Call shape:**
+  **Call shape [`TIFFOpenOptionsSetErrorHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L71290):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(opts := input_opts; handler := input_handler; errorhandler_user_data := input_errorhandler_user_data)
+  image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2665,10 +2673,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Define a limit in bytes for the cumulated memory allocations done by libtiff on a given TIFF handle. If max_cumulated_mem_alloc is set to 0, which is the default, no other limit that the underlying _TIFFmalloc() or TIFFOpenOptionsSetMaxSingleMemAlloc() will be applied.
 
-  **Call shape:**
+  **Call shape [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L71316):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(opts := input_opts; max_cumulated_mem_alloc := input_max_cumulated_mem_alloc)
+  image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2681,10 +2689,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Define a limit in bytes for a single memory allocation done by libtiff. If max_single_mem_alloc is set to 0, which is the default, no other limit that the underlying _TIFFmalloc() or TIFFOpenOptionsSetMaxCumulatedMemAlloc() will be applied.
 
-  **Call shape:**
+  **Call shape [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../../docs/core_catalog/bindings/image.lm2#L71329):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(opts := input_opts; max_single_mem_alloc := input_max_single_mem_alloc)
+  image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2695,10 +2703,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L71302)
 
-  **Call shape:**
+  **Call shape [`TIFFOpenOptionsSetWarningHandlerExtR`](../../docs/core_catalog/bindings/image.lm2#L71302):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(opts := input_opts; handler := input_handler; warnhandler_user_data := input_warnhandler_user_data)
+  image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2711,10 +2719,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Open a TIFF file with a Unicode filename, for read/writing.
 
-  **Call shape:**
+  **Call shape [`TIFFOpenW`](../../docs/core_catalog/bindings/image.lm2#L71111):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenW(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2725,10 +2733,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L71125)
 
-  **Call shape:**
+  **Call shape [`TIFFOpenWExt`](../../docs/core_catalog/bindings/image.lm2#L71125):**
 
   ```lm2
-  image\tiff\libtiff\TIFFOpenWExt(arg1 := input_arg1; arg2 := input_arg2; opts := input_opts)
+  image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2739,10 +2747,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L72115)
 
-  **Call shape:**
+  **Call shape [`TIFFSetClientInfo`](../../docs/core_catalog/bindings/image.lm2#L72115):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetClientInfo(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2755,10 +2763,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Set open file's clientdata, and return previous value.
 
-  **Call shape:**
+  **Call shape [`TIFFSetClientdata`](../../docs/core_catalog/bindings/image.lm2#L71516):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetClientdata(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2771,10 +2779,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Set the file name.
 
-  **Call shape:**
+  **Call shape [`TIFFSetFileName`](../../docs/core_catalog/bindings/image.lm2#L71471):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetFileName(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2787,10 +2795,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Set open file's I/O descriptor, and return previous value.
 
-  **Call shape:**
+  **Call shape [`TIFFSetFileno`](../../docs/core_catalog/bindings/image.lm2#L72068):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetFileno(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2803,10 +2811,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return read/write mode.
 
-  **Call shape:**
+  **Call shape [`TIFFSetMode`](../../docs/core_catalog/bindings/image.lm2#L72075):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetMode(arg1 := input_arg1; arg2 := input_arg2)
+  image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2830,7 +2838,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFError`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_e592f8646a758913)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `TIFFError`:** variadic arguments require a finite typed specialization
 
   Source: [tiffio.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L498)
 
@@ -2838,7 +2846,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFErrorExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_44446e60d02774c0)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `TIFFErrorExt`:** variadic arguments require a finite typed specialization
 
   Source: [tiffio.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L500)
 
@@ -2846,7 +2854,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFErrorExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_41497ac628389a63)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `TIFFErrorExtR`:** variadic arguments require a finite typed specialization
 
   Source: [tiffio.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L513)
 
@@ -2854,10 +2862,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L70991)
 
-  **Call shape:**
+  **Call shape [`TIFFFindCODEC`](../../docs/core_catalog/bindings/image.lm2#L70991):**
 
   ```lm2
-  image\tiff\libtiff\TIFFFindCODEC(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFFindCODEC(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2873,7 +2881,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   **Result:** returns array of TIFFCodec records (the last record should be NULL)
   or NULL if function failed.
 
-  **Call shape:**
+  **Call shape [`TIFFGetConfiguredCODECs`](../../docs/core_catalog/bindings/image.lm2#L72376):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetConfiguredCODECs()
@@ -2887,7 +2895,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L72365)
 
-  **Call shape:**
+  **Call shape [`TIFFGetVersion`](../../docs/core_catalog/bindings/image.lm2#L72365):**
 
   ```lm2
   image\tiff\libtiff\TIFFGetVersion()
@@ -2906,10 +2914,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   **Result:** returns 1 if the codec is configured and working. Otherwise
   0 will be returned.
 
-  **Call shape:**
+  **Call shape [`TIFFIsCODECConfigured`](../../docs/core_catalog/bindings/image.lm2#L71002):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsCODECConfigured(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2920,10 +2928,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L71139)
 
-  **Call shape:**
+  **Call shape [`TIFFRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L71139):**
 
   ```lm2
-  image\tiff\libtiff\TIFFRegisterCODEC(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2934,10 +2942,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L70871)
 
-  **Call shape:**
+  **Call shape [`TIFFSetErrorHandler`](../../docs/core_catalog/bindings/image.lm2#L70871):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetErrorHandler(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2948,10 +2956,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L70886)
 
-  **Call shape:**
+  **Call shape [`TIFFSetErrorHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L70886):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetErrorHandlerExt(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2962,10 +2970,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L70876)
 
-  **Call shape:**
+  **Call shape [`TIFFSetWarningHandler`](../../docs/core_catalog/bindings/image.lm2#L70876):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetWarningHandler(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2976,10 +2984,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L70891)
 
-  **Call shape:**
+  **Call shape [`TIFFSetWarningHandlerExt`](../../docs/core_catalog/bindings/image.lm2#L70891):**
 
   ```lm2
-  image\tiff\libtiff\TIFFSetWarningHandlerExt(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2990,10 +2998,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L72802)
 
-  **Call shape:**
+  **Call shape [`TIFFUnRegisterCODEC`](../../docs/core_catalog/bindings/image.lm2#L72802):**
 
   ```lm2
-  image\tiff\libtiff\TIFFUnRegisterCODEC(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3004,7 +3012,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFWarning`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_fed3a927e75c05ae)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `TIFFWarning`:** variadic arguments require a finite typed specialization
 
   Source: [tiffio.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L502)
 
@@ -3012,7 +3020,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFWarningExt`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_5b4acd641e597672)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `TIFFWarningExt`:** variadic arguments require a finite typed specialization
 
   Source: [tiffio.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L504)
 
@@ -3020,7 +3028,7 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFWarningExtR`](../../docs/core_catalog/bindings/help/knowledge_extra_libtiff.md#method-capi_3800512ee49a1863)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `TIFFWarningExtR`:** variadic arguments require a finite typed specialization
 
   Source: [tiffio.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L511)
 
@@ -3041,10 +3049,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   table of tag datatype widths within TIFF file.
 
-  **Call shape:**
+  **Call shape [`TIFFDataWidth`](../../docs/core_catalog/bindings/image.lm2#L70861):**
 
   ```lm2
-  image\tiff\libtiff\TIFFDataWidth(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFDataWidth(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3055,10 +3063,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L71012)
 
-  **Call shape:**
+  **Call shape [`TIFFGetBitRevTable`](../../docs/core_catalog/bindings/image.lm2#L71012):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetBitRevTable(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3069,10 +3077,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
 - [`image\tiff\TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L72719)
 
-  **Call shape:**
+  **Call shape [`TIFFGetMaxCompressionRatio`](../../docs/core_catalog/bindings/image.lm2#L72719):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetMaxCompressionRatio(tif := input_tif)
+  image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3085,10 +3093,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return nonzero if given file was written in big-endian order.
 
-  **Call shape:**
+  **Call shape [`TIFFIsBigEndian`](../../docs/core_catalog/bindings/image.lm2#L72595):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsBigEndian(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3101,10 +3109,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return nonzero if given file is BigTIFF style.
 
-  **Call shape:**
+  **Call shape [`TIFFIsBigTIFF`](../../docs/core_catalog/bindings/image.lm2#L72601):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsBigTIFF(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3117,10 +3125,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return nonzero if the file has byte-swapped data.
 
-  **Call shape:**
+  **Call shape [`TIFFIsByteSwapped`](../../docs/core_catalog/bindings/image.lm2#L72607):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsByteSwapped(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3133,10 +3141,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return nonzero if the data is returned in MSB-to-LSB bit order.
 
-  **Call shape:**
+  **Call shape [`TIFFIsMSB2LSB`](../../docs/core_catalog/bindings/image.lm2#L72613):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsMSB2LSB(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3149,10 +3157,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return nonzero if the data is returned up-sampled.
 
-  **Call shape:**
+  **Call shape [`TIFFIsUpSampled`](../../docs/core_catalog/bindings/image.lm2#L72625):**
 
   ```lm2
-  image\tiff\libtiff\TIFFIsUpSampled(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3174,10 +3182,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return pointer to memory mapping method.
 
-  **Call shape:**
+  **Call shape [`TIFFGetMapFileProc`](../../docs/core_catalog/bindings/image.lm2#L72405):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetMapFileProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetMapFileProc(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3190,10 +3198,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return pointer to file seek method.
 
-  **Call shape:**
+  **Call shape [`TIFFGetSeekProc`](../../docs/core_catalog/bindings/image.lm2#L72431):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetSeekProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetSeekProc(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3206,10 +3214,10 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
 
   Return pointer to memory unmapping method.
 
-  **Call shape:**
+  **Call shape [`TIFFGetUnmapFileProc`](../../docs/core_catalog/bindings/image.lm2#L72451):**
 
   ```lm2
-  image\tiff\libtiff\TIFFGetUnmapFileProc(arg1 := input_arg1)
+  image\tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

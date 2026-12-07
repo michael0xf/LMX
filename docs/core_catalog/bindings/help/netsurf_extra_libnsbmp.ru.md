@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_8759baff11e227d5"></a>
 ## `bmp_analyse`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bmp` | `bmp_image *` | образ BMP для анализа. |
+| `bmp` | `@c.bmp_image` | образ BMP для анализа. |
 | `size` | `size_t` | Размер данных в cdata. |
-| `data` | `uint8_t *` | Исходные данные растрового изображения. |
+| `data` | `@c.uint8_t` | Исходные данные растрового изображения. |
 
 ```c
 bmp_result bmp_analyse ( bmp_image * bmp , size_t size , uint8_t * data )
@@ -29,10 +31,10 @@ bmp_result bmp_analyse ( bmp_image * bmp , size_t size , uint8_t * data )
 
 **Результат:** BMP_OK в случае успеха или error code в случае сбоя.
 
-**Форма вызова:**
+**Форма вызова [`bmp_analyse`](../image.lm2#L59863):**
 
 ```lm2
-image\libnsbmp\bmp_analyse(bmp := input_bmp; size := input_size; data := input_data)
+image\libnsbmp\bmp_analyse(input_bmp input_size input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -45,10 +47,10 @@ image\libnsbmp\bmp_analyse(bmp := input_bmp; size := input_size; data := input_d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bmp` | `bmp_image *` | Растровое изображение для инициализации |
-| `callbacks` | `bmp_bitmap_callback_vt *` | callback, которые библиотека будет вызывать при операциях. |
+| `bmp` | `@c.bmp_image` | Растровое изображение для инициализации |
+| `callbacks` | `@c.bmp_bitmap_callback_vt` | callback, которые библиотека будет вызывать при операциях. |
 
 ```c
 bmp_result bmp_create ( bmp_image * bmp , bmp_bitmap_callback_vt * callbacks )
@@ -60,10 +62,10 @@ bmp_result bmp_create ( bmp_image * bmp , bmp_bitmap_callback_vt * callbacks )
 
 **Результат:** BMP_OK в случае успеха или соответствующий error code.
 
-**Форма вызова:**
+**Форма вызова [`bmp_create`](../image.lm2#L59847):**
 
 ```lm2
-image\libnsbmp\bmp_create(bmp := input_bmp; callbacks := input_callbacks)
+image\libnsbmp\bmp_create(input_bmp input_callbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -76,9 +78,9 @@ image\libnsbmp\bmp_create(bmp := input_bmp; callbacks := input_callbacks)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bmp` | `bmp_image *` | образ BMP для декодирования |
+| `bmp` | `@c.bmp_image` | образ BMP для декодирования |
 
 ```c
 bmp_result bmp_decode ( bmp_image * bmp )
@@ -92,10 +94,10 @@ bmp_result bmp_decode ( bmp_image * bmp )
 
 **Результат:** BMP_OK об успехе
 
-**Форма вызова:**
+**Форма вызова [`bmp_decode`](../image.lm2#L59920):**
 
 ```lm2
-image\libnsbmp\bmp_decode(bmp := input_bmp)
+image\libnsbmp\bmp_decode(input_bmp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -108,10 +110,10 @@ image\libnsbmp\bmp_decode(bmp := input_bmp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bmp` | `bmp_image *` | образ BMP для декодирования |
-| `transparent_colour` | `uint32_t` | Параметр исходного C-объявления. |
+| `bmp` | `@c.bmp_image` | образ BMP для декодирования |
+| `transparent_colour` | `c.uint32_t` | — |
 
 ```c
 bmp_result bmp_decode_trans ( bmp_image * bmp , uint32_t transparent_colour )
@@ -127,10 +129,10 @@ bmp_result bmp_decode_trans ( bmp_image * bmp , uint32_t transparent_colour )
 
 **Результат:** BMP_OK об успехе
 
-**Форма вызова:**
+**Форма вызова [`bmp_decode_trans`](../image.lm2#L59833):**
 
 ```lm2
-image\libnsbmp\bmp_decode_trans(bmp := input_bmp; transparent_colour := input_transparent_colour)
+image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -143,9 +145,9 @@ image\libnsbmp\bmp_decode_trans(bmp := input_bmp; transparent_colour := input_tr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bmp` | `bmp_image *` | образ BMP для завершения. |
+| `bmp` | `@c.bmp_image` | образ BMP для завершения. |
 
 ```c
 void bmp_finalise ( bmp_image * bmp )
@@ -157,10 +159,10 @@ void bmp_finalise ( bmp_image * bmp )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`bmp_finalise`](../image.lm2#L59929):**
 
 ```lm2
-image\libnsbmp\bmp_finalise(bmp := input_bmp)
+image\libnsbmp\bmp_finalise(input_bmp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -173,11 +175,11 @@ image\libnsbmp\bmp_finalise(bmp := input_bmp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ico` | `ico_collection *` | изображение ICO для анализа |
+| `ico` | `@c.ico_collection` | изображение ICO для анализа |
 | `size` | `size_t` | Размер данных в cdata. |
-| `data` | `uint8_t *` | Исходные данные растрового изображения. |
+| `data` | `@c.uint8_t` | Исходные данные растрового изображения. |
 
 ```c
 bmp_result ico_analyse ( ico_collection * ico , size_t size , uint8_t * data )
@@ -193,10 +195,10 @@ bmp_result ico_analyse ( ico_collection * ico , size_t size , uint8_t * data )
 
 **Результат:** BMP_OK об успехе
 
-**Форма вызова:**
+**Форма вызова [`ico_analyse`](../image.lm2#L59908):**
 
 ```lm2
-image\libnsbmp\ico_analyse(ico := input_ico; size := input_size; data := input_data)
+image\libnsbmp\ico_analyse(input_ico input_size input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -209,10 +211,10 @@ image\libnsbmp\ico_analyse(ico := input_ico; size := input_size; data := input_d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ico` | `ico_collection *` | Параметр исходного C-объявления. |
-| `callbacks` | `bmp_bitmap_callback_vt *` | callback, которые библиотека будет вызывать при операциях. |
+| `ico` | `@c.ico_collection` | — |
+| `callbacks` | `@c.bmp_bitmap_callback_vt` | callback, которые библиотека будет вызывать при операциях. |
 
 ```c
 bmp_result ico_collection_create ( ico_collection * ico , bmp_bitmap_callback_vt * callbacks )
@@ -224,10 +226,10 @@ bmp_result ico_collection_create ( ico_collection * ico , bmp_bitmap_callback_vt
 
 **Результат:** BMP_OK в случае успеха или соответствующий error code.
 
-**Форма вызова:**
+**Форма вызова [`ico_collection_create`](../image.lm2#L59892):**
 
 ```lm2
-image\libnsbmp\ico_collection_create(ico := input_ico; callbacks := input_callbacks)
+image\libnsbmp\ico_collection_create(input_ico input_callbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -240,9 +242,9 @@ image\libnsbmp\ico_collection_create(ico := input_ico; callbacks := input_callba
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ico` | `ico_collection *` | образ ICO для завершения, |
+| `ico` | `@c.ico_collection` | образ ICO для завершения, |
 
 ```c
 void ico_finalise ( ico_collection * ico )
@@ -254,10 +256,10 @@ void ico_finalise ( ico_collection * ico )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`ico_finalise`](../image.lm2#L59939):**
 
 ```lm2
-image\libnsbmp\ico_finalise(ico := input_ico)
+image\libnsbmp\ico_finalise(input_ico)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -270,11 +272,11 @@ image\libnsbmp\ico_finalise(ico := input_ico)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ico` | `ico_collection *` | коллекция ICO для изучения |
-| `width` | `uint16_t` | предпочтительная ширина (0 для использования ширины заголовка ICO) |
-| `height` | `uint16_t` | предпочтительная высота (0 для использования высоты заголовка ICO) |
+| `ico` | `@c.ico_collection` | коллекция ICO для изучения |
+| `width` | `c.uint16_t` | предпочтительная ширина (0 для использования ширины заголовка ICO) |
+| `height` | `c.uint16_t` | предпочтительная высота (0 для использования высоты заголовка ICO) |
 
 ```c
 bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )
@@ -288,10 +290,10 @@ bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )
 
 **Native result:** `bmp_image *`.
 
-**Форма вызова:**
+**Форма вызова [`ico_find`](../image.lm2#L59878):**
 
 ```lm2
-image\libnsbmp\ico_find(ico := input_ico; width := input_width; height := input_height)
+image\libnsbmp\ico_find(input_ico input_width input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -40,69 +40,77 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
   Source-grounded example from the component help. Expected result: 32. Execution: NOT_RUN.
 
+  **Call shape [`crypto_aead_aegis128l_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6234):**
+
+  ```lm2
+  crypto\libsodium\crypto_aead_aegis128l_abytes()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [crypto_aead_aegis128l.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4ef88f9e4de8749e).
 
 - [`crypto\crypto_aead_aegis128l_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L3776)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis128l_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L3776):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_decrypt(m := input_m; mlen_p := input_mlen_p; nsec := input_nsec; c := input_c; clen := input_clen; ad := input_ad; adlen := input_adlen; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_aegis128l_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aegis128l.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L48)
+  Source: [crypto_aead_aegis128l.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L48) · [aead_aegis128l.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c#L84)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_bb2f9da6d4c0f428).
 
 - [`crypto\crypto_aead_aegis128l_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4014)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis128l_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4014):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_decrypt_detached(m := input_m; nsec := input_nsec; c := input_c; clen := input_clen; mac := input_mac; ad := input_ad; adlen := input_adlen; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_aegis128l_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aegis128l.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L73)
+  Source: [crypto_aead_aegis128l.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L73) · [aead_aegis128l.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c#L128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_234561cac11a3d0a).
 
 - [`crypto\crypto_aead_aegis128l_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4290)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis128l_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4290):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_encrypt(c := input_c; clen_p := input_clen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_aegis128l_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aegis128l.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L37)
+  Source: [crypto_aead_aegis128l.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L37) · [aead_aegis128l.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c#L61)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6aaebc68b25450fb).
 
 - [`crypto\crypto_aead_aegis128l_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4183)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis128l_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4183):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_encrypt_detached(c := input_c; mac := input_mac; maclen_p := input_maclen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_aegis128l_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aegis128l.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L60)
+  Source: [crypto_aead_aegis128l.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L60) · [aead_aegis128l.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c#L107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7255e8edc44b6748).
 
 - [`crypto\crypto_aead_aegis128l_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6239)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis128l_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6239):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aegis128l_keybytes()
@@ -116,21 +124,21 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
 - [`crypto\crypto_aead_aegis128l_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1884)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis128l_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1884):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_keygen(k := input_k)
+  crypto\libsodium\crypto_aead_aegis128l_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aegis128l.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L85)
+  Source: [crypto_aead_aegis128l.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis128l.h#L85) · [aead_aegis128l.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_de6a1d52380ed173).
 
 - [`crypto\crypto_aead_aegis128l_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6244)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis128l_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6244):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aegis128l_messagebytes_max()
@@ -144,7 +152,7 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
 - [`crypto\crypto_aead_aegis128l_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6249)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis128l_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6249):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aegis128l_npubbytes()
@@ -158,7 +166,7 @@ This family combines encrypt/decrypt, detached forms and key, nonce and tag size
 
 - [`crypto\crypto_aead_aegis128l_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6254)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis128l_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6254):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aegis128l_nsecbytes()
@@ -208,7 +216,7 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
 - [`crypto\crypto_aead_aegis256_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6259)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis256_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6259):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aegis256_abytes()
@@ -222,63 +230,63 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
 - [`crypto\crypto_aead_aegis256_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L3789)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis256_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L3789):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_decrypt(m := input_m; mlen_p := input_mlen_p; nsec := input_nsec; c := input_c; clen := input_clen; ad := input_ad; adlen := input_adlen; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_aegis256_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aegis256.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L48)
+  Source: [crypto_aead_aegis256.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L48) · [aead_aegis256.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aead_aegis256.c#L84)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_814b28e26d3a9c7d).
 
 - [`crypto\crypto_aead_aegis256_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4027)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis256_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4027):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_decrypt_detached(m := input_m; nsec := input_nsec; c := input_c; clen := input_clen; mac := input_mac; ad := input_ad; adlen := input_adlen; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_aegis256_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aegis256.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L73)
+  Source: [crypto_aead_aegis256.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L73) · [aead_aegis256.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aead_aegis256.c#L128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_117aacd77d669751).
 
 - [`crypto\crypto_aead_aegis256_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4303)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis256_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4303):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_encrypt(c := input_c; clen_p := input_clen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_aegis256_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aegis256.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L37)
+  Source: [crypto_aead_aegis256.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L37) · [aead_aegis256.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aead_aegis256.c#L61)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_08e00cdf68ae9da6).
 
 - [`crypto\crypto_aead_aegis256_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4197)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis256_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4197):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_encrypt_detached(c := input_c; mac := input_mac; maclen_p := input_maclen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_aegis256_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aegis256.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L60)
+  Source: [crypto_aead_aegis256.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L60) · [aead_aegis256.c:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aead_aegis256.c#L107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_020973d48fb59b38).
 
 - [`crypto\crypto_aead_aegis256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6264)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6264):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aegis256_keybytes()
@@ -292,21 +300,21 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
 - [`crypto\crypto_aead_aegis256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1893)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1893):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_keygen(k := input_k)
+  crypto\libsodium\crypto_aead_aegis256_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aegis256.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L85)
+  Source: [crypto_aead_aegis256.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aegis256.h#L85) · [aead_aegis256.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aead_aegis256.c#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_729726f8cfa5fa76).
 
 - [`crypto\crypto_aead_aegis256_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6269)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis256_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6269):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aegis256_messagebytes_max()
@@ -320,7 +328,7 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
 - [`crypto\crypto_aead_aegis256_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6274)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis256_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6274):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aegis256_npubbytes()
@@ -334,7 +342,7 @@ Family functions use the matching key, nonce and tag sizes of the selected algor
 
 - [`crypto\crypto_aead_aegis256_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6279)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aegis256_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6279):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aegis256_nsecbytes()
@@ -363,7 +371,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
 - [`crypto\crypto_aead_aes256gcm_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6284)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6284):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aes256gcm_abytes()
@@ -379,10 +387,10 @@ State associates the key, nonce and additional data with the encrypted message.
 
   -- Precomputation interface --
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L5112):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_beforenm(ctx_ := input_ctx_; k := input_k)
+  crypto\libsodium\crypto_aead_aes256gcm_beforenm(input_ctx_ input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -393,24 +401,24 @@ State associates the key, nonce and additional data with the encrypted message.
 
 - [`crypto\crypto_aead_aes256gcm_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L3802)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L3802):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_decrypt(m := input_m; mlen_p := input_mlen_p; nsec := input_nsec; c := input_c; clen := input_clen; ad := input_ad; adlen := input_adlen; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_aes256gcm_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aes256gcm.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L79)
+  Source: [crypto_aead_aes256gcm.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L79) · [aead_aes256gcm_aesni.c:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aes256gcm/aesni/aead_aes256gcm_aesni.c#L989)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_452a85bc83404297).
 
 - [`crypto\crypto_aead_aes256gcm_decrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2599)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_decrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L2599):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_decrypt_afternm(m := input_m; mlen_p := input_mlen_p; nsec := input_nsec; c := input_c; clen := input_clen; ad := input_ad; adlen := input_adlen; npub := input_npub; ctx_ := input_ctx_)
+  crypto\libsodium\crypto_aead_aes256gcm_decrypt_afternm(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_ctx_)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,24 +429,24 @@ State associates the key, nonce and additional data with the encrypted message.
 
 - [`crypto\crypto_aead_aes256gcm_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4040)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4040):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached(m := input_m; nsec := input_nsec; c := input_c; clen := input_clen; mac := input_mac; ad := input_ad; adlen := input_adlen; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aes256gcm.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L104)
+  Source: [crypto_aead_aes256gcm.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L104) · [aead_aes256gcm_aesni.c:966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aes256gcm/aesni/aead_aes256gcm_aesni.c#L966)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7e54e538c7886dba).
 
 - [`crypto\crypto_aead_aes256gcm_decrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4105)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_decrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4105):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached_afternm(m := input_m; nsec := input_nsec; c := input_c; clen := input_clen; mac := input_mac; ad := input_ad; adlen := input_adlen; npub := input_npub; ctx_ := input_ctx_)
+  crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached_afternm(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_ctx_)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -449,24 +457,24 @@ State associates the key, nonce and additional data with the encrypted message.
 
 - [`crypto\crypto_aead_aes256gcm_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4316)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4316):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_encrypt(c := input_c; clen_p := input_clen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_aes256gcm_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aes256gcm.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L67)
+  Source: [crypto_aead_aes256gcm.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L67) · [aead_aes256gcm_aesni.c:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aes256gcm/aesni/aead_aes256gcm_aesni.c#L779)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9d467006fe7aaf24).
 
 - [`crypto\crypto_aead_aes256gcm_encrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3368)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_encrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3368):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_encrypt_afternm(c := input_c; clen_p := input_clen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; ctx_ := input_ctx_)
+  crypto\libsodium\crypto_aead_aes256gcm_encrypt_afternm(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -477,24 +485,24 @@ State associates the key, nonce and additional data with the encrypted message.
 
 - [`crypto\crypto_aead_aes256gcm_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4211)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4211):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached(c := input_c; mac := input_mac; maclen_p := input_maclen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aes256gcm.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L91)
+  Source: [crypto_aead_aes256gcm.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L91) · [aead_aes256gcm_aesni.c:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aes256gcm/aesni/aead_aes256gcm_aesni.c#L797)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b464d8ca7acf549c).
 
 - [`crypto\crypto_aead_aes256gcm_encrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3396)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_encrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3396):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached_afternm(c := input_c; mac := input_mac; maclen_p := input_maclen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; ctx_ := input_ctx_)
+  crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached_afternm(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -505,7 +513,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
 - [`crypto\crypto_aead_aes256gcm_is_available`](../../docs/core_catalog/bindings/crypto.lm2#L6196)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_is_available`](../../docs/core_catalog/bindings/crypto.lm2#L6196):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aes256gcm_is_available()
@@ -519,7 +527,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
 - [`crypto\crypto_aead_aes256gcm_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6289)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6289):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aes256gcm_keybytes()
@@ -533,21 +541,21 @@ State associates the key, nonce and additional data with the encrypted message.
 
 - [`crypto\crypto_aead_aes256gcm_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1902)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1902):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_keygen(k := input_k)
+  crypto\libsodium\crypto_aead_aes256gcm_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_aes256gcm.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L172)
+  Source: [crypto_aead_aes256gcm.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_aes256gcm.h#L172) · [aead_aes256gcm.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aes256gcm/aead_aes256gcm.c#L44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5add172d04cf8753).
 
 - [`crypto\crypto_aead_aes256gcm_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6294)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6294):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aes256gcm_messagebytes_max()
@@ -561,7 +569,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
 - [`crypto\crypto_aead_aes256gcm_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6299)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6299):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aes256gcm_npubbytes()
@@ -575,7 +583,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
 - [`crypto\crypto_aead_aes256gcm_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6304)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6304):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aes256gcm_nsecbytes()
@@ -589,7 +597,7 @@ State associates the key, nonce and additional data with the encrypted message.
 
 - [`crypto\crypto_aead_aes256gcm_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6309)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_aes256gcm_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6309):**
 
   ```lm2
   crypto\libsodium\crypto_aead_aes256gcm_statebytes()
@@ -609,10 +617,10 @@ State associates the key, nonce and additional data with the encrypted message.
   #MBEDTLS_ERR_CCM_AUTH_FAILED if the tag does not match.
   A cipher-specific error code on calculation failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ccm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14769):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_auth_decrypt(ctx := input_ctx; length := input_length; iv := input_iv; iv_len := input_iv_len; ad := input_ad; ad_len := input_ad_len; input := input_input; output := input_output; tag := input_tag; tag_len := input_tag_len)
+  crypto\mbedtls\mbedtls_ccm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -628,10 +636,10 @@ State associates the key, nonce and additional data with the encrypted message.
   **Result:** `0` on success.
   A CCM or cipher-specific error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ccm_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14708):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_encrypt_and_tag(ctx := input_ctx; length := input_length; iv := input_iv; iv_len := input_iv_len; ad := input_ad; ad_len := input_ad_len; input := input_input; output := input_output; tag := input_tag; tag_len := input_tag_len)
+  crypto\mbedtls\mbedtls_ccm_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -647,10 +655,10 @@ State associates the key, nonce and additional data with the encrypted message.
   **Result:** `0` on success.
   #MBEDTLS_ERR_CCM_BAD_INPUT on failure:
 
-  **Call shape:**
+  **Call shape [`mbedtls_ccm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14632):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_finish(ctx := input_ctx; tag := input_tag; tag_len := input_tag_len)
+  crypto\mbedtls\mbedtls_ccm_finish(input_ctx input_tag input_tag_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -663,10 +671,10 @@ State associates the key, nonce and additional data with the encrypted message.
 
   This function releases and clears the specified CCM context and underlying cipher sub-context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ccm_free`](../../docs/core_catalog/bindings/crypto.lm2#L20976):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ccm_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -679,10 +687,10 @@ State associates the key, nonce and additional data with the encrypted message.
 
   This function initializes the specified CCM context, to make references valid, and prepare the context for mbedtls_ccm_setkey() or mbedtls_ccm_free().
 
-  **Call shape:**
+  **Call shape [`mbedtls_ccm_init`](../../docs/core_catalog/bindings/crypto.lm2#L20983):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ccm_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -698,10 +706,10 @@ State associates the key, nonce and additional data with the encrypted message.
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ccm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10133):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_ccm_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -717,10 +725,10 @@ State associates the key, nonce and additional data with the encrypted message.
   **Result:** `0` on success.
   #MBEDTLS_ERR_CCM_BAD_INPUT on failure:
 
-  **Call shape:**
+  **Call shape [`mbedtls_ccm_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L14814):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_set_lengths(ctx := input_ctx; total_ad_len := input_total_ad_len; plaintext_len := input_plaintext_len; tag_len := input_tag_len)
+  crypto\mbedtls\mbedtls_ccm_set_lengths(input_ctx input_total_ad_len input_plaintext_len input_tag_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -736,10 +744,10 @@ State associates the key, nonce and additional data with the encrypted message.
   **Result:** `0` on success.
   A CCM or cipher-specific error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ccm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14650):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_setkey(ctx := input_ctx; cipher := input_cipher; key := input_key; keybits := input_keybits)
+  crypto\mbedtls\mbedtls_ccm_setkey(input_ctx input_cipher input_key input_keybits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -756,10 +764,10 @@ State associates the key, nonce and additional data with the encrypted message.
   #MBEDTLS_ERR_CCM_AUTH_FAILED if the tag does not match.
   A cipher-specific error code on calculation failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ccm_star_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14793):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_star_auth_decrypt(ctx := input_ctx; length := input_length; iv := input_iv; iv_len := input_iv_len; ad := input_ad; ad_len := input_ad_len; input := input_input; output := input_output; tag := input_tag; tag_len := input_tag_len)
+  crypto\mbedtls\mbedtls_ccm_star_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -775,10 +783,10 @@ State associates the key, nonce and additional data with the encrypted message.
   **Result:** `0` on success.
   A CCM or cipher-specific error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_ccm_star_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14731):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_star_encrypt_and_tag(ctx := input_ctx; length := input_length; iv := input_iv; iv_len := input_iv_len; ad := input_ad; ad_len := input_ad_len; input := input_input; output := input_output; tag := input_tag; tag_len := input_tag_len)
+  crypto\mbedtls\mbedtls_ccm_star_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -794,10 +802,10 @@ State associates the key, nonce and additional data with the encrypted message.
   **Result:** `0` on success.
   #MBEDTLS_ERR_CCM_BAD_INPUT on failure:
 
-  **Call shape:**
+  **Call shape [`mbedtls_ccm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14671):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_starts(ctx := input_ctx; mode := input_mode; iv := input_iv; iv_len := input_iv_len)
+  crypto\mbedtls\mbedtls_ccm_starts(input_ctx input_mode input_iv input_iv_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -813,10 +821,10 @@ State associates the key, nonce and additional data with the encrypted message.
   **Result:** `0` on success.
   #MBEDTLS_ERR_CCM_BAD_INPUT on failure:
 
-  **Call shape:**
+  **Call shape [`mbedtls_ccm_update`](../../docs/core_catalog/bindings/crypto.lm2#L14613):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_update(ctx := input_ctx; input := input_input; input_len := input_input_len; output := input_output; output_size := input_output_size; output_len := input_output_len)
+  crypto\mbedtls\mbedtls_ccm_update(input_ctx input_input input_input_len input_output input_output_size input_output_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -832,10 +840,10 @@ State associates the key, nonce and additional data with the encrypted message.
   **Result:** `0` on success.
   #MBEDTLS_ERR_CCM_BAD_INPUT on failure:
 
-  **Call shape:**
+  **Call shape [`mbedtls_ccm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14586):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_update_ad(ctx := input_ctx; ad := input_ad; ad_len := input_ad_len)
+  crypto\mbedtls\mbedtls_ccm_update_ad(input_ctx input_ad input_ad_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -854,10 +862,10 @@ State associates the key, nonce and additional data with the encrypted message.
   not valid or a cipher-specific error code if the decryption
   failed.
 
-  **Call shape:**
+  **Call shape [`mbedtls_gcm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L16969):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_auth_decrypt(ctx := input_ctx; length := input_length; iv := input_iv; iv_len := input_iv_len; add := input_add; add_len := input_add_len; tag := input_tag; tag_len := input_tag_len; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_gcm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_add input_add_len input_tag input_tag_len input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,10 +885,10 @@ State associates the key, nonce and additional data with the encrypted message.
   not valid or a cipher-specific error code if the encryption
   or decryption failed.
 
-  **Call shape:**
+  **Call shape [`mbedtls_gcm_crypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L16932):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_crypt_and_tag(ctx := input_ctx; mode := input_mode; length := input_length; iv := input_iv; iv_len := input_iv_len; add := input_add; add_len := input_add_len; input := input_input; output := input_output; tag_len := input_tag_len; tag := input_tag)
+  crypto\mbedtls\mbedtls_gcm_crypt_and_tag(input_ctx input_mode input_length input_iv input_iv_len input_add input_add_len input_input input_output input_tag_len input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,10 +906,10 @@ State associates the key, nonce and additional data with the encrypted message.
   invalid value of `tag_len`,
   or `output_size` too small.
 
-  **Call shape:**
+  **Call shape [`mbedtls_gcm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16851):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_finish(ctx := input_ctx; output := input_output; output_size := input_output_size; output_length := input_output_length; tag := input_tag; tag_len := input_tag_len)
+  crypto\mbedtls\mbedtls_gcm_finish(input_ctx input_output input_output_size input_output_length input_tag input_tag_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -914,10 +922,10 @@ State associates the key, nonce and additional data with the encrypted message.
 
   This function clears a GCM context and the underlying cipher sub-context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_gcm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21301):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_gcm_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -930,10 +938,10 @@ State associates the key, nonce and additional data with the encrypted message.
 
   This function initializes the specified GCM context, to make references valid, and prepares the context for mbedtls_gcm_setkey() or mbedtls_gcm_free().
 
-  **Call shape:**
+  **Call shape [`mbedtls_gcm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21308):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_gcm_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -949,10 +957,10 @@ State associates the key, nonce and additional data with the encrypted message.
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_gcm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10189):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_gcm_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -968,10 +976,10 @@ State associates the key, nonce and additional data with the encrypted message.
   **Result:** `0` on success.
   A cipher-specific error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_gcm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L16870):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_setkey(ctx := input_ctx; cipher := input_cipher; key := input_key; keybits := input_keybits)
+  crypto\mbedtls\mbedtls_gcm_setkey(input_ctx input_cipher input_key input_keybits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -986,10 +994,10 @@ State associates the key, nonce and additional data with the encrypted message.
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_gcm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16889):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_starts(ctx := input_ctx; mode := input_mode; iv := input_iv; iv_len := input_iv_len)
+  crypto\mbedtls\mbedtls_gcm_starts(input_ctx input_mode input_iv input_iv_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1008,10 +1016,10 @@ State associates the key, nonce and additional data with the encrypted message.
   unsupported input/output buffer overlap detected,
   or `output_size` too small.
 
-  **Call shape:**
+  **Call shape [`mbedtls_gcm_update`](../../docs/core_catalog/bindings/crypto.lm2#L16822):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_update(ctx := input_ctx; input := input_input; input_length := input_input_length; output := input_output; output_size := input_output_size; output_length := input_output_length)
+  crypto\mbedtls\mbedtls_gcm_update(input_ctx input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1026,10 +1034,10 @@ State associates the key, nonce and additional data with the encrypted message.
 
   **Result:** `0` on success.
 
-  **Call shape:**
+  **Call shape [`mbedtls_gcm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L16795):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_update_ad(ctx := input_ctx; add := input_add; add_len := input_add_len)
+  crypto\mbedtls\mbedtls_gcm_update_ad(input_ctx input_add input_add_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1053,7 +1061,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_chacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6314)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6314):**
 
   ```lm2
   crypto\libsodium\crypto_aead_chacha20poly1305_abytes()
@@ -1067,63 +1075,63 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_chacha20poly1305_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L3815)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L3815):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_decrypt(m := input_m; mlen_p := input_mlen_p; nsec := input_nsec; c := input_c; clen := input_clen; ad := input_ad; adlen := input_adlen; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_chacha20poly1305_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_chacha20poly1305.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L128)
+  Source: [crypto_aead_chacha20poly1305.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L128) · [aead_chacha20poly1305.c:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L218)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4b7373d84e33805e).
 
 - [`crypto\crypto_aead_chacha20poly1305_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4053)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4053):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_decrypt_detached(m := input_m; nsec := input_nsec; c := input_c; clen := input_clen; mac := input_mac; ad := input_ad; adlen := input_adlen; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_chacha20poly1305_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_chacha20poly1305.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L153)
+  Source: [crypto_aead_chacha20poly1305.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L153) · [aead_chacha20poly1305.c:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L167)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_00a8cb4abd18f3be).
 
 - [`crypto\crypto_aead_chacha20poly1305_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4329)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4329):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_encrypt(c := input_c; clen_p := input_clen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_chacha20poly1305_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_chacha20poly1305.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L116)
+  Source: [crypto_aead_chacha20poly1305.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L116) · [aead_chacha20poly1305.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L61)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ceba091c0f8ab8aa).
 
 - [`crypto\crypto_aead_chacha20poly1305_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4225)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4225):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_encrypt_detached(c := input_c; mac := input_mac; maclen_p := input_maclen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_chacha20poly1305_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_chacha20poly1305.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L140)
+  Source: [crypto_aead_chacha20poly1305.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L140) · [aead_chacha20poly1305.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L21)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7ca1f5f2c43f85f2).
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6319)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6319):**
 
   ```lm2
   crypto\libsodium\crypto_aead_chacha20poly1305_ietf_abytes()
@@ -1137,57 +1145,57 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L3828)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L3828):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt(m := input_m; mlen_p := input_mlen_p; nsec := input_nsec; c := input_c; clen := input_clen; ad := input_ad; adlen := input_adlen; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_chacha20poly1305.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L52)
+  Source: [crypto_aead_chacha20poly1305.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L52) · [aead_chacha20poly1305.c:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cd0e8b1931f5a43c).
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4066)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4066):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt_detached(m := input_m; nsec := input_nsec; c := input_c; clen := input_clen; mac := input_mac; ad := input_ad; adlen := input_adlen; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_chacha20poly1305.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L77)
+  Source: [crypto_aead_chacha20poly1305.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L77) · [aead_chacha20poly1305.c:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c57a7db260736bf5).
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4342)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4342):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(c := input_c; clen_p := input_clen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_chacha20poly1305.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L40)
+  Source: [crypto_aead_chacha20poly1305.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L40) · [aead_chacha20poly1305.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0cedb5d10010128c).
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4239)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4239):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(c := input_c; mac := input_mac; maclen_p := input_maclen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_chacha20poly1305.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L64)
+  Source: [crypto_aead_chacha20poly1305.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L64) · [aead_chacha20poly1305.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L92)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3f177981f2947abb).
 
@@ -1195,7 +1203,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   -- IETF ChaCha20-Poly1305 construction with a 96-bit nonce and a 32-bit internal counter --
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6325):**
 
   ```lm2
   crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keybytes()
@@ -1209,21 +1217,21 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1920)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1920):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keygen(k := input_k)
+  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_chacha20poly1305.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L89)
+  Source: [crypto_aead_chacha20poly1305.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L89) · [aead_chacha20poly1305.c:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L362)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ef5575b85e0ed58f).
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6330)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6330):**
 
   ```lm2
   crypto\libsodium\crypto_aead_chacha20poly1305_ietf_messagebytes_max()
@@ -1237,7 +1245,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6335)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6335):**
 
   ```lm2
   crypto\libsodium\crypto_aead_chacha20poly1305_ietf_npubbytes()
@@ -1251,7 +1259,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_chacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6340)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6340):**
 
   ```lm2
   crypto\libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
@@ -1267,7 +1275,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   -- Original ChaCha20-Poly1305 construction with a 64-bit nonce and a 64-bit internal counter --
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6346):**
 
   ```lm2
   crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
@@ -1281,21 +1289,21 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_chacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1911)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1911):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_keygen(k := input_k)
+  crypto\libsodium\crypto_aead_chacha20poly1305_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_chacha20poly1305.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L165)
+  Source: [crypto_aead_chacha20poly1305.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_chacha20poly1305.h#L165) · [aead_chacha20poly1305.c:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/chacha20poly1305/aead_chacha20poly1305.c#L398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8c3d884aa974354e).
 
 - [`crypto\crypto_aead_chacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6351)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6351):**
 
   ```lm2
   crypto\libsodium\crypto_aead_chacha20poly1305_messagebytes_max()
@@ -1309,7 +1317,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_chacha20poly1305_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6356)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6356):**
 
   ```lm2
   crypto\libsodium\crypto_aead_chacha20poly1305_npubbytes()
@@ -1323,7 +1331,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_chacha20poly1305_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6361)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_chacha20poly1305_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6361):**
 
   ```lm2
   crypto\libsodium\crypto_aead_chacha20poly1305_nsecbytes()
@@ -1337,7 +1345,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6366)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_xchacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6366):**
 
   ```lm2
   crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_abytes()
@@ -1351,63 +1359,63 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L3841)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_xchacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L3841):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt(m := input_m; mlen_p := input_mlen_p; nsec := input_nsec; c := input_c; clen := input_clen; ad := input_ad; adlen := input_adlen; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_xchacha20poly1305.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L48)
+  Source: [crypto_aead_xchacha20poly1305.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L48) · [aead_xchacha20poly1305.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/aead_xchacha20poly1305.c#L200)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e1ebe79f80a49c2d).
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4079)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4079):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt_detached(m := input_m; nsec := input_nsec; c := input_c; clen := input_clen; mac := input_mac; ad := input_ad; adlen := input_adlen; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_xchacha20poly1305.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L73)
+  Source: [crypto_aead_xchacha20poly1305.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L73) · [aead_xchacha20poly1305.c:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/aead_xchacha20poly1305.c#L176)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6696d433f10c6184).
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4355)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_xchacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L4355):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(c := input_c; clen_p := input_clen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_xchacha20poly1305.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L36)
+  Source: [crypto_aead_xchacha20poly1305.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L36) · [aead_xchacha20poly1305.c:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/aead_xchacha20poly1305.c#L148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_428380fd298fb245).
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4253)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4253):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt_detached(c := input_c; mac := input_mac; maclen_p := input_maclen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; nsec := input_nsec; npub := input_npub; k := input_k)
+  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_xchacha20poly1305.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L60)
+  Source: [crypto_aead_xchacha20poly1305.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L60) · [aead_xchacha20poly1305.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/aead_xchacha20poly1305.c#L122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_43e86c805b324b8c).
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6371)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_xchacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6371):**
 
   ```lm2
   crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keybytes()
@@ -1421,21 +1429,21 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1929)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_xchacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1929):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(k := input_k)
+  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_aead_xchacha20poly1305.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L85)
+  Source: [crypto_aead_xchacha20poly1305.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_aead_xchacha20poly1305.h#L85) · [aead_xchacha20poly1305.c:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/aead_xchacha20poly1305.c#L259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_163470819bd10f6a).
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6376)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6376):**
 
   ```lm2
   crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_messagebytes_max()
@@ -1449,7 +1457,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6381)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_xchacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6381):**
 
   ```lm2
   crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_npubbytes()
@@ -1463,7 +1471,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6386)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6386):**
 
   ```lm2
   crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_nsecbytes()
@@ -1477,35 +1485,35 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4155)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4155):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_detached(c := input_c; mac := input_mac; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_secretbox_xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox_xchacha20poly1305.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L49)
+  Source: [crypto_secretbox_xchacha20poly1305.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L49) · [secretbox_xchacha20poly1305.c:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xchacha20poly1305/secretbox_xchacha20poly1305.c#L19)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_90adee2b03990c5b).
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L2671)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L2671):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_easy(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_secretbox_xchacha20poly1305_easy(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox_xchacha20poly1305.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L33)
+  Source: [crypto_secretbox_xchacha20poly1305.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L33) · [secretbox_xchacha20poly1305.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xchacha20poly1305/secretbox_xchacha20poly1305.c#L75)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_acbaf4d945e6004a).
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7500)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7500):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_xchacha20poly1305_keybytes()
@@ -1519,7 +1527,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7505)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7505):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_xchacha20poly1305_macbytes()
@@ -1533,7 +1541,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7510)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7510):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_xchacha20poly1305_messagebytes_max()
@@ -1547,7 +1555,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7515)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7515):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_xchacha20poly1305_noncebytes()
@@ -1561,43 +1569,43 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3174)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3174):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_detached(m := input_m; c := input_c; mac := input_mac; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox_xchacha20poly1305.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L58)
+  Source: [crypto_secretbox_xchacha20poly1305.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L58) · [secretbox_xchacha20poly1305.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xchacha20poly1305/secretbox_xchacha20poly1305.c#L89)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c378a6708ba4044e).
 
 - [`crypto\crypto_secretbox_xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L2823)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L2823):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_easy(m := input_m; c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox_xchacha20poly1305.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L41)
+  Source: [crypto_secretbox_xchacha20poly1305.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xchacha20poly1305.h#L41) · [secretbox_xchacha20poly1305.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xchacha20poly1305/secretbox_xchacha20poly1305.c#L144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6b91931ceab6b49a).
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L2680)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L2680):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox_xsalsa20poly1305.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h#L34)
+  Source: [crypto_secretbox_xsalsa20poly1305.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h#L34) · [secretbox_xsalsa20poly1305.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xsalsa20poly1305/secretbox_xsalsa20poly1305.c#L8)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_04f9902e451073bc).
 
@@ -1605,7 +1613,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   -- NaCl compatibility interface ; Requires padding --
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7521):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_xsalsa20poly1305_boxzerobytes()
@@ -1619,7 +1627,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7526)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xsalsa20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7526):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keybytes()
@@ -1633,21 +1641,21 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2082)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xsalsa20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2082):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keygen(k := input_k)
+  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox_xsalsa20poly1305.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h#L50)
+  Source: [crypto_secretbox_xsalsa20poly1305.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h#L50) · [secretbox_xsalsa20poly1305.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xsalsa20poly1305/secretbox_xsalsa20poly1305.c#L87)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7d1155d5b06310e4).
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7531)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7531):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_xsalsa20poly1305_macbytes()
@@ -1661,7 +1669,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7536)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7536):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_xsalsa20poly1305_messagebytes_max()
@@ -1675,7 +1683,7 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7541)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7541):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_xsalsa20poly1305_noncebytes()
@@ -1689,21 +1697,21 @@ Encryption and tag verification use the same selected variant and nonce format.
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L2832)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L2832):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_open(m := input_m; c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_open(input_m input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox_xsalsa20poly1305.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h#L42)
+  Source: [crypto_secretbox_xsalsa20poly1305.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox_xsalsa20poly1305.h#L42) · [secretbox_xsalsa20poly1305.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/xsalsa20poly1305/secretbox_xsalsa20poly1305.c#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_df53f2eedb95e476).
 
 - [`crypto\crypto_secretbox_xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7546)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7546):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
@@ -1727,10 +1735,10 @@ Encryption and tag verification use the same selected variant and nonce format.
   counter wrap.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chachapoly_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L15021):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_auth_decrypt(ctx := input_ctx; length := input_length; nonce := input_nonce; aad := input_aad; aad_len := input_aad_len; tag := input_tag; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_chachapoly_auth_decrypt(input_ctx input_length input_nonce input_aad input_aad_len input_tag input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1749,10 +1757,10 @@ Encryption and tag verification use the same selected variant and nonce format.
   counter wrap.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chachapoly_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14989):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_encrypt_and_tag(ctx := input_ctx; length := input_length; nonce := input_nonce; aad := input_aad; aad_len := input_aad_len; input := input_input; output := input_output; tag := input_tag)
+  crypto\mbedtls\mbedtls_chachapoly_encrypt_and_tag(input_ctx input_length input_nonce input_aad input_aad_len input_input input_output input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1771,10 +1779,10 @@ Encryption and tag verification use the same selected variant and nonce format.
   finished.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chachapoly_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14935):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_finish(ctx := input_ctx; mac := input_mac)
+  crypto\mbedtls\mbedtls_chachapoly_finish(input_ctx input_mac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1787,10 +1795,10 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   This function releases and clears the specified ChaCha20-Poly1305 context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chachapoly_free`](../../docs/core_catalog/bindings/crypto.lm2#L21011):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_chachapoly_free(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1803,10 +1811,10 @@ Encryption and tag verification use the same selected variant and nonce format.
 
   This function initializes the specified ChaCha20-Poly1305 context.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chachapoly_init`](../../docs/core_catalog/bindings/crypto.lm2#L21017):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_chachapoly_init(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1822,10 +1830,10 @@ Encryption and tag verification use the same selected variant and nonce format.
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chachapoly_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10147):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_chachapoly_self_test(input_verbose)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1841,10 +1849,10 @@ Encryption and tag verification use the same selected variant and nonce format.
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chachapoly_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14882):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_setkey(ctx := input_ctx; key := input_key)
+  crypto\mbedtls\mbedtls_chachapoly_setkey(input_ctx input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1860,10 +1868,10 @@ Encryption and tag verification use the same selected variant and nonce format.
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chachapoly_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14920):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_starts(ctx := input_ctx; nonce := input_nonce; mode := input_mode)
+  crypto\mbedtls\mbedtls_chachapoly_starts(input_ctx input_nonce input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1885,10 +1893,10 @@ Encryption and tag verification use the same selected variant and nonce format.
   counter wrap.
   Another negative error code on other kinds of failure.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chachapoly_update`](../../docs/core_catalog/bindings/crypto.lm2#L14957):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_update(ctx := input_ctx; len := input_len; input := input_input; output := input_output)
+  crypto\mbedtls\mbedtls_chachapoly_update(input_ctx input_len input_input input_output)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1908,10 +1916,10 @@ Encryption and tag verification use the same selected variant and nonce format.
   if the operations has not been started or has been
   finished, or if the AAD has been finished.
 
-  **Call shape:**
+  **Call shape [`mbedtls_chachapoly_update_aad`](../../docs/core_catalog/bindings/crypto.lm2#L14901):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_update_aad(ctx := input_ctx; aad := input_aad; aad_len := input_aad_len)
+  crypto\mbedtls\mbedtls_chachapoly_update_aad(input_ctx input_aad input_aad_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1936,10 +1944,10 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
 - [`crypto\crypto_aead_init_djb`](../../docs/core_catalog/bindings/crypto.lm2#L23785)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_init_djb`](../../docs/core_catalog/bindings/crypto.lm2#L23785):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_init_djb(ctx := input_ctx; key := input_key; nonce := input_nonce)
+  crypto\monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1950,10 +1958,10 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
 - [`crypto\crypto_aead_init_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L23798)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_init_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L23798):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_init_ietf(ctx := input_ctx; key := input_key; nonce := input_nonce)
+  crypto\monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1964,10 +1972,10 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
 - [`crypto\crypto_aead_init_x`](../../docs/core_catalog/bindings/crypto.lm2#L23811)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_init_x`](../../docs/core_catalog/bindings/crypto.lm2#L23811):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_init_x(ctx := input_ctx; key := input_key; nonce := input_nonce)
+  crypto\monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1978,10 +1986,10 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
 - [`crypto\crypto_aead_lock`](../../docs/core_catalog/bindings/crypto.lm2#L24127)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_lock`](../../docs/core_catalog/bindings/crypto.lm2#L24127):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_lock(cipher_text := input_cipher_text; mac := input_mac; key := input_key; nonce := input_nonce; ad := input_ad; ad_size := input_ad_size; plain_text := input_plain_text; text_size := input_text_size)
+  crypto\monocypher\crypto_aead_lock(input_cipher_text input_mac input_key input_nonce input_ad input_ad_size input_plain_text input_text_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1992,10 +2000,10 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
 - [`crypto\crypto_aead_read`](../../docs/core_catalog/bindings/crypto.lm2#L23833)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_read`](../../docs/core_catalog/bindings/crypto.lm2#L23833):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_read(ctx := input_ctx; plain_text := input_plain_text; mac := input_mac; ad := input_ad; ad_size := input_ad_size; cipher_text := input_cipher_text; text_size := input_text_size)
+  crypto\monocypher\crypto_aead_read(input_ctx input_plain_text input_mac input_ad input_ad_size input_cipher_text input_text_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2006,10 +2014,10 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
 - [`crypto\crypto_aead_unlock`](../../docs/core_catalog/bindings/crypto.lm2#L24023)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_unlock`](../../docs/core_catalog/bindings/crypto.lm2#L24023):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_unlock(plain_text := input_plain_text; mac := input_mac; key := input_key; nonce := input_nonce; ad := input_ad; ad_size := input_ad_size; cipher_text := input_cipher_text; text_size := input_text_size)
+  crypto\monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_nonce input_ad input_ad_size input_cipher_text input_text_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2020,10 +2028,10 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
 - [`crypto\crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L23854)
 
-  **Call shape:**
+  **Call shape [`crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L23854):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_write(ctx := input_ctx; cipher_text := input_cipher_text; mac := input_mac; ad := input_ad; ad_size := input_ad_size; plain_text := input_plain_text; text_size := input_text_size)
+  crypto\monocypher\crypto_aead_write(input_ctx input_cipher_text input_mac input_ad input_ad_size input_plain_text input_text_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2034,21 +2042,21 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
 - [`crypto\crypto_secretbox`](../../docs/core_catalog/bindings/crypto.lm2#L2653)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox`](../../docs/core_catalog/bindings/crypto.lm2#L2653):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_secretbox(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L79)
+  Source: [crypto_secretbox.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L79) · [crypto_secretbox.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox.c#L48)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7f10e1bec0a0c406).
 
 - [`crypto\crypto_secretbox_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7475)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7475):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_boxzerobytes()
@@ -2062,35 +2070,35 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
 - [`crypto\crypto_secretbox_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4145)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4145):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_detached(c := input_c; mac := input_mac; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_secretbox_detached(input_c input_mac input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L48)
+  Source: [crypto_secretbox.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L48) · [crypto_secretbox_easy.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox_easy.c#L17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f76ba4d2ebabf72a).
 
 - [`crypto\crypto_secretbox_easy`](../../docs/core_catalog/bindings/crypto.lm2#L2662)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_easy`](../../docs/core_catalog/bindings/crypto.lm2#L2662):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_easy(c := input_c; m := input_m; mlen := input_mlen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_secretbox_easy(input_c input_m input_mlen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L37)
+  Source: [crypto_secretbox.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L37) · [crypto_secretbox_easy.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox_easy.c#L71)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ec4583545c41e0fe).
 
 - [`crypto\crypto_secretbox_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7480)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7480):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_keybytes()
@@ -2104,21 +2112,21 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
 - [`crypto\crypto_secretbox_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2073)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2073):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_keygen(k := input_k)
+  crypto\libsodium\crypto_secretbox_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L65)
+  Source: [crypto_secretbox.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L65) · [crypto_secretbox.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox.c#L63)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0e5f28845d38ea58).
 
 - [`crypto\crypto_secretbox_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7485)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7485):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_macbytes()
@@ -2132,7 +2140,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
 - [`crypto\crypto_secretbox_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7490)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7490):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_messagebytes_max()
@@ -2146,7 +2154,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
 - [`crypto\crypto_secretbox_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7495)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7495):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_noncebytes()
@@ -2160,49 +2168,49 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
 - [`crypto\crypto_secretbox_open`](../../docs/core_catalog/bindings/crypto.lm2#L2805)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_open`](../../docs/core_catalog/bindings/crypto.lm2#L2805):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_open(m := input_m; c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_secretbox_open(input_m input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L84)
+  Source: [crypto_secretbox.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L84) · [crypto_secretbox.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox.c#L56)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_1889b68b0fbca317).
 
 - [`crypto\crypto_secretbox_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3164)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3164):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_open_detached(m := input_m; c := input_c; mac := input_mac; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_secretbox_open_detached(input_m input_c input_mac input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L56)
+  Source: [crypto_secretbox.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L56) · [crypto_secretbox_easy.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox_easy.c#L83)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9f91ce49971552f1).
 
 - [`crypto\crypto_secretbox_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L2814)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L2814):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_open_easy(m := input_m; c := input_c; clen := input_clen; n := input_n; k := input_k)
+  crypto\libsodium\crypto_secretbox_open_easy(input_m input_c input_clen input_n input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [crypto_secretbox.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L42)
+  Source: [crypto_secretbox.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_secretbox.h#L42) · [crypto_secretbox_easy.c:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_secretbox/crypto_secretbox_easy.c#L138)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ac9f204d57e340d5).
 
 - [`crypto\crypto_secretbox_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6130)
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6130):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_primitive()
@@ -2218,7 +2226,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   -- NaCl compatibility interface ; Requires padding --
 
-  **Call shape:**
+  **Call shape [`crypto_secretbox_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7552):**
 
   ```lm2
   crypto\libsodium\crypto_secretbox_zerobytes()
@@ -2263,6 +2271,14 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_aead_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21727):**
+
+  ```lm2
+  crypto\mbedtls\psa_aead_abort(input_operation)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [psa_crypto.c:5633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5633) · [crypto.h:2821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2821)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5714df27aa61bc07).
@@ -2290,10 +2306,10 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_aead_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13172):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_decrypt(key := input_key; alg := input_alg; nonce := input_nonce; nonce_length := input_nonce_length; additional_data := input_additional_data; additional_data_length := input_additional_data_length; ciphertext := input_ciphertext; ciphertext_length := input_ciphertext_length; plaintext := input_plaintext; plaintext_size := input_plaintext_size; plaintext_length := input_plaintext_length)
+  crypto\mbedtls\psa_aead_decrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_ciphertext input_ciphertext_length input_plaintext input_plaintext_size input_plaintext_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2323,10 +2339,10 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_aead_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19302):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_decrypt_setup(operation := input_operation; key := input_key; alg := input_alg)
+  crypto\mbedtls\psa_aead_decrypt_setup(input_operation input_key input_alg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2356,10 +2372,10 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_aead_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L13215):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_encrypt(key := input_key; alg := input_alg; nonce := input_nonce; nonce_length := input_nonce_length; additional_data := input_additional_data; additional_data_length := input_additional_data_length; plaintext := input_plaintext; plaintext_length := input_plaintext_length; ciphertext := input_ciphertext; ciphertext_size := input_ciphertext_size; ciphertext_length := input_ciphertext_length)
+  crypto\mbedtls\psa_aead_encrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_plaintext input_plaintext_length input_ciphertext input_ciphertext_size input_ciphertext_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2409,6 +2425,14 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  **Call shape [`psa_aead_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19320):**
+
+  ```lm2
+  crypto\mbedtls\psa_aead_encrypt_setup(input_operation input_key input_alg)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [psa_crypto.c:5186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5186) · [crypto.h:2254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2254)
 
@@ -2464,6 +2488,14 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_aead_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19414):**
+
+  ```lm2
+  crypto\mbedtls\psa_aead_finish(input_operation input_ciphertext input_ciphertext_size input_ciphertext_length input_tag input_tag_size input_tag_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [psa_crypto.c:5537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5537) · [crypto.h:2652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2652)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a478072b569e31b1).
@@ -2488,10 +2520,10 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_aead_generate_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L19343):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_generate_nonce(operation := input_operation; nonce := input_nonce; nonce_size := input_nonce_size; nonce_length := input_nonce_length)
+  crypto\mbedtls\psa_aead_generate_nonce(input_operation input_nonce input_nonce_size input_nonce_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2504,7 +2536,7 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   Return an initial value for an AEAD operation object.
 
-  **Call shape:**
+  **Call shape [`psa_aead_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20683):**
 
   ```lm2
   crypto\mbedtls\psa_aead_operation_init()
@@ -2537,10 +2569,10 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_aead_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L19435):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_set_lengths(operation := input_operation; ad_length := input_ad_length; plaintext_length := input_plaintext_length)
+  crypto\mbedtls\psa_aead_set_lengths(input_operation input_ad_length input_plaintext_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2588,6 +2620,14 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   ```
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
+
+  **Call shape [`psa_aead_set_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L19243):**
+
+  ```lm2
+  crypto\mbedtls\psa_aead_set_nonce(input_operation input_nonce input_nonce_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
   Source: [psa_crypto.c:5299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5299) · [crypto.h:2430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2430)
 
@@ -2643,6 +2683,14 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_aead_update`](../../docs/core_catalog/bindings/crypto.lm2#L19277):**
+
+  ```lm2
+  crypto\mbedtls\psa_aead_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [psa_crypto.c:5449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5449) · [crypto.h:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ffb3c0ccbbbd0dc5).
@@ -2689,6 +2737,14 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
+  **Call shape [`psa_aead_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L19223):**
+
+  ```lm2
+  crypto\mbedtls\psa_aead_update_ad(input_operation input_input input_input_length)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [psa_crypto.c:5393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5393) · [crypto.h:2516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2516)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_eaee7d69ca8c9502).
@@ -2726,10 +2782,10 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape:**
+  **Call shape [`psa_aead_verify`](../../docs/core_catalog/bindings/crypto.lm2#L19378):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_verify(operation := input_operation; plaintext := input_plaintext; plaintext_size := input_plaintext_size; plaintext_length := input_plaintext_length; tag := input_tag; tag_length := input_tag_length)
+  crypto\mbedtls\psa_aead_verify(input_operation input_plaintext input_plaintext_size input_plaintext_length input_tag input_tag_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2751,7 +2807,7 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L7557)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L7557):**
 
   ```lm2
   crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
@@ -2765,7 +2821,7 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_headerbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7562)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_headerbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7562):**
 
   ```lm2
   crypto\libsodium\crypto_secretstream_xchacha20poly1305_headerbytes()
@@ -2779,10 +2835,10 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_init_pull`](../../docs/core_catalog/bindings/crypto.lm2#L5665)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_init_pull`](../../docs/core_catalog/bindings/crypto.lm2#L5665):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_pull(state := input_state; header := input_header; k := input_k)
+  crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_pull(input_state input_header input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2793,10 +2849,10 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_init_push`](../../docs/core_catalog/bindings/crypto.lm2#L5627)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_init_push`](../../docs/core_catalog/bindings/crypto.lm2#L5627):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_push(state := input_state; header := input_header; k := input_k)
+  crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_push(input_state input_header input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2807,7 +2863,7 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7567)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7567):**
 
   ```lm2
   crypto\libsodium\crypto_secretstream_xchacha20poly1305_keybytes()
@@ -2821,10 +2877,10 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2091)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2091):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_keygen(k := input_k)
+  crypto\libsodium\crypto_secretstream_xchacha20poly1305_keygen(input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2835,7 +2891,7 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7572)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7572):**
 
   ```lm2
   crypto\libsodium\crypto_secretstream_xchacha20poly1305_messagebytes_max()
@@ -2849,10 +2905,10 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_pull`](../../docs/core_catalog/bindings/crypto.lm2#L5689)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_pull`](../../docs/core_catalog/bindings/crypto.lm2#L5689):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_pull(state := input_state; m := input_m; mlen_p := input_mlen_p; tag_p := input_tag_p; c := input_c; clen := input_clen; ad := input_ad; adlen := input_adlen)
+  crypto\libsodium\crypto_secretstream_xchacha20poly1305_pull(input_state input_m input_mlen_p input_tag_p input_c input_clen input_ad input_adlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2863,10 +2919,10 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_push`](../../docs/core_catalog/bindings/crypto.lm2#L5651)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_push`](../../docs/core_catalog/bindings/crypto.lm2#L5651):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_push(state := input_state; c := input_c; clen_p := input_clen_p; m := input_m; mlen := input_mlen; ad := input_ad; adlen := input_adlen; tag := input_tag)
+  crypto\libsodium\crypto_secretstream_xchacha20poly1305_push(input_state input_c input_clen_p input_m input_mlen input_ad input_adlen input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2877,10 +2933,10 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L7949)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L7949):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_rekey(state := input_state)
+  crypto\libsodium\crypto_secretstream_xchacha20poly1305_rekey(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2891,7 +2947,7 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7577)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7577):**
 
   ```lm2
   crypto\libsodium\crypto_secretstream_xchacha20poly1305_statebytes()
@@ -2905,7 +2961,7 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_tag_final`](../../docs/core_catalog/bindings/crypto.lm2#L6153)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_tag_final`](../../docs/core_catalog/bindings/crypto.lm2#L6153):**
 
   ```lm2
   crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_final()
@@ -2919,7 +2975,7 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_tag_message`](../../docs/core_catalog/bindings/crypto.lm2#L6158)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_tag_message`](../../docs/core_catalog/bindings/crypto.lm2#L6158):**
 
   ```lm2
   crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_message()
@@ -2933,7 +2989,7 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_tag_push`](../../docs/core_catalog/bindings/crypto.lm2#L6163)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_tag_push`](../../docs/core_catalog/bindings/crypto.lm2#L6163):**
 
   ```lm2
   crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_push()
@@ -2947,7 +3003,7 @@ Stream state links successive messages; push and pull handle sending and receivi
 
 - [`crypto\crypto_secretstream_xchacha20poly1305_tag_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L6168)
 
-  **Call shape:**
+  **Call shape [`crypto_secretstream_xchacha20poly1305_tag_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L6168):**
 
   ```lm2
   crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_rekey()

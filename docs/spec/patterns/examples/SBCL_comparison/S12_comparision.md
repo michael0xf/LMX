@@ -70,7 +70,7 @@ Example:
     int: height
     return: @
     run:
-        return: (Area\area(height := height; width := width); Area\area(width := width))
+        return: (Area\area(height := height, width := width); Area\area(width := width))
 ```
 
 [Общий исходник](source/lmx/S12.lm3). Обе формы используют этот текст. 170 непробельных символов; 12 непустых строк. Все объявления и Throws включены.

@@ -39,24 +39,24 @@ AskClientMessage:
         node\next += 1
         node\current := node\next
         node\active := 1
-        timer\schedule(node\current; selfAddress)
+        timer\schedule(node\current selfAddress)
         post:
             ask:
-                service\compute(token := node\current; value := value)
+                service\compute(token := node\current, value := value)
             answer:
                 selfAddress\received
     received:
         if: node\active = 0 || response\token != node\current
             return
         node\active := 0
-        events\finished(response\token; 0; response\value)
+        events\finished(response\token 0 response\value)
     expire:
         if: node\active = 0 || token != node\current
             return
         node\active := 0
-        events\finished(token; 1; 0)
+        events\finished(token 1 0)
     query:
-        events\status(node\active; node\current)
+        events\status(node\active node\current)
 
 AskServiceMessage:
     i64: token
@@ -178,7 +178,7 @@ LMX показывает post/answer и owner state; Go — тот же авто
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 907 | 52 |
+| LMX | 901 | 52 |
 | Go | 799 | 38 |
 | Erlang | 1024 | 33 |
 

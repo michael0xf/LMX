@@ -7,7 +7,7 @@ PythonGate:
         return: @PythonInstallation
         run:
             throws: copy(PythonBridgeThrows)
-            return: PythonInstall\apply(context\installer; plan)
+            return: PythonInstall\apply(context\installer plan)
 #
     open:
         @PythonGateContext: context
@@ -16,7 +16,7 @@ PythonGate:
         run:
             throws: copy(PythonBridgeThrows)
             if: request\mode != 1 && request\mode != 2
-                throw: PythonBridgeFailure(PythonProblemMake\make("python-open-mode"; request))
+                throw: PythonBridgeFailure(PythonProblemMake\make("python-open-mode" request))
             return: context\native\open(request)
 #
     close:
@@ -26,9 +26,9 @@ PythonGate:
             throws: copy(PythonBridgeThrows)
             context\native\assertOwner(session)
             if: session\state != 1
-                throw: PythonBridgeFailure(PythonProblemMake\make("session-not-ready"; session))
+                throw: PythonBridgeFailure(PythonProblemMake\make("session-not-ready" session))
             if: session\liveHandles != 0 || session\liveBuffers != 0
-                throw: PythonBridgeFailure(PythonProblemMake\make("outstanding-python-resources"; session))
+                throw: PythonBridgeFailure(PythonProblemMake\make("outstanding-python-resources" session))
             session\state := 2
             finally:
                 session\state := 3
@@ -41,7 +41,7 @@ PythonGate:
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
-            return: PythonObjectCall\invoke(context\native; session; context\native\importModule; (name record))
+            return: PythonObjectCall\invoke(context\native, session, context\native\importModule, (name record))
 #
     getAttribute:
         @PythonGateContext: context
@@ -51,8 +51,8 @@ PythonGate:
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
-            private: @PythonSlot: source PythonHandleLookup\slot(context\native; session; object)
-            return: PythonObjectCall\invoke(context\native; session; context\native\getAttribute; PythonRequest\attribute(source\token; name; (copy(()))))
+            private: @PythonSlot: source PythonHandleLookup\slot(context\native session object)
+            return: PythonObjectCall\invoke(context\native, session, context\native\getAttribute, PythonRequest\attribute(source\token, name, (copy(()))))
 #
     setAttribute:
         @PythonGateContext: context
@@ -63,9 +63,9 @@ PythonGate:
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
-            private: @PythonSlot: source PythonHandleLookup\slot(context\native; session; object)
-            private: @PythonSlot: assigned PythonHandleLookup\slot(context\native; session; value)
-            return: PythonObjectCall\invoke(context\native; session; context\native\setAttribute; PythonRequest\attribute(source\token; name; assigned\token))
+            private: @PythonSlot: source PythonHandleLookup\slot(context\native session object)
+            private: @PythonSlot: assigned PythonHandleLookup\slot(context\native session value)
+            return: PythonObjectCall\invoke(context\native, session, context\native\setAttribute, PythonRequest\attribute(source\token name assigned\token))
 #
     call:
         @PythonGateContext: context
@@ -76,8 +76,8 @@ PythonGate:
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
-            private: @PythonCallRequest: request PythonCallPack\prepare(context\native; session; callable; args; kwargs)
-            return: PythonObjectCall\invoke(context\native; session; context\native\callObject; request)
+            private: @PythonCallRequest: request PythonCallPack\prepare(context\native session callable args kwargs)
+            return: PythonObjectCall\invoke(context\native session context\native\callObject request)
 #
     getItem:
         @PythonGateContext: context
@@ -87,9 +87,9 @@ PythonGate:
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
-            private: @PythonSlot: source PythonHandleLookup\slot(context\native; session; object)
-            private: @PythonSlot: index PythonHandleLookup\slot(context\native; session; key)
-            return: PythonObjectCall\invoke(context\native; session; context\native\getItem; PythonItemRequest\item(source\token; index\token; (copy(()))))
+            private: @PythonSlot: source PythonHandleLookup\slot(context\native session object)
+            private: @PythonSlot: index PythonHandleLookup\slot(context\native session key)
+            return: PythonObjectCall\invoke(context\native, session, context\native\getItem, PythonItemRequest\item(source\token, index\token, (copy(()))))
 #
     setItem:
         @PythonGateContext: context
@@ -100,10 +100,10 @@ PythonGate:
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
-            private: @PythonSlot: source PythonHandleLookup\slot(context\native; session; object)
-            private: @PythonSlot: index PythonHandleLookup\slot(context\native; session; key)
-            private: @PythonSlot: assigned PythonHandleLookup\slot(context\native; session; value)
-            return: PythonObjectCall\invoke(context\native; session; context\native\setItem; PythonItemRequest\item(source\token; index\token; assigned\token))
+            private: @PythonSlot: source PythonHandleLookup\slot(context\native session object)
+            private: @PythonSlot: index PythonHandleLookup\slot(context\native session key)
+            private: @PythonSlot: assigned PythonHandleLookup\slot(context\native session value)
+            return: PythonObjectCall\invoke(context\native, session, context\native\setItem, PythonItemRequest\item(source\token index\token assigned\token))
 #
     retain:
         @PythonGateContext: context
@@ -112,8 +112,8 @@ PythonGate:
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
-            private: @PythonSlot: source PythonHandleLookup\slot(context\native; session; handle)
-            return: PythonObjectCall\invoke(context\native; session; context\native\newReference; source\token)
+            private: @PythonSlot: source PythonHandleLookup\slot(context\native session handle)
+            return: PythonObjectCall\invoke(context\native session context\native\newReference source\token)
 #
     release:
         @PythonGateContext: context
@@ -124,7 +124,7 @@ PythonGate:
             private: @: guard context\native\enter(session)
             finally:
                 context\native\leave(guard)
-            PythonHandleRelease\drop(context\native; session; handle)
+            PythonHandleRelease\drop(context\native session handle)
 #
     fromValue:
         @PythonGateContext: context
@@ -133,7 +133,7 @@ PythonGate:
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
-            return: PythonObjectCall\invoke(context\native; session; context\native\fromValue; value)
+            return: PythonObjectCall\invoke(context\native session context\native\fromValue value)
 #
     toValue:
         @PythonGateContext: context
@@ -145,12 +145,12 @@ PythonGate:
         run:
             throws: copy(PythonBridgeThrows)
             if: maxDepth < 0 || maxItems < 0
-                throw: PythonBridgeFailure(PythonProblemMake\make("conversion-budget"; handle))
+                throw: PythonBridgeFailure(PythonProblemMake\make("conversion-budget" handle))
             private: @: guard context\native\enter(session)
             finally:
                 context\native\leave(guard)
-            private: @PythonSlot: source PythonHandleLookup\slot(context\native; session; handle)
-            return: context\native\toValue(session\runtime; source\token; maxDepth; maxItems)
+            private: @PythonSlot: source PythonHandleLookup\slot(context\native session handle)
+            return: context\native\toValue(session\runtime source\token maxDepth maxItems)
 #
     buffer:
         @PythonGateContext: context
@@ -161,13 +161,13 @@ PythonGate:
         run:
             throws: copy(PythonBridgeThrows)
             if: writable != 0 && writable != 1
-                throw: PythonBridgeFailure(PythonProblemMake\make("buffer-mode"; handle))
+                throw: PythonBridgeFailure(PythonProblemMake\make("buffer-mode" handle))
             private: @: guard context\native\enter(session)
             finally:
                 context\native\leave(guard)
-            private: @PythonSlot: source PythonHandleLookup\slot(context\native; session; handle)
-            private: @: nativeLease context\native\buffer(session\runtime; source\token; writable)
-            return: PythonBufferAdopt\take(context\native; session; nativeLease)
+            private: @PythonSlot: source PythonHandleLookup\slot(context\native session handle)
+            private: @: nativeLease context\native\buffer(session\runtime source\token writable)
+            return: PythonBufferAdopt\take(context\native session nativeLease)
 #
     releaseBuffer:
         @PythonGateContext: context
@@ -177,14 +177,14 @@ PythonGate:
             throws: copy(PythonBridgeThrows)
             context\native\assertOwner(session)
             if: lease\session != session || lease\generation != session\generation || lease\live != 1
-                throw: PythonBridgeFailure(PythonProblemMake\make("foreign-or-released-buffer"; lease))
+                throw: PythonBridgeFailure(PythonProblemMake\make("foreign-or-released-buffer" lease))
             if: session\liveBuffers <= 0
-                throw: PythonBridgeFailure(PythonProblemMake\make("buffer-count-invariant"; session))
+                throw: PythonBridgeFailure(PythonProblemMake\make("buffer-count-invariant" session))
             private: int: count session\liveBuffers - 1
             private: @: guard context\native\enter(session)
             finally:
                 context\native\leave(guard)
             lease\live := 0
             session\liveBuffers := count
-            context\native\releaseBuffer(session\runtime; lease\nativeLease)
+            context\native\releaseBuffer(session\runtime lease\nativeLease)
 #

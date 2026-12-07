@@ -34,10 +34,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** DNS error code.
 
-  **Call shape:**
+  **Call shape [`bufferevent_socket_get_dns_error`](../../docs/core_catalog/bindings/net.lm2#L8342):**
 
   ```lm2
-  net\event\libevent\bufferevent_socket_get_dns_error(bev := input_bev)
+  net\event\libevent\bufferevent_socket_get_dns_error(input_bev)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -50,10 +50,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Remove all hosts entries that have been loaded into the event_base via evdns_base_load_hosts or via event_base_resolv_conf_parse.
 
-  **Call shape:**
+  **Call shape [`evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L8674):**
 
   ```lm2
-  net\event\libevent\evdns_base_clear_host_addresses(base := input_base)
+  net\event\libevent\evdns_base_clear_host_addresses(input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,10 +68,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L8650):**
 
   ```lm2
-  net\event\libevent\evdns_base_clear_nameservers_and_suspend(base := input_base)
+  net\event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -86,10 +86,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L8639):**
 
   ```lm2
-  net\event\libevent\evdns_base_config_windows_nameservers(arg1 := input_arg1)
+  net\event\libevent\evdns_base_config_windows_nameservers(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -104,10 +104,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** the number of configured nameservers
 
-  **Call shape:**
+  **Call shape [`evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L8657):**
 
   ```lm2
-  net\event\libevent\evdns_base_count_nameservers(base := input_base)
+  net\event\libevent\evdns_base_count_nameservers(input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -120,10 +120,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Shut down the asynchronous DNS resolver and terminate all active requests.
 
-  **Call shape:**
+  **Call shape [`evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L11220):**
 
   ```lm2
-  net\event\libevent\evdns_base_free(base := input_base; fail_requests := input_fail_requests)
+  net\event\libevent\evdns_base_free(input_base input_fail_requests)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -140,10 +140,10 @@ Settings control subsequent work; a callback connects an event to an application
   -1 if idx is greater than the number of configured nameservers, or a
   value greater than 'len' if len was not high enough.
 
-  **Call shape:**
+  **Call shape [`evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L11239):**
 
   ```lm2
-  net\event\libevent\evdns_base_get_nameserver_addr(base := input_base; idx := input_idx; sa := input_sa; len := input_len)
+  net\event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -156,10 +156,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Load an /etc/hosts-style file from 'hosts_fname' into 'base'.
 
-  **Call shape:**
+  **Call shape [`evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L11086):**
 
   ```lm2
-  net\event\libevent\evdns_base_load_hosts(base := input_base; hosts_fname := input_hosts_fname)
+  net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -174,10 +174,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L11050):**
 
   ```lm2
-  net\event\libevent\evdns_base_nameserver_add(base := input_base; address := input_address)
+  net\event\libevent\evdns_base_nameserver_add(input_base input_address)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -192,10 +192,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L11099):**
 
   ```lm2
-  net\event\libevent\evdns_base_nameserver_ip_add(base := input_base; ip_as_string := input_ip_as_string)
+  net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -208,10 +208,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Add a nameserver by sockaddr.
 
-  **Call shape:**
+  **Call shape [`evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L11024):**
 
   ```lm2
-  net\event\libevent\evdns_base_nameserver_sockaddr_add(base := input_base; sa := input_sa; len := input_len; flags := input_flags)
+  net\event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -226,10 +226,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** evdns_base object if successful, or NULL if an error occurred.
 
-  **Call shape:**
+  **Call shape [`evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L11858):**
 
   ```lm2
-  net\event\libevent\evdns_base_new(event_base := input_event_base; initialize_nameservers := input_initialize_nameservers)
+  net\event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -245,10 +245,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** 0 if successful, or various positive error codes if an error
   occurred (see above)
 
-  **Call shape:**
+  **Call shape [`evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L11256):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolv_conf_parse(base := input_base; flags := input_flags; filename := input_filename)
+  net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -263,10 +263,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L8664):**
 
   ```lm2
-  net\event\libevent\evdns_base_resume(base := input_base)
+  net\event\libevent\evdns_base_resume(input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,10 +279,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Add a domain to the list of search domains
 
-  **Call shape:**
+  **Call shape [`evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L11074):**
 
   ```lm2
-  net\event\libevent\evdns_base_search_add(base := input_base; domain := input_domain)
+  net\event\libevent\evdns_base_search_add(input_base input_domain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -295,10 +295,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Clear the list of search domains.
 
-  **Call shape:**
+  **Call shape [`evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L8680):**
 
   ```lm2
-  net\event\libevent\evdns_base_search_clear(base := input_base)
+  net\event\libevent\evdns_base_search_clear(input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -311,10 +311,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the 'ndots' parameter for searches.
 
-  **Call shape:**
+  **Call shape [`evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L11062):**
 
   ```lm2
-  net\event\libevent\evdns_base_search_ndots_set(base := input_base; ndots := input_ndots)
+  net\event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -329,10 +329,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L11167):**
 
   ```lm2
-  net\event\libevent\evdns_base_set_option(base := input_base; option := input_option; val := input_val)
+  net\event\libevent\evdns_base_set_option(input_base input_option input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -347,7 +347,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L13364):**
 
   ```lm2
   net\event\libevent\evdns_clear_nameservers_and_suspend()
@@ -363,10 +363,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Close down a DNS server port, and free associated structures.
 
-  **Call shape:**
+  **Call shape [`evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L8701):**
 
   ```lm2
-  net\event\libevent\evdns_close_server_port(port := input_port)
+  net\event\libevent\evdns_close_server_port(input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,7 +377,7 @@ Settings control subsequent work; a callback connects an event to an application
 
 - [`net\event\evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L13369)
 
-  **Call shape:**
+  **Call shape [`evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L13369):**
 
   ```lm2
   net\event\libevent\evdns_config_windows_nameservers()
@@ -395,7 +395,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** the number of configured nameservers
 
-  **Call shape:**
+  **Call shape [`evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L13376):**
 
   ```lm2
   net\event\libevent\evdns_count_nameservers()
@@ -413,10 +413,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** a string containing an explanation of the error code
 
-  **Call shape:**
+  **Call shape [`evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L9275):**
 
   ```lm2
-  net\event\libevent\evdns_err_to_string(err := input_err)
+  net\event\libevent\evdns_err_to_string(input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -429,7 +429,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Return the global evdns_base created by event_init() and used by the other deprecated functions.
 
-  **Call shape:**
+  **Call shape [`evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L13302):**
 
   ```lm2
   net\event\libevent\evdns_get_global_base()
@@ -447,7 +447,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_init`](../../docs/core_catalog/bindings/net.lm2#L13383):**
 
   ```lm2
   net\event\libevent\evdns_init()
@@ -465,10 +465,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L9224):**
 
   ```lm2
-  net\event\libevent\evdns_nameserver_add(address := input_address)
+  net\event\libevent\evdns_nameserver_add(input_address)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -483,10 +483,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L7911):**
 
   ```lm2
-  net\event\libevent\evdns_nameserver_ip_add(ip_as_string := input_ip_as_string)
+  net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -502,10 +502,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** 0 if successful, or various positive error codes if an error
   occurred (see above)
 
-  **Call shape:**
+  **Call shape [`evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L13039):**
 
   ```lm2
-  net\event\libevent\evdns_resolv_conf_parse(flags := input_flags; filename := input_filename)
+  net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -520,7 +520,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L13390):**
 
   ```lm2
   net\event\libevent\evdns_resume()
@@ -536,10 +536,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Add a domain to the list of search domains
 
-  **Call shape:**
+  **Call shape [`evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L7889):**
 
   ```lm2
-  net\event\libevent\evdns_search_add(domain := input_domain)
+  net\event\libevent\evdns_search_add(input_domain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -552,7 +552,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Clear the list of search domains.
 
-  **Call shape:**
+  **Call shape [`evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L13453):**
 
   ```lm2
   net\event\libevent\evdns_search_clear()
@@ -568,10 +568,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the 'ndots' parameter for searches.
 
-  **Call shape:**
+  **Call shape [`evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L7970):**
 
   ```lm2
-  net\event\libevent\evdns_search_ndots_set(ndots := input_ndots)
+  net\event\libevent\evdns_search_ndots_set(input_ndots)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -584,10 +584,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set the callback function to handle DNS log messages. If this callback is not set, evdns log messages are handled with the regular Libevent logging system.
 
-  **Call shape:**
+  **Call shape [`evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L7783):**
 
   ```lm2
-  net\event\libevent\evdns_set_log_fn(fn := input_fn)
+  net\event\libevent\evdns_set_log_fn(input_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -602,10 +602,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L9440):**
 
   ```lm2
-  net\event\libevent\evdns_set_option(option := input_option; val := input_val; flags := input_flags)
+  net\event\libevent\evdns_set_option(input_option input_val input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,10 +618,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set a callback used to generate random bytes. By default, we use the same function as passed to evdns_set_transaction_id_fn to generate bytes two at a time. If a function is provided here, it's also used to generate transaction IDs.
 
-  **Call shape:**
+  **Call shape [`evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L9247):**
 
   ```lm2
-  net\event\libevent\evdns_set_random_bytes_fn(fn := input_fn)
+  net\event\libevent\evdns_set_random_bytes_fn(input_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -634,10 +634,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Set a callback that will be invoked to generate transaction IDs. By default, we pick transaction IDs based on the current clock time, which is bad for security.
 
-  **Call shape:**
+  **Call shape [`evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L7879):**
 
   ```lm2
-  net\event\libevent\evdns_set_transaction_id_fn(fn := input_fn)
+  net\event\libevent\evdns_set_transaction_id_fn(input_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -650,10 +650,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Shut down the asynchronous DNS resolver and terminate all active requests.
 
-  **Call shape:**
+  **Call shape [`evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L9300):**
 
   ```lm2
-  net\event\libevent\evdns_shutdown(fail_requests := input_fail_requests)
+  net\event\libevent\evdns_shutdown(input_fail_requests)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -666,10 +666,10 @@ Settings control subsequent work; a callback connects an event to an application
 
   Release storage allocated by evutil_getaddrinfo or evdns_getaddrinfo.
 
-  **Call shape:**
+  **Call shape [`evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L9202):**
 
   ```lm2
-  net\event\libevent\evutil_freeaddrinfo(ai := input_ai)
+  net\event\libevent\evutil_freeaddrinfo(input_ai)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -693,10 +693,10 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   As evdns_server_new_with_base.
 
-  **Call shape:**
+  **Call shape [`evdns_add_server_port`](../../docs/core_catalog/bindings/net.lm2#L9358):**
 
   ```lm2
-  net\event\libevent\evdns_add_server_port(socket := input_socket; flags := input_flags; callback := input_callback; user_data := input_user_data)
+  net\event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -712,10 +712,10 @@ Parsing reads fields of a particular record type; server operations construct a 
   **Result:** an evdns_server_port structure for this server port or NULL if
   an error occurred.
 
-  **Call shape:**
+  **Call shape [`evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L11587):**
 
   ```lm2
-  net\event\libevent\evdns_add_server_port_with_base(base := input_base; socket := input_socket; flags := input_flags; callback := input_callback; user_data := input_user_data)
+  net\event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -728,10 +728,10 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   exported function
 
-  **Call shape:**
+  **Call shape [`evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L11316):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_a_reply(req := input_req; name := input_name; n := input_n; addrs := input_addrs; ttl := input_ttl)
+  net\event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -744,10 +744,10 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   exported function
 
-  **Call shape:**
+  **Call shape [`evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L11326):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_aaaa_reply(req := input_req; name := input_name; n := input_n; addrs := input_addrs; ttl := input_ttl)
+  net\event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -760,10 +760,10 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   exported function
 
-  **Call shape:**
+  **Call shape [`evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L11297):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_cname_reply(req := input_req; name := input_name; cname := input_cname; ttl := input_ttl)
+  net\event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -776,10 +776,10 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   exported function
 
-  **Call shape:**
+  **Call shape [`evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L11387):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_ptr_reply(req := input_req; in := input_in; inaddr_name := input_inaddr_name; hostname := input_hostname; ttl := input_ttl)
+  net\event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -792,10 +792,10 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   Functions to add an answer to an in-progress DNS reply.
 
-  **Call shape:**
+  **Call shape [`evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L11353):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_add_reply(req := input_req; section := input_section; name := input_name; type := input_type; dns_class := input_dns_class; ttl := input_ttl; datalen := input_datalen; is_name := input_is_name; data := input_data)
+  net\event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -808,10 +808,10 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   Free a DNS request without sending back a reply.
 
-  **Call shape:**
+  **Call shape [`evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L8712):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_drop(req := input_req)
+  net\event\libevent\evdns_server_request_drop(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -824,10 +824,10 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   Get the address that made a DNS request.
 
-  **Call shape:**
+  **Call shape [`evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L11368):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_get_requesting_addr(req := input_req; sa := input_sa; addr_len := input_addr_len)
+  net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -840,10 +840,10 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   Send back a response to a DNS request, and free the request structure.
 
-  **Call shape:**
+  **Call shape [`evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L11269):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_respond(req := input_req; err := input_err)
+  net\event\libevent\evdns_server_request_respond(input_req input_err)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -856,10 +856,10 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   Sets some flags in a reply we're building. Allows setting of the AA or RD flags
 
-  **Call shape:**
+  **Call shape [`evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L11280):**
 
   ```lm2
-  net\event\libevent\evdns_server_request_set_flags(req := input_req; flags := input_flags)
+  net\event\libevent\evdns_server_request_set_flags(input_req input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -883,10 +883,10 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-  **Call shape:**
+  **Call shape [`evdns_base_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L11119):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_ipv4(base := input_base; name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -901,10 +901,10 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-  **Call shape:**
+  **Call shape [`evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11130):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_ipv6(base := input_base; name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -919,10 +919,10 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-  **Call shape:**
+  **Call shape [`evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L11187):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_reverse(base := input_base; in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -937,10 +937,10 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-  **Call shape:**
+  **Call shape [`evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11207):**
 
   ```lm2
-  net\event\libevent\evdns_base_resolve_reverse_ipv6(base := input_base; in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -953,10 +953,10 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   Cancels a pending DNS resolution request.
 
-  **Call shape:**
+  **Call shape [`evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L11036):**
 
   ```lm2
-  net\event\libevent\evdns_cancel_request(base := input_base; req := input_req)
+  net\event\libevent\evdns_cancel_request(input_base input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -969,10 +969,10 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   Make a non-blocking getaddrinfo request using the dns_base in 'dns_base'.
 
-  **Call shape:**
+  **Call shape [`evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L11151):**
 
   ```lm2
-  net\event\libevent\evdns_getaddrinfo(dns_base := input_dns_base; nodename := input_nodename; servname := input_servname; hints_in := input_hints_in; cb := input_cb; arg := input_arg)
+  net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -985,10 +985,10 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   Cancel an in-progress evdns_getaddrinfo. This MUST NOT be called after the getaddrinfo's callback has been invoked. The resolves will be canceled, and the callback will be invoked with the error EVUTIL_EAI_CANCEL.
 
-  **Call shape:**
+  **Call shape [`evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L8691):**
 
   ```lm2
-  net\event\libevent\evdns_getaddrinfo_cancel(req := input_req)
+  net\event\libevent\evdns_getaddrinfo_cancel(input_req)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1003,10 +1003,10 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L9510):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_ipv4(name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1021,10 +1021,10 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L9520):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_ipv6(name := input_name; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1039,10 +1039,10 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L9666):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_reverse(in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1057,10 +1057,10 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape:**
+  **Call shape [`evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L9648):**
 
   ```lm2
-  net\event\libevent\evdns_resolve_reverse_ipv6(in := input_in; flags := input_flags; callback := input_callback; ptr := input_ptr)
+  net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1073,10 +1073,10 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   This function clones getaddrinfo for systems that don't have it. For full details, see RFC 3493, section 6.1.
 
-  **Call shape:**
+  **Call shape [`evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L9457):**
 
   ```lm2
-  net\event\libevent\evutil_getaddrinfo(nodename := input_nodename; servname := input_servname; hints_in := input_hints_in; res := input_res)
+  net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

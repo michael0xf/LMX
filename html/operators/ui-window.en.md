@@ -44,10 +44,10 @@ Creation and initialization prepare working state; reset returns it to the start
   **Result:** the window that was created or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L12904):**
 
   ```lm2
-  ui\window\sdl\CreatePopupWindow(parent := input_parent; offset_x := input_offset_x; offset_y := input_offset_y; w := input_w; h := input_h; flags := input_flags)
+  ui\window\sdl\CreatePopupWindow(input_parent input_offset_x input_offset_y input_w input_h input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -63,10 +63,10 @@ Creation and initialization prepare working state; reset returns it to the start
   **Result:** the window that was created or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L12520):**
 
   ```lm2
-  ui\window\sdl\CreateWindow(title := input_title; w := input_w; h := input_h; flags := input_flags)
+  ui\window\sdl\CreateWindow(input_title input_w input_h input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -82,10 +82,10 @@ Creation and initialization prepare working state; reset returns it to the start
   **Result:** the window that was created or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L12290):**
 
   ```lm2
-  ui\window\sdl\CreateWindowWithProperties(props := input_props)
+  ui\window\sdl\CreateWindowWithProperties(input_props)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,10 +101,10 @@ Creation and initialization prepare working state; reset returns it to the start
   **Result:** the OpenGL context associated with `window` or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L13257):**
 
   ```lm2
-  ui\window\sdl\GL_CreateContext(window := input_window)
+  ui\window\sdl\GL_CreateContext(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,10 +126,10 @@ Completion operations close an exchange or release resources owned by an object.
 
   Destroy a window.
 
-  **Call shape:**
+  **Call shape [`SDL_DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L13496):**
 
   ```lm2
-  ui\window\sdl\DestroyWindow(window := input_window)
+  ui\window\sdl\DestroyWindow(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -145,10 +145,10 @@ Completion operations close an exchange or release resources owned by an object.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13325):**
 
   ```lm2
-  ui\window\sdl\DestroyWindowSurface(window := input_window)
+  ui\window\sdl\DestroyWindowSurface(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -164,10 +164,10 @@ Completion operations close an exchange or release resources owned by an object.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L12278):**
 
   ```lm2
-  ui\window\sdl\GL_DestroyContext(context := input_context)
+  ui\window\sdl\GL_DestroyContext(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,10 +183,10 @@ Completion operations close an exchange or release resources owned by an object.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L12418):**
 
   ```lm2
-  ui\window\sdl\GetClosestFullscreenDisplayMode(displayID := input_displayID; w := input_w; h := input_h; refresh_rate := input_refresh_rate; include_high_density_modes := input_include_high_density_modes; closest := input_closest)
+  ui\window\sdl\GetClosestFullscreenDisplayMode(input_displayID input_w input_h input_refresh_rate input_include_high_density_modes input_closest)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -207,7 +207,7 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   **Result:** the window if input is grabbed or NULL otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L13183):**
 
   ```lm2
   ui\window\sdl\GetGrabbedWindow()
@@ -225,10 +225,10 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   **Result:** true if keyboard is grabbed, and false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L13339):**
 
   ```lm2
-  ui\window\sdl\GetWindowKeyboardGrab(window := input_window)
+  ui\window\sdl\GetWindowKeyboardGrab(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,10 +243,10 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
 
   **Result:** true if mouse is grabbed, and false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L13346):**
 
   ```lm2
-  ui\window\sdl\GetWindowMouseGrab(window := input_window)
+  ui\window\sdl\GetWindowMouseGrab(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -262,10 +262,10 @@ Window selects the window for a keyboard/mouse-grab or parent query. GetGrabbedW
   **Result:** the parent of the window on success or NULL if the window has no
   parent.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L13209):**
 
   ```lm2
-  ui\window\sdl\GetWindowParent(window := input_window)
+  ui\window\sdl\GetWindowParent(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -290,10 +290,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L13353):**
 
   ```lm2
-  ui\window\sdl\HideWindow(window := input_window)
+  ui\window\sdl\HideWindow(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -309,10 +309,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L13360):**
 
   ```lm2
-  ui\window\sdl\MaximizeWindow(window := input_window)
+  ui\window\sdl\MaximizeWindow(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -328,10 +328,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L13367):**
 
   ```lm2
-  ui\window\sdl\MinimizeWindow(window := input_window)
+  ui\window\sdl\MinimizeWindow(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -347,10 +347,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L13374):**
 
   ```lm2
-  ui\window\sdl\RaiseWindow(window := input_window)
+  ui\window\sdl\RaiseWindow(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,10 +366,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L13381):**
 
   ```lm2
-  ui\window\sdl\RestoreWindow(window := input_window)
+  ui\window\sdl\RestoreWindow(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -385,10 +385,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L13388):**
 
   ```lm2
-  ui\window\sdl\ShowWindow(window := input_window)
+  ui\window\sdl\ShowWindow(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -404,10 +404,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L12881):**
 
   ```lm2
-  ui\window\sdl\ShowWindowSystemMenu(window := input_window; x := input_x; y := input_y)
+  ui\window\sdl\ShowWindowSystemMenu(input_window input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -433,10 +433,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L12618):**
 
   ```lm2
-  ui\window\sdl\SetWindowFocusable(window := input_window; focusable := input_focusable)
+  ui\window\sdl\SetWindowFocusable(input_window input_focusable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -452,10 +452,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L12644):**
 
   ```lm2
-  ui\window\sdl\SetWindowKeyboardGrab(window := input_window; grabbed := input_grabbed)
+  ui\window\sdl\SetWindowKeyboardGrab(input_window input_grabbed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -471,10 +471,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L12665):**
 
   ```lm2
-  ui\window\sdl\SetWindowModal(window := input_window; modal := input_modal)
+  ui\window\sdl\SetWindowModal(input_window input_modal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -490,10 +490,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L12652):**
 
   ```lm2
-  ui\window\sdl\SetWindowMouseGrab(window := input_window; grabbed := input_grabbed)
+  ui\window\sdl\SetWindowMouseGrab(input_window input_grabbed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -509,10 +509,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L13222):**
 
   ```lm2
-  ui\window\sdl\SetWindowParent(window := input_window; parent := input_parent)
+  ui\window\sdl\SetWindowParent(input_window input_parent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -546,7 +546,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the currently active EGL display or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L13101):**
 
   ```lm2
   ui\window\sdl\EGL_GetCurrentDisplay()
@@ -565,10 +565,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** a pointer to the desktop display mode or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L12237):**
 
   ```lm2
-  ui\window\sdl\GetCurrentDisplayMode(displayID := input_displayID)
+  ui\window\sdl\GetCurrentDisplayMode(input_displayID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -584,10 +584,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the SDL_DisplayOrientation enum value of the display, or
   `SDL_ORIENTATION_UNKNOWN` if it isn't available.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L12207):**
 
   ```lm2
-  ui\window\sdl\GetCurrentDisplayOrientation(displayID := input_displayID)
+  ui\window\sdl\GetCurrentDisplayOrientation(input_displayID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -603,10 +603,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** a pointer to the desktop display mode or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L12244):**
 
   ```lm2
-  ui\window\sdl\GetDesktopDisplayMode(displayID := input_displayID)
+  ui\window\sdl\GetDesktopDisplayMode(input_displayID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -622,10 +622,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L12432):**
 
   ```lm2
-  ui\window\sdl\GetDisplayBounds(displayID := input_displayID; rect := input_rect)
+  ui\window\sdl\GetDisplayBounds(input_displayID input_rect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -641,10 +641,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the content scale of the display, or 0.0f on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L12266):**
 
   ```lm2
-  ui\window\sdl\GetDisplayContentScale(displayID := input_displayID)
+  ui\window\sdl\GetDisplayContentScale(input_displayID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -660,10 +660,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the instance ID of the display containing the point or 0 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L12315):**
 
   ```lm2
-  ui\window\sdl\GetDisplayForPoint(point := input_point)
+  ui\window\sdl\GetDisplayForPoint(input_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -680,10 +680,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   closest to the center of the rect on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L12328):**
 
   ```lm2
-  ui\window\sdl\GetDisplayForRect(rect := input_rect)
+  ui\window\sdl\GetDisplayForRect(input_rect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -700,10 +700,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   on success or 0 on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L13234):**
 
   ```lm2
-  ui\window\sdl\GetDisplayForWindow(window := input_window)
+  ui\window\sdl\GetDisplayForWindow(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -719,10 +719,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the name of a display or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L12255):**
 
   ```lm2
-  ui\window\sdl\GetDisplayName(displayID := input_displayID)
+  ui\window\sdl\GetDisplayName(input_displayID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -738,10 +738,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L12226):**
 
   ```lm2
-  ui\window\sdl\GetDisplayProperties(displayID := input_displayID)
+  ui\window\sdl\GetDisplayProperties(input_displayID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -757,10 +757,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L12440):**
 
   ```lm2
-  ui\window\sdl\GetDisplayUsableBounds(displayID := input_displayID; rect := input_rect)
+  ui\window\sdl\GetDisplayUsableBounds(input_displayID input_rect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -777,10 +777,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L13509):**
 
   ```lm2
-  ui\window\sdl\GetDisplays(count := input_count)
+  ui\window\sdl\GetDisplays(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -798,10 +798,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   single allocation that should be freed with SDL_free() when it is
   no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L12455):**
 
   ```lm2
-  ui\window\sdl\GetFullscreenDisplayModes(displayID := input_displayID; count := input_count)
+  ui\window\sdl\GetFullscreenDisplayModes(input_displayID input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -817,10 +817,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the SDL_DisplayOrientation enum value of the display, or
   `SDL_ORIENTATION_UNKNOWN` if it isn't available.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L12215):**
 
   ```lm2
-  ui\window\sdl\GetNaturalDisplayOrientation(displayID := input_displayID)
+  ui\window\sdl\GetNaturalDisplayOrientation(input_displayID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -836,7 +836,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the instance ID of the primary display on success or 0 on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L13081):**
 
   ```lm2
   ui\window\sdl\GetPrimaryDisplay()
@@ -855,10 +855,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L12961):**
 
   ```lm2
-  ui\window\sdl\GetWindowAspectRatio(window := input_window; min_aspect := input_min_aspect; max_aspect := input_max_aspect)
+  ui\window\sdl\GetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -874,10 +874,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L13054):**
 
   ```lm2
-  ui\window\sdl\GetWindowBordersSize(window := input_window; top := input_top; left := input_left; bottom := input_bottom; right := input_right)
+  ui\window\sdl\GetWindowBordersSize(input_window input_top input_left input_bottom input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -893,10 +893,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the display scale, or 0.0f on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L13453):**
 
   ```lm2
-  ui\window\sdl\GetWindowDisplayScale(window := input_window)
+  ui\window\sdl\GetWindowDisplayScale(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -912,10 +912,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** a pointer to the exclusive fullscreen mode to use or NULL for
   borderless fullscreen desktop mode.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L13420):**
 
   ```lm2
-  ui\window\sdl\GetWindowFullscreenMode(window := input_window)
+  ui\window\sdl\GetWindowFullscreenMode(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -931,10 +931,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L12992):**
 
   ```lm2
-  ui\window\sdl\GetWindowMaximumSize(window := input_window; w := input_w; h := input_h)
+  ui\window\sdl\GetWindowMaximumSize(input_window input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -950,10 +950,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L13001):**
 
   ```lm2
-  ui\window\sdl\GetWindowMinimumSize(window := input_window; w := input_w; h := input_h)
+  ui\window\sdl\GetWindowMinimumSize(input_window input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -969,10 +969,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the pixel density or 0.0f on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L13468):**
 
   ```lm2
-  ui\window\sdl\GetWindowPixelDensity(window := input_window)
+  ui\window\sdl\GetWindowPixelDensity(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -989,10 +989,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   SDL_PIXELFORMAT_UNKNOWN on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L13269):**
 
   ```lm2
-  ui\window\sdl\GetWindowPixelFormat(window := input_window)
+  ui\window\sdl\GetWindowPixelFormat(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1008,10 +1008,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L13034):**
 
   ```lm2
-  ui\window\sdl\GetWindowPosition(window := input_window; x := input_x; y := input_y)
+  ui\window\sdl\GetWindowPosition(input_window input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1027,10 +1027,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L13010):**
 
   ```lm2
-  ui\window\sdl\GetWindowSize(window := input_window; w := input_w; h := input_h)
+  ui\window\sdl\GetWindowSize(input_window input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1046,10 +1046,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L13019):**
 
   ```lm2
-  ui\window\sdl\GetWindowSizeInPixels(window := input_window; w := input_w; h := input_h)
+  ui\window\sdl\GetWindowSizeInPixels(input_window input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1076,10 +1076,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L12797):**
 
   ```lm2
-  ui\window\sdl\SetWindowAspectRatio(window := input_window; min_aspect := input_min_aspect; max_aspect := input_max_aspect)
+  ui\window\sdl\SetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1095,10 +1095,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L12592):**
 
   ```lm2
-  ui\window\sdl\SetWindowBordered(window := input_window; bordered := input_bordered)
+  ui\window\sdl\SetWindowBordered(input_window input_bordered)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1114,10 +1114,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L12631):**
 
   ```lm2
-  ui\window\sdl\SetWindowFullscreen(window := input_window; fullscreen := input_fullscreen)
+  ui\window\sdl\SetWindowFullscreen(input_window input_fullscreen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1133,10 +1133,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L12707):**
 
   ```lm2
-  ui\window\sdl\SetWindowFullscreenMode(window := input_window; mode := input_mode)
+  ui\window\sdl\SetWindowFullscreenMode(input_window input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1152,10 +1152,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L12827):**
 
   ```lm2
-  ui\window\sdl\SetWindowMaximumSize(window := input_window; max_w := input_max_w; max_h := input_max_h)
+  ui\window\sdl\SetWindowMaximumSize(input_window input_max_w input_max_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1171,10 +1171,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L12842):**
 
   ```lm2
-  ui\window\sdl\SetWindowMinimumSize(window := input_window; min_w := input_min_w; min_h := input_min_h)
+  ui\window\sdl\SetWindowMinimumSize(input_window input_min_w input_min_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1190,10 +1190,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L12872):**
 
   ```lm2
-  ui\window\sdl\SetWindowPosition(window := input_window; x := input_x; y := input_y)
+  ui\window\sdl\SetWindowPosition(input_window input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1209,10 +1209,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L12691):**
 
   ```lm2
-  ui\window\sdl\SetWindowResizable(window := input_window; resizable := input_resizable)
+  ui\window\sdl\SetWindowResizable(input_window input_resizable)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1228,10 +1228,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L12857):**
 
   ```lm2
-  ui\window\sdl\SetWindowSize(window := input_window; w := input_w; h := input_h)
+  ui\window\sdl\SetWindowSize(input_window input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1261,10 +1261,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the EGLSurface pointer associated with the window, or NULL on
   failure.
 
-  **Call shape:**
+  **Call shape [`SDL_EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13245):**
 
   ```lm2
-  ui\window\sdl\EGL_GetWindowSurface(window := input_window)
+  ui\window\sdl\EGL_GetWindowSurface(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1279,7 +1279,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** the current system theme, light, dark, or unknown.
 
-  **Call shape:**
+  **Call shape [`SDL_GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L13121):**
 
   ```lm2
   ui\window\sdl\GetSystemTheme()
@@ -1297,10 +1297,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** a mask of the SDL_WindowFlags associated with `window`.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L13303):**
 
   ```lm2
-  ui\window\sdl\GetWindowFlags(window := input_window)
+  ui\window\sdl\GetWindowFlags(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1316,10 +1316,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the opacity, (0.0f - transparent, 1.0f - opaque), or -1.0f on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L13461):**
 
   ```lm2
-  ui\window\sdl\GetWindowOpacity(window := input_window)
+  ui\window\sdl\GetWindowOpacity(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1335,10 +1335,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the progress state, or `SDL_PROGRESS_STATE_INVALID` on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L13281):**
 
   ```lm2
-  ui\window\sdl\GetWindowProgressState(window := input_window)
+  ui\window\sdl\GetWindowProgressState(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1354,10 +1354,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the progress value in the range of [0.0f - 1.0f], or -1.0f on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L13476):**
 
   ```lm2
-  ui\window\sdl\GetWindowProgressValue(window := input_window)
+  ui\window\sdl\GetWindowProgressValue(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1373,10 +1373,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L13292):**
 
   ```lm2
-  ui\window\sdl\GetWindowProperties(window := input_window)
+  ui\window\sdl\GetWindowProperties(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1392,10 +1392,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the surface associated with the window, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13487):**
 
   ```lm2
-  ui\window\sdl\GetWindowSurface(window := input_window)
+  ui\window\sdl\GetWindowSurface(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1411,10 +1411,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L12976):**
 
   ```lm2
-  ui\window\sdl\GetWindowSurfaceVSync(window := input_window; vsync := input_vsync)
+  ui\window\sdl\GetWindowSurfaceVSync(input_window input_vsync)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1430,10 +1430,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the title of the window in UTF-8 format or "" if there is no
   title.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L13442):**
 
   ```lm2
-  ui\window\sdl\GetWindowTitle(window := input_window)
+  ui\window\sdl\GetWindowTitle(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1460,10 +1460,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L12932):**
 
   ```lm2
-  ui\window\sdl\SetWindowIcon(window := input_window; icon := input_icon)
+  ui\window\sdl\SetWindowIcon(input_window input_icon)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1479,10 +1479,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L12767):**
 
   ```lm2
-  ui\window\sdl\SetWindowOpacity(window := input_window; opacity := input_opacity)
+  ui\window\sdl\SetWindowOpacity(input_window input_opacity)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1498,10 +1498,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L12578):**
 
   ```lm2
-  ui\window\sdl\SetWindowProgressState(window := input_window; state := input_state)
+  ui\window\sdl\SetWindowProgressState(input_window input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1517,10 +1517,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L12781):**
 
   ```lm2
-  ui\window\sdl\SetWindowProgressValue(window := input_window; value := input_value)
+  ui\window\sdl\SetWindowProgressValue(input_window input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1536,10 +1536,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L12945):**
 
   ```lm2
-  ui\window\sdl\SetWindowShape(window := input_window; shape := input_shape)
+  ui\window\sdl\SetWindowShape(input_window input_shape)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1555,10 +1555,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L12811):**
 
   ```lm2
-  ui\window\sdl\SetWindowSurfaceVSync(window := input_window; vsync := input_vsync)
+  ui\window\sdl\SetWindowSurfaceVSync(input_window input_vsync)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1574,10 +1574,10 @@ Settings control subsequent work; a callback connects an event to an application
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L12753):**
 
   ```lm2
-  ui\window\sdl\SetWindowTitle(window := input_window; title := input_title)
+  ui\window\sdl\SetWindowTitle(input_window input_title)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1602,10 +1602,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L13402):**
 
   ```lm2
-  ui\window\sdl\UpdateWindowSurface(window := input_window)
+  ui\window\sdl\UpdateWindowSurface(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1621,10 +1621,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L12739):**
 
   ```lm2
-  ui\window\sdl\UpdateWindowSurfaceRects(window := input_window; rects := input_rects; numrects := input_numrects)
+  ui\window\sdl\UpdateWindowSurfaceRects(input_window input_rects input_numrects)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1640,10 +1640,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true if there is a surface associated with the window, or false
   otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L13409):**
 
   ```lm2
-  ui\window\sdl\WindowHasSurface(window := input_window)
+  ui\window\sdl\WindowHasSurface(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1678,7 +1678,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L13131):**
 
   ```lm2
   ui\window\sdl\DisableScreenSaver()
@@ -1694,10 +1694,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   Sets the callbacks for defining custom EGLAttrib arrays for EGL initialization.
 
-  **Call shape:**
+  **Call shape [`SDL_EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12474):**
 
   ```lm2
-  ui\window\sdl\EGL_SetAttributeCallbacks(platformAttribCallback := input_platformAttribCallback; surfaceAttribCallback := input_surfaceAttribCallback; contextAttribCallback := input_contextAttribCallback; userdata := input_userdata)
+  ui\window\sdl\EGL_SetAttributeCallbacks(input_platformAttribCallback input_surfaceAttribCallback input_contextAttribCallback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1713,7 +1713,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L13138):**
 
   ```lm2
   ui\window\sdl\EnableScreenSaver()
@@ -1732,10 +1732,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L12488):**
 
   ```lm2
-  ui\window\sdl\GL_SetAttribute(attr := input_attr; value := input_value)
+  ui\window\sdl\GL_SetAttribute(input_attr input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1751,10 +1751,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L12395):**
 
   ```lm2
-  ui\window\sdl\GL_SetSwapInterval(interval := input_interval)
+  ui\window\sdl\GL_SetSwapInterval(input_interval)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1769,7 +1769,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
 
   **Result:** true if the screensaver is enabled, false if it is disabled.
 
-  **Call shape:**
+  **Call shape [`SDL_ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L13145):**
 
   ```lm2
   ui\window\sdl\ScreenSaverEnabled()
@@ -1788,10 +1788,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L12678):**
 
   ```lm2
-  ui\window\sdl\SetWindowAlwaysOnTop(window := input_window; on_top := input_on_top)
+  ui\window\sdl\SetWindowAlwaysOnTop(input_window input_on_top)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1807,10 +1807,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L12605):**
 
   ```lm2
-  ui\window\sdl\SetWindowFillDocument(window := input_window; fill := input_fill)
+  ui\window\sdl\SetWindowFillDocument(input_window input_fill)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1826,10 +1826,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L12564):**
 
   ```lm2
-  ui\window\sdl\SetWindowHitTest(window := input_window; callback := input_callback; callback_data := input_callback_data)
+  ui\window\sdl\SetWindowHitTest(input_window input_callback input_callback_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1845,10 +1845,10 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled take no arguments and co
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L12722):**
 
   ```lm2
-  ui\window\sdl\SetWindowMouseRect(window := input_window; rect := input_rect)
+  ui\window\sdl\SetWindowMouseRect(input_window input_rect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1875,7 +1875,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the currently active EGL config or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L13091):**
 
   ```lm2
   ui\window\sdl\EGL_GetCurrentConfig()
@@ -1894,10 +1894,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** a pointer to the named EGL function. The returned pointer should
   be cast to the appropriate function signature.
 
-  **Call shape:**
+  **Call shape [`SDL_EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L12363):**
 
   ```lm2
-  ui\window\sdl\EGL_GetProcAddress(proc := input_proc)
+  ui\window\sdl\EGL_GetProcAddress(input_proc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1913,10 +1913,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L12502):**
 
   ```lm2
-  ui\window\sdl\GL_GetAttribute(attr := input_attr; value := input_value)
+  ui\window\sdl\GL_GetAttribute(input_attr input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1932,7 +1932,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the currently active OpenGL context or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L13111):**
 
   ```lm2
   ui\window\sdl\GL_GetCurrentContext()
@@ -1951,7 +1951,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the currently active OpenGL window on success or NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L13176):**
 
   ```lm2
   ui\window\sdl\GL_GetCurrentWindow()
@@ -1970,10 +1970,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** a pointer to the named OpenGL function. The returned pointer
   should be cast to the appropriate function signature.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L12371):**
 
   ```lm2
-  ui\window\sdl\GL_GetProcAddress(proc := input_proc)
+  ui\window\sdl\GL_GetProcAddress(input_proc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1989,10 +1989,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L13534):**
 
   ```lm2
-  ui\window\sdl\GL_GetSwapInterval(interval := input_interval)
+  ui\window\sdl\GL_GetSwapInterval(input_interval)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2008,7 +2008,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the name of the current video driver or NULL if no driver has been
   initialized.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L13155):**
 
   ```lm2
   ui\window\sdl\GetCurrentVideoDriver()
@@ -2026,7 +2026,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Result:** the number of built in video drivers.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L13165):**
 
   ```lm2
   ui\window\sdl\GetNumVideoDrivers()
@@ -2045,10 +2045,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the name of the video driver with the given **index**, or NULL if
   index is out of bounds.
 
-  **Call shape:**
+  **Call shape [`SDL_GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L12383):**
 
   ```lm2
-  ui\window\sdl\GetVideoDriver(index := input_index)
+  ui\window\sdl\GetVideoDriver(input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2064,10 +2064,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the window associated with `id` or NULL if it doesn't exist; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L12302):**
 
   ```lm2
-  ui\window\sdl\GetWindowFromID(id := input_id)
+  ui\window\sdl\GetWindowFromID(input_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2084,10 +2084,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   SDL_GetError() for more information. This should be freed with
   SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L13069):**
 
   ```lm2
-  ui\window\sdl\GetWindowICCProfile(window := input_window; size := input_size)
+  ui\window\sdl\GetWindowICCProfile(input_window input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2103,10 +2103,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** the ID of the window on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L13314):**
 
   ```lm2
-  ui\window\sdl\GetWindowID(window := input_window)
+  ui\window\sdl\GetWindowID(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2122,10 +2122,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** a pointer to the mouse confinement rectangle of a window, or NULL
   if there isn't one.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L13431):**
 
   ```lm2
-  ui\window\sdl\GetWindowMouseRect(window := input_window)
+  ui\window\sdl\GetWindowMouseRect(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2141,10 +2141,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L12918):**
 
   ```lm2
-  ui\window\sdl\GetWindowSafeArea(window := input_window; rect := input_rect)
+  ui\window\sdl\GetWindowSafeArea(input_window input_rect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2162,10 +2162,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
   allocation that should be freed with SDL_free() when it is no
   longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L13521):**
 
   ```lm2
-  ui\window\sdl\GetWindows(count := input_count)
+  ui\window\sdl\GetWindows(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2191,10 +2191,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L12534):**
 
   ```lm2
-  ui\window\sdl\FlashWindow(window := input_window; operation := input_operation)
+  ui\window\sdl\FlashWindow(input_window input_operation)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2209,10 +2209,10 @@ The following methods operate on the selected family’s state and data.
 
   **Result:** true if the extension is supported, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L12340):**
 
   ```lm2
-  ui\window\sdl\GL_ExtensionSupported(extension := input_extension)
+  ui\window\sdl\GL_ExtensionSupported(input_extension)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2228,10 +2228,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L12351):**
 
   ```lm2
-  ui\window\sdl\GL_LoadLibrary(path := input_path)
+  ui\window\sdl\GL_LoadLibrary(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2247,10 +2247,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L12548):**
 
   ```lm2
-  ui\window\sdl\GL_MakeCurrent(window := input_window; context := input_context)
+  ui\window\sdl\GL_MakeCurrent(input_window input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2266,10 +2266,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L13332):**
 
   ```lm2
-  ui\window\sdl\GL_SwapWindow(window := input_window)
+  ui\window\sdl\GL_SwapWindow(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2285,10 +2285,10 @@ The following methods operate on the selected family’s state and data.
   **Result:** true on success or false if the operation timed out before the
   window was in the requested state.
 
-  **Call shape:**
+  **Call shape [`SDL_SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L13395):**
 
   ```lm2
-  ui\window\sdl\SyncWindow(window := input_window)
+  ui\window\sdl\SyncWindow(input_window)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2307,7 +2307,7 @@ No arguments. Resets attributes for newly created OpenGL contexts to their defau
 
   Reset all previously set OpenGL context attributes to their default values.
 
-  **Call shape:**
+  **Call shape [`SDL_GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L13191):**
 
   ```lm2
   ui\window\sdl\GL_ResetAttributes()
@@ -2329,7 +2329,7 @@ No arguments. Releases the OpenGL library loaded by SDL_GL_LoadLibrary.
 
   Unload the OpenGL library previously loaded by SDL_GL_LoadLibrary().
 
-  **Call shape:**
+  **Call shape [`SDL_GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L13197):**
 
   ```lm2
   ui\window\sdl\GL_UnloadLibrary()

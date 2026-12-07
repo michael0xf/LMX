@@ -33,10 +33,10 @@
 
   Создает изображение атласа в memory. Пиксели атласа сохраняются в возвращенном изображении. освободите пиксели, когда закончите с ними. Пользователь должен предоставить array cp_atlas_image_t для параметра `imgs`. `imgs` содержит информацию об ультрафиолетовых координатах связанного изображения в array `pngs`. Выходное изображение имеет buffer пикселей NULL на случай ошибок.
 
-  **Форма вызова:**
+  **Форма вызова [`cp_make_atlas`](../../docs/core_catalog/bindings/image.lm2#L2117):**
 
   ```lm2
-  image\cute_png\cp_make_atlas(atlasWidth := input_atlasWidth; atlasHeight := input_atlasHeight; pngs := input_pngs; png_count := input_png_count; imgs_out := input_imgs_out)
+  image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -60,10 +60,10 @@
 
   получить уникальный идентификатор подключенного компонента, в котором он находится; он не обязательно маленький, вам понадобится hash table или что-то еще, чтобы переназначить его (или просто используйте
 
-  **Форма вызова:**
+  **Форма вызова [`stbcc_get_unique_id`](../../docs/core_catalog/bindings/image.lm2#L69344):**
 
   ```lm2
-  image\stb\stbcc_get_unique_id(g := input_g; x := input_x; y := input_y)
+  image\stb\stbcc_get_unique_id(input_g input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -76,7 +76,7 @@
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова:**
+  **Форма вызова [`stbcc_grid_sizeof`](../../docs/core_catalog/bindings/image.lm2#L70268):**
 
   ```lm2
   image\stb\stbcc_grid_sizeof()
@@ -92,10 +92,10 @@
 
   инициализировать сетку, значение карты [] равно 0 = проходимо, не-0 является сплошным
 
-  **Форма вызова:**
+  **Форма вызова [`stbcc_init_grid`](../../docs/core_catalog/bindings/image.lm2#L69314):**
 
   ```lm2
-  image\stb\stbcc_init_grid(g := input_g; map := input_map; w := input_w; h := input_h)
+  image\stb\stbcc_init_grid(input_g input_map input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -108,10 +108,10 @@
 
   запрос, достижимы ли два квадрата сетки друг от друга
 
-  **Форма вызова:**
+  **Форма вызова [`stbcc_query_grid_node_connection`](../../docs/core_catalog/bindings/image.lm2#L69379):**
 
   ```lm2
-  image\stb\stbcc_query_grid_node_connection(g := input_g; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2)
+  image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,10 +124,10 @@
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова:**
+  **Форма вызова [`stbcc_update_batch_begin`](../../docs/core_catalog/bindings/image.lm2#L70365):**
 
   ```lm2
-  image\stb\stbcc_update_batch_begin(g := input_g)
+  image\stb\stbcc_update_batch_begin(input_g)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -138,10 +138,10 @@
 
 - [`image\stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L70370)
 
-  **Форма вызова:**
+  **Форма вызова [`stbcc_update_batch_end`](../../docs/core_catalog/bindings/image.lm2#L70370):**
 
   ```lm2
-  image\stb\stbcc_update_batch_end(g := input_g)
+  image\stb\stbcc_update_batch_end(input_g)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -154,10 +154,10 @@
 
   ///////////////////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова:**
+  **Форма вызова [`stbcc_update_grid`](../../docs/core_catalog/bindings/image.lm2#L69360):**
 
   ```lm2
-  image\stb\stbcc_update_grid(g := input_g; x := input_x; y := input_y; solid := input_solid)
+  image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -170,10 +170,10 @@
 
   запросить structure данных сетки, является ли данный квадрат открытым или нет
 
-  **Форма вызова:**
+  **Форма вызова [`stbcc_query_grid_open`](../../docs/core_catalog/bindings/image.lm2#L69329):**
 
   ```lm2
-  image\stb\stbcc_query_grid_open(g := input_g; x := input_x; y := input_y)
+  image\stb\stbcc_query_grid_open(input_g input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -197,10 +197,10 @@
 
   создайте набор плиток из изображения, соответствующего шаблону, созданному этой библиотекой. (вы выделяете memory для stbhw_tileset, и function заполняет ее; memory для отдельных плиток — malloc()ed). возвращает ненулевое значение в случае успеха, 0 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`stbhw_build_tileset_from_image`](../../docs/core_catalog/bindings/image.lm2#L69433):**
 
   ```lm2
-  image\stb\stbhw_build_tileset_from_image(ts := input_ts; pixels := input_pixels; stride_in_bytes := input_stride_in_bytes; w := input_w; h := input_h)
+  image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -213,10 +213,10 @@
 
   бесплатно набор тайлов, созданный stbhw_build_tileset_from_image
 
-  **Форма вызова:**
+  **Форма вызова [`stbhw_free_tileset`](../../docs/core_catalog/bindings/image.lm2#L70380):**
 
   ```lm2
-  image\stb\stbhw_free_tileset(ts := input_ts)
+  image\stb\stbhw_free_tileset(input_ts)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -229,10 +229,10 @@
 
   создать карту размером w * h пикселей (3-byte каждый) возвращает ненулевое значение в случае успеха, 0 в случае ошибки не является thread-safe (использует глобальную structure данных, чтобы избежать управления memory) взвешивание должно быть NULL, поскольку взвешивание, отличное от NULL, в настоящее время не проверено
 
-  **Форма вызова:**
+  **Форма вызова [`stbhw_generate_image`](../../docs/core_catalog/bindings/image.lm2#L69456):**
 
   ```lm2
-  image\stb\stbhw_generate_image(ts := input_ts; weighting := input_weighting; pixels := input_pixels; stride_in_bytes := input_stride_in_bytes; w := input_w; h := input_h)
+  image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -245,7 +245,7 @@
 
   возвращает описание последней ошибки, вызванной любой function (не thread-safe)
 
-  **Форма вызова:**
+  **Форма вызова [`stbhw_get_last_error`](../../docs/core_catalog/bindings/image.lm2#L70254):**
 
   ```lm2
   image\stb\stbhw_get_last_error()
@@ -261,10 +261,10 @@
 
   вычисляет размер, необходимый для изображения шаблона
 
-  **Форма вызова:**
+  **Форма вызова [`stbhw_get_template_size`](../../docs/core_catalog/bindings/image.lm2#L69412):**
 
   ```lm2
-  image\stb\stbhw_get_template_size(c := input_c; w := input_w; h := input_h)
+  image\stb\stbhw_get_template_size(input_c input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -277,10 +277,10 @@
 
   генерирует изображение шаблона, предполагая, что данные имеют длину 3*w*h byte, format RGB
 
-  **Форма вызова:**
+  **Форма вызова [`stbhw_make_template`](../../docs/core_catalog/bindings/image.lm2#L69398):**
 
   ```lm2
-  image\stb\stbhw_make_template(c := input_c; data := input_data; w := input_w; h := input_h; stride_in_bytes := input_stride_in_bytes)
+  image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -307,10 +307,10 @@
 
   Вызовите это, чтобы установить buffer, в который stbvox будет записывать созданную им сетку. Он может строить более одной сетки параллельно (отличается parameter 'mesh'), и каждая сетка может состоять из более чем одного buffer (отличается parameter 'slot').
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_get_buffer_count`](../../docs/core_catalog/bindings/image.lm2#L70409):**
 
   ```lm2
-  image\stb\stbvox_get_buffer_count(mm := input_mm)
+  image\stb\stbvox_get_buffer_count(input_mm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -323,10 +323,10 @@
 
   Возвращает количество buffer, необходимых для каждой сетки, как описано выше.
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_get_buffer_size_per_quad`](../../docs/core_catalog/bindings/image.lm2#L70037):**
 
   ```lm2
-  image\stb\stbvox_get_buffer_size_per_quad(mm := input_mm; slot := input_slot)
+  image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -339,7 +339,7 @@
 
   Возвращает вершинный shader (в настоящее время только для GLSL).
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_get_fragment_shader`](../../docs/core_catalog/bindings/image.lm2#L70231):**
 
   ```lm2
   image\stb\stbvox_get_fragment_shader()
@@ -355,10 +355,10 @@
 
   Выбирает, в какую сетку будет выводить сетка (см. предыдущую function), если на входе не указан селектор для каждого воксела. (Сомневаюсь, что это полезно, но на всякий случай это здесь.)
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_get_input_description`](../../docs/core_catalog/bindings/image.lm2#L70428):**
 
   ```lm2
-  image\stb\stbvox_get_input_description(mm := input_mm)
+  image\stb\stbvox_get_input_description(input_mm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -371,10 +371,10 @@
 
   Вызовите эту function, чтобы создать данные сетки для текущего настроенного набора входных данных. Это добавляется к текущему настроенному output buffer сетки. В случае успеха возвращает 1. Если в buffer недостаточно места, он выводит столько, сколько может, и возвращает 0; вам необходимо переключить output buffer (либо вызвав stbvox_set_buffer для установки новых buffer, либо скопировав данные и вызвав stbvox_reset_buffers), а затем снова вызвать эту function, не меняя никаких входных parameter.
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_get_quad_count`](../../docs/core_catalog/bindings/image.lm2#L70011):**
 
   ```lm2
-  image\stb\stbvox_get_quad_count(mm := input_mm; mesh := input_mesh)
+  image\stb\stbvox_get_quad_count(input_mm input_mesh)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -387,10 +387,10 @@
 
   Возвращает границы сетки в глобальных координатах. Используйте это, например. усеченная пирамида, отбраковывающая сетку. @BUG: здесь просто используются значения из stbvox_set_input_range(), поэтому, если вы строите путем добавления нескольких значений, это будет неправильно, и вам нужно установить stbvox_set_input_range() в полный размер. Однако когда-нибудь это переключится на отслеживание фактических границ *меша*.
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_get_transform`](../../docs/core_catalog/bindings/image.lm2#L69995):**
 
   ```lm2
-  image\stb\stbvox_get_transform(mm := input_mm; transform := input_transform)
+  image\stb\stbvox_get_transform(input_mm input_transform)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -401,10 +401,10 @@
 
 - [`image\stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L70129)
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_get_uniform_info`](../../docs/core_catalog/bindings/image.lm2#L70129):**
 
   ```lm2
-  image\stb\stbvox_get_uniform_info(info := input_info; uniform := input_uniform)
+  image\stb\stbvox_get_uniform_info(input_info input_uniform)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -417,7 +417,7 @@
 
   Вызовите эту function, если вы закончили работу с текущим output buffer, но хотите использовать его повторно (например, вы закончили добавление с помощью stbvox_make_mesh и скопировали данные в графический API, поэтому можете повторно использовать buffer).
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_get_vertex_shader`](../../docs/core_catalog/bindings/image.lm2#L70245):**
 
   ```lm2
   image\stb\stbvox_get_vertex_shader()
@@ -433,10 +433,10 @@
 
   ///////////////////////////////////////////////////////////////////////////
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_init_mesh_maker`](../../docs/core_catalog/bindings/image.lm2#L70438):**
 
   ```lm2
-  image\stb\stbvox_init_mesh_maker(mm := input_mm)
+  image\stb\stbvox_init_mesh_maker(input_mm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -449,10 +449,10 @@
 
   Это устанавливает диапазон значений в 3D-array для вокселей, которые преобразует генератор сетки. Нижние значения являются включенными, более высокие значения являются исключительными, поэтому (0,0,0) to (16,16,16)  генерирует данные сетки, связанные с вокселами, до (15,15,15) , но не выше.
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_make_mesh`](../../docs/core_catalog/bindings/image.lm2#L70417):**
 
   ```lm2
-  image\stb\stbvox_make_mesh(mm := input_mm)
+  image\stb\stbvox_make_mesh(input_mm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -465,10 +465,10 @@
 
   Возвращает данные 'transform' для форм shader. Ваша задача — установить это значение в shader перед рисованием сетки. Это единственная униформа, которую необходимо менять для каждой сетки. Обратите внимание, что это не матрица 3x3, а скорее масштаб для декодирования чисел с фиксированной запятой как чисел с плавающей запятой, преобразования относительно глобального пространства и специального перевода для генерации координат texture, который позволяет избежать проблем с точностью с плавающей запятой. @ TODO: в настоящее время мы добавляем глобальный перевод к vertex, а не умножаем на вид модели, но это означает, что если местоположение камеры и vertex находятся далеко от начала координат, мы теряем точность. Чтобы избежать этого, необходимо создать специальное представление модели с вычетом перевода (или его части).
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L70447):**
 
   ```lm2
-  image\stb\stbvox_reset_buffers(mm := input_mm)
+  image\stb\stbvox_reset_buffers(input_mm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -481,10 +481,10 @@
 
   Вызовите эту function, чтобы инициализировать контекстную structure создателя сетки, используемую для построения сеток. У вас должен быть один context для каждого thread, создающего сетки.
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_set_buffer`](../../docs/core_catalog/bindings/image.lm2#L70117):**
 
   ```lm2
-  image\stb\stbvox_set_buffer(mm := input_mm; mesh := input_mesh; slot := input_slot; buffer := input_buffer; len := input_len)
+  image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -497,10 +497,10 @@
 
   Возвращает, какая часть заданного buffer будет использована для каждого квадрата. Это позволяет вам выбирать правильные относительные размеры для каждого buffer, хотя значения фиксированы в зависимости от конфигурации, выбранной вами во время компиляции, а подробности описаны в stbvox_set_buffer.
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_set_default_mesh`](../../docs/core_catalog/bindings/image.lm2#L70025):**
 
   ```lm2
-  image\stb\stbvox_set_default_mesh(mm := input_mm; mesh := input_mesh)
+  image\stb\stbvox_set_default_mesh(input_mm input_mesh)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -513,10 +513,10 @@
 
   Это устанавливает stride между последовательными элементами 3D-array в stbvox_input_description. Значения Z всегда сохраняются последовательно. (Предпочтительная система координат для stbvox — X вправо, Y вперед, Z вверх.)
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_set_input_range`](../../docs/core_catalog/bindings/image.lm2#L70097):**
 
   ```lm2
-  image\stb\stbvox_set_input_range(mm := input_mm; x0 := input_x0; y0 := input_y0; z0 := input_z0; x1 := input_x1; y1 := input_y1; z1 := input_z1)
+  image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -529,10 +529,10 @@
 
   Этот вызов function возвращает pointer на часть stbvox_input_description stbvox_mesh_maker (которую в противном случае следует рассматривать как непрозрачную). Вы обнуляете эту structure, затем заполняете соответствующие pointer на данные, описывающие ваш воксельный object/мир.
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_set_input_stride`](../../docs/core_catalog/bindings/image.lm2#L70054):**
 
   ```lm2
-  image\stb\stbvox_set_input_stride(mm := input_mm; x_stride_in_elements := input_x_stride_in_elements; y_stride_in_elements := input_y_stride_in_elements)
+  image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -545,10 +545,10 @@
 
   Возвращает количество квадратов в сетке, сгенерированной в данный момент, в мм. Это сумма всех последовательных запусков stbvox_make_mesh, добавляющихся в один и тот же buffer. 'mesh' различает несколько пользовательских сеток, доступных через 'selector' или stbvox_set_default_mesh.
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_set_mesh_coordinates`](../../docs/core_catalog/bindings/image.lm2#L70073):**
 
   ```lm2
-  image\stb\stbvox_set_mesh_coordinates(mm := input_mm; x := input_x; y := input_y; z := input_z)
+  image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -572,10 +572,10 @@
 
 - [`image\stbte_action`](../../docs/core_catalog/bindings/image.lm2#L69686)
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_action`](../../docs/core_catalog/bindings/image.lm2#L69686):**
 
   ```lm2
-  image\stb\stbte_action(tm := input_tm; act := input_act)
+  image\stb\stbte_action(input_tm input_act)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -588,10 +588,10 @@
 
   устанавливает размеры уровня, переопределяет предыдущие значения stbte_create_map() или все, что изменил пользователь
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_clear_map`](../../docs/core_catalog/bindings/image.lm2#L70390):**
 
   ```lm2
-  image\stb\stbte_clear_map(tm := input_tm)
+  image\stb\stbte_clear_map(input_tm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -604,10 +604,10 @@
 
   /////
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_create_map`](../../docs/core_catalog/bindings/image.lm2#L68070):**
 
   ```lm2
-  image\stb\stbte_create_map(map_x := input_map_x; map_y := input_map_y; map_layers := input_map_layers; spacing_x := input_spacing_x; spacing_y := input_spacing_y; max_tiles := input_max_tiles)
+  image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -620,10 +620,10 @@
 
   создать редактируемую тайловую карту map_x : размеры карты по горизонтали (пользователь может изменить это в редакторе), <= STBTE_MAX_TILEMAP_X map_y : размеры карты по вертикали (пользователь может изменить это в редакторе) <= STBTE_MAX_TILEMAP_Y map_layers : количество слоев для использования (фиксированное), <= STBTE_MAX_LAYERS spacing_x : начальное горизонтальное расстояние между левыми краями фрагментов карты в stb_tilemap_editor пикселей spacing_y : начальное вертикальное расстояние между верхними краями фрагментов карты в пикселях stb_tilemap_editor max_tiles : максимальное количество фрагментов, которые можно определить
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_define_tile`](../../docs/core_catalog/bindings/image.lm2#L69725):**
 
   ```lm2
-  image\stb\stbte_define_tile(tm := input_tm; id := input_id; layermask := input_layermask; category := input_category)
+  image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -636,10 +636,10 @@
 
   вызовите это один раз, чтобы установить размер; если вы измените размер, вызовите его снова
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_draw`](../../docs/core_catalog/bindings/image.lm2#L70396):**
 
   ```lm2
-  image\stb\stbte_draw(tm := input_tm)
+  image\stb\stbte_draw(input_tm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -652,10 +652,10 @@
 
   /////////////
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_get_dimensions`](../../docs/core_catalog/bindings/image.lm2#L69965):**
 
   ```lm2
-  image\stb\stbte_get_dimensions(tm := input_tm; max_x := input_max_x; max_y := input_max_y)
+  image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -668,10 +668,10 @@
 
   получить array свойств, связанный с плиткой по координатам x,y. это array чисел с плавающей запятой длиной STBTE_MAX_PROPERTIES; вам нужно интерпретировать слоты в соответствии с выбранной вами семантикой
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_get_link`](../../docs/core_catalog/bindings/image.lm2#L69951):**
 
   ```lm2
-  image\stb\stbte_get_link(tm := input_tm; x := input_x; y := input_y; destx := input_destx; desty := input_desty)
+  image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -684,10 +684,10 @@
 
   возвращает array коротких фрагментов длиной 'map_layers'. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_get_properties`](../../docs/core_catalog/bindings/image.lm2#L69807):**
 
   ```lm2
-  image\stb\stbte_get_properties(tm := input_tm; x := input_x; y := input_y)
+  image\stb\stbte_get_properties(input_tm input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -700,10 +700,10 @@
 
   получить размеры уровня, так как пользователь может их менять
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_get_tile`](../../docs/core_catalog/bindings/image.lm2#L69792):**
 
   ```lm2
-  image\stb\stbte_get_tile(tm := input_tm; x := input_x; y := input_y)
+  image\stb\stbte_get_tile(input_tm input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -714,10 +714,10 @@
 
 - [`image\stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L69932)
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_mouse_button`](../../docs/core_catalog/bindings/image.lm2#L69932):**
 
   ```lm2
-  image\stb\stbte_mouse_button(tm := input_tm; x := input_x; y := input_y; right := input_right; down := input_down; shifted := input_shifted; scrollkey := input_scrollkey)
+  image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -730,10 +730,10 @@
 
   в противном случае подключите их явно:
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_mouse_move`](../../docs/core_catalog/bindings/image.lm2#L69911):**
 
   ```lm2
-  image\stb\stbte_mouse_move(tm := input_tm; x := input_x; y := input_y; shifted := input_shifted; scrollkey := input_scrollkey)
+  image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -746,10 +746,10 @@
 
   /////////
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_mouse_sdl`](../../docs/core_catalog/bindings/image.lm2#L69706):**
 
   ```lm2
-  image\stb\stbte_mouse_sdl(tm := input_tm; sdl_event := input_sdl_event; xscale := input_xscale; yscale := input_yscale; xoffset := input_xoffset; yoffset := input_yoffset)
+  image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -760,10 +760,10 @@
 
 - [`image\stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L69822)
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_mouse_wheel`](../../docs/core_catalog/bindings/image.lm2#L69822):**
 
   ```lm2
-  image\stb\stbte_mouse_wheel(tm := input_tm; x := input_x; y := input_y; vscroll := input_vscroll)
+  image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -776,10 +776,10 @@
 
   установить ссылку, идущую от x,y к destx,desty. чтобы принудительно отключить ссылку, используйте destx=desty=-1
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_set_background_tile`](../../docs/core_catalog/bindings/image.lm2#L69737):**
 
   ```lm2
-  image\stb\stbte_set_background_tile(tm := input_tm; id := input_id)
+  image\stb\stbte_set_background_tile(input_tm input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -792,10 +792,10 @@
 
   возвращает array шорт map_layers. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_set_dimensions`](../../docs/core_catalog/bindings/image.lm2#L69778):**
 
   ```lm2
-  image\stb\stbte_set_dimensions(tm := input_tm; max_x := input_max_x; max_y := input_max_y)
+  image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -808,10 +808,10 @@
 
   вызовите это несколько раз для каждого тайла, чтобы установить определения тайла в редактируемую карту тайлов tm : карта тайлов, созданная stbte_create_map id : уникальный идентификатор для каждого тайла, 0 <= id < 32768 Layermask : bitmask, на каких слоях разрешена плитка: 1 = слой 0, 255 = Слои 0..7 (Обратите внимание, что на экране редактор нумерует слои от 1, а не от 0) слой 0 — самый дальний назад, слой 1 — прямо перед слоем 0 и т. д. Категория: к какой категории относится эта плитка сгруппированы в
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_set_display`](../../docs/core_catalog/bindings/image.lm2#L68138):**
 
   ```lm2
-  image\stb\stbte_set_display(x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1)
+  image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -824,10 +824,10 @@
 
   вызовите это, чтобы установить интервал между фрагментами карты и интервал между фрагментами палитры. если вы измените масштаб отображения, вызовите его еще раз (например, вы можете реализовать масштабирование карты самостоятельно)
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_set_layername`](../../docs/core_catalog/bindings/image.lm2#L69763):**
 
   ```lm2
-  image\stb\stbte_set_layername(tm := input_tm; layer := input_layer; layername := input_layername)
+  image\stb\stbte_set_layername(input_tm input_layer input_layername)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -840,10 +840,10 @@
 
   установите значение n-го слота плитки в координатах x,y
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_set_link`](../../docs/core_catalog/bindings/image.lm2#L69894):**
 
   ```lm2
-  image\stb\stbte_set_link(tm := input_tm; x := input_x; y := input_y; destx := input_destx; desty := input_desty)
+  image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -856,10 +856,10 @@
 
   плитка — это ваш tile_id из define_tile или STBTE_EMPTY
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_set_property`](../../docs/core_catalog/bindings/image.lm2#L69859):**
 
   ```lm2
-  image\stb\stbte_set_property(tm := input_tm; x := input_x; y := input_y; n := input_n; val := input_val)
+  image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -872,10 +872,10 @@
 
   выбирает плитку для заполнения нижнего слоя и используется для очистки нижних плиток; должен быть таким же ID, что и
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_set_sidewidths`](../../docs/core_catalog/bindings/image.lm2#L68050):**
 
   ```lm2
-  image\stb\stbte_set_sidewidths(left := input_left; right := input_right)
+  image\stb\stbte_set_sidewidths(input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -888,10 +888,10 @@
 
   вызовите это один раз, чтобы установить ширину левой и правой стороны. не вызывайте его снова, поскольку пользователь может его изменить
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_set_spacing`](../../docs/core_catalog/bindings/image.lm2#L69877):**
 
   ```lm2
-  image\stb\stbte_set_spacing(tm := input_tm; spacing_x := input_spacing_x; spacing_y := input_spacing_y; palette_spacing_x := input_palette_spacing_x; palette_spacing_y := input_palette_spacing_y)
+  image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -904,10 +904,10 @@
 
   очищает карту, включая регион за пределами определенного региона, поэтому, если пользователь развернет карту, он не увидит там мусора
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_set_tile`](../../docs/core_catalog/bindings/image.lm2#L69841):**
 
   ```lm2
-  image\stb\stbte_set_tile(tm := input_tm; x := input_x; y := input_y; layer := input_layer; tile := input_tile)
+  image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -918,10 +918,10 @@
 
 - [`image\stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L69748)
 
-  **Форма вызова:**
+  **Форма вызова [`stbte_tick`](../../docs/core_catalog/bindings/image.lm2#L69748):**
 
   ```lm2
-  image\stb\stbte_tick(tm := input_tm; time_in_seconds_since_last_frame := input_time_in_seconds_since_last_frame)
+  image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

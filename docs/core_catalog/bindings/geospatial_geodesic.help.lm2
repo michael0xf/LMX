@@ -96,7 +96,7 @@ C99Help_geospatial_geodesic:
             @double: pS12
             return: c.lmx_geospatial_geodesic_double_GEOD_DLL_6f5ede81f3
             run:
-                return: geo\geod_geninverse(g := g; lat1 := lat1; lon1 := lon1; lat2 := lat2; lon2 := lon2; ps12 := ps12; pazi1 := pazi1; pazi2 := pazi2; pm12 := pm12; pM12 := pM12; pM21 := pM21; pS12 := pS12)
+                return: geo\geod_geninverse(g lat1 lon1 lat2 lon2 ps12 pazi1 pazi2 pm12 pM12 pM21 pS12)
     ---
     Tests:
         []char: file "geospatial_geodesic.help.lm2"
@@ -140,10 +140,10 @@ C99Help_geospatial_geodesic:
                 @double: input00_09 pM12
                 @double: input00_10 pM21
                 @double: input00_11 pS12
-                c.lmx_geospatial_geodesic_double_GEOD_DLL_6f5ede81f3: actual00 C99Help_geospatial_geodesic\Examples\usage\run(g := input00_00; lat1 := input00_01; lon1 := input00_02; lat2 := input00_03; lon2 := input00_04; ps12 := input00_05; pazi1 := input00_06; pazi2 := input00_07; pm12 := input00_08; pM12 := input00_09; pM21 := input00_10; pS12 := input00_11)
+                c.lmx_geospatial_geodesic_double_GEOD_DLL_6f5ede81f3: actual00 C99Help_geospatial_geodesic\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07 input00_08 input00_09 input00_10 input00_11)
                 if: actual00 != (0.0)
                     return: 0
-                double: observed0DistanceMeters savedDistanceMeters(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; input5 := input00_05; input6 := input00_06; input7 := input00_07; input8 := input00_08; input9 := input00_09; input10 := input00_10; input11 := input00_11; nativeResult := actual00)
+                double: observed0DistanceMeters savedDistanceMeters(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07 input00_08 input00_09 input00_10 input00_11 actual00)
                 if: observed0DistanceMeters != (0.0)
                     return: 0
                 return: 1

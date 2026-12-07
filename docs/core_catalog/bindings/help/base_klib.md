@@ -4,14 +4,16 @@ Pinned source version: `snapshot 97a0fcb790b4`. License: MIT; LICENSE.txt and pe
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_87da63c2c0b7a463"></a>
 ## `bgzf_check_EOF`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF file handler opened for reading |
+| `fp` | `@c.BGZF` | BGZF file handler opened for reading |
 
 ```c
 int bgzf_check_EOF ( BGZF * fp )
@@ -21,10 +23,10 @@ Check if the BGZF end-of-file (EOF) marker is present
 
 **Result:** 1 if EOF is present; 0 if not or on I/O error
 
-**Call shape:**
+**Call shape [`bgzf_check_EOF`](../seq.lm2#L3632):**
 
 ```lm2
-seq\klib\bgzf_check_EOF(fp := input_fp)
+seq\klib\bgzf_check_EOF(input_fp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,9 +39,9 @@ Source: [bgzf.h:137](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF file handler |
+| `fp` | `@c.BGZF` | BGZF file handler |
 
 ```c
 int bgzf_close ( BGZF * fp )
@@ -49,10 +51,10 @@ Close the BGZF and free all associated resources.
 
 **Result:** 0 on success and -1 on error
 
-**Call shape:**
+**Call shape [`bgzf_close`](../seq.lm2#L3639):**
 
 ```lm2
-seq\klib\bgzf_close(fp := input_fp)
+seq\klib\bgzf_close(input_fp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,10 +67,10 @@ Source: [bgzf.h:86](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `fd` | `int` | file descriptor |
-| `mode` | `const char *` | mode matching /[rwu0-9]+/: 'r' for reading, 'w' for writing and a digit specifies the zlib compression level; if both 'r' and 'w' are present, 'w' is ignored. |
+| `mode` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | mode matching /[rwu0-9]+/: 'r' for reading, 'w' for writing and a digit specifies the zlib compression level; if both 'r' and 'w' are present, 'w' is ignored. |
 
 ```c
 BGZF * bgzf_dopen ( int fd , const char * mode )
@@ -78,10 +80,10 @@ Open an existing file descriptor for reading or writing.
 
 **Result:** BGZF file handler; 0 on error
 
-**Call shape:**
+**Call shape [`bgzf_dopen`](../seq.lm2#L2907):**
 
 ```lm2
-seq\klib\bgzf_dopen(fd := input_fd; mode := input_mode)
+seq\klib\bgzf_dopen(input_fd input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,9 +96,9 @@ Source: [bgzf.h:69](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `BGZF *` | Parameter of the source C declaration. |
+| `fp` | `@c.BGZF` | — |
 
 ```c
 int bgzf_flush ( BGZF * fp )
@@ -106,10 +108,10 @@ Write the data in the buffer to the file.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`bgzf_flush`](../seq.lm2#L3645):**
 
 ```lm2
-seq\klib\bgzf_flush(fp := input_fp)
+seq\klib\bgzf_flush(input_fp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,10 +124,10 @@ Source: [bgzf.h:114](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `BGZF *` | Parameter of the source C declaration. |
-| `size` | `ssize_t` | Parameter of the source C declaration. |
+| `fp` | `@c.BGZF` | — |
+| `size` | `c.ssize_t` | — |
 
 ```c
 int bgzf_flush_try ( BGZF * fp , ssize_t size )
@@ -135,10 +137,10 @@ Flush the file if the remaining buffer size is smaller than _size_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`bgzf_flush_try`](../seq.lm2#L3202):**
 
 ```lm2
-seq\klib\bgzf_flush_try(fp := input_fp; size := input_size)
+seq\klib\bgzf_flush_try(input_fp input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -151,9 +153,9 @@ Source: [bgzf.h:165](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF file handler |
+| `fp` | `@c.BGZF` | BGZF file handler |
 
 ```c
 int bgzf_getc ( BGZF * fp )
@@ -163,10 +165,10 @@ Read one byte from a BGZF file. It is faster than bgzf_read()
 
 **Result:** byte read; -1 on end-of-file or error
 
-**Call shape:**
+**Call shape [`bgzf_getc`](../seq.lm2#L3652):**
 
 ```lm2
-seq\klib\bgzf_getc(fp := input_fp)
+seq\klib\bgzf_getc(input_fp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -179,11 +181,11 @@ Source: [bgzf.h:170](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF file handler |
+| `fp` | `@c.BGZF` | BGZF file handler |
 | `delim` | `int` | delimitor |
-| `str` | `kstring_t *` | string to write to; must be initialized |
+| `str` | `@c.kstring_t` | string to write to; must be initialized |
 
 ```c
 int bgzf_getline ( BGZF * fp , int delim , kstring_t * str )
@@ -193,10 +195,10 @@ Read one line from a BGZF file. It is faster than bgzf_getc()
 
 **Result:** length of the string; 0 on end-of-file; negative on error
 
-**Call shape:**
+**Call shape [`bgzf_getline`](../seq.lm2#L3230):**
 
 ```lm2
-seq\klib\bgzf_getline(fp := input_fp; delim := input_delim; str := input_str)
+seq\klib\bgzf_getline(input_fp input_delim input_str)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -209,9 +211,9 @@ Source: [bgzf.h:177](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `const char *` | file name |
+| `fn` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | file name |
 
 ```c
 int bgzf_is_bgzf ( const char * fn )
@@ -221,10 +223,10 @@ Check if a file is in the BGZF format
 
 **Result:** 1 if _fn_ is BGZF; 0 if not or on I/O error
 
-**Call shape:**
+**Call shape [`bgzf_is_bgzf`](../seq.lm2#L2154):**
 
 ```lm2
-seq\klib\bgzf_is_bgzf(fn := input_fn)
+seq\klib\bgzf_is_bgzf(input_fn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -237,10 +239,10 @@ Source: [bgzf.h:145](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const char *` | Parameter of the source C declaration. |
-| `mode` | `const char *` | Parameter of the source C declaration. |
+| `path` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `mode` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 BGZF * bgzf_open ( const char * path , const char * mode )
@@ -250,10 +252,10 @@ Open the specified file for reading or writing.
 
 **Native result:** `BGZF *`.
 
-**Call shape:**
+**Call shape [`bgzf_open`](../seq.lm2#L2175):**
 
 ```lm2
-seq\klib\bgzf_open(path := input_path; mode := input_mode)
+seq\klib\bgzf_open(input_path input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,11 +268,11 @@ Source: [bgzf.h:81](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF file handler |
-| `data` | `void *` | data array to read into |
-| `length` | `ssize_t` | size of data to read |
+| `fp` | `@c.BGZF` | BGZF file handler |
+| `data` | `@` | data array to read into |
+| `length` | `c.ssize_t` | size of data to read |
 
 ```c
 ssize_t bgzf_read ( BGZF * fp , void * data , ssize_t length )
@@ -280,10 +282,10 @@ Read up to _length_ bytes from the file storing into _data_.
 
 **Result:** number of bytes actually read; 0 on end-of-file and -1 on error
 
-**Call shape:**
+**Call shape [`bgzf_read`](../seq.lm2#L3246):**
 
 ```lm2
-seq\klib\bgzf_read(fp := input_fp; data := input_data; length := input_length)
+seq\klib\bgzf_read(input_fp input_data input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -296,9 +298,9 @@ Source: [bgzf.h:94](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `BGZF *` | Parameter of the source C declaration. |
+| `fp` | `@c.BGZF` | — |
 
 ```c
 int bgzf_read_block ( BGZF * fp )
@@ -308,10 +310,10 @@ Read the next BGZF block.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`bgzf_read_block`](../seq.lm2#L3658):**
 
 ```lm2
-seq\klib\bgzf_read_block(fp := input_fp)
+seq\klib\bgzf_read_block(input_fp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -324,10 +326,10 @@ Source: [bgzf.h:187](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF file handler |
-| `pos` | `int64_t` | virtual file offset returned by bgzf_tell() |
+| `fp` | `@c.BGZF` | BGZF file handler |
+| `pos` | `c.int64_t` | virtual file offset returned by bgzf_tell() |
 | `whence` | `int` | must be SEEK_SET |
 
 ```c
@@ -338,10 +340,10 @@ Set the file to read from the location specified by _pos_.
 
 **Result:** 0 on success and -1 on error
 
-**Call shape:**
+**Call shape [`bgzf_seek`](../seq.lm2#L3173):**
 
 ```lm2
-seq\klib\bgzf_seek(fp := input_fp; pos := input_pos; whence := input_whence)
+seq\klib\bgzf_seek(input_fp input_pos input_whence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -354,9 +356,9 @@ Source: [bgzf.h:127](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF file handler |
+| `fp` | `@c.BGZF` | BGZF file handler |
 | `size` | `int` | size of cache in bytes; 0 to disable caching (default) |
 
 ```c
@@ -367,10 +369,10 @@ Set the cache size. Only effective when compiled with -DBGZF_CACHE.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`bgzf_set_cache_size`](../seq.lm2#L3214):**
 
 ```lm2
-seq\klib\bgzf_set_cache_size(fp := input_fp; size := input_size)
+seq\klib\bgzf_set_cache_size(input_fp input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -383,11 +385,11 @@ Source: [bgzf.h:157](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `BGZF *` | BGZF file handler |
-| `data` | `const void *` | data array to write |
-| `length` | `ssize_t` | size of data to write |
+| `fp` | `@c.BGZF` | BGZF file handler |
+| `data` | `c.lmx_base_klib_readonly_void_c7148274e8` | data array to write |
+| `length` | `c.ssize_t` | size of data to write |
 
 ```c
 ssize_t bgzf_write ( BGZF * fp , const void * data , ssize_t length )
@@ -397,10 +399,10 @@ Write _length_ bytes from _data_ to the file.
 
 **Result:** number of bytes actually written; -1 on error
 
-**Call shape:**
+**Call shape [`bgzf_write`](../seq.lm2#L3189):**
 
 ```lm2
-seq\klib\bgzf_write(fp := input_fp; data := input_data; length := input_length)
+seq\klib\bgzf_write(input_fp input_data input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -413,11 +415,11 @@ Source: [bgzf.h:104](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n_row` | `int` | Parameter of the source C declaration. |
-| `n_col` | `int` | Parameter of the source C declaration. |
-| `size` | `int` | Parameter of the source C declaration. |
+| `n_row` | `int` | — |
+| `n_col` | `int` | — |
+| `size` | `int` | — |
 
 ```c
 static inline void * * calloc2 ( int n_row , int n_col , int size )
@@ -425,10 +427,10 @@ static inline void * * calloc2 ( int n_row , int n_col , int size )
 
 **Native result:** `void * *`.
 
-**Call shape:**
+**Call shape [`calloc2`](../seq.lm2#L2381):**
 
 ```lm2
-seq\klib\calloc2(n_row := input_n_row; n_col := input_n_col; size := input_size)
+seq\klib\calloc2(input_n_row input_n_col input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -443,10 +445,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Parameter of the source C declaration. |
-| `he` | `const hmm_exp_t *` | Parameter of the source C declaration. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `he` | `c.lmx_base_klib_readonly_hmm_exp_t_6b8f9588ff` | — |
 
 ```c
 FLOAT hmm_Q ( const hmm_par_t * hp , const hmm_exp_t * he )
@@ -458,10 +460,10 @@ the EM-Q function
 
 **Native result:** `FLOAT`.
 
-**Call shape:**
+**Call shape [`hmm_Q`](../seq.lm2#L2623):**
 
 ```lm2
-seq\klib\hmm_Q(hp := input_hp; he := input_he)
+seq\klib\hmm_Q(input_hp input_he)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -474,10 +476,10 @@ Source: [khmm.c:361](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Parameter of the source C declaration. |
-| `he` | `hmm_exp_t *` | Parameter of the source C declaration. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `he` | `@c.hmm_exp_t` | — |
 
 ```c
 FLOAT hmm_Q0 ( const hmm_par_t * hp , hmm_exp_t * he )
@@ -485,10 +487,10 @@ FLOAT hmm_Q0 ( const hmm_par_t * hp , hmm_exp_t * he )
 
 **Native result:** `FLOAT`.
 
-**Call shape:**
+**Call shape [`hmm_Q0`](../seq.lm2#L2686):**
 
 ```lm2
-seq\klib\hmm_Q0(hp := input_hp; he := input_he)
+seq\klib\hmm_Q0(input_hp input_he)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -503,10 +505,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Parameter of the source C declaration. |
-| `hd` | `hmm_data_t *` | Parameter of the source C declaration. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hd` | `@c.hmm_data_t` | — |
 
 ```c
 FLOAT hmm_Viterbi ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -518,10 +520,10 @@ Viterbi algorithm
 
 **Native result:** `FLOAT`.
 
-**Call shape:**
+**Call shape [`hmm_Viterbi`](../seq.lm2#L2649):**
 
 ```lm2
-seq\klib\hmm_Viterbi(hp := input_hp; hd := input_hd)
+seq\klib\hmm_Viterbi(input_hp input_hd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -534,10 +536,10 @@ Source: [khmm.c:81](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `he0` | `const hmm_exp_t *` | Parameter of the source C declaration. |
-| `he1` | `hmm_exp_t *` | Parameter of the source C declaration. |
+| `he0` | `c.lmx_base_klib_readonly_hmm_exp_t_6b8f9588ff` | — |
+| `he1` | `@c.hmm_exp_t` | — |
 
 ```c
 void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )
@@ -549,10 +551,10 @@ add he0 to he1
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`hmm_add_expect`](../seq.lm2#L2580):**
 
 ```lm2
-seq\klib\hmm_add_expect(he0 := input_he0; he1 := input_he1)
+seq\klib\hmm_add_expect(input_he0 input_he1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -565,10 +567,10 @@ Source: [khmm.c:344](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Parameter of the source C declaration. |
-| `hd` | `hmm_data_t *` | Parameter of the source C declaration. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hd` | `@c.hmm_data_t` | — |
 
 ```c
 void hmm_backward ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -578,10 +580,10 @@ backward algorithm
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`hmm_backward`](../seq.lm2#L2660):**
 
 ```lm2
-seq\klib\hmm_backward(hp := input_hp; hd := input_hd)
+seq\klib\hmm_backward(input_hp input_hd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -594,9 +596,9 @@ Source: [khmm.c:208](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hd` | `hmm_data_t *` | Parameter of the source C declaration. |
+| `hd` | `@c.hmm_data_t` | — |
 
 ```c
 void hmm_delete_data ( hmm_data_t * hd )
@@ -604,10 +606,10 @@ void hmm_delete_data ( hmm_data_t * hd )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`hmm_delete_data`](../seq.lm2#L3667):**
 
 ```lm2
-seq\klib\hmm_delete_data(hd := input_hd)
+seq\klib\hmm_delete_data(input_hd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -622,9 +624,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `he` | `hmm_exp_t *` | Parameter of the source C declaration. |
+| `he` | `@c.hmm_exp_t` | — |
 
 ```c
 void hmm_delete_exp ( hmm_exp_t * he )
@@ -632,10 +634,10 @@ void hmm_delete_exp ( hmm_exp_t * he )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`hmm_delete_exp`](../seq.lm2#L3676):**
 
 ```lm2
-seq\klib\hmm_delete_exp(he := input_he)
+seq\klib\hmm_delete_exp(input_he)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -650,9 +652,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `hmm_par_t *` | Parameter of the source C declaration. |
+| `hp` | `@c.hmm_par_t` | — |
 
 ```c
 void hmm_delete_par ( hmm_par_t * hp )
@@ -660,10 +662,10 @@ void hmm_delete_par ( hmm_par_t * hp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`hmm_delete_par`](../seq.lm2#L3685):**
 
 ```lm2
-seq\klib\hmm_delete_par(hp := input_hp)
+seq\klib\hmm_delete_par(input_hp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -678,10 +680,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Parameter of the source C declaration. |
-| `hd` | `const hmm_data_t *` | Parameter of the source C declaration. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hd` | `c.lmx_base_klib_readonly_hmm_data_t_887d8c20d8` | — |
 
 ```c
 hmm_exp_t * hmm_expect ( const hmm_par_t * hp , const hmm_data_t * hd )
@@ -693,10 +695,10 @@ expected counts
 
 **Native result:** `hmm_exp_t *`.
 
-**Call shape:**
+**Call shape [`hmm_expect`](../seq.lm2#L2610):**
 
 ```lm2
-seq\klib\hmm_expect(hp := input_hp; hd := input_hd)
+seq\klib\hmm_expect(input_hp input_hd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -709,10 +711,10 @@ Source: [khmm.c:295](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Parameter of the source C declaration. |
-| `hd` | `hmm_data_t *` | Parameter of the source C declaration. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hd` | `@c.hmm_data_t` | — |
 
 ```c
 void hmm_forward ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -722,10 +724,10 @@ forward algorithm
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`hmm_forward`](../seq.lm2#L2667):**
 
 ```lm2
-seq\klib\hmm_forward(hp := input_hp; hd := input_hd)
+seq\klib\hmm_forward(input_hp input_hd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -738,9 +740,9 @@ Source: [khmm.c:143](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hd` | `const hmm_data_t *` | Parameter of the source C declaration. |
+| `hd` | `c.lmx_base_klib_readonly_hmm_data_t_887d8c20d8` | — |
 
 ```c
 FLOAT hmm_lk ( const hmm_data_t * hd )
@@ -752,10 +754,10 @@ log-likelihood of the observation
 
 **Native result:** `FLOAT`.
 
-**Call shape:**
+**Call shape [`hmm_lk`](../seq.lm2#L2197):**
 
 ```lm2
-seq\klib\hmm_lk(hd := input_hd)
+seq\klib\hmm_lk(input_hd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -768,11 +770,11 @@ Source: [khmm.c:243](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `L` | `int` | Parameter of the source C declaration. |
-| `seq` | `const char *` | Parameter of the source C declaration. |
-| `hp` | `const hmm_par_t *` | Parameter of the source C declaration. |
+| `L` | `int` | — |
+| `seq` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
 
 ```c
 hmm_data_t * hmm_new_data ( int L , const char * seq , const hmm_par_t * hp )
@@ -784,10 +786,10 @@ new/delete hmm_data_t
 
 **Native result:** `hmm_data_t *`.
 
-**Call shape:**
+**Call shape [`hmm_new_data`](../seq.lm2#L2934):**
 
 ```lm2
-seq\klib\hmm_new_data(L := input_L; seq := input_seq; hp := input_hp)
+seq\klib\hmm_new_data(input_L input_seq input_hp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -800,9 +802,9 @@ Source: [khmm.c:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Parameter of the source C declaration. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
 
 ```c
 hmm_exp_t * hmm_new_exp ( const hmm_par_t * hp )
@@ -814,10 +816,10 @@ new/delete hmm_exp_t
 
 **Native result:** `hmm_exp_t *`.
 
-**Call shape:**
+**Call shape [`hmm_new_exp`](../seq.lm2#L2208):**
 
 ```lm2
-seq\klib\hmm_new_exp(hp := input_hp)
+seq\klib\hmm_new_exp(input_hp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -830,10 +832,10 @@ Source: [khmm.c:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `m` | `int` | — |
+| `n` | `int` | — |
 
 ```c
 hmm_par_t * hmm_new_par ( int m , int n )
@@ -845,10 +847,10 @@ new/delete hmm_par_t
 
 **Native result:** `hmm_par_t *`.
 
-**Call shape:**
+**Call shape [`hmm_new_par`](../seq.lm2#L2368):**
 
 ```lm2
-seq\klib\hmm_new_par(m := input_m; n := input_n)
+seq\klib\hmm_new_par(input_m input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,10 +863,10 @@ Source: [khmm.c:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Parameter of the source C declaration. |
-| `hd` | `hmm_data_t *` | Parameter of the source C declaration. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hd` | `@c.hmm_data_t` | — |
 
 ```c
 void hmm_post_decode ( const hmm_par_t * hp , hmm_data_t * hd )
@@ -874,10 +876,10 @@ posterior decoding
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`hmm_post_decode`](../seq.lm2#L2674):**
 
 ```lm2
-seq\klib\hmm_post_decode(hp := input_hp; hd := input_hd)
+seq\klib\hmm_post_decode(input_hp input_hd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -890,12 +892,12 @@ Source: [khmm.c:262](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Parameter of the source C declaration. |
-| `hd` | `const hmm_data_t *` | Parameter of the source C declaration. |
-| `u` | `int` | Parameter of the source C declaration. |
-| `prob` | `FLOAT *` | Parameter of the source C declaration. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `hd` | `c.lmx_base_klib_readonly_hmm_data_t_887d8c20d8` | — |
+| `u` | `int` | — |
+| `prob` | `@c.FLOAT` | — |
 
 ```c
 FLOAT hmm_post_state ( const hmm_par_t * hp , const hmm_data_t * hd , int u , FLOAT * prob )
@@ -907,10 +909,10 @@ posterior probability of states
 
 **Native result:** `FLOAT`.
 
-**Call shape:**
+**Call shape [`hmm_post_state`](../seq.lm2#L2597):**
 
 ```lm2
-seq\klib\hmm_post_state(hp := input_hp; hd := input_hd; u := input_u; prob := input_prob)
+seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -923,9 +925,9 @@ Source: [khmm.c:284](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `hmm_par_t *` | Parameter of the source C declaration. |
+| `hp` | `@c.hmm_par_t` | — |
 
 ```c
 void hmm_pre_backward ( hmm_par_t * hp )
@@ -935,10 +937,10 @@ precalculate hp->ae
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`hmm_pre_backward`](../seq.lm2#L3691):**
 
 ```lm2
-seq\klib\hmm_pre_backward(hp := input_hp)
+seq\klib\hmm_pre_backward(input_hp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -951,10 +953,10 @@ Source: [khmm.c:192](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `const hmm_par_t *` | Parameter of the source C declaration. |
-| `L` | `int` | Parameter of the source C declaration. |
+| `hp` | `c.lmx_base_klib_readonly_hmm_par_t_0f3da75414` | — |
+| `L` | `int` | — |
 
 ```c
 char * hmm_simulate ( const hmm_par_t * hp , int L )
@@ -966,10 +968,10 @@ simulate sequence
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`hmm_simulate`](../seq.lm2#L2636):**
 
 ```lm2
-seq\klib\hmm_simulate(hp := input_hp; L := input_L)
+seq\klib\hmm_simulate(input_hp input_L)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -982,9 +984,9 @@ Source: [khmm.c:384](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kba` | `void *` | Parameter of the source C declaration. |
+| `kba` | `@` | — |
 | `len` | `unsigned` | size of the memory to allocate |
 | `aln` | `unsigned` | alignment; must be power of 2 |
 
@@ -997,10 +999,10 @@ Allocate memory from a blocked arena
 **Result:** pointer to the memory on success; NULL on insufficient memory or
 when len is longer than block length
 
-**Call shape:**
+**Call shape [`kba_alloc`](../seq.lm2#L3157):**
 
 ```lm2
-seq\klib\kba_alloc(kba := input_kba; len := input_len; aln := input_aln)
+seq\klib\kba_alloc(input_kba input_len input_aln)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1013,9 +1015,9 @@ Source: [kbarena.h:22](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ba_` | `const void *` | Parameter of the source C declaration. |
+| `ba_` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
 
 ```c
 size_t kba_capacity ( const void * ba_ )
@@ -1025,10 +1027,10 @@ Get the capacity in byte
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`kba_capacity`](../seq.lm2#L2267):**
 
 ```lm2
-seq\klib\kba_capacity(ba_ := input_ba_)
+seq\klib\kba_capacity(input_ba_)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1041,9 +1043,9 @@ Source: [kbarena.h:39](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kba` | `void *` | Parameter of the source C declaration. |
+| `kba` | `@` | — |
 
 ```c
 void kba_destroy ( void * kba )
@@ -1053,10 +1055,10 @@ Destroy a blocked arena
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kba_destroy`](../seq.lm2#L3575):**
 
 ```lm2
-seq\klib\kba_destroy(kba := input_kba)
+seq\klib\kba_destroy(input_kba)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1069,7 +1071,7 @@ Source: [kbarena.h:19](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `blen` | `unsigned` | block length in bytes |
 
@@ -1081,10 +1083,10 @@ Initialize a blocked arena
 
 **Result:** pointer to a blocked arena
 
-**Call shape:**
+**Call shape [`kba_init`](../seq.lm2#L3815):**
 
 ```lm2
-seq\klib\kba_init(blen := input_blen)
+seq\klib\kba_init(input_blen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1097,9 +1099,9 @@ Source: [kbarena.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kba` | `void *` | Parameter of the source C declaration. |
+| `kba` | `@` | — |
 
 ```c
 int kba_restore ( void * kba )
@@ -1109,10 +1111,10 @@ Restore the state (effectively free all memory allocated after the pairing save)
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kba_restore`](../seq.lm2#L3560):**
 
 ```lm2
-seq\klib\kba_restore(kba := input_kba)
+seq\klib\kba_restore(input_kba)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,9 +1127,9 @@ Source: [kbarena.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kba` | `void *` | Parameter of the source C declaration. |
+| `kba` | `@` | — |
 
 ```c
 int kba_save ( void * kba )
@@ -1137,10 +1139,10 @@ Save the state
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kba_save`](../seq.lm2#L3566):**
 
 ```lm2
-seq\klib\kba_save(kba := input_kba)
+seq\klib\kba_save(input_kba)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1153,10 +1155,10 @@ Source: [kbarena.h:33](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `y` | `uint64_t` | Parameter of the source C declaration. |
-| `c` | `int` | Parameter of the source C declaration. |
+| `y` | `c.uint64_t` | — |
+| `c` | `int` | — |
 
 ```c
 static inline uint64_t kbi_DNAcount64 ( uint64_t y , int c )
@@ -1164,10 +1166,10 @@ static inline uint64_t kbi_DNAcount64 ( uint64_t y , int c )
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`kbi_DNAcount64`](../seq.lm2#L2892):**
 
 ```lm2
-seq\klib\kbi_DNAcount64(y := input_y; c := input_c)
+seq\klib\kbi_DNAcount64(input_y input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1182,9 +1184,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `y` | `uint64_t` | Parameter of the source C declaration. |
+| `y` | `c.uint64_t` | — |
 
 ```c
 static inline uint64_t kbi_popcount64 ( uint64_t y )
@@ -1192,10 +1194,10 @@ static inline uint64_t kbi_popcount64 ( uint64_t y )
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`kbi_popcount64`](../seq.lm2#L2294):**
 
 ```lm2
-seq\klib\kbi_popcount64(y := input_y)
+seq\klib\kbi_popcount64(input_y)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1210,11 +1212,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `void *` | Parameter of the source C declaration. |
-| `count` | `size_t` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `km` | `@` | — |
+| `count` | `size_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * kcalloc ( void * km , size_t count , size_t size )
@@ -1222,10 +1224,10 @@ void * kcalloc ( void * km , size_t count , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`kcalloc`](../seq.lm2#L3141):**
 
 ```lm2
-seq\klib\kcalloc(km := input_km; count := input_count; size := input_size)
+seq\klib\kcalloc(input_km input_count input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1240,9 +1242,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `void *` | Parameter of the source C declaration. |
+| `handle` | `@` | — |
 
 ```c
 int kclose ( void * handle )
@@ -1250,10 +1252,10 @@ int kclose ( void * handle )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kclose`](../seq.lm2#L3550):**
 
 ```lm2
-seq\klib\kclose(handle := input_handle)
+seq\klib\kclose(input_handle)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1268,12 +1270,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | dimension |
-| `b` | `double *` | diagonal and eigenvalues on return ([n]; in & out) |
-| `c` | `double *` | subdiagonal ([n]; in) |
-| `q` | `double *` | transformation matrix and eigenvectors on return ([n*n]; in & out) |
+| `b` | `@double` | diagonal and eigenvalues on return ([n]; in & out) |
+| `c` | `@double` | subdiagonal ([n]; in) |
+| `q` | `@double` | transformation matrix and eigenvectors on return ([n*n]; in & out) |
 | `cal_ev` | `int` | compute eigenvectors or not (faster without vectors) |
 | `eps` | `double` | precision |
 | `l` | `int` | max iterations |
@@ -1286,10 +1288,10 @@ Compute eigenvalues and eigenvectors for a tridiagonal matrix
 
 **Result:** 0 on success; KE_EXCESS_ITER if too many iterations
 
-**Call shape:**
+**Call shape [`ke_core_sstq`](../seq.lm2#L3062):**
 
 ```lm2
-seq\klib\ke_core_sstq(n := input_n; b := input_b; c := input_c; q := input_q; cal_ev := input_cal_ev; eps := input_eps; l := input_l)
+seq\klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1302,12 +1304,12 @@ Source: [keigen.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | dimension |
-| `q` | `double *` | input matrix and transformation matrix ([n*n]; in & out) |
-| `b` | `double *` | diagonal ([n]; out) |
-| `c` | `double *` | subdiagonal ([n]; out) |
+| `q` | `@double` | input matrix and transformation matrix ([n*n]; in & out) |
+| `b` | `@double` | diagonal ([n]; out) |
+| `c` | `@double` | subdiagonal ([n]; out) |
 
 ```c
 void ke_core_strq ( int n , double * q , double * b , double * c )
@@ -1317,10 +1319,10 @@ Transform a real symmetric matrix to a tridiagonal matrix
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ke_core_strq`](../seq.lm2#L3038):**
 
 ```lm2
-seq\klib\ke_core_strq(n := input_n; q := input_q; b := input_b; c := input_c)
+seq\klib\ke_core_strq(input_n input_q input_b input_c)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1333,9 +1335,9 @@ Source: [keigen.h:24](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `kexpr_t *` | Parameter of the source C declaration. |
+| `ke` | `@c.kexpr_t` | — |
 
 ```c
 void ke_destroy ( kexpr_t * ke )
@@ -1345,10 +1347,10 @@ free memory allocated during parsing
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ke_destroy`](../seq.lm2#L3720):**
 
 ```lm2
-seq\klib\ke_destroy(ke := input_ke)
+seq\klib\ke_destroy(input_ke)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1361,14 +1363,14 @@ Source: [kexpr.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | dimension |
-| `a` | `double *` | input matrix and eigenvalues on return ([n*n]; in & out) |
-| `v` | `double *` | eigenvalues ([n]; out) |
+| `a` | `@double` | input matrix and eigenvalues on return ([n*n]; in & out) |
+| `v` | `@double` | eigenvalues ([n]; out) |
 | `cal_ev` | `int` | compute eigenvectos or not (faster without vectors) |
 | `eps` | `double` | precision (<=0 for default) |
-| `max_iter` | `int` | Parameter of the source C declaration. |
+| `max_iter` | `int` | — |
 
 ```c
 int ke_eigen_sd ( int n , double * a , double * v , int cal_ev , double eps , int max_iter )
@@ -1378,10 +1380,10 @@ Compute eigenvalues/vectors for a dense symmetric matrix
 
 **Result:** 0 on success; KE_EXCESS_ITER if too many iterations
 
-**Call shape:**
+**Call shape [`ke_eigen_sd`](../seq.lm2#L3022):**
 
 ```lm2
-seq\klib\ke_eigen_sd(n := input_n; a := input_a; v := input_v; cal_ev := input_cal_ev; eps := input_eps; max_iter := input_max_iter)
+seq\klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1394,13 +1396,13 @@ Source: [keigen.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `const kexpr_t *` | Parameter of the source C declaration. |
-| `_i` | `int64_t *` | Parameter of the source C declaration. |
-| `_r` | `double *` | Parameter of the source C declaration. |
-| `_s` | `const char * *` | Parameter of the source C declaration. |
-| `ret_type` | `int *` | Parameter of the source C declaration. |
+| `ke` | `c.lmx_base_klib_readonly_kexpr_t_fb9f71e6f5` | — |
+| `_i` | `@c.int64_t` | — |
+| `_r` | `@double` | — |
+| `_s` | `c.lmx_base_klib_readonly_char_e6deb4d55d` | — |
+| `ret_type` | `@int` | — |
 
 ```c
 int ke_eval ( const kexpr_t * ke , int64_t * _i , double * _r , const char * * _s , int * ret_type )
@@ -1410,10 +1412,10 @@ evaluate expression; return error code; final value is returned via pointers
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ke_eval`](../seq.lm2#L2705):**
 
 ```lm2
-seq\klib\ke_eval(ke := input_ke; _i := input__i; _r := input__r; _s := input__s; ret_type := input_ret_type)
+seq\klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1426,10 +1428,10 @@ Source: [kexpr.h:56](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `const kexpr_t *` | Parameter of the source C declaration. |
-| `err` | `int *` | Parameter of the source C declaration. |
+| `ke` | `c.lmx_base_klib_readonly_kexpr_t_fb9f71e6f5` | — |
+| `err` | `@int` | — |
 
 ```c
 int64_t ke_eval_int ( const kexpr_t * ke , int * err )
@@ -1437,10 +1439,10 @@ int64_t ke_eval_int ( const kexpr_t * ke , int * err )
 
 **Native result:** `int64_t`.
 
-**Call shape:**
+**Call shape [`ke_eval_int`](../seq.lm2#L2717):**
 
 ```lm2
-seq\klib\ke_eval_int(ke := input_ke; err := input_err)
+seq\klib\ke_eval_int(input_ke input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1455,10 +1457,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `const kexpr_t *` | Parameter of the source C declaration. |
-| `err` | `int *` | Parameter of the source C declaration. |
+| `ke` | `c.lmx_base_klib_readonly_kexpr_t_fb9f71e6f5` | — |
+| `err` | `@int` | — |
 
 ```c
 double ke_eval_real ( const kexpr_t * ke , int * err )
@@ -1466,10 +1468,10 @@ double ke_eval_real ( const kexpr_t * ke , int * err )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`ke_eval_real`](../seq.lm2#L2728):**
 
 ```lm2
-seq\klib\ke_eval_real(ke := input_ke; err := input_err)
+seq\klib\ke_eval_real(input_ke input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1484,10 +1486,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `_s` | `const char *` | Parameter of the source C declaration. |
-| `err` | `int *` | Parameter of the source C declaration. |
+| `_s` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `err` | `@int` | — |
 
 ```c
 kexpr_t * ke_parse ( const char * _s , int * err )
@@ -1497,10 +1499,10 @@ parse an expression and return errors in $err
 
 **Native result:** `kexpr_t *`.
 
-**Call shape:**
+**Call shape [`ke_parse`](../seq.lm2#L2543):**
 
 ```lm2
-seq\klib\ke_parse(_s := input__s; err := input_err)
+seq\klib\ke_parse(input__s input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1513,9 +1515,9 @@ Source: [kexpr.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `const kexpr_t *` | Parameter of the source C declaration. |
+| `ke` | `c.lmx_base_klib_readonly_kexpr_t_fb9f71e6f5` | — |
 
 ```c
 void ke_print ( const kexpr_t * ke )
@@ -1525,10 +1527,10 @@ print the expression in Reverse Polish notation (RPN)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ke_print`](../seq.lm2#L2218):**
 
 ```lm2
-seq\klib\ke_print(ke := input_ke)
+seq\klib\ke_print(input_ke)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1541,9 +1543,9 @@ Source: [kexpr.h:61](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `kexpr_t *` | Parameter of the source C declaration. |
+| `ke` | `@c.kexpr_t` | — |
 
 ```c
 int ke_set_default_func ( kexpr_t * ke )
@@ -1553,10 +1555,10 @@ set default math functions
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ke_set_default_func`](../seq.lm2#L3711):**
 
 ```lm2
-seq\klib\ke_set_default_func(ke := input_ke)
+seq\klib\ke_set_default_func(input_ke)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1569,11 +1571,11 @@ Source: [kexpr.h:50](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `kexpr_t *` | Parameter of the source C declaration. |
-| `var` | `const char *` | Parameter of the source C declaration. |
-| `x` | `int64_t` | Parameter of the source C declaration. |
+| `ke` | `@c.kexpr_t` | — |
+| `var` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `x` | `c.int64_t` | — |
 
 ```c
 int ke_set_int ( kexpr_t * ke , const char * var , int64_t x )
@@ -1583,10 +1585,10 @@ set a variable to integer value and return the occurrence of the variable
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ke_set_int`](../seq.lm2#L3284):**
 
 ```lm2
-seq\klib\ke_set_int(ke := input_ke; var := input_var; x := input_x)
+seq\klib\ke_set_int(input_ke input_var input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1599,11 +1601,11 @@ Source: [kexpr.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `kexpr_t *` | Parameter of the source C declaration. |
-| `var` | `const char *` | Parameter of the source C declaration. |
-| `x` | `double` | Parameter of the source C declaration. |
+| `ke` | `@c.kexpr_t` | — |
+| `var` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `x` | `double` | — |
 
 ```c
 int ke_set_real ( kexpr_t * ke , const char * var , double x )
@@ -1613,10 +1615,10 @@ set a variable to real value and return the occurrence of the variable
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ke_set_real`](../seq.lm2#L3343):**
 
 ```lm2
-seq\klib\ke_set_real(ke := input_ke; var := input_var; x := input_x)
+seq\klib\ke_set_real(input_ke input_var input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1629,11 +1631,11 @@ Source: [kexpr.h:40](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `kexpr_t *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `func` | `double ( * ) ( double )` | Parameter of the source C declaration. |
+| `ke` | `@c.kexpr_t` | — |
+| `name` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `func` | `c.lmx_base_klib_double_double_5943730e29` | — |
 
 ```c
 int ke_set_real_func1 ( kexpr_t * ke , const char * name , double ( * func ) ( double ) )
@@ -1643,10 +1645,10 @@ set a user-defined function
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ke_set_real_func1`](../seq.lm2#L3314):**
 
 ```lm2
-seq\klib\ke_set_real_func1(ke := input_ke; name := input_name; func := input_func)
+seq\klib\ke_set_real_func1(input_ke input_name input_func)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1659,11 +1661,11 @@ Source: [kexpr.h:46](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `kexpr_t *` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `func` | `double ( * ) ( double , double )` | Parameter of the source C declaration. |
+| `ke` | `@c.kexpr_t` | — |
+| `name` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `func` | `c.lmx_base_klib_double_double_double_9fc8727e15` | — |
 
 ```c
 int ke_set_real_func2 ( kexpr_t * ke , const char * name , double ( * func ) ( double , double ) )
@@ -1671,10 +1673,10 @@ int ke_set_real_func2 ( kexpr_t * ke , const char * name , double ( * func ) ( d
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ke_set_real_func2`](../seq.lm2#L3328):**
 
 ```lm2
-seq\klib\ke_set_real_func2(ke := input_ke; name := input_name; func := input_func)
+seq\klib\ke_set_real_func2(input_ke input_name input_func)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1689,11 +1691,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `kexpr_t *` | Parameter of the source C declaration. |
-| `var` | `const char *` | Parameter of the source C declaration. |
-| `x` | `const char *` | Parameter of the source C declaration. |
+| `ke` | `@c.kexpr_t` | — |
+| `var` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `x` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 int ke_set_str ( kexpr_t * ke , const char * var , const char * x )
@@ -1703,10 +1705,10 @@ set a variable to string value and return the occurrence of the variable
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ke_set_str`](../seq.lm2#L3299):**
 
 ```lm2
-seq\klib\ke_set_str(ke := input_ke; var := input_var; x := input_x)
+seq\klib\ke_set_str(input_ke input_var input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1719,9 +1721,9 @@ Source: [kexpr.h:43](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `kexpr_t *` | Parameter of the source C declaration. |
+| `e` | `@c.kexpr_t` | — |
 
 ```c
 void ke_unset ( kexpr_t * e )
@@ -1731,10 +1733,10 @@ mark all variable as unset
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ke_unset`](../seq.lm2#L3701):**
 
 ```lm2
-seq\klib\ke_unset(e := input_e)
+seq\klib\ke_unset(input_e)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1747,14 +1749,14 @@ Source: [kexpr.h:53](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `ketopt_t *` | status; shall be initialized to KETOPT_INIT on the first call |
+| `s` | `@c.ketopt_t` | status; shall be initialized to KETOPT_INIT on the first call |
 | `argc` | `int` | length of argv[] |
-| `argv` | `char * [ ]` | list of command-line arguments; argv[0] is ignored |
+| `argv` | `c.lmx_base_klib_char_b69bd15ae6` | list of command-line arguments; argv[0] is ignored |
 | `permute` | `int` | non-zero to move options ahead of non-option arguments |
-| `ostr` | `const char *` | option string |
-| `longopts` | `const ko_longopt_t *` | long options |
+| `ostr` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | option string |
+| `longopts` | `c.lmx_base_klib_readonly_ko_longopt_t_58c4d61677` | long options |
 
 ```c
 static int ketopt ( ketopt_t * s , int argc , char * argv [ ] , int permute , const char * ostr , const ko_longopt_t * longopts )
@@ -1772,10 +1774,10 @@ argument.
 argv[] is fully processed; '?' for an unknown option or an ambiguous
 long option; ':' if an option argument is missing
 
-**Call shape:**
+**Call shape [`ketopt`](../seq.lm2#L3269):**
 
 ```lm2
-seq\klib\ketopt(s := input_s; argc := input_argc; argv := input_argv; permute := input_permute; ostr := input_ostr; longopts := input_longopts)
+seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1788,11 +1790,11 @@ Source: [ketopt.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `argv` | `char * [ ]` | Parameter of the source C declaration. |
-| `j` | `int` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
+| `argv` | `c.lmx_base_klib_char_b69bd15ae6` | — |
+| `j` | `int` | — |
+| `n` | `int` | — |
 
 ```c
 static void ketopt_permute ( char * argv [ ] , int j , int n )
@@ -1800,10 +1802,10 @@ static void ketopt_permute ( char * argv [ ] , int j , int n )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ketopt_permute`](../seq.lm2#L2446):**
 
 ```lm2
-seq\klib\ketopt_permute(argv := input_argv; j := input_j; n := input_n)
+seq\klib\ketopt_permute(input_argv input_j input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1818,11 +1820,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `double` | Parameter of the source C declaration. |
-| `b` | `double` | Parameter of the source C declaration. |
-| `x` | `double` | Parameter of the source C declaration. |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `x` | `double` | — |
 
 ```c
 double kf_betai ( double a , double b , double x )
@@ -1830,10 +1832,10 @@ double kf_betai ( double a , double b , double x )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`kf_betai`](../seq.lm2#L2308):**
 
 ```lm2
-seq\klib\kf_betai(a := input_a; b := input_b; x := input_x)
+seq\klib\kf_betai(input_a input_b input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1848,9 +1850,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `double` | Parameter of the source C declaration. |
+| `x` | `double` | — |
 
 ```c
 double kf_erfc ( double x )
@@ -1868,10 +1870,10 @@ seq\klib\kf_erfc(0.0)
 
 Source-grounded example from the component help. Expected result: 1.0. Execution: NOT_RUN.
 
-**Call shape:**
+**Call shape [`kf_erfc`](../seq.lm2#L2336):**
 
 ```lm2
-seq\klib\kf_erfc(x := input_x)
+seq\klib\kf_erfc(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1884,10 +1886,10 @@ Source: [kmath.c:283](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `double` | Parameter of the source C declaration. |
-| `z` | `double` | Parameter of the source C declaration. |
+| `s` | `double` | — |
+| `z` | `double` | — |
 
 ```c
 double kf_gammap ( double s , double z )
@@ -1895,10 +1897,10 @@ double kf_gammap ( double s , double z )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`kf_gammap`](../seq.lm2#L2319):**
 
 ```lm2
-seq\klib\kf_gammap(s := input_s; z := input_z)
+seq\klib\kf_gammap(input_s input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1913,10 +1915,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `double` | Parameter of the source C declaration. |
-| `z` | `double` | Parameter of the source C declaration. |
+| `s` | `double` | — |
+| `z` | `double` | — |
 
 ```c
 double kf_gammaq ( double s , double z )
@@ -1924,10 +1926,10 @@ double kf_gammaq ( double s , double z )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`kf_gammaq`](../seq.lm2#L2325):**
 
 ```lm2
-seq\klib\kf_gammaq(s := input_s; z := input_z)
+seq\klib\kf_gammaq(input_s input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1942,9 +1944,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `z` | `double` | Parameter of the source C declaration. |
+| `z` | `double` | — |
 
 ```c
 double kf_lgamma ( double z )
@@ -1958,10 +1960,10 @@ AS245, 2nd algorithm, http://lib.stat.cmu.edu/apstat/245
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`kf_lgamma`](../seq.lm2#L2346):**
 
 ```lm2
-seq\klib\kf_lgamma(z := input_z)
+seq\klib\kf_lgamma(input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1974,10 +1976,10 @@ Source: [kmath.c:264](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `void *` | Parameter of the source C declaration. |
-| `ptr` | `void *` | Parameter of the source C declaration. |
+| `km` | `@` | — |
+| `ptr` | `@` | — |
 
 ```c
 void kfree ( void * km , void * ptr )
@@ -1985,10 +1987,10 @@ void kfree ( void * km , void * ptr )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kfree`](../seq.lm2#L3585):**
 
 ```lm2
-seq\klib\kfree(km := input_km; ptr := input_ptr)
+seq\klib\kfree(input_km input_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2003,11 +2005,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
-| `fgets` | `kgets_func *` | Parameter of the source C declaration. |
-| `fp` | `void *` | Parameter of the source C declaration. |
+| `s` | `@c.kstring_t` | — |
+| `fgets` | `@c.kgets_func` | — |
+| `fp` | `@` | — |
 
 ```c
 int kgetline ( kstring_t * s , kgets_func * fgets , void * fp )
@@ -2015,10 +2017,10 @@ int kgetline ( kstring_t * s , kgets_func * fgets , void * fp )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kgetline`](../seq.lm2#L3427):**
 
 ```lm2
-seq\klib\kgetline(s := input_s; fgets := input_fgets; fp := input_fp)
+seq\klib\kgetline(input_s input_fgets input_fp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2033,10 +2035,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `len` | `int` | Parameter of the source C declaration. |
-| `s` | `const unsigned char *` | Parameter of the source C declaration. |
+| `len` | `int` | — |
+| `s` | `c.lmx_base_klib_readonly_unsigned_char_ddc9e276a5` | — |
 
 ```c
 static kh_inline khint_t kh_hash_bytes ( int len , const unsigned char * s )
@@ -2044,10 +2046,10 @@ static kh_inline khint_t kh_hash_bytes ( int len , const unsigned char * s )
 
 **Native result:** `kh_inline khint_t`.
 
-**Call shape:**
+**Call shape [`kh_hash_bytes`](../seq.lm2#L2946):**
 
 ```lm2
-seq\klib\kh_hash_bytes(len := input_len; s := input_s)
+seq\klib\kh_hash_bytes(input_len input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2062,9 +2064,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `kh_cstr_t` | Parameter of the source C declaration. |
+| `s` | `c.kh_cstr_t` | — |
 
 ```c
 static kh_inline khint_t kh_hash_str ( kh_cstr_t s )
@@ -2072,10 +2074,10 @@ static kh_inline khint_t kh_hash_str ( kh_cstr_t s )
 
 **Native result:** `kh_inline khint_t`.
 
-**Call shape:**
+**Call shape [`kh_hash_str`](../seq.lm2#L2109):**
 
 ```lm2
-seq\klib\kh_hash_str(s := input_s)
+seq\klib\kh_hash_str(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2090,9 +2092,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `khint_t` | Parameter of the source C declaration. |
+| `x` | `c.khint_t` | — |
 
 ```c
 static kh_inline khint_t kh_hash_uint32 ( khint_t x )
@@ -2102,10 +2104,10 @@ static kh_inline khint_t kh_hash_uint32 ( khint_t x )
 
 **Native result:** `kh_inline khint_t`.
 
-**Call shape:**
+**Call shape [`kh_hash_uint32`](../seq.lm2#L2130):**
 
 ```lm2
-seq\klib\kh_hash_uint32(x := input_x)
+seq\klib\kh_hash_uint32(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2118,9 +2120,9 @@ Source: [khashl.h:440](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `khint64_t` | Parameter of the source C declaration. |
+| `x` | `c.khint64_t` | — |
 
 ```c
 static kh_inline khint_t kh_hash_uint64 ( khint64_t x )
@@ -2128,10 +2130,10 @@ static kh_inline khint_t kh_hash_uint64 ( khint64_t x )
 
 **Native result:** `kh_inline khint_t`.
 
-**Call shape:**
+**Call shape [`kh_hash_uint64`](../seq.lm2#L2119):**
 
 ```lm2
-seq\klib\kh_hash_uint64(x := input_x)
+seq\klib\kh_hash_uint64(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2146,9 +2148,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `void *` | Parameter of the source C declaration. |
+| `km` | `@` | — |
 
 ```c
 void km_destroy ( void * km )
@@ -2156,10 +2158,10 @@ void km_destroy ( void * km )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`km_destroy`](../seq.lm2#L3593):**
 
 ```lm2
-seq\klib\km_destroy(km := input_km)
+seq\klib\km_destroy(input_km)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2182,7 +2184,7 @@ void * km_init ( void )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`km_init`](../seq.lm2#L3525):**
 
 ```lm2
 seq\klib\km_init()
@@ -2200,10 +2202,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `km_par` | `void *` | Parameter of the source C declaration. |
-| `min_core_size` | `size_t` | Parameter of the source C declaration. |
+| `km_par` | `@` | — |
+| `min_core_size` | `size_t` | — |
 
 ```c
 void * km_init2 ( void * km_par , size_t min_core_size )
@@ -2211,10 +2213,10 @@ void * km_init2 ( void * km_par , size_t min_core_size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`km_init2`](../seq.lm2#L3116):**
 
 ```lm2
-seq\klib\km_init2(km_par := input_km_par; min_core_size := input_min_core_size)
+seq\klib\km_init2(input_km_par input_min_core_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2229,10 +2231,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `_km` | `const void *` | Parameter of the source C declaration. |
-| `s` | `km_stat_t *` | Parameter of the source C declaration. |
+| `_km` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
+| `s` | `@c.km_stat_t` | — |
 
 ```c
 void km_stat ( const void * _km , km_stat_t * s )
@@ -2240,10 +2242,10 @@ void km_stat ( const void * _km , km_stat_t * s )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`km_stat`](../seq.lm2#L2840):**
 
 ```lm2
-seq\klib\km_stat(_km := input__km; s := input_s)
+seq\klib\km_stat(input__km input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2258,9 +2260,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `const void *` | Parameter of the source C declaration. |
+| `km` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
 
 ```c
 void km_stat_print ( const void * km )
@@ -2268,10 +2270,10 @@ void km_stat_print ( const void * km )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`km_stat_print`](../seq.lm2#L2275):**
 
 ```lm2
-seq\klib\km_stat_print(km := input_km)
+seq\klib\km_stat_print(input_km)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2286,10 +2288,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `km` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * kmalloc ( void * km , size_t size )
@@ -2297,10 +2299,10 @@ void * kmalloc ( void * km , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`kmalloc`](../seq.lm2#L3127):**
 
 ```lm2
-seq\klib\kmalloc(km := input_km; size := input_size)
+seq\klib\kmalloc(input_km input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2315,13 +2317,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `_str` | `const void *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `_pat` | `const void *` | Parameter of the source C declaration. |
-| `m` | `int` | Parameter of the source C declaration. |
-| `_prep` | `int * *` | Parameter of the source C declaration. |
+| `_str` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
+| `n` | `int` | — |
+| `_pat` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
+| `m` | `int` | — |
+| `_prep` | `@@int` | — |
 
 ```c
 void * kmemmem ( const void * _str , int n , const void * _pat , int m , int * * _prep )
@@ -2329,10 +2331,10 @@ void * kmemmem ( const void * _str , int n , const void * _pat , int m , int * *
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`kmemmem`](../seq.lm2#L2815):**
 
 ```lm2
-seq\klib\kmemmem(_str := input__str; n := input_n; _pat := input__pat; m := input_m; _prep := input__prep)
+seq\klib\kmemmem(input__str input_n input__pat input_m input__prep)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2347,14 +2349,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `kmin1_f` | Parameter of the source C declaration. |
-| `a` | `double` | Parameter of the source C declaration. |
-| `b` | `double` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
-| `tol` | `double` | Parameter of the source C declaration. |
-| `xmin` | `double *` | Parameter of the source C declaration. |
+| `func` | `c.kmin1_f` | — |
+| `a` | `double` | — |
+| `b` | `double` | — |
+| `data` | `@` | — |
+| `tol` | `double` | — |
+| `xmin` | `@double` | — |
 
 ```c
 double kmin_brent ( kmin1_f func , double a , double b , void * data , double tol , double * xmin )
@@ -2364,10 +2366,10 @@ I copied this function somewhere several years ago with some of my modifications
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`kmin_brent`](../seq.lm2#L2411):**
 
 ```lm2
-seq\klib\kmin_brent(func := input_func; a := input_a; b := input_b; data := input_data; tol := input_tol; xmin := input_xmin)
+seq\klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2380,15 +2382,15 @@ Source: [kmath.c:87](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `kmin_f` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `x` | `double *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
-| `r` | `double` | Parameter of the source C declaration. |
-| `eps` | `double` | Parameter of the source C declaration. |
-| `max_calls` | `int` | Parameter of the source C declaration. |
+| `func` | `c.kmin_f` | — |
+| `n` | `int` | — |
+| `x` | `@double` | — |
+| `data` | `@` | — |
+| `r` | `double` | — |
+| `eps` | `double` | — |
+| `max_calls` | `int` | — |
 
 ```c
 double kmin_hj ( kmin_f func , int n , double * x , void * data , double r , double eps , int max_calls )
@@ -2396,10 +2398,10 @@ double kmin_hj ( kmin_f func , int n , double * x , void * data , double r , dou
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`kmin_hj`](../seq.lm2#L2433):**
 
 ```lm2
-seq\klib\kmin_hj(func := input_func; n := input_n; x := input_x; data := input_data; r := input_r; eps := input_eps; max_calls := input_max_calls)
+seq\klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_max_calls)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2414,9 +2416,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mp` | `void *` | Parameter of the source C declaration. |
+| `mp` | `@` | — |
 
 ```c
 void * kmp_alloc ( void * mp )
@@ -2424,10 +2426,10 @@ void * kmp_alloc ( void * mp )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`kmp_alloc`](../seq.lm2#L3602):**
 
 ```lm2
-seq\klib\kmp_alloc(mp := input_mp)
+seq\klib\kmp_alloc(input_mp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2442,9 +2444,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mp` | `void *` | Parameter of the source C declaration. |
+| `mp` | `@` | — |
 
 ```c
 void kmp_destroy ( void * mp )
@@ -2452,10 +2454,10 @@ void kmp_destroy ( void * mp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kmp_destroy`](../seq.lm2#L3620):**
 
 ```lm2
-seq\klib\kmp_destroy(mp := input_mp)
+seq\klib\kmp_destroy(input_mp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2470,10 +2472,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mp` | `void *` | Parameter of the source C declaration. |
-| `p` | `void *` | Parameter of the source C declaration. |
+| `mp` | `@` | — |
+| `p` | `@` | — |
 
 ```c
 void kmp_free ( void * mp , void * p )
@@ -2481,10 +2483,10 @@ void kmp_free ( void * mp , void * p )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kmp_free`](../seq.lm2#L3612):**
 
 ```lm2
-seq\klib\kmp_free(mp := input_mp; p := input_p)
+seq\klib\kmp_free(input_mp input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2499,9 +2501,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sz` | `unsigned` | Parameter of the source C declaration. |
+| `sz` | `unsigned` | — |
 
 ```c
 void * kmp_init ( unsigned sz )
@@ -2509,10 +2511,10 @@ void * kmp_init ( unsigned sz )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`kmp_init`](../seq.lm2#L3824):**
 
 ```lm2
-seq\klib\kmp_init(sz := input_sz)
+seq\klib\kmp_init(input_sz)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2527,11 +2529,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `const knhx1_t *` | Parameter of the source C declaration. |
-| `root` | `int` | Parameter of the source C declaration. |
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
+| `node` | `c.lmx_base_klib_readonly_knhx1_t_3ca39cd54d` | — |
+| `root` | `int` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 void kn_format ( const knhx1_t * node , int root , kstring_t * s )
@@ -2539,10 +2541,10 @@ void kn_format ( const knhx1_t * node , int root , kstring_t * s )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kn_format`](../seq.lm2#L2741):**
 
 ```lm2
-seq\klib\kn_format(node := input_node; root := input_root; s := input_s)
+seq\klib\kn_format(input_node input_root input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2557,11 +2559,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `nhx` | `const char *` | Parameter of the source C declaration. |
-| `_n` | `int *` | Parameter of the source C declaration. |
-| `_error` | `int *` | Parameter of the source C declaration. |
+| `nhx` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `_n` | `@int` | — |
+| `_error` | `@int` | — |
 
 ```c
 knhx1_t * kn_parse ( const char * nhx , int * _n , int * _error )
@@ -2569,10 +2571,10 @@ knhx1_t * kn_parse ( const char * nhx , int * _n , int * _error )
 
 **Native result:** `knhx1_t *`.
 
-**Call shape:**
+**Call shape [`kn_parse`](../seq.lm2#L2568):**
 
 ```lm2
-seq\klib\kn_parse(nhx := input_nhx; _n := input__n; _error := input__error)
+seq\klib\kn_parse(input_nhx input__n input__error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2587,9 +2589,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `knetFile *` | Parameter of the source C declaration. |
+| `fp` | `@c.knetFile` | — |
 
 ```c
 int knet_close ( knetFile * fp )
@@ -2597,10 +2599,10 @@ int knet_close ( knetFile * fp )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`knet_close`](../seq.lm2#L3730):**
 
 ```lm2
-seq\klib\knet_close(fp := input_fp)
+seq\klib\knet_close(input_fp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2615,10 +2617,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `int` | Parameter of the source C declaration. |
-| `mode` | `const char *` | Parameter of the source C declaration. |
+| `fd` | `int` | — |
+| `mode` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 knetFile * knet_dopen ( int fd , const char * mode )
@@ -2628,10 +2630,10 @@ This only works with local files.
 
 **Native result:** `knetFile *`.
 
-**Call shape:**
+**Call shape [`knet_dopen`](../seq.lm2#L2919):**
 
 ```lm2
-seq\klib\knet_dopen(fd := input_fd; mode := input_mode)
+seq\klib\knet_dopen(input_fd input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2644,10 +2646,10 @@ Source: [knetfile.h:53](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `const char *` | Parameter of the source C declaration. |
-| `mode` | `const char *` | Parameter of the source C declaration. |
+| `fn` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `mode` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 knetFile * knet_open ( const char * fn , const char * mode )
@@ -2657,10 +2659,10 @@ knetFile * knet_open ( const char * fn , const char * mode )
 
 **Native result:** `knetFile *`.
 
-**Call shape:**
+**Call shape [`knet_open`](../seq.lm2#L2143):**
 
 ```lm2
-seq\klib\knet_open(fn := input_fn; mode := input_mode)
+seq\klib\knet_open(input_fn input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2673,11 +2675,11 @@ Source: [knetfile.c:447](https://github.com/attractivechaos/klib/blob/97a0fcb790
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `knetFile *` | Parameter of the source C declaration. |
-| `buf` | `void *` | Parameter of the source C declaration. |
-| `len` | `off_t` | Parameter of the source C declaration. |
+| `fp` | `@c.knetFile` | — |
+| `buf` | `@` | — |
+| `len` | `c.off_t` | — |
 
 ```c
 off_t knet_read ( knetFile * fp , void * buf , off_t len )
@@ -2687,10 +2689,10 @@ If ->is_ready==0, this routine updates ->fd; otherwise, it simply reads from ->f
 
 **Native result:** `off_t`.
 
-**Call shape:**
+**Call shape [`knet_read`](../seq.lm2#L3373):**
 
 ```lm2
-seq\klib\knet_read(fp := input_fp; buf := input_buf; len := input_len)
+seq\klib\knet_read(input_fp input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2703,11 +2705,11 @@ Source: [knetfile.h:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `knetFile *` | Parameter of the source C declaration. |
-| `off` | `int64_t` | Parameter of the source C declaration. |
-| `whence` | `int` | Parameter of the source C declaration. |
+| `fp` | `@c.knetFile` | — |
+| `off` | `c.int64_t` | — |
+| `whence` | `int` | — |
 
 ```c
 off_t knet_seek ( knetFile * fp , int64_t off , int whence )
@@ -2717,10 +2719,10 @@ This routine only sets ->offset and ->is_ready=0. It does not communicate with t
 
 **Native result:** `off_t`.
 
-**Call shape:**
+**Call shape [`knet_seek`](../seq.lm2#L3358):**
 
 ```lm2
-seq\klib\knet_seek(fp := input_fp; off := input_off; whence := input_whence)
+seq\klib\knet_seek(input_fp input_off input_whence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2741,7 +2743,7 @@ void knet_win32_destroy ( )
 
 **Native result:** `void`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `knet_win32_destroy`:** C99 f() does not establish the argument contract
 
 Source: [knetfile.h:48](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L48)
 
@@ -2761,7 +2763,7 @@ int knet_win32_init ( )
 
 **Native result:** `int`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `knet_win32_init`:** C99 f() does not establish the argument contract
 
 Source: [knetfile.h:47](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L47)
 
@@ -2773,10 +2775,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `fd` | `int *` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `fd` | `@int` | — |
 
 ```c
 void * kopen ( const char * filename , int * fd )
@@ -2784,10 +2786,10 @@ void * kopen ( const char * filename , int * fd )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`kopen`](../seq.lm2#L2554):**
 
 ```lm2
-seq\klib\kopen(filename := input_filename; fd := input_fd)
+seq\klib\kopen(input_filename input_fd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2802,10 +2804,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `int` | Parameter of the source C declaration. |
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
+| `c` | `int` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputc ( int c , kstring_t * s )
@@ -2813,10 +2815,10 @@ static inline int kputc ( int c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kputc`](../seq.lm2#L2988):**
 
 ```lm2
-seq\klib\kputc(c := input_c; s := input_s)
+seq\klib\kputc(input_c input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2831,10 +2833,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `int` | Parameter of the source C declaration. |
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
+| `c` | `int` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputc_ ( int c , kstring_t * s )
@@ -2842,10 +2844,10 @@ static inline int kputc_ ( int c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kputc_`](../seq.lm2#L2994):**
 
 ```lm2
-seq\klib\kputc_(c := input_c; s := input_s)
+seq\klib\kputc_(input_c input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2860,10 +2862,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `long` | Parameter of the source C declaration. |
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
+| `c` | `c.long` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputl ( long c , kstring_t * s )
@@ -2871,10 +2873,10 @@ static inline int kputl ( long c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kputl`](../seq.lm2#L2880):**
 
 ```lm2
-seq\klib\kputl(c := input_c; s := input_s)
+seq\klib\kputl(input_c input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2889,10 +2891,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const char *` | Parameter of the source C declaration. |
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputs ( const char * p , kstring_t * s )
@@ -2900,10 +2902,10 @@ static inline int kputs ( const char * p , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kputs`](../seq.lm2#L2518):**
 
 ```lm2
-seq\klib\kputs(p := input_p; s := input_s)
+seq\klib\kputs(input_p input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2918,11 +2920,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const char *` | Parameter of the source C declaration. |
-| `l` | `int` | Parameter of the source C declaration. |
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `l` | `int` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputsn ( const char * p , int l , kstring_t * s )
@@ -2930,10 +2932,10 @@ static inline int kputsn ( const char * p , int l , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kputsn`](../seq.lm2#L2506):**
 
 ```lm2
-seq\klib\kputsn(p := input_p; l := input_l; s := input_s)
+seq\klib\kputsn(input_p input_l input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2948,11 +2950,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const void *` | Parameter of the source C declaration. |
-| `l` | `int` | Parameter of the source C declaration. |
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_base_klib_readonly_void_c7148274e8` | — |
+| `l` | `int` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputsn_ ( const void * p , int l , kstring_t * s )
@@ -2960,10 +2962,10 @@ static inline int kputsn_ ( const void * p , int l , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kputsn_`](../seq.lm2#L2829):**
 
 ```lm2
-seq\klib\kputsn_(p := input_p; l := input_l; s := input_s)
+seq\klib\kputsn_(input_p input_l input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2978,10 +2980,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `unsigned` | Parameter of the source C declaration. |
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
+| `c` | `unsigned` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputuw ( unsigned c , kstring_t * s )
@@ -2989,10 +2991,10 @@ static inline int kputuw ( unsigned c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kputuw`](../seq.lm2#L3508):**
 
 ```lm2
-seq\klib\kputuw(c := input_c; s := input_s)
+seq\klib\kputuw(input_c input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3007,10 +3009,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `int` | Parameter of the source C declaration. |
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
+| `c` | `int` | — |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline int kputw ( int c , kstring_t * s )
@@ -3018,10 +3020,10 @@ static inline int kputw ( int c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kputw`](../seq.lm2#L3000):**
 
 ```lm2
-seq\klib\kputw(c := input_c; s := input_s)
+seq\klib\kputw(input_c input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3036,9 +3038,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `krng_t *` | Parameter of the source C declaration. |
+| `r` | `@c.krng_t` | — |
 
 ```c
 static inline double kr_drand_r ( krng_t * r )
@@ -3046,10 +3048,10 @@ static inline double kr_drand_r ( krng_t * r )
 
 **Native result:** `double`.
 
-**Call shape:**
+**Call shape [`kr_drand_r`](../seq.lm2#L3749):**
 
 ```lm2
-seq\klib\kr_drand_r(r := input_r)
+seq\klib\kr_drand_r(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3064,9 +3066,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `krng_t *` | Parameter of the source C declaration. |
+| `r` | `@c.krng_t` | — |
 
 ```c
 static inline void kr_jump_r ( krng_t * r )
@@ -3074,10 +3076,10 @@ static inline void kr_jump_r ( krng_t * r )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kr_jump_r`](../seq.lm2#L3757):**
 
 ```lm2
-seq\klib\kr_jump_r(r := input_r)
+seq\klib\kr_jump_r(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3092,9 +3094,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `krng_t *` | Parameter of the source C declaration. |
+| `r` | `@c.krng_t` | — |
 
 ```c
 static inline uint64_t kr_rand_r ( krng_t * r )
@@ -3102,10 +3104,10 @@ static inline uint64_t kr_rand_r ( krng_t * r )
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`kr_rand_r`](../seq.lm2#L3740):**
 
 ```lm2
-seq\klib\kr_rand_r(r := input_r)
+seq\klib\kr_rand_r(input_r)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3120,9 +3122,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `uint64_t` | Parameter of the source C declaration. |
+| `x` | `c.uint64_t` | — |
 
 ```c
 static inline uint64_t kr_splitmix64 ( uint64_t x )
@@ -3130,10 +3132,10 @@ static inline uint64_t kr_splitmix64 ( uint64_t x )
 
 **Native result:** `uint64_t`.
 
-**Call shape:**
+**Call shape [`kr_splitmix64`](../seq.lm2#L2285):**
 
 ```lm2
-seq\klib\kr_splitmix64(x := input_x)
+seq\klib\kr_splitmix64(input_x)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3148,10 +3150,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `krng_t *` | Parameter of the source C declaration. |
-| `seed` | `uint64_t` | Parameter of the source C declaration. |
+| `r` | `@c.krng_t` | — |
+| `seed` | `c.uint64_t` | — |
 
 ```c
 static inline void kr_srand_r ( krng_t * r , uint64_t seed )
@@ -3159,10 +3161,10 @@ static inline void kr_srand_r ( krng_t * r , uint64_t seed )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kr_srand_r`](../seq.lm2#L3384):**
 
 ```lm2
-seq\klib\kr_srand_r(r := input_r; seed := input_seed)
+seq\klib\kr_srand_r(input_r input_seed)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3177,11 +3179,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `void *` | Parameter of the source C declaration. |
-| `ptr` | `void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `km` | `@` | — |
+| `ptr` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 void * krealloc ( void * km , void * ptr , size_t size )
@@ -3189,10 +3191,10 @@ void * krealloc ( void * km , void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`krealloc`](../seq.lm2#L3104):**
 
 ```lm2
-seq\klib\krealloc(km := input_km; ptr := input_ptr; size := input_size)
+seq\klib\krealloc(input_km input_ptr input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3207,11 +3209,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `void *` | Parameter of the source C declaration. |
-| `ap` | `void *` | Parameter of the source C declaration. |
-| `n_bytes` | `size_t` | Parameter of the source C declaration. |
+| `km` | `@` | — |
+| `ap` | `@` | — |
+| `n_bytes` | `size_t` | — |
 
 ```c
 void * krelocate ( void * km , void * ap , size_t n_bytes )
@@ -3219,10 +3221,10 @@ void * krelocate ( void * km , void * ap , size_t n_bytes )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`krelocate`](../seq.lm2#L3091):**
 
 ```lm2
-seq\klib\krelocate(km := input_km; ap := input_ap; n_bytes := input_n_bytes)
+seq\klib\krelocate(input_km input_ap input_n_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3237,9 +3239,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline size_t ks_len ( kstring_t * s )
@@ -3247,10 +3249,10 @@ static inline size_t ks_len ( kstring_t * s )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`ks_len`](../seq.lm2#L3793):**
 
 ```lm2
-seq\klib\ks_len(s := input_s)
+seq\klib\ks_len(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3265,9 +3267,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline char * ks_release ( kstring_t * s )
@@ -3277,10 +3279,10 @@ Give ownership of the underlying buffer away to something else (making that some
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`ks_release`](../seq.lm2#L3779):**
 
 ```lm2
-seq\klib\ks_release(s := input_s)
+seq\klib\ks_release(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3293,10 +3295,10 @@ Source: [kstring.h:120](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `s` | `@c.kstring_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 static inline int ks_resize ( kstring_t * s , size_t size )
@@ -3304,10 +3306,10 @@ static inline int ks_resize ( kstring_t * s , size_t size )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ks_resize`](../seq.lm2#L3439):**
 
 ```lm2
-seq\klib\ks_resize(s := input_s; size := input_size)
+seq\klib\ks_resize(input_s input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3322,9 +3324,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
+| `s` | `@c.kstring_t` | — |
 
 ```c
 static inline char * ks_str ( kstring_t * s )
@@ -3332,10 +3334,10 @@ static inline char * ks_str ( kstring_t * s )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`ks_str`](../seq.lm2#L3784):**
 
 ```lm2
-seq\klib\ks_str(s := input_s)
+seq\klib\ks_str(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3350,11 +3352,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `unsigned char *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `k` | `int` | Parameter of the source C declaration. |
+| `text` | `c.lmx_base_klib_unsigned_char_2fbb32064b` | — |
+| `n` | `int` | — |
+| `k` | `int` | — |
 
 ```c
 int ksa_bwt ( unsigned char * text , int n , int k )
@@ -3362,10 +3364,10 @@ int ksa_bwt ( unsigned char * text , int n , int k )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ksa_bwt`](../seq.lm2#L2868):**
 
 ```lm2
-seq\klib\ksa_bwt(text := input_text; n := input_n; k := input_k)
+seq\klib\ksa_bwt(input_text input_n input_k)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3380,11 +3382,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `unsigned char *` | Parameter of the source C declaration. |
-| `n` | `int64_t` | Parameter of the source C declaration. |
-| `k` | `int` | Parameter of the source C declaration. |
+| `text` | `c.lmx_base_klib_unsigned_char_2fbb32064b` | — |
+| `n` | `c.int64_t` | — |
+| `k` | `int` | — |
 
 ```c
 int ksa_bwt64 ( unsigned char * text , int64_t n , int k )
@@ -3392,10 +3394,10 @@ int ksa_bwt64 ( unsigned char * text , int64_t n , int k )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ksa_bwt64`](../seq.lm2#L2854):**
 
 ```lm2
-seq\klib\ksa_bwt64(text := input_text; n := input_n; k := input_k)
+seq\klib\ksa_bwt64(input_text input_n input_k)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3410,12 +3412,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `const unsigned char *` | Parameter of the source C declaration. |
-| `suffix_array` | `int *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `k` | `int` | Parameter of the source C declaration. |
+| `text` | `c.lmx_base_klib_readonly_unsigned_char_ddc9e276a5` | — |
+| `suffix_array` | `@int` | — |
+| `n` | `int` | — |
+| `k` | `int` | — |
 
 ```c
 int ksa_sa ( const unsigned char * text , int * suffix_array , int n , int k )
@@ -3423,10 +3425,10 @@ int ksa_sa ( const unsigned char * text , int * suffix_array , int n , int k )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ksa_sa`](../seq.lm2#L2797):**
 
 ```lm2
-seq\klib\ksa_sa(text := input_text; suffix_array := input_suffix_array; n := input_n; k := input_k)
+seq\klib\ksa_sa(input_text input_suffix_array input_n input_k)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3441,12 +3443,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `const unsigned char *` | Parameter of the source C declaration. |
-| `suffix_array` | `int64_t *` | Parameter of the source C declaration. |
-| `n` | `int64_t` | Parameter of the source C declaration. |
-| `k` | `int` | Parameter of the source C declaration. |
+| `text` | `c.lmx_base_klib_readonly_unsigned_char_ddc9e276a5` | — |
+| `suffix_array` | `@c.int64_t` | — |
+| `n` | `c.int64_t` | — |
+| `k` | `int` | — |
 
 ```c
 int ksa_sa64 ( const unsigned char * text , int64_t * suffix_array , int64_t n , int k )
@@ -3454,10 +3456,10 @@ int ksa_sa64 ( const unsigned char * text , int64_t * suffix_array , int64_t n ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ksa_sa64`](../seq.lm2#L2781):**
 
 ```lm2
-seq\klib\ksa_sa64(text := input_text; suffix_array := input_suffix_array; n := input_n; k := input_k)
+seq\klib\ksa_sa64(input_text input_suffix_array input_n input_k)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3472,10 +3474,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const kson_node_t *` | Parameter of the source C declaration. |
-| `i` | `long` | Parameter of the source C declaration. |
+| `p` | `c.lmx_base_klib_readonly_kson_node_t_6c551ca7c0` | — |
+| `i` | `c.long` | — |
 
 ```c
 static inline const kson_node_t * kson_by_index ( const kson_node_t * p , long i )
@@ -3483,10 +3485,10 @@ static inline const kson_node_t * kson_by_index ( const kson_node_t * p , long i
 
 **Native result:** `const kson_node_t *`.
 
-**Call shape:**
+**Call shape [`kson_by_index`](../seq.lm2#L2765):**
 
 ```lm2
-seq\klib\kson_by_index(p := input_p; i := input_i)
+seq\klib\kson_by_index(input_p input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3501,10 +3503,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const kson_node_t *` | Parameter of the source C declaration. |
-| `key` | `const char *` | Parameter of the source C declaration. |
+| `p` | `c.lmx_base_klib_readonly_kson_node_t_6c551ca7c0` | — |
+| `key` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 static inline const kson_node_t * kson_by_key ( const kson_node_t * p , const char * key )
@@ -3512,10 +3514,10 @@ static inline const kson_node_t * kson_by_key ( const kson_node_t * p , const ch
 
 **Native result:** `const kson_node_t *`.
 
-**Call shape:**
+**Call shape [`kson_by_key`](../seq.lm2#L2753):**
 
 ```lm2
-seq\klib\kson_by_key(p := input_p; key := input_key)
+seq\klib\kson_by_key(input_p input_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3530,13 +3532,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `root` | `const kson_node_t *` | Parameter of the source C declaration. |
-| `path_len` | `int` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `root` | `c.lmx_base_klib_readonly_kson_node_t_6c551ca7c0` | — |
+| `path_len` | `int` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 const kson_node_t * kson_by_path ( const kson_node_t * root , int path_len , ... )
@@ -3544,7 +3546,7 @@ const kson_node_t * kson_by_path ( const kson_node_t * root , int path_len , ...
 
 **Native result:** `const kson_node_t *`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `kson_by_path`:** variadic arguments require a finite typed specialization
 
 Source: [kson.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L37)
 
@@ -3556,9 +3558,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `kson` | `kson_t *` | Parameter of the source C declaration. |
+| `kson` | `@c.kson_t` | — |
 
 ```c
 void kson_destroy ( kson_t * kson )
@@ -3566,10 +3568,10 @@ void kson_destroy ( kson_t * kson )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kson_destroy`](../seq.lm2#L3766):**
 
 ```lm2
-seq\klib\kson_destroy(kson := input_kson)
+seq\klib\kson_destroy(input_kson)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3584,9 +3586,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `root` | `const kson_node_t *` | Parameter of the source C declaration. |
+| `root` | `c.lmx_base_klib_readonly_kson_node_t_6c551ca7c0` | — |
 
 ```c
 void kson_format ( const kson_node_t * root )
@@ -3594,10 +3596,10 @@ void kson_format ( const kson_node_t * root )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kson_format`](../seq.lm2#L2227):**
 
 ```lm2
-seq\klib\kson_format(root := input_root)
+seq\klib\kson_format(input_root)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3612,9 +3614,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `const char *` | Parameter of the source C declaration. |
+| `json` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 kson_t * kson_parse ( const char * json )
@@ -3622,10 +3624,10 @@ kson_t * kson_parse ( const char * json )
 
 **Native result:** `kson_t *`.
 
-**Call shape:**
+**Call shape [`kson_parse`](../seq.lm2#L2163):**
 
 ```lm2
-seq\klib\kson_parse(json := input_json)
+seq\klib\kson_parse(input_json)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3640,11 +3642,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
-| `delimiter` | `int` | Parameter of the source C declaration. |
-| `n` | `int *` | Parameter of the source C declaration. |
+| `s` | `@c.kstring_t` | — |
+| `delimiter` | `int` | — |
+| `n` | `@int` | — |
 
 ```c
 static inline int * ksplit ( kstring_t * s , int delimiter , int * n )
@@ -3654,10 +3656,10 @@ Returns 's' split by delimiter, with *n being the number of components; NULL on 
 
 **Native result:** `int *`.
 
-**Call shape:**
+**Call shape [`ksplit`](../seq.lm2#L3413):**
 
 ```lm2
-seq\klib\ksplit(s := input_s; delimiter := input_delimiter; n := input_n)
+seq\klib\ksplit(input_s input_delimiter input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3670,12 +3672,12 @@ Source: [kstring.h:266](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `char *` | Parameter of the source C declaration. |
-| `delimiter` | `int` | Parameter of the source C declaration. |
-| `_max` | `int *` | Parameter of the source C declaration. |
-| `_offsets` | `int * *` | Parameter of the source C declaration. |
+| `s` | `@char` | — |
+| `delimiter` | `int` | — |
+| `_max` | `@int` | — |
+| `_offsets` | `@@int` | — |
 
 ```c
 int ksplit_core ( char * s , int delimiter , int * _max , int * * _offsets )
@@ -3685,10 +3687,10 @@ s MUST BE a null terminated string; l = strlen(s)
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ksplit_core`](../seq.lm2#L3496):**
 
 ```lm2
-seq\klib\ksplit_core(s := input_s; delimiter := input_delimiter; _max := input__max; _offsets := input__offsets)
+seq\klib\ksplit_core(input_s input_delimiter input__max input__offsets)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3701,13 +3703,13 @@ Source: [kstring.c:64](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
-| `fmt` | `const char *` | Parameter of the source C declaration. |
-| `varargs` | `...` | Parameter of the source C declaration. |
+| `s` | `@c.kstring_t` | — |
+| `fmt` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `varargs` | `[]lmx` | — |
 
-Additional arguments are variadic; a concrete native specialization is required.
+The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
 ```c
 int ksprintf ( kstring_t * s , const char * fmt , ... ) KS_ATTR_PRINTF ( 2 , 3 )
@@ -3715,7 +3717,7 @@ int ksprintf ( kstring_t * s , const char * fmt , ... ) KS_ATTR_PRINTF ( 2 , 3 )
 
 **Native result:** `int`.
 
-**Call form:** variadic arguments require a finite typed specialization
+**Call form `ksprintf`:** variadic arguments require a finite typed specialization
 
 Source: [kstring.h:73](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L73)
 
@@ -3727,12 +3729,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `pat` | `const char *` | Parameter of the source C declaration. |
-| `n` | `int` | Parameter of the source C declaration. |
-| `_prep` | `int * *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `pat` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `n` | `int` | — |
+| `_prep` | `@@int` | — |
 
 ```c
 char * kstrnstr ( const char * str , const char * pat , int n , int * * _prep )
@@ -3740,10 +3742,10 @@ char * kstrnstr ( const char * str , const char * pat , int n , int * * _prep )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`kstrnstr`](../seq.lm2#L2492):**
 
 ```lm2
-seq\klib\kstrnstr(str := input_str; pat := input_pat; n := input_n; _prep := input__prep)
+seq\klib\kstrnstr(input_str input_pat input_n input__prep)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3758,11 +3760,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `pat` | `const char *` | Parameter of the source C declaration. |
-| `_prep` | `int * *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `pat` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `_prep` | `@@int` | — |
 
 ```c
 char * kstrstr ( const char * str , const char * pat , int * * _prep )
@@ -3770,10 +3772,10 @@ char * kstrstr ( const char * str , const char * pat , int * * _prep )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`kstrstr`](../seq.lm2#L2476):**
 
 ```lm2
-seq\klib\kstrstr(str := input_str; pat := input_pat; _prep := input__prep)
+seq\klib\kstrstr(input_str input_pat input__prep)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3788,11 +3790,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `sep` | `const char *` | Parameter of the source C declaration. |
-| `aux` | `ks_tokaux_t *` | Parameter of the source C declaration. |
+| `str` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `sep` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `aux` | `@c.ks_tokaux_t` | — |
 
 ```c
 char * kstrtok ( const char * str , const char * sep , ks_tokaux_t * aux )
@@ -3802,10 +3804,10 @@ kstrtok() is similar to strtok_r() except that str is not modified and both str 
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`kstrtok`](../seq.lm2#L2462):**
 
 ```lm2
-seq\klib\kstrtok(str := input_str; sep := input_sep; aux := input_aux)
+seq\klib\kstrtok(input_str input_sep input_aux)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3818,12 +3820,12 @@ Source: [kstring.h:79](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n_threads` | `int` | Parameter of the source C declaration. |
-| `func` | `void ( * ) ( void * , long , int )` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
-| `n` | `long` | Parameter of the source C declaration. |
+| `n_threads` | `int` | — |
+| `func` | `c.lmx_base_klib_void_void_long_int_eea24fe8c7` | — |
+| `data` | `@` | — |
+| `n` | `c.long` | — |
 
 ```c
 void kt_for ( int n_threads , void ( * func ) ( void * , long , int ) , void * data , long n )
@@ -3831,10 +3833,10 @@ void kt_for ( int n_threads , void ( * func ) ( void * , long , int ) , void * d
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kt_for`](../seq.lm2#L2976):**
 
 ```lm2
-seq\klib\kt_for(n_threads := input_n_threads; func := input_func; data := input_data; n := input_n)
+seq\klib\kt_for(input_n_threads input_func input_data input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3849,12 +3851,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `_fp` | `void *` | Parameter of the source C declaration. |
-| `func` | `void ( * ) ( void * , long , int )` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
-| `n` | `long` | Parameter of the source C declaration. |
+| `_fp` | `@` | — |
+| `func` | `c.lmx_base_klib_void_void_long_int_eea24fe8c7` | — |
+| `data` | `@` | — |
+| `n` | `c.long` | — |
 
 ```c
 void kt_forpool ( void * _fp , void ( * func ) ( void * , long , int ) , void * data , long n )
@@ -3862,10 +3864,10 @@ void kt_forpool ( void * _fp , void ( * func ) ( void * , long , int ) , void * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kt_forpool`](../seq.lm2#L3077):**
 
 ```lm2
-seq\klib\kt_forpool(_fp := input__fp; func := input_func; data := input_data; n := input_n)
+seq\klib\kt_forpool(input__fp input_func input_data input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3880,9 +3882,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `_fp` | `void *` | Parameter of the source C declaration. |
+| `_fp` | `@` | — |
 
 ```c
 void kt_forpool_destroy ( void * _fp )
@@ -3890,10 +3892,10 @@ void kt_forpool_destroy ( void * _fp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kt_forpool_destroy`](../seq.lm2#L3541):**
 
 ```lm2
-seq\klib\kt_forpool_destroy(_fp := input__fp)
+seq\klib\kt_forpool_destroy(input__fp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3908,9 +3910,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n_threads` | `int` | Parameter of the source C declaration. |
+| `n_threads` | `int` | — |
 
 ```c
 void * kt_forpool_init ( int n_threads )
@@ -3918,10 +3920,10 @@ void * kt_forpool_init ( int n_threads )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`kt_forpool_init`](../seq.lm2#L2390):**
 
 ```lm2
-seq\klib\kt_forpool_init(n_threads := input_n_threads)
+seq\klib\kt_forpool_init(input_n_threads)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3936,12 +3938,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `n_threads` | `int` | Parameter of the source C declaration. |
-| `func` | `void * ( * ) ( void * , int , void * )` | Parameter of the source C declaration. |
-| `shared_data` | `void *` | Parameter of the source C declaration. |
-| `n_steps` | `int` | Parameter of the source C declaration. |
+| `n_threads` | `int` | — |
+| `func` | `c.lmx_base_klib_void_void_int_void_cba89b112e` | — |
+| `shared_data` | `@` | — |
+| `n_steps` | `int` | — |
 
 ```c
 void kt_pipeline ( int n_threads , void * ( * func ) ( void * , int , void * ) , void * shared_data , int n_steps )
@@ -3949,10 +3951,10 @@ void kt_pipeline ( int n_threads , void * ( * func ) ( void * , int , void * ) ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kt_pipeline`](../seq.lm2#L2961):**
 
 ```lm2
-seq\klib\kt_pipeline(n_threads := input_n_threads; func := input_func; shared_data := input_shared_data; n_steps := input_n_steps)
+seq\klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3967,10 +3969,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `kurl_t *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
+| `ku` | `@c.kurl_t` | — |
+| `len` | `int` | — |
 
 ```c
 int kurl_buflen ( kurl_t * ku , int len )
@@ -3978,10 +3980,10 @@ int kurl_buflen ( kurl_t * ku , int len )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kurl_buflen`](../seq.lm2#L3465):**
 
 ```lm2
-seq\klib\kurl_buflen(ku := input_ku; len := input_len)
+seq\klib\kurl_buflen(input_ku input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3996,9 +3998,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `kurl_t *` | Parameter of the source C declaration. |
+| `ku` | `@c.kurl_t` | — |
 
 ```c
 int kurl_close ( kurl_t * ku )
@@ -4006,10 +4008,10 @@ int kurl_close ( kurl_t * ku )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kurl_close`](../seq.lm2#L3803):**
 
 ```lm2
-seq\klib\kurl_close(ku := input_ku)
+seq\klib\kurl_close(input_ku)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4032,7 +4034,7 @@ void kurl_destroy ( void )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`kurl_destroy`](../seq.lm2#L3532):**
 
 ```lm2
 seq\klib\kurl_destroy()
@@ -4050,9 +4052,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `int` | Parameter of the source C declaration. |
+| `fd` | `int` | — |
 
 ```c
 kurl_t * kurl_dopen ( int fd )
@@ -4060,10 +4062,10 @@ kurl_t * kurl_dopen ( int fd )
 
 **Native result:** `kurl_t *`.
 
-**Call shape:**
+**Call shape [`kurl_dopen`](../seq.lm2#L2356):**
 
 ```lm2
-seq\klib\kurl_dopen(fd := input_fd)
+seq\klib\kurl_dopen(input_fd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4078,9 +4080,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `const kurl_t *` | Parameter of the source C declaration. |
+| `ku` | `c.lmx_base_klib_readonly_kurl_t_196ddd8220` | — |
 
 ```c
 int kurl_eof ( const kurl_t * ku )
@@ -4088,10 +4090,10 @@ int kurl_eof ( const kurl_t * ku )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kurl_eof`](../seq.lm2#L2246):**
 
 ```lm2
-seq\klib\kurl_eof(ku := input_ku)
+seq\klib\kurl_eof(input_ku)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4106,9 +4108,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `const kurl_t *` | Parameter of the source C declaration. |
+| `ku` | `c.lmx_base_klib_readonly_kurl_t_196ddd8220` | — |
 
 ```c
 int kurl_error ( const kurl_t * ku )
@@ -4116,10 +4118,10 @@ int kurl_error ( const kurl_t * ku )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kurl_error`](../seq.lm2#L2251):**
 
 ```lm2
-seq\klib\kurl_error(ku := input_ku)
+seq\klib\kurl_error(input_ku)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4134,9 +4136,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `const kurl_t *` | Parameter of the source C declaration. |
+| `ku` | `c.lmx_base_klib_readonly_kurl_t_196ddd8220` | — |
 
 ```c
 int kurl_fileno ( const kurl_t * ku )
@@ -4144,10 +4146,10 @@ int kurl_fileno ( const kurl_t * ku )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kurl_fileno`](../seq.lm2#L2256):**
 
 ```lm2
-seq\klib\kurl_fileno(ku := input_ku)
+seq\klib\kurl_fileno(input_ku)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4170,7 +4172,7 @@ int kurl_init ( void )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kurl_init`](../seq.lm2#L3517):**
 
 ```lm2
 seq\klib\kurl_init()
@@ -4188,10 +4190,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `url` | `const char *` | Parameter of the source C declaration. |
-| `opt` | `kurl_opt_t *` | Parameter of the source C declaration. |
+| `url` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `opt` | `@c.kurl_opt_t` | — |
 
 ```c
 kurl_t * kurl_open ( const char * url , kurl_opt_t * opt )
@@ -4199,10 +4201,10 @@ kurl_t * kurl_open ( const char * url , kurl_opt_t * opt )
 
 **Native result:** `kurl_t *`.
 
-**Call shape:**
+**Call shape [`kurl_open`](../seq.lm2#L2530):**
 
 ```lm2
-seq\klib\kurl_open(url := input_url; opt := input_opt)
+seq\klib\kurl_open(input_url input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4217,11 +4219,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `kurl_t *` | Parameter of the source C declaration. |
-| `buf` | `void *` | Parameter of the source C declaration. |
-| `nbytes` | `size_t` | Parameter of the source C declaration. |
+| `ku` | `@c.kurl_t` | — |
+| `buf` | `@` | — |
+| `nbytes` | `size_t` | — |
 
 ```c
 ssize_t kurl_read ( kurl_t * ku , void * buf , size_t nbytes )
@@ -4229,10 +4231,10 @@ ssize_t kurl_read ( kurl_t * ku , void * buf , size_t nbytes )
 
 **Native result:** `ssize_t`.
 
-**Call shape:**
+**Call shape [`kurl_read`](../seq.lm2#L3479):**
 
 ```lm2
-seq\klib\kurl_read(ku := input_ku; buf := input_buf; nbytes := input_nbytes)
+seq\klib\kurl_read(input_ku input_buf input_nbytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4247,11 +4249,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `kurl_t *` | Parameter of the source C declaration. |
-| `offset` | `off_t` | Parameter of the source C declaration. |
-| `whence` | `int` | Parameter of the source C declaration. |
+| `ku` | `@c.kurl_t` | — |
+| `offset` | `c.off_t` | — |
+| `whence` | `int` | — |
 
 ```c
 off_t kurl_seek ( kurl_t * ku , off_t offset , int whence )
@@ -4259,10 +4261,10 @@ off_t kurl_seek ( kurl_t * ku , off_t offset , int whence )
 
 **Native result:** `off_t`.
 
-**Call shape:**
+**Call shape [`kurl_seek`](../seq.lm2#L3453):**
 
 ```lm2
-seq\klib\kurl_seek(ku := input_ku; offset := input_offset; whence := input_whence)
+seq\klib\kurl_seek(input_ku input_offset input_whence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4277,9 +4279,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `const kurl_t *` | Parameter of the source C declaration. |
+| `ku` | `c.lmx_base_klib_readonly_kurl_t_196ddd8220` | — |
 
 ```c
 off_t kurl_tell ( const kurl_t * ku )
@@ -4287,10 +4289,10 @@ off_t kurl_tell ( const kurl_t * ku )
 
 **Native result:** `off_t`.
 
-**Call shape:**
+**Call shape [`kurl_tell`](../seq.lm2#L2237):**
 
 ```lm2
-seq\klib\kurl_tell(ku := input_ku)
+seq\klib\kurl_tell(input_ku)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4305,11 +4307,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `kstring_t *` | Parameter of the source C declaration. |
-| `fmt` | `const char *` | Parameter of the source C declaration. |
-| `ap` | `va_list` | Parameter of the source C declaration. |
+| `s` | `@c.kstring_t` | — |
+| `fmt` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
+| `ap` | `c.va_list` | — |
 
 ```c
 int kvsprintf ( kstring_t * s , const char * fmt , va_list ap ) KS_ATTR_PRINTF ( 2 , 0 )
@@ -4317,10 +4319,10 @@ int kvsprintf ( kstring_t * s , const char * fmt , va_list ap ) KS_ATTR_PRINTF (
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`kvsprintf`](../seq.lm2#L3398):**
 
 ```lm2
-seq\klib\kvsprintf(s := input_s; fmt := input_fmt; ap := input_ap)
+seq\klib\kvsprintf(input_s input_fmt input_ap)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4335,9 +4337,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
+| `s` | `c.lmx_base_klib_readonly_char_9a5664cfb2` | — |
 
 ```c
 static char * lmx_klib_strdup ( const char * s )
@@ -4347,10 +4349,10 @@ LMX adapter, MIT. Private ISO C99 replacement for the POSIX strdup calls. Upstre
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`lmx_klib_strdup`](../seq.lm2#L2186):**
 
 ```lm2
-seq\klib\lmx_klib_strdup(s := input_s)
+seq\klib\lmx_klib_strdup(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

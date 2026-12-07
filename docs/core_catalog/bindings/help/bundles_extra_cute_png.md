@@ -4,19 +4,21 @@ Pinned source version: `1.06`. License: zlib (selected alternative; public-domai
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_9686327f68b1fc15"></a>
 ## `cp_default_save_atlas`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `out_path_image` | `const char *` | Parameter of the source C declaration. |
-| `out_path_atlas_txt` | `const char *` | Parameter of the source C declaration. |
-| `atlas` | `const cp_image_t *` | Parameter of the source C declaration. |
-| `imgs` | `const cp_atlas_image_t *` | Parameter of the source C declaration. |
-| `img_count` | `int` | Parameter of the source C declaration. |
-| `names` | `const char * *` | Parameter of the source C declaration. |
+| `out_path_image` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
+| `out_path_atlas_txt` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
+| `atlas` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
+| `imgs` | `c.lmx_bundles_extra_cute_png_readonly_cp_atlas_image_t_8eb6a894fe` | — |
+| `img_count` | `int` | — |
+| `names` | `c.lmx_bundles_extra_cute_png_readonly_char_2693f862b6` | — |
 
 ```c
 int cp_default_save_atlas ( const char * out_path_image , const char * out_path_atlas_txt , const cp_image_t * atlas , const cp_atlas_image_t * imgs , int img_count , const char * * names )
@@ -26,10 +28,10 @@ A decent "default" function, ready to use out-of-the-box. Saves out an easy to p
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cp_default_save_atlas`](../image.lm2#L2056):**
 
 ```lm2
-image\cute_png\cp_default_save_atlas(out_path_image := input_out_path_image; out_path_atlas_txt := input_out_path_atlas_txt; atlas := input_atlas; imgs := input_imgs; img_count := input_img_count; names := input_names)
+image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -42,9 +44,9 @@ Source: [cute_png.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `cp_indexed_image_t *` | Parameter of the source C declaration. |
+| `img` | `@c.cp_indexed_image_t` | — |
 
 ```c
 cp_image_t cp_depallete_indexed_image ( cp_indexed_image_t * img )
@@ -54,10 +56,10 @@ converts paletted image into a standard RGBA image call free on cp_image_t::pix 
 
 **Native result:** `cp_image_t`.
 
-**Call shape:**
+**Call shape [`cp_depallete_indexed_image`](../image.lm2#L2166):**
 
 ```lm2
-image\cute_png\cp_depallete_indexed_image(img := input_img)
+image\cute_png\cp_depallete_indexed_image(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,9 +72,9 @@ Source: [cute_png.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `cp_image_t *` | Parameter of the source C declaration. |
+| `img` | `@c.cp_image_t` | — |
 
 ```c
 void cp_flip_image_horizontal ( cp_image_t * img )
@@ -80,10 +82,10 @@ void cp_flip_image_horizontal ( cp_image_t * img )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cp_flip_image_horizontal`](../image.lm2#L2143):**
 
 ```lm2
-image\cute_png\cp_flip_image_horizontal(img := input_img)
+image\cute_png\cp_flip_image_horizontal(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,9 +100,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `cp_indexed_image_t *` | Parameter of the source C declaration. |
+| `img` | `@c.cp_indexed_image_t` | — |
 
 ```c
 void cp_free_indexed_png ( cp_indexed_image_t * img )
@@ -108,10 +110,10 @@ void cp_free_indexed_png ( cp_indexed_image_t * img )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cp_free_indexed_png`](../image.lm2#L2174):**
 
 ```lm2
-image\cute_png\cp_free_indexed_png(img := input_img)
+image\cute_png\cp_free_indexed_png(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -126,9 +128,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `cp_image_t *` | Parameter of the source C declaration. |
+| `img` | `@c.cp_image_t` | — |
 
 ```c
 void cp_free_png ( cp_image_t * img )
@@ -136,10 +138,10 @@ void cp_free_png ( cp_image_t * img )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cp_free_png`](../image.lm2#L2148):**
 
 ```lm2
-image\cute_png\cp_free_png(img := input_img)
+image\cute_png\cp_free_png(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -154,12 +156,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `void *` | Parameter of the source C declaration. |
-| `in_bytes` | `int` | Parameter of the source C declaration. |
-| `out` | `void *` | Parameter of the source C declaration. |
-| `out_bytes` | `int` | Parameter of the source C declaration. |
+| `in` | `@` | — |
+| `in_bytes` | `int` | — |
+| `out` | `@` | — |
+| `out_bytes` | `int` | — |
 
 ```c
 int cp_inflate ( void * in , int in_bytes , void * out , int out_bytes )
@@ -169,10 +171,10 @@ return 1 for success, 0 for failures
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cp_inflate`](../image.lm2#L2134):**
 
 ```lm2
-image\cute_png\cp_inflate(in := input_in; in_bytes := input_in_bytes; out := input_out; out_bytes := input_out_bytes)
+image\cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -185,10 +187,10 @@ Source: [cute_png.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 cp_image_t cp_load_blank ( int w , int h )
@@ -196,10 +198,10 @@ cp_image_t cp_load_blank ( int w , int h )
 
 **Native result:** `cp_image_t`.
 
-**Call shape:**
+**Call shape [`cp_load_blank`](../image.lm2#L2022):**
 
 ```lm2
-image\cute_png\cp_load_blank(w := input_w; h := input_h)
+image\cute_png\cp_load_blank(input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,9 +216,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const char *` | Parameter of the source C declaration. |
+| `file_name` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
 
 ```c
 cp_indexed_image_t cp_load_indexed_png ( const char * file_name )
@@ -226,10 +228,10 @@ loads indexed (paletted) pngs, but does not depalette the image into RGBA pixels
 
 **Native result:** `cp_indexed_image_t`.
 
-**Call shape:**
+**Call shape [`cp_load_indexed_png`](../image.lm2#L1999):**
 
 ```lm2
-image\cute_png\cp_load_indexed_png(file_name := input_file_name)
+image\cute_png\cp_load_indexed_png(input_file_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -242,10 +244,10 @@ Source: [cute_png.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `png_data` | `const void *` | Parameter of the source C declaration. |
-| `png_length` | `int` | Parameter of the source C declaration. |
+| `png_data` | `c.lmx_bundles_extra_cute_png_readonly_void_d14e4fac31` | — |
+| `png_length` | `int` | — |
 
 ```c
 cp_indexed_image_t cp_load_indexed_png_mem ( const void * png_data , int png_length )
@@ -253,10 +255,10 @@ cp_indexed_image_t cp_load_indexed_png_mem ( const void * png_data , int png_len
 
 **Native result:** `cp_indexed_image_t`.
 
-**Call shape:**
+**Call shape [`cp_load_indexed_png_mem`](../image.lm2#L2079):**
 
 ```lm2
-image\cute_png\cp_load_indexed_png_mem(png_data := input_png_data; png_length := input_png_length)
+image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -271,9 +273,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const char *` | Parameter of the source C declaration. |
+| `file_name` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
 
 ```c
 cp_image_t cp_load_png ( const char * file_name )
@@ -283,10 +285,10 @@ these two functions return cp_image_t::pix as 0 in event of errors call free on 
 
 **Native result:** `cp_image_t`.
 
-**Call shape:**
+**Call shape [`cp_load_png`](../image.lm2#L1987):**
 
 ```lm2
-image\cute_png\cp_load_png(file_name := input_file_name)
+image\cute_png\cp_load_png(input_file_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -299,10 +301,10 @@ Source: [cute_png.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `png_data` | `const void *` | Parameter of the source C declaration. |
-| `png_length` | `int` | Parameter of the source C declaration. |
+| `png_data` | `c.lmx_bundles_extra_cute_png_readonly_void_d14e4fac31` | — |
+| `png_length` | `int` | — |
 
 ```c
 cp_image_t cp_load_png_mem ( const void * png_data , int png_length )
@@ -310,10 +312,10 @@ cp_image_t cp_load_png_mem ( const void * png_data , int png_length )
 
 **Native result:** `cp_image_t`.
 
-**Call shape:**
+**Call shape [`cp_load_png_mem`](../image.lm2#L2068):**
 
 ```lm2
-image\cute_png\cp_load_png_mem(png_data := input_png_data; png_length := input_png_length)
+image\cute_png\cp_load_png_mem(input_png_data input_png_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -328,12 +330,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `png_data` | `const void *` | Parameter of the source C declaration. |
-| `png_length` | `int` | Parameter of the source C declaration. |
-| `w` | `int *` | Parameter of the source C declaration. |
-| `h` | `int *` | Parameter of the source C declaration. |
+| `png_data` | `c.lmx_bundles_extra_cute_png_readonly_void_d14e4fac31` | — |
+| `png_length` | `int` | — |
+| `w` | `@int` | — |
+| `h` | `@int` | — |
 
 ```c
 void cp_load_png_wh ( const void * png_data , int png_length , int * w , int * h )
@@ -343,10 +345,10 @@ Reads the w/h of the png without doing any other decompression or parsing.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cp_load_png_wh`](../image.lm2#L2095):**
 
 ```lm2
-image\cute_png\cp_load_png_wh(png_data := input_png_data; png_length := input_png_length; w := input_w; h := input_h)
+image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -359,13 +361,13 @@ Source: [cute_png.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `atlasWidth` | `int` | Parameter of the source C declaration. |
-| `atlasHeight` | `int` | Parameter of the source C declaration. |
-| `pngs` | `const cp_image_t *` | Parameter of the source C declaration. |
-| `png_count` | `int` | Parameter of the source C declaration. |
-| `imgs_out` | `cp_atlas_image_t *` | Parameter of the source C declaration. |
+| `atlasWidth` | `int` | — |
+| `atlasHeight` | `int` | — |
+| `pngs` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
+| `png_count` | `int` | — |
+| `imgs_out` | `@c.cp_atlas_image_t` | — |
 
 ```c
 cp_image_t cp_make_atlas ( int atlasWidth , int atlasHeight , const cp_image_t * pngs , int png_count , cp_atlas_image_t * imgs_out )
@@ -375,10 +377,10 @@ Constructs an atlas image in-memory. The atlas pixels are stored in the returned
 
 **Native result:** `cp_image_t`.
 
-**Call shape:**
+**Call shape [`cp_make_atlas`](../image.lm2#L2117):**
 
 ```lm2
-image\cute_png\cp_make_atlas(atlasWidth := input_atlasWidth; atlasHeight := input_atlasHeight; pngs := input_pngs; png_count := input_png_count; imgs_out := input_imgs_out)
+image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -391,9 +393,9 @@ Source: [cute_png.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `cp_image_t *` | Parameter of the source C declaration. |
+| `img` | `@c.cp_image_t` | — |
 
 ```c
 void cp_premultiply ( cp_image_t * img )
@@ -403,10 +405,10 @@ Pre-process the pixels to transform the image data to a premultiplied alpha form
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cp_premultiply`](../image.lm2#L2155):**
 
 ```lm2
-image\cute_png\cp_premultiply(img := input_img)
+image\cute_png\cp_premultiply(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -419,10 +421,10 @@ Source: [cute_png.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `const char *` | Parameter of the source C declaration. |
-| `img` | `const cp_image_t *` | Parameter of the source C declaration. |
+| `file_name` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
+| `img` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
 
 ```c
 int cp_save_png ( const char * file_name , const cp_image_t * img )
@@ -430,10 +432,10 @@ int cp_save_png ( const char * file_name , const cp_image_t * img )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cp_save_png`](../image.lm2#L2034):**
 
 ```lm2
-image\cute_png\cp_save_png(file_name := input_file_name; img := input_img)
+image\cute_png\cp_save_png(input_file_name input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -448,9 +450,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `const cp_image_t *` | Parameter of the source C declaration. |
+| `img` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
 
 ```c
 cp_saved_png_t cp_save_png_to_memory ( const cp_image_t * img )
@@ -460,10 +462,10 @@ Saves a png file to memory. Call CUTE_PNG_FREE on .data when done.
 
 **Native result:** `cp_saved_png_t`.
 
-**Call shape:**
+**Call shape [`cp_save_png_to_memory`](../image.lm2#L2010):**
 
 ```lm2
-image\cute_png\cp_save_png_to_memory(img := input_img)
+image\cute_png\cp_save_png_to_memory(input_img)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

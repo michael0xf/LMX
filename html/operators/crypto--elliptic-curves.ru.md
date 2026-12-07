@@ -30,10 +30,10 @@
 
 - [`crypto\crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L3275)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L3275):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_add(r := input_r; p := input_p; q := input_q)
+  crypto\libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -44,7 +44,7 @@
 
 - [`crypto\crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6655)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6655):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_bytes()
@@ -58,10 +58,10 @@
 
 - [`crypto\crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L1776)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L1776):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_is_valid_point(p := input_p)
+  crypto\libsodium\crypto_core_ristretto255_is_valid_point(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -72,7 +72,7 @@
 
 - [`crypto\crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6665)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6665):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
@@ -86,10 +86,10 @@
 
 - [`crypto\crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L1814)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L1814):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_random(p := input_p)
+  crypto\libsodium\crypto_core_ristretto255_random(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -100,10 +100,10 @@
 
 - [`crypto\crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3328)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3328):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_add(z := input_z; x := input_x; y := input_y)
+  crypto\libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -114,10 +114,10 @@
 
 - [`crypto\crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3466)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3466):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_complement(comp := input_comp; s := input_s)
+  crypto\libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,10 +128,10 @@
 
 - [`crypto\crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3598)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3598):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_invert(recip := input_recip; s := input_s)
+  crypto\libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -142,10 +142,10 @@
 
 - [`crypto\crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3335)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3335):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_mul(z := input_z; x := input_x; y := input_y)
+  crypto\libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -156,10 +156,10 @@
 
 - [`crypto\crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3504)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3504):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_negate(neg := input_neg; s := input_s)
+  crypto\libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -170,10 +170,10 @@
 
 - [`crypto\crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L1875)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L1875):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_random(r := input_r)
+  crypto\libsodium\crypto_core_ristretto255_scalar_random(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -186,10 +186,10 @@
 
   Интервал `s`, из которого производится выборка, должен содержать не менее 317 bit, чтобы обеспечить почти единообразие `r` по сравнению с `L`.
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3616):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_reduce(r := input_r; s := input_s)
+  crypto\libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -200,10 +200,10 @@
 
 - [`crypto\crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3342)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3342):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_scalar_sub(z := input_z; x := input_x; y := input_y)
+  crypto\libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -214,7 +214,7 @@
 
 - [`crypto\crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6670)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6670):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_scalarbytes()
@@ -228,10 +228,10 @@
 
 - [`crypto\crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3282)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3282):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_sub(r := input_r; p := input_p; q := input_q)
+  crypto\libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -242,10 +242,10 @@
 
 - [`crypto\crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3546)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3546):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ristretto255_from_hash(p := input_p; r := input_r)
+  crypto\libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -256,7 +256,7 @@
 
 - [`crypto\crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6660)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6660):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_hashbytes()
@@ -287,10 +287,10 @@
 
   Простое в использовании создание key pair
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_elligator_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23441):**
 
   ```lm2
-  crypto\monocypher\crypto_elligator_key_pair(hidden := input_hidden; secret_key := input_secret_key; seed := input_seed)
+  crypto\monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_seed)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -301,10 +301,10 @@
 
 - [`crypto\crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L23534)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L23534):**
 
   ```lm2
-  crypto\monocypher\crypto_elligator_map(curve := input_curve; hidden := input_hidden)
+  crypto\monocypher\crypto_elligator_map(input_curve input_hidden)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -315,10 +315,10 @@
 
 - [`crypto\crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L23523)
 
-  **Форма вызова:**
+  **Форма вызова [`crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L23523):**
 
   ```lm2
-  crypto\monocypher\crypto_elligator_rev(hidden := input_hidden; curve := input_curve; tweak := input_tweak)
+  crypto\monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -334,10 +334,10 @@
   **Результат:** Если кривая поддерживается в PSA API, , эта function возвращает соответствующий идентификатор эллиптической кривой Mbed TLS (`MBEDTLS_ECP_DP_xxx`).
   #MBEDTLS_ECP_DP_NONE, если комбинация `curve` и `bits` не поддерживается.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L13774):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecc_group_from_psa(family := input_family; bits := input_bits)
+  crypto\mbedtls\mbedtls_ecc_group_from_psa(input_family input_bits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -353,10 +353,10 @@
   **Результат:** Если кривая поддерживается в PSA API, , эта function возвращает правильный идентификатор кривой PSA (`PSA_ECC_FAMILY_xxx`). Это справедливо, даже если кривая не поддерживается модулем ECP.
   `0`, если кривая не поддерживается в PSA API..
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L12939):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecc_group_to_psa(grpid := input_grpid; bits := input_bits)
+  crypto\mbedtls\mbedtls_ecc_group_to_psa(input_grpid input_bits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -372,10 +372,10 @@
   **Результат:** `0`, если выполнение базовых операций `ops` все еще разрешено,
   #MBEDTLS_ERR_ECP_IN_PROGRESS в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L10786):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_budget(grp := input_grp; rs_ctx := input_rs_ctx; ops := input_ops)
+  crypto\mbedtls\mbedtls_ecp_check_budget(input_grp input_rs_ctx input_ops)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -392,10 +392,10 @@
   #MBEDTLS_ERR_ECP_INVALID_KEY, если точка не является допустимым private key для данной кривой.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L10682):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_privkey(grp := input_grp; d := input_d)
+  crypto\mbedtls\mbedtls_ecp_check_privkey(input_grp input_d)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -412,10 +412,10 @@
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если ключи недействительны или не совпадают.
   error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_ERR_MPI_XXX` при сбое расчета.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L10869):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_pub_priv(pub := input_pub; prv := input_prv; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_check_pub_priv(input_pub input_prv input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -432,10 +432,10 @@
   #MBEDTLS_ERR_ECP_INVALID_KEY, если точка не является допустимым public key для данной кривой.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L10750):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_check_pubkey(grp := input_grp; pt := input_pt)
+  crypto\mbedtls\mbedtls_ecp_check_pubkey(input_grp input_pt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -452,10 +452,10 @@
   #MBEDTLS_ERR_MPI_ALLOC_FAILED при ошибке выделения memory.
   Еще один отрицательный error code для других видов сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16759):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_copy(P := input_P; Q := input_Q)
+  crypto\mbedtls\mbedtls_ecp_copy(input_P input_Q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -491,6 +491,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L9870):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_curve_info_from_grp_id(input_grp_id)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [ecp.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L427) · [ecp.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L556)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d99abb5ae782f855).
@@ -502,10 +510,10 @@
   **Результат:** Соответствующая кривая содержит информацию об успехе.
   NULL при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L9119):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_curve_info_from_name(name := input_name)
+  crypto\mbedtls\mbedtls_ecp_curve_info_from_name(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -521,10 +529,10 @@
   **Результат:** Соответствующая кривая содержит информацию об успехе.
   NULL при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L10060):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_curve_info_from_tls_id(tls_id := input_tls_id)
+  crypto\mbedtls\mbedtls_ecp_curve_info_from_tls_id(input_tls_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -539,7 +547,7 @@
 
   **Результат:** Статически выделенный array. Последняя запись — 0.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L20629):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_curve_list()
@@ -580,6 +588,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L10936):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_export(input_key input_grp input_d input_Q)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [ecp.c:3410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3410) · [ecp.h:1474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1474)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_37548579c5b2134c).
@@ -591,10 +607,10 @@
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L12923):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_key(grp_id := input_grp_id; key := input_key; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_gen_key(input_grp_id input_key input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -610,10 +626,10 @@
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L16566):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_keypair(grp := input_grp; d := input_d; Q := input_Q; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_gen_keypair(input_grp input_d input_Q input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -629,10 +645,10 @@
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L16279):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_keypair_base(grp := input_grp; G := input_G; d := input_d; Q := input_Q; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_gen_keypair_base(input_grp input_G input_d input_Q input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -648,10 +664,10 @@
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_MPI_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L10805):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_gen_privkey(grp := input_grp; d := input_d; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_gen_privkey(input_grp input_d input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -664,10 +680,10 @@
 
   Получить type кривой
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9330):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_get_type(grp := input_grp)
+  crypto\mbedtls\mbedtls_ecp_get_type(input_grp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -683,10 +699,10 @@
   **Результат:** `1`, если A = -3 .
   `0` , иначе.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L9342):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_a_is_minus_3(grp := input_grp)
+  crypto\mbedtls\mbedtls_ecp_group_a_is_minus_3(input_grp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -703,10 +719,10 @@
   #MBEDTLS_ERR_MPI_ALLOC_FAILED при ошибке выделения memory.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16294):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_copy(dst := input_dst; src := input_src)
+  crypto\mbedtls\mbedtls_ecp_group_copy(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -719,10 +735,10 @@
 
   Эта function освобождает компоненты группы ECP.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L21215):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_free(grp := input_grp)
+  crypto\mbedtls\mbedtls_ecp_group_free(input_grp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -735,10 +751,10 @@
 
   Эта function инициализирует групповой context ECP без загрузки каких-либо parameter домена.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L21221):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_init(grp := input_grp)
+  crypto\mbedtls\mbedtls_ecp_group_init(input_grp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -755,10 +771,10 @@
   #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если `id` не соответствует известной группе.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L16379):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_group_load(grp := input_grp; id := input_id)
+  crypto\mbedtls\mbedtls_ecp_group_load(input_grp input_id)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -773,7 +789,7 @@
 
   **Результат:** Статически выделенный array, оканчивающийся MBEDTLS_ECP_DP_NONE.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L20640):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_grp_id_list()
@@ -793,10 +809,10 @@
   `0`, если точка ненулевая.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L21250):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_is_zero(pt := input_pt)
+  crypto\mbedtls\mbedtls_ecp_is_zero(input_pt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -812,10 +828,10 @@
   **Результат:** `0` об успехе. object key pair можно использовать для операций, требующих public key.
   error code `MBEDTLS_ERR_ECP_XXX` или `MBEDTLS_ERR_MPI_XXX` при сбое расчета.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L16744):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_calc_public(key := input_key; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_keypair_calc_public(input_key input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -828,10 +844,10 @@
 
   Эта function освобождает компоненты key pair.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L21232):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_free(key := input_key)
+  crypto\mbedtls\mbedtls_ecp_keypair_free(input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -867,6 +883,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L9355):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_keypair_get_group_id(input_key)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [ecp.h:1462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1462) · [ecp.h:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1471)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_65d78ebfddb67f57).
@@ -875,10 +899,10 @@
 
   Эта function инициализирует key pair как недействительную.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L21238):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_keypair_init(key := input_key)
+  crypto\mbedtls\mbedtls_ecp_keypair_init(input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -896,10 +920,10 @@
   #MBEDTLS_ERR_MPI_ALLOC_FAILED при сбое выделения memory.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L16479):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_mul(grp := input_grp; R := input_R; m := input_m; P := input_P; f_rng := input_f_rng; p_rng := input_p_rng)
+  crypto\mbedtls\mbedtls_ecp_mul(input_grp input_R input_m input_P input_f_rng input_p_rng)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -918,10 +942,10 @@
   #MBEDTLS_ERR_ECP_IN_PROGRESS, если достигнуто максимальное количество операций: см. `mbedtls_ecp_set_max_ops`().
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16453):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_mul_restartable(grp := input_grp; R := input_R; m := input_m; P := input_P; f_rng := input_f_rng; p_rng := input_p_rng; rs_ctx := input_rs_ctx)
+  crypto\mbedtls\mbedtls_ecp_mul_restartable(input_grp input_R input_m input_P input_f_rng input_p_rng input_rs_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -940,10 +964,10 @@
   #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если `grp` не обозначает короткую кривую Вейерштрасса.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L16424):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_muladd(grp := input_grp; R := input_R; m := input_m; P := input_P; n := input_n; Q := input_Q)
+  crypto\mbedtls\mbedtls_ecp_muladd(input_grp input_R input_m input_P input_n input_Q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -963,10 +987,10 @@
   #MBEDTLS_ERR_ECP_IN_PROGRESS, если достигнуто максимальное количество операций: см. `mbedtls_ecp_set_max_ops`().
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16509):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_muladd_restartable(grp := input_grp; R := input_R; m := input_m; P := input_P; n := input_n; Q := input_Q; rs_ctx := input_rs_ctx)
+  crypto\mbedtls\mbedtls_ecp_muladd_restartable(input_grp input_R input_m input_P input_n input_Q input_rs_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -982,10 +1006,10 @@
   **Результат:** `0`, если очки равны.
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если очки не равны.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L9369):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_cmp(P := input_P; Q := input_Q)
+  crypto\mbedtls\mbedtls_ecp_point_cmp(input_P input_Q)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1018,6 +1042,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L21267):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_point_free(input_pt)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [ecp.c:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L543) · [ecp.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2946f2d8f35d5a62).
@@ -1046,6 +1078,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L21273):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_point_init(input_pt)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [ecp.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L501) · [ecp.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L589)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f888b1fdf3054141).
@@ -1059,10 +1099,10 @@
   #MBEDTLS_ERR_MPI_ALLOC_FAILED при сбое выделения memory.
   #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если импорт для данной группы не реализован.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L10826):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_read_binary(grp := input_grp; P := input_P; buf := input_buf; ilen := input_ilen)
+  crypto\mbedtls\mbedtls_ecp_point_read_binary(input_grp input_P input_buf input_ilen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1078,10 +1118,10 @@
   **Результат:** `0` об успехе.
   error code `MBEDTLS_ERR_MPI_XXX` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16777):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_read_string(P := input_P; radix := input_radix; x := input_x; y := input_y)
+  crypto\mbedtls\mbedtls_ecp_point_read_string(input_P input_radix input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1099,10 +1139,10 @@
   #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если format точки или экспорт для данной группы не реализован.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L10709):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_point_write_binary(grp := input_grp; P := input_P; format := input_format; olen := input_olen; buf := input_buf; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_ecp_point_write_binary(input_grp input_P input_format input_olen input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1121,10 +1161,10 @@
   #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если операция для группы не реализована.
   Еще один отрицательный error code при разного рода сбоях.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L12882):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_read_key(grp_id := input_grp_id; key := input_key; buf := input_buf; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_ecp_read_key(input_grp_id input_key input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1137,10 +1177,10 @@
 
   Освободите компоненты context перезапуска.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L21284):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_restart_free(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecp_restart_free(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1153,10 +1193,10 @@
 
   Инициализируйте context перезапуска.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L21290):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_restart_init(ctx := input_ctx)
+  crypto\mbedtls\mbedtls_ecp_restart_init(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1171,7 +1211,7 @@
 
   **Результат:** `0`, если `max_ops` == 0 (перезапуск отключен) `1` в противном случае (перезапуск включен)
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L20791):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_restart_is_enabled()
@@ -1190,10 +1230,10 @@
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10182):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_self_test(verbose := input_verbose)
+  crypto\mbedtls\mbedtls_ecp_self_test(input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1206,10 +1246,10 @@
 
   Установите максимальное количество основных операций, выполняемых подряд.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21979):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_set_max_ops(max_ops := input_max_ops)
+  crypto\mbedtls\mbedtls_ecp_set_max_ops(input_max_ops)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1248,6 +1288,14 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12904):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_set_public_key(input_grp_id input_key input_Q)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [ecp.h:1252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1252) · [ecp.h:1280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1280)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b09d0dae692de071).
@@ -1260,10 +1308,10 @@
   #MBEDTLS_ERR_MPI_ALLOC_FAILED при ошибке выделения memory.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L21258):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_set_zero(pt := input_pt)
+  crypto\mbedtls\mbedtls_ecp_set_zero(input_pt)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1281,10 +1329,10 @@
   #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если группа не распознана.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L16364):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_read_group(grp := input_grp; buf := input_buf; len := input_len)
+  crypto\mbedtls\mbedtls_ecp_tls_read_group(input_grp input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1302,10 +1350,10 @@
   #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE, если группа не распознана.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L16398):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_read_group_id(grp := input_grp; buf := input_buf; len := input_len)
+  crypto\mbedtls\mbedtls_ecp_tls_read_group_id(input_grp input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1322,10 +1370,10 @@
   error code `MBEDTLS_ERR_MPI_XXX` при сбое инициализации.
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если ввод неверен.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L10770):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_read_point(grp := input_grp; pt := input_pt; buf := input_buf; len := input_len)
+  crypto\mbedtls\mbedtls_ecp_tls_read_point(input_grp input_pt input_buf input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1342,10 +1390,10 @@
   #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL, если output buffer слишком мал для хранения экспортированной группы.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L10846):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_write_group(grp := input_grp; olen := input_olen; buf := input_buf; blen := input_blen)
+  crypto\mbedtls\mbedtls_ecp_tls_write_group(input_grp input_olen input_buf input_blen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1363,10 +1411,10 @@
   #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL, если целевой buffer слишком мал для хранения экспортированной точки.
   Еще один отрицательный error code при других видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L10734):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_tls_write_point(grp := input_grp; pt := input_pt; format := input_format; olen := input_olen; buf := input_buf; blen := input_blen)
+  crypto\mbedtls\mbedtls_ecp_tls_write_point(input_grp input_pt input_format input_olen input_buf input_blen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1383,10 +1431,10 @@
   #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL или
   #MBEDTLS_ERR_MPI_BUFFER_TOO_SMALL, если представление `key` больше, чем доступное пространство в `buf.`. Еще один отрицательный error code при различных видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L16725):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_write_key(key := input_key; buf := input_buf; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_ecp_write_key(input_key input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1403,10 +1451,10 @@
   #MBEDTLS_ERR_ECP_BUFFER_TOO_SMALL, если представление `key` больше, чем доступное пространство в `buf.`.
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA, если в `key.` не установлен private key. Еще один отрицательный error code при различных видах сбоев.
 
-  **Форма вызова:**
+  **Форма вызова [`mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10914):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecp_write_key_ext(key := input_key; olen := input_olen; buf := input_buf; buflen := input_buflen)
+  crypto\mbedtls\mbedtls_ecp_write_key_ext(input_key input_olen input_buf input_buflen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1443,6 +1491,14 @@
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
+
+  **Форма вызова [`mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10893):**
+
+  ```lm2
+  crypto\mbedtls\mbedtls_ecp_write_public_key(input_key input_format input_olen input_buf input_buflen)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [ecp.c:3341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3341) · [ecp.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1391)
 

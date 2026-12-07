@@ -39,10 +39,10 @@ For one frame, acquire it with SDL_AcquireCameraFrame, inspect the pixels and re
   **Result:** a new frame of video on success, NULL if none is currently
   available.
 
-  **Call shape:**
+  **Call shape [`SDL_AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1430):**
 
   ```lm2
-  image\capture\sdl\AcquireCameraFrame(camera := input_camera; timestampNS := input_timestampNS)
+  image\capture\sdl\AcquireCameraFrame(input_camera input_timestampNS)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -55,10 +55,10 @@ For one frame, acquire it with SDL_AcquireCameraFrame, inspect the pixels and re
 
   Release a frame of video acquired from a camera.
 
-  **Call shape:**
+  **Call shape [`SDL_ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1416):**
 
   ```lm2
-  image\capture\sdl\ReleaseCameraFrame(camera := input_camera; frame := input_frame)
+  image\capture\sdl\ReleaseCameraFrame(input_camera input_frame)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -85,10 +85,10 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   Use this function to shut down camera processing and close the camera device.
 
-  **Call shape:**
+  **Call shape [`SDL_CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1496):**
 
   ```lm2
-  image\capture\sdl\CloseCamera(camera := input_camera)
+  image\capture\sdl\CloseCamera(input_camera)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -104,10 +104,10 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Result:** the name of the camera driver at the requested index, or NULL if
   an invalid index was specified.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1361):**
 
   ```lm2
-  image\capture\sdl\GetCameraDriver(index := input_index)
+  image\capture\sdl\GetCameraDriver(input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -123,10 +123,10 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1404):**
 
   ```lm2
-  image\capture\sdl\GetCameraFormat(camera := input_camera; spec := input_spec)
+  image\capture\sdl\GetCameraFormat(input_camera input_spec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -142,10 +142,10 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Result:** the instance ID of the specified camera on success or 0 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1464):**
 
   ```lm2
-  image\capture\sdl\GetCameraID(camera := input_camera)
+  image\capture\sdl\GetCameraID(input_camera)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -161,10 +161,10 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Result:** a human-readable device name or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1349):**
 
   ```lm2
-  image\capture\sdl\GetCameraName(instance_id := input_instance_id)
+  image\capture\sdl\GetCameraName(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -181,10 +181,10 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   granted, or `SDL_CAMERA_PERMISSION_STATE_PENDING` if the decision
   is still pending.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1476):**
 
   ```lm2
-  image\capture\sdl\GetCameraPermissionState(camera := input_camera)
+  image\capture\sdl\GetCameraPermissionState(input_camera)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -199,10 +199,10 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   **Result:** the position of the camera on the system hardware.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1338):**
 
   ```lm2
-  image\capture\sdl\GetCameraPosition(instance_id := input_instance_id)
+  image\capture\sdl\GetCameraPosition(input_instance_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,10 +218,10 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1487):**
 
   ```lm2
-  image\capture\sdl\GetCameraProperties(camera := input_camera)
+  image\capture\sdl\GetCameraProperties(input_camera)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -239,10 +239,10 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   single allocation that should be freed with SDL_free() when it is
   no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1390):**
 
   ```lm2
-  image\capture\sdl\GetCameraSupportedFormats(instance_id := input_instance_id; count := input_count)
+  image\capture\sdl\GetCameraSupportedFormats(input_instance_id input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -259,10 +259,10 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1509):**
 
   ```lm2
-  image\capture\sdl\GetCameras(count := input_count)
+  image\capture\sdl\GetCameras(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -278,7 +278,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Result:** the name of the current camera driver or NULL if no driver has
   been initialized.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1441):**
 
   ```lm2
   image\capture\sdl\GetCurrentCameraDriver()
@@ -296,7 +296,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   **Result:** the number of built-in camera drivers.
 
-  **Call shape:**
+  **Call shape [`SDL_GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1451):**
 
   ```lm2
   image\capture\sdl\GetNumCameraDrivers()
@@ -315,10 +315,10 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Result:** an SDL_Camera object or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1375):**
 
   ```lm2
-  image\capture\sdl\OpenCamera(instance_id := input_instance_id; spec := input_spec)
+  image\capture\sdl\OpenCamera(input_instance_id input_spec)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_e17f29fd21dfb122"></a>
 ## `rtree_clone`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `struct rtree *` | Параметр исходного C-объявления. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
 
 ```c
 struct rtree * rtree_clone ( struct rtree * tr )
@@ -23,10 +25,10 @@ rtree_clone мгновенно копирует btree.
 
 **Native result:** `struct rtree *`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_clone`](../geo.lm2#L3600):**
 
 ```lm2
-geo\rtree\rtree_clone(tr := input_tr)
+geo\rtree\rtree_clone(input_tr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,9 +41,9 @@ geo\rtree\rtree_clone(tr := input_tr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `const struct rtree *` | Параметр исходного C-объявления. |
+| `tr` | `c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6` | — |
 
 ```c
 size_t rtree_count ( const struct rtree * tr )
@@ -51,10 +53,10 @@ rtree_count возвращает количество элементов в де
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_count`](../geo.lm2#L3589):**
 
 ```lm2
-geo\rtree\rtree_count(tr := input_tr)
+geo\rtree\rtree_count(input_tr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,12 +69,12 @@ geo\rtree\rtree_count(tr := input_tr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `struct rtree *` | Параметр исходного C-объявления. |
-| `min` | `const double *` | Параметр исходного C-объявления. |
-| `max` | `const double *` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `data` | `c.lmx_geospatial_rtree_readonly_void_596d4c53fd` | — |
 
 ```c
 bool rtree_delete ( struct rtree * tr , const double * min , const double * max , const void * data )
@@ -86,10 +88,10 @@ rtree_delete удаляет элемент из дерева.
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_delete`](../geo.lm2#L3679):**
 
 ```lm2
-geo\rtree\rtree_delete(tr := input_tr; min := input_min; max := input_max; data := input_data)
+geo\rtree\rtree_delete(input_tr input_min input_max input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -102,14 +104,14 @@ geo\rtree\rtree_delete(tr := input_tr; min := input_min; max := input_max; data 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `struct rtree *` | Параметр исходного C-объявления. |
-| `min` | `const double *` | Параметр исходного C-объявления. |
-| `max` | `const double *` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `compare` | `int ( * ) ( const void * a , const void * b , void * udata )` | Параметр исходного C-объявления. |
-| `udata` | `void *` | Параметр исходного C-объявления. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `data` | `c.lmx_geospatial_rtree_readonly_void_596d4c53fd` | — |
+| `compare` | `c.lmx_geospatial_rtree_int_readonly_void_a_readonly_void_b_void_udata_3df584d686` | — |
+| `udata` | `@` | — |
 
 ```c
 bool rtree_delete_with_comparator ( struct rtree * tr , const double * min , const double * max , const void * data , int ( * compare ) ( const void * a , const void * b , void * udata ) , void * udata )
@@ -121,10 +123,10 @@ rtree_delete_with_comparator удаляет элемент из дерева. П
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_delete_with_comparator`](../geo.lm2#L3711):**
 
 ```lm2
-geo\rtree\rtree_delete_with_comparator(tr := input_tr; min := input_min; max := input_max; data := input_data; compare := input_compare; udata := input_udata)
+geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,9 +139,9 @@ geo\rtree\rtree_delete_with_comparator(tr := input_tr; min := input_min; max := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `struct rtree *` | Параметр исходного C-объявления. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
 
 ```c
 void rtree_free ( struct rtree * tr )
@@ -149,10 +151,10 @@ rtree_free освобождает rtree
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_free`](../geo.lm2#L3609):**
 
 ```lm2
-geo\rtree\rtree_free(tr := input_tr)
+geo\rtree\rtree_free(input_tr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -165,12 +167,12 @@ geo\rtree\rtree_free(tr := input_tr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `struct rtree *` | Параметр исходного C-объявления. |
-| `min` | `const double *` | Параметр исходного C-объявления. |
-| `max` | `const double *` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `data` | `c.lmx_geospatial_rtree_readonly_void_596d4c53fd` | — |
 
 ```c
 bool rtree_insert ( struct rtree * tr , const double * min , const double * max , const void * data )
@@ -186,10 +188,10 @@ rtree_insert вставляет элемент в дерево.
 
 **Native result:** `bool`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_insert`](../geo.lm2#L3688):**
 
 ```lm2
-geo\rtree\rtree_insert(tr := input_tr; min := input_min; max := input_max; data := input_data)
+geo\rtree\rtree_insert(input_tr input_min input_max input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -214,7 +216,7 @@ rtree_new возвращает новое дерево.
 
 **Native result:** `struct rtree *`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_new`](../geo.lm2#L3760):**
 
 ```lm2
 geo\rtree\rtree_new()
@@ -230,10 +232,10 @@ geo\rtree\rtree_new()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `malloc` | `void * ( * ) ( size_t )` | Параметр исходного C-объявления. |
-| `free` | `void ( * ) ( void * )` | Параметр исходного C-объявления. |
+| `malloc` | `c.lmx_geospatial_rtree_void_size_t_13154702a6` | — |
+| `free` | `c.lmx_geospatial_rtree_void_void_8990912009` | — |
 
 ```c
 struct rtree * rtree_new_with_allocator ( void * ( * malloc ) ( size_t ) , void ( * free ) ( void * ) )
@@ -245,10 +247,10 @@ rtree_new возвращает новое дерево с использован
 
 **Native result:** `struct rtree *`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_new_with_allocator`](../geo.lm2#L3750):**
 
 ```lm2
-geo\rtree\rtree_new_with_allocator(malloc := input_malloc; free := input_free)
+geo\rtree\rtree_new_with_allocator(input_malloc input_free)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -261,9 +263,9 @@ geo\rtree\rtree_new_with_allocator(malloc := input_malloc; free := input_free)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `struct rtree *` | Параметр исходного C-объявления. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
 
 ```c
 void rtree_opt_relaxed_atomics ( struct rtree * tr )
@@ -273,10 +275,10 @@ void rtree_opt_relaxed_atomics ( struct rtree * tr )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_opt_relaxed_atomics`](../geo.lm2#L3615):**
 
 ```lm2
-geo\rtree\rtree_opt_relaxed_atomics(tr := input_tr)
+geo\rtree\rtree_opt_relaxed_atomics(input_tr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -289,11 +291,11 @@ geo\rtree\rtree_opt_relaxed_atomics(tr := input_tr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `struct rtree *` | Параметр исходного C-объявления. |
-| `min` | `double *` | Параметр исходного C-объявления. |
-| `max` | `double *` | Параметр исходного C-объявления. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `min` | `@double` | — |
+| `max` | `@double` | — |
 
 ```c
 void rtree_rect ( struct rtree * tr , double * min , double * max )
@@ -303,10 +305,10 @@ rtree_rect возвращает MBR.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_rect`](../geo.lm2#L3737):**
 
 ```lm2
-geo\rtree\rtree_rect(tr := input_tr; min := input_min; max := input_max)
+geo\rtree\rtree_rect(input_tr input_min input_max)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -319,11 +321,11 @@ geo\rtree\rtree_rect(tr := input_tr; min := input_min; max := input_max)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `const struct rtree *` | Параметр исходного C-объявления. |
-| `iter` | `bool ( * ) ( const double * min , const double * max , const void * data , void * udata )` | Параметр исходного C-объявления. |
-| `udata` | `void *` | Параметр исходного C-объявления. |
+| `tr` | `c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6` | — |
+| `iter` | `c.lmx_geospatial_rtree_bool_readonly_double_min_readonly_double_max_rea_37dd447ab2` | — |
+| `udata` | `@` | — |
 
 ```c
 void rtree_scan ( const struct rtree * tr , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )
@@ -335,10 +337,10 @@ rtree_scan перебирает каждый элемент в дереве.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_scan`](../geo.lm2#L3647):**
 
 ```lm2
-geo\rtree\rtree_scan(tr := input_tr; iter := input_iter; udata := input_udata)
+geo\rtree\rtree_scan(input_tr input_iter input_udata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -351,13 +353,13 @@ geo\rtree\rtree_scan(tr := input_tr; iter := input_iter; udata := input_udata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `const struct rtree *` | Параметр исходного C-объявления. |
-| `min` | `const double *` | Параметр исходного C-объявления. |
-| `max` | `const double *` | Параметр исходного C-объявления. |
-| `iter` | `bool ( * ) ( const double * min , const double * max , const void * data , void * udata )` | Параметр исходного C-объявления. |
-| `udata` | `void *` | Параметр исходного C-объявления. |
+| `tr` | `c.lmx_geospatial_rtree_readonly_struct_rtree_c69fbb9ff6` | — |
+| `min` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `max` | `c.lmx_geospatial_rtree_readonly_double_be7ce79cfa` | — |
+| `iter` | `c.lmx_geospatial_rtree_bool_readonly_double_min_readonly_double_max_rea_37dd447ab2` | — |
+| `udata` | `@` | — |
 
 ```c
 void rtree_search ( const struct rtree * tr , const double * min , const double * max , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )
@@ -369,10 +371,10 @@ rtree_search выполняет поиск в дереве и перебирае
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_search`](../geo.lm2#L3633):**
 
 ```lm2
-geo\rtree\rtree_search(tr := input_tr; min := input_min; max := input_max; iter := input_iter; udata := input_udata)
+geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -385,11 +387,11 @@ geo\rtree\rtree_search(tr := input_tr; min := input_min; max := input_max; iter 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `struct rtree *` | Параметр исходного C-объявления. |
-| `clone` | `bool ( * ) ( const void * item , void * * into , void * udata )` | Параметр исходного C-объявления. |
-| `free` | `void ( * ) ( const void * item , void * udata )` | Параметр исходного C-объявления. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `clone` | `c.lmx_geospatial_rtree_bool_readonly_void_item_void_into_void_udata_7b7b6d0d4a` | — |
+| `free` | `c.lmx_geospatial_rtree_void_readonly_void_item_void_udata_36acc7ee37` | — |
 
 ```c
 void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const void * item , void * * into , void * udata ) , void ( * free ) ( const void * item , void * udata ) )
@@ -403,10 +405,10 @@ function клонирования должна возвращать true, есл
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_set_item_callbacks`](../geo.lm2#L3662):**
 
 ```lm2
-geo\rtree\rtree_set_item_callbacks(tr := input_tr; clone := input_clone; free := input_free)
+geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,10 +421,10 @@ geo\rtree\rtree_set_item_callbacks(tr := input_tr; clone := input_clone; free :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tr` | `struct rtree *` | Параметр исходного C-объявления. |
-| `udata` | `void *` | Параметр исходного C-объявления. |
+| `tr` | `c.lmx_geospatial_rtree_struct_rtree_db2b581403` | — |
+| `udata` | `@` | — |
 
 ```c
 void rtree_set_udata ( struct rtree * tr , void * udata )
@@ -434,10 +436,10 @@ rtree_set_udata устанавливает пользовательские да
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`rtree_set_udata`](../geo.lm2#L3723):**
 
 ```lm2
-geo\rtree\rtree_set_udata(tr := input_tr; udata := input_udata)
+geo\rtree\rtree_set_udata(input_tr input_udata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -18,7 +18,7 @@ DbDao:
     int: id
     return: int
     readBalance:
-        return: db\scalar("SELECT cents FROM account WHERE id = ?"; id)
+        return: db\scalar("SELECT cents FROM account WHERE id = ?" id)
 
 FixedDao:
     int: id
@@ -87,7 +87,7 @@ public static class Service {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 198 | 17 |
+| LMX | 197 | 17 |
 | Python | 214 | 8 |
 | C# | 349 | 11 |
 

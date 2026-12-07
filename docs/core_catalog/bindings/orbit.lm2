@@ -24,7 +24,7 @@ orbit:
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_e57a6d2055f8f964
                 sgp4init:
-                    return: c.sgp4init(opsmode; satrec)
+                    return: c.sgp4init(opsmode satrec)
         ---
         mixed_double_double_double_double_double_double_double_double_double_70c1d4aada12:
             e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf:
@@ -102,7 +102,7 @@ orbit:
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_e5b083b5177ef7f8
                 dpper:
-                    c.dpper(e3; ee2; peo; pgho; pho; pinco; plo; se2; se3; sgh2; sgh3; sgh4; sh2; sh3; si2; si3; sl2; sl3; sl4; t; xgh2; xgh3; xgh4; xh2; xh3; xi2; xi3; xl2; xl3; xl4; zmol; zmos; init; rec; opsmode)
+                    c.dpper(e3 ee2 peo pgho pho pinco plo se2 se3 sgh2 sgh3 sgh4 sh2 sh3 si2 si3 sl2 sl3 sl4 t xgh2 xgh3 xgh4 xh2 xh3 xi2 xi3 xl2 xl3 xl4 zmol zmos init rec opsmode)
         ---
         mixed_double_double_double_double_double_double_double_ref_c_ElsetRec:
             epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void:
@@ -126,7 +126,7 @@ orbit:
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_9b9904d9db6a9cfc
                 dscom:
-                    c.dscom(epoch; ep; argpp; tc; inclp; nodep; np; rec)
+                    c.dscom(epoch ep argpp tc inclp nodep np rec)
         ---
         mixed_double_double_ref_c_ElsetRec:
             tc_xpidot_rec_to_void:
@@ -140,7 +140,7 @@ orbit:
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_fb4d76cc4ddbd5fc
                 dsinit:
-                    c.dsinit(tc; xpidot; rec)
+                    c.dsinit(tc xpidot rec)
         ---
         mixed_double_ref_c_ElsetRec:
             epoch_rec_to_void:
@@ -152,7 +152,7 @@ orbit:
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_c8c3fa1d86f6a2b3
                 initl:
-                    c.initl(epoch; rec)
+                    c.initl(epoch rec)
             ---
             tc_rec_to_void:
                 double: tc
@@ -163,7 +163,7 @@ orbit:
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_3ed810363f5a1837
                 dspace:
-                    c.dspace(tc; rec)
+                    c.dspace(tc rec)
         ---
         mixed_int_int_int_int_int_double_ref_double_ref_double:
             year_mon_day_hr_minute_sec_jd_jdfrac_to_void:
@@ -187,7 +187,7 @@ orbit:
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_66143cc0ee8ca1e7
                 jday:
-                    c.jday(year; mon; day; hr; minute; sec; jd; jdfrac)
+                    c.jday(year mon day hr minute sec jd jdfrac)
         ---
         mixed_int_ref_c_ElsetRec:
             whichconst_rec_to_void:
@@ -199,7 +199,7 @@ orbit:
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_335838512bf0a658
                 getgravconst:
-                    c.getgravconst(whichconst; rec)
+                    c.getgravconst(whichconst rec)
         ---
         mixed_ref_c_ElsetRec_double_ref_double_ref_double:
             satrec_tsince_r_v_to_c_bool:
@@ -216,7 +216,7 @@ orbit:
                 # -----------------------------------------------------------------------------
                 # Usage and sources: help/orbits_sgp4.md#method-capi_8d2e944f9c998fbb
                 sgp4:
-                    return: c.sgp4(satrec; tsince; r; v)
+                    return: c.sgp4(satrec tsince r v)
         ---
         mixed_ref_c_ElsetRec_ref_char:
             rec_str_to_c_long:
@@ -228,7 +228,7 @@ orbit:
                 #   str (char *)
                 # Usage and sources: help/orbits_sgp4.md#method-capi_0a7762e8915ff483
                 parseEpoch:
-                    return: c.parseEpoch(rec; str)
+                    return: c.parseEpoch(rec str)
         ---
         mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_9ae22e06fc7b:
             tle_millisSince1970_r_v_to_void:
@@ -243,7 +243,7 @@ orbit:
                 #   v (double [ 3 ])
                 # Usage and sources: help/orbits_sgp4.md#method-capi_11f80119cd8d76ac
                 getRVForDate:
-                    c.getRVForDate(tle; millisSince1970; r; v)
+                    c.getRVForDate(tle millisSince1970 r v)
         ---
         mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_3612ac45e0f5:
             tle_minutesAfterEpoch_r_v_to_void:
@@ -258,7 +258,7 @@ orbit:
                 #   v (double [ 3 ])
                 # Usage and sources: help/orbits_sgp4.md#method-capi_140d403250088d3c
                 getRV:
-                    c.getRV(tle; minutesAfterEpoch; r; v)
+                    c.getRV(tle minutesAfterEpoch r v)
         ---
         mixed_ref_c_TLE_ref_char_ref_char:
             tle_line1_line2_to_void:
@@ -271,7 +271,7 @@ orbit:
                 #   line2 (char *)
                 # Usage and sources: help/orbits_sgp4.md#method-capi_d70ec05929b7d3cb
                 parseLines:
-                    c.parseLines(tle; line1; line2)
+                    c.parseLines(tle line1 line2)
         ---
         sgp4_double_jdut1 :: orbit\sgp4\double\jdut1
         sgp4_mixed_char_ref_c_ElsetRec_opsmode_satrec_to_c_bool :: orbit\sgp4\mixed_char_ref_c_ElsetRec\opsmode_satrec_to_c_bool

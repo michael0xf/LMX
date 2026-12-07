@@ -1,0 +1,68 @@
+DsuState:
+    int: n 0
+    @: pairs 0
+    @: parent 0
+    @: size 0
+    @: labels 0
+
+UnionFind:
+    int: n
+    @: pairs
+    @: traverse
+    return: @
+    run:
+        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws)
+        @: state (int: n 0; @: pairs 0; @: parent 0; @: size 0; @: labels 0)
+        state\n := n
+        state\pairs := pairs
+        state\parent := FxSeqAllocate\make([]int, n)
+        state\size := AlgorithmArray\make([]int, n, (1 record))
+        state\labels := FxSeqAllocate\make([]int, n)
+        FxApply\apply(traverse, FxOne\make(state))
+        return: state\labels
+
+DsuInitialize:
+    @: state
+    int: vertex
+    return: int
+    run:
+        throws: ReceiverIndex
+        state\parent[vertex] := vertex
+        return: vertex
+
+DsuRoot:
+    @: state
+    int: vertex
+    return: int
+    run:
+        throws: ReceiverIndex
+        while: state\parent[vertex] != vertex
+            state\parent[vertex] := state\parent[state\parent[vertex]]
+            vertex := state\parent[vertex]
+        return: vertex
+
+DsuJoin:
+    @: state
+    int: count
+    @: pair
+    return: int
+    run:
+        throws: copy(@DsuRoot\run\throws)
+        int: a DsuRoot\run(state, pair[0])
+        int: b DsuRoot\run(state, pair[1])
+        if: a = b
+            return: count
+        if: state\size[a] < state\size[b]
+            (a b) := (b a)
+        state\parent[b] := a
+        state\size[a] += state\size[b]
+        return: count - 1
+
+DsuEmit:
+    @: state
+    int: vertex
+    return: int
+    run:
+        throws: copy(@DsuRoot\run\throws)
+        state\labels[vertex] := DsuRoot\run(state vertex)
+        return: state\labels[vertex]

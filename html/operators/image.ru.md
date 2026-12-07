@@ -80,10 +80,10 @@ Pixels:
 
   **Результат:** новая structure SDL_Surface, которая создается, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L66527):**
 
   ```lm2
-  image\sdl\CreateSurface(width := input_width; height := input_height; format := input_format)
+  image\sdl\CreateSurface(input_width input_height input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,10 +98,10 @@ Pixels:
 
   **Результат:** новая structure SDL_Surface, которая создается, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L66637):**
 
   ```lm2
-  image\sdl\CreateSurfaceFrom(width := input_width; height := input_height; format := input_format; pixels := input_pixels; pitch := input_pitch)
+  image\sdl\CreateSurfaceFrom(input_width input_height input_format input_pixels input_pitch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -114,10 +114,10 @@ Pixels:
 
   Освободите поверхность.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L67494):**
 
   ```lm2
-  image\sdl\DestroySurface(surface := input_surface)
+  image\sdl\DestroySurface(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -132,10 +132,10 @@ Pixels:
 
   **Результат:** копия поверхности или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L67399):**
 
   ```lm2
-  image\sdl\DuplicateSurface(surface := input_surface)
+  image\sdl\DuplicateSurface(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -164,10 +164,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L66987):**
 
   ```lm2
-  image\sdl\BlitSurface(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect)
+  image\sdl\BlitSurface(input_src input_srcrect input_dst input_dstrect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -182,10 +182,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L66966):**
 
   ```lm2
-  image\sdl\BlitSurface9Grid(src := input_src; srcrect := input_srcrect; left_width := input_left_width; right_width := input_right_width; top_height := input_top_height; bottom_height := input_bottom_height; scale := input_scale; scaleMode := input_scaleMode; dst := input_dst; dstrect := input_dstrect)
+  image\sdl\BlitSurface9Grid(input_src input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_scaleMode input_dst input_dstrect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -200,10 +200,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L66999):**
 
   ```lm2
-  image\sdl\BlitSurfaceTiled(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect)
+  image\sdl\BlitSurfaceTiled(input_src input_srcrect input_dst input_dstrect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,10 +218,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L67010):**
 
   ```lm2
-  image\sdl\BlitSurfaceUnchecked(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect)
+  image\sdl\BlitSurfaceUnchecked(input_src input_srcrect input_dst input_dstrect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -236,10 +236,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L67131):**
 
   ```lm2
-  image\sdl\ClearSurface(surface := input_surface; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\sdl\ClearSurface(input_surface input_r input_g input_b input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -254,10 +254,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L66727):**
 
   ```lm2
-  image\sdl\FlipSurface(surface := input_surface; flip := input_flip)
+  image\sdl\FlipSurface(input_surface input_flip)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -272,10 +272,10 @@ Pixels:
 
   **Результат:** повернутая копия поверхности или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L67111):**
 
   ```lm2
-  image\sdl\RotateSurface(surface := input_surface; angle := input_angle)
+  image\sdl\RotateSurface(input_surface input_angle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -286,10 +286,10 @@ Pixels:
 
 - [`image\cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2143)
 
-  **Форма вызова:**
+  **Форма вызова [`cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2143):**
 
   ```lm2
-  image\cute_png\cp_flip_image_horizontal(img := input_img)
+  image\cute_png\cp_flip_image_horizontal(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -302,10 +302,10 @@ Pixels:
 
   return value — это error code (0 означает отсутствие ошибки)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L64210):**
 
   ```lm2
-  image\lodepng\lodepng_info_copy(dest := input_dest; source := input_source)
+  image\lodepng\lodepng_info_copy(input_dest input_source)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -318,10 +318,10 @@ Pixels:
 
   return value — это error code (0 означает отсутствие ошибки)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L64289):**
 
   ```lm2
-  image\lodepng\lodepng_state_copy(dest := input_dest; source := input_source)
+  image\lodepng\lodepng_state_copy(input_dest input_source)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -352,16 +352,24 @@ Pixels:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
+  **Форма вызова [`olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L64861):**
+
+  ```lm2
+  image\olive\olivec_fill(input_oc input_color)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [olive.c:419](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L419) · [dots3d.c:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_df883c9ef71b0a37).
 
 - [`image\olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L64958)
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L64958):**
 
   ```lm2
-  image\olive\olivec_sprite_copy(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; sprite := input_sprite)
+  image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sprite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -385,10 +393,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_LockSurface`](../../docs/core_catalog/bindings/image.lm2#L67445):**
 
   ```lm2
-  image\sdl\LockSurface(surface := input_surface)
+  image\sdl\LockSurface(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -401,10 +409,10 @@ Pixels:
 
   Отпустите поверхность после прямого доступа к пикселям.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L67506):**
 
   ```lm2
-  image\sdl\UnlockSurface(surface := input_surface)
+  image\sdl\UnlockSurface(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -430,10 +438,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L67412):**
 
   ```lm2
-  image\sdl\AddSurfaceAlternateImage(surface := input_surface; image := input_image)
+  image\sdl\AddSurfaceAlternateImage(input_surface input_image)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -448,10 +456,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L67263):**
 
   ```lm2
-  image\sdl\GetSurfaceBlendMode(surface := input_surface; blendMode := input_blendMode)
+  image\sdl\GetSurfaceBlendMode(input_surface input_blendMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -466,10 +474,10 @@ Pixels:
 
   **Результат:** завершенный array pointer NULL SDL_Surface или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L67377):**
 
   ```lm2
-  image\sdl\GetSurfaceImages(surface := input_surface; count := input_count)
+  image\sdl\GetSurfaceImages(input_surface input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -484,10 +492,10 @@ Pixels:
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L67434):**
 
   ```lm2
-  image\sdl\GetSurfaceProperties(surface := input_surface)
+  image\sdl\GetSurfaceProperties(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -500,10 +508,10 @@ Pixels:
 
   Удалите все альтернативные версии поверхности.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67500):**
 
   ```lm2
-  image\sdl\RemoveSurfaceAlternateImages(surface := input_surface)
+  image\sdl\RemoveSurfaceAlternateImages(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -518,10 +526,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L66699):**
 
   ```lm2
-  image\sdl\SetSurfaceBlendMode(surface := input_surface; blendMode := input_blendMode)
+  image\sdl\SetSurfaceBlendMode(input_surface input_blendMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,10 +544,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L66846):**
 
   ```lm2
-  image\sdl\SetSurfaceRLE(surface := input_surface; enabled := input_enabled)
+  image\sdl\SetSurfaceRLE(input_surface input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -554,10 +562,10 @@ Pixels:
 
   **Результат:** true, если доступны альтернативные версии, или false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L67452):**
 
   ```lm2
-  image\sdl\SurfaceHasAlternateImages(surface := input_surface)
+  image\sdl\SurfaceHasAlternateImages(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -572,10 +580,10 @@ Pixels:
 
   **Результат:** true, если поверхность включена RLE, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L67466):**
 
   ```lm2
-  image\sdl\SurfaceHasRLE(surface := input_surface)
+  image\sdl\SurfaceHasRLE(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -588,7 +596,7 @@ Pixels:
 
   njGetImageSize: Возвращает размер (в byte) данных изображения, возвращаемых функцией njGetImage(). Если njDecode() завершился неудачно, результат njGetImageSize() не определен.
 
-  **Форма вызова:**
+  **Форма вызова [`njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L64786):**
 
   ```lm2
   image\nanojpeg\njGetImageSize()
@@ -636,16 +644,24 @@ Pixels:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
+  **Форма вызова [`olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L65268):**
+
+  ```lm2
+  image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [olive.c:415](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L415) · [dots3d.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_4d08bfbc3e4edc02).
 
 - [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L64948)
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L64948):**
 
   ```lm2
-  image\olive\olivec_sprite_blend(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; sprite := input_sprite)
+  image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_sprite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -676,6 +692,14 @@ Pixels:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
+  **Форма вызова [`olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L64910):**
+
+  ```lm2
+  image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [olive.c:416](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L416) · [vc.c:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/vc.c#L528)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_7b79d42358deb4c8).
@@ -697,10 +721,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L67075):**
 
   ```lm2
-  image\sdl\StretchSurface(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect; scaleMode := input_scaleMode)
+  image\sdl\StretchSurface(input_src input_srcrect input_dst input_dstrect input_scaleMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -737,10 +761,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L66908):**
 
   ```lm2
-  image\sdl\FillSurfaceRect(dst := input_dst; rect := input_rect; color := input_color)
+  image\sdl\FillSurfaceRect(input_dst input_rect input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -755,10 +779,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L67028):**
 
   ```lm2
-  image\sdl\FillSurfaceRects(dst := input_dst; rects := input_rects; count := input_count; color := input_color)
+  image\sdl\FillSurfaceRects(input_dst input_rects input_count input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -773,10 +797,10 @@ Pixels:
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L66489):**
 
   ```lm2
-  image\sdl\GetRectAndLineIntersection(rect := input_rect; X1 := input_X1; Y1 := input_Y1; X2 := input_X2; Y2 := input_Y2)
+  image\sdl\GetRectAndLineIntersection(input_rect input_X1 input_Y1 input_X2 input_Y2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -791,10 +815,10 @@ Pixels:
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66358):**
 
   ```lm2
-  image\sdl\GetRectAndLineIntersectionFloat(rect := input_rect; X1 := input_X1; Y1 := input_Y1; X2 := input_X2; Y2 := input_Y2)
+  image\sdl\GetRectAndLineIntersectionFloat(input_rect input_X1 input_Y1 input_X2 input_Y2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -809,10 +833,10 @@ Pixels:
 
   **Результат:** true, если какие-либо точки были заключены в рамки, или false, если все точки находились за пределами прямоугольника отсечения.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L66432):**
 
   ```lm2
-  image\sdl\GetRectEnclosingPoints(points := input_points; count := input_count; clip := input_clip; result := input_result)
+  image\sdl\GetRectEnclosingPoints(input_points input_count input_clip input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -827,10 +851,10 @@ Pixels:
 
   **Результат:** true, если какие-либо точки были заключены в рамки, или false, если все точки находились за пределами прямоугольника отсечения.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L66297):**
 
   ```lm2
-  image\sdl\GetRectEnclosingPointsFloat(points := input_points; count := input_count; clip := input_clip; result := input_result)
+  image\sdl\GetRectEnclosingPointsFloat(input_points input_count input_clip input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -845,10 +869,10 @@ Pixels:
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66448):**
 
   ```lm2
-  image\sdl\GetRectIntersection(A := input_A; B := input_B; result := input_result)
+  image\sdl\GetRectIntersection(input_A input_B input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -863,10 +887,10 @@ Pixels:
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66313):**
 
   ```lm2
-  image\sdl\GetRectIntersectionFloat(A := input_A; B := input_B; result := input_result)
+  image\sdl\GetRectIntersectionFloat(input_A input_B input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -881,10 +905,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L66457):**
 
   ```lm2
-  image\sdl\GetRectUnion(A := input_A; B := input_B; result := input_result)
+  image\sdl\GetRectUnion(input_A input_B input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -899,10 +923,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L66322):**
 
   ```lm2
-  image\sdl\GetRectUnionFloat(A := input_A; B := input_B; result := input_result)
+  image\sdl\GetRectUnionFloat(input_A input_B input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -917,10 +941,10 @@ Pixels:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L67316):**
 
   ```lm2
-  image\sdl\GetSurfaceClipRect(surface := input_surface; rect := input_rect)
+  image\sdl\GetSurfaceClipRect(input_surface input_rect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -935,10 +959,10 @@ Pixels:
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L66138):**
 
   ```lm2
-  image\sdl\HasRectIntersection(A := input_A; B := input_B)
+  image\sdl\HasRectIntersection(input_A input_B)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -953,10 +977,10 @@ Pixels:
 
   **Результат:** true, если есть пересечение, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L66100):**
 
   ```lm2
-  image\sdl\HasRectIntersectionFloat(A := input_A; B := input_B)
+  image\sdl\HasRectIntersectionFloat(input_A input_B)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -971,10 +995,10 @@ Pixels:
 
   **Результат:** true, если `p` содержится в `r`, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_PointInRect`](../../docs/core_catalog/bindings/image.lm2#L66414):**
 
   ```lm2
-  image\sdl\PointInRect(p := input_p; r := input_r)
+  image\sdl\PointInRect(input_p input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -989,10 +1013,10 @@ Pixels:
 
   **Результат:** true, если `p` содержится в `r`, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L66279):**
 
   ```lm2
-  image\sdl\PointInRectFloat(p := input_p; r := input_r)
+  image\sdl\PointInRectFloat(input_p input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1007,10 +1031,10 @@ Pixels:
 
   **Результат:** true, если прямоугольник имеет вид "empty", в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L66162):**
 
   ```lm2
-  image\sdl\RectEmpty(r := input_r)
+  image\sdl\RectEmpty(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1025,10 +1049,10 @@ Pixels:
 
   **Результат:** true, если прямоугольник имеет вид "empty", в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L66124):**
 
   ```lm2
-  image\sdl\RectEmptyFloat(r := input_r)
+  image\sdl\RectEmptyFloat(input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1041,10 +1065,10 @@ Pixels:
 
   Преобразование SDL_Rect в SDL_FRect
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L66469):**
 
   ```lm2
-  image\sdl\RectToFRect(rect := input_rect; frect := input_frect)
+  image\sdl\RectToFRect(input_rect input_frect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1059,10 +1083,10 @@ Pixels:
 
   **Результат:** true, если прямоугольники равны, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L66151):**
 
   ```lm2
-  image\sdl\RectsEqual(a := input_a; b := input_b)
+  image\sdl\RectsEqual(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1077,10 +1101,10 @@ Pixels:
 
   **Результат:** true, если прямоугольники равны, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L66338):**
 
   ```lm2
-  image\sdl\RectsEqualEpsilon(a := input_a; b := input_b; epsilon := input_epsilon)
+  image\sdl\RectsEqualEpsilon(input_a input_b input_epsilon)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1095,10 +1119,10 @@ Pixels:
 
   **Результат:** true, если прямоугольники равны, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L66113):**
 
   ```lm2
-  image\sdl\RectsEqualFloat(a := input_a; b := input_b)
+  image\sdl\RectsEqualFloat(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1113,10 +1137,10 @@ Pixels:
 
   **Результат:** true, если прямоугольник пересекает поверхность, в противном случае — false, и блики будут полностью обрезаны.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L66891):**
 
   ```lm2
-  image\sdl\SetSurfaceClipRect(surface := input_surface; rect := input_rect)
+  image\sdl\SetSurfaceClipRect(input_surface input_rect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1129,10 +1153,10 @@ Pixels:
 
   Целью этой function является создание двух диапазонов x1..x2 и y1..y2, которые гарантированно можно будет безопасно перебирать по холсту размером pixels_width по pixels_height без каких-либо проверок границ.
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L65240):**
 
   ```lm2
-  image\olive\olivec_normalize_rect(x := input_x; y := input_y; w := input_w; h := input_h; canvas_width := input_canvas_width; canvas_height := input_canvas_height; nr := input_nr)
+  image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1143,10 +1167,10 @@ Pixels:
 
 - [`image\olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L65024)
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L65024):**
 
   ```lm2
-  image\olive\olivec_rect(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; color := input_color)
+  image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1159,10 +1183,10 @@ Pixels:
 
   В основном для внутреннего использования, но это максимальное поддерживаемое значение координат.
 
-  **Форма вызова:**
+  **Форма вызова [`stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L69675):**
 
   ```lm2
-  image\stb\stbrp_pack_rects(context := input_context; rects := input_rects; num_rects := input_num_rects)
+  image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1209,16 +1233,24 @@ Pixels:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
+  **Форма вызова [`olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L64892):**
+
+  ```lm2
+  image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [olive.c:422](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L422) · [dots3d.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/dots3d.c#L59)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_34da2eadac15f32b).
 
 - [`image\olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L64987)
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L64987):**
 
   ```lm2
-  image\olive\olivec_ellipse(oc := input_oc; cx := input_cx; cy := input_cy; rx := input_rx; ry := input_ry; color := input_color)
+  image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1231,10 +1263,10 @@ Pixels:
 
   TODO: линии разной толщины.
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_line`](../../docs/core_catalog/bindings/image.lm2#L65006):**
 
   ```lm2
-  image\olive\olivec_line(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; color := input_color)
+  image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1245,10 +1277,10 @@ Pixels:
 
 - [`image\olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L65300)
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L65300):**
 
   ```lm2
-  image\olive\olivec_normalize_triangle(width := input_width; height := input_height; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; lx := input_lx; hx := input_hx; ly := input_ly; hy := input_hy)
+  image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_lx input_hx input_ly input_hy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1261,10 +1293,10 @@ Pixels:
 
   TODO: olivec_pixel_bilinear  не проверяет выход за пределы поля. Но, возможно, этого и не должно быть. Возможно, это ответственность вызывающего function.
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64929):**
 
   ```lm2
-  image\olive\olivec_pixel_bilinear(sprite := input_sprite; nx := input_nx; ny := input_ny; w := input_w; h := input_h)
+  image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1275,10 +1307,10 @@ Pixels:
 
 - [`image\olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64968)
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L64968):**
 
   ```lm2
-  image\olive\olivec_sprite_copy_bilinear(oc := input_oc; x := input_x; y := input_y; w := input_w; h := input_h; sprite := input_sprite)
+  image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h input_sprite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1291,10 +1323,10 @@ Pixels:
 
   TODO: AA для треугольника
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L65048):**
 
   ```lm2
-  image\olive\olivec_triangle(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; color := input_color)
+  image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1325,16 +1357,24 @@ Pixels:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
+  **Форма вызова [`olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L65075):**
+
+  ```lm2
+  image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_c1 input_c2 input_c3)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [olive.c:429](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L429) · [triangle.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_67b1a70f34528390).
 
 - [`image\olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L65143)
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L65143):**
 
   ```lm2
-  image\olive\olivec_triangle3uv(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; tx1 := input_tx1; ty1 := input_ty1; tx2 := input_tx2; ty2 := input_ty2; tx3 := input_tx3; ty3 := input_ty3; z1 := input_z1; z2 := input_z2; z3 := input_z3; texture := input_texture)
+  image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1345,10 +1385,10 @@ Pixels:
 
 - [`image\olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L65164)
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L65164):**
 
   ```lm2
-  image\olive\olivec_triangle3uv_bilinear(oc := input_oc; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; tx1 := input_tx1; ty1 := input_ty1; tx2 := input_tx2; ty2 := input_ty2; tx3 := input_tx3; ty3 := input_ty3; z1 := input_z1; z2 := input_z2; z3 := input_z3; texture := input_texture)
+  image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1379,6 +1419,14 @@ Pixels:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
+  **Форма вызова [`olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L65102):**
+
+  ```lm2
+  image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_z1 input_z2 input_z3)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [olive.c:430](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L430) · [triangle3d.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/olive/demos/triangle3d.c#L73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_e6b34a0c406fae41).
@@ -1395,10 +1443,10 @@ Pixels:
 
 - [`image\olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L64875)
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L64875):**
 
   ```lm2
-  image\olive\olivec_in_bounds(oc := input_oc; x := input_x; y := input_y)
+  image\olive\olivec_in_bounds(input_oc input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1411,10 +1459,10 @@ Pixels:
 
   Устанавливает глобальные координаты для этого фрагмента, например, (0,0,0) относительные координаты будут в (x,y,z) в глобальных координатах.
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L69979):**
 
   ```lm2
-  image\stb\stbvox_get_bounds(mm := input_mm; bounds := input_bounds)
+  image\stb\stbvox_get_bounds(input_mm input_bounds)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1438,7 +1486,7 @@ Examples:
         int: y
         return: c.bool
         run:
-            return: image\olivec_in_bounds(oc := oc; x := x; y := y)
+            return: image\olivec_in_bounds(oc x y)
 ```
 
 Нативные входы этого примера:
@@ -1468,10 +1516,10 @@ Examples:
 
 - [`image\stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L69660)
 
-  **Форма вызова:**
+  **Форма вызова [`stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L69660):**
 
   ```lm2
-  image\stb\stbrp_init_target(context := input_context; width := input_width; height := input_height; nodes := input_nodes; num_nodes := input_num_nodes)
+  image\stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1484,10 +1532,10 @@ Examples:
 
   Инициализировать упаковщик прямоугольников, чтобы: упаковать прямоугольник размером 'width' на 'height' по размерам, используя временное storage, предоставляемое array 'nodes' длиной 'num_nodes'.
 
-  **Форма вызова:**
+  **Форма вызова [`stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L69631):**
 
   ```lm2
-  image\stb\stbrp_setup_allow_out_of_mem(context := input_context; allow_out_of_mem := input_allow_out_of_mem)
+  image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1500,10 +1548,10 @@ Examples:
 
   При необходимости вызовите эту function после инициализации, но перед выполнением какой-либо упаковки, чтобы изменить обработку сценария нехватки временной memory, описанного выше. Если вы снова вызовете init, оно будет сброшено до значения по умолчанию (false).
 
-  **Форма вызова:**
+  **Форма вызова [`stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L69643):**
 
   ```lm2
-  image\stb\stbrp_setup_heuristic(context := input_context; heuristic := input_heuristic)
+  image\stb\stbrp_setup_heuristic(input_context input_heuristic)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1526,10 +1574,10 @@ Examples:
 
   примечание: мы подразумеваем u3 = det - u1 - u2
 
-  **Форма вызова:**
+  **Форма вызова [`olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L65216):**
 
   ```lm2
-  image\olive\olivec_barycentric(x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3; xp := input_xp; yp := input_yp; u1 := input_u1; u2 := input_u2; det := input_det)
+  image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_xp input_yp input_u1 input_u2 input_det)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1563,10 +1611,10 @@ Examples:
 
   ===============================================================
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L70328):**
 
   ```lm2
-  image\stb\stbir_build_samplers(resize := input_resize)
+  image\stb\stbir_build_samplers(input_resize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1579,10 +1627,10 @@ Examples:
 
   =========================================================== Используйте эти function для многопоточности. 1) Сначала вы вызываете stbir_build_samplers_with_splits в main thread 2) Затем stbir_resize_extended_split в каждом thread 3) stbir_free_samplers , когда это делается в main thread --------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L69171):**
 
   ```lm2
-  image\stb\stbir_build_samplers_with_splits(resize := input_resize; try_splits := input_try_splits)
+  image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1595,10 +1643,10 @@ Examples:
 
   Вы должны позвонить сюда, если вы звоните stbir_build_samplers или stbir_build_samplers_with_splits.
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L70342):**
 
   ```lm2
-  image\stb\stbir_free_samplers(resize := input_resize)
+  image\stb\stbir_free_samplers(input_resize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1611,10 +1659,10 @@ Examples:
 
   API расширенной сложности
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L69072):**
 
   ```lm2
-  image\stb\stbir_resize_init(resize := input_resize; input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_layout := input_pixel_layout; data_type := input_data_type)
+  image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1625,10 +1673,10 @@ Examples:
 
 - [`image\stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L69042)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L69042):**
 
   ```lm2
-  image\stb\stbir_set_buffer_ptrs(resize := input_resize; input_pixels := input_input_pixels; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_stride_in_bytes := input_output_stride_in_bytes)
+  image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1639,10 +1687,10 @@ Examples:
 
 - [`image\stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L69085)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L69085):**
 
   ```lm2
-  image\stb\stbir_set_datatypes(resize := input_resize; input_type := input_input_type; output_type := input_output_type)
+  image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1653,10 +1701,10 @@ Examples:
 
 - [`image\stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L69099)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L69099):**
 
   ```lm2
-  image\stb\stbir_set_edgemodes(resize := input_resize; horizontal_edge := input_horizontal_edge; vertical_edge := input_vertical_edge)
+  image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1669,10 +1717,10 @@ Examples:
 
   Старая версия callback фильтра (для обратной совместимости) — для нового кода используйте stbir_set_filter_callbacks_new.
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69267):**
 
   ```lm2
-  image\stb\stbir_set_filter_callbacks(resize := input_resize; horizontal_filter := input_horizontal_filter; horizontal_support := input_horizontal_support; vertical_filter := input_vertical_filter; vertical_support := input_vertical_support)
+  image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1683,10 +1731,10 @@ Examples:
 
 - [`image\stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L69247)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L69247):**
 
   ```lm2
-  image\stb\stbir_set_filter_callbacks_new(resize := input_resize; horizontal_filter := input_horizontal_filter; horizontal_support := input_horizontal_support; horizontal_radius := input_horizontal_radius; vertical_filter := input_vertical_filter; vertical_support := input_vertical_support; vertical_radius := input_vertical_radius)
+  image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1697,10 +1745,10 @@ Examples:
 
 - [`image\stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L69113)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L69113):**
 
   ```lm2
-  image\stb\stbir_set_filters(resize := input_resize; horizontal_filter := input_horizontal_filter; vertical_filter := input_vertical_filter)
+  image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1711,10 +1759,10 @@ Examples:
 
 - [`image\stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L69145)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L69145):**
 
   ```lm2
-  image\stb\stbir_set_input_subrect(resize := input_resize; s0 := input_s0; t0 := input_t0; s1 := input_s1; t1 := input_t1)
+  image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1725,10 +1773,10 @@ Examples:
 
 - [`image\stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L69157)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L69157):**
 
   ```lm2
-  image\stb\stbir_set_non_pm_alpha_speed_over_quality(resize := input_resize; non_pma_alpha_speed_over_quality := input_non_pma_alpha_speed_over_quality)
+  image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1739,10 +1787,10 @@ Examples:
 
 - [`image\stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69205)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69205):**
 
   ```lm2
-  image\stb\stbir_set_output_pixel_subrect(resize := input_resize; subx := input_subx; suby := input_suby; subw := input_subw; subh := input_subh)
+  image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1753,10 +1801,10 @@ Examples:
 
 - [`image\stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69280)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L69280):**
 
   ```lm2
-  image\stb\stbir_set_pixel_callbacks(resize := input_resize; input_cb := input_input_cb; output_cb := input_output_cb)
+  image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1767,10 +1815,10 @@ Examples:
 
 - [`image\stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L69127)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L69127):**
 
   ```lm2
-  image\stb\stbir_set_pixel_layouts(resize := input_resize; input_pixel_layout := input_input_pixel_layout; output_pixel_layout := input_output_pixel_layout)
+  image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1781,10 +1829,10 @@ Examples:
 
 - [`image\stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69214)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L69214):**
 
   ```lm2
-  image\stb\stbir_set_pixel_subrect(resize := input_resize; subx := input_subx; suby := input_suby; subw := input_subw; subh := input_subh)
+  image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1795,10 +1843,10 @@ Examples:
 
 - [`image\stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L69225)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L69225):**
 
   ```lm2
-  image\stb\stbir_set_user_data(resize := input_resize; user_data := input_user_data)
+  image\stb\stbir_set_user_data(input_resize input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1829,10 +1877,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L67050):**
 
   ```lm2
-  image\sdl\BlitSurfaceScaled(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect; scaleMode := input_scaleMode)
+  image\sdl\BlitSurfaceScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1847,10 +1895,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L66933):**
 
   ```lm2
-  image\sdl\BlitSurfaceTiledWithScale(src := input_src; srcrect := input_srcrect; scale := input_scale; scaleMode := input_scaleMode; dst := input_dst; dstrect := input_dstrect)
+  image\sdl\BlitSurfaceTiledWithScale(input_src input_srcrect input_scale input_scaleMode input_dst input_dstrect)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1865,10 +1913,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L67062):**
 
   ```lm2
-  image\sdl\BlitSurfaceUncheckedScaled(src := input_src; srcrect := input_srcrect; dst := input_dst; dstrect := input_dstrect; scaleMode := input_scaleMode)
+  image\sdl\BlitSurfaceUncheckedScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1883,10 +1931,10 @@ Examples:
 
   **Результат:** копия поверхности или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L67149):**
 
   ```lm2
-  image\sdl\ScaleSurface(surface := input_surface; width := input_width; height := input_height; scaleMode := input_scaleMode)
+  image\sdl\ScaleSurface(input_surface input_width input_height input_scaleMode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1897,10 +1945,10 @@ Examples:
 
 - [`image\stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L67979)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L67979):**
 
   ```lm2
-  image\stb\stbi_hdr_to_ldr_scale(scale := input_scale)
+  image\stb\stbi_hdr_to_ldr_scale(input_scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1911,10 +1959,10 @@ Examples:
 
 - [`image\stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L67984)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L67984):**
 
   ```lm2
-  image\stb\stbi_ldr_to_hdr_scale(scale := input_scale)
+  image\stb\stbi_ldr_to_hdr_scale(input_scale)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1927,10 +1975,10 @@ Examples:
 
   средний API
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L68584):**
 
   ```lm2
-  image\stb\stbir_resize(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_layout := input_pixel_layout; data_type := input_data_type; edge := input_edge; filter := input_filter)
+  image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1943,10 +1991,10 @@ Examples:
 
   используйте после вызова stbir_resize_extended (или stbir_build_samplers или stbir_build_samplers_with_splits)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69002):**
 
   ```lm2
-  image\stb\stbir_resize_build_profile_info(out_info := input_out_info; resize := input_resize)
+  image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1957,10 +2005,10 @@ Examples:
 
 - [`image\stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L70333)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L70333):**
 
   ```lm2
-  image\stb\stbir_resize_extended(resize := input_resize)
+  image\stb\stbir_resize_extended(input_resize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1973,10 +2021,10 @@ Examples:
 
   использовать после вызова stbir_resize_extended
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69009):**
 
   ```lm2
-  image\stb\stbir_resize_extended_profile_info(out_info := input_out_info; resize := input_resize)
+  image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1989,10 +2037,10 @@ Examples:
 
   Эта function выполняет разделение изменения размера (вы вызываете эту function для каждого разделения в нескольких thread). Разделение — это часть выходного пиксельного пространства изменения размера.
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L69187):**
 
   ```lm2
-  image\stb\stbir_resize_extended_split(resize := input_resize; split_start := input_split_start; split_count := input_split_count)
+  image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2003,10 +2051,10 @@ Examples:
 
 - [`image\stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L68494)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L68494):**
 
   ```lm2
-  image\stb\stbir_resize_float_linear(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+  image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2019,10 +2067,10 @@ Examples:
 
   использовать после вызова stbir_resize_extended_split
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L69025):**
 
   ```lm2
-  image\stb\stbir_resize_split_profile_info(out_info := input_out_info; resize := input_resize; split_start := input_split_start; split_num := input_split_num)
+  image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2033,10 +2081,10 @@ Examples:
 
 - [`image\stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L68537)
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L68537):**
 
   ```lm2
-  image\stb\stbir_resize_uint8_linear(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+  image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2049,10 +2097,10 @@ Examples:
 
   =========================================================== Простое-сложное API
 
-  **Форма вызова:**
+  **Форма вызова [`stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L68551):**
 
   ```lm2
-  image\stb\stbir_resize_uint8_srgb(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+  image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

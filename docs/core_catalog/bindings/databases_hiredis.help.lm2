@@ -62,7 +62,7 @@ C99Help_databases_hiredis:
             c.lmx_databases_hiredis_readonly_size_t_13549e12b0: argvlen
             return: c.lmx_databases_hiredis_long_long_ab8c7467e7
             run:
-                return: db\redis\redisFormatSdsCommandArgv(target := target; argc := argc; argv := argv; argvlen := argvlen)
+                return: db\redis\redisFormatSdsCommandArgv(target argc argv argvlen)
     ---
     Tests:
         []char: file "databases_hiredis.help.lm2"
@@ -90,10 +90,10 @@ C99Help_databases_hiredis:
                 int: input00_01 argc
                 c.lmx_databases_hiredis_readonly_char_5cf187b9a7: input00_02 argv
                 c.lmx_databases_hiredis_readonly_size_t_13549e12b0: input00_03 argvlen
-                c.lmx_databases_hiredis_long_long_ab8c7467e7: actual00 C99Help_databases_hiredis\Examples\usage\run(target := input00_00; argc := input00_01; argv := input00_02; argvlen := input00_03)
+                c.lmx_databases_hiredis_long_long_ab8c7467e7: actual00 C99Help_databases_hiredis\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (14)
                     return: 0
-                []u8: observed0OutputBytes savedOutputBytes(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                []u8: observed0OutputBytes savedOutputBytes(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: length(observed0OutputBytes) != 14
                     return: 0
                 if: observed0OutputBytes[0] != 42

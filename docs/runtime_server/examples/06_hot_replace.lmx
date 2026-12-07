@@ -13,7 +13,7 @@ LmxServerExampleTextOnlyHandler:
         throws: copy(@LmxServerPortThrows)
         if: sourceKind != 0
             throw: LmxServerPortFailure(source)
-        return: LmxServerDispatch\execute(runtime := runtime; scope := scope; sourceKind := sourceKind; source := source)
+        return: LmxServerDispatch\execute(runtime := runtime, scope := scope, sourceKind := sourceKind, source := source)
 
 LmxServerExampleReplace:
     @LmxServerService: service

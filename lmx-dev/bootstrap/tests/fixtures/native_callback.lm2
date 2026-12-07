@@ -34,16 +34,16 @@ probe:
         c.lmx_test_current := @first
         @api: methods @api
         @Work: target methods\invoke
-        @c.LmxCallback: a sys\c\callback(target; @first)
-        @c.LmxCallback: b sys\c\callback(target; @second)
+        @c.LmxCallback: a sys\c\callback(target, @first)
+        @c.LmxCallback: b sys\c\callback(target, @second)
         c.pthread_t: one (cast: (c.pthread_t) 0)
         c.pthread_t: two (cast: (c.pthread_t) 0)
-        if: c.pthread_create(@one; c.NULL; c.lmx_callback_posix; a) != 0
+        if: c.pthread_create(@one, c.NULL, c.lmx_callback_posix, a) != 0
             c.exit(90)
-        if: c.pthread_create(@two; c.NULL; c.lmx_callback_posix; b) != 0
+        if: c.pthread_create(@two, c.NULL, c.lmx_callback_posix, b) != 0
             c.exit(91)
-        c.pthread_join(one; c.NULL)
-        c.pthread_join(two; c.NULL)
+        c.pthread_join(one c.NULL)
+        c.pthread_join(two c.NULL)
         Seen\first := first
         Seen\second := second
         Seen\status := c.lmx_callback_status(a) + c.lmx_callback_status(b)
@@ -51,10 +51,10 @@ probe:
         c.lmx_callback_release(a)
         c.lmx_callback_release(b)
         @Echo: echo_target @echo\run
-        @c.LmxCallback: echo_packet sys\c\callback(echo_target; @first)
+        @c.LmxCallback: echo_packet sys\c\callback(echo_target, @first)
         @: echoed 0
-        if: c.pthread_create(@one; c.NULL; c.lmx_callback_posix; echo_packet) != 0
+        if: c.pthread_create(@one, c.NULL, c.lmx_callback_posix, echo_packet) != 0
             c.exit(92)
-        c.pthread_join(one; @echoed)
+        c.pthread_join(one, @echoed)
         Seen\pointer_result := echoed = @first && c.lmx_callback_result(echo_packet) = @first
         c.lmx_callback_release(echo_packet)

@@ -4,18 +4,20 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_9ffe55bb7492a493"></a>
 ## `hexwave_change`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hex` | `HexWave *` | Параметр исходного C-объявления. |
-| `reflect` | `int` | Параметр исходного C-объявления. |
-| `peak_time` | `float` | Параметр исходного C-объявления. |
-| `half_height` | `float` | Параметр исходного C-объявления. |
-| `zero_wait` | `float` | Параметр исходного C-объявления. |
+| `hex` | `@c.HexWave` | — |
+| `reflect` | `int` | — |
+| `peak_time` | `float` | — |
+| `half_height` | `float` | — |
+| `zero_wait` | `float` | — |
 
 ```c
 STB_HEXWAVE_DEF void hexwave_change ( HexWave * hex , int reflect , float peak_time , float half_height , float zero_wait )
@@ -28,10 +30,10 @@ half_height  не закреплен zero_wait зафиксирован к 0..1
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Форма вызова:**
+**Форма вызова [`hexwave_change`](../image.lm2#L68980):**
 
 ```lm2
-image\stb\hexwave_change(hex := input_hex; reflect := input_reflect; peak_time := input_peak_time; half_height := input_half_height; zero_wait := input_zero_wait)
+image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -44,13 +46,13 @@ image\stb\hexwave_change(hex := input_hex; reflect := input_reflect; peak_time :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hex` | `HexWave *` | Параметр исходного C-объявления. |
-| `reflect` | `int` | Параметр исходного C-объявления. |
-| `peak_time` | `float` | Параметр исходного C-объявления. |
-| `half_height` | `float` | Параметр исходного C-объявления. |
-| `zero_wait` | `float` | Параметр исходного C-объявления. |
+| `hex` | `@c.HexWave` | — |
+| `reflect` | `int` | — |
+| `peak_time` | `float` | — |
+| `half_height` | `float` | — |
+| `zero_wait` | `float` | — |
 
 ```c
 STB_HEXWAVE_DEF void hexwave_create ( HexWave * hex , int reflect , float peak_time , float half_height , float zero_wait )
@@ -60,10 +62,10 @@ user_buffer: передать тот же parameter, что и в hexwave_init.
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Форма вызова:**
+**Форма вызова [`hexwave_create`](../image.lm2#L68990):**
 
 ```lm2
-image\stb\hexwave_create(hex := input_hex; reflect := input_reflect; peak_time := input_peak_time; half_height := input_half_height; zero_wait := input_zero_wait)
+image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -76,12 +78,12 @@ image\stb\hexwave_create(hex := input_hex; reflect := input_reflect; peak_time :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output` | `float *` | Параметр исходного C-объявления. |
-| `num_samples` | `int` | Параметр исходного C-объявления. |
-| `hex` | `HexWave *` | Параметр исходного C-объявления. |
-| `freq` | `float` | Параметр исходного C-объявления. |
+| `output` | `@float` | — |
+| `num_samples` | `int` | — |
+| `hex` | `@c.HexWave` | — |
+| `freq` | `float` | — |
 
 ```c
 STB_HEXWAVE_DEF void hexwave_generate_samples ( float * output , int num_samples , HexWave * hex , float freq )
@@ -91,10 +93,10 @@ STB_HEXWAVE_DEF void hexwave_generate_samples ( float * output , int num_samples
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Форма вызова:**
+**Форма вызова [`hexwave_generate_samples`](../image.lm2#L70191):**
 
 ```lm2
-image\stb\hexwave_generate_samples(output := input_output; num_samples := input_num_samples; hex := input_hex; freq := input_freq)
+image\stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -107,11 +109,11 @@ image\stb\hexwave_generate_samples(output := input_output; num_samples := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `width` | `int` | Параметр исходного C-объявления. |
-| `oversample` | `int` | Параметр исходного C-объявления. |
-| `user_buffer` | `float *` | Параметр исходного C-объявления. |
+| `width` | `int` | — |
+| `oversample` | `int` | — |
+| `user_buffer` | `@float` | — |
 
 ```c
 STB_HEXWAVE_DEF void hexwave_init ( int width , int oversample , float * user_buffer )
@@ -121,10 +123,10 @@ buffer должен быть NULL или 4*(ширина*(oversample+1)*2 +
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Форма вызова:**
+**Форма вызова [`hexwave_init`](../image.lm2#L68877):**
 
 ```lm2
-image\stb\hexwave_init(width := input_width; oversample := input_oversample; user_buffer := input_user_buffer)
+image\stb\hexwave_init(input_width input_oversample input_user_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,9 +139,9 @@ image\stb\hexwave_init(width := input_width; oversample := input_oversample; use
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `user_buffer` | `float *` | необязательно, если это предусмотрено, библиотека не будет выполнять выделение. |
+| `user_buffer` | `@float` | необязательно, если это предусмотрено, библиотека не будет выполнять выделение. |
 
 ```c
 STB_HEXWAVE_DEF void hexwave_shutdown ( float * user_buffer )
@@ -151,10 +153,10 @@ STB_HEXWAVE_DEF void hexwave_shutdown ( float * user_buffer )
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Форма вызова:**
+**Форма вызова [`hexwave_shutdown`](../image.lm2#L70471):**
 
 ```lm2
-image\stb\hexwave_shutdown(user_buffer := input_user_buffer)
+image\stb\hexwave_shutdown(input_user_buffer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -167,11 +169,11 @@ image\stb\hexwave_shutdown(user_buffer := input_user_buffer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lexer` | `const stb_lexer *` | Параметр исходного C-объявления. |
-| `where` | `const char *` | Параметр исходного C-объявления. |
-| `loc` | `stb_lex_location *` | Параметр исходного C-объявления. |
+| `lexer` | `c.lmx_base_stb_readonly_stb_lexer_4f7f469d83` | — |
+| `where` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `loc` | `@c.stb_lex_location` | — |
 
 ```c
 extern void stb_c_lexer_get_location ( const stb_lexer * lexer , const char * where , stb_lex_location * loc )
@@ -181,10 +183,10 @@ extern void stb_c_lexer_get_location ( const stb_lexer * lexer , const char * wh
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stb_c_lexer_get_location`](../image.lm2#L68511):**
 
 ```lm2
-image\stb\stb_c_lexer_get_location(lexer := input_lexer; where := input_where; loc := input_loc)
+image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -197,9 +199,9 @@ image\stb\stb_c_lexer_get_location(lexer := input_lexer; where := input_where; l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lexer` | `stb_lexer *` | Параметр исходного C-объявления. |
+| `lexer` | `@c.stb_lexer` | — |
 
 ```c
 extern int stb_c_lexer_get_token ( stb_lexer * lexer )
@@ -211,10 +213,10 @@ extern int stb_c_lexer_get_token ( stb_lexer * lexer )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stb_c_lexer_get_token`](../image.lm2#L70355):**
 
 ```lm2
-image\stb\stb_c_lexer_get_token(lexer := input_lexer)
+image\stb\stb_c_lexer_get_token(input_lexer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -227,13 +229,13 @@ image\stb\stb_c_lexer_get_token(lexer := input_lexer)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lexer` | `stb_lexer *` | Параметр исходного C-объявления. |
-| `input_stream` | `const char *` | Параметр исходного C-объявления. |
-| `input_stream_end` | `const char *` | Параметр исходного C-объявления. |
-| `string_store` | `char *` | Параметр исходного C-объявления. |
-| `store_length` | `int` | Параметр исходного C-объявления. |
+| `lexer` | `@c.stb_lexer` | — |
+| `input_stream` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `input_stream_end` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `string_store` | `@char` | — |
+| `store_length` | `int` | — |
 
 ```c
 extern void stb_c_lexer_init ( stb_lexer * lexer , const char * input_stream , const char * input_stream_end , char * string_store , int store_length )
@@ -243,10 +245,10 @@ function API
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stb_c_lexer_init`](../image.lm2#L69298):**
 
 ```lm2
-image\stb\stb_c_lexer_init(lexer := input_lexer; input_stream := input_input_stream; input_stream_end := input_input_stream_end; string_store := input_string_store; store_length := input_store_length)
+image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -259,10 +261,10 @@ image\stb\stb_c_lexer_init(lexer := input_lexer; input_stream := input_input_str
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `unsigned char *` | Параметр исходного C-объявления. |
-| `src_r_one_byte_per_pixel` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `dest` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `src_r_one_byte_per_pixel` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
 
 ```c
 STBDDEF void stb_compress_bc4_block ( unsigned char * dest , const unsigned char * src_r_one_byte_per_pixel )
@@ -270,10 +272,10 @@ STBDDEF void stb_compress_bc4_block ( unsigned char * dest , const unsigned char
 
 **Native result:** `STBDDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`stb_compress_bc4_block`](../image.lm2#L68835):**
 
 ```lm2
-image\stb\stb_compress_bc4_block(dest := input_dest; src_r_one_byte_per_pixel := input_src_r_one_byte_per_pixel)
+image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,10 +290,10 @@ image\stb\stb_compress_bc4_block(dest := input_dest; src_r_one_byte_per_pixel :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `unsigned char *` | Параметр исходного C-объявления. |
-| `src_rg_two_byte_per_pixel` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `dest` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `src_rg_two_byte_per_pixel` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
 
 ```c
 STBDDEF void stb_compress_bc5_block ( unsigned char * dest , const unsigned char * src_rg_two_byte_per_pixel )
@@ -299,10 +301,10 @@ STBDDEF void stb_compress_bc5_block ( unsigned char * dest , const unsigned char
 
 **Native result:** `STBDDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`stb_compress_bc5_block`](../image.lm2#L68846):**
 
 ```lm2
-image\stb\stb_compress_bc5_block(dest := input_dest; src_rg_two_byte_per_pixel := input_src_rg_two_byte_per_pixel)
+image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -317,12 +319,12 @@ image\stb\stb_compress_bc5_block(dest := input_dest; src_rg_two_byte_per_pixel :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `unsigned char *` | Параметр исходного C-объявления. |
-| `src_rgba_four_bytes_per_pixel` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `alpha` | `int` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
+| `dest` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `src_rgba_four_bytes_per_pixel` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `alpha` | `int` | — |
+| `mode` | `int` | — |
 
 ```c
 STBDDEF void stb_compress_dxt_block ( unsigned char * dest , const unsigned char * src_rgba_four_bytes_per_pixel , int alpha , int mode )
@@ -330,10 +332,10 @@ STBDDEF void stb_compress_dxt_block ( unsigned char * dest , const unsigned char
 
 **Native result:** `STBDDEF void`.
 
-**Форма вызова:**
+**Форма вызова [`stb_compress_dxt_block`](../image.lm2#L68862):**
 
 ```lm2
-image\stb\stb_compress_dxt_block(dest := input_dest; src_rgba_four_bytes_per_pixel := input_src_rgba_four_bytes_per_pixel; alpha := input_alpha; mode := input_mode)
+image\stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel input_alpha input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -348,10 +350,10 @@ image\stb\stb_compress_dxt_block(dest := input_dest; src_rgba_four_bytes_per_pix
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value_to_be_divided` | `int` | Параметр исходного C-объявления. |
-| `value_to_divide_by` | `int` | Параметр исходного C-объявления. |
+| `value_to_be_divided` | `int` | — |
+| `value_to_divide_by` | `int` | — |
 
 ```c
 extern int stb_div_eucl ( int value_to_be_divided , int value_to_divide_by )
@@ -359,10 +361,10 @@ extern int stb_div_eucl ( int value_to_be_divided , int value_to_divide_by )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stb_div_eucl`](../image.lm2#L68090):**
 
 ```lm2
-image\stb\stb_div_eucl(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
+image\stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -377,10 +379,10 @@ image\stb\stb_div_eucl(value_to_be_divided := input_value_to_be_divided; value_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value_to_be_divided` | `int` | Параметр исходного C-объявления. |
-| `value_to_divide_by` | `int` | Параметр исходного C-объявления. |
+| `value_to_be_divided` | `int` | — |
+| `value_to_divide_by` | `int` | — |
 
 ```c
 extern int stb_div_floor ( int value_to_be_divided , int value_to_divide_by )
@@ -388,10 +390,10 @@ extern int stb_div_floor ( int value_to_be_divided , int value_to_divide_by )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stb_div_floor`](../image.lm2#L68096):**
 
 ```lm2
-image\stb\stb_div_floor(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
+image\stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -406,10 +408,10 @@ image\stb\stb_div_floor(value_to_be_divided := input_value_to_be_divided; value_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value_to_be_divided` | `int` | Параметр исходного C-объявления. |
-| `value_to_divide_by` | `int` | Параметр исходного C-объявления. |
+| `value_to_be_divided` | `int` | — |
+| `value_to_divide_by` | `int` | — |
 
 ```c
 extern int stb_div_trunc ( int value_to_be_divided , int value_to_divide_by )
@@ -417,10 +419,10 @@ extern int stb_div_trunc ( int value_to_be_divided , int value_to_divide_by )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stb_div_trunc`](../image.lm2#L68102):**
 
 ```lm2
-image\stb\stb_div_trunc(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
+image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -435,12 +437,12 @@ image\stb\stb_div_trunc(value_to_be_divided := input_value_to_be_divided; value_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `inject` | `const char *` | Параметр исходного C-объявления. |
-| `path_to_includes` | `const char *` | Параметр исходного C-объявления. |
-| `error` | `char [ 256 ]` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `inject` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `path_to_includes` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `error` | `c.lmx_base_stb_char_256_067a9afa79` | — |
 
 ```c
 char * stb_include_file ( const char * filename , const char * inject , const char * path_to_includes , char error [ 256 ] )
@@ -450,10 +452,10 @@ char * stb_include_file ( const char * filename , const char * inject , const ch
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`stb_include_file`](../image.lm2#L68390):**
 
 ```lm2
-image\stb\stb_include_file(filename := input_filename; inject := input_inject; path_to_includes := input_path_to_includes; error := input_error)
+image\stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -466,9 +468,9 @@ image\stb\stb_include_file(filename := input_filename; inject := input_inject; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `char *` | Параметр исходного C-объявления. |
+| `p` | `@char` | — |
 
 ```c
 void stb_include_free ( char * p )
@@ -478,10 +480,10 @@ void stb_include_free ( char * p )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stb_include_free`](../image.lm2#L70457):**
 
 ```lm2
-image\stb\stb_include_free(p := input_p)
+image\stb\stb_include_free(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -494,13 +496,13 @@ image\stb\stb_include_free(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `inject` | `const char *` | Параметр исходного C-объявления. |
-| `path_to_includes` | `const char *` | Параметр исходного C-объявления. |
-| `filename_for_line_directive` | `const char *` | Параметр исходного C-объявления. |
-| `error` | `char [ 256 ]` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `inject` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `path_to_includes` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `filename_for_line_directive` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `error` | `c.lmx_base_stb_char_256_067a9afa79` | — |
 
 ```c
 char * stb_include_string ( const char * str , const char * inject , const char * path_to_includes , const char * filename_for_line_directive , char error [ 256 ] )
@@ -510,10 +512,10 @@ char * stb_include_string ( const char * str , const char * inject , const char 
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`stb_include_string`](../image.lm2#L68372):**
 
 ```lm2
-image\stb\stb_include_string(str := input_str; inject := input_inject; path_to_includes := input_path_to_includes; filename_for_line_directive := input_filename_for_line_directive; error := input_error)
+image\stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -526,14 +528,14 @@ image\stb\stb_include_string(str := input_str; inject := input_inject; path_to_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strs` | `const char * *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `inject` | `const char *` | Параметр исходного C-объявления. |
-| `path_to_includes` | `const char *` | Параметр исходного C-объявления. |
-| `filename_for_line_directive` | `const char *` | Параметр исходного C-объявления. |
-| `error` | `char [ 256 ]` | Параметр исходного C-объявления. |
+| `strs` | `c.lmx_base_stb_readonly_char_602e42481f` | — |
+| `count` | `int` | — |
+| `inject` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `path_to_includes` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `filename_for_line_directive` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `error` | `c.lmx_base_stb_char_256_067a9afa79` | — |
 
 ```c
 char * stb_include_strings ( const char * * strs , int count , const char * inject , const char * path_to_includes , const char * filename_for_line_directive , char error [ 256 ] )
@@ -543,10 +545,10 @@ char * stb_include_strings ( const char * * strs , int count , const char * inje
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`stb_include_strings`](../image.lm2#L68468):**
 
 ```lm2
-image\stb\stb_include_strings(strs := input_strs; count := input_count; inject := input_inject; path_to_includes := input_path_to_includes; filename_for_line_directive := input_filename_for_line_directive; error := input_error)
+image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -559,12 +561,12 @@ image\stb\stb_include_strings(strs := input_strs; count := input_count; inject :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nelem` | `size_t` | Параметр исходного C-объявления. |
-| `sz` | `size_t` | Параметр исходного C-объявления. |
-| `file` | `const char *` | Параметр исходного C-объявления. |
-| `line` | `int` | Параметр исходного C-объявления. |
+| `nelem` | `size_t` | — |
+| `sz` | `size_t` | — |
+| `file` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `line` | `int` | — |
 
 ```c
 extern void * stb_leakcheck_calloc ( size_t nelem , size_t sz , const char * file , int line )
@@ -572,10 +574,10 @@ extern void * stb_leakcheck_calloc ( size_t nelem , size_t sz , const char * fil
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`stb_leakcheck_calloc`](../image.lm2#L70221):**
 
 ```lm2
-image\stb\stb_leakcheck_calloc(nelem := input_nelem; sz := input_sz; file := input_file; line := input_line)
+image\stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -598,7 +600,7 @@ extern void stb_leakcheck_dumpmem ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stb_leakcheck_dumpmem`](../image.lm2#L70275):**
 
 ```lm2
 image\stb\stb_leakcheck_dumpmem()
@@ -616,9 +618,9 @@ image\stb\stb_leakcheck_dumpmem()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `void *` | Параметр исходного C-объявления. |
+| `ptr` | `@` | — |
 
 ```c
 extern void stb_leakcheck_free ( void * ptr )
@@ -626,10 +628,10 @@ extern void stb_leakcheck_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stb_leakcheck_free`](../image.lm2#L70284):**
 
 ```lm2
-image\stb\stb_leakcheck_free(ptr := input_ptr)
+image\stb\stb_leakcheck_free(input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -644,11 +646,11 @@ image\stb\stb_leakcheck_free(ptr := input_ptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sz` | `size_t` | Параметр исходного C-объявления. |
-| `file` | `const char *` | Параметр исходного C-объявления. |
-| `line` | `int` | Параметр исходного C-объявления. |
+| `sz` | `size_t` | — |
+| `file` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `line` | `int` | — |
 
 ```c
 extern void * stb_leakcheck_malloc ( size_t sz , const char * file , int line )
@@ -656,10 +658,10 @@ extern void * stb_leakcheck_malloc ( size_t sz , const char * file , int line )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`stb_leakcheck_malloc`](../image.lm2#L70205):**
 
 ```lm2
-image\stb\stb_leakcheck_malloc(sz := input_sz; file := input_file; line := input_line)
+image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -674,12 +676,12 @@ image\stb\stb_leakcheck_malloc(sz := input_sz; file := input_file; line := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `void *` | Параметр исходного C-объявления. |
-| `sz` | `size_t` | Параметр исходного C-объявления. |
-| `file` | `const char *` | Параметр исходного C-объявления. |
-| `line` | `int` | Параметр исходного C-объявления. |
+| `ptr` | `@` | — |
+| `sz` | `size_t` | — |
+| `file` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `line` | `int` | — |
 
 ```c
 extern void * stb_leakcheck_realloc ( void * ptr , size_t sz , const char * file , int line )
@@ -687,10 +689,10 @@ extern void * stb_leakcheck_realloc ( void * ptr , size_t sz , const char * file
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`stb_leakcheck_realloc`](../image.lm2#L68893):**
 
 ```lm2
-image\stb\stb_leakcheck_realloc(ptr := input_ptr; sz := input_sz; file := input_file; line := input_line)
+image\stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -705,10 +707,10 @@ image\stb\stb_leakcheck_realloc(ptr := input_ptr; sz := input_sz; file := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value_to_be_divided` | `int` | Параметр исходного C-объявления. |
-| `value_to_divide_by` | `int` | Параметр исходного C-объявления. |
+| `value_to_be_divided` | `int` | — |
+| `value_to_divide_by` | `int` | — |
 
 ```c
 extern int stb_mod_eucl ( int value_to_be_divided , int value_to_divide_by )
@@ -716,10 +718,10 @@ extern int stb_mod_eucl ( int value_to_be_divided , int value_to_divide_by )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stb_mod_eucl`](../image.lm2#L68108):**
 
 ```lm2
-image\stb\stb_mod_eucl(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
+image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -734,10 +736,10 @@ image\stb\stb_mod_eucl(value_to_be_divided := input_value_to_be_divided; value_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value_to_be_divided` | `int` | Параметр исходного C-объявления. |
-| `value_to_divide_by` | `int` | Параметр исходного C-объявления. |
+| `value_to_be_divided` | `int` | — |
+| `value_to_divide_by` | `int` | — |
 
 ```c
 extern int stb_mod_floor ( int value_to_be_divided , int value_to_divide_by )
@@ -745,10 +747,10 @@ extern int stb_mod_floor ( int value_to_be_divided , int value_to_divide_by )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stb_mod_floor`](../image.lm2#L68114):**
 
 ```lm2
-image\stb\stb_mod_floor(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
+image\stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -763,10 +765,10 @@ image\stb\stb_mod_floor(value_to_be_divided := input_value_to_be_divided; value_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value_to_be_divided` | `int` | Параметр исходного C-объявления. |
-| `value_to_divide_by` | `int` | Параметр исходного C-объявления. |
+| `value_to_be_divided` | `int` | — |
+| `value_to_divide_by` | `int` | — |
 
 ```c
 extern int stb_mod_trunc ( int value_to_be_divided , int value_to_divide_by )
@@ -774,10 +776,10 @@ extern int stb_mod_trunc ( int value_to_be_divided , int value_to_divide_by )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stb_mod_trunc`](../image.lm2#L68120):**
 
 ```lm2
-image\stb\stb_mod_trunc(value_to_be_divided := input_value_to_be_divided; value_to_divide_by := input_value_to_divide_by)
+image\stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -792,14 +794,14 @@ image\stb\stb_mod_trunc(value_to_be_divided := input_value_to_be_divided; value_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | Параметр исходного C-объявления. |
-| `y` | `float` | Параметр исходного C-объявления. |
-| `z` | `float` | Параметр исходного C-объявления. |
-| `lacunarity` | `float` | Параметр исходного C-объявления. |
-| `gain` | `float` | Параметр исходного C-объявления. |
-| `octaves` | `int` | Параметр исходного C-объявления. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `lacunarity` | `float` | — |
+| `gain` | `float` | — |
+| `octaves` | `int` | — |
 
 ```c
 extern float stb_perlin_fbm_noise3 ( float x , float y , float z , float lacunarity , float gain , int octaves )
@@ -807,10 +809,10 @@ extern float stb_perlin_fbm_noise3 ( float x , float y , float z , float lacunar
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`stb_perlin_fbm_noise3`](../math.lm2#L37286):**
 
 ```lm2
-math\stb\stb_perlin_fbm_noise3(x := input_x; y := input_y; z := input_z; lacunarity := input_lacunarity; gain := input_gain; octaves := input_octaves)
+math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -825,14 +827,14 @@ math\stb\stb_perlin_fbm_noise3(x := input_x; y := input_y; z := input_z; lacunar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | Параметр исходного C-объявления. |
-| `y` | `float` | Параметр исходного C-объявления. |
-| `z` | `float` | Параметр исходного C-объявления. |
-| `x_wrap` | `int` | Параметр исходного C-объявления. |
-| `y_wrap` | `int` | Параметр исходного C-объявления. |
-| `z_wrap` | `int` | Параметр исходного C-объявления. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `x_wrap` | `int` | — |
+| `y_wrap` | `int` | — |
+| `z_wrap` | `int` | — |
 
 ```c
 extern float stb_perlin_noise3 ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap )
@@ -840,10 +842,10 @@ extern float stb_perlin_noise3 ( float x , float y , float z , int x_wrap , int 
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`stb_perlin_noise3`](../math.lm2#L37316):**
 
 ```lm2
-math\stb\stb_perlin_noise3(x := input_x; y := input_y; z := input_z; x_wrap := input_x_wrap; y_wrap := input_y_wrap; z_wrap := input_z_wrap)
+math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -858,18 +860,18 @@ math\stb\stb_perlin_noise3(x := input_x; y := input_y; z := input_z; x_wrap := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | Параметр исходного C-объявления. |
-| `y` | `float` | Параметр исходного C-объявления. |
-| `z` | `float` | Параметр исходного C-объявления. |
-| `x_wrap` | `int` | Параметр исходного C-объявления. |
-| `y_wrap` | `int` | Параметр исходного C-объявления. |
-| `z_wrap` | `int` | Параметр исходного C-объявления. |
-| `seed` | `int` | Параметр исходного C-объявления. |
-| `dx` | `float *` | Параметр исходного C-объявления. |
-| `dy` | `float *` | Параметр исходного C-объявления. |
-| `dz` | `float *` | Параметр исходного C-объявления. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `x_wrap` | `int` | — |
+| `y_wrap` | `int` | — |
+| `z_wrap` | `int` | — |
+| `seed` | `int` | — |
+| `dx` | `@float` | — |
+| `dy` | `@float` | — |
+| `dz` | `@float` | — |
 
 ```c
 extern float stb_perlin_noise3_derivatives ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , int seed , float * dx , float * dy , float * dz )
@@ -877,10 +879,10 @@ extern float stb_perlin_noise3_derivatives ( float x , float y , float z , int x
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`stb_perlin_noise3_derivatives`](../math.lm2#L37388):**
 
 ```lm2
-math\stb\stb_perlin_noise3_derivatives(x := input_x; y := input_y; z := input_z; x_wrap := input_x_wrap; y_wrap := input_y_wrap; z_wrap := input_z_wrap; seed := input_seed; dx := input_dx; dy := input_dy; dz := input_dz)
+math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -895,15 +897,15 @@ math\stb\stb_perlin_noise3_derivatives(x := input_x; y := input_y; z := input_z;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | Параметр исходного C-объявления. |
-| `y` | `float` | Параметр исходного C-объявления. |
-| `z` | `float` | Параметр исходного C-объявления. |
-| `x_wrap` | `int` | Параметр исходного C-объявления. |
-| `y_wrap` | `int` | Параметр исходного C-объявления. |
-| `z_wrap` | `int` | Параметр исходного C-объявления. |
-| `seed` | `int` | Параметр исходного C-объявления. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `x_wrap` | `int` | — |
+| `y_wrap` | `int` | — |
+| `z_wrap` | `int` | — |
+| `seed` | `int` | — |
 
 ```c
 extern float stb_perlin_noise3_seed ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , int seed )
@@ -911,10 +913,10 @@ extern float stb_perlin_noise3_seed ( float x , float y , float z , int x_wrap ,
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`stb_perlin_noise3_seed`](../math.lm2#L37360):**
 
 ```lm2
-math\stb\stb_perlin_noise3_seed(x := input_x; y := input_y; z := input_z; x_wrap := input_x_wrap; y_wrap := input_y_wrap; z_wrap := input_z_wrap; seed := input_seed)
+math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -929,15 +931,15 @@ math\stb\stb_perlin_noise3_seed(x := input_x; y := input_y; z := input_z; x_wrap
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | Параметр исходного C-объявления. |
-| `y` | `float` | Параметр исходного C-объявления. |
-| `z` | `float` | Параметр исходного C-объявления. |
-| `x_wrap` | `int` | Параметр исходного C-объявления. |
-| `y_wrap` | `int` | Параметр исходного C-объявления. |
-| `z_wrap` | `int` | Параметр исходного C-объявления. |
-| `seed` | `unsigned char` | Параметр исходного C-объявления. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `x_wrap` | `int` | — |
+| `y_wrap` | `int` | — |
+| `z_wrap` | `int` | — |
+| `seed` | `c.lmx_base_stb_unsigned_char_60a4c884d4` | — |
 
 ```c
 extern float stb_perlin_noise3_wrap_nonpow2 ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , unsigned char seed )
@@ -945,10 +947,10 @@ extern float stb_perlin_noise3_wrap_nonpow2 ( float x , float y , float z , int 
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`stb_perlin_noise3_wrap_nonpow2`](../math.lm2#L37338):**
 
 ```lm2
-math\stb\stb_perlin_noise3_wrap_nonpow2(x := input_x; y := input_y; z := input_z; x_wrap := input_x_wrap; y_wrap := input_y_wrap; z_wrap := input_z_wrap; seed := input_seed)
+math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -963,15 +965,15 @@ math\stb\stb_perlin_noise3_wrap_nonpow2(x := input_x; y := input_y; z := input_z
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | Параметр исходного C-объявления. |
-| `y` | `float` | Параметр исходного C-объявления. |
-| `z` | `float` | Параметр исходного C-объявления. |
-| `lacunarity` | `float` | Параметр исходного C-объявления. |
-| `gain` | `float` | Параметр исходного C-объявления. |
-| `offset` | `float` | Параметр исходного C-объявления. |
-| `octaves` | `int` | Параметр исходного C-объявления. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `lacunarity` | `float` | — |
+| `gain` | `float` | — |
+| `offset` | `float` | — |
+| `octaves` | `int` | — |
 
 ```c
 extern float stb_perlin_ridge_noise3 ( float x , float y , float z , float lacunarity , float gain , float offset , int octaves )
@@ -979,10 +981,10 @@ extern float stb_perlin_ridge_noise3 ( float x , float y , float z , float lacun
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`stb_perlin_ridge_noise3`](../math.lm2#L37266):**
 
 ```lm2
-math\stb\stb_perlin_ridge_noise3(x := input_x; y := input_y; z := input_z; lacunarity := input_lacunarity; gain := input_gain; offset := input_offset; octaves := input_octaves)
+math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -997,14 +999,14 @@ math\stb\stb_perlin_ridge_noise3(x := input_x; y := input_y; z := input_z; lacun
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | Параметр исходного C-объявления. |
-| `y` | `float` | Параметр исходного C-объявления. |
-| `z` | `float` | Параметр исходного C-объявления. |
-| `lacunarity` | `float` | Параметр исходного C-объявления. |
-| `gain` | `float` | Параметр исходного C-объявления. |
-| `octaves` | `int` | Параметр исходного C-объявления. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `z` | `float` | — |
+| `lacunarity` | `float` | — |
+| `gain` | `float` | — |
+| `octaves` | `int` | — |
 
 ```c
 extern float stb_perlin_turbulence_noise3 ( float x , float y , float z , float lacunarity , float gain , int octaves )
@@ -1012,10 +1014,10 @@ extern float stb_perlin_turbulence_noise3 ( float x , float y , float z , float 
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`stb_perlin_turbulence_noise3`](../math.lm2#L37296):**
 
 ```lm2
-math\stb\stb_perlin_turbulence_noise3(x := input_x; y := input_y; z := input_z; lacunarity := input_lacunarity; gain := input_gain; octaves := input_octaves)
+math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1030,11 +1032,11 @@ math\stb\stb_perlin_turbulence_noise3(x := input_x; y := input_y; z := input_z; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `stbcc_grid *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
+| `g` | `@c.stbcc_grid` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 extern unsigned int stbcc_get_unique_id ( stbcc_grid * g , int x , int y )
@@ -1044,10 +1046,10 @@ extern unsigned int stbcc_get_unique_id ( stbcc_grid * g , int x , int y )
 
 **Native result:** `unsigned int`.
 
-**Форма вызова:**
+**Форма вызова [`stbcc_get_unique_id`](../image.lm2#L69344):**
 
 ```lm2
-image\stb\stbcc_get_unique_id(g := input_g; x := input_x; y := input_y)
+image\stb\stbcc_get_unique_id(input_g input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1074,7 +1076,7 @@ extern size_t stbcc_grid_sizeof ( void )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`stbcc_grid_sizeof`](../image.lm2#L70268):**
 
 ```lm2
 image\stb\stbcc_grid_sizeof()
@@ -1090,12 +1092,12 @@ image\stb\stbcc_grid_sizeof()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `stbcc_grid *` | Параметр исходного C-объявления. |
-| `map` | `unsigned char *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
+| `g` | `@c.stbcc_grid` | — |
+| `map` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 extern void stbcc_init_grid ( stbcc_grid * g , unsigned char * map , int w , int h )
@@ -1105,10 +1107,10 @@ extern void stbcc_init_grid ( stbcc_grid * g , unsigned char * map , int w , int
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbcc_init_grid`](../image.lm2#L69314):**
 
 ```lm2
-image\stb\stbcc_init_grid(g := input_g; map := input_map; w := input_w; h := input_h)
+image\stb\stbcc_init_grid(input_g input_map input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1121,13 +1123,13 @@ image\stb\stbcc_init_grid(g := input_g; map := input_map; w := input_w; h := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `stbcc_grid *` | Параметр исходного C-объявления. |
-| `x1` | `int` | Параметр исходного C-объявления. |
-| `y1` | `int` | Параметр исходного C-объявления. |
-| `x2` | `int` | Параметр исходного C-объявления. |
-| `y2` | `int` | Параметр исходного C-объявления. |
+| `g` | `@c.stbcc_grid` | — |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
+| `x2` | `int` | — |
+| `y2` | `int` | — |
 
 ```c
 extern int stbcc_query_grid_node_connection ( stbcc_grid * g , int x1 , int y1 , int x2 , int y2 )
@@ -1137,10 +1139,10 @@ extern int stbcc_query_grid_node_connection ( stbcc_grid * g , int x1 , int y1 ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbcc_query_grid_node_connection`](../image.lm2#L69379):**
 
 ```lm2
-image\stb\stbcc_query_grid_node_connection(g := input_g; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2)
+image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1153,11 +1155,11 @@ image\stb\stbcc_query_grid_node_connection(g := input_g; x1 := input_x1; y1 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `stbcc_grid *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
+| `g` | `@c.stbcc_grid` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 extern int stbcc_query_grid_open ( stbcc_grid * g , int x , int y )
@@ -1167,10 +1169,10 @@ extern int stbcc_query_grid_open ( stbcc_grid * g , int x , int y )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbcc_query_grid_open`](../image.lm2#L69329):**
 
 ```lm2
-image\stb\stbcc_query_grid_open(g := input_g; x := input_x; y := input_y)
+image\stb\stbcc_query_grid_open(input_g input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1183,9 +1185,9 @@ image\stb\stbcc_query_grid_open(g := input_g; x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `stbcc_grid *` | Параметр исходного C-объявления. |
+| `g` | `@c.stbcc_grid` | — |
 
 ```c
 extern void stbcc_update_batch_begin ( stbcc_grid * g )
@@ -1199,10 +1201,10 @@ extern void stbcc_update_batch_begin ( stbcc_grid * g )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbcc_update_batch_begin`](../image.lm2#L70365):**
 
 ```lm2
-image\stb\stbcc_update_batch_begin(g := input_g)
+image\stb\stbcc_update_batch_begin(input_g)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1215,9 +1217,9 @@ image\stb\stbcc_update_batch_begin(g := input_g)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `stbcc_grid *` | Параметр исходного C-объявления. |
+| `g` | `@c.stbcc_grid` | — |
 
 ```c
 extern void stbcc_update_batch_end ( stbcc_grid * g )
@@ -1225,10 +1227,10 @@ extern void stbcc_update_batch_end ( stbcc_grid * g )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbcc_update_batch_end`](../image.lm2#L70370):**
 
 ```lm2
-image\stb\stbcc_update_batch_end(g := input_g)
+image\stb\stbcc_update_batch_end(input_g)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1243,12 +1245,12 @@ image\stb\stbcc_update_batch_end(g := input_g)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `stbcc_grid *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `solid` | `int` | Параметр исходного C-объявления. |
+| `g` | `@c.stbcc_grid` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `solid` | `int` | — |
 
 ```c
 extern void stbcc_update_grid ( stbcc_grid * g , int x , int y , int solid )
@@ -1262,10 +1264,10 @@ extern void stbcc_update_grid ( stbcc_grid * g , int x , int y , int solid )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbcc_update_grid`](../image.lm2#L69360):**
 
 ```lm2
-image\stb\stbcc_update_grid(g := input_g; x := input_x; y := input_y; solid := input_solid)
+image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1278,9 +1280,9 @@ image\stb\stbcc_update_grid(g := input_g; x := input_x; y := input_y; solid := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `void *` | Параметр исходного C-объявления. |
+| `a` | `@` | — |
 
 ```c
 extern void stbds_arrfreef ( void * a )
@@ -1288,10 +1290,10 @@ extern void stbds_arrfreef ( void * a )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_arrfreef`](../seq.lm2#L4858):**
 
 ```lm2
-seq\stb\stbds_arrfreef(a := input_a)
+seq\stb\stbds_arrfreef(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1306,12 +1308,12 @@ seq\stb\stbds_arrfreef(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `void *` | Параметр исходного C-объявления. |
-| `elemsize` | `size_t` | Параметр исходного C-объявления. |
-| `addlen` | `size_t` | Параметр исходного C-объявления. |
-| `min_cap` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
+| `addlen` | `size_t` | — |
+| `min_cap` | `size_t` | — |
 
 ```c
 extern void * stbds_arrgrowf ( void * a , size_t elemsize , size_t addlen , size_t min_cap )
@@ -1324,10 +1326,10 @@ int num_prev;
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_arrgrowf`](../seq.lm2#L4804):**
 
 ```lm2
-seq\stb\stbds_arrgrowf(a := input_a; elemsize := input_elemsize; addlen := input_addlen; min_cap := input_min_cap)
+seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1340,11 +1342,11 @@ seq\stb\stbds_arrgrowf(a := input_a; elemsize := input_elemsize; addlen := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `seed` | `size_t` | Параметр исходного C-объявления. |
+| `p` | `@` | — |
+| `len` | `size_t` | — |
+| `seed` | `size_t` | — |
 
 ```c
 extern size_t stbds_hash_bytes ( void * p , size_t len , size_t seed )
@@ -1354,10 +1356,10 @@ extern size_t stbds_hash_bytes ( void * p , size_t len , size_t seed )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_hash_bytes`](../seq.lm2#L4787):**
 
 ```lm2
-seq\stb\stbds_hash_bytes(p := input_p; len := input_len; seed := input_seed)
+seq\stb\stbds_hash_bytes(input_p input_len input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1370,10 +1372,10 @@ seq\stb\stbds_hash_bytes(p := input_p; len := input_len; seed := input_seed)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `char *` | Параметр исходного C-объявления. |
-| `seed` | `size_t` | Параметр исходного C-объявления. |
+| `str` | `@char` | — |
+| `seed` | `size_t` | — |
 
 ```c
 extern size_t stbds_hash_string ( char * str , size_t seed )
@@ -1381,10 +1383,10 @@ extern size_t stbds_hash_string ( char * str , size_t seed )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_hash_string`](../seq.lm2#L4828):**
 
 ```lm2
-seq\stb\stbds_hash_string(str := input_str; seed := input_seed)
+seq\stb\stbds_hash_string(input_str input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1399,14 +1401,14 @@ seq\stb\stbds_hash_string(str := input_str; seed := input_seed)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `void *` | Параметр исходного C-объявления. |
-| `elemsize` | `size_t` | Параметр исходного C-объявления. |
-| `key` | `const void *` | Параметр исходного C-объявления. |
-| `keysize` | `size_t` | Параметр исходного C-объявления. |
-| `keyoffset` | `size_t` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
+| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `keysize` | `size_t` | — |
+| `keyoffset` | `size_t` | — |
+| `mode` | `int` | — |
 
 ```c
 extern void * stbds_hmdel_key ( void * a , size_t elemsize , const void * key , size_t keysize , size_t keyoffset , int mode )
@@ -1414,10 +1416,10 @@ extern void * stbds_hmdel_key ( void * a , size_t elemsize , const void * key , 
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_hmdel_key`](../seq.lm2#L4772):**
 
 ```lm2
-seq\stb\stbds_hmdel_key(a := input_a; elemsize := input_elemsize; key := input_key; keysize := input_keysize; keyoffset := input_keyoffset; mode := input_mode)
+seq\stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_keyoffset input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1432,10 +1434,10 @@ seq\stb\stbds_hmdel_key(a := input_a; elemsize := input_elemsize; key := input_k
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `elemsize` | `size_t` | Параметр исходного C-объявления. |
+| `p` | `@` | — |
+| `elemsize` | `size_t` | — |
 
 ```c
 extern void stbds_hmfree_func ( void * p , size_t elemsize )
@@ -1443,10 +1445,10 @@ extern void stbds_hmfree_func ( void * p , size_t elemsize )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_hmfree_func`](../seq.lm2#L4705):**
 
 ```lm2
-seq\stb\stbds_hmfree_func(p := input_p; elemsize := input_elemsize)
+seq\stb\stbds_hmfree_func(input_p input_elemsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1461,13 +1463,13 @@ seq\stb\stbds_hmfree_func(p := input_p; elemsize := input_elemsize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `void *` | Параметр исходного C-объявления. |
-| `elemsize` | `size_t` | Параметр исходного C-объявления. |
-| `key` | `const void *` | Параметр исходного C-объявления. |
-| `keysize` | `size_t` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
+| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `keysize` | `size_t` | — |
+| `mode` | `int` | — |
 
 ```c
 extern void * stbds_hmget_key ( void * a , size_t elemsize , const void * key , size_t keysize , int mode )
@@ -1475,10 +1477,10 @@ extern void * stbds_hmget_key ( void * a , size_t elemsize , const void * key , 
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_hmget_key`](../seq.lm2#L4723):**
 
 ```lm2
-seq\stb\stbds_hmget_key(a := input_a; elemsize := input_elemsize; key := input_key; keysize := input_keysize; mode := input_mode)
+seq\stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1493,14 +1495,14 @@ seq\stb\stbds_hmget_key(a := input_a; elemsize := input_elemsize; key := input_k
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `void *` | Параметр исходного C-объявления. |
-| `elemsize` | `size_t` | Параметр исходного C-объявления. |
-| `key` | `const void *` | Параметр исходного C-объявления. |
-| `keysize` | `size_t` | Параметр исходного C-объявления. |
-| `temp` | `ptrdiff_t *` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
+| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `keysize` | `size_t` | — |
+| `temp` | `@c.ptrdiff_t` | — |
+| `mode` | `int` | — |
 
 ```c
 extern void * stbds_hmget_key_ts ( void * a , size_t elemsize , const void * key , size_t keysize , ptrdiff_t * temp , int mode )
@@ -1508,10 +1510,10 @@ extern void * stbds_hmget_key_ts ( void * a , size_t elemsize , const void * key
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_hmget_key_ts`](../seq.lm2#L4752):**
 
 ```lm2
-seq\stb\stbds_hmget_key_ts(a := input_a; elemsize := input_elemsize; key := input_key; keysize := input_keysize; temp := input_temp; mode := input_mode)
+seq\stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_temp input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1526,10 +1528,10 @@ seq\stb\stbds_hmget_key_ts(a := input_a; elemsize := input_elemsize; key := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `void *` | Параметр исходного C-объявления. |
-| `elemsize` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
 
 ```c
 extern void * stbds_hminit_impl ( void * a , size_t elemsize )
@@ -1537,10 +1539,10 @@ extern void * stbds_hminit_impl ( void * a , size_t elemsize )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_hminit_impl`](../seq.lm2#L4689):**
 
 ```lm2
-seq\stb\stbds_hminit_impl(a := input_a; elemsize := input_elemsize)
+seq\stb\stbds_hminit_impl(input_a input_elemsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1555,10 +1557,10 @@ seq\stb\stbds_hminit_impl(a := input_a; elemsize := input_elemsize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `void *` | Параметр исходного C-объявления. |
-| `elemsize` | `size_t` | Параметр исходного C-объявления. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
 
 ```c
 extern void * stbds_hmput_default ( void * a , size_t elemsize )
@@ -1566,10 +1568,10 @@ extern void * stbds_hmput_default ( void * a , size_t elemsize )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_hmput_default`](../seq.lm2#L4695):**
 
 ```lm2
-seq\stb\stbds_hmput_default(a := input_a; elemsize := input_elemsize)
+seq\stb\stbds_hmput_default(input_a input_elemsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1584,13 +1586,13 @@ seq\stb\stbds_hmput_default(a := input_a; elemsize := input_elemsize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `void *` | Параметр исходного C-объявления. |
-| `elemsize` | `size_t` | Параметр исходного C-объявления. |
-| `key` | `const void *` | Параметр исходного C-объявления. |
-| `keysize` | `size_t` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
+| `a` | `@` | — |
+| `elemsize` | `size_t` | — |
+| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `keysize` | `size_t` | — |
+| `mode` | `int` | — |
 
 ```c
 extern void * stbds_hmput_key ( void * a , size_t elemsize , const void * key , size_t keysize , int mode )
@@ -1598,10 +1600,10 @@ extern void * stbds_hmput_key ( void * a , size_t elemsize , const void * key , 
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_hmput_key`](../seq.lm2#L4732):**
 
 ```lm2
-seq\stb\stbds_hmput_key(a := input_a; elemsize := input_elemsize; key := input_key; keysize := input_keysize; mode := input_mode)
+seq\stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1616,9 +1618,9 @@ seq\stb\stbds_hmput_key(a := input_a; elemsize := input_elemsize; key := input_k
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `size_t` | Параметр исходного C-объявления. |
+| `seed` | `size_t` | — |
 
 ```c
 extern void stbds_rand_seed ( size_t seed )
@@ -1628,10 +1630,10 @@ extern void stbds_rand_seed ( size_t seed )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_rand_seed`](../seq.lm2#L4877):**
 
 ```lm2
-seq\stb\stbds_rand_seed(seed := input_seed)
+seq\stb\stbds_rand_seed(input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1644,10 +1646,10 @@ seq\stb\stbds_rand_seed(seed := input_seed)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `elemsize` | `size_t` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
+| `elemsize` | `size_t` | — |
+| `mode` | `int` | — |
 
 ```c
 extern void * stbds_shmode_func ( size_t elemsize , int mode )
@@ -1655,10 +1657,10 @@ extern void * stbds_shmode_func ( size_t elemsize , int mode )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_shmode_func`](../seq.lm2#L4840):**
 
 ```lm2
-seq\stb\stbds_shmode_func(elemsize := input_elemsize; mode := input_mode)
+seq\stb\stbds_shmode_func(input_elemsize input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1673,10 +1675,10 @@ seq\stb\stbds_shmode_func(elemsize := input_elemsize; mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `stbds_string_arena *` | Параметр исходного C-объявления. |
-| `str` | `char *` | Параметр исходного C-объявления. |
+| `a` | `@c.stbds_string_arena` | — |
+| `str` | `@char` | — |
 
 ```c
 extern char * stbds_stralloc ( stbds_string_arena * a , char * str )
@@ -1684,10 +1686,10 @@ extern char * stbds_stralloc ( stbds_string_arena * a , char * str )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_stralloc`](../seq.lm2#L4816):**
 
 ```lm2
-seq\stb\stbds_stralloc(a := input_a; str := input_str)
+seq\stb\stbds_stralloc(input_a input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1702,9 +1704,9 @@ seq\stb\stbds_stralloc(a := input_a; str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `stbds_string_arena *` | Параметр исходного C-объявления. |
+| `a` | `@c.stbds_string_arena` | — |
 
 ```c
 extern void stbds_strreset ( stbds_string_arena * a )
@@ -1712,10 +1714,10 @@ extern void stbds_strreset ( stbds_string_arena * a )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_strreset`](../seq.lm2#L4867):**
 
 ```lm2
-seq\stb\stbds_strreset(a := input_a)
+seq\stb\stbds_strreset(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1740,7 +1742,7 @@ extern void stbds_unit_tests ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbds_unit_tests`](../seq.lm2#L4849):**
 
 ```lm2
 seq\stb\stbds_unit_tests()
@@ -1756,13 +1758,13 @@ seq\stb\stbds_unit_tests()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ts` | `stbhw_tileset *` | Параметр исходного C-объявления. |
-| `pixels` | `unsigned char *` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `int` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
+| `ts` | `@c.stbhw_tileset` | — |
+| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `stride_in_bytes` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 STBHW_EXTERN int stbhw_build_tileset_from_image ( stbhw_tileset * ts , unsigned char * pixels , int stride_in_bytes , int w , int h )
@@ -1772,10 +1774,10 @@ STBHW_EXTERN int stbhw_build_tileset_from_image ( stbhw_tileset * ts , unsigned 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbhw_build_tileset_from_image`](../image.lm2#L69433):**
 
 ```lm2
-image\stb\stbhw_build_tileset_from_image(ts := input_ts; pixels := input_pixels; stride_in_bytes := input_stride_in_bytes; w := input_w; h := input_h)
+image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1788,9 +1790,9 @@ image\stb\stbhw_build_tileset_from_image(ts := input_ts; pixels := input_pixels;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ts` | `stbhw_tileset *` | Параметр исходного C-объявления. |
+| `ts` | `@c.stbhw_tileset` | — |
 
 ```c
 STBHW_EXTERN void stbhw_free_tileset ( stbhw_tileset * ts )
@@ -1800,10 +1802,10 @@ STBHW_EXTERN void stbhw_free_tileset ( stbhw_tileset * ts )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbhw_free_tileset`](../image.lm2#L70380):**
 
 ```lm2
-image\stb\stbhw_free_tileset(ts := input_ts)
+image\stb\stbhw_free_tileset(input_ts)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1816,14 +1818,14 @@ image\stb\stbhw_free_tileset(ts := input_ts)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ts` | `stbhw_tileset *` | Параметр исходного C-объявления. |
-| `weighting` | `int * *` | Параметр исходного C-объявления. |
-| `pixels` | `unsigned char *` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `int` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
+| `ts` | `@c.stbhw_tileset` | — |
+| `weighting` | `@@int` | — |
+| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `stride_in_bytes` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 STBHW_EXTERN int stbhw_generate_image ( stbhw_tileset * ts , int * * weighting , unsigned char * pixels , int stride_in_bytes , int w , int h )
@@ -1833,10 +1835,10 @@ STBHW_EXTERN int stbhw_generate_image ( stbhw_tileset * ts , int * * weighting ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbhw_generate_image`](../image.lm2#L69456):**
 
 ```lm2
-image\stb\stbhw_generate_image(ts := input_ts; weighting := input_weighting; pixels := input_pixels; stride_in_bytes := input_stride_in_bytes; w := input_w; h := input_h)
+image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1859,7 +1861,7 @@ STBHW_EXTERN const char * stbhw_get_last_error ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbhw_get_last_error`](../image.lm2#L70254):**
 
 ```lm2
 image\stb\stbhw_get_last_error()
@@ -1875,11 +1877,11 @@ image\stb\stbhw_get_last_error()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `stbhw_config *` | Параметр исходного C-объявления. |
-| `w` | `int *` | Параметр исходного C-объявления. |
-| `h` | `int *` | Параметр исходного C-объявления. |
+| `c` | `@c.stbhw_config` | — |
+| `w` | `@int` | — |
+| `h` | `@int` | — |
 
 ```c
 STBHW_EXTERN void stbhw_get_template_size ( stbhw_config * c , int * w , int * h )
@@ -1889,10 +1891,10 @@ STBHW_EXTERN void stbhw_get_template_size ( stbhw_config * c , int * w , int * h
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbhw_get_template_size`](../image.lm2#L69412):**
 
 ```lm2
-image\stb\stbhw_get_template_size(c := input_c; w := input_w; h := input_h)
+image\stb\stbhw_get_template_size(input_c input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1905,13 +1907,13 @@ image\stb\stbhw_get_template_size(c := input_c; w := input_w; h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `stbhw_config *` | Параметр исходного C-объявления. |
-| `data` | `unsigned char *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `int` | Параметр исходного C-объявления. |
+| `c` | `@c.stbhw_config` | — |
+| `data` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `stride_in_bytes` | `int` | — |
 
 ```c
 STBHW_EXTERN int stbhw_make_template ( stbhw_config * c , unsigned char * data , int w , int h , int stride_in_bytes )
@@ -1921,10 +1923,10 @@ STBHW_EXTERN int stbhw_make_template ( stbhw_config * c , unsigned char * data ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbhw_make_template`](../image.lm2#L69398):**
 
 ```lm2
-image\stb\stbhw_make_template(c := input_c; data := input_data; w := input_w; h := input_h; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1937,9 +1939,9 @@ image\stb\stbhw_make_template(c := input_c; data := input_data; w := input_w; h 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag_true_if_should_convert` | `int` | Параметр исходного C-объявления. |
+| `flag_true_if_should_convert` | `int` | — |
 
 ```c
 STBIDEF void stbi_convert_iphone_png_to_rgb ( int flag_true_if_should_convert )
@@ -1949,10 +1951,10 @@ STBIDEF void stbi_convert_iphone_png_to_rgb ( int flag_true_if_should_convert )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_convert_iphone_png_to_rgb`](../image.lm2#L67994):**
 
 ```lm2
-image\stb\stbi_convert_iphone_png_to_rgb(flag_true_if_should_convert := input_flag_true_if_should_convert)
+image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1965,9 +1967,9 @@ image\stb\stbi_convert_iphone_png_to_rgb(flag_true_if_should_convert := input_fl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag_true_if_should_convert` | `int` | Параметр исходного C-объявления. |
+| `flag_true_if_should_convert` | `int` | — |
 
 ```c
 STBIDEF void stbi_convert_iphone_png_to_rgb_thread ( int flag_true_if_should_convert )
@@ -1975,10 +1977,10 @@ STBIDEF void stbi_convert_iphone_png_to_rgb_thread ( int flag_true_if_should_con
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_convert_iphone_png_to_rgb_thread`](../image.lm2#L67999):**
 
 ```lm2
-image\stb\stbi_convert_iphone_png_to_rgb_thread(flag_true_if_should_convert := input_flag_true_if_should_convert)
+image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1993,11 +1995,11 @@ image\stb\stbi_convert_iphone_png_to_rgb_thread(flag_true_if_should_convert := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `bufferlen` | `size_t` | Параметр исходного C-объявления. |
-| `input` | `const wchar_t *` | Параметр исходного C-объявления. |
+| `buffer` | `@char` | — |
+| `bufferlen` | `size_t` | — |
+| `input` | `c.lmx_base_stb_readonly_wchar_t_fa1c515c6b` | — |
 
 ```c
 STBIDEF int stbi_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , const wchar_t * input )
@@ -2005,10 +2007,10 @@ STBIDEF int stbi_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , cons
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_convert_wchar_to_utf8`](../image.lm2#L70167):**
 
 ```lm2
-image\stb\stbi_convert_wchar_to_utf8(buffer := input_buffer; bufferlen := input_bufferlen; input := input_input)
+image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2031,7 +2033,7 @@ STBIDEF const char * stbi_failure_reason ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_failure_reason`](../image.lm2#L70259):**
 
 ```lm2
 image\stb\stbi_failure_reason()
@@ -2049,9 +2051,9 @@ image\stb\stbi_failure_reason()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flip_boolean` | `int` | Параметр исходного C-объявления. |
+| `flip_boolean` | `int` | — |
 
 ```c
 STBIWDEF void stbi_flip_vertically_on_write ( int flip_boolean )
@@ -2059,10 +2061,10 @@ STBIWDEF void stbi_flip_vertically_on_write ( int flip_boolean )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_flip_vertically_on_write`](../image.lm2#L68039):**
 
 ```lm2
-image\stb\stbi_flip_vertically_on_write(flip_boolean := input_flip_boolean)
+image\stb\stbi_flip_vertically_on_write(input_flip_boolean)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2077,9 +2079,9 @@ image\stb\stbi_flip_vertically_on_write(flip_boolean := input_flip_boolean)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gamma` | `float` | Параметр исходного C-объявления. |
+| `gamma` | `float` | — |
 
 ```c
 STBIDEF void stbi_hdr_to_ldr_gamma ( float gamma )
@@ -2087,10 +2089,10 @@ STBIDEF void stbi_hdr_to_ldr_gamma ( float gamma )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_hdr_to_ldr_gamma`](../image.lm2#L67966):**
 
 ```lm2
-image\stb\stbi_hdr_to_ldr_gamma(gamma := input_gamma)
+image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2105,9 +2107,9 @@ image\stb\stbi_hdr_to_ldr_gamma(gamma := input_gamma)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `scale` | `float` | Параметр исходного C-объявления. |
+| `scale` | `float` | — |
 
 ```c
 STBIDEF void stbi_hdr_to_ldr_scale ( float scale )
@@ -2115,10 +2117,10 @@ STBIDEF void stbi_hdr_to_ldr_scale ( float scale )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_hdr_to_ldr_scale`](../image.lm2#L67979):**
 
 ```lm2
-image\stb\stbi_hdr_to_ldr_scale(scale := input_scale)
+image\stb\stbi_hdr_to_ldr_scale(input_scale)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2133,9 +2135,9 @@ image\stb\stbi_hdr_to_ldr_scale(scale := input_scale)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `retval_from_stbi_load` | `void *` | Параметр исходного C-объявления. |
+| `retval_from_stbi_load` | `@` | — |
 
 ```c
 STBIDEF void stbi_image_free ( void * retval_from_stbi_load )
@@ -2145,10 +2147,10 @@ STBIDEF void stbi_image_free ( void * retval_from_stbi_load )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_image_free`](../image.lm2#L70293):**
 
 ```lm2
-image\stb\stbi_image_free(retval_from_stbi_load := input_retval_from_stbi_load)
+image\stb\stbi_image_free(input_retval_from_stbi_load)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2161,12 +2163,12 @@ image\stb\stbi_image_free(retval_from_stbi_load := input_retval_from_stbi_load)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `comp` | `int *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `comp` | `@int` | — |
 
 ```c
 STBIDEF int stbi_info ( char const * filename , int * x , int * y , int * comp )
@@ -2174,10 +2176,10 @@ STBIDEF int stbi_info ( char const * filename , int * x , int * y , int * comp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_info`](../image.lm2#L68301):**
 
 ```lm2
-image\stb\stbi_info(filename := input_filename; x := input_x; y := input_y; comp := input_comp)
+image\stb\stbi_info(input_filename input_x input_y input_comp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2192,9 +2194,9 @@ image\stb\stbi_info(filename := input_filename; x := input_x; y := input_y; comp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
 
 ```c
 STBIDEF stbi_info_res stbi_info2 ( char const * filename )
@@ -2202,10 +2204,10 @@ STBIDEF stbi_info_res stbi_info2 ( char const * filename )
 
 **Native result:** `stbi_info_res`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_info2`](../image.lm2#L67943):**
 
 ```lm2
-image\stb\stbi_info2(filename := input_filename)
+image\stb\stbi_info2(input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2220,10 +2222,10 @@ image\stb\stbi_info2(filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
 
 ```c
 STBIDEF stbi_info_res stbi_info2_from_callbacks ( stbi_io_callbacks const * clbk , void * user )
@@ -2231,10 +2233,10 @@ STBIDEF stbi_info_res stbi_info2_from_callbacks ( stbi_io_callbacks const * clbk
 
 **Native result:** `stbi_info_res`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_info2_from_callbacks`](../image.lm2#L68596):**
 
 ```lm2
-image\stb\stbi_info2_from_callbacks(clbk := input_clbk; user := input_user)
+image\stb\stbi_info2_from_callbacks(input_clbk input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2249,9 +2251,9 @@ image\stb\stbi_info2_from_callbacks(clbk := input_clbk; user := input_user)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `FILE *` | Параметр исходного C-объявления. |
+| `f` | `@c.FILE` | — |
 
 ```c
 STBIDEF stbi_info_res stbi_info2_from_file ( FILE * f )
@@ -2259,10 +2261,10 @@ STBIDEF stbi_info_res stbi_info2_from_file ( FILE * f )
 
 **Native result:** `stbi_info_res`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_info2_from_file`](../image.lm2#L70303):**
 
 ```lm2
-image\stb\stbi_info2_from_file(f := input_f)
+image\stb\stbi_info2_from_file(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2277,10 +2279,10 @@ image\stb\stbi_info2_from_file(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
 
 ```c
 STBIDEF stbi_info_res stbi_info2_from_memory ( stbi_uc const * buffer , int len )
@@ -2288,10 +2290,10 @@ STBIDEF stbi_info_res stbi_info2_from_memory ( stbi_uc const * buffer , int len 
 
 **Native result:** `stbi_info_res`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_info2_from_memory`](../image.lm2#L68701):**
 
 ```lm2
-image\stb\stbi_info2_from_memory(buffer := input_buffer; len := input_len)
+image\stb\stbi_info2_from_memory(input_buffer input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2306,13 +2308,13 @@ image\stb\stbi_info2_from_memory(buffer := input_buffer; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `comp` | `int *` | Параметр исходного C-объявления. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `comp` | `@int` | — |
 
 ```c
 STBIDEF int stbi_info_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * comp )
@@ -2320,10 +2322,10 @@ STBIDEF int stbi_info_from_callbacks ( stbi_io_callbacks const * clbk , void * u
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_info_from_callbacks`](../image.lm2#L68631):**
 
 ```lm2
-image\stb\stbi_info_from_callbacks(clbk := input_clbk; user := input_user; x := input_x; y := input_y; comp := input_comp)
+image\stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2338,12 +2340,12 @@ image\stb\stbi_info_from_callbacks(clbk := input_clbk; user := input_user; x := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `FILE *` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `comp` | `int *` | Параметр исходного C-объявления. |
+| `f` | `@c.FILE` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `comp` | `@int` | — |
 
 ```c
 STBIDEF int stbi_info_from_file ( FILE * f , int * x , int * y , int * comp )
@@ -2351,10 +2353,10 @@ STBIDEF int stbi_info_from_file ( FILE * f , int * x , int * y , int * comp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_info_from_file`](../image.lm2#L68909):**
 
 ```lm2
-image\stb\stbi_info_from_file(f := input_f; x := input_x; y := input_y; comp := input_comp)
+image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2369,13 +2371,13 @@ image\stb\stbi_info_from_file(f := input_f; x := input_x; y := input_y; comp := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `comp` | `int *` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `comp` | `@int` | — |
 
 ```c
 STBIDEF int stbi_info_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * comp )
@@ -2385,10 +2387,10 @@ STBIDEF int stbi_info_from_memory ( stbi_uc const * buffer , int len , int * x ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_info_from_memory`](../image.lm2#L68737):**
 
 ```lm2
-image\stb\stbi_info_from_memory(buffer := input_buffer; len := input_len; x := input_x; y := input_y; comp := input_comp)
+image\stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2401,9 +2403,9 @@ image\stb\stbi_info_from_memory(buffer := input_buffer; len := input_len; x := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
 
 ```c
 STBIDEF int stbi_is_16_bit ( char const * filename )
@@ -2411,10 +2413,10 @@ STBIDEF int stbi_is_16_bit ( char const * filename )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_is_16_bit`](../image.lm2#L67952):**
 
 ```lm2
-image\stb\stbi_is_16_bit(filename := input_filename)
+image\stb\stbi_is_16_bit(input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2429,10 +2431,10 @@ image\stb\stbi_is_16_bit(filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
 
 ```c
 STBIDEF int stbi_is_16_bit_from_callbacks ( stbi_io_callbacks const * clbk , void * user )
@@ -2440,10 +2442,10 @@ STBIDEF int stbi_is_16_bit_from_callbacks ( stbi_io_callbacks const * clbk , voi
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_is_16_bit_from_callbacks`](../image.lm2#L68607):**
 
 ```lm2
-image\stb\stbi_is_16_bit_from_callbacks(clbk := input_clbk; user := input_user)
+image\stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2458,9 +2460,9 @@ image\stb\stbi_is_16_bit_from_callbacks(clbk := input_clbk; user := input_user)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `FILE *` | Параметр исходного C-объявления. |
+| `f` | `@c.FILE` | — |
 
 ```c
 STBIDEF int stbi_is_16_bit_from_file ( FILE * f )
@@ -2468,10 +2470,10 @@ STBIDEF int stbi_is_16_bit_from_file ( FILE * f )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_is_16_bit_from_file`](../image.lm2#L70312):**
 
 ```lm2
-image\stb\stbi_is_16_bit_from_file(f := input_f)
+image\stb\stbi_is_16_bit_from_file(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2486,10 +2488,10 @@ image\stb\stbi_is_16_bit_from_file(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
 
 ```c
 STBIDEF int stbi_is_16_bit_from_memory ( stbi_uc const * buffer , int len )
@@ -2497,10 +2499,10 @@ STBIDEF int stbi_is_16_bit_from_memory ( stbi_uc const * buffer , int len )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_is_16_bit_from_memory`](../image.lm2#L68712):**
 
 ```lm2
-image\stb\stbi_is_16_bit_from_memory(buffer := input_buffer; len := input_len)
+image\stb\stbi_is_16_bit_from_memory(input_buffer input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2515,9 +2517,9 @@ image\stb\stbi_is_16_bit_from_memory(buffer := input_buffer; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
 
 ```c
 STBIDEF int stbi_is_hdr ( char const * filename )
@@ -2525,10 +2527,10 @@ STBIDEF int stbi_is_hdr ( char const * filename )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_is_hdr`](../image.lm2#L67957):**
 
 ```lm2
-image\stb\stbi_is_hdr(filename := input_filename)
+image\stb\stbi_is_hdr(input_filename)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2543,10 +2545,10 @@ image\stb\stbi_is_hdr(filename := input_filename)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
 
 ```c
 STBIDEF int stbi_is_hdr_from_callbacks ( stbi_io_callbacks const * clbk , void * user )
@@ -2554,10 +2556,10 @@ STBIDEF int stbi_is_hdr_from_callbacks ( stbi_io_callbacks const * clbk , void *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_is_hdr_from_callbacks`](../image.lm2#L68613):**
 
 ```lm2
-image\stb\stbi_is_hdr_from_callbacks(clbk := input_clbk; user := input_user)
+image\stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2572,9 +2574,9 @@ image\stb\stbi_is_hdr_from_callbacks(clbk := input_clbk; user := input_user)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `FILE *` | Параметр исходного C-объявления. |
+| `f` | `@c.FILE` | — |
 
 ```c
 STBIDEF int stbi_is_hdr_from_file ( FILE * f )
@@ -2582,10 +2584,10 @@ STBIDEF int stbi_is_hdr_from_file ( FILE * f )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_is_hdr_from_file`](../image.lm2#L70317):**
 
 ```lm2
-image\stb\stbi_is_hdr_from_file(f := input_f)
+image\stb\stbi_is_hdr_from_file(input_f)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2600,10 +2602,10 @@ image\stb\stbi_is_hdr_from_file(f := input_f)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
 
 ```c
 STBIDEF int stbi_is_hdr_from_memory ( stbi_uc const * buffer , int len )
@@ -2611,10 +2613,10 @@ STBIDEF int stbi_is_hdr_from_memory ( stbi_uc const * buffer , int len )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_is_hdr_from_memory`](../image.lm2#L68718):**
 
 ```lm2
-image\stb\stbi_is_hdr_from_memory(buffer := input_buffer; len := input_len)
+image\stb\stbi_is_hdr_from_memory(input_buffer input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2629,9 +2631,9 @@ image\stb\stbi_is_hdr_from_memory(buffer := input_buffer; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gamma` | `float` | Параметр исходного C-объявления. |
+| `gamma` | `float` | — |
 
 ```c
 STBIDEF void stbi_ldr_to_hdr_gamma ( float gamma )
@@ -2639,10 +2641,10 @@ STBIDEF void stbi_ldr_to_hdr_gamma ( float gamma )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_ldr_to_hdr_gamma`](../image.lm2#L67971):**
 
 ```lm2
-image\stb\stbi_ldr_to_hdr_gamma(gamma := input_gamma)
+image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2657,9 +2659,9 @@ image\stb\stbi_ldr_to_hdr_gamma(gamma := input_gamma)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `scale` | `float` | Параметр исходного C-объявления. |
+| `scale` | `float` | — |
 
 ```c
 STBIDEF void stbi_ldr_to_hdr_scale ( float scale )
@@ -2667,10 +2669,10 @@ STBIDEF void stbi_ldr_to_hdr_scale ( float scale )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_ldr_to_hdr_scale`](../image.lm2#L67984):**
 
 ```lm2
-image\stb\stbi_ldr_to_hdr_scale(scale := input_scale)
+image\stb\stbi_ldr_to_hdr_scale(input_scale)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2685,13 +2687,13 @@ image\stb\stbi_ldr_to_hdr_scale(scale := input_scale)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `channels_in_file` | `int *` | Параметр исходного C-объявления. |
-| `desired_channels` | `int` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_uc * stbi_load ( char const * filename , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2699,10 +2701,10 @@ STBIDEF stbi_uc * stbi_load ( char const * filename , int * x , int * y , int * 
 
 **Native result:** `stbi_uc *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_load`](../image.lm2#L68319):**
 
 ```lm2
-image\stb\stbi_load(filename := input_filename; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load(input_filename input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2717,13 +2719,13 @@ image\stb\stbi_load(filename := input_filename; x := input_x; y := input_y; chan
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `channels_in_file` | `int *` | Параметр исходного C-объявления. |
-| `desired_channels` | `int` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_us * stbi_load_16 ( char const * filename , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2731,10 +2733,10 @@ STBIDEF stbi_us * stbi_load_16 ( char const * filename , int * x , int * y , int
 
 **Native result:** `stbi_us *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_load_16`](../image.lm2#L68336):**
 
 ```lm2
-image\stb\stbi_load_16(filename := input_filename; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_16(input_filename input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2749,14 +2751,14 @@ image\stb\stbi_load_16(filename := input_filename; x := input_x; y := input_y; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `channels_in_file` | `int *` | Параметр исходного C-объявления. |
-| `desired_channels` | `int` | Параметр исходного C-объявления. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_us * stbi_load_16_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2764,10 +2766,10 @@ STBIDEF stbi_us * stbi_load_16_from_callbacks ( stbi_io_callbacks const * clbk ,
 
 **Native result:** `stbi_us *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_load_16_from_callbacks`](../image.lm2#L68670):**
 
 ```lm2
-image\stb\stbi_load_16_from_callbacks(clbk := input_clbk; user := input_user; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2782,14 +2784,14 @@ image\stb\stbi_load_16_from_callbacks(clbk := input_clbk; user := input_user; x 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `channels_in_file` | `int *` | Параметр исходного C-объявления. |
-| `desired_channels` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2801,10 +2803,10 @@ STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , 
 
 **Native result:** `stbi_us *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_load_16_from_memory`](../image.lm2#L68778):**
 
 ```lm2
-image\stb\stbi_load_16_from_memory(buffer := input_buffer; len := input_len; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2817,14 +2819,14 @@ image\stb\stbi_load_16_from_memory(buffer := input_buffer; len := input_len; x :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `channels_in_file` | `int *` | Параметр исходного C-объявления. |
-| `desired_channels` | `int` | Параметр исходного C-объявления. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_uc * stbi_load_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2832,10 +2834,10 @@ STBIDEF stbi_uc * stbi_load_from_callbacks ( stbi_io_callbacks const * clbk , vo
 
 **Native result:** `stbi_uc *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_load_from_callbacks`](../image.lm2#L68651):**
 
 ```lm2
-image\stb\stbi_load_from_callbacks(clbk := input_clbk; user := input_user; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2850,13 +2852,13 @@ image\stb\stbi_load_from_callbacks(clbk := input_clbk; user := input_user; x := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `FILE *` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `channels_in_file` | `int *` | Параметр исходного C-объявления. |
-| `desired_channels` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.FILE` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_uc * stbi_load_from_file ( FILE * f , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2864,10 +2866,10 @@ STBIDEF stbi_uc * stbi_load_from_file ( FILE * f , int * x , int * y , int * cha
 
 **Native result:** `stbi_uc *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_load_from_file`](../image.lm2#L68927):**
 
 ```lm2
-image\stb\stbi_load_from_file(f := input_f; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2882,13 +2884,13 @@ image\stb\stbi_load_from_file(f := input_f; x := input_x; y := input_y; channels
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `FILE *` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `channels_in_file` | `int *` | Параметр исходного C-объявления. |
-| `desired_channels` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.FILE` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_us * stbi_load_from_file_16 ( FILE * f , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2896,10 +2898,10 @@ STBIDEF stbi_us * stbi_load_from_file_16 ( FILE * f , int * x , int * y , int * 
 
 **Native result:** `stbi_us *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_load_from_file_16`](../image.lm2#L68944):**
 
 ```lm2
-image\stb\stbi_load_from_file_16(f := input_f; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2914,14 +2916,14 @@ image\stb\stbi_load_from_file_16(f := input_f; x := input_x; y := input_y; chann
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `channels_in_file` | `int *` | Параметр исходного C-объявления. |
-| `desired_channels` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2933,10 +2935,10 @@ STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int
 
 **Native result:** `stbi_uc *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_load_from_memory`](../image.lm2#L68758):**
 
 ```lm2
-image\stb\stbi_load_from_memory(buffer := input_buffer; len := input_len; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2949,16 +2951,16 @@ image\stb\stbi_load_from_memory(buffer := input_buffer; len := input_len; x := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `delays` | `int * *` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `z` | `int *` | Параметр исходного C-объявления. |
-| `comp` | `int *` | Параметр исходного C-объявления. |
-| `req_comp` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
+| `delays` | `@@int` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `z` | `@int` | — |
+| `comp` | `@int` | — |
+| `req_comp` | `int` | — |
 
 ```c
 STBIDEF stbi_uc * stbi_load_gif_from_memory ( stbi_uc const * buffer , int len , int * * delays , int * x , int * y , int * z , int * comp , int req_comp )
@@ -2968,10 +2970,10 @@ STBIDEF stbi_uc * stbi_load_gif_from_memory ( stbi_uc const * buffer , int len ,
 
 **Native result:** `stbi_uc *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_load_gif_from_memory`](../image.lm2#L68823):**
 
 ```lm2
-image\stb\stbi_load_gif_from_memory(buffer := input_buffer; len := input_len; delays := input_delays; x := input_x; y := input_y; z := input_z; comp := input_comp; req_comp := input_req_comp)
+image\stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x input_y input_z input_comp input_req_comp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2984,13 +2986,13 @@ image\stb\stbi_load_gif_from_memory(buffer := input_buffer; len := input_len; de
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `channels_in_file` | `int *` | Параметр исходного C-объявления. |
-| `desired_channels` | `int` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF float * stbi_loadf ( char const * filename , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2998,10 +3000,10 @@ STBIDEF float * stbi_loadf ( char const * filename , int * x , int * y , int * c
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_loadf`](../image.lm2#L68353):**
 
 ```lm2
-image\stb\stbi_loadf(filename := input_filename; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3016,14 +3018,14 @@ image\stb\stbi_loadf(filename := input_filename; x := input_x; y := input_y; cha
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `clbk` | `stbi_io_callbacks const *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `channels_in_file` | `int *` | Параметр исходного C-объявления. |
-| `desired_channels` | `int` | Параметр исходного C-объявления. |
+| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `user` | `@` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF float * stbi_loadf_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -3031,10 +3033,10 @@ STBIDEF float * stbi_loadf_from_callbacks ( stbi_io_callbacks const * clbk , voi
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_loadf_from_callbacks`](../image.lm2#L68689):**
 
 ```lm2
-image\stb\stbi_loadf_from_callbacks(clbk := input_clbk; user := input_user; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3049,13 +3051,13 @@ image\stb\stbi_loadf_from_callbacks(clbk := input_clbk; user := input_user; x :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `FILE *` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `channels_in_file` | `int *` | Параметр исходного C-объявления. |
-| `desired_channels` | `int` | Параметр исходного C-объявления. |
+| `f` | `@c.FILE` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF float * stbi_loadf_from_file ( FILE * f , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -3063,10 +3065,10 @@ STBIDEF float * stbi_loadf_from_file ( FILE * f , int * x , int * y , int * chan
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_loadf_from_file`](../image.lm2#L68961):**
 
 ```lm2
-image\stb\stbi_loadf_from_file(f := input_f; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3081,14 +3083,14 @@ image\stb\stbi_loadf_from_file(f := input_f; x := input_x; y := input_y; channel
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `stbi_uc const *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `x` | `int *` | Параметр исходного C-объявления. |
-| `y` | `int *` | Параметр исходного C-объявления. |
-| `channels_in_file` | `int *` | Параметр исходного C-объявления. |
-| `desired_channels` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `len` | `int` | — |
+| `x` | `@int` | — |
+| `y` | `@int` | — |
+| `channels_in_file` | `@int` | — |
+| `desired_channels` | `int` | — |
 
 ```c
 STBIDEF float * stbi_loadf_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -3100,10 +3102,10 @@ float-поканальный интерфейс
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_loadf_from_memory`](../image.lm2#L68798):**
 
 ```lm2
-image\stb\stbi_loadf_from_memory(buffer := input_buffer; len := input_len; x := input_x; y := input_y; channels_in_file := input_channels_in_file; desired_channels := input_desired_channels)
+image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3116,9 +3118,9 @@ image\stb\stbi_loadf_from_memory(buffer := input_buffer; len := input_len; x := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag_true_if_should_flip` | `int` | Параметр исходного C-объявления. |
+| `flag_true_if_should_flip` | `int` | — |
 
 ```c
 STBIDEF void stbi_set_flip_vertically_on_load ( int flag_true_if_should_flip )
@@ -3128,10 +3130,10 @@ STBIDEF void stbi_set_flip_vertically_on_load ( int flag_true_if_should_flip )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_set_flip_vertically_on_load`](../image.lm2#L68008):**
 
 ```lm2
-image\stb\stbi_set_flip_vertically_on_load(flag_true_if_should_flip := input_flag_true_if_should_flip)
+image\stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3144,9 +3146,9 @@ image\stb\stbi_set_flip_vertically_on_load(flag_true_if_should_flip := input_fla
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag_true_if_should_flip` | `int` | Параметр исходного C-объявления. |
+| `flag_true_if_should_flip` | `int` | — |
 
 ```c
 STBIDEF void stbi_set_flip_vertically_on_load_thread ( int flag_true_if_should_flip )
@@ -3154,10 +3156,10 @@ STBIDEF void stbi_set_flip_vertically_on_load_thread ( int flag_true_if_should_f
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_set_flip_vertically_on_load_thread`](../image.lm2#L68013):**
 
 ```lm2
-image\stb\stbi_set_flip_vertically_on_load_thread(flag_true_if_should_flip := input_flag_true_if_should_flip)
+image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3172,9 +3174,9 @@ image\stb\stbi_set_flip_vertically_on_load_thread(flag_true_if_should_flip := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag_true_if_should_unpremultiply` | `int` | Параметр исходного C-объявления. |
+| `flag_true_if_should_unpremultiply` | `int` | — |
 
 ```c
 STBIDEF void stbi_set_unpremultiply_on_load ( int flag_true_if_should_unpremultiply )
@@ -3184,10 +3186,10 @@ STBIDEF void stbi_set_unpremultiply_on_load ( int flag_true_if_should_unpremulti
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_set_unpremultiply_on_load`](../image.lm2#L68023):**
 
 ```lm2
-image\stb\stbi_set_unpremultiply_on_load(flag_true_if_should_unpremultiply := input_flag_true_if_should_unpremultiply)
+image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3200,9 +3202,9 @@ image\stb\stbi_set_unpremultiply_on_load(flag_true_if_should_unpremultiply := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flag_true_if_should_unpremultiply` | `int` | Параметр исходного C-объявления. |
+| `flag_true_if_should_unpremultiply` | `int` | — |
 
 ```c
 STBIDEF void stbi_set_unpremultiply_on_load_thread ( int flag_true_if_should_unpremultiply )
@@ -3212,10 +3214,10 @@ STBIDEF void stbi_set_unpremultiply_on_load_thread ( int flag_true_if_should_unp
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_set_unpremultiply_on_load_thread`](../image.lm2#L68031):**
 
 ```lm2
-image\stb\stbi_set_unpremultiply_on_load_thread(flag_true_if_should_unpremultiply := input_flag_true_if_should_unpremultiply)
+image\stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unpremultiply)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3228,13 +3230,13 @@ image\stb\stbi_set_unpremultiply_on_load_thread(flag_true_if_should_unpremultipl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
 
 ```c
 STBIWDEF int stbi_write_bmp ( char const * filename , int w , int h , int comp , const void * data )
@@ -3242,10 +3244,10 @@ STBIWDEF int stbi_write_bmp ( char const * filename , int w , int h , int comp ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_bmp`](../image.lm2#L68176):**
 
 ```lm2
-image\stb\stbi_write_bmp(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data)
+image\stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3260,14 +3262,14 @@ image\stb\stbi_write_bmp(filename := input_filename; w := input_w; h := input_h;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `ptrdiff_t` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_bmp_strided ( char const * filename , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3275,10 +3277,10 @@ STBIWDEF int stbi_write_bmp_strided ( char const * filename , int w , int h , in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_bmp_strided`](../image.lm2#L68223):**
 
 ```lm2
-image\stb\stbi_write_bmp_strided(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3293,15 +3295,15 @@ image\stb\stbi_write_bmp_strided(filename := input_filename; w := input_w; h := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `stbi_write_func *` | Параметр исходного C-объявления. |
-| `context` | `void *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `ptrdiff_t` | Параметр исходного C-объявления. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_bmp_strided_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3309,10 +3311,10 @@ STBIWDEF int stbi_write_bmp_strided_to_func ( stbi_write_func * func , void * co
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_bmp_strided_to_func`](../image.lm2#L69502):**
 
 ```lm2
-image\stb\stbi_write_bmp_strided_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3327,14 +3329,14 @@ image\stb\stbi_write_bmp_strided_to_func(func := input_func; context := input_co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `stbi_write_func *` | Параметр исходного C-объявления. |
-| `context` | `void *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
 
 ```c
 STBIWDEF int stbi_write_bmp_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data )
@@ -3342,10 +3344,10 @@ STBIWDEF int stbi_write_bmp_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_bmp_to_func`](../image.lm2#L69586):**
 
 ```lm2
-image\stb\stbi_write_bmp_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data)
+image\stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_comp input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3360,13 +3362,13 @@ image\stb\stbi_write_bmp_to_func(func := input_func; context := input_context; w
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const float *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
 
 ```c
 STBIWDEF int stbi_write_hdr ( char const * filename , int w , int h , int comp , const float * data )
@@ -3374,10 +3376,10 @@ STBIWDEF int stbi_write_hdr ( char const * filename , int w , int h , int comp ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_hdr`](../image.lm2#L68203):**
 
 ```lm2
-image\stb\stbi_write_hdr(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data)
+image\stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3392,14 +3394,14 @@ image\stb\stbi_write_hdr(filename := input_filename; w := input_w; h := input_h;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const float *` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `ptrdiff_t` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_hdr_strided ( char const * filename , int w , int h , int comp , const float * data , ptrdiff_t stride_in_bytes )
@@ -3407,10 +3409,10 @@ STBIWDEF int stbi_write_hdr_strided ( char const * filename , int w , int h , in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_hdr_strided`](../image.lm2#L68263):**
 
 ```lm2
-image\stb\stbi_write_hdr_strided(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3425,15 +3427,15 @@ image\stb\stbi_write_hdr_strided(filename := input_filename; w := input_w; h := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `stbi_write_func *` | Параметр исходного C-объявления. |
-| `context` | `void *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const float *` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `ptrdiff_t` | Параметр исходного C-объявления. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_hdr_strided_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const float * data , ptrdiff_t stride_in_bytes )
@@ -3441,10 +3443,10 @@ STBIWDEF int stbi_write_hdr_strided_to_func ( stbi_write_func * func , void * co
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_hdr_strided_to_func`](../image.lm2#L69546):**
 
 ```lm2
-image\stb\stbi_write_hdr_strided_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3459,14 +3461,14 @@ image\stb\stbi_write_hdr_strided_to_func(func := input_func; context := input_co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `stbi_write_func *` | Параметр исходного C-объявления. |
-| `context` | `void *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const float *` | Параметр исходного C-объявления. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
 
 ```c
 STBIWDEF int stbi_write_hdr_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const float * data )
@@ -3474,10 +3476,10 @@ STBIWDEF int stbi_write_hdr_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_hdr_to_func`](../image.lm2#L69566):**
 
 ```lm2
-image\stb\stbi_write_hdr_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data)
+image\stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_comp input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3492,14 +3494,14 @@ image\stb\stbi_write_hdr_to_func(func := input_func; context := input_context; w
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `quality` | `int` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `quality` | `int` | — |
 
 ```c
 STBIWDEF int stbi_write_jpg ( char const * filename , int x , int y , int comp , const void * data , int quality )
@@ -3507,10 +3509,10 @@ STBIWDEF int stbi_write_jpg ( char const * filename , int x , int y , int comp ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_jpg`](../image.lm2#L68158):**
 
 ```lm2
-image\stb\stbi_write_jpg(filename := input_filename; x := input_x; y := input_y; comp := input_comp; data := input_data; quality := input_quality)
+image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data input_quality)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3525,15 +3527,15 @@ image\stb\stbi_write_jpg(filename := input_filename; x := input_x; y := input_y;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `ptrdiff_t` | Параметр исходного C-объявления. |
-| `quality` | `int` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `quality` | `int` | — |
 
 ```c
 STBIWDEF int stbi_write_jpg_strided ( char const * filename , int x , int y , int comp , const void * data , ptrdiff_t stride_in_bytes , int quality )
@@ -3541,10 +3543,10 @@ STBIWDEF int stbi_write_jpg_strided ( char const * filename , int x , int y , in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_jpg_strided`](../image.lm2#L68285):**
 
 ```lm2
-image\stb\stbi_write_jpg_strided(filename := input_filename; x := input_x; y := input_y; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes; quality := input_quality)
+image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input_data input_stride_in_bytes input_quality)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3559,16 +3561,16 @@ image\stb\stbi_write_jpg_strided(filename := input_filename; x := input_x; y := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `stbi_write_func *` | Параметр исходного C-объявления. |
-| `context` | `void *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `ptrdiff_t` | Параметр исходного C-объявления. |
-| `quality` | `int` | Параметр исходного C-объявления. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `quality` | `int` | — |
 
 ```c
 STBIWDEF int stbi_write_jpg_strided_to_func ( stbi_write_func * func , void * context , int x , int y , int comp , const void * data , ptrdiff_t stride_in_bytes , int quality )
@@ -3576,10 +3578,10 @@ STBIWDEF int stbi_write_jpg_strided_to_func ( stbi_write_func * func , void * co
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_jpg_strided_to_func`](../image.lm2#L69480):**
 
 ```lm2
-image\stb\stbi_write_jpg_strided_to_func(func := input_func; context := input_context; x := input_x; y := input_y; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes; quality := input_quality)
+image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_y input_comp input_data input_stride_in_bytes input_quality)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3594,15 +3596,15 @@ image\stb\stbi_write_jpg_strided_to_func(func := input_func; context := input_co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `stbi_write_func *` | Параметр исходного C-объявления. |
-| `context` | `void *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `quality` | `int` | Параметр исходного C-объявления. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `quality` | `int` | — |
 
 ```c
 STBIWDEF int stbi_write_jpg_to_func ( stbi_write_func * func , void * context , int x , int y , int comp , const void * data , int quality )
@@ -3610,10 +3612,10 @@ STBIWDEF int stbi_write_jpg_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_jpg_to_func`](../image.lm2#L69618):**
 
 ```lm2
-image\stb\stbi_write_jpg_to_func(func := input_func; context := input_context; x := input_x; y := input_y; comp := input_comp; data := input_data; quality := input_quality)
+image\stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_comp input_data input_quality)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3628,14 +3630,14 @@ image\stb\stbi_write_jpg_to_func(func := input_func; context := input_context; x
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `ptrdiff_t` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_png ( char const * filename , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3643,10 +3645,10 @@ STBIWDEF int stbi_write_png ( char const * filename , int w , int h , int comp ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_png`](../image.lm2#L68233):**
 
 ```lm2
-image\stb\stbi_write_png(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_png(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3661,15 +3663,15 @@ image\stb\stbi_write_png(filename := input_filename; w := input_w; h := input_h;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `stbi_write_func *` | Параметр исходного C-объявления. |
-| `context` | `void *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `ptrdiff_t` | Параметр исходного C-объявления. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_png_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3677,10 +3679,10 @@ STBIWDEF int stbi_write_png_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_png_to_func`](../image.lm2#L69513):**
 
 ```lm2
-image\stb\stbi_write_png_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_png_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3695,13 +3697,13 @@ image\stb\stbi_write_png_to_func(func := input_func; context := input_context; w
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
 
 ```c
 STBIWDEF int stbi_write_tga ( char const * filename , int w , int h , int comp , const void * data )
@@ -3709,10 +3711,10 @@ STBIWDEF int stbi_write_tga ( char const * filename , int w , int h , int comp ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_tga`](../image.lm2#L68185):**
 
 ```lm2
-image\stb\stbi_write_tga(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data)
+image\stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3727,14 +3729,14 @@ image\stb\stbi_write_tga(filename := input_filename; w := input_w; h := input_h;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `char const *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `ptrdiff_t` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_tga_strided ( char const * filename , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3742,10 +3744,10 @@ STBIWDEF int stbi_write_tga_strided ( char const * filename , int w , int h , in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_tga_strided`](../image.lm2#L68243):**
 
 ```lm2
-image\stb\stbi_write_tga_strided(filename := input_filename; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3760,15 +3762,15 @@ image\stb\stbi_write_tga_strided(filename := input_filename; w := input_w; h := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `stbi_write_func *` | Параметр исходного C-объявления. |
-| `context` | `void *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `ptrdiff_t` | Параметр исходного C-объявления. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `stride_in_bytes` | `c.ptrdiff_t` | — |
 
 ```c
 STBIWDEF int stbi_write_tga_strided_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3776,10 +3778,10 @@ STBIWDEF int stbi_write_tga_strided_to_func ( stbi_write_func * func , void * co
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_tga_strided_to_func`](../image.lm2#L69524):**
 
 ```lm2
-image\stb\stbi_write_tga_strided_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data; stride_in_bytes := input_stride_in_bytes)
+image\stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3794,14 +3796,14 @@ image\stb\stbi_write_tga_strided_to_func(func := input_func; context := input_co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `stbi_write_func *` | Параметр исходного C-объявления. |
-| `context` | `void *` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
-| `comp` | `int` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
+| `func` | `@c.stbi_write_func` | — |
+| `context` | `@` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `comp` | `int` | — |
+| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
 
 ```c
 STBIWDEF int stbi_write_tga_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data )
@@ -3809,10 +3811,10 @@ STBIWDEF int stbi_write_tga_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_write_tga_to_func`](../image.lm2#L69596):**
 
 ```lm2
-image\stb\stbi_write_tga_to_func(func := input_func; context := input_context; w := input_w; h := input_h; comp := input_comp; data := input_data)
+image\stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_comp input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3827,12 +3829,12 @@ image\stb\stbi_write_tga_to_func(func := input_func; context := input_context; w
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obuffer` | `char *` | Параметр исходного C-объявления. |
-| `olen` | `int` | Параметр исходного C-объявления. |
-| `ibuffer` | `const char *` | Параметр исходного C-объявления. |
-| `ilen` | `int` | Параметр исходного C-объявления. |
+| `obuffer` | `@char` | — |
+| `olen` | `int` | — |
+| `ibuffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `ilen` | `int` | — |
 
 ```c
 STBIDEF int stbi_zlib_decode_buffer ( char * obuffer , int olen , const char * ibuffer , int ilen )
@@ -3840,10 +3842,10 @@ STBIDEF int stbi_zlib_decode_buffer ( char * obuffer , int olen , const char * i
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_zlib_decode_buffer`](../image.lm2#L70145):**
 
 ```lm2
-image\stb\stbi_zlib_decode_buffer(obuffer := input_obuffer; olen := input_olen; ibuffer := input_ibuffer; ilen := input_ilen)
+image\stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3858,11 +3860,11 @@ image\stb\stbi_zlib_decode_buffer(obuffer := input_obuffer; olen := input_olen; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `outlen` | `int *` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `len` | `int` | — |
+| `outlen` | `@int` | — |
 
 ```c
 STBIDEF char * stbi_zlib_decode_malloc ( const char * buffer , int len , int * outlen )
@@ -3870,10 +3872,10 @@ STBIDEF char * stbi_zlib_decode_malloc ( const char * buffer , int len , int * o
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_zlib_decode_malloc`](../image.lm2#L68439):**
 
 ```lm2
-image\stb\stbi_zlib_decode_malloc(buffer := input_buffer; len := input_len; outlen := input_outlen)
+image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3888,12 +3890,12 @@ image\stb\stbi_zlib_decode_malloc(buffer := input_buffer; len := input_len; outl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `initial_size` | `int` | Параметр исходного C-объявления. |
-| `outlen` | `int *` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `len` | `int` | — |
+| `initial_size` | `int` | — |
+| `outlen` | `@int` | — |
 
 ```c
 STBIDEF char * stbi_zlib_decode_malloc_guesssize ( const char * buffer , int len , int initial_size , int * outlen )
@@ -3903,10 +3905,10 @@ STBIDEF char * stbi_zlib_decode_malloc_guesssize ( const char * buffer , int len
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_zlib_decode_malloc_guesssize`](../image.lm2#L68407):**
 
 ```lm2
-image\stb\stbi_zlib_decode_malloc_guesssize(buffer := input_buffer; len := input_len; initial_size := input_initial_size; outlen := input_outlen)
+image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial_size input_outlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3919,13 +3921,13 @@ image\stb\stbi_zlib_decode_malloc_guesssize(buffer := input_buffer; len := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `initial_size` | `int` | Параметр исходного C-объявления. |
-| `outlen` | `int *` | Параметр исходного C-объявления. |
-| `parse_header` | `int` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `len` | `int` | — |
+| `initial_size` | `int` | — |
+| `outlen` | `@int` | — |
+| `parse_header` | `int` | — |
 
 ```c
 STBIDEF char * stbi_zlib_decode_malloc_guesssize_headerflag ( const char * buffer , int len , int initial_size , int * outlen , int parse_header )
@@ -3933,10 +3935,10 @@ STBIDEF char * stbi_zlib_decode_malloc_guesssize_headerflag ( const char * buffe
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_zlib_decode_malloc_guesssize_headerflag`](../image.lm2#L68425):**
 
 ```lm2
-image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(buffer := input_buffer; len := input_len; initial_size := input_initial_size; outlen := input_outlen; parse_header := input_parse_header)
+image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len input_initial_size input_outlen input_parse_header)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3951,12 +3953,12 @@ image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(buffer := input_buffer; l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obuffer` | `char *` | Параметр исходного C-объявления. |
-| `olen` | `int` | Параметр исходного C-объявления. |
-| `ibuffer` | `const char *` | Параметр исходного C-объявления. |
-| `ilen` | `int` | Параметр исходного C-объявления. |
+| `obuffer` | `@char` | — |
+| `olen` | `int` | — |
+| `ibuffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `ilen` | `int` | — |
 
 ```c
 STBIDEF int stbi_zlib_decode_noheader_buffer ( char * obuffer , int olen , const char * ibuffer , int ilen )
@@ -3964,10 +3966,10 @@ STBIDEF int stbi_zlib_decode_noheader_buffer ( char * obuffer , int olen , const
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_zlib_decode_noheader_buffer`](../image.lm2#L70153):**
 
 ```lm2
-image\stb\stbi_zlib_decode_noheader_buffer(obuffer := input_obuffer; olen := input_olen; ibuffer := input_ibuffer; ilen := input_ilen)
+image\stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffer input_ilen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3982,11 +3984,11 @@ image\stb\stbi_zlib_decode_noheader_buffer(obuffer := input_obuffer; olen := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `outlen` | `int *` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `len` | `int` | — |
+| `outlen` | `@int` | — |
 
 ```c
 STBIDEF char * stbi_zlib_decode_noheader_malloc ( const char * buffer , int len , int * outlen )
@@ -3994,10 +3996,10 @@ STBIDEF char * stbi_zlib_decode_noheader_malloc ( const char * buffer , int len 
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbi_zlib_decode_noheader_malloc`](../image.lm2#L68446):**
 
 ```lm2
-image\stb\stbi_zlib_decode_noheader_malloc(buffer := input_buffer; len := input_len; outlen := input_outlen)
+image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4012,9 +4014,9 @@ image\stb\stbi_zlib_decode_noheader_malloc(buffer := input_buffer; len := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
 
 ```c
 STBIRDEF int stbir_build_samplers ( STBIR_RESIZE * resize )
@@ -4031,10 +4033,10 @@ STBIRDEF int stbir_build_samplers ( STBIR_RESIZE * resize )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_build_samplers`](../image.lm2#L70328):**
 
 ```lm2
-image\stb\stbir_build_samplers(resize := input_resize)
+image\stb\stbir_build_samplers(input_resize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4047,10 +4049,10 @@ image\stb\stbir_build_samplers(resize := input_resize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `try_splits` | `int` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `try_splits` | `int` | — |
 
 ```c
 STBIRDEF int stbir_build_samplers_with_splits ( STBIR_RESIZE * resize , int try_splits )
@@ -4065,10 +4067,10 @@ STBIRDEF int stbir_build_samplers_with_splits ( STBIR_RESIZE * resize , int try_
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_build_samplers_with_splits`](../image.lm2#L69171):**
 
 ```lm2
-image\stb\stbir_build_samplers_with_splits(resize := input_resize; try_splits := input_try_splits)
+image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4081,9 +4083,9 @@ image\stb\stbir_build_samplers_with_splits(resize := input_resize; try_splits :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
 
 ```c
 STBIRDEF void stbir_free_samplers ( STBIR_RESIZE * resize )
@@ -4093,10 +4095,10 @@ STBIRDEF void stbir_free_samplers ( STBIR_RESIZE * resize )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_free_samplers`](../image.lm2#L70342):**
 
 ```lm2
-image\stb\stbir_free_samplers(resize := input_resize)
+image\stb\stbir_free_samplers(input_resize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4109,20 +4111,20 @@ image\stb\stbir_free_samplers(resize := input_resize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_pixels` | `const void *` | Параметр исходного C-объявления. |
-| `input_w` | `int` | Параметр исходного C-объявления. |
-| `input_h` | `int` | Параметр исходного C-объявления. |
-| `input_stride_in_bytes` | `stbir_int64` | Параметр исходного C-объявления. |
-| `output_pixels` | `void *` | Параметр исходного C-объявления. |
-| `output_w` | `int` | Параметр исходного C-объявления. |
-| `output_h` | `int` | Параметр исходного C-объявления. |
-| `output_stride_in_bytes` | `stbir_int64` | Параметр исходного C-объявления. |
-| `pixel_layout` | `stbir_pixel_layout` | Параметр исходного C-объявления. |
-| `data_type` | `stbir_datatype` | Параметр исходного C-объявления. |
-| `edge` | `stbir_edge` | Параметр исходного C-объявления. |
-| `filter` | `stbir_filter` | Параметр исходного C-объявления. |
+| `input_pixels` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `input_w` | `int` | — |
+| `input_h` | `int` | — |
+| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `output_pixels` | `@` | — |
+| `output_w` | `int` | — |
+| `output_h` | `int` | — |
+| `output_stride_in_bytes` | `c.stbir_int64` | — |
+| `pixel_layout` | `c.stbir_pixel_layout` | — |
+| `data_type` | `c.stbir_datatype` | — |
+| `edge` | `c.stbir_edge` | — |
+| `filter` | `c.stbir_filter` | — |
 
 ```c
 STBIRDEF void * stbir_resize ( const void * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , void * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_layout , stbir_datatype data_type , stbir_edge edge , stbir_filter filter )
@@ -4132,10 +4134,10 @@ STBIRDEF void * stbir_resize ( const void * input_pixels , int input_w , int inp
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_resize`](../image.lm2#L68584):**
 
 ```lm2
-image\stb\stbir_resize(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_layout := input_pixel_layout; data_type := input_data_type; edge := input_edge; filter := input_filter)
+image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4148,10 +4150,10 @@ image\stb\stbir_resize(input_pixels := input_input_pixels; input_w := input_inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_info` | `STBIR_PROFILE_INFO *` | Параметр исходного C-объявления. |
-| `resize` | `STBIR_RESIZE const *` | Параметр исходного C-объявления. |
+| `out_info` | `@c.STBIR_PROFILE_INFO` | — |
+| `resize` | `c.lmx_base_stb_STBIR_RESIZE_const_28df96d213` | — |
 
 ```c
 STBIRDEF void stbir_resize_build_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
@@ -4161,10 +4163,10 @@ STBIRDEF void stbir_resize_build_profile_info ( STBIR_PROFILE_INFO * out_info , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_resize_build_profile_info`](../image.lm2#L69002):**
 
 ```lm2
-image\stb\stbir_resize_build_profile_info(out_info := input_out_info; resize := input_resize)
+image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4177,9 +4179,9 @@ image\stb\stbir_resize_build_profile_info(out_info := input_out_info; resize := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
 
 ```c
 STBIRDEF int stbir_resize_extended ( STBIR_RESIZE * resize )
@@ -4187,10 +4189,10 @@ STBIRDEF int stbir_resize_extended ( STBIR_RESIZE * resize )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_resize_extended`](../image.lm2#L70333):**
 
 ```lm2
-image\stb\stbir_resize_extended(resize := input_resize)
+image\stb\stbir_resize_extended(input_resize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4205,10 +4207,10 @@ image\stb\stbir_resize_extended(resize := input_resize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_info` | `STBIR_PROFILE_INFO *` | Параметр исходного C-объявления. |
-| `resize` | `STBIR_RESIZE const *` | Параметр исходного C-объявления. |
+| `out_info` | `@c.STBIR_PROFILE_INFO` | — |
+| `resize` | `c.lmx_base_stb_STBIR_RESIZE_const_28df96d213` | — |
 
 ```c
 STBIRDEF void stbir_resize_extended_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
@@ -4218,10 +4220,10 @@ STBIRDEF void stbir_resize_extended_profile_info ( STBIR_PROFILE_INFO * out_info
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_resize_extended_profile_info`](../image.lm2#L69009):**
 
 ```lm2
-image\stb\stbir_resize_extended_profile_info(out_info := input_out_info; resize := input_resize)
+image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4234,11 +4236,11 @@ image\stb\stbir_resize_extended_profile_info(out_info := input_out_info; resize 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `split_start` | `int` | Параметр исходного C-объявления. |
-| `split_count` | `int` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `split_start` | `int` | — |
+| `split_count` | `int` | — |
 
 ```c
 STBIRDEF int stbir_resize_extended_split ( STBIR_RESIZE * resize , int split_start , int split_count )
@@ -4253,10 +4255,10 @@ STBIRDEF int stbir_resize_extended_split ( STBIR_RESIZE * resize , int split_sta
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_resize_extended_split`](../image.lm2#L69187):**
 
 ```lm2
-image\stb\stbir_resize_extended_split(resize := input_resize; split_start := input_split_start; split_count := input_split_count)
+image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4269,17 +4271,17 @@ image\stb\stbir_resize_extended_split(resize := input_resize; split_start := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_pixels` | `const float *` | Параметр исходного C-объявления. |
-| `input_w` | `int` | Параметр исходного C-объявления. |
-| `input_h` | `int` | Параметр исходного C-объявления. |
-| `input_stride_in_bytes` | `stbir_int64` | Параметр исходного C-объявления. |
-| `output_pixels` | `float *` | Параметр исходного C-объявления. |
-| `output_w` | `int` | Параметр исходного C-объявления. |
-| `output_h` | `int` | Параметр исходного C-объявления. |
-| `output_stride_in_bytes` | `stbir_int64` | Параметр исходного C-объявления. |
-| `pixel_type` | `stbir_pixel_layout` | Параметр исходного C-объявления. |
+| `input_pixels` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
+| `input_w` | `int` | — |
+| `input_h` | `int` | — |
+| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `output_pixels` | `@float` | — |
+| `output_w` | `int` | — |
+| `output_h` | `int` | — |
+| `output_stride_in_bytes` | `c.stbir_int64` | — |
+| `pixel_type` | `c.stbir_pixel_layout` | — |
 
 ```c
 STBIRDEF float * stbir_resize_float_linear ( const float * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , float * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
@@ -4287,10 +4289,10 @@ STBIRDEF float * stbir_resize_float_linear ( const float * input_pixels , int in
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_resize_float_linear`](../image.lm2#L68494):**
 
 ```lm2
-image\stb\stbir_resize_float_linear(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4305,19 +4307,19 @@ image\stb\stbir_resize_float_linear(input_pixels := input_input_pixels; input_w 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `input_pixels` | `const void *` | Параметр исходного C-объявления. |
-| `input_w` | `int` | Параметр исходного C-объявления. |
-| `input_h` | `int` | Параметр исходного C-объявления. |
-| `input_stride_in_bytes` | `stbir_int64` | Параметр исходного C-объявления. |
-| `output_pixels` | `void *` | Параметр исходного C-объявления. |
-| `output_w` | `int` | Параметр исходного C-объявления. |
-| `output_h` | `int` | Параметр исходного C-объявления. |
-| `output_stride_in_bytes` | `stbir_int64` | Параметр исходного C-объявления. |
-| `pixel_layout` | `stbir_pixel_layout` | Параметр исходного C-объявления. |
-| `data_type` | `stbir_datatype` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `input_pixels` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `input_w` | `int` | — |
+| `input_h` | `int` | — |
+| `input_stride_in_bytes` | `c.stbir_int64` | Stride может быть zero |
+| `output_pixels` | `@` | — |
+| `output_w` | `int` | — |
+| `output_h` | `int` | — |
+| `output_stride_in_bytes` | `c.stbir_int64` | Stride может быть zero |
+| `pixel_layout` | `c.stbir_pixel_layout` | — |
+| `data_type` | `c.stbir_datatype` | — |
 
 ```c
 STBIRDEF void stbir_resize_init ( STBIR_RESIZE * resize , const void * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , void * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_layout , stbir_datatype data_type )
@@ -4329,15 +4331,15 @@ API расширенной сложности
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_resize_init`](../image.lm2#L69072):**
 
 ```lm2
-image\stb\stbir_resize_init(resize := input_resize; input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_layout := input_pixel_layout; data_type := input_data_type)
+image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L684) · [stb_image_resize2.h:688](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L688)
+Источник: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L684) · [stb_image_resize2.h:688](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L688) · [stb_image_resize2.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L689) · [stb_image_resize2.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_image_resize2.h#L690)
 
 
 <a id="method-capi_8fb79974020cb91d"></a>
@@ -4345,12 +4347,12 @@ image\stb\stbir_resize_init(resize := input_resize; input_pixels := input_input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_info` | `STBIR_PROFILE_INFO *` | Параметр исходного C-объявления. |
-| `resize` | `STBIR_RESIZE const *` | Параметр исходного C-объявления. |
-| `split_start` | `int` | Параметр исходного C-объявления. |
-| `split_num` | `int` | Параметр исходного C-объявления. |
+| `out_info` | `@c.STBIR_PROFILE_INFO` | — |
+| `resize` | `c.lmx_base_stb_STBIR_RESIZE_const_28df96d213` | — |
+| `split_start` | `int` | — |
+| `split_num` | `int` | — |
 
 ```c
 STBIRDEF void stbir_resize_split_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize , int split_start , int split_num )
@@ -4360,10 +4362,10 @@ STBIRDEF void stbir_resize_split_profile_info ( STBIR_PROFILE_INFO * out_info , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_resize_split_profile_info`](../image.lm2#L69025):**
 
 ```lm2
-image\stb\stbir_resize_split_profile_info(out_info := input_out_info; resize := input_resize; split_start := input_split_start; split_num := input_split_num)
+image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4376,17 +4378,17 @@ image\stb\stbir_resize_split_profile_info(out_info := input_out_info; resize := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_pixels` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `input_w` | `int` | Параметр исходного C-объявления. |
-| `input_h` | `int` | Параметр исходного C-объявления. |
-| `input_stride_in_bytes` | `stbir_int64` | Параметр исходного C-объявления. |
-| `output_pixels` | `unsigned char *` | Параметр исходного C-объявления. |
-| `output_w` | `int` | Параметр исходного C-объявления. |
-| `output_h` | `int` | Параметр исходного C-объявления. |
-| `output_stride_in_bytes` | `stbir_int64` | Параметр исходного C-объявления. |
-| `pixel_type` | `stbir_pixel_layout` | Параметр исходного C-объявления. |
+| `input_pixels` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `input_w` | `int` | — |
+| `input_h` | `int` | — |
+| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `output_pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `output_w` | `int` | — |
+| `output_h` | `int` | — |
+| `output_stride_in_bytes` | `c.stbir_int64` | — |
+| `pixel_type` | `c.stbir_pixel_layout` | — |
 
 ```c
 STBIRDEF unsigned char * stbir_resize_uint8_linear ( const unsigned char * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , unsigned char * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
@@ -4394,10 +4396,10 @@ STBIRDEF unsigned char * stbir_resize_uint8_linear ( const unsigned char * input
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_resize_uint8_linear`](../image.lm2#L68537):**
 
 ```lm2
-image\stb\stbir_resize_uint8_linear(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4412,17 +4414,17 @@ image\stb\stbir_resize_uint8_linear(input_pixels := input_input_pixels; input_w 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input_pixels` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `input_w` | `int` | Параметр исходного C-объявления. |
-| `input_h` | `int` | Параметр исходного C-объявления. |
-| `input_stride_in_bytes` | `stbir_int64` | Параметр исходного C-объявления. |
-| `output_pixels` | `unsigned char *` | Параметр исходного C-объявления. |
-| `output_w` | `int` | Параметр исходного C-объявления. |
-| `output_h` | `int` | Параметр исходного C-объявления. |
-| `output_stride_in_bytes` | `stbir_int64` | Параметр исходного C-объявления. |
-| `pixel_type` | `stbir_pixel_layout` | Параметр исходного C-объявления. |
+| `input_pixels` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `input_w` | `int` | — |
+| `input_h` | `int` | — |
+| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `output_pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `output_w` | `int` | — |
+| `output_h` | `int` | — |
+| `output_stride_in_bytes` | `c.stbir_int64` | — |
+| `pixel_type` | `c.stbir_pixel_layout` | — |
 
 ```c
 STBIRDEF unsigned char * stbir_resize_uint8_srgb ( const unsigned char * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , unsigned char * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
@@ -4435,10 +4437,10 @@ STBIRDEF unsigned char * stbir_resize_uint8_srgb ( const unsigned char * input_p
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_resize_uint8_srgb`](../image.lm2#L68551):**
 
 ```lm2
-image\stb\stbir_resize_uint8_srgb(input_pixels := input_input_pixels; input_w := input_input_w; input_h := input_input_h; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_w := input_output_w; output_h := input_output_h; output_stride_in_bytes := input_output_stride_in_bytes; pixel_type := input_pixel_type)
+image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4451,13 +4453,13 @@ image\stb\stbir_resize_uint8_srgb(input_pixels := input_input_pixels; input_w :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `input_pixels` | `const void *` | Параметр исходного C-объявления. |
-| `input_stride_in_bytes` | `stbir_int64` | Параметр исходного C-объявления. |
-| `output_pixels` | `void *` | Параметр исходного C-объявления. |
-| `output_stride_in_bytes` | `stbir_int64` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `input_pixels` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `output_pixels` | `@` | — |
+| `output_stride_in_bytes` | `c.stbir_int64` | — |
 
 ```c
 STBIRDEF void stbir_set_buffer_ptrs ( STBIR_RESIZE * resize , const void * input_pixels , stbir_int64 input_stride_in_bytes , void * output_pixels , stbir_int64 output_stride_in_bytes )
@@ -4465,10 +4467,10 @@ STBIRDEF void stbir_set_buffer_ptrs ( STBIR_RESIZE * resize , const void * input
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_set_buffer_ptrs`](../image.lm2#L69042):**
 
 ```lm2
-image\stb\stbir_set_buffer_ptrs(resize := input_resize; input_pixels := input_input_pixels; input_stride_in_bytes := input_input_stride_in_bytes; output_pixels := input_output_pixels; output_stride_in_bytes := input_output_stride_in_bytes)
+image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4483,11 +4485,11 @@ image\stb\stbir_set_buffer_ptrs(resize := input_resize; input_pixels := input_in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `input_type` | `stbir_datatype` | Параметр исходного C-объявления. |
-| `output_type` | `stbir_datatype` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `input_type` | `c.stbir_datatype` | — |
+| `output_type` | `c.stbir_datatype` | — |
 
 ```c
 STBIRDEF void stbir_set_datatypes ( STBIR_RESIZE * resize , stbir_datatype input_type , stbir_datatype output_type )
@@ -4495,10 +4497,10 @@ STBIRDEF void stbir_set_datatypes ( STBIR_RESIZE * resize , stbir_datatype input
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_set_datatypes`](../image.lm2#L69085):**
 
 ```lm2
-image\stb\stbir_set_datatypes(resize := input_resize; input_type := input_input_type; output_type := input_output_type)
+image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4513,11 +4515,11 @@ image\stb\stbir_set_datatypes(resize := input_resize; input_type := input_input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `horizontal_edge` | `stbir_edge` | Параметр исходного C-объявления. |
-| `vertical_edge` | `stbir_edge` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `horizontal_edge` | `c.stbir_edge` | — |
+| `vertical_edge` | `c.stbir_edge` | — |
 
 ```c
 STBIRDEF int stbir_set_edgemodes ( STBIR_RESIZE * resize , stbir_edge horizontal_edge , stbir_edge vertical_edge )
@@ -4525,10 +4527,10 @@ STBIRDEF int stbir_set_edgemodes ( STBIR_RESIZE * resize , stbir_edge horizontal
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_set_edgemodes`](../image.lm2#L69099):**
 
 ```lm2
-image\stb\stbir_set_edgemodes(resize := input_resize; horizontal_edge := input_horizontal_edge; vertical_edge := input_vertical_edge)
+image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4543,13 +4545,13 @@ image\stb\stbir_set_edgemodes(resize := input_resize; horizontal_edge := input_h
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `horizontal_filter` | `stbir__kernel_callback *` | Параметр исходного C-объявления. |
-| `horizontal_support` | `stbir__support_callback *` | Параметр исходного C-объявления. |
-| `vertical_filter` | `stbir__kernel_callback *` | Параметр исходного C-объявления. |
-| `vertical_support` | `stbir__support_callback *` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `horizontal_filter` | `@c.stbir__kernel_callback` | — |
+| `horizontal_support` | `@c.stbir__support_callback` | — |
+| `vertical_filter` | `@c.stbir__kernel_callback` | — |
+| `vertical_support` | `@c.stbir__support_callback` | — |
 
 ```c
 STBIRDEF int stbir_set_filter_callbacks ( STBIR_RESIZE * resize , stbir__kernel_callback * horizontal_filter , stbir__support_callback * horizontal_support , stbir__kernel_callback * vertical_filter , stbir__support_callback * vertical_support )
@@ -4559,10 +4561,10 @@ STBIRDEF int stbir_set_filter_callbacks ( STBIR_RESIZE * resize , stbir__kernel_
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_set_filter_callbacks`](../image.lm2#L69267):**
 
 ```lm2
-image\stb\stbir_set_filter_callbacks(resize := input_resize; horizontal_filter := input_horizontal_filter; horizontal_support := input_horizontal_support; vertical_filter := input_vertical_filter; vertical_support := input_vertical_support)
+image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4575,15 +4577,15 @@ image\stb\stbir_set_filter_callbacks(resize := input_resize; horizontal_filter :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `horizontal_filter` | `stbir__kernel_callback_new *` | Параметр исходного C-объявления. |
-| `horizontal_support` | `stbir__support_callback_new *` | Параметр исходного C-объявления. |
-| `horizontal_radius` | `stbir__radius_callback_new *` | Параметр исходного C-объявления. |
-| `vertical_filter` | `stbir__kernel_callback_new *` | Параметр исходного C-объявления. |
-| `vertical_support` | `stbir__support_callback_new *` | Параметр исходного C-объявления. |
-| `vertical_radius` | `stbir__radius_callback_new *` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `horizontal_filter` | `@c.stbir__kernel_callback_new` | — |
+| `horizontal_support` | `@c.stbir__support_callback_new` | — |
+| `horizontal_radius` | `@c.stbir__radius_callback_new` | — |
+| `vertical_filter` | `@c.stbir__kernel_callback_new` | — |
+| `vertical_support` | `@c.stbir__support_callback_new` | — |
+| `vertical_radius` | `@c.stbir__radius_callback_new` | — |
 
 ```c
 STBIRDEF int stbir_set_filter_callbacks_new ( STBIR_RESIZE * resize , stbir__kernel_callback_new * horizontal_filter , stbir__support_callback_new * horizontal_support , stbir__radius_callback_new * horizontal_radius , stbir__kernel_callback_new * vertical_filter , stbir__support_callback_new * vertical_support , stbir__radius_callback_new * vertical_radius )
@@ -4591,10 +4593,10 @@ STBIRDEF int stbir_set_filter_callbacks_new ( STBIR_RESIZE * resize , stbir__ker
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_set_filter_callbacks_new`](../image.lm2#L69247):**
 
 ```lm2
-image\stb\stbir_set_filter_callbacks_new(resize := input_resize; horizontal_filter := input_horizontal_filter; horizontal_support := input_horizontal_support; horizontal_radius := input_horizontal_radius; vertical_filter := input_vertical_filter; vertical_support := input_vertical_support; vertical_radius := input_vertical_radius)
+image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4609,11 +4611,11 @@ image\stb\stbir_set_filter_callbacks_new(resize := input_resize; horizontal_filt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `horizontal_filter` | `stbir_filter` | Параметр исходного C-объявления. |
-| `vertical_filter` | `stbir_filter` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `horizontal_filter` | `c.stbir_filter` | — |
+| `vertical_filter` | `c.stbir_filter` | — |
 
 ```c
 STBIRDEF int stbir_set_filters ( STBIR_RESIZE * resize , stbir_filter horizontal_filter , stbir_filter vertical_filter )
@@ -4621,10 +4623,10 @@ STBIRDEF int stbir_set_filters ( STBIR_RESIZE * resize , stbir_filter horizontal
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_set_filters`](../image.lm2#L69113):**
 
 ```lm2
-image\stb\stbir_set_filters(resize := input_resize; horizontal_filter := input_horizontal_filter; vertical_filter := input_vertical_filter)
+image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4639,13 +4641,13 @@ image\stb\stbir_set_filters(resize := input_resize; horizontal_filter := input_h
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `s0` | `stbir_real` | Параметр исходного C-объявления. |
-| `t0` | `stbir_real` | Параметр исходного C-объявления. |
-| `s1` | `stbir_real` | Параметр исходного C-объявления. |
-| `t1` | `stbir_real` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `s0` | `c.stbir_real` | — |
+| `t0` | `c.stbir_real` | — |
+| `s1` | `c.stbir_real` | — |
+| `t1` | `c.stbir_real` | — |
 
 ```c
 STBIRDEF int stbir_set_input_subrect ( STBIR_RESIZE * resize , stbir_real s0 , stbir_real t0 , stbir_real s1 , stbir_real t1 )
@@ -4653,10 +4655,10 @@ STBIRDEF int stbir_set_input_subrect ( STBIR_RESIZE * resize , stbir_real s0 , s
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_set_input_subrect`](../image.lm2#L69145):**
 
 ```lm2
-image\stb\stbir_set_input_subrect(resize := input_resize; s0 := input_s0; t0 := input_t0; s1 := input_s1; t1 := input_t1)
+image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4671,10 +4673,10 @@ image\stb\stbir_set_input_subrect(resize := input_resize; s0 := input_s0; t0 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `non_pma_alpha_speed_over_quality` | `int` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `non_pma_alpha_speed_over_quality` | `int` | — |
 
 ```c
 STBIRDEF int stbir_set_non_pm_alpha_speed_over_quality ( STBIR_RESIZE * resize , int non_pma_alpha_speed_over_quality )
@@ -4682,10 +4684,10 @@ STBIRDEF int stbir_set_non_pm_alpha_speed_over_quality ( STBIR_RESIZE * resize ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_set_non_pm_alpha_speed_over_quality`](../image.lm2#L69157):**
 
 ```lm2
-image\stb\stbir_set_non_pm_alpha_speed_over_quality(resize := input_resize; non_pma_alpha_speed_over_quality := input_non_pma_alpha_speed_over_quality)
+image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4700,13 +4702,13 @@ image\stb\stbir_set_non_pm_alpha_speed_over_quality(resize := input_resize; non_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `subx` | `int` | Параметр исходного C-объявления. |
-| `suby` | `int` | Параметр исходного C-объявления. |
-| `subw` | `int` | Параметр исходного C-объявления. |
-| `subh` | `int` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `subx` | `int` | — |
+| `suby` | `int` | — |
+| `subw` | `int` | — |
+| `subh` | `int` | — |
 
 ```c
 STBIRDEF int stbir_set_output_pixel_subrect ( STBIR_RESIZE * resize , int subx , int suby , int subw , int subh )
@@ -4714,10 +4716,10 @@ STBIRDEF int stbir_set_output_pixel_subrect ( STBIR_RESIZE * resize , int subx ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_set_output_pixel_subrect`](../image.lm2#L69205):**
 
 ```lm2
-image\stb\stbir_set_output_pixel_subrect(resize := input_resize; subx := input_subx; suby := input_suby; subw := input_subw; subh := input_subh)
+image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4732,11 +4734,11 @@ image\stb\stbir_set_output_pixel_subrect(resize := input_resize; subx := input_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `input_cb` | `stbir_input_callback *` | Параметр исходного C-объявления. |
-| `output_cb` | `stbir_output_callback *` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `input_cb` | `@c.stbir_input_callback` | — |
+| `output_cb` | `@c.stbir_output_callback` | — |
 
 ```c
 STBIRDEF void stbir_set_pixel_callbacks ( STBIR_RESIZE * resize , stbir_input_callback * input_cb , stbir_output_callback * output_cb )
@@ -4744,10 +4746,10 @@ STBIRDEF void stbir_set_pixel_callbacks ( STBIR_RESIZE * resize , stbir_input_ca
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_set_pixel_callbacks`](../image.lm2#L69280):**
 
 ```lm2
-image\stb\stbir_set_pixel_callbacks(resize := input_resize; input_cb := input_input_cb; output_cb := input_output_cb)
+image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4762,11 +4764,11 @@ image\stb\stbir_set_pixel_callbacks(resize := input_resize; input_cb := input_in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `input_pixel_layout` | `stbir_pixel_layout` | Параметр исходного C-объявления. |
-| `output_pixel_layout` | `stbir_pixel_layout` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `input_pixel_layout` | `c.stbir_pixel_layout` | — |
+| `output_pixel_layout` | `c.stbir_pixel_layout` | — |
 
 ```c
 STBIRDEF int stbir_set_pixel_layouts ( STBIR_RESIZE * resize , stbir_pixel_layout input_pixel_layout , stbir_pixel_layout output_pixel_layout )
@@ -4774,10 +4776,10 @@ STBIRDEF int stbir_set_pixel_layouts ( STBIR_RESIZE * resize , stbir_pixel_layou
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_set_pixel_layouts`](../image.lm2#L69127):**
 
 ```lm2
-image\stb\stbir_set_pixel_layouts(resize := input_resize; input_pixel_layout := input_input_pixel_layout; output_pixel_layout := input_output_pixel_layout)
+image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4792,13 +4794,13 @@ image\stb\stbir_set_pixel_layouts(resize := input_resize; input_pixel_layout := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `subx` | `int` | Параметр исходного C-объявления. |
-| `suby` | `int` | Параметр исходного C-объявления. |
-| `subw` | `int` | Параметр исходного C-объявления. |
-| `subh` | `int` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `subx` | `int` | — |
+| `suby` | `int` | — |
+| `subw` | `int` | — |
+| `subh` | `int` | — |
 
 ```c
 STBIRDEF int stbir_set_pixel_subrect ( STBIR_RESIZE * resize , int subx , int suby , int subw , int subh )
@@ -4806,10 +4808,10 @@ STBIRDEF int stbir_set_pixel_subrect ( STBIR_RESIZE * resize , int subx , int su
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_set_pixel_subrect`](../image.lm2#L69214):**
 
 ```lm2
-image\stb\stbir_set_pixel_subrect(resize := input_resize; subx := input_subx; suby := input_suby; subw := input_subw; subh := input_subh)
+image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4824,10 +4826,10 @@ image\stb\stbir_set_pixel_subrect(resize := input_resize; subx := input_subx; su
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `resize` | `STBIR_RESIZE *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `resize` | `@c.STBIR_RESIZE` | — |
+| `user_data` | `@` | — |
 
 ```c
 STBIRDEF void stbir_set_user_data ( STBIR_RESIZE * resize , void * user_data )
@@ -4835,10 +4837,10 @@ STBIRDEF void stbir_set_user_data ( STBIR_RESIZE * resize , void * user_data )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbir_set_user_data`](../image.lm2#L69225):**
 
 ```lm2
-image\stb\stbir_set_user_data(resize := input_resize; user_data := input_user_data)
+image\stb\stbir_set_user_data(input_resize input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4853,11 +4855,11 @@ image\stb\stbir_set_user_data(resize := input_resize; user_data := input_user_da
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `bufferlen` | `size_t` | Параметр исходного C-объявления. |
-| `input` | `const wchar_t *` | Параметр исходного C-объявления. |
+| `buffer` | `@char` | — |
+| `bufferlen` | `size_t` | — |
+| `input` | `c.lmx_base_stb_readonly_wchar_t_fa1c515c6b` | — |
 
 ```c
 STBIWDEF int stbiw_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , const wchar_t * input )
@@ -4865,10 +4867,10 @@ STBIWDEF int stbiw_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , co
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbiw_convert_wchar_to_utf8`](../image.lm2#L70174):**
 
 ```lm2
-image\stb\stbiw_convert_wchar_to_utf8(buffer := input_buffer; bufferlen := input_bufferlen; input := input_input)
+image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4883,13 +4885,13 @@ image\stb\stbiw_convert_wchar_to_utf8(buffer := input_buffer; bufferlen := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `stbrp_context *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `nodes` | `stbrp_node *` | Параметр исходного C-объявления. |
-| `num_nodes` | `int` | Параметр исходного C-объявления. |
+| `context` | `@c.stbrp_context` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `nodes` | `@c.stbrp_node` | — |
+| `num_nodes` | `int` | — |
 
 ```c
 STBRP_DEF void stbrp_init_target ( stbrp_context * context , int width , int height , stbrp_node * nodes , int num_nodes )
@@ -4897,10 +4899,10 @@ STBRP_DEF void stbrp_init_target ( stbrp_context * context , int width , int hei
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbrp_init_target`](../image.lm2#L69660):**
 
 ```lm2
-image\stb\stbrp_init_target(context := input_context; width := input_width; height := input_height; nodes := input_nodes; num_nodes := input_num_nodes)
+image\stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4915,11 +4917,11 @@ image\stb\stbrp_init_target(context := input_context; width := input_width; heig
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `stbrp_context *` | Параметр исходного C-объявления. |
-| `rects` | `stbrp_rect *` | Параметр исходного C-объявления. |
-| `num_rects` | `int` | Параметр исходного C-объявления. |
+| `context` | `@c.stbrp_context` | — |
+| `rects` | `@c.stbrp_rect` | — |
+| `num_rects` | `int` | — |
 
 ```c
 STBRP_DEF int stbrp_pack_rects ( stbrp_context * context , stbrp_rect * rects , int num_rects )
@@ -4929,10 +4931,10 @@ STBRP_DEF int stbrp_pack_rects ( stbrp_context * context , stbrp_rect * rects , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbrp_pack_rects`](../image.lm2#L69675):**
 
 ```lm2
-image\stb\stbrp_pack_rects(context := input_context; rects := input_rects; num_rects := input_num_rects)
+image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4945,10 +4947,10 @@ image\stb\stbrp_pack_rects(context := input_context; rects := input_rects; num_r
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `stbrp_context *` | Параметр исходного C-объявления. |
-| `allow_out_of_mem` | `int` | Параметр исходного C-объявления. |
+| `context` | `@c.stbrp_context` | — |
+| `allow_out_of_mem` | `int` | — |
 
 ```c
 STBRP_DEF void stbrp_setup_allow_out_of_mem ( stbrp_context * context , int allow_out_of_mem )
@@ -4970,10 +4972,10 @@ function "shutdown" нет. memory 'nodes' должна оставаться д�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbrp_setup_allow_out_of_mem`](../image.lm2#L69631):**
 
 ```lm2
-image\stb\stbrp_setup_allow_out_of_mem(context := input_context; allow_out_of_mem := input_allow_out_of_mem)
+image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4986,10 +4988,10 @@ image\stb\stbrp_setup_allow_out_of_mem(context := input_context; allow_out_of_me
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `stbrp_context *` | Параметр исходного C-объявления. |
-| `heuristic` | `int` | Параметр исходного C-объявления. |
+| `context` | `@c.stbrp_context` | — |
+| `heuristic` | `int` | — |
 
 ```c
 STBRP_DEF void stbrp_setup_heuristic ( stbrp_context * context , int heuristic )
@@ -4999,10 +5001,10 @@ STBRP_DEF void stbrp_setup_heuristic ( stbrp_context * context , int heuristic )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbrp_setup_heuristic`](../image.lm2#L69643):**
 
 ```lm2
-image\stb\stbrp_setup_heuristic(context := input_context; heuristic := input_heuristic)
+image\stb\stbrp_setup_heuristic(input_context input_heuristic)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5015,10 +5017,10 @@ image\stb\stbrp_setup_heuristic(context := input_context; heuristic := input_heu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `comma` | `char` | Параметр исходного C-объявления. |
-| `period` | `char` | Параметр исходного C-объявления. |
+| `comma` | `char` | — |
+| `period` | `char` | — |
 
 ```c
 extern void stbsp_set_separators ( char comma , char period )
@@ -5026,10 +5028,10 @@ extern void stbsp_set_separators ( char comma , char period )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbsp_set_separators`](../text.lm2#L8245):**
 
 ```lm2
-text\stb\stbsp_set_separators(comma := input_comma; period := input_period)
+text\stb\stbsp_set_separators(input_comma input_period)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5044,14 +5046,14 @@ text\stb\stbsp_set_separators(comma := input_comma; period := input_period)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `fmt` | `char const *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `buf` | `@char` | — |
+| `count` | `int` | — |
+| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern int stbsp_snprintf ( char * buf , int count , char const * fmt , ... ) __attribute__ ( ( format ( printf , 3 , 4 ) ) )
@@ -5059,7 +5061,7 @@ extern int stbsp_snprintf ( char * buf , int count , char const * fmt , ... ) __
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `stbsp_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [stb_sprintf.h:211](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L211)
 
@@ -5071,13 +5073,13 @@ extern int stbsp_snprintf ( char * buf , int count , char const * fmt , ... ) __
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `fmt` | `char const *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `buf` | `@char` | — |
+| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 extern int stbsp_sprintf ( char * buf , char const * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )
@@ -5085,7 +5087,7 @@ extern int stbsp_sprintf ( char * buf , char const * fmt , ... ) __attribute__ (
 
 **Native result:** `int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `stbsp_sprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [stb_sprintf.h:210](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L210)
 
@@ -5097,12 +5099,12 @@ extern int stbsp_sprintf ( char * buf , char const * fmt , ... ) __attribute__ (
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `fmt` | `char const *` | Параметр исходного C-объявления. |
-| `va` | `va_list` | Параметр исходного C-объявления. |
+| `buf` | `@char` | — |
+| `count` | `int` | — |
+| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `va` | `c.va_list` | — |
 
 ```c
 extern int stbsp_vsnprintf ( char * buf , int count , char const * fmt , va_list va )
@@ -5110,10 +5112,10 @@ extern int stbsp_vsnprintf ( char * buf , int count , char const * fmt , va_list
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbsp_vsnprintf`](../text.lm2#L8293):**
 
 ```lm2
-text\stb\stbsp_vsnprintf(buf := input_buf; count := input_count; fmt := input_fmt; va := input_va)
+text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5128,11 +5130,11 @@ text\stb\stbsp_vsnprintf(buf := input_buf; count := input_count; fmt := input_fm
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `fmt` | `char const *` | Параметр исходного C-объявления. |
-| `va` | `va_list` | Параметр исходного C-объявления. |
+| `buf` | `@char` | — |
+| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `va` | `c.va_list` | — |
 
 ```c
 extern int stbsp_vsprintf ( char * buf , char const * fmt , va_list va )
@@ -5140,10 +5142,10 @@ extern int stbsp_vsprintf ( char * buf , char const * fmt , va_list va )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbsp_vsprintf`](../text.lm2#L8277):**
 
 ```lm2
-text\stb\stbsp_vsprintf(buf := input_buf; fmt := input_fmt; va := input_va)
+text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5158,13 +5160,13 @@ text\stb\stbsp_vsprintf(buf := input_buf; fmt := input_fmt; va := input_va)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callback` | `STBSP_SPRINTFCB *` | Параметр исходного C-объявления. |
-| `user` | `void *` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `fmt` | `char const *` | Параметр исходного C-объявления. |
-| `va` | `va_list` | Параметр исходного C-объявления. |
+| `callback` | `@c.STBSP_SPRINTFCB` | — |
+| `user` | `@` | — |
+| `buf` | `@char` | — |
+| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `va` | `c.va_list` | — |
 
 ```c
 extern int stbsp_vsprintfcb ( STBSP_SPRINTFCB * callback , void * user , char * buf , char const * fmt , va_list va )
@@ -5172,10 +5174,10 @@ extern int stbsp_vsprintfcb ( STBSP_SPRINTFCB * callback , void * user , char * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbsp_vsprintfcb`](../text.lm2#L8263):**
 
 ```lm2
-text\stb\stbsp_vsprintfcb(callback := input_callback; user := input_user; buf := input_buf; fmt := input_fmt; va := input_va)
+text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5190,10 +5192,10 @@ text\stb\stbsp_vsprintfcb(callback := input_callback; user := input_user; buf :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `act` | `enum stbte_action` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `act` | `c.lmx_base_stb_enum_stbte_action_dc1e748446` | — |
 
 ```c
 extern void stbte_action ( stbte_tilemap * tm , enum stbte_action act )
@@ -5201,10 +5203,10 @@ extern void stbte_action ( stbte_tilemap * tm , enum stbte_action act )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_action`](../image.lm2#L69686):**
 
 ```lm2
-image\stb\stbte_action(tm := input_tm; act := input_act)
+image\stb\stbte_action(input_tm input_act)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5219,9 +5221,9 @@ image\stb\stbte_action(tm := input_tm; act := input_act)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
 
 ```c
 extern void stbte_clear_map ( stbte_tilemap * tm )
@@ -5231,10 +5233,10 @@ extern void stbte_clear_map ( stbte_tilemap * tm )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_clear_map`](../image.lm2#L70390):**
 
 ```lm2
-image\stb\stbte_clear_map(tm := input_tm)
+image\stb\stbte_clear_map(input_tm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5247,14 +5249,14 @@ image\stb\stbte_clear_map(tm := input_tm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map_x` | `int` | Параметр исходного C-объявления. |
-| `map_y` | `int` | Параметр исходного C-объявления. |
-| `map_layers` | `int` | Параметр исходного C-объявления. |
-| `spacing_x` | `int` | Параметр исходного C-объявления. |
-| `spacing_y` | `int` | Параметр исходного C-объявления. |
-| `max_tiles` | `int` | Параметр исходного C-объявления. |
+| `map_x` | `int` | — |
+| `map_y` | `int` | — |
+| `map_layers` | `int` | — |
+| `spacing_x` | `int` | — |
+| `spacing_y` | `int` | — |
+| `max_tiles` | `int` | — |
 
 ```c
 extern stbte_tilemap * stbte_create_map ( int map_x , int map_y , int map_layers , int spacing_x , int spacing_y , int max_tiles )
@@ -5266,10 +5268,10 @@ extern stbte_tilemap * stbte_create_map ( int map_x , int map_y , int map_layers
 
 **Native result:** `stbte_tilemap *`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_create_map`](../image.lm2#L68070):**
 
 ```lm2
-image\stb\stbte_create_map(map_x := input_map_x; map_y := input_map_y; map_layers := input_map_layers; spacing_x := input_spacing_x; spacing_y := input_spacing_y; max_tiles := input_max_tiles)
+image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5282,12 +5284,12 @@ image\stb\stbte_create_map(map_x := input_map_x; map_y := input_map_y; map_layer
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `id` | `unsigned short` | Параметр исходного C-объявления. |
-| `layermask` | `unsigned int` | Параметр исходного C-объявления. |
-| `category` | `const char *` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `id` | `c.lmx_base_stb_unsigned_short_a87f2775c6` | — |
+| `layermask` | `unsigned` | — |
+| `category` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
 
 ```c
 extern void stbte_define_tile ( stbte_tilemap * tm , unsigned short id , unsigned int layermask , const char * category )
@@ -5299,10 +5301,10 @@ extern void stbte_define_tile ( stbte_tilemap * tm , unsigned short id , unsigne
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_define_tile`](../image.lm2#L69725):**
 
 ```lm2
-image\stb\stbte_define_tile(tm := input_tm; id := input_id; layermask := input_layermask; category := input_category)
+image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5315,9 +5317,9 @@ image\stb\stbte_define_tile(tm := input_tm; id := input_id; layermask := input_l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
 
 ```c
 extern void stbte_draw ( stbte_tilemap * tm )
@@ -5331,10 +5333,10 @@ extern void stbte_draw ( stbte_tilemap * tm )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_draw`](../image.lm2#L70396):**
 
 ```lm2
-image\stb\stbte_draw(tm := input_tm)
+image\stb\stbte_draw(input_tm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5347,11 +5349,11 @@ image\stb\stbte_draw(tm := input_tm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `max_x` | `int *` | Параметр исходного C-объявления. |
-| `max_y` | `int *` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `max_x` | `@int` | — |
+| `max_y` | `@int` | — |
 
 ```c
 extern void stbte_get_dimensions ( stbte_tilemap * tm , int * max_x , int * max_y )
@@ -5365,10 +5367,10 @@ format файла редактора не существует. Вам прид�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_get_dimensions`](../image.lm2#L69965):**
 
 ```lm2
-image\stb\stbte_get_dimensions(tm := input_tm; max_x := input_max_x; max_y := input_max_y)
+image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5381,13 +5383,13 @@ image\stb\stbte_get_dimensions(tm := input_tm; max_x := input_max_x; max_y := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `destx` | `int *` | Параметр исходного C-объявления. |
-| `desty` | `int *` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `destx` | `@int` | — |
+| `desty` | `@int` | — |
 
 ```c
 extern void stbte_get_link ( stbte_tilemap * tm , int x , int y , int * destx , int * desty )
@@ -5397,10 +5399,10 @@ extern void stbte_get_link ( stbte_tilemap * tm , int x , int y , int * destx , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_get_link`](../image.lm2#L69951):**
 
 ```lm2
-image\stb\stbte_get_link(tm := input_tm; x := input_x; y := input_y; destx := input_destx; desty := input_desty)
+image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5413,11 +5415,11 @@ image\stb\stbte_get_link(tm := input_tm; x := input_x; y := input_y; destx := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 extern float * stbte_get_properties ( stbte_tilemap * tm , int x , int y )
@@ -5427,10 +5429,10 @@ extern float * stbte_get_properties ( stbte_tilemap * tm , int x , int y )
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_get_properties`](../image.lm2#L69807):**
 
 ```lm2
-image\stb\stbte_get_properties(tm := input_tm; x := input_x; y := input_y)
+image\stb\stbte_get_properties(input_tm input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5443,11 +5445,11 @@ image\stb\stbte_get_properties(tm := input_tm; x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 extern short * stbte_get_tile ( stbte_tilemap * tm , int x , int y )
@@ -5457,10 +5459,10 @@ extern short * stbte_get_tile ( stbte_tilemap * tm , int x , int y )
 
 **Native result:** `short *`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_get_tile`](../image.lm2#L69792):**
 
 ```lm2
-image\stb\stbte_get_tile(tm := input_tm; x := input_x; y := input_y)
+image\stb\stbte_get_tile(input_tm input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5473,15 +5475,15 @@ image\stb\stbte_get_tile(tm := input_tm; x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `right` | `int` | Параметр исходного C-объявления. |
-| `down` | `int` | Параметр исходного C-объявления. |
-| `shifted` | `int` | Параметр исходного C-объявления. |
-| `scrollkey` | `int` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `right` | `int` | — |
+| `down` | `int` | — |
+| `shifted` | `int` | — |
+| `scrollkey` | `int` | — |
 
 ```c
 extern void stbte_mouse_button ( stbte_tilemap * tm , int x , int y , int right , int down , int shifted , int scrollkey )
@@ -5489,10 +5491,10 @@ extern void stbte_mouse_button ( stbte_tilemap * tm , int x , int y , int right 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_mouse_button`](../image.lm2#L69932):**
 
 ```lm2
-image\stb\stbte_mouse_button(tm := input_tm; x := input_x; y := input_y; right := input_right; down := input_down; shifted := input_shifted; scrollkey := input_scrollkey)
+image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5507,13 +5509,13 @@ image\stb\stbte_mouse_button(tm := input_tm; x := input_x; y := input_y; right :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `shifted` | `int` | Параметр исходного C-объявления. |
-| `scrollkey` | `int` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `shifted` | `int` | — |
+| `scrollkey` | `int` | — |
 
 ```c
 extern void stbte_mouse_move ( stbte_tilemap * tm , int x , int y , int shifted , int scrollkey )
@@ -5523,10 +5525,10 @@ extern void stbte_mouse_move ( stbte_tilemap * tm , int x , int y , int shifted 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_mouse_move`](../image.lm2#L69911):**
 
 ```lm2
-image\stb\stbte_mouse_move(tm := input_tm; x := input_x; y := input_y; shifted := input_shifted; scrollkey := input_scrollkey)
+image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5539,14 +5541,14 @@ image\stb\stbte_mouse_move(tm := input_tm; x := input_x; y := input_y; shifted :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `sdl_event` | `const void *` | Параметр исходного C-объявления. |
-| `xscale` | `float` | Параметр исходного C-объявления. |
-| `yscale` | `float` | Параметр исходного C-объявления. |
-| `xoffset` | `int` | Параметр исходного C-объявления. |
-| `yoffset` | `int` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `sdl_event` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `xscale` | `float` | — |
+| `yscale` | `float` | — |
+| `xoffset` | `int` | — |
+| `yoffset` | `int` | — |
 
 ```c
 extern void stbte_mouse_sdl ( stbte_tilemap * tm , const void * sdl_event , float xscale , float yscale , int xoffset , int yoffset )
@@ -5561,10 +5563,10 @@ extern void stbte_mouse_sdl ( stbte_tilemap * tm , const void * sdl_event , floa
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_mouse_sdl`](../image.lm2#L69706):**
 
 ```lm2
-image\stb\stbte_mouse_sdl(tm := input_tm; sdl_event := input_sdl_event; xscale := input_xscale; yscale := input_yscale; xoffset := input_xoffset; yoffset := input_yoffset)
+image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5577,12 +5579,12 @@ image\stb\stbte_mouse_sdl(tm := input_tm; sdl_event := input_sdl_event; xscale :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `vscroll` | `int` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `vscroll` | `int` | — |
 
 ```c
 extern void stbte_mouse_wheel ( stbte_tilemap * tm , int x , int y , int vscroll )
@@ -5590,10 +5592,10 @@ extern void stbte_mouse_wheel ( stbte_tilemap * tm , int x , int y , int vscroll
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_mouse_wheel`](../image.lm2#L69822):**
 
 ```lm2
-image\stb\stbte_mouse_wheel(tm := input_tm; x := input_x; y := input_y; vscroll := input_vscroll)
+image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5608,10 +5610,10 @@ image\stb\stbte_mouse_wheel(tm := input_tm; x := input_x; y := input_y; vscroll 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `id` | `short` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `id` | `c.short` | — |
 
 ```c
 extern void stbte_set_background_tile ( stbte_tilemap * tm , short id )
@@ -5625,10 +5627,10 @@ extern void stbte_set_background_tile ( stbte_tilemap * tm , short id )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_set_background_tile`](../image.lm2#L69737):**
 
 ```lm2
-image\stb\stbte_set_background_tile(tm := input_tm; id := input_id)
+image\stb\stbte_set_background_tile(input_tm input_id)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5641,11 +5643,11 @@ image\stb\stbte_set_background_tile(tm := input_tm; id := input_id)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `max_x` | `int` | Параметр исходного C-объявления. |
-| `max_y` | `int` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `max_x` | `int` | — |
+| `max_y` | `int` | — |
 
 ```c
 extern void stbte_set_dimensions ( stbte_tilemap * tm , int max_x , int max_y )
@@ -5655,10 +5657,10 @@ extern void stbte_set_dimensions ( stbte_tilemap * tm , int max_x , int max_y )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_set_dimensions`](../image.lm2#L69778):**
 
 ```lm2
-image\stb\stbte_set_dimensions(tm := input_tm; max_x := input_max_x; max_y := input_max_y)
+image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5671,12 +5673,12 @@ image\stb\stbte_set_dimensions(tm := input_tm; max_x := input_max_x; max_y := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x0` | `int` | Параметр исходного C-объявления. |
-| `y0` | `int` | Параметр исходного C-объявления. |
-| `x1` | `int` | Параметр исходного C-объявления. |
-| `y1` | `int` | Параметр исходного C-объявления. |
+| `x0` | `int` | — |
+| `y0` | `int` | — |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
 
 ```c
 extern void stbte_set_display ( int x0 , int y0 , int x1 , int y1 )
@@ -5686,10 +5688,10 @@ extern void stbte_set_display ( int x0 , int y0 , int x1 , int y1 )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_set_display`](../image.lm2#L68138):**
 
 ```lm2
-image\stb\stbte_set_display(x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1)
+image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5702,11 +5704,11 @@ image\stb\stbte_set_display(x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `layer` | `int` | Параметр исходного C-объявления. |
-| `layername` | `const char *` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `layer` | `int` | — |
+| `layername` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
 
 ```c
 extern void stbte_set_layername ( stbte_tilemap * tm , int layer , const char * layername )
@@ -5716,10 +5718,10 @@ extern void stbte_set_layername ( stbte_tilemap * tm , int layer , const char * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_set_layername`](../image.lm2#L69763):**
 
 ```lm2
-image\stb\stbte_set_layername(tm := input_tm; layer := input_layer; layername := input_layername)
+image\stb\stbte_set_layername(input_tm input_layer input_layername)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5732,13 +5734,13 @@ image\stb\stbte_set_layername(tm := input_tm; layer := input_layer; layername :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `destx` | `int` | Параметр исходного C-объявления. |
-| `desty` | `int` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `destx` | `int` | — |
+| `desty` | `int` | — |
 
 ```c
 extern void stbte_set_link ( stbte_tilemap * tm , int x , int y , int destx , int desty )
@@ -5748,10 +5750,10 @@ extern void stbte_set_link ( stbte_tilemap * tm , int x , int y , int destx , in
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_set_link`](../image.lm2#L69894):**
 
 ```lm2
-image\stb\stbte_set_link(tm := input_tm; x := input_x; y := input_y; destx := input_destx; desty := input_desty)
+image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5764,13 +5766,13 @@ image\stb\stbte_set_link(tm := input_tm; x := input_x; y := input_y; destx := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
-| `val` | `float` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `n` | `int` | — |
+| `val` | `float` | — |
 
 ```c
 extern void stbte_set_property ( stbte_tilemap * tm , int x , int y , int n , float val )
@@ -5780,10 +5782,10 @@ extern void stbte_set_property ( stbte_tilemap * tm , int x , int y , int n , fl
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_set_property`](../image.lm2#L69859):**
 
 ```lm2
-image\stb\stbte_set_property(tm := input_tm; x := input_x; y := input_y; n := input_n; val := input_val)
+image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5796,10 +5798,10 @@ image\stb\stbte_set_property(tm := input_tm; x := input_x; y := input_y; n := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `left` | `int` | Параметр исходного C-объявления. |
-| `right` | `int` | Параметр исходного C-объявления. |
+| `left` | `int` | — |
+| `right` | `int` | — |
 
 ```c
 extern void stbte_set_sidewidths ( int left , int right )
@@ -5809,10 +5811,10 @@ extern void stbte_set_sidewidths ( int left , int right )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_set_sidewidths`](../image.lm2#L68050):**
 
 ```lm2
-image\stb\stbte_set_sidewidths(left := input_left; right := input_right)
+image\stb\stbte_set_sidewidths(input_left input_right)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5825,13 +5827,13 @@ image\stb\stbte_set_sidewidths(left := input_left; right := input_right)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `spacing_x` | `int` | Параметр исходного C-объявления. |
-| `spacing_y` | `int` | Параметр исходного C-объявления. |
-| `palette_spacing_x` | `int` | Параметр исходного C-объявления. |
-| `palette_spacing_y` | `int` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `spacing_x` | `int` | — |
+| `spacing_y` | `int` | — |
+| `palette_spacing_x` | `int` | — |
+| `palette_spacing_y` | `int` | — |
 
 ```c
 extern void stbte_set_spacing ( stbte_tilemap * tm , int spacing_x , int spacing_y , int palette_spacing_x , int palette_spacing_y )
@@ -5841,10 +5843,10 @@ extern void stbte_set_spacing ( stbte_tilemap * tm , int spacing_x , int spacing
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_set_spacing`](../image.lm2#L69877):**
 
 ```lm2
-image\stb\stbte_set_spacing(tm := input_tm; spacing_x := input_spacing_x; spacing_y := input_spacing_y; palette_spacing_x := input_palette_spacing_x; palette_spacing_y := input_palette_spacing_y)
+image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5857,13 +5859,13 @@ image\stb\stbte_set_spacing(tm := input_tm; spacing_x := input_spacing_x; spacin
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `layer` | `int` | Параметр исходного C-объявления. |
-| `tile` | `signed short` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `layer` | `int` | — |
+| `tile` | `c.lmx_base_stb_signed_short_1caa53896c` | — |
 
 ```c
 extern void stbte_set_tile ( stbte_tilemap * tm , int x , int y , int layer , signed short tile )
@@ -5873,10 +5875,10 @@ extern void stbte_set_tile ( stbte_tilemap * tm , int x , int y , int layer , si
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_set_tile`](../image.lm2#L69841):**
 
 ```lm2
-image\stb\stbte_set_tile(tm := input_tm; x := input_x; y := input_y; layer := input_layer; tile := input_tile)
+image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5889,10 +5891,10 @@ image\stb\stbte_set_tile(tm := input_tm; x := input_x; y := input_y; layer := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tm` | `stbte_tilemap *` | Параметр исходного C-объявления. |
-| `time_in_seconds_since_last_frame` | `float` | Параметр исходного C-объявления. |
+| `tm` | `@c.stbte_tilemap` | — |
+| `time_in_seconds_since_last_frame` | `float` | — |
 
 ```c
 extern void stbte_tick ( stbte_tilemap * tm , float time_in_seconds_since_last_frame )
@@ -5900,10 +5902,10 @@ extern void stbte_tick ( stbte_tilemap * tm , float time_in_seconds_since_last_f
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbte_tick`](../image.lm2#L69748):**
 
 ```lm2
-image\stb\stbte_tick(tm := input_tm; time_in_seconds_since_last_frame := input_time_in_seconds_since_last_frame)
+image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5918,17 +5920,17 @@ image\stb\stbte_tick(tm := input_tm; time_in_seconds_since_last_frame := input_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `offset` | `int` | Параметр исходного C-объявления. |
-| `pixel_height` | `float` | Параметр исходного C-объявления. |
-| `pixels` | `unsigned char *` | Параметр исходного C-объявления. |
-| `pw` | `int` | Параметр исходного C-объявления. |
-| `ph` | `int` | Параметр исходного C-объявления. |
-| `first_char` | `int` | Параметр исходного C-объявления. |
-| `num_chars` | `int` | Параметр исходного C-объявления. |
-| `chardata` | `stbtt_bakedchar *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `offset` | `int` | Расположение font (для обычного .ttf используйте offset=0) |
+| `pixel_height` | `float` | Высота font в pixels |
+| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `pw` | `int` | — |
+| `ph` | `int` | Bitmap для заполнения |
+| `first_char` | `int` | — |
+| `num_chars` | `int` | Characters для bake |
+| `chardata` | `@c.stbtt_bakedchar` | — |
 
 ```c
 STBTT_DEF int stbtt_BakeFontBitmap ( const unsigned char * data , int offset , float pixel_height , unsigned char * pixels , int pw , int ph , int first_char , int num_chars , stbtt_bakedchar * chardata )
@@ -5936,17 +5938,15 @@ STBTT_DEF int stbtt_BakeFontBitmap ( const unsigned char * data , int offset , f
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_BakeFontBitmap`](../text.lm2#L2536):**
 
 ```lm2
-text\font\stb\stbtt_BakeFontBitmap(data := input_data; offset := input_offset; pixel_height := input_pixel_height; pixels := input_pixels; pw := input_pw; ph := input_ph; first_char := input_first_char; num_chars := input_num_chars; chardata := input_chardata)
+text\font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height input_pixels input_pw input_ph input_first_char input_num_chars input_chardata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L537)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_truetype.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L537) · [stb_truetype.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L540) · [stb_truetype.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L537) · [stb_truetype.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L539) · [stb_truetype.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L538)
 
 
 <a id="method-capi_ba1ec8be22fdecc7"></a>
@@ -5954,12 +5954,12 @@ text\font\stb\stbtt_BakeFontBitmap(data := input_data; offset := input_offset; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const char *` | Параметр исходного C-объявления. |
-| `len1` | `int` | Параметр исходного C-объявления. |
-| `s2` | `const char *` | Параметр исходного C-объявления. |
-| `len2` | `int` | Параметр исходного C-объявления. |
+| `s1` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `len1` | `int` | — |
+| `s2` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `len2` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_CompareUTF8toUTF16_bigendian ( const char * s1 , int len1 , const char * s2 , int len2 )
@@ -5967,10 +5967,10 @@ STBTT_DEF int stbtt_CompareUTF8toUTF16_bigendian ( const char * s1 , int len1 , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_CompareUTF8toUTF16_bigendian`](../text.lm2#L1600):**
 
 ```lm2
-text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(s1 := input_s1; len1 := input_len1; s2 := input_s2; len2 := input_len2)
+text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 input_len2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5985,10 +5985,10 @@ text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(s1 := input_s1; len1 := input_l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `unicode_codepoint` | `int` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `unicode_codepoint` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_FindGlyphIndex ( const stbtt_fontinfo * info , int unicode_codepoint )
@@ -6002,10 +6002,10 @@ CHARACTER TO GLYPH-INDEX CONVERSION
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_FindGlyphIndex`](../text.lm2#L2030):**
 
 ```lm2
-text\font\stb\stbtt_FindGlyphIndex(info := input_info; unicode_codepoint := input_unicode_codepoint)
+text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6018,11 +6018,11 @@ text\font\stb\stbtt_FindGlyphIndex(info := input_info; unicode_codepoint := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fontdata` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `name` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `flags` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_FindMatchingFont ( const unsigned char * fontdata , const char * name , int flags )
@@ -6062,10 +6062,10 @@ stbtt_GetFontNameString() , что позволит вам самостояте�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_FindMatchingFont`](../text.lm2#L2494):**
 
 ```lm2
-text\font\stb\stbtt_FindMatchingFont(fontdata := input_fontdata; name := input_name; flags := input_flags)
+text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6078,10 +6078,10 @@ text\font\stb\stbtt_FindMatchingFont(fontdata := input_fontdata; name := input_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `gl` | `int` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `gl` | `int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_FindSVGDoc ( const stbtt_fontinfo * info , int gl )
@@ -6091,10 +6091,10 @@ STBTT_DEF unsigned char * stbtt_FindSVGDoc ( const stbtt_fontinfo * info , int g
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_FindSVGDoc`](../text.lm2#L2004):**
 
 ```lm2
-text\font\stb\stbtt_FindSVGDoc(info := input_info; gl := input_gl)
+text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6107,10 +6107,10 @@ text\font\stb\stbtt_FindSVGDoc(info := input_info; gl := input_gl)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bitmap` | `unsigned char *` | Параметр исходного C-объявления. |
-| `userdata` | `void *` | Параметр исходного C-объявления. |
+| `bitmap` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `userdata` | `@` | — |
 
 ```c
 STBTT_DEF void stbtt_FreeBitmap ( unsigned char * bitmap , void * userdata )
@@ -6124,10 +6124,10 @@ BITMAP RENDERING
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_FreeBitmap`](../text.lm2#L2567):**
 
 ```lm2
-text\font\stb\stbtt_FreeBitmap(bitmap := input_bitmap; userdata := input_userdata)
+text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6140,10 +6140,10 @@ text\font\stb\stbtt_FreeBitmap(bitmap := input_bitmap; userdata := input_userdat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bitmap` | `unsigned char *` | Параметр исходного C-объявления. |
-| `userdata` | `void *` | Параметр исходного C-объявления. |
+| `bitmap` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `userdata` | `@` | — |
 
 ```c
 STBTT_DEF void stbtt_FreeSDF ( unsigned char * bitmap , void * userdata )
@@ -6151,10 +6151,10 @@ STBTT_DEF void stbtt_FreeSDF ( unsigned char * bitmap , void * userdata )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_FreeSDF`](../text.lm2#L2573):**
 
 ```lm2
-text\font\stb\stbtt_FreeSDF(bitmap := input_bitmap; userdata := input_userdata)
+text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6169,10 +6169,10 @@ text\font\stb\stbtt_FreeSDF(bitmap := input_bitmap; userdata := input_userdata)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `vertices` | `stbtt_vertex *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `vertices` | `@c.stbtt_vertex` | — |
 
 ```c
 STBTT_DEF void stbtt_FreeShape ( const stbtt_fontinfo * info , stbtt_vertex * vertices )
@@ -6184,10 +6184,10 @@ STBTT_DEF void stbtt_FreeShape ( const stbtt_fontinfo * info , stbtt_vertex * ve
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_FreeShape`](../text.lm2#L2328):**
 
 ```lm2
-text\font\stb\stbtt_FreeShape(info := input_info; vertices := input_vertices)
+text\font\stb\stbtt_FreeShape(input_info input_vertices)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6200,16 +6200,16 @@ text\font\stb\stbtt_FreeShape(info := input_info; vertices := input_vertices)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chardata` | `const stbtt_bakedchar *` | Параметр исходного C-объявления. |
-| `pw` | `int` | Параметр исходного C-объявления. |
-| `ph` | `int` | Параметр исходного C-объявления. |
-| `char_index` | `int` | Параметр исходного C-объявления. |
-| `xpos` | `float *` | Параметр исходного C-объявления. |
-| `ypos` | `float *` | Параметр исходного C-объявления. |
-| `q` | `stbtt_aligned_quad *` | Параметр исходного C-объявления. |
-| `opengl_fillrule` | `int` | Параметр исходного C-объявления. |
+| `chardata` | `c.lmx_base_stb_readonly_stbtt_bakedchar_a3b0f78236` | — |
+| `pw` | `int` | — |
+| `ph` | `int` | Те же данные, что выше |
+| `char_index` | `int` | Character для отображения |
+| `xpos` | `@float` | — |
+| `ypos` | `@float` | Pointers на текущую позицию в пространстве screen pixels |
+| `q` | `@c.stbtt_aligned_quad` | Выход: quad для рисования |
+| `opengl_fillrule` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetBakedQuad ( const stbtt_bakedchar * chardata , int pw , int ph , int char_index , float * xpos , float * ypos , stbtt_aligned_quad * q , int opengl_fillrule )
@@ -6217,17 +6217,15 @@ STBTT_DEF void stbtt_GetBakedQuad ( const stbtt_bakedchar * chardata , int pw , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetBakedQuad`](../text.lm2#L1623):**
 
 ```lm2
-text\font\stb\stbtt_GetBakedQuad(chardata := input_chardata; pw := input_pw; ph := input_ph; char_index := input_char_index; xpos := input_xpos; ypos := input_ypos; q := input_q; opengl_fillrule := input_opengl_fillrule)
+text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_opengl_fillrule)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L553)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [stb_truetype.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L553) · [stb_truetype.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L554) · [stb_truetype.h:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L553) · [stb_truetype.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L556) · [stb_truetype.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L555)
 
 
 <a id="method-capi_b2fcb8f5df8f3f61"></a>
@@ -6235,16 +6233,16 @@ text\font\stb\stbtt_GetBakedQuad(chardata := input_chardata; pw := input_pw; ph 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `codepoint` | `int` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
-| `xoff` | `int *` | Параметр исходного C-объявления. |
-| `yoff` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `codepoint` | `int` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `xoff` | `@int` | — |
+| `yoff` | `@int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetCodepointBitmap ( const stbtt_fontinfo * info , float scale_x , float scale_y , int codepoint , int * width , int * height , int * xoff , int * yoff )
@@ -6254,10 +6252,10 @@ STBTT_DEF unsigned char * stbtt_GetCodepointBitmap ( const stbtt_fontinfo * info
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetCodepointBitmap`](../text.lm2#L1911):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmap(info := input_info; scale_x := input_scale_x; scale_y := input_scale_y; codepoint := input_codepoint; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y input_codepoint input_width input_height input_xoff input_yoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6270,16 +6268,16 @@ text\font\stb\stbtt_GetCodepointBitmap(info := input_info; scale_x := input_scal
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `codepoint` | `int` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `ix0` | `int *` | Параметр исходного C-объявления. |
-| `iy0` | `int *` | Параметр исходного C-объявления. |
-| `ix1` | `int *` | Параметр исходного C-объявления. |
-| `iy1` | `int *` | Параметр исходного C-объявления. |
+| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `codepoint` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `ix0` | `@int` | — |
+| `iy0` | `@int` | — |
+| `ix1` | `@int` | — |
+| `iy1` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetCodepointBitmapBox ( const stbtt_fontinfo * font , int codepoint , float scale_x , float scale_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
@@ -6289,10 +6287,10 @@ STBTT_DEF void stbtt_GetCodepointBitmapBox ( const stbtt_fontinfo * font , int c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetCodepointBitmapBox`](../text.lm2#L2081):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmapBox(font := input_font; codepoint := input_codepoint; scale_x := input_scale_x; scale_y := input_scale_y; ix0 := input_ix0; iy0 := input_iy0; ix1 := input_ix1; iy1 := input_iy1)
+text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6305,18 +6303,18 @@ text\font\stb\stbtt_GetCodepointBitmapBox(font := input_font; codepoint := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `codepoint` | `int` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `shift_x` | `float` | Параметр исходного C-объявления. |
-| `shift_y` | `float` | Параметр исходного C-объявления. |
-| `ix0` | `int *` | Параметр исходного C-объявления. |
-| `iy0` | `int *` | Параметр исходного C-объявления. |
-| `ix1` | `int *` | Параметр исходного C-объявления. |
-| `iy1` | `int *` | Параметр исходного C-объявления. |
+| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `codepoint` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `ix0` | `@int` | — |
+| `iy0` | `@int` | — |
+| `ix1` | `@int` | — |
+| `iy1` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetCodepointBitmapBoxSubpixel ( const stbtt_fontinfo * font , int codepoint , float scale_x , float scale_y , float shift_x , float shift_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
@@ -6326,10 +6324,10 @@ STBTT_DEF void stbtt_GetCodepointBitmapBoxSubpixel ( const stbtt_fontinfo * font
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetCodepointBitmapBoxSubpixel`](../text.lm2#L2133):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(font := input_font; codepoint := input_codepoint; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; ix0 := input_ix0; iy0 := input_iy0; ix1 := input_ix1; iy1 := input_iy1)
+text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6342,18 +6340,18 @@ text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(font := input_font; codepoint 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `shift_x` | `float` | Параметр исходного C-объявления. |
-| `shift_y` | `float` | Параметр исходного C-объявления. |
-| `codepoint` | `int` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
-| `xoff` | `int *` | Параметр исходного C-объявления. |
-| `yoff` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `codepoint` | `int` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `xoff` | `@int` | — |
+| `yoff` | `@int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetCodepointBitmapSubpixel ( const stbtt_fontinfo * info , float scale_x , float scale_y , float shift_x , float shift_y , int codepoint , int * width , int * height , int * xoff , int * yoff )
@@ -6365,10 +6363,10 @@ xoff/yoff — это offset в пикселях от начала координ
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetCodepointBitmapSubpixel`](../text.lm2#L1859):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmapSubpixel(info := input_info; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; codepoint := input_codepoint; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6381,14 +6379,14 @@ text\font\stb\stbtt_GetCodepointBitmapSubpixel(info := input_info; scale_x := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `codepoint` | `int` | Параметр исходного C-объявления. |
-| `x0` | `int *` | Параметр исходного C-объявления. |
-| `y0` | `int *` | Параметр исходного C-объявления. |
-| `x1` | `int *` | Параметр исходного C-объявления. |
-| `y1` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `codepoint` | `int` | — |
+| `x0` | `@int` | — |
+| `y0` | `@int` | — |
+| `x1` | `@int` | — |
+| `y1` | `@int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetCodepointBox ( const stbtt_fontinfo * info , int codepoint , int * x0 , int * y0 , int * x1 , int * y1 )
@@ -6398,10 +6396,10 @@ STBTT_DEF int stbtt_GetCodepointBox ( const stbtt_fontinfo * info , int codepoin
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetCodepointBox`](../text.lm2#L2210):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBox(info := input_info; codepoint := input_codepoint; x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1)
+text\font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0 input_x1 input_y1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6414,12 +6412,12 @@ text\font\stb\stbtt_GetCodepointBox(info := input_info; codepoint := input_codep
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `codepoint` | `int` | Параметр исходного C-объявления. |
-| `advanceWidth` | `int *` | Параметр исходного C-объявления. |
-| `leftSideBearing` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `codepoint` | `int` | — |
+| `advanceWidth` | `@int` | — |
+| `leftSideBearing` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetCodepointHMetrics ( const stbtt_fontinfo * info , int codepoint , int * advanceWidth , int * leftSideBearing )
@@ -6431,10 +6429,10 @@ STBTT_DEF void stbtt_GetCodepointHMetrics ( const stbtt_fontinfo * info , int co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetCodepointHMetrics`](../text.lm2#L2245):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointHMetrics(info := input_info; codepoint := input_codepoint; advanceWidth := input_advanceWidth; leftSideBearing := input_leftSideBearing)
+text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6447,11 +6445,11 @@ text\font\stb\stbtt_GetCodepointHMetrics(info := input_info; codepoint := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `ch1` | `int` | Параметр исходного C-объявления. |
-| `ch2` | `int` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `ch1` | `int` | — |
+| `ch2` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetCodepointKernAdvance ( const stbtt_fontinfo * info , int ch1 , int ch2 )
@@ -6461,10 +6459,10 @@ leftSideBearing — это offset от текущего горизонтальн
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetCodepointKernAdvance`](../text.lm2#L2176):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointKernAdvance(info := input_info; ch1 := input_ch1; ch2 := input_ch2)
+text\font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6477,18 +6475,18 @@ text\font\stb\stbtt_GetCodepointKernAdvance(info := input_info; ch1 := input_ch1
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `scale` | `float` | Параметр исходного C-объявления. |
-| `codepoint` | `int` | Параметр исходного C-объявления. |
-| `padding` | `int` | Параметр исходного C-объявления. |
-| `onedge_value` | `unsigned char` | Параметр исходного C-объявления. |
-| `pixel_dist_scale` | `float` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
-| `xoff` | `int *` | Параметр исходного C-объявления. |
-| `yoff` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `scale` | `float` | — |
+| `codepoint` | `int` | — |
+| `padding` | `int` | — |
+| `onedge_value` | `c.lmx_base_stb_unsigned_char_60a4c884d4` | — |
+| `pixel_dist_scale` | `float` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `xoff` | `@int` | — |
+| `yoff` | `@int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetCodepointSDF ( const stbtt_fontinfo * info , float scale , int codepoint , int padding , unsigned char onedge_value , float pixel_dist_scale , int * width , int * height , int * xoff , int * yoff )
@@ -6496,10 +6494,10 @@ STBTT_DEF unsigned char * stbtt_GetCodepointSDF ( const stbtt_fontinfo * info , 
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetCodepointSDF`](../text.lm2#L1963):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointSDF(info := input_info; scale := input_scale; codepoint := input_codepoint; padding := input_padding; onedge_value := input_onedge_value; pixel_dist_scale := input_pixel_dist_scale; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+text\font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6514,11 +6512,11 @@ text\font\stb\stbtt_GetCodepointSDF(info := input_info; scale := input_scale; co
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `unicode_codepoint` | `int` | Параметр исходного C-объявления. |
-| `svg` | `const char * *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `unicode_codepoint` | `int` | — |
+| `svg` | `c.lmx_base_stb_readonly_char_602e42481f` | — |
 
 ```c
 STBTT_DEF int stbtt_GetCodepointSVG ( const stbtt_fontinfo * info , int unicode_codepoint , const char * * svg )
@@ -6526,10 +6524,10 @@ STBTT_DEF int stbtt_GetCodepointSVG ( const stbtt_fontinfo * info , int unicode_
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetCodepointSVG`](../text.lm2#L2057):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointSVG(info := input_info; unicode_codepoint := input_unicode_codepoint; svg := input_svg)
+text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6544,11 +6542,11 @@ text\font\stb\stbtt_GetCodepointSVG(info := input_info; unicode_codepoint := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `unicode_codepoint` | `int` | Параметр исходного C-объявления. |
-| `vertices` | `stbtt_vertex * *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `unicode_codepoint` | `int` | — |
+| `vertices` | `@@c.stbtt_vertex` | — |
 
 ```c
 STBTT_DEF int stbtt_GetCodepointShape ( const stbtt_fontinfo * info , int unicode_codepoint , stbtt_vertex * * vertices )
@@ -6558,10 +6556,10 @@ STBTT_DEF int stbtt_GetCodepointShape ( const stbtt_fontinfo * info , int unicod
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetCodepointShape`](../text.lm2#L2302):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointShape(info := input_info; unicode_codepoint := input_unicode_codepoint; vertices := input_vertices)
+text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_vertices)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6574,13 +6572,13 @@ text\font\stb\stbtt_GetCodepointShape(info := input_info; unicode_codepoint := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `x0` | `int *` | Параметр исходного C-объявления. |
-| `y0` | `int *` | Параметр исходного C-объявления. |
-| `x1` | `int *` | Параметр исходного C-объявления. |
-| `y1` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `x0` | `@int` | — |
+| `y0` | `@int` | — |
+| `x1` | `@int` | — |
+| `y1` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetFontBoundingBox ( const stbtt_fontinfo * info , int * x0 , int * y0 , int * x1 , int * y1 )
@@ -6592,10 +6590,10 @@ STBTT_DEF void stbtt_GetFontBoundingBox ( const stbtt_fontinfo * info , int * x0
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetFontBoundingBox`](../text.lm2#L2450):**
 
 ```lm2
-text\font\stb\stbtt_GetFontBoundingBox(info := input_info; x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1)
+text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6608,12 +6606,12 @@ text\font\stb\stbtt_GetFontBoundingBox(info := input_info; x0 := input_x0; y0 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `vertTypoAscender` | `int *` | Параметр исходного C-объявления. |
-| `vertTypoDescender` | `int *` | Параметр исходного C-объявления. |
-| `vertTypoLineGap` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `vertTypoAscender` | `@int` | — |
+| `vertTypoDescender` | `@int` | — |
+| `vertTypoLineGap` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetFontHMetrics ( const stbtt_fontinfo * info , int * vertTypoAscender , int * vertTypoDescender , int * vertTypoLineGap )
@@ -6623,10 +6621,10 @@ STBTT_DEF void stbtt_GetFontHMetrics ( const stbtt_fontinfo * info , int * vertT
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetFontHMetrics`](../text.lm2#L2431):**
 
 ```lm2
-text\font\stb\stbtt_GetFontHMetrics(info := input_info; vertTypoAscender := input_vertTypoAscender; vertTypoDescender := input_vertTypoDescender; vertTypoLineGap := input_vertTypoLineGap)
+text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vertTypoDescender input_vertTypoLineGap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6639,11 +6637,11 @@ text\font\stb\stbtt_GetFontHMetrics(info := input_info; vertTypoAscender := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `output_buffer` | `char *` | Параметр исходного C-объявления. |
-| `output_buffer_len` | `size_t` | Параметр исходного C-объявления. |
+| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output_buffer` | `@char` | — |
+| `output_buffer_len` | `size_t` | — |
 
 ```c
 STBTT_DEF int stbtt_GetFontNameDefault ( const stbtt_fontinfo * font , char * output_buffer , size_t output_buffer_len )
@@ -6657,10 +6655,10 @@ http://www.microsoft.com/typography/otspec/name.htm
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetFontNameDefault`](../text.lm2#L2344):**
 
 ```lm2
-text\font\stb\stbtt_GetFontNameDefault(font := input_font; output_buffer := input_output_buffer; output_buffer_len := input_output_buffer_len)
+text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6673,14 +6671,14 @@ text\font\stb\stbtt_GetFontNameDefault(font := input_font; output_buffer := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `length` | `int *` | Параметр исходного C-объявления. |
-| `platformID` | `int` | Параметр исходного C-объявления. |
-| `encodingID` | `int` | Параметр исходного C-объявления. |
-| `languageID` | `int` | Параметр исходного C-объявления. |
-| `nameID` | `int` | Параметр исходного C-объявления. |
+| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `length` | `@int` | — |
+| `platformID` | `int` | — |
+| `encodingID` | `int` | — |
+| `languageID` | `int` | — |
+| `nameID` | `int` | — |
 
 ```c
 STBTT_DEF const char * stbtt_GetFontNameString ( const stbtt_fontinfo * font , int * length , int platformID , int encodingID , int languageID , int nameID )
@@ -6690,10 +6688,10 @@ STBTT_DEF const char * stbtt_GetFontNameString ( const stbtt_fontinfo * font , i
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetFontNameString`](../text.lm2#L2366):**
 
 ```lm2
-text\font\stb\stbtt_GetFontNameString(font := input_font; length := input_length; platformID := input_platformID; encodingID := input_encodingID; languageID := input_languageID; nameID := input_nameID)
+text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID input_encodingID input_languageID input_nameID)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6706,10 +6704,10 @@ text\font\stb\stbtt_GetFontNameString(font := input_font; length := input_length
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `index` | `int` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `index` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetFontOffsetForIndex ( const unsigned char * data , int index )
@@ -6719,10 +6717,10 @@ STBTT_DEF int stbtt_GetFontOffsetForIndex ( const unsigned char * data , int ind
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetFontOffsetForIndex`](../text.lm2#L2510):**
 
 ```lm2
-text\font\stb\stbtt_GetFontOffsetForIndex(data := input_data; index := input_index)
+text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6735,11 +6733,11 @@ text\font\stb\stbtt_GetFontOffsetForIndex(data := input_data; index := input_ind
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `position` | `int *` | Параметр исходного C-объявления. |
-| `thickness` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `position` | `@int` | — |
+| `thickness` | `@int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetFontUnderlineMetrics ( const stbtt_fontinfo * info , int * position , int * thickness )
@@ -6749,10 +6747,10 @@ STBTT_DEF int stbtt_GetFontUnderlineMetrics ( const stbtt_fontinfo * info , int 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetFontUnderlineMetrics`](../text.lm2#L2381):**
 
 ```lm2
-text\font\stb\stbtt_GetFontUnderlineMetrics(info := input_info; position := input_position; thickness := input_thickness)
+text\font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thickness)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6765,12 +6763,12 @@ text\font\stb\stbtt_GetFontUnderlineMetrics(info := input_info; position := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `ascent` | `int *` | Параметр исходного C-объявления. |
-| `descent` | `int *` | Параметр исходного C-объявления. |
-| `lineGap` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `ascent` | `@int` | — |
+| `descent` | `@int` | — |
+| `lineGap` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetFontVMetrics ( const stbtt_fontinfo * info , int * ascent , int * descent , int * lineGap )
@@ -6780,10 +6778,10 @@ STBTT_DEF void stbtt_GetFontVMetrics ( const stbtt_fontinfo * info , int * ascen
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetFontVMetrics`](../text.lm2#L2398):**
 
 ```lm2
-text\font\stb\stbtt_GetFontVMetrics(info := input_info; ascent := input_ascent; descent := input_descent; lineGap := input_lineGap)
+text\font\stb\stbtt_GetFontVMetrics(input_info input_ascent input_descent input_lineGap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6796,12 +6794,12 @@ text\font\stb\stbtt_GetFontVMetrics(info := input_info; ascent := input_ascent; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `typoAscent` | `int *` | Параметр исходного C-объявления. |
-| `typoDescent` | `int *` | Параметр исходного C-объявления. |
-| `typoLineGap` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `typoAscent` | `@int` | — |
+| `typoDescent` | `@int` | — |
+| `typoLineGap` | `@int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetFontVMetricsOS2 ( const stbtt_fontinfo * info , int * typoAscent , int * typoDescent , int * typoLineGap )
@@ -6809,10 +6807,10 @@ STBTT_DEF int stbtt_GetFontVMetricsOS2 ( const stbtt_fontinfo * info , int * typ
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetFontVMetricsOS2`](../text.lm2#L2413):**
 
 ```lm2
-text\font\stb\stbtt_GetFontVMetricsOS2(info := input_info; typoAscent := input_typoAscent; typoDescent := input_typoDescent; typoLineGap := input_typoLineGap)
+text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDescent input_typoLineGap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6827,16 +6825,16 @@ text\font\stb\stbtt_GetFontVMetricsOS2(info := input_info; typoAscent := input_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `glyph` | `int` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
-| `xoff` | `int *` | Параметр исходного C-объявления. |
-| `yoff` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `glyph` | `int` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `xoff` | `@int` | — |
+| `yoff` | `@int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphBitmap ( const stbtt_fontinfo * info , float scale_x , float scale_y , int glyph , int * width , int * height , int * xoff , int * yoff )
@@ -6848,10 +6846,10 @@ STBTT_DEF unsigned char * stbtt_GetGlyphBitmap ( const stbtt_fontinfo * info , f
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetGlyphBitmap`](../text.lm2#L1935):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmap(info := input_info; scale_x := input_scale_x; scale_y := input_scale_y; glyph := input_glyph; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6864,16 +6862,16 @@ text\font\stb\stbtt_GetGlyphBitmap(info := input_info; scale_x := input_scale_x;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `glyph` | `int` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `ix0` | `int *` | Параметр исходного C-объявления. |
-| `iy0` | `int *` | Параметр исходного C-объявления. |
-| `ix1` | `int *` | Параметр исходного C-объявления. |
-| `iy1` | `int *` | Параметр исходного C-объявления. |
+| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `ix0` | `@int` | — |
+| `iy0` | `@int` | — |
+| `ix1` | `@int` | — |
+| `iy1` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetGlyphBitmapBox ( const stbtt_fontinfo * font , int glyph , float scale_x , float scale_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
@@ -6881,10 +6879,10 @@ STBTT_DEF void stbtt_GetGlyphBitmapBox ( const stbtt_fontinfo * font , int glyph
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetGlyphBitmapBox`](../text.lm2#L2103):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmapBox(font := input_font; glyph := input_glyph; scale_x := input_scale_x; scale_y := input_scale_y; ix0 := input_ix0; iy0 := input_iy0; ix1 := input_ix1; iy1 := input_iy1)
+text\font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6899,18 +6897,18 @@ text\font\stb\stbtt_GetGlyphBitmapBox(font := input_font; glyph := input_glyph; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `font` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `glyph` | `int` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `shift_x` | `float` | Параметр исходного C-объявления. |
-| `shift_y` | `float` | Параметр исходного C-объявления. |
-| `ix0` | `int *` | Параметр исходного C-объявления. |
-| `iy0` | `int *` | Параметр исходного C-объявления. |
-| `ix1` | `int *` | Параметр исходного C-объявления. |
-| `iy1` | `int *` | Параметр исходного C-объявления. |
+| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `ix0` | `@int` | — |
+| `iy0` | `@int` | — |
+| `ix1` | `@int` | — |
+| `iy1` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetGlyphBitmapBoxSubpixel ( const stbtt_fontinfo * font , int glyph , float scale_x , float scale_y , float shift_x , float shift_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
@@ -6918,10 +6916,10 @@ STBTT_DEF void stbtt_GetGlyphBitmapBoxSubpixel ( const stbtt_fontinfo * font , i
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetGlyphBitmapBoxSubpixel`](../text.lm2#L2159):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(font := input_font; glyph := input_glyph; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; ix0 := input_ix0; iy0 := input_iy0; ix1 := input_ix1; iy1 := input_iy1)
+text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6936,18 +6934,18 @@ text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(font := input_font; glyph := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `shift_x` | `float` | Параметр исходного C-объявления. |
-| `shift_y` | `float` | Параметр исходного C-объявления. |
-| `glyph` | `int` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
-| `xoff` | `int *` | Параметр исходного C-объявления. |
-| `yoff` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `glyph` | `int` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `xoff` | `@int` | — |
+| `yoff` | `@int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphBitmapSubpixel ( const stbtt_fontinfo * info , float scale_x , float scale_y , float shift_x , float shift_y , int glyph , int * width , int * height , int * xoff , int * yoff )
@@ -6955,10 +6953,10 @@ STBTT_DEF unsigned char * stbtt_GetGlyphBitmapSubpixel ( const stbtt_fontinfo * 
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetGlyphBitmapSubpixel`](../text.lm2#L1886):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmapSubpixel(info := input_info; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; glyph := input_glyph; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+text\font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_glyph input_width input_height input_xoff input_yoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6973,14 +6971,14 @@ text\font\stb\stbtt_GetGlyphBitmapSubpixel(info := input_info; scale_x := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `glyph_index` | `int` | Параметр исходного C-объявления. |
-| `x0` | `int *` | Параметр исходного C-объявления. |
-| `y0` | `int *` | Параметр исходного C-объявления. |
-| `x1` | `int *` | Параметр исходного C-объявления. |
-| `y1` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph_index` | `int` | — |
+| `x0` | `@int` | — |
+| `y0` | `@int` | — |
+| `x1` | `@int` | — |
+| `y1` | `@int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetGlyphBox ( const stbtt_fontinfo * info , int glyph_index , int * x0 , int * y0 , int * x1 , int * y1 )
@@ -6988,10 +6986,10 @@ STBTT_DEF int stbtt_GetGlyphBox ( const stbtt_fontinfo * info , int glyph_index 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetGlyphBox`](../text.lm2#L2229):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBox(info := input_info; glyph_index := input_glyph_index; x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1)
+text\font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 input_x1 input_y1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7006,12 +7004,12 @@ text\font\stb\stbtt_GetGlyphBox(info := input_info; glyph_index := input_glyph_i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `glyph_index` | `int` | Параметр исходного C-объявления. |
-| `advanceWidth` | `int *` | Параметр исходного C-объявления. |
-| `leftSideBearing` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph_index` | `int` | — |
+| `advanceWidth` | `@int` | — |
+| `leftSideBearing` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetGlyphHMetrics ( const stbtt_fontinfo * info , int glyph_index , int * advanceWidth , int * leftSideBearing )
@@ -7021,10 +7019,10 @@ STBTT_DEF void stbtt_GetGlyphHMetrics ( const stbtt_fontinfo * info , int glyph_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetGlyphHMetrics`](../text.lm2#L2274):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphHMetrics(info := input_info; glyph_index := input_glyph_index; advanceWidth := input_advanceWidth; leftSideBearing := input_leftSideBearing)
+text\font\stb\stbtt_GetGlyphHMetrics(input_info input_glyph_index input_advanceWidth input_leftSideBearing)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7037,11 +7035,11 @@ text\font\stb\stbtt_GetGlyphHMetrics(info := input_info; glyph_index := input_gl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `glyph1` | `int` | Параметр исходного C-объявления. |
-| `glyph2` | `int` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph1` | `int` | — |
+| `glyph2` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetGlyphKernAdvance ( const stbtt_fontinfo * info , int glyph1 , int glyph2 )
@@ -7049,10 +7047,10 @@ STBTT_DEF int stbtt_GetGlyphKernAdvance ( const stbtt_fontinfo * info , int glyp
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetGlyphKernAdvance`](../text.lm2#L2189):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphKernAdvance(info := input_info; glyph1 := input_glyph1; glyph2 := input_glyph2)
+text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7067,18 +7065,18 @@ text\font\stb\stbtt_GetGlyphKernAdvance(info := input_info; glyph1 := input_glyp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `scale` | `float` | Параметр исходного C-объявления. |
-| `glyph` | `int` | Параметр исходного C-объявления. |
-| `padding` | `int` | Параметр исходного C-объявления. |
-| `onedge_value` | `unsigned char` | Параметр исходного C-объявления. |
-| `pixel_dist_scale` | `float` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
-| `xoff` | `int *` | Параметр исходного C-объявления. |
-| `yoff` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `scale` | `float` | — |
+| `glyph` | `int` | — |
+| `padding` | `int` | — |
+| `onedge_value` | `c.lmx_base_stb_unsigned_char_60a4c884d4` | — |
+| `pixel_dist_scale` | `float` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `xoff` | `@int` | — |
+| `yoff` | `@int` | — |
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphSDF ( const stbtt_fontinfo * info , float scale , int glyph , int padding , unsigned char onedge_value , float pixel_dist_scale , int * width , int * height , int * xoff , int * yoff )
@@ -7088,10 +7086,10 @@ STBTT_DEF unsigned char * stbtt_GetGlyphSDF ( const stbtt_fontinfo * info , floa
 
 **Native result:** `unsigned char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetGlyphSDF`](../text.lm2#L1991):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphSDF(info := input_info; scale := input_scale; glyph := input_glyph; padding := input_padding; onedge_value := input_onedge_value; pixel_dist_scale := input_pixel_dist_scale; width := input_width; height := input_height; xoff := input_xoff; yoff := input_yoff)
+text\font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7104,11 +7102,11 @@ text\font\stb\stbtt_GetGlyphSDF(info := input_info; scale := input_scale; glyph 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `gl` | `int` | Параметр исходного C-объявления. |
-| `svg` | `const char * *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `gl` | `int` | — |
+| `svg` | `c.lmx_base_stb_readonly_char_602e42481f` | — |
 
 ```c
 STBTT_DEF int stbtt_GetGlyphSVG ( const stbtt_fontinfo * info , int gl , const char * * svg )
@@ -7116,10 +7114,10 @@ STBTT_DEF int stbtt_GetGlyphSVG ( const stbtt_fontinfo * info , int gl , const c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetGlyphSVG`](../text.lm2#L2044):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphSVG(info := input_info; gl := input_gl; svg := input_svg)
+text\font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7134,11 +7132,11 @@ text\font\stb\stbtt_GetGlyphSVG(info := input_info; gl := input_gl; svg := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `glyph_index` | `int` | Параметр исходного C-объявления. |
-| `vertices` | `stbtt_vertex * *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph_index` | `int` | — |
+| `vertices` | `@@c.stbtt_vertex` | — |
 
 ```c
 STBTT_DEF int stbtt_GetGlyphShape ( const stbtt_fontinfo * info , int glyph_index , stbtt_vertex * * vertices )
@@ -7146,10 +7144,10 @@ STBTT_DEF int stbtt_GetGlyphShape ( const stbtt_fontinfo * info , int glyph_inde
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetGlyphShape`](../text.lm2#L2288):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphShape(info := input_info; glyph_index := input_glyph_index; vertices := input_vertices)
+text\font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7164,12 +7162,12 @@ text\font\stb\stbtt_GetGlyphShape(info := input_info; glyph_index := input_glyph
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `glyph_index` | `int` | Параметр исходного C-объявления. |
-| `advanceHeight` | `int *` | Параметр исходного C-объявления. |
-| `topSideBearing` | `int *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph_index` | `int` | — |
+| `advanceHeight` | `@int` | — |
+| `topSideBearing` | `@int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetGlyphVMetrics ( const stbtt_fontinfo * info , int glyph_index , int * advanceHeight , int * topSideBearing )
@@ -7177,10 +7175,10 @@ STBTT_DEF void stbtt_GetGlyphVMetrics ( const stbtt_fontinfo * info , int glyph_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetGlyphVMetrics`](../text.lm2#L2259):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphVMetrics(info := input_info; glyph_index := input_glyph_index; advanceHeight := input_advanceHeight; topSideBearing := input_topSideBearing)
+text\font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceHeight input_topSideBearing)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7195,11 +7193,11 @@ text\font\stb\stbtt_GetGlyphVMetrics(info := input_info; glyph_index := input_gl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `table` | `stbtt_kerningentry *` | Параметр исходного C-объявления. |
-| `table_length` | `int` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `table` | `@c.stbtt_kerningentry` | — |
+| `table_length` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_GetKerningTable ( const stbtt_fontinfo * info , stbtt_kerningentry * table , int table_length )
@@ -7207,10 +7205,10 @@ STBTT_DEF int stbtt_GetKerningTable ( const stbtt_fontinfo * info , stbtt_kernin
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetKerningTable`](../text.lm2#L2316):**
 
 ```lm2
-text\font\stb\stbtt_GetKerningTable(info := input_info; table := input_table; table_length := input_table_length)
+text\font\stb\stbtt_GetKerningTable(input_info input_table input_table_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7225,9 +7223,9 @@ text\font\stb\stbtt_GetKerningTable(info := input_info; table := input_table; ta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
 
 ```c
 STBTT_DEF int stbtt_GetKerningTableLength ( const stbtt_fontinfo * info )
@@ -7235,10 +7233,10 @@ STBTT_DEF int stbtt_GetKerningTableLength ( const stbtt_fontinfo * info )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetKerningTableLength`](../text.lm2#L1573):**
 
 ```lm2
-text\font\stb\stbtt_GetKerningTableLength(info := input_info)
+text\font\stb\stbtt_GetKerningTableLength(input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7253,9 +7251,9 @@ text\font\stb\stbtt_GetKerningTableLength(info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const unsigned char *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
 
 ```c
 STBTT_DEF int stbtt_GetNumberOfFonts ( const unsigned char * data )
@@ -7267,10 +7265,10 @@ FONT LOADING
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetNumberOfFonts`](../text.lm2#L1584):**
 
 ```lm2
-text\font\stb\stbtt_GetNumberOfFonts(data := input_data)
+text\font\stb\stbtt_GetNumberOfFonts(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7283,16 +7281,16 @@ text\font\stb\stbtt_GetNumberOfFonts(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chardata` | `const stbtt_packedchar *` | Параметр исходного C-объявления. |
-| `pw` | `int` | Параметр исходного C-объявления. |
-| `ph` | `int` | Параметр исходного C-объявления. |
-| `char_index` | `int` | Параметр исходного C-объявления. |
-| `xpos` | `float *` | Параметр исходного C-объявления. |
-| `ypos` | `float *` | Параметр исходного C-объявления. |
-| `q` | `stbtt_aligned_quad *` | Параметр исходного C-объявления. |
-| `align_to_integer` | `int` | Параметр исходного C-объявления. |
+| `chardata` | `c.lmx_base_stb_readonly_stbtt_packedchar_f885680d42` | — |
+| `pw` | `int` | — |
+| `ph` | `int` | Те же данные, что выше |
+| `char_index` | `int` | Character для отображения |
+| `xpos` | `@float` | — |
+| `ypos` | `@float` | Pointers на текущую позицию в пространстве screen pixels |
+| `q` | `@c.stbtt_aligned_quad` | Выход: quad для рисования |
+| `align_to_integer` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_GetPackedQuad ( const stbtt_packedchar * chardata , int pw , int ph , int char_index , float * xpos , float * ypos , stbtt_aligned_quad * q , int align_to_integer )
@@ -7302,15 +7300,15 @@ STBTT_DEF void stbtt_GetPackedQuad ( const stbtt_packedchar * chardata , int pw 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetPackedQuad`](../text.lm2#L2476):**
 
 ```lm2
-text\font\stb\stbtt_GetPackedQuad(chardata := input_chardata; pw := input_pw; ph := input_ph; char_index := input_char_index; xpos := input_xpos; ypos := input_ypos; q := input_q; align_to_integer := input_align_to_integer)
+text\font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_align_to_integer)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:656](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L656) · [stb_truetype.h:661](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L661)
+Источник: [stb_truetype.h:656](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L656) · [stb_truetype.h:661](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L661) · [stb_truetype.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L662) · [stb_truetype.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L661) · [stb_truetype.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L664) · [stb_truetype.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L663)
 
 
 <a id="method-capi_e8233bff2977512d"></a>
@@ -7318,14 +7316,14 @@ text\font\stb\stbtt_GetPackedQuad(chardata := input_chardata; pw := input_pw; ph
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fontdata` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `index` | `int` | Параметр исходного C-объявления. |
-| `size` | `float` | Параметр исходного C-объявления. |
-| `ascent` | `float *` | Параметр исходного C-объявления. |
-| `descent` | `float *` | Параметр исходного C-объявления. |
-| `lineGap` | `float *` | Параметр исходного C-объявления. |
+| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `index` | `int` | — |
+| `size` | `float` | — |
+| `ascent` | `@float` | — |
+| `descent` | `@float` | — |
+| `lineGap` | `@float` | — |
 
 ```c
 STBTT_DEF void stbtt_GetScaledFontVMetrics ( const unsigned char * fontdata , int index , float size , float * ascent , float * descent , float * lineGap )
@@ -7333,10 +7331,10 @@ STBTT_DEF void stbtt_GetScaledFontVMetrics ( const unsigned char * fontdata , in
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_GetScaledFontVMetrics`](../text.lm2#L2555):**
 
 ```lm2
-text\font\stb\stbtt_GetScaledFontVMetrics(fontdata := input_fontdata; index := input_index; size := input_size; ascent := input_ascent; descent := input_descent; lineGap := input_lineGap)
+text\font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size input_ascent input_descent input_lineGap)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7351,11 +7349,11 @@ text\font\stb\stbtt_GetScaledFontVMetrics(fontdata := input_fontdata; index := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `data` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `offset` | `int` | Параметр исходного C-объявления. |
+| `info` | `@c.stbtt_fontinfo` | — |
+| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `offset` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_InitFont ( stbtt_fontinfo * info , const unsigned char * data , int offset )
@@ -7363,10 +7361,10 @@ STBTT_DEF int stbtt_InitFont ( stbtt_fontinfo * info , const unsigned char * dat
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_InitFont`](../text.lm2#L2619):**
 
 ```lm2
-text\font\stb\stbtt_InitFont(info := input_info; data := input_data; offset := input_offset)
+text\font\stb\stbtt_InitFont(input_info input_data input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7381,10 +7379,10 @@ text\font\stb\stbtt_InitFont(info := input_info; data := input_data; offset := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `glyph_index` | `int` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `glyph_index` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_IsGlyphEmpty ( const stbtt_fontinfo * info , int glyph_index )
@@ -7392,10 +7390,10 @@ STBTT_DEF int stbtt_IsGlyphEmpty ( const stbtt_fontinfo * info , int glyph_index
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_IsGlyphEmpty`](../text.lm2#L2015):**
 
 ```lm2
-text\font\stb\stbtt_IsGlyphEmpty(info := input_info; glyph_index := input_glyph_index)
+text\font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7410,16 +7408,16 @@ text\font\stb\stbtt_IsGlyphEmpty(info := input_info; glyph_index := input_glyph_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `output` | `unsigned char *` | Параметр исходного C-объявления. |
-| `out_w` | `int` | Параметр исходного C-объявления. |
-| `out_h` | `int` | Параметр исходного C-объявления. |
-| `out_stride` | `int` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `codepoint` | `int` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `out_w` | `int` | — |
+| `out_h` | `int` | — |
+| `out_stride` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `codepoint` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_MakeCodepointBitmap ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , int codepoint )
@@ -7429,10 +7427,10 @@ STBTT_DEF void stbtt_MakeCodepointBitmap ( const stbtt_fontinfo * info , unsigne
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_MakeCodepointBitmap`](../text.lm2#L1703):**
 
 ```lm2
-text\font\stb\stbtt_MakeCodepointBitmap(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; codepoint := input_codepoint)
+text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_codepoint)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7445,18 +7443,18 @@ text\font\stb\stbtt_MakeCodepointBitmap(info := input_info; output := input_outp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `output` | `unsigned char *` | Параметр исходного C-объявления. |
-| `out_w` | `int` | Параметр исходного C-объявления. |
-| `out_h` | `int` | Параметр исходного C-объявления. |
-| `out_stride` | `int` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `shift_x` | `float` | Параметр исходного C-объявления. |
-| `shift_y` | `float` | Параметр исходного C-объявления. |
-| `codepoint` | `int` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `out_w` | `int` | — |
+| `out_h` | `int` | — |
+| `out_stride` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `codepoint` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_MakeCodepointBitmapSubpixel ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int codepoint )
@@ -7466,10 +7464,10 @@ STBTT_DEF void stbtt_MakeCodepointBitmapSubpixel ( const stbtt_fontinfo * info ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_MakeCodepointBitmapSubpixel`](../text.lm2#L1653):**
 
 ```lm2
-text\font\stb\stbtt_MakeCodepointBitmapSubpixel(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; codepoint := input_codepoint)
+text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7482,22 +7480,22 @@ text\font\stb\stbtt_MakeCodepointBitmapSubpixel(info := input_info; output := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `output` | `unsigned char *` | Параметр исходного C-объявления. |
-| `out_w` | `int` | Параметр исходного C-объявления. |
-| `out_h` | `int` | Параметр исходного C-объявления. |
-| `out_stride` | `int` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `shift_x` | `float` | Параметр исходного C-объявления. |
-| `shift_y` | `float` | Параметр исходного C-объявления. |
-| `oversample_x` | `int` | Параметр исходного C-объявления. |
-| `oversample_y` | `int` | Параметр исходного C-объявления. |
-| `sub_x` | `float *` | Параметр исходного C-объявления. |
-| `sub_y` | `float *` | Параметр исходного C-объявления. |
-| `codepoint` | `int` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `out_w` | `int` | — |
+| `out_h` | `int` | — |
+| `out_stride` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `oversample_x` | `int` | — |
+| `oversample_y` | `int` | — |
+| `sub_x` | `@float` | — |
+| `sub_y` | `@float` | — |
+| `codepoint` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_MakeCodepointBitmapSubpixelPrefilter ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int oversample_x , int oversample_y , float * sub_x , float * sub_y , int codepoint )
@@ -7507,10 +7505,10 @@ STBTT_DEF void stbtt_MakeCodepointBitmapSubpixelPrefilter ( const stbtt_fontinfo
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_MakeCodepointBitmapSubpixelPrefilter`](../text.lm2#L1795):**
 
 ```lm2
-text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; oversample_x := input_oversample_x; oversample_y := input_oversample_y; sub_x := input_sub_x; sub_y := input_sub_y; codepoint := input_codepoint)
+text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_codepoint)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7523,16 +7521,16 @@ text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(info := input_info; out
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `output` | `unsigned char *` | Параметр исходного C-объявления. |
-| `out_w` | `int` | Параметр исходного C-объявления. |
-| `out_h` | `int` | Параметр исходного C-объявления. |
-| `out_stride` | `int` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `glyph` | `int` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `out_w` | `int` | — |
+| `out_h` | `int` | — |
+| `out_stride` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `glyph` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_MakeGlyphBitmap ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , int glyph )
@@ -7540,10 +7538,10 @@ STBTT_DEF void stbtt_MakeGlyphBitmap ( const stbtt_fontinfo * info , unsigned ch
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_MakeGlyphBitmap`](../text.lm2#L1725):**
 
 ```lm2
-text\font\stb\stbtt_MakeGlyphBitmap(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; glyph := input_glyph)
+text\font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_glyph)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7558,18 +7556,18 @@ text\font\stb\stbtt_MakeGlyphBitmap(info := input_info; output := input_output; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `output` | `unsigned char *` | Параметр исходного C-объявления. |
-| `out_w` | `int` | Параметр исходного C-объявления. |
-| `out_h` | `int` | Параметр исходного C-объявления. |
-| `out_stride` | `int` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `shift_x` | `float` | Параметр исходного C-объявления. |
-| `shift_y` | `float` | Параметр исходного C-объявления. |
-| `glyph` | `int` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `out_w` | `int` | — |
+| `out_h` | `int` | — |
+| `out_stride` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `glyph` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_MakeGlyphBitmapSubpixel ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int glyph )
@@ -7577,10 +7575,10 @@ STBTT_DEF void stbtt_MakeGlyphBitmapSubpixel ( const stbtt_fontinfo * info , uns
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_MakeGlyphBitmapSubpixel`](../text.lm2#L1679):**
 
 ```lm2
-text\font\stb\stbtt_MakeGlyphBitmapSubpixel(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; glyph := input_glyph)
+text\font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_glyph)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7595,22 +7593,22 @@ text\font\stb\stbtt_MakeGlyphBitmapSubpixel(info := input_info; output := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `output` | `unsigned char *` | Параметр исходного C-объявления. |
-| `out_w` | `int` | Параметр исходного C-объявления. |
-| `out_h` | `int` | Параметр исходного C-объявления. |
-| `out_stride` | `int` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `shift_x` | `float` | Параметр исходного C-объявления. |
-| `shift_y` | `float` | Параметр исходного C-объявления. |
-| `oversample_x` | `int` | Параметр исходного C-объявления. |
-| `oversample_y` | `int` | Параметр исходного C-объявления. |
-| `sub_x` | `float *` | Параметр исходного C-объявления. |
-| `sub_y` | `float *` | Параметр исходного C-объявления. |
-| `glyph` | `int` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `out_w` | `int` | — |
+| `out_h` | `int` | — |
+| `out_stride` | `int` | — |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | — |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | — |
+| `oversample_x` | `int` | — |
+| `oversample_y` | `int` | — |
+| `sub_x` | `@float` | — |
+| `sub_y` | `@float` | — |
+| `glyph` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_MakeGlyphBitmapSubpixelPrefilter ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int oversample_x , int oversample_y , float * sub_x , float * sub_y , int glyph )
@@ -7618,10 +7616,10 @@ STBTT_DEF void stbtt_MakeGlyphBitmapSubpixelPrefilter ( const stbtt_fontinfo * i
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_MakeGlyphBitmapSubpixelPrefilter`](../text.lm2#L1760):**
 
 ```lm2
-text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(info := input_info; output := input_output; out_w := input_out_w; out_h := input_out_h; out_stride := input_out_stride; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; oversample_x := input_oversample_x; oversample_y := input_oversample_y; sub_x := input_sub_x; sub_y := input_sub_y; glyph := input_glyph)
+text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_glyph)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7636,15 +7634,15 @@ text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(info := input_info; output 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Параметр исходного C-объявления. |
-| `pixels` | `unsigned char *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `stride_in_bytes` | `int` | Параметр исходного C-объявления. |
-| `padding` | `int` | Параметр исходного C-объявления. |
-| `alloc_context` | `void *` | Параметр исходного C-объявления. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `stride_in_bytes` | `int` | — |
+| `padding` | `int` | — |
+| `alloc_context` | `@` | — |
 
 ```c
 STBTT_DEF int stbtt_PackBegin ( stbtt_pack_context * spc , unsigned char * pixels , int width , int height , int stride_in_bytes , int padding , void * alloc_context )
@@ -7652,10 +7650,10 @@ STBTT_DEF int stbtt_PackBegin ( stbtt_pack_context * spc , unsigned char * pixel
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_PackBegin`](../text.lm2#L2709):**
 
 ```lm2
-text\font\stb\stbtt_PackBegin(spc := input_spc; pixels := input_pixels; width := input_width; height := input_height; stride_in_bytes := input_stride_in_bytes; padding := input_padding; alloc_context := input_alloc_context)
+text\font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height input_stride_in_bytes input_padding input_alloc_context)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7670,9 +7668,9 @@ text\font\stb\stbtt_PackBegin(spc := input_spc; pixels := input_pixels; width :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Параметр исходного C-объявления. |
+| `spc` | `@c.stbtt_pack_context` | — |
 
 ```c
 STBTT_DEF void stbtt_PackEnd ( stbtt_pack_context * spc )
@@ -7684,10 +7682,10 @@ STBTT_DEF void stbtt_PackEnd ( stbtt_pack_context * spc )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_PackEnd`](../text.lm2#L2764):**
 
 ```lm2
-text\font\stb\stbtt_PackEnd(spc := input_spc)
+text\font\stb\stbtt_PackEnd(input_spc)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7700,15 +7698,15 @@ text\font\stb\stbtt_PackEnd(spc := input_spc)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Параметр исходного C-объявления. |
-| `fontdata` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `font_index` | `int` | Параметр исходного C-объявления. |
-| `font_size` | `float` | Параметр исходного C-объявления. |
-| `first_unicode_char_in_range` | `int` | Параметр исходного C-объявления. |
-| `num_chars_in_range` | `int` | Параметр исходного C-объявления. |
-| `chardata_for_range` | `stbtt_packedchar *` | Параметр исходного C-объявления. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `font_index` | `int` | — |
+| `font_size` | `float` | — |
+| `first_unicode_char_in_range` | `int` | — |
+| `num_chars_in_range` | `int` | — |
+| `chardata_for_range` | `@c.stbtt_packedchar` | — |
 
 ```c
 STBTT_DEF int stbtt_PackFontRange ( stbtt_pack_context * spc , const unsigned char * fontdata , int font_index , float font_size , int first_unicode_char_in_range , int num_chars_in_range , stbtt_packedchar * chardata_for_range )
@@ -7718,10 +7716,10 @@ STBTT_DEF int stbtt_PackFontRange ( stbtt_pack_context * spc , const unsigned ch
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_PackFontRange`](../text.lm2#L2687):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRange(spc := input_spc; fontdata := input_fontdata; font_index := input_font_index; font_size := input_font_size; first_unicode_char_in_range := input_first_unicode_char_in_range; num_chars_in_range := input_num_chars_in_range; chardata_for_range := input_chardata_for_range)
+text\font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index input_font_size input_first_unicode_char_in_range input_num_chars_in_range input_chardata_for_range)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7734,13 +7732,13 @@ text\font\stb\stbtt_PackFontRange(spc := input_spc; fontdata := input_fontdata; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Параметр исходного C-объявления. |
-| `fontdata` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `font_index` | `int` | Параметр исходного C-объявления. |
-| `ranges` | `stbtt_pack_range *` | Параметр исходного C-объявления. |
-| `num_ranges` | `int` | Параметр исходного C-объявления. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `font_index` | `int` | — |
+| `ranges` | `@c.stbtt_pack_range` | — |
+| `num_ranges` | `int` | — |
 
 ```c
 STBTT_DEF int stbtt_PackFontRanges ( stbtt_pack_context * spc , const unsigned char * fontdata , int font_index , stbtt_pack_range * ranges , int num_ranges )
@@ -7748,10 +7746,10 @@ STBTT_DEF int stbtt_PackFontRanges ( stbtt_pack_context * spc , const unsigned c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_PackFontRanges`](../text.lm2#L2664):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRanges(spc := input_spc; fontdata := input_fontdata; font_index := input_font_index; ranges := input_ranges; num_ranges := input_num_ranges)
+text\font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index input_ranges input_num_ranges)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7766,13 +7764,13 @@ text\font\stb\stbtt_PackFontRanges(spc := input_spc; fontdata := input_fontdata;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Параметр исходного C-объявления. |
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `ranges` | `stbtt_pack_range *` | Параметр исходного C-объявления. |
-| `num_ranges` | `int` | Параметр исходного C-объявления. |
-| `rects` | `stbrp_rect *` | Параметр исходного C-объявления. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `ranges` | `@c.stbtt_pack_range` | — |
+| `num_ranges` | `int` | — |
+| `rects` | `@c.stbrp_rect` | — |
 
 ```c
 STBTT_DEF int stbtt_PackFontRangesGatherRects ( stbtt_pack_context * spc , const stbtt_fontinfo * info , stbtt_pack_range * ranges , int num_ranges , stbrp_rect * rects )
@@ -7780,10 +7778,10 @@ STBTT_DEF int stbtt_PackFontRangesGatherRects ( stbtt_pack_context * spc , const
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_PackFontRangesGatherRects`](../text.lm2#L2637):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRangesGatherRects(spc := input_spc; info := input_info; ranges := input_ranges; num_ranges := input_num_ranges; rects := input_rects)
+text\font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges input_num_ranges input_rects)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7798,11 +7796,11 @@ text\font\stb\stbtt_PackFontRangesGatherRects(spc := input_spc; info := input_in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Параметр исходного C-объявления. |
-| `rects` | `stbrp_rect *` | Параметр исходного C-объявления. |
-| `num_rects` | `int` | Параметр исходного C-объявления. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `rects` | `@c.stbrp_rect` | — |
+| `num_rects` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_PackFontRangesPackRects ( stbtt_pack_context * spc , stbrp_rect * rects , int num_rects )
@@ -7810,10 +7808,10 @@ STBTT_DEF void stbtt_PackFontRangesPackRects ( stbtt_pack_context * spc , stbrp_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_PackFontRangesPackRects`](../text.lm2#L2735):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRangesPackRects(spc := input_spc; rects := input_rects; num_rects := input_num_rects)
+text\font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rects)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7828,13 +7826,13 @@ text\font\stb\stbtt_PackFontRangesPackRects(spc := input_spc; rects := input_rec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Параметр исходного C-объявления. |
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `ranges` | `stbtt_pack_range *` | Параметр исходного C-объявления. |
-| `num_ranges` | `int` | Параметр исходного C-объявления. |
-| `rects` | `stbrp_rect *` | Параметр исходного C-объявления. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `ranges` | `@c.stbtt_pack_range` | — |
+| `num_ranges` | `int` | — |
+| `rects` | `@c.stbrp_rect` | — |
 
 ```c
 STBTT_DEF int stbtt_PackFontRangesRenderIntoRects ( stbtt_pack_context * spc , const stbtt_fontinfo * info , stbtt_pack_range * ranges , int num_ranges , stbrp_rect * rects )
@@ -7842,10 +7840,10 @@ STBTT_DEF int stbtt_PackFontRangesRenderIntoRects ( stbtt_pack_context * spc , c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_PackFontRangesRenderIntoRects`](../text.lm2#L2646):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRangesRenderIntoRects(spc := input_spc; info := input_info; ranges := input_ranges; num_ranges := input_num_ranges; rects := input_rects)
+text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ranges input_num_ranges input_rects)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7860,11 +7858,11 @@ text\font\stb\stbtt_PackFontRangesRenderIntoRects(spc := input_spc; info := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Параметр исходного C-объявления. |
-| `h_oversample` | `unsigned int` | Параметр исходного C-объявления. |
-| `v_oversample` | `unsigned int` | Параметр исходного C-объявления. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `h_oversample` | `unsigned` | — |
+| `v_oversample` | `unsigned` | — |
 
 ```c
 STBTT_DEF void stbtt_PackSetOversampling ( stbtt_pack_context * spc , unsigned int h_oversample , unsigned int v_oversample )
@@ -7874,10 +7872,10 @@ STBTT_DEF void stbtt_PackSetOversampling ( stbtt_pack_context * spc , unsigned i
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_PackSetOversampling`](../text.lm2#L2751):**
 
 ```lm2
-text\font\stb\stbtt_PackSetOversampling(spc := input_spc; h_oversample := input_h_oversample; v_oversample := input_v_oversample)
+text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_oversample)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7890,10 +7888,10 @@ text\font\stb\stbtt_PackSetOversampling(spc := input_spc; h_oversample := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `spc` | `stbtt_pack_context *` | Параметр исходного C-объявления. |
-| `skip` | `int` | Параметр исходного C-объявления. |
+| `spc` | `@c.stbtt_pack_context` | — |
+| `skip` | `int` | — |
 
 ```c
 STBTT_DEF void stbtt_PackSetSkipMissingCodepoints ( stbtt_pack_context * spc , int skip )
@@ -7908,10 +7906,10 @@ STBTT_DEF void stbtt_PackSetSkipMissingCodepoints ( stbtt_pack_context * spc , i
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_PackSetSkipMissingCodepoints`](../text.lm2#L2722):**
 
 ```lm2
-text\font\stb\stbtt_PackSetSkipMissingCodepoints(spc := input_spc; skip := input_skip)
+text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7924,20 +7922,20 @@ text\font\stb\stbtt_PackSetSkipMissingCodepoints(spc := input_spc; skip := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `stbtt__bitmap *` | Параметр исходного C-объявления. |
-| `flatness_in_pixels` | `float` | Параметр исходного C-объявления. |
-| `vertices` | `stbtt_vertex *` | Параметр исходного C-объявления. |
-| `num_verts` | `int` | Параметр исходного C-объявления. |
-| `scale_x` | `float` | Параметр исходного C-объявления. |
-| `scale_y` | `float` | Параметр исходного C-объявления. |
-| `shift_x` | `float` | Параметр исходного C-объявления. |
-| `shift_y` | `float` | Параметр исходного C-объявления. |
-| `x_off` | `int` | Параметр исходного C-объявления. |
-| `y_off` | `int` | Параметр исходного C-объявления. |
-| `invert` | `int` | Параметр исходного C-объявления. |
-| `userdata` | `void *` | Параметр исходного C-объявления. |
+| `result` | `@c.stbtt__bitmap` | 1-channel bitmap для рисования |
+| `flatness_in_pixels` | `float` | Допустимая ошибка curve в pixels |
+| `vertices` | `@c.stbtt_vertex` | Array vertices, определяющих shape |
+| `num_verts` | `int` | Число vertices в указанном выше array |
+| `scale_x` | `float` | — |
+| `scale_y` | `float` | Scale, применяемый к входным vertices |
+| `shift_x` | `float` | — |
+| `shift_y` | `float` | Перенос, применяемый к входным vertices |
+| `x_off` | `int` | — |
+| `y_off` | `int` | Дополнительный перенос, применяемый к входу |
+| `invert` | `int` | При ненулевом значении shape отражается по вертикали |
+| `userdata` | `@` | — |
 
 ```c
 STBTT_DEF void stbtt_Rasterize ( stbtt__bitmap * result , float flatness_in_pixels , stbtt_vertex * vertices , int num_verts , float scale_x , float scale_y , float shift_x , float shift_y , int x_off , int y_off , int invert , void * userdata )
@@ -7947,15 +7945,15 @@ STBTT_DEF void stbtt_Rasterize ( stbtt__bitmap * result , float flatness_in_pixe
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_Rasterize`](../text.lm2#L2605):**
 
 ```lm2
-text\font\stb\stbtt_Rasterize(result := input_result; flatness_in_pixels := input_flatness_in_pixels; vertices := input_vertices; num_verts := input_num_verts; scale_x := input_scale_x; scale_y := input_scale_y; shift_x := input_shift_x; shift_y := input_shift_y; x_off := input_x_off; y_off := input_y_off; invert := input_invert; userdata := input_userdata)
+text\font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertices input_num_verts input_scale_x input_scale_y input_shift_x input_shift_y input_x_off input_y_off input_invert input_userdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [stb_truetype.h:947](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L947) · [stb_truetype.h:948](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L948)
+Источник: [stb_truetype.h:947](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L947) · [stb_truetype.h:948](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L948) · [stb_truetype.h:949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L949) · [stb_truetype.h:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L955) · [stb_truetype.h:951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L951) · [stb_truetype.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L948) · [stb_truetype.h:952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L952) · [stb_truetype.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L953) · [stb_truetype.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L950) · [stb_truetype.h:954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L954)
 
 
 <a id="method-capi_24bd89dac92d4325"></a>
@@ -7963,10 +7961,10 @@ text\font\stb\stbtt_Rasterize(result := input_result; flatness_in_pixels := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `pixels` | `float` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `pixels` | `float` | — |
 
 ```c
 STBTT_DEF float stbtt_ScaleForMappingEmToPixels ( const stbtt_fontinfo * info , float pixels )
@@ -7976,10 +7974,10 @@ STBTT_DEF float stbtt_ScaleForMappingEmToPixels ( const stbtt_fontinfo * info , 
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_ScaleForMappingEmToPixels`](../text.lm2#L1809):**
 
 ```lm2
-text\font\stb\stbtt_ScaleForMappingEmToPixels(info := input_info; pixels := input_pixels)
+text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7992,10 +7990,10 @@ text\font\stb\stbtt_ScaleForMappingEmToPixels(info := input_info; pixels := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `pixels` | `float` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `pixels` | `float` | — |
 
 ```c
 STBTT_DEF float stbtt_ScaleForPixelHeight ( const stbtt_fontinfo * info , float pixels )
@@ -8009,10 +8007,10 @@ CHARACTER PROPERTIES
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_ScaleForPixelHeight`](../text.lm2#L1818):**
 
 ```lm2
-text\font\stb\stbtt_ScaleForPixelHeight(info := input_info; pixels := input_pixels)
+text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8025,10 +8023,10 @@ text\font\stb\stbtt_ScaleForPixelHeight(info := input_info; pixels := input_pixe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `const stbtt_fontinfo *` | Параметр исходного C-объявления. |
-| `pixels` | `float` | Параметр исходного C-объявления. |
+| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `pixels` | `float` | — |
 
 ```c
 STBTT_DEF float stbtt_ScaleForPixelWidth ( const stbtt_fontinfo * info , float pixels )
@@ -8038,10 +8036,10 @@ STBTT_DEF float stbtt_ScaleForPixelWidth ( const stbtt_fontinfo * info , float p
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`stbtt_ScaleForPixelWidth`](../text.lm2#L1828):**
 
 ```lm2
-text\font\stb\stbtt_ScaleForPixelWidth(info := input_info; pixels := input_pixels)
+text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8054,10 +8052,10 @@ text\font\stb\stbtt_ScaleForPixelWidth(info := input_info; pixels := input_pixel
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
-| `bounds` | `float [ 2 ] [ 3 ]` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `bounds` | `c.lmx_base_stb_float_2_3_d8b52270d5` | — |
 
 ```c
 STBVXDEC void stbvox_get_bounds ( stbvox_mesh_maker * mm , float bounds [ 2 ] [ 3 ] )
@@ -8067,10 +8065,10 @@ STBVXDEC void stbvox_get_bounds ( stbvox_mesh_maker * mm , float bounds [ 2 ] [ 
 
 **Native result:** `STBVXDEC void`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_get_bounds`](../image.lm2#L69979):**
 
 ```lm2
-image\stb\stbvox_get_bounds(mm := input_mm; bounds := input_bounds)
+image\stb\stbvox_get_bounds(input_mm input_bounds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8083,9 +8081,9 @@ image\stb\stbvox_get_bounds(mm := input_mm; bounds := input_bounds)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
 
 ```c
 STBVXDEC int stbvox_get_buffer_count ( stbvox_mesh_maker * mm )
@@ -8105,10 +8103,10 @@ STBVXDEC int stbvox_get_buffer_count ( stbvox_mesh_maker * mm )
 
 **Native result:** `STBVXDEC int`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_get_buffer_count`](../image.lm2#L70409):**
 
 ```lm2
-image\stb\stbvox_get_buffer_count(mm := input_mm)
+image\stb\stbvox_get_buffer_count(input_mm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8121,10 +8119,10 @@ image\stb\stbvox_get_buffer_count(mm := input_mm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
-| `slot` | `int` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `slot` | `int` | — |
 
 ```c
 STBVXDEC int stbvox_get_buffer_size_per_quad ( stbvox_mesh_maker * mm , int slot )
@@ -8134,10 +8132,10 @@ STBVXDEC int stbvox_get_buffer_size_per_quad ( stbvox_mesh_maker * mm , int slot
 
 **Native result:** `STBVXDEC int`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_get_buffer_size_per_quad`](../image.lm2#L70037):**
 
 ```lm2
-image\stb\stbvox_get_buffer_size_per_quad(mm := input_mm; slot := input_slot)
+image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8160,7 +8158,7 @@ STBVXDEC char * stbvox_get_fragment_shader ( void )
 
 **Native result:** `STBVXDEC char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_get_fragment_shader`](../image.lm2#L70231):**
 
 ```lm2
 image\stb\stbvox_get_fragment_shader()
@@ -8186,7 +8184,7 @@ STBVXDEC char * stbvox_get_fragment_shader_alpha_only ( void )
 
 **Native result:** `STBVXDEC char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_get_fragment_shader_alpha_only`](../image.lm2#L70238):**
 
 ```lm2
 image\stb\stbvox_get_fragment_shader_alpha_only()
@@ -8202,9 +8200,9 @@ image\stb\stbvox_get_fragment_shader_alpha_only()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
 
 ```c
 STBVXDEC stbvox_input_description * stbvox_get_input_description ( stbvox_mesh_maker * mm )
@@ -8214,10 +8212,10 @@ STBVXDEC stbvox_input_description * stbvox_get_input_description ( stbvox_mesh_m
 
 **Native result:** `STBVXDEC stbvox_input_description *`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_get_input_description`](../image.lm2#L70428):**
 
 ```lm2
-image\stb\stbvox_get_input_description(mm := input_mm)
+image\stb\stbvox_get_input_description(input_mm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8230,10 +8228,10 @@ image\stb\stbvox_get_input_description(mm := input_mm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
-| `mesh` | `int` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mesh` | `int` | — |
 
 ```c
 STBVXDEC int stbvox_get_quad_count ( stbvox_mesh_maker * mm , int mesh )
@@ -8247,10 +8245,10 @@ STBVXDEC int stbvox_get_quad_count ( stbvox_mesh_maker * mm , int mesh )
 
 **Native result:** `STBVXDEC int`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_get_quad_count`](../image.lm2#L70011):**
 
 ```lm2
-image\stb\stbvox_get_quad_count(mm := input_mm; mesh := input_mesh)
+image\stb\stbvox_get_quad_count(input_mm input_mesh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8263,10 +8261,10 @@ image\stb\stbvox_get_quad_count(mm := input_mm; mesh := input_mesh)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
-| `transform` | `float [ 3 ] [ 3 ]` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `transform` | `c.lmx_base_stb_float_3_3_ea399588b6` | — |
 
 ```c
 STBVXDEC void stbvox_get_transform ( stbvox_mesh_maker * mm , float transform [ 3 ] [ 3 ] )
@@ -8276,10 +8274,10 @@ STBVXDEC void stbvox_get_transform ( stbvox_mesh_maker * mm , float transform [ 
 
 **Native result:** `STBVXDEC void`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_get_transform`](../image.lm2#L69995):**
 
 ```lm2
-image\stb\stbvox_get_transform(mm := input_mm; transform := input_transform)
+image\stb\stbvox_get_transform(input_mm input_transform)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8292,10 +8290,10 @@ image\stb\stbvox_get_transform(mm := input_mm; transform := input_transform)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `info` | `stbvox_uniform_info *` | Параметр исходного C-объявления. |
-| `uniform` | `int` | Параметр исходного C-объявления. |
+| `info` | `@c.stbvox_uniform_info` | — |
+| `uniform` | `int` | — |
 
 ```c
 STBVXDEC int stbvox_get_uniform_info ( stbvox_uniform_info * info , int uniform )
@@ -8303,10 +8301,10 @@ STBVXDEC int stbvox_get_uniform_info ( stbvox_uniform_info * info , int uniform 
 
 **Native result:** `STBVXDEC int`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_get_uniform_info`](../image.lm2#L70129):**
 
 ```lm2
-image\stb\stbvox_get_uniform_info(info := input_info; uniform := input_uniform)
+image\stb\stbvox_get_uniform_info(input_info input_uniform)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8335,7 +8333,7 @@ RENDERING
 
 **Native result:** `STBVXDEC char *`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_get_vertex_shader`](../image.lm2#L70245):**
 
 ```lm2
 image\stb\stbvox_get_vertex_shader()
@@ -8351,9 +8349,9 @@ image\stb\stbvox_get_vertex_shader()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
 
 ```c
 STBVXDEC void stbvox_init_mesh_maker ( stbvox_mesh_maker * mm )
@@ -8426,10 +8424,10 @@ MESHING
 
 **Native result:** `STBVXDEC void`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_init_mesh_maker`](../image.lm2#L70438):**
 
 ```lm2
-image\stb\stbvox_init_mesh_maker(mm := input_mm)
+image\stb\stbvox_init_mesh_maker(input_mm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8442,9 +8440,9 @@ image\stb\stbvox_init_mesh_maker(mm := input_mm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
 
 ```c
 STBVXDEC int stbvox_make_mesh ( stbvox_mesh_maker * mm )
@@ -8466,10 +8464,10 @@ STBVXDEC int stbvox_make_mesh ( stbvox_mesh_maker * mm )
 
 **Native result:** `STBVXDEC int`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_make_mesh`](../image.lm2#L70417):**
 
 ```lm2
-image\stb\stbvox_make_mesh(mm := input_mm)
+image\stb\stbvox_make_mesh(input_mm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8482,9 +8480,9 @@ image\stb\stbvox_make_mesh(mm := input_mm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
 
 ```c
 STBVXDEC void stbvox_reset_buffers ( stbvox_mesh_maker * mm )
@@ -8494,10 +8492,10 @@ STBVXDEC void stbvox_reset_buffers ( stbvox_mesh_maker * mm )
 
 **Native result:** `STBVXDEC void`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_reset_buffers`](../image.lm2#L70447):**
 
 ```lm2
-image\stb\stbvox_reset_buffers(mm := input_mm)
+image\stb\stbvox_reset_buffers(input_mm)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8510,13 +8508,13 @@ image\stb\stbvox_reset_buffers(mm := input_mm)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
-| `mesh` | `int` | Параметр исходного C-объявления. |
-| `slot` | `int` | Параметр исходного C-объявления. |
-| `buffer` | `void *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mesh` | `int` | — |
+| `slot` | `int` | — |
+| `buffer` | `@` | — |
+| `len` | `size_t` | — |
 
 ```c
 STBVXDEC void stbvox_set_buffer ( stbvox_mesh_maker * mm , int mesh , int slot , void * buffer , size_t len )
@@ -8526,10 +8524,10 @@ STBVXDEC void stbvox_set_buffer ( stbvox_mesh_maker * mm , int mesh , int slot ,
 
 **Native result:** `STBVXDEC void`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_set_buffer`](../image.lm2#L70117):**
 
 ```lm2
-image\stb\stbvox_set_buffer(mm := input_mm; mesh := input_mesh; slot := input_slot; buffer := input_buffer; len := input_len)
+image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8542,10 +8540,10 @@ image\stb\stbvox_set_buffer(mm := input_mm; mesh := input_mesh; slot := input_sl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
-| `mesh` | `int` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mesh` | `int` | — |
 
 ```c
 STBVXDEC void stbvox_set_default_mesh ( stbvox_mesh_maker * mm , int mesh )
@@ -8555,10 +8553,10 @@ STBVXDEC void stbvox_set_default_mesh ( stbvox_mesh_maker * mm , int mesh )
 
 **Native result:** `STBVXDEC void`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_set_default_mesh`](../image.lm2#L70025):**
 
 ```lm2
-image\stb\stbvox_set_default_mesh(mm := input_mm; mesh := input_mesh)
+image\stb\stbvox_set_default_mesh(input_mm input_mesh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8571,15 +8569,15 @@ image\stb\stbvox_set_default_mesh(mm := input_mm; mesh := input_mesh)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
-| `x0` | `int` | Параметр исходного C-объявления. |
-| `y0` | `int` | Параметр исходного C-объявления. |
-| `z0` | `int` | Параметр исходного C-объявления. |
-| `x1` | `int` | Параметр исходного C-объявления. |
-| `y1` | `int` | Параметр исходного C-объявления. |
-| `z1` | `int` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `x0` | `int` | — |
+| `y0` | `int` | — |
+| `z0` | `int` | — |
+| `x1` | `int` | — |
+| `y1` | `int` | — |
+| `z1` | `int` | — |
 
 ```c
 STBVXDEC void stbvox_set_input_range ( stbvox_mesh_maker * mm , int x0 , int y0 , int z0 , int x1 , int y1 , int z1 )
@@ -8589,10 +8587,10 @@ STBVXDEC void stbvox_set_input_range ( stbvox_mesh_maker * mm , int x0 , int y0 
 
 **Native result:** `STBVXDEC void`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_set_input_range`](../image.lm2#L70097):**
 
 ```lm2
-image\stb\stbvox_set_input_range(mm := input_mm; x0 := input_x0; y0 := input_y0; z0 := input_z0; x1 := input_x1; y1 := input_y1; z1 := input_z1)
+image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8605,11 +8603,11 @@ image\stb\stbvox_set_input_range(mm := input_mm; x0 := input_x0; y0 := input_y0;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
-| `x_stride_in_elements` | `int` | Параметр исходного C-объявления. |
-| `y_stride_in_elements` | `int` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `x_stride_in_elements` | `int` | — |
+| `y_stride_in_elements` | `int` | — |
 
 ```c
 STBVXDEC void stbvox_set_input_stride ( stbvox_mesh_maker * mm , int x_stride_in_elements , int y_stride_in_elements )
@@ -8621,10 +8619,10 @@ STBVXDEC void stbvox_set_input_stride ( stbvox_mesh_maker * mm , int x_stride_in
 
 **Native result:** `STBVXDEC void`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_set_input_stride`](../image.lm2#L70054):**
 
 ```lm2
-image\stb\stbvox_set_input_stride(mm := input_mm; x_stride_in_elements := input_x_stride_in_elements; y_stride_in_elements := input_y_stride_in_elements)
+image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8637,12 +8635,12 @@ image\stb\stbvox_set_input_stride(mm := input_mm; x_stride_in_elements := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mm` | `stbvox_mesh_maker *` | Параметр исходного C-объявления. |
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `z` | `int` | Параметр исходного C-объявления. |
+| `mm` | `@c.stbvox_mesh_maker` | — |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `z` | `int` | — |
 
 ```c
 STBVXDEC void stbvox_set_mesh_coordinates ( stbvox_mesh_maker * mm , int x , int y , int z )
@@ -8657,10 +8655,10 @@ STBVXDEC void stbvox_set_mesh_coordinates ( stbvox_mesh_maker * mm , int x , int
 
 **Native result:** `STBVXDEC void`.
 
-**Форма вызова:**
+**Форма вызова [`stbvox_set_mesh_coordinates`](../image.lm2#L70073):**
 
 ```lm2
-image\stb\stbvox_set_mesh_coordinates(mm := input_mm; x := input_x; y := input_y; z := input_z)
+image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8673,9 +8671,9 @@ image\stb\stbvox_set_mesh_coordinates(mm := input_mm; x := input_x; y := input_y
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | Параметр исходного C-объявления. |
+| `n` | `int` | — |
 
 ```c
 char * strkey ( int n )
@@ -8683,10 +8681,10 @@ char * strkey ( int n )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`strkey`](../image.lm2#L68079):**
 
 ```lm2
-image\stb\strkey(n := input_n)
+image\stb\strkey(input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

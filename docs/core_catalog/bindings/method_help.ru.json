@@ -32265,6 +32265,7 @@
     "source matrix will not be transposed unless dest is m": "исходная матрица не будет транспонирована, если dest не равен m",
     "source matrix will remain same": "исходная матрица останется прежней",
     "source matrix will remain same\n\nthis is POST transform, applies to existing transform as last transform": "исходная матрица останется прежней\n\nэто преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.",
+    "source types are resolved; a native adapter body and its admission have not been generated for this retained contract": "Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.",
     "space_id is within the extent of the dataspace if the current offset for the dataspace is used.": "space_id находится в пределах dataspace, если используется текущее offset dataspace.",
     "space_id to include no elements.": "space_id, чтобы не включать элементы.",
     "spaceid, and queries the type of the hyperslab selection.": "spaceid и запрашивает type выбора гиперплиты.",

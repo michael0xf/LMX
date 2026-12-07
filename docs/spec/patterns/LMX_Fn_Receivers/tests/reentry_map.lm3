@@ -20,7 +20,7 @@ FxReentryMapTransform:
         throws: copy(@FxThrows\traversal)
         int: outerValue value
         FxReentryMapJournal\outerCalls += 1
-        @: nested FxMap\map((10; 20); @FxReentryMapIdentity\apply)
+        @: nested FxMap\map((10; 20), @FxReentryMapIdentity\apply)
         return: outerValue + \nested[0] + \nested[1]
 
 FxReentryMapCase:
@@ -29,5 +29,5 @@ FxReentryMapCase:
         throws: copy(@FxThrows\traversal)
         FxReentryMapJournal\outerCalls := 0
         FxReentryMapJournal\innerCalls := 0
-        @: result FxMap\map((1; 2); @FxReentryMapTransform\apply)
+        @: result FxMap\map((1; 2), @FxReentryMapTransform\apply)
         return: result

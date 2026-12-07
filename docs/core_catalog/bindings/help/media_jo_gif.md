@@ -4,14 +4,16 @@ Pinned source version: `1.00 (2015-11-03)`. License: LicenseRef-Public-Domain-Jo
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_b51b879aeb0dccae"></a>
 ## `jo_gif_end`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `jo_gif_t *` | Parameter of the source C declaration. |
+| `gif` | `@c.jo_gif_t` | — |
 
 ```c
 extern void jo_gif_end ( jo_gif_t * gif )
@@ -21,10 +23,10 @@ gif | the state (returned from jo_gif_start)
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`jo_gif_end`](../image.lm2#L59812):**
 
 ```lm2
-image\jo_gif\jo_gif_end(gif := input_gif)
+image\jo_gif\jo_gif_end(input_gif)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,12 +39,12 @@ Source: [jo_gif.cpp:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `gif` | `jo_gif_t *` | Parameter of the source C declaration. |
-| `rgba` | `unsigned char *` | Parameter of the source C declaration. |
-| `delayCsec` | `short` | Parameter of the source C declaration. |
-| `localPalette` | `bool` | Parameter of the source C declaration. |
+| `gif` | `@c.jo_gif_t` | — |
+| `rgba` | `c.lmx_media_jo_gif_unsigned_char_7868052dbf` | — |
+| `delayCsec` | `c.short` | — |
+| `localPalette` | `c.bool` | — |
 
 ```c
 extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCsec , bool localPalette )
@@ -52,10 +54,10 @@ gif | the state (returned from jo_gif_start) rgba | the pixels delayCsec | amoun
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`jo_gif_frame`](../image.lm2#L59802):**
 
 ```lm2
-image\jo_gif\jo_gif_frame(gif := input_gif; rgba := input_rgba; delayCsec := input_delayCsec; localPalette := input_localPalette)
+image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,13 +70,13 @@ Source: [jo_gif.cpp:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `width` | `short` | Parameter of the source C declaration. |
-| `height` | `short` | Parameter of the source C declaration. |
-| `repeat` | `short` | Parameter of the source C declaration. |
-| `palSize` | `int` | Parameter of the source C declaration. |
+| `filename` | `c.lmx_media_jo_gif_readonly_char_ba6cb8fedb` | — |
+| `width` | `c.short` | — |
+| `height` | `c.short` | — |
+| `repeat` | `c.short` | — |
+| `palSize` | `int` | — |
 
 ```c
 extern jo_gif_t jo_gif_start ( const char * filename , short width , short height , short repeat , int palSize )
@@ -84,10 +86,10 @@ width/height | the same for every frame repeat | 0 = loop forever, 1 = loop once
 
 **Native result:** `jo_gif_t`.
 
-**Call shape:**
+**Call shape [`jo_gif_start`](../image.lm2#L59784):**
 
 ```lm2
-image\jo_gif\jo_gif_start(filename := input_filename; width := input_width; height := input_height; repeat := input_repeat; palSize := input_palSize)
+image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

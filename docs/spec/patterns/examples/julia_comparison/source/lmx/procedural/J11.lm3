@@ -14,7 +14,7 @@ Example:
                     while: j < length(out) && \out[j] != value
                         j += 1
                     if: j = length(out)
-                        FxSeqPush\append(out; (value record))
+                        FxSeqPush\append(out, (value record))
                 ---
                 offset += 1
             i += 1

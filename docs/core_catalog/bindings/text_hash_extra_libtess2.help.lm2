@@ -45,7 +45,7 @@ C99Help_text_hash_extra_libtess2:
             @c.TESStesselator: tess
             return: int
             run:
-                return: geo\tessellation\tessGetElementCount(tess := tess)
+                return: geo\tessellation\tessGetElementCount(tess)
     ---
     Tests:
         []char: file "text_hash_extra_libtess2.help.lm2"
@@ -59,7 +59,7 @@ C99Help_text_hash_extra_libtess2:
             return: int
             check:
                 @c.TESStesselator: input00_00 tess
-                int: actual00 C99Help_text_hash_extra_libtess2\Examples\usage\run(tess := input00_00)
+                int: actual00 C99Help_text_hash_extra_libtess2\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
                 return: 1

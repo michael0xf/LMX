@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_c67498f5d593b974"></a>
 ## `lfs_aligndown`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint32_t` | Параметр исходного C-объявления. |
-| `alignment` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint32_t` | — |
+| `alignment` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_aligndown ( uint32_t a , uint32_t alignment )
@@ -22,10 +24,10 @@ static inline uint32_t lfs_aligndown ( uint32_t a , uint32_t alignment )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_aligndown`](../fs.lm2#L2093):**
 
 ```lm2
-fs\littlefs\lfs_aligndown(a := input_a; alignment := input_alignment)
+fs\littlefs\lfs_aligndown(input_a input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,10 +40,10 @@ fs\littlefs\lfs_aligndown(a := input_a; alignment := input_alignment)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint32_t` | Параметр исходного C-объявления. |
-| `alignment` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint32_t` | — |
+| `alignment` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_alignup ( uint32_t a , uint32_t alignment )
@@ -49,10 +51,10 @@ static inline uint32_t lfs_alignup ( uint32_t a , uint32_t alignment )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_alignup`](../fs.lm2#L2099):**
 
 ```lm2
-fs\littlefs\lfs_alignup(a := input_a; alignment := input_alignment)
+fs\littlefs\lfs_alignup(input_a input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,11 +69,11 @@ fs\littlefs\lfs_alignup(a := input_a; alignment := input_alignment)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `uint32_t` | Параметр исходного C-объявления. |
-| `buffer` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `crc` | `c.uint32_t` | — |
+| `buffer` | `c.lmx_storage_extra_littlefs_readonly_void_e7650b1416` | — |
+| `size` | `size_t` | — |
 
 ```c
 uint32_t lfs_crc ( uint32_t crc , const void * buffer , size_t size )
@@ -81,10 +83,10 @@ uint32_t lfs_crc ( uint32_t crc , const void * buffer , size_t size )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_crc`](../fs.lm2#L2145):**
 
 ```lm2
-fs\littlefs\lfs_crc(crc := input_crc; buffer := input_buffer; size := input_size)
+fs\littlefs\lfs_crc(input_crc input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -97,9 +99,9 @@ fs\littlefs\lfs_crc(crc := input_crc; buffer := input_buffer; size := input_size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_ctz ( uint32_t a )
@@ -109,10 +111,10 @@ static inline uint32_t lfs_ctz ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_ctz`](../fs.lm2#L2047):**
 
 ```lm2
-fs\littlefs\lfs_ctz(a := input_a)
+fs\littlefs\lfs_ctz(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -125,10 +127,10 @@ fs\littlefs\lfs_ctz(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `dir` | `lfs_dir_t *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `dir` | `@c.lfs_dir_t` | — |
 
 ```c
 int lfs_dir_close ( lfs_t * lfs , lfs_dir_t * dir )
@@ -141,10 +143,10 @@ int lfs_dir_close ( lfs_t * lfs , lfs_dir_t * dir )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_dir_close`](../fs.lm2#L2346):**
 
 ```lm2
-fs\littlefs\lfs_dir_close(lfs := input_lfs; dir := input_dir)
+fs\littlefs\lfs_dir_close(input_lfs input_dir)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -157,11 +159,11 @@ fs\littlefs\lfs_dir_close(lfs := input_lfs; dir := input_dir)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `dir` | `lfs_dir_t *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `dir` | `@c.lfs_dir_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
 
 ```c
 int lfs_dir_open ( lfs_t * lfs , lfs_dir_t * dir , const char * path )
@@ -174,10 +176,10 @@ int lfs_dir_open ( lfs_t * lfs , lfs_dir_t * dir , const char * path )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_dir_open`](../fs.lm2#L2383):**
 
 ```lm2
-fs\littlefs\lfs_dir_open(lfs := input_lfs; dir := input_dir; path := input_path)
+fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -190,11 +192,11 @@ fs\littlefs\lfs_dir_open(lfs := input_lfs; dir := input_dir; path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `dir` | `lfs_dir_t *` | Параметр исходного C-объявления. |
-| `info` | `struct lfs_info *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `dir` | `@c.lfs_dir_t` | — |
+| `info` | `c.lmx_storage_extra_littlefs_struct_lfs_info_69926301f2` | — |
 
 ```c
 int lfs_dir_read ( lfs_t * lfs , lfs_dir_t * dir , struct lfs_info * info )
@@ -207,10 +209,10 @@ int lfs_dir_read ( lfs_t * lfs , lfs_dir_t * dir , struct lfs_info * info )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_dir_read`](../fs.lm2#L2398):**
 
 ```lm2
-fs\littlefs\lfs_dir_read(lfs := input_lfs; dir := input_dir; info := input_info)
+fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -223,10 +225,10 @@ fs\littlefs\lfs_dir_read(lfs := input_lfs; dir := input_dir; info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `dir` | `lfs_dir_t *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `dir` | `@c.lfs_dir_t` | — |
 
 ```c
 int lfs_dir_rewind ( lfs_t * lfs , lfs_dir_t * dir )
@@ -238,10 +240,10 @@ int lfs_dir_rewind ( lfs_t * lfs , lfs_dir_t * dir )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_dir_rewind`](../fs.lm2#L2353):**
 
 ```lm2
-fs\littlefs\lfs_dir_rewind(lfs := input_lfs; dir := input_dir)
+fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -254,11 +256,11 @@ fs\littlefs\lfs_dir_rewind(lfs := input_lfs; dir := input_dir)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `dir` | `lfs_dir_t *` | Параметр исходного C-объявления. |
-| `off` | `lfs_off_t` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `dir` | `@c.lfs_dir_t` | — |
+| `off` | `c.lfs_off_t` | — |
 
 ```c
 int lfs_dir_seek ( lfs_t * lfs , lfs_dir_t * dir , lfs_off_t off )
@@ -272,10 +274,10 @@ int lfs_dir_seek ( lfs_t * lfs , lfs_dir_t * dir , lfs_off_t off )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_dir_seek`](../fs.lm2#L2368):**
 
 ```lm2
-fs\littlefs\lfs_dir_seek(lfs := input_lfs; dir := input_dir; off := input_off)
+fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,10 +290,10 @@ fs\littlefs\lfs_dir_seek(lfs := input_lfs; dir := input_dir; off := input_off)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `dir` | `lfs_dir_t *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `dir` | `@c.lfs_dir_t` | — |
 
 ```c
 lfs_soff_t lfs_dir_tell ( lfs_t * lfs , lfs_dir_t * dir )
@@ -305,10 +307,10 @@ lfs_soff_t lfs_dir_tell ( lfs_t * lfs , lfs_dir_t * dir )
 
 **Native result:** `lfs_soff_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_dir_tell`](../fs.lm2#L2334):**
 
 ```lm2
-fs\littlefs\lfs_dir_tell(lfs := input_lfs; dir := input_dir)
+fs\littlefs\lfs_dir_tell(input_lfs input_dir)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -321,10 +323,10 @@ fs\littlefs\lfs_dir_tell(lfs := input_lfs; dir := input_dir)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `file` | `lfs_file_t *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
 
 ```c
 int lfs_file_close ( lfs_t * lfs , lfs_file_t * file )
@@ -338,10 +340,10 @@ int lfs_file_close ( lfs_t * lfs , lfs_file_t * file )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_file_close`](../fs.lm2#L2430):**
 
 ```lm2
-fs\littlefs\lfs_file_close(lfs := input_lfs; file := input_file)
+fs\littlefs\lfs_file_close(input_lfs input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -354,12 +356,12 @@ fs\littlefs\lfs_file_close(lfs := input_lfs; file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `file` | `lfs_file_t *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `flags` | `int` | — |
 
 ```c
 int lfs_file_open ( lfs_t * lfs , lfs_file_t * file , const char * path , int flags )
@@ -373,10 +375,10 @@ int lfs_file_open ( lfs_t * lfs , lfs_file_t * file , const char * path , int fl
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_file_open`](../fs.lm2#L2510):**
 
 ```lm2
-fs\littlefs\lfs_file_open(lfs := input_lfs; file := input_file; path := input_path; flags := input_flags)
+fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,13 +391,13 @@ fs\littlefs\lfs_file_open(lfs := input_lfs; file := input_file; path := input_pa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `file` | `lfs_file_t *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `flags` | `int` | Параметр исходного C-объявления. |
-| `config` | `const struct lfs_file_config *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `flags` | `int` | — |
+| `config` | `c.lmx_storage_extra_littlefs_readonly_struct_lfs_file_config_033578541a` | — |
 
 ```c
 int lfs_file_opencfg ( lfs_t * lfs , lfs_file_t * file , const char * path , int flags , const struct lfs_file_config * config )
@@ -411,10 +413,10 @@ int lfs_file_opencfg ( lfs_t * lfs , lfs_file_t * file , const char * path , int
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_file_opencfg`](../fs.lm2#L2529):**
 
 ```lm2
-fs\littlefs\lfs_file_opencfg(lfs := input_lfs; file := input_file; path := input_path; flags := input_flags; config := input_config)
+fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -427,12 +429,12 @@ fs\littlefs\lfs_file_opencfg(lfs := input_lfs; file := input_file; path := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `file` | `lfs_file_t *` | Параметр исходного C-объявления. |
-| `buffer` | `void *` | Параметр исходного C-объявления. |
-| `size` | `lfs_size_t` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
+| `buffer` | `@` | — |
+| `size` | `c.lfs_size_t` | — |
 
 ```c
 lfs_ssize_t lfs_file_read ( lfs_t * lfs , lfs_file_t * file , void * buffer , lfs_size_t size )
@@ -445,10 +447,10 @@ lfs_ssize_t lfs_file_read ( lfs_t * lfs , lfs_file_t * file , void * buffer , lf
 
 **Native result:** `lfs_ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_file_read`](../fs.lm2#L2546):**
 
 ```lm2
-fs\littlefs\lfs_file_read(lfs := input_lfs; file := input_file; buffer := input_buffer; size := input_size)
+fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -461,10 +463,10 @@ fs\littlefs\lfs_file_read(lfs := input_lfs; file := input_file; buffer := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `file` | `lfs_file_t *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
 
 ```c
 int lfs_file_rewind ( lfs_t * lfs , lfs_file_t * file )
@@ -477,10 +479,10 @@ int lfs_file_rewind ( lfs_t * lfs , lfs_file_t * file )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_file_rewind`](../fs.lm2#L2437):**
 
 ```lm2
-fs\littlefs\lfs_file_rewind(lfs := input_lfs; file := input_file)
+fs\littlefs\lfs_file_rewind(input_lfs input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -493,12 +495,12 @@ fs\littlefs\lfs_file_rewind(lfs := input_lfs; file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `file` | `lfs_file_t *` | Параметр исходного C-объявления. |
-| `off` | `lfs_soff_t` | Параметр исходного C-объявления. |
-| `whence` | `int` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
+| `off` | `c.lfs_soff_t` | — |
+| `whence` | `int` | — |
 
 ```c
 lfs_soff_t lfs_file_seek ( lfs_t * lfs , lfs_file_t * file , lfs_soff_t off , int whence )
@@ -511,10 +513,10 @@ lfs_soff_t lfs_file_seek ( lfs_t * lfs , lfs_file_t * file , lfs_soff_t off , in
 
 **Native result:** `lfs_soff_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_file_seek`](../fs.lm2#L2476):**
 
 ```lm2
-fs\littlefs\lfs_file_seek(lfs := input_lfs; file := input_file; off := input_off; whence := input_whence)
+fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -527,10 +529,10 @@ fs\littlefs\lfs_file_seek(lfs := input_lfs; file := input_file; off := input_off
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `file` | `lfs_file_t *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
 
 ```c
 lfs_soff_t lfs_file_size ( lfs_t * lfs , lfs_file_t * file )
@@ -543,10 +545,10 @@ lfs_soff_t lfs_file_size ( lfs_t * lfs , lfs_file_t * file )
 
 **Native result:** `lfs_soff_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_file_size`](../fs.lm2#L2411):**
 
 ```lm2
-fs\littlefs\lfs_file_size(lfs := input_lfs; file := input_file)
+fs\littlefs\lfs_file_size(input_lfs input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -559,10 +561,10 @@ fs\littlefs\lfs_file_size(lfs := input_lfs; file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `file` | `lfs_file_t *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
 
 ```c
 int lfs_file_sync ( lfs_t * lfs , lfs_file_t * file )
@@ -575,10 +577,10 @@ int lfs_file_sync ( lfs_t * lfs , lfs_file_t * file )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_file_sync`](../fs.lm2#L2444):**
 
 ```lm2
-fs\littlefs\lfs_file_sync(lfs := input_lfs; file := input_file)
+fs\littlefs\lfs_file_sync(input_lfs input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -591,10 +593,10 @@ fs\littlefs\lfs_file_sync(lfs := input_lfs; file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `file` | `lfs_file_t *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
 
 ```c
 lfs_soff_t lfs_file_tell ( lfs_t * lfs , lfs_file_t * file )
@@ -607,10 +609,10 @@ lfs_soff_t lfs_file_tell ( lfs_t * lfs , lfs_file_t * file )
 
 **Native result:** `lfs_soff_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_file_tell`](../fs.lm2#L2418):**
 
 ```lm2
-fs\littlefs\lfs_file_tell(lfs := input_lfs; file := input_file)
+fs\littlefs\lfs_file_tell(input_lfs input_file)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -623,11 +625,11 @@ fs\littlefs\lfs_file_tell(lfs := input_lfs; file := input_file)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `file` | `lfs_file_t *` | Параметр исходного C-объявления. |
-| `size` | `lfs_off_t` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
+| `size` | `c.lfs_off_t` | — |
 
 ```c
 int lfs_file_truncate ( lfs_t * lfs , lfs_file_t * file , lfs_off_t size )
@@ -639,10 +641,10 @@ int lfs_file_truncate ( lfs_t * lfs , lfs_file_t * file , lfs_off_t size )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_file_truncate`](../fs.lm2#L2459):**
 
 ```lm2
-fs\littlefs\lfs_file_truncate(lfs := input_lfs; file := input_file; size := input_size)
+fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -655,12 +657,12 @@ fs\littlefs\lfs_file_truncate(lfs := input_lfs; file := input_file; size := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `file` | `lfs_file_t *` | Параметр исходного C-объявления. |
-| `buffer` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `lfs_size_t` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `file` | `@c.lfs_file_t` | — |
+| `buffer` | `c.lmx_storage_extra_littlefs_readonly_void_e7650b1416` | — |
+| `size` | `c.lfs_size_t` | — |
 
 ```c
 lfs_ssize_t lfs_file_write ( lfs_t * lfs , lfs_file_t * file , const void * buffer , lfs_size_t size )
@@ -674,10 +676,10 @@ lfs_ssize_t lfs_file_write ( lfs_t * lfs , lfs_file_t * file , const void * buff
 
 **Native result:** `lfs_ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_file_write`](../fs.lm2#L2493):**
 
 ```lm2
-fs\littlefs\lfs_file_write(lfs := input_lfs; file := input_file; buffer := input_buffer; size := input_size)
+fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -690,10 +692,10 @@ fs\littlefs\lfs_file_write(lfs := input_lfs; file := input_file; buffer := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `config` | `const struct lfs_config *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `config` | `c.lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063` | — |
 
 ```c
 int lfs_format ( lfs_t * lfs , const struct lfs_config * config )
@@ -709,10 +711,10 @@ int lfs_format ( lfs_t * lfs , const struct lfs_config * config )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_format`](../fs.lm2#L2301):**
 
 ```lm2
-fs\littlefs\lfs_format(lfs := input_lfs; config := input_config)
+fs\littlefs\lfs_format(input_lfs input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -725,9 +727,9 @@ fs\littlefs\lfs_format(lfs := input_lfs; config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `void *` | Параметр исходного C-объявления. |
+| `p` | `@` | — |
 
 ```c
 static inline void lfs_free ( void * p )
@@ -737,10 +739,10 @@ static inline void lfs_free ( void * p )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_free`](../fs.lm2#L2556):**
 
 ```lm2
-fs\littlefs\lfs_free(p := input_p)
+fs\littlefs\lfs_free(input_p)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -753,9 +755,9 @@ fs\littlefs\lfs_free(p := input_p)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_frombe32 ( uint32_t a )
@@ -765,10 +767,10 @@ static inline uint32_t lfs_frombe32 ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_frombe32`](../fs.lm2#L2053):**
 
 ```lm2
-fs\littlefs\lfs_frombe32(a := input_a)
+fs\littlefs\lfs_frombe32(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -781,9 +783,9 @@ fs\littlefs\lfs_frombe32(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_fromle32 ( uint32_t a )
@@ -793,10 +795,10 @@ static inline uint32_t lfs_fromle32 ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_fromle32`](../fs.lm2#L2059):**
 
 ```lm2
-fs\littlefs\lfs_fromle32(a := input_a)
+fs\littlefs\lfs_fromle32(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -809,9 +811,9 @@ fs\littlefs\lfs_fromle32(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
 
 ```c
 int lfs_fs_gc ( lfs_t * lfs )
@@ -831,10 +833,10 @@ int lfs_fs_gc ( lfs_t * lfs )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_fs_gc`](../fs.lm2#L2577):**
 
 ```lm2
-fs\littlefs\lfs_fs_gc(lfs := input_lfs)
+fs\littlefs\lfs_fs_gc(input_lfs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,10 +849,10 @@ fs\littlefs\lfs_fs_gc(lfs := input_lfs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `block_count` | `lfs_size_t` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `block_count` | `c.lfs_size_t` | — |
 
 ```c
 int lfs_fs_grow ( lfs_t * lfs , lfs_size_t block_count )
@@ -865,10 +867,10 @@ int lfs_fs_grow ( lfs_t * lfs , lfs_size_t block_count )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_fs_grow`](../fs.lm2#L2158):**
 
 ```lm2
-fs\littlefs\lfs_fs_grow(lfs := input_lfs; block_count := input_block_count)
+fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -881,9 +883,9 @@ fs\littlefs\lfs_fs_grow(lfs := input_lfs; block_count := input_block_count)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
 
 ```c
 int lfs_fs_mkconsistent ( lfs_t * lfs )
@@ -897,10 +899,10 @@ int lfs_fs_mkconsistent ( lfs_t * lfs )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_fs_mkconsistent`](../fs.lm2#L2583):**
 
 ```lm2
-fs\littlefs\lfs_fs_mkconsistent(lfs := input_lfs)
+fs\littlefs\lfs_fs_mkconsistent(input_lfs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -913,9 +915,9 @@ fs\littlefs\lfs_fs_mkconsistent(lfs := input_lfs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
 
 ```c
 lfs_ssize_t lfs_fs_size ( lfs_t * lfs )
@@ -929,10 +931,10 @@ lfs_ssize_t lfs_fs_size ( lfs_t * lfs )
 
 **Native result:** `lfs_ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_fs_size`](../fs.lm2#L2567):**
 
 ```lm2
-fs\littlefs\lfs_fs_size(lfs := input_lfs)
+fs\littlefs\lfs_fs_size(input_lfs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -945,10 +947,10 @@ fs\littlefs\lfs_fs_size(lfs := input_lfs)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `fsinfo` | `struct lfs_fsinfo *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `fsinfo` | `c.lmx_storage_extra_littlefs_struct_lfs_fsinfo_5344da3e63` | — |
 
 ```c
 int lfs_fs_stat ( lfs_t * lfs , struct lfs_fsinfo * fsinfo )
@@ -963,10 +965,10 @@ int lfs_fs_stat ( lfs_t * lfs , struct lfs_fsinfo * fsinfo )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_fs_stat`](../fs.lm2#L2321):**
 
 ```lm2
-fs\littlefs\lfs_fs_stat(lfs := input_lfs; fsinfo := input_fsinfo)
+fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -979,11 +981,11 @@ fs\littlefs\lfs_fs_stat(lfs := input_lfs; fsinfo := input_fsinfo)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `cb` | `int ( * ) ( void * , lfs_block_t )` | Параметр исходного C-объявления. |
-| `data` | `void *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `cb` | `c.lmx_storage_extra_littlefs_int_void_lfs_block_t_f99ffe4bac` | — |
+| `data` | `@` | — |
 
 ```c
 int lfs_fs_traverse ( lfs_t * lfs , int ( * cb ) ( void * , lfs_block_t ) , void * data )
@@ -997,10 +999,10 @@ int lfs_fs_traverse ( lfs_t * lfs , int ( * cb ) ( void * , lfs_block_t ) , void
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_fs_traverse`](../fs.lm2#L2173):**
 
 ```lm2
-fs\littlefs\lfs_fs_traverse(lfs := input_lfs; cb := input_cb; data := input_data)
+fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1013,13 +1015,13 @@ fs\littlefs\lfs_fs_traverse(lfs := input_lfs; cb := input_cb; data := input_data
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `type` | `uint8_t` | Параметр исходного C-объявления. |
-| `buffer` | `void *` | Параметр исходного C-объявления. |
-| `size` | `lfs_size_t` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `type` | `c.uint8_t` | — |
+| `buffer` | `@` | — |
+| `size` | `c.lfs_size_t` | — |
 
 ```c
 lfs_ssize_t lfs_getattr ( lfs_t * lfs , const char * path , uint8_t type , void * buffer , lfs_size_t size )
@@ -1034,10 +1036,10 @@ lfs_ssize_t lfs_getattr ( lfs_t * lfs , const char * path , uint8_t type , void 
 
 **Native result:** `lfs_ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_getattr`](../fs.lm2#L2257):**
 
 ```lm2
-fs\littlefs\lfs_getattr(lfs := input_lfs; path := input_path; type := input_type; buffer := input_buffer; size := input_size)
+fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1050,9 +1052,9 @@ fs\littlefs\lfs_getattr(lfs := input_lfs; path := input_path; type := input_type
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `size` | `size_t` | — |
 
 ```c
 static inline void * lfs_malloc ( size_t size )
@@ -1064,10 +1066,10 @@ Littlefs current не имеет требований к alignment, поскол
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_malloc`](../fs.lm2#L2600):**
 
 ```lm2
-fs\littlefs\lfs_malloc(size := input_size)
+fs\littlefs\lfs_malloc(input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1080,10 +1082,10 @@ fs\littlefs\lfs_malloc(size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint32_t` | Параметр исходного C-объявления. |
-| `b` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint32_t` | — |
+| `b` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_max ( uint32_t a , uint32_t b )
@@ -1095,10 +1097,10 @@ function мин/макс для unsigned 32-битных чисел
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_max`](../fs.lm2#L2112):**
 
 ```lm2
-fs\littlefs\lfs_max(a := input_a; b := input_b)
+fs\littlefs\lfs_max(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1111,10 +1113,10 @@ fs\littlefs\lfs_max(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `cfg` | `const struct lfs_config *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `cfg` | `c.lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063` | — |
 
 ```c
 int lfs_migrate ( lfs_t * lfs , const struct lfs_config * cfg )
@@ -1130,10 +1132,10 @@ int lfs_migrate ( lfs_t * lfs , const struct lfs_config * cfg )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_migrate`](../fs.lm2#L2289):**
 
 ```lm2
-fs\littlefs\lfs_migrate(lfs := input_lfs; cfg := input_cfg)
+fs\littlefs\lfs_migrate(input_lfs input_cfg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1146,10 +1148,10 @@ fs\littlefs\lfs_migrate(lfs := input_lfs; cfg := input_cfg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint32_t` | Параметр исходного C-объявления. |
-| `b` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint32_t` | — |
+| `b` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_min ( uint32_t a , uint32_t b )
@@ -1157,10 +1159,10 @@ static inline uint32_t lfs_min ( uint32_t a , uint32_t b )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_min`](../fs.lm2#L2118):**
 
 ```lm2
-fs\littlefs\lfs_min(a := input_a; b := input_b)
+fs\littlefs\lfs_min(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1175,10 +1177,10 @@ fs\littlefs\lfs_min(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
 
 ```c
 int lfs_mkdir ( lfs_t * lfs , const char * path )
@@ -1190,10 +1192,10 @@ int lfs_mkdir ( lfs_t * lfs , const char * path )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_mkdir`](../fs.lm2#L2186):**
 
 ```lm2
-fs\littlefs\lfs_mkdir(lfs := input_lfs; path := input_path)
+fs\littlefs\lfs_mkdir(input_lfs input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1206,10 +1208,10 @@ fs\littlefs\lfs_mkdir(lfs := input_lfs; path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `config` | `const struct lfs_config *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `config` | `c.lmx_storage_extra_littlefs_readonly_struct_lfs_config_0d00f0a063` | — |
 
 ```c
 int lfs_mount ( lfs_t * lfs , const struct lfs_config * config )
@@ -1223,10 +1225,10 @@ int lfs_mount ( lfs_t * lfs , const struct lfs_config * config )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_mount`](../fs.lm2#L2308):**
 
 ```lm2
-fs\littlefs\lfs_mount(lfs := input_lfs; config := input_config)
+fs\littlefs\lfs_mount(input_lfs input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1239,9 +1241,9 @@ fs\littlefs\lfs_mount(lfs := input_lfs; config := input_config)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_npw2 ( uint32_t a )
@@ -1251,10 +1253,10 @@ static inline uint32_t lfs_npw2 ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_npw2`](../fs.lm2#L2065):**
 
 ```lm2
-fs\littlefs\lfs_npw2(a := input_a)
+fs\littlefs\lfs_npw2(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1267,9 +1269,9 @@ fs\littlefs\lfs_npw2(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_popc ( uint32_t a )
@@ -1279,10 +1281,10 @@ static inline uint32_t lfs_popc ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_popc`](../fs.lm2#L2071):**
 
 ```lm2
-fs\littlefs\lfs_popc(a := input_a)
+fs\littlefs\lfs_popc(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1295,10 +1297,10 @@ fs\littlefs\lfs_popc(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
 
 ```c
 int lfs_remove ( lfs_t * lfs , const char * path )
@@ -1311,10 +1313,10 @@ int lfs_remove ( lfs_t * lfs , const char * path )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_remove`](../fs.lm2#L2193):**
 
 ```lm2
-fs\littlefs\lfs_remove(lfs := input_lfs; path := input_path)
+fs\littlefs\lfs_remove(input_lfs input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1327,11 +1329,11 @@ fs\littlefs\lfs_remove(lfs := input_lfs; path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `type` | `uint8_t` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `type` | `c.uint8_t` | — |
 
 ```c
 int lfs_removeattr ( lfs_t * lfs , const char * path , uint8_t type )
@@ -1345,10 +1347,10 @@ int lfs_removeattr ( lfs_t * lfs , const char * path , uint8_t type )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_removeattr`](../fs.lm2#L2208):**
 
 ```lm2
-fs\littlefs\lfs_removeattr(lfs := input_lfs; path := input_path; type := input_type)
+fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1361,11 +1363,11 @@ fs\littlefs\lfs_removeattr(lfs := input_lfs; path := input_path; type := input_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `oldpath` | `const char *` | Параметр исходного C-объявления. |
-| `newpath` | `const char *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `oldpath` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `newpath` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
 
 ```c
 int lfs_rename ( lfs_t * lfs , const char * oldpath , const char * newpath )
@@ -1380,10 +1382,10 @@ int lfs_rename ( lfs_t * lfs , const char * oldpath , const char * newpath )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_rename`](../fs.lm2#L2223):**
 
 ```lm2
-fs\littlefs\lfs_rename(lfs := input_lfs; oldpath := input_oldpath; newpath := input_newpath)
+fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1396,10 +1398,10 @@ fs\littlefs\lfs_rename(lfs := input_lfs; oldpath := input_oldpath; newpath := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint32_t` | Параметр исходного C-объявления. |
-| `b` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint32_t` | — |
+| `b` | `c.uint32_t` | — |
 
 ```c
 static inline int lfs_scmp ( uint32_t a , uint32_t b )
@@ -1409,10 +1411,10 @@ static inline int lfs_scmp ( uint32_t a , uint32_t b )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_scmp`](../fs.lm2#L2130):**
 
 ```lm2
-fs\littlefs\lfs_scmp(a := input_a; b := input_b)
+fs\littlefs\lfs_scmp(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1425,13 +1427,13 @@ fs\littlefs\lfs_scmp(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `type` | `uint8_t` | Параметр исходного C-объявления. |
-| `buffer` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `lfs_size_t` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `type` | `c.uint8_t` | — |
+| `buffer` | `c.lmx_storage_extra_littlefs_readonly_void_e7650b1416` | — |
+| `size` | `c.lfs_size_t` | — |
 
 ```c
 int lfs_setattr ( lfs_t * lfs , const char * path , uint8_t type , const void * buffer , lfs_size_t size )
@@ -1445,10 +1447,10 @@ int lfs_setattr ( lfs_t * lfs , const char * path , uint8_t type , const void * 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_setattr`](../fs.lm2#L2276):**
 
 ```lm2
-fs\littlefs\lfs_setattr(lfs := input_lfs; path := input_path; type := input_type; buffer := input_buffer; size := input_size)
+fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1461,11 +1463,11 @@ fs\littlefs\lfs_setattr(lfs := input_lfs; path := input_path; type := input_type
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `info` | `struct lfs_info *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
+| `path` | `c.lmx_storage_extra_littlefs_readonly_char_142ed129f2` | — |
+| `info` | `c.lmx_storage_extra_littlefs_struct_lfs_info_69926301f2` | — |
 
 ```c
 int lfs_stat ( lfs_t * lfs , const char * path , struct lfs_info * info )
@@ -1478,10 +1480,10 @@ int lfs_stat ( lfs_t * lfs , const char * path , struct lfs_info * info )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_stat`](../fs.lm2#L2238):**
 
 ```lm2
-fs\littlefs\lfs_stat(lfs := input_lfs; path := input_path; info := input_info)
+fs\littlefs\lfs_stat(input_lfs input_path input_info)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1494,9 +1496,9 @@ fs\littlefs\lfs_stat(lfs := input_lfs; path := input_path; info := input_info)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_tobe32 ( uint32_t a )
@@ -1504,10 +1506,10 @@ static inline uint32_t lfs_tobe32 ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_tobe32`](../fs.lm2#L2076):**
 
 ```lm2
-fs\littlefs\lfs_tobe32(a := input_a)
+fs\littlefs\lfs_tobe32(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1522,9 +1524,9 @@ fs\littlefs\lfs_tobe32(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `uint32_t` | Параметр исходного C-объявления. |
+| `a` | `c.uint32_t` | — |
 
 ```c
 static inline uint32_t lfs_tole32 ( uint32_t a )
@@ -1532,10 +1534,10 @@ static inline uint32_t lfs_tole32 ( uint32_t a )
 
 **Native result:** `uint32_t`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_tole32`](../fs.lm2#L2081):**
 
 ```lm2
-fs\littlefs\lfs_tole32(a := input_a)
+fs\littlefs\lfs_tole32(input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1550,9 +1552,9 @@ fs\littlefs\lfs_tole32(a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lfs` | `lfs_t *` | Параметр исходного C-объявления. |
+| `lfs` | `@c.lfs_t` | — |
 
 ```c
 int lfs_unmount ( lfs_t * lfs )
@@ -1565,10 +1567,10 @@ int lfs_unmount ( lfs_t * lfs )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`lfs_unmount`](../fs.lm2#L2589):**
 
 ```lm2
-fs\littlefs\lfs_unmount(lfs := input_lfs)
+fs\littlefs\lfs_unmount(input_lfs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

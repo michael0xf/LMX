@@ -4,15 +4,17 @@ Pinned source version: `1.03`. License: zlib AND ISC AND MIT (zlib selected for 
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_a0bedad9aeabdc21"></a>
 ## `cn_client_connect`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `cn_client_t *` | Parameter of the source C declaration. |
-| `connect_token` | `const uint8_t *` | Parameter of the source C declaration. |
+| `client` | `@c.cn_client_t` | — |
+| `connect_token` | `c.lmx_bundles_extra_cute_net_readonly_uint8_t_343aafd028` | — |
 
 ```c
 cn_result_t cn_client_connect ( cn_client_t * client , const uint8_t * connect_token )
@@ -22,10 +24,10 @@ The client will make an attempt to connect to all servers listed in the connect 
 
 **Native result:** `cn_result_t`.
 
-**Call shape:**
+**Call shape [`cn_client_connect`](../net.lm2#L2935):**
 
 ```lm2
-net\cute_net\cn_client_connect(client := input_client; connect_token := input_connect_token)
+net\cute_net\cn_client_connect(input_client input_connect_token)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,12 +40,12 @@ Source: [cute_net.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `port` | `uint16_t` | Parameter of the source C declaration. |
-| `application_id` | `uint64_t` | Parameter of the source C declaration. |
-| `use_ipv6` | `bool` | Parameter of the source C declaration. |
-| `user_allocator_context` | `void *` | Parameter of the source C declaration. |
+| `port` | `c.uint16_t` | Port for opening a UDP socket. |
+| `application_id` | `c.uint64_t` | A unique number to identify your game, can be whatever value you like. This must be the same number as in `cn_server_create`. |
+| `use_ipv6` | `c.bool` | Whether or not the socket should turn on ipv6. Some users will not have ipv6 enabled, so this defaults to false. |
+| `user_allocator_context` | `@` | Used for custom allocators, this can be set to NULL. |
 
 ```c
 cn_client_t * cn_client_create ( uint16_t port , uint64_t application_id , bool use_ipv6 , void * user_allocator_context )
@@ -51,17 +53,15 @@ cn_client_t * cn_client_create ( uint16_t port , uint64_t application_id , bool 
 
 **Native result:** `cn_client_t *`.
 
-**Call shape:**
+**Call shape [`cn_client_create`](../net.lm2#L2873):**
 
 ```lm2
-net\cute_net\cn_client_create(port := input_port; application_id := input_application_id; use_ipv6 := input_use_ipv6; user_allocator_context := input_user_allocator_context)
+net\cute_net\cn_client_create(input_port input_application_id input_use_ipv6 input_user_allocator_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cute_net.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L340)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [cute_net.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L340) · [cute_net.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L342) · [cute_net.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L341) · [cute_net.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L344) · [cute_net.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L346)
 
 
 <a id="method-capi_b56355158bb3c14e"></a>
@@ -69,9 +69,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `cn_client_t *` | Parameter of the source C declaration. |
+| `client` | `@c.cn_client_t` | — |
 
 ```c
 void cn_client_destroy ( cn_client_t * client )
@@ -79,10 +79,10 @@ void cn_client_destroy ( cn_client_t * client )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_client_destroy`](../net.lm2#L3242):**
 
 ```lm2
-net\cute_net\cn_client_destroy(client := input_client)
+net\cute_net\cn_client_destroy(input_client)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,9 +97,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `cn_client_t *` | Parameter of the source C declaration. |
+| `client` | `@c.cn_client_t` | — |
 
 ```c
 void cn_client_disconnect ( cn_client_t * client )
@@ -107,10 +107,10 @@ void cn_client_disconnect ( cn_client_t * client )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_client_disconnect`](../net.lm2#L3247):**
 
 ```lm2
-net\cute_net\cn_client_disconnect(client := input_client)
+net\cute_net\cn_client_disconnect(input_client)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,13 +125,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `cn_client_t *` | Parameter of the source C declaration. |
-| `latency` | `double` | Parameter of the source C declaration. |
-| `jitter` | `double` | Parameter of the source C declaration. |
-| `drop_chance` | `double` | Parameter of the source C declaration. |
-| `duplicate_chance` | `double` | Parameter of the source C declaration. |
+| `client` | `@c.cn_client_t` | — |
+| `latency` | `double` | — |
+| `jitter` | `double` | — |
+| `drop_chance` | `double` | — |
+| `duplicate_chance` | `double` | — |
 
 ```c
 void cn_client_enable_network_simulator ( cn_client_t * client , double latency , double jitter , double drop_chance , double duplicate_chance )
@@ -139,10 +139,10 @@ void cn_client_enable_network_simulator ( cn_client_t * client , double latency 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_client_enable_network_simulator`](../net.lm2#L2984):**
 
 ```lm2
-net\cute_net\cn_client_enable_network_simulator(client := input_client; latency := input_latency; jitter := input_jitter; drop_chance := input_drop_chance; duplicate_chance := input_duplicate_chance)
+net\cute_net\cn_client_enable_network_simulator(input_client input_latency input_jitter input_drop_chance input_duplicate_chance)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,10 +157,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `cn_client_t *` | Parameter of the source C declaration. |
-| `packet` | `void *` | Parameter of the source C declaration. |
+| `client` | `@c.cn_client_t` | — |
+| `packet` | `@` | — |
 
 ```c
 void cn_client_free_packet ( cn_client_t * client , void * packet )
@@ -168,10 +168,10 @@ void cn_client_free_packet ( cn_client_t * client , void * packet )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_client_free_packet`](../net.lm2#L2995):**
 
 ```lm2
-net\cute_net\cn_client_free_packet(client := input_client; packet := input_packet)
+net\cute_net\cn_client_free_packet(input_client input_packet)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,9 +186,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `cn_client_t *` | Parameter of the source C declaration. |
+| `client` | `@c.cn_client_t` | — |
 
 ```c
 float cn_client_get_incoming_kbps_estimate ( cn_client_t * client )
@@ -196,10 +196,10 @@ float cn_client_get_incoming_kbps_estimate ( cn_client_t * client )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`cn_client_get_incoming_kbps_estimate`](../net.lm2#L3219):**
 
 ```lm2
-net\cute_net\cn_client_get_incoming_kbps_estimate(client := input_client)
+net\cute_net\cn_client_get_incoming_kbps_estimate(input_client)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,9 +214,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `cn_client_t *` | Parameter of the source C declaration. |
+| `client` | `@c.cn_client_t` | — |
 
 ```c
 float cn_client_get_outgoing_kbps_estimate ( cn_client_t * client )
@@ -224,10 +224,10 @@ float cn_client_get_outgoing_kbps_estimate ( cn_client_t * client )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`cn_client_get_outgoing_kbps_estimate`](../net.lm2#L3224):**
 
 ```lm2
-net\cute_net\cn_client_get_outgoing_kbps_estimate(client := input_client)
+net\cute_net\cn_client_get_outgoing_kbps_estimate(input_client)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -242,9 +242,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `cn_client_t *` | Parameter of the source C declaration. |
+| `client` | `@c.cn_client_t` | — |
 
 ```c
 float cn_client_get_packet_loss_estimate ( cn_client_t * client )
@@ -252,10 +252,10 @@ float cn_client_get_packet_loss_estimate ( cn_client_t * client )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`cn_client_get_packet_loss_estimate`](../net.lm2#L3229):**
 
 ```lm2
-net\cute_net\cn_client_get_packet_loss_estimate(client := input_client)
+net\cute_net\cn_client_get_packet_loss_estimate(input_client)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -270,9 +270,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `cn_client_t *` | Parameter of the source C declaration. |
+| `client` | `@c.cn_client_t` | — |
 
 ```c
 float cn_client_get_rtt_estimate ( cn_client_t * client )
@@ -280,10 +280,10 @@ float cn_client_get_rtt_estimate ( cn_client_t * client )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`cn_client_get_rtt_estimate`](../net.lm2#L3234):**
 
 ```lm2
-net\cute_net\cn_client_get_rtt_estimate(client := input_client)
+net\cute_net\cn_client_get_rtt_estimate(input_client)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -298,12 +298,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `cn_client_t *` | Parameter of the source C declaration. |
-| `packet` | `void * *` | Parameter of the source C declaration. |
-| `size` | `int *` | Parameter of the source C declaration. |
-| `was_sent_reliably` | `bool *` | Parameter of the source C declaration. |
+| `client` | `@c.cn_client_t` | — |
+| `packet` | `@@` | — |
+| `size` | `@int` | — |
+| `was_sent_reliably` | `@c.bool` | — |
 
 ```c
 bool cn_client_pop_packet ( cn_client_t * client , void * * packet , int * size , bool * was_sent_reliably )
@@ -313,10 +313,10 @@ Returns a packet from the server if one is available. You must free this packet 
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cn_client_pop_packet`](../net.lm2#L3013):**
 
 ```lm2
-net\cute_net\cn_client_pop_packet(client := input_client; packet := input_packet; size := input_size; was_sent_reliably := input_was_sent_reliably)
+net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was_sent_reliably)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -329,12 +329,12 @@ Source: [cute_net.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `cn_client_t *` | Parameter of the source C declaration. |
-| `packet` | `const void *` | Parameter of the source C declaration. |
-| `size` | `int` | Parameter of the source C declaration. |
-| `send_reliably` | `bool` | Parameter of the source C declaration. |
+| `client` | `@c.cn_client_t` | — |
+| `packet` | `c.lmx_bundles_extra_cute_net_readonly_void_50e731fb00` | — |
+| `size` | `int` | — |
+| `send_reliably` | `c.bool` | — |
 
 ```c
 cn_result_t cn_client_send ( cn_client_t * client , const void * packet , int size , bool send_reliably )
@@ -365,10 +365,10 @@ packet for every 16 received.
 
 **Native result:** `cn_result_t`.
 
-**Call shape:**
+**Call shape [`cn_client_send`](../net.lm2#L2953):**
 
 ```lm2
-net\cute_net\cn_client_send(client := input_client; packet := input_packet; size := input_size; send_reliably := input_send_reliably)
+net\cute_net\cn_client_send(input_client input_packet input_size input_send_reliably)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -381,9 +381,9 @@ Source: [cute_net.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `const cn_client_t *` | Parameter of the source C declaration. |
+| `client` | `c.lmx_bundles_extra_cute_net_readonly_cn_client_t_d1612b2d88` | — |
 
 ```c
 cn_client_state_t cn_client_state_get ( const cn_client_t * client )
@@ -391,10 +391,10 @@ cn_client_state_t cn_client_state_get ( const cn_client_t * client )
 
 **Native result:** `cn_client_state_t`.
 
-**Call shape:**
+**Call shape [`cn_client_state_get`](../net.lm2#L2844):**
 
 ```lm2
-net\cute_net\cn_client_state_get(client := input_client)
+net\cute_net\cn_client_state_get(input_client)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -409,9 +409,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `cn_client_state_t` | Parameter of the source C declaration. |
+| `state` | `c.cn_client_state_t` | — |
 
 ```c
 const char * cn_client_state_string ( cn_client_state_t state )
@@ -419,10 +419,10 @@ const char * cn_client_state_string ( cn_client_state_t state )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`cn_client_state_string`](../net.lm2#L2792):**
 
 ```lm2
-net\cute_net\cn_client_state_string(state := input_state)
+net\cute_net\cn_client_state_string(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -437,11 +437,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `cn_client_t *` | Parameter of the source C declaration. |
-| `dt` | `double` | Parameter of the source C declaration. |
-| `current_time` | `uint64_t` | Parameter of the source C declaration. |
+| `client` | `@c.cn_client_t` | — |
+| `dt` | `double` | — |
+| `current_time` | `c.uint64_t` | — |
 
 ```c
 void cn_client_update ( cn_client_t * client , double dt , uint64_t current_time )
@@ -451,10 +451,10 @@ You should call this one per game loop after calling `cn_client_connect`.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_client_update`](../net.lm2#L2967):**
 
 ```lm2
-net\cute_net\cn_client_update(client := input_client; dt := input_dt; current_time := input_current_time)
+net\cute_net\cn_client_update(input_client input_dt input_current_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -477,7 +477,7 @@ Generates a cryptography key in a cryptographically secure way.
 
 **Native result:** `cn_crypto_key_t`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `cn_crypto_generate_key`:** C99 f() does not establish the argument contract
 
 Source: [cute_net.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L287) · [cute_net.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L290)
 
@@ -487,10 +487,10 @@ Source: [cute_net.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `void *` | Parameter of the source C declaration. |
-| `byte_count` | `int` | Parameter of the source C declaration. |
+| `data` | `@` | — |
+| `byte_count` | `int` | — |
 
 ```c
 void cn_crypto_random_bytes ( void * data , int byte_count )
@@ -500,10 +500,10 @@ Fills a buffer in a cryptographically secure way (i.e. a slow way).
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_crypto_random_bytes`](../net.lm2#L2919):**
 
 ```lm2
-net\cute_net\cn_crypto_random_bytes(data := input_data; byte_count := input_byte_count)
+net\cute_net\cn_crypto_random_bytes(input_data input_byte_count)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -516,10 +516,10 @@ Source: [cute_net.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `public_key` | `cn_crypto_sign_public_t *` | Parameter of the source C declaration. |
-| `secret_key` | `cn_crypto_sign_secret_t *` | Parameter of the source C declaration. |
+| `public_key` | `@c.cn_crypto_sign_public_t` | — |
+| `secret_key` | `@c.cn_crypto_sign_secret_t` | — |
 
 ```c
 void cn_crypto_sign_keygen ( cn_crypto_sign_public_t * public_key , cn_crypto_sign_secret_t * secret_key )
@@ -529,10 +529,10 @@ Generates a cryptographically secure keypair, used for facilitating connect toke
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_crypto_sign_keygen`](../net.lm2#L3025):**
 
 ```lm2
-net\cute_net\cn_crypto_sign_keygen(public_key := input_public_key; secret_key := input_secret_key)
+net\cute_net\cn_crypto_sign_keygen(input_public_key input_secret_key)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -545,10 +545,10 @@ Source: [cute_net.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `cn_endpoint_t` | Parameter of the source C declaration. |
-| `b` | `cn_endpoint_t` | Parameter of the source C declaration. |
+| `a` | `c.cn_endpoint_t` | — |
+| `b` | `c.cn_endpoint_t` | — |
 
 ```c
 int cn_endpoint_equals ( cn_endpoint_t a , cn_endpoint_t b )
@@ -556,10 +556,10 @@ int cn_endpoint_equals ( cn_endpoint_t a , cn_endpoint_t b )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cn_endpoint_equals`](../net.lm2#L2804):**
 
 ```lm2
-net\cute_net\cn_endpoint_equals(a := input_a; b := input_b)
+net\cute_net\cn_endpoint_equals(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -574,10 +574,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `endpoint` | `cn_endpoint_t *` | Parameter of the source C declaration. |
-| `address_and_port_string` | `const char *` | Parameter of the source C declaration. |
+| `endpoint` | `@c.cn_endpoint_t` | — |
+| `address_and_port_string` | `c.lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b` | — |
 
 ```c
 int cn_endpoint_init ( cn_endpoint_t * endpoint , const char * address_and_port_string )
@@ -585,10 +585,10 @@ int cn_endpoint_init ( cn_endpoint_t * endpoint , const char * address_and_port_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`cn_endpoint_init`](../net.lm2#L3037):**
 
 ```lm2
-net\cute_net\cn_endpoint_init(endpoint := input_endpoint; address_and_port_string := input_address_and_port_string)
+net\cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -603,11 +603,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `endpoint` | `cn_endpoint_t` | Parameter of the source C declaration. |
-| `buffer` | `char *` | Parameter of the source C declaration. |
-| `buffer_size` | `int` | Parameter of the source C declaration. |
+| `endpoint` | `c.cn_endpoint_t` | — |
+| `buffer` | `@char` | — |
+| `buffer_size` | `int` | — |
 
 ```c
 void cn_endpoint_to_string ( cn_endpoint_t endpoint , char * buffer , int buffer_size )
@@ -615,10 +615,10 @@ void cn_endpoint_to_string ( cn_endpoint_t endpoint , char * buffer , int buffer
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_endpoint_to_string`](../net.lm2#L2857):**
 
 ```lm2
-net\cute_net\cn_endpoint_to_string(endpoint := input_endpoint; buffer := input_buffer; buffer_size := input_buffer_size)
+net\cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -633,9 +633,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `details` | `const char *` | Parameter of the source C declaration. |
+| `details` | `c.lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b` | — |
 
 ```c
 CN_INLINE cn_result_t cn_error_failure ( const char * details )
@@ -643,10 +643,10 @@ CN_INLINE cn_result_t cn_error_failure ( const char * details )
 
 **Native result:** `CN_INLINE cn_result_t`.
 
-**Call shape:**
+**Call shape [`cn_error_failure`](../net.lm2#L2834):**
 
 ```lm2
-net\cute_net\cn_error_failure(details := input_details)
+net\cute_net\cn_error_failure(input_details)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -669,7 +669,7 @@ CN_INLINE cn_result_t cn_error_success ( void )
 
 **Native result:** `CN_INLINE cn_result_t`.
 
-**Call shape:**
+**Call shape [`cn_error_success`](../net.lm2#L3201):**
 
 ```lm2
 net\cute_net\cn_error_success()
@@ -687,20 +687,20 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `application_id` | `uint64_t` | Parameter of the source C declaration. |
-| `creation_timestamp` | `uint64_t` | Parameter of the source C declaration. |
-| `client_to_server_key` | `const cn_crypto_key_t *` | Parameter of the source C declaration. |
-| `server_to_client_key` | `const cn_crypto_key_t *` | Parameter of the source C declaration. |
-| `expiration_timestamp` | `uint64_t` | Parameter of the source C declaration. |
-| `handshake_timeout` | `uint32_t` | Parameter of the source C declaration. |
-| `address_count` | `int` | Parameter of the source C declaration. |
-| `address_list` | `const char * *` | Parameter of the source C declaration. |
-| `client_id` | `uint64_t` | Parameter of the source C declaration. |
-| `user_data` | `const uint8_t *` | Parameter of the source C declaration. |
-| `shared_secret_key` | `const cn_crypto_sign_secret_t *` | Parameter of the source C declaration. |
-| `token_ptr_out` | `uint8_t *` | Parameter of the source C declaration. |
+| `application_id` | `c.uint64_t` | A unique number to identify your game, can be whatever value you like. This must be the same number as in `cn_client_create` and `cn_server_create`. |
+| `creation_timestamp` | `c.uint64_t` | A unix timestamp of the current time. |
+| `client_to_server_key` | `c.lmx_bundles_extra_cute_net_readonly_cn_crypto_key_t_7c1fbc333d` | A unique key for this connect token for the client to encrypt packets, and server to decrypt packets. This can be generated with `cn_crypto_generate_key` on your web service. |
+| `server_to_client_key` | `c.lmx_bundles_extra_cute_net_readonly_cn_crypto_key_t_7c1fbc333d` | A unique key for this connect token for the server to encrypt packets, and the client to decrypt packets. This can be generated with `cn_crypto_generate_key` on your web service. |
+| `expiration_timestamp` | `c.uint64_t` | A unix timestamp for when this connect token expires and becomes invalid. |
+| `handshake_timeout` | `c.uint32_t` | The number of seconds the connection will stay alive during the handshake process before the client and server reject the handshake process as failed. |
+| `address_count` | `int` | Must be from 1 to 32 (inclusive). The number of addresses in `address_list`. |
+| `address_list` | `c.lmx_bundles_extra_cute_net_readonly_char_a3d2b0426a` | A list of game servers the client can try connecting to, of length `address_count`. |
+| `client_id` | `c.uint64_t` | The unique client identifier. |
+| `user_data` | `c.lmx_bundles_extra_cute_net_readonly_uint8_t_343aafd028` | Optional buffer of data of `CN_CONNECT_TOKEN_USER_DATA_SIZE` (256) bytes. Can be NULL. |
+| `shared_secret_key` | `c.lmx_bundles_extra_cute_net_readonly_cn_crypto_sign_secret_t_52f9a32004` | Only your webservice and game servers know this key. |
+| `token_ptr_out` | `@c.uint8_t` | Pointer to your buffer, should be `CN_CONNECT_TOKEN_SIZE` bytes large. |
 
 ```c
 cn_result_t cn_generate_connect_token ( uint64_t application_id , uint64_t creation_timestamp , const cn_crypto_key_t * client_to_server_key , const cn_crypto_key_t * server_to_client_key , uint64_t expiration_timestamp , uint32_t handshake_timeout , int address_count , const char * * address_list , uint64_t client_id , const uint8_t * user_data , const cn_crypto_sign_secret_t * shared_secret_key , uint8_t * token_ptr_out )
@@ -722,15 +722,15 @@ new one and distribute it to your webservice and game servers.
 
 **Native result:** `cn_result_t`.
 
-**Call shape:**
+**Call shape [`cn_generate_connect_token`](../net.lm2#L2907):**
 
 ```lm2
-net\cute_net\cn_generate_connect_token(application_id := input_application_id; creation_timestamp := input_creation_timestamp; client_to_server_key := input_client_to_server_key; server_to_client_key := input_server_to_client_key; expiration_timestamp := input_expiration_timestamp; handshake_timeout := input_handshake_timeout; address_count := input_address_count; address_list := input_address_list; client_id := input_client_id; user_data := input_user_data; shared_secret_key := input_shared_secret_key; token_ptr_out := input_token_ptr_out)
+net\cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [cute_net.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L302) · [cute_net.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L318)
+Source: [cute_net.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L302) · [cute_net.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L318) · [cute_net.h:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L329) · [cute_net.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L330) · [cute_net.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L319) · [cute_net.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L331) · [cute_net.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L322) · [cute_net.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L321) · [cute_net.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L326) · [cute_net.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L327) · [cute_net.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L324) · [cute_net.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L333) · [cute_net.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L334) · [cute_net.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L332)
 
 
 <a id="method-capi_53e1bb4634ea748a"></a>
@@ -738,9 +738,9 @@ Source: [cute_net.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `cn_result_t` | Parameter of the source C declaration. |
+| `result` | `c.cn_result_t` | — |
 
 ```c
 CN_INLINE bool cn_is_error ( cn_result_t result )
@@ -748,10 +748,10 @@ CN_INLINE bool cn_is_error ( cn_result_t result )
 
 **Native result:** `CN_INLINE bool`.
 
-**Call shape:**
+**Call shape [`cn_is_error`](../net.lm2#L2814):**
 
 ```lm2
-net\cute_net\cn_is_error(result := input_result)
+net\cute_net\cn_is_error(input_result)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,7 +774,7 @@ CN_INLINE cn_server_config_t cn_server_config_defaults ( void )
 
 **Native result:** `CN_INLINE cn_server_config_t`.
 
-**Call shape:**
+**Call shape [`cn_server_config_defaults`](../net.lm2#L3209):**
 
 ```lm2
 net\cute_net\cn_server_config_defaults()
@@ -792,9 +792,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `cn_server_config_t` | Parameter of the source C declaration. |
+| `config` | `c.cn_server_config_t` | — |
 
 ```c
 cn_server_t * cn_server_create ( cn_server_config_t config )
@@ -802,10 +802,10 @@ cn_server_t * cn_server_create ( cn_server_config_t config )
 
 **Native result:** `cn_server_t *`.
 
-**Call shape:**
+**Call shape [`cn_server_create`](../net.lm2#L2824):**
 
 ```lm2
-net\cute_net\cn_server_create(config := input_config)
+net\cute_net\cn_server_create(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -820,9 +820,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
 
 ```c
 void cn_server_destroy ( cn_server_t * server )
@@ -830,10 +830,10 @@ void cn_server_destroy ( cn_server_t * server )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_server_destroy`](../net.lm2#L3256):**
 
 ```lm2
-net\cute_net\cn_server_destroy(server := input_server)
+net\cute_net\cn_server_destroy(input_server)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -848,11 +848,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
-| `client_index` | `int` | Parameter of the source C declaration. |
-| `notify_client` | `bool` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
+| `client_index` | `int` | — |
+| `notify_client` | `c.bool` | — |
 
 ```c
 void cn_server_disconnect_client ( cn_server_t * server , int client_index , bool notify_client )
@@ -860,10 +860,10 @@ void cn_server_disconnect_client ( cn_server_t * server , int client_index , boo
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_server_disconnect_client`](../net.lm2#L3165):**
 
 ```lm2
-net\cute_net\cn_server_disconnect_client(server := input_server; client_index := input_client_index; notify_client := input_notify_client)
+net\cute_net\cn_server_disconnect_client(input_server input_client_index input_notify_client)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -878,13 +878,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
-| `latency` | `double` | Parameter of the source C declaration. |
-| `jitter` | `double` | Parameter of the source C declaration. |
-| `drop_chance` | `double` | Parameter of the source C declaration. |
-| `duplicate_chance` | `double` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
+| `latency` | `double` | — |
+| `jitter` | `double` | — |
+| `drop_chance` | `double` | — |
+| `duplicate_chance` | `double` | — |
 
 ```c
 void cn_server_enable_network_simulator ( cn_server_t * server , double latency , double jitter , double drop_chance , double duplicate_chance )
@@ -892,10 +892,10 @@ void cn_server_enable_network_simulator ( cn_server_t * server , double latency 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_server_enable_network_simulator`](../net.lm2#L3111):**
 
 ```lm2
-net\cute_net\cn_server_enable_network_simulator(server := input_server; latency := input_latency; jitter := input_jitter; drop_chance := input_drop_chance; duplicate_chance := input_duplicate_chance)
+net\cute_net\cn_server_enable_network_simulator(input_server input_latency input_jitter input_drop_chance input_duplicate_chance)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -910,11 +910,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
-| `client_index` | `int` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
+| `client_index` | `int` | — |
+| `data` | `@` | — |
 
 ```c
 void cn_server_free_packet ( cn_server_t * server , int client_index , void * data )
@@ -922,10 +922,10 @@ void cn_server_free_packet ( cn_server_t * server , int client_index , void * da
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_server_free_packet`](../net.lm2#L3178):**
 
 ```lm2
-net\cute_net\cn_server_free_packet(server := input_server; client_index := input_client_index; data := input_data)
+net\cute_net\cn_server_free_packet(input_server input_client_index input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,10 +940,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
-| `client_index` | `int` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
+| `client_index` | `int` | — |
 
 ```c
 float cn_server_get_incoming_kbps_estimate ( cn_server_t * server , int client_index )
@@ -951,10 +951,10 @@ float cn_server_get_incoming_kbps_estimate ( cn_server_t * server , int client_i
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`cn_server_get_incoming_kbps_estimate`](../net.lm2#L3134):**
 
 ```lm2
-net\cute_net\cn_server_get_incoming_kbps_estimate(server := input_server; client_index := input_client_index)
+net\cute_net\cn_server_get_incoming_kbps_estimate(input_server input_client_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -969,10 +969,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
-| `client_index` | `int` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
+| `client_index` | `int` | — |
 
 ```c
 float cn_server_get_outgoing_kbps_estimate ( cn_server_t * server , int client_index )
@@ -980,10 +980,10 @@ float cn_server_get_outgoing_kbps_estimate ( cn_server_t * server , int client_i
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`cn_server_get_outgoing_kbps_estimate`](../net.lm2#L3140):**
 
 ```lm2
-net\cute_net\cn_server_get_outgoing_kbps_estimate(server := input_server; client_index := input_client_index)
+net\cute_net\cn_server_get_outgoing_kbps_estimate(input_server input_client_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -998,10 +998,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
-| `client_index` | `int` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
+| `client_index` | `int` | — |
 
 ```c
 float cn_server_get_packet_loss_estimate ( cn_server_t * server , int client_index )
@@ -1009,10 +1009,10 @@ float cn_server_get_packet_loss_estimate ( cn_server_t * server , int client_ind
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`cn_server_get_packet_loss_estimate`](../net.lm2#L3146):**
 
 ```lm2
-net\cute_net\cn_server_get_packet_loss_estimate(server := input_server; client_index := input_client_index)
+net\cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1027,10 +1027,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
-| `client_index` | `int` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
+| `client_index` | `int` | — |
 
 ```c
 float cn_server_get_rtt_estimate ( cn_server_t * server , int client_index )
@@ -1038,10 +1038,10 @@ float cn_server_get_rtt_estimate ( cn_server_t * server , int client_index )
 
 **Native result:** `float`.
 
-**Call shape:**
+**Call shape [`cn_server_get_rtt_estimate`](../net.lm2#L3152):**
 
 ```lm2
-net\cute_net\cn_server_get_rtt_estimate(server := input_server; client_index := input_client_index)
+net\cute_net\cn_server_get_rtt_estimate(input_server input_client_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1056,10 +1056,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
-| `client_index` | `int` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
+| `client_index` | `int` | — |
 
 ```c
 bool cn_server_is_client_connected ( cn_server_t * server , int client_index )
@@ -1067,10 +1067,10 @@ bool cn_server_is_client_connected ( cn_server_t * server , int client_index )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cn_server_is_client_connected`](../net.lm2#L3123):**
 
 ```lm2
-net\cute_net\cn_server_is_client_connected(server := input_server; client_index := input_client_index)
+net\cute_net\cn_server_is_client_connected(input_server input_client_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1085,10 +1085,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
-| `event` | `cn_server_event_t *` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
+| `event` | `@c.cn_server_event_t` | — |
 
 ```c
 bool cn_server_pop_event ( cn_server_t * server , cn_server_event_t * event )
@@ -1098,10 +1098,10 @@ Server events notify of when a client connects/disconnects, or has sent a payloa
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`cn_server_pop_event`](../net.lm2#L3192):**
 
 ```lm2
-net\cute_net\cn_server_pop_event(server := input_server; event := input_event)
+net\cute_net\cn_server_pop_event(input_server input_event)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1114,13 +1114,13 @@ Source: [cute_net.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
-| `packet` | `const void *` | Parameter of the source C declaration. |
-| `size` | `int` | Parameter of the source C declaration. |
-| `client_index` | `int` | Parameter of the source C declaration. |
-| `send_reliably` | `bool` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
+| `packet` | `c.lmx_bundles_extra_cute_net_readonly_void_50e731fb00` | — |
+| `size` | `int` | — |
+| `client_index` | `int` | — |
+| `send_reliably` | `c.bool` | — |
 
 ```c
 cn_result_t cn_server_send ( cn_server_t * server , const void * packet , int size , int client_index , bool send_reliably )
@@ -1151,10 +1151,10 @@ packet for every 16 received.
 
 **Native result:** `cn_result_t`.
 
-**Call shape:**
+**Call shape [`cn_server_send`](../net.lm2#L3081):**
 
 ```lm2
-net\cute_net\cn_server_send(server := input_server; packet := input_packet; size := input_size; client_index := input_client_index; send_reliably := input_send_reliably)
+net\cute_net\cn_server_send(input_server input_packet input_size input_client_index input_send_reliably)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1167,10 +1167,10 @@ Source: [cute_net.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
-| `address_and_port` | `const char *` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
+| `address_and_port` | `c.lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b` | — |
 
 ```c
 void cn_server_set_public_ip ( cn_server_t * server , const char * address_and_port )
@@ -1192,10 +1192,10 @@ For some more info/context you can see the original GitHub issue on this topic: 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_server_set_public_ip`](../net.lm2#L3061):**
 
 ```lm2
-net\cute_net\cn_server_set_public_ip(server := input_server; address_and_port := input_address_and_port)
+net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1208,10 +1208,10 @@ Source: [cute_net.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
-| `address_and_port` | `const char *` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
+| `address_and_port` | `c.lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b` | — |
 
 ```c
 cn_result_t cn_server_start ( cn_server_t * server , const char * address_and_port )
@@ -1224,10 +1224,10 @@ be good to also provide a way to connect through ipv4.
 
 **Native result:** `cn_result_t`.
 
-**Call shape:**
+**Call shape [`cn_server_start`](../net.lm2#L3050):**
 
 ```lm2
-net\cute_net\cn_server_start(server := input_server; address_and_port := input_address_and_port)
+net\cute_net\cn_server_start(input_server input_address_and_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1240,9 +1240,9 @@ Source: [cute_net.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
 
 ```c
 void cn_server_stop ( cn_server_t * server )
@@ -1250,10 +1250,10 @@ void cn_server_stop ( cn_server_t * server )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_server_stop`](../net.lm2#L3261):**
 
 ```lm2
-net\cute_net\cn_server_stop(server := input_server)
+net\cute_net\cn_server_stop(input_server)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1268,11 +1268,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `cn_server_t *` | Parameter of the source C declaration. |
-| `dt` | `double` | Parameter of the source C declaration. |
-| `current_time` | `uint64_t` | Parameter of the source C declaration. |
+| `server` | `@c.cn_server_t` | — |
+| `dt` | `double` | — |
+| `current_time` | `c.uint64_t` | — |
 
 ```c
 void cn_server_update ( cn_server_t * server , double dt , uint64_t current_time )
@@ -1280,10 +1280,10 @@ void cn_server_update ( cn_server_t * server , double dt , uint64_t current_time
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`cn_server_update`](../net.lm2#L3094):**
 
 ```lm2
-net\cute_net\cn_server_update(server := input_server; dt := input_dt; current_time := input_current_time)
+net\cute_net\cn_server_update(input_server input_dt input_current_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

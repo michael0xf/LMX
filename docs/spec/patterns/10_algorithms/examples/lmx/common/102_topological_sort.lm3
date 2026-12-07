@@ -15,9 +15,9 @@ Topological:
         @: state (@: graph 0; int: n 0; @: degree 0; @: queue 0; int: head 0; int: tail 0)
         state\graph := graph
         state\n := length(graph)
-        state\degree := AlgorithmArray\make([]int; state\n; (0 record))
-        state\queue := FxSeqAllocate\make([]int; state\n)
-        FxApply\apply(traverse; FxOne\make(state))
+        state\degree := AlgorithmArray\make([]int, state\n, (0 record))
+        state\queue := FxSeqAllocate\make([]int, state\n)
+        FxApply\apply(traverse, FxOne\make(state))
         if: state\tail != state\n
             return: none()
         return: some(state\queue)

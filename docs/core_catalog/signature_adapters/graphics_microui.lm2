@@ -9,7 +9,7 @@ C99CallbackAdapters_graphics_microui:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_microui\Callbacks\draw_frame; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_microui\capi_426c9193f12be0df; sourceId := "capi_426c9193f12be0df"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_graphics_microui\Callbacks\draw_frame, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_graphics_microui\capi_426c9193f12be0df, sourceId := "capi_426c9193f12be0df", context := context, owner := owner, lifetime := lifetime)
         ---
         text_height:
             @C99Signatures_graphics_microui\Callbacks\text_height: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_graphics_microui:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_microui\Callbacks\text_height; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_microui\capi_45d2ffe6cd549409; sourceId := "capi_45d2ffe6cd549409"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_graphics_microui\Callbacks\text_height, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_graphics_microui\capi_45d2ffe6cd549409, sourceId := "capi_45d2ffe6cd549409", context := context, owner := owner, lifetime := lifetime)
         ---
         text_width:
             @C99Signatures_graphics_microui\Callbacks\text_width: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_graphics_microui:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_microui\Callbacks\text_width; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_microui\capi_7d18ac7f5012ee93; sourceId := "capi_7d18ac7f5012ee93"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_graphics_microui\Callbacks\text_width, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_graphics_microui\capi_7d18ac7f5012ee93, sourceId := "capi_7d18ac7f5012ee93", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_graphics_microui:
     Callbacks:

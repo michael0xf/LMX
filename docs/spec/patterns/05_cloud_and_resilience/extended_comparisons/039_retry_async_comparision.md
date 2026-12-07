@@ -24,7 +24,7 @@ RetryMessage:
     return: @
     run:
         throws: FxIndex
-        return: retryPost(worker\run; @RetryPolicy\unavailable; 3; clock\elapsed; 1; 2; 1000; sink\complete)
+        return: retryPost(worker\run, @RetryPolicy\unavailable, 3, clock\elapsed, 1, 2, 1000, sink\complete)
 ```
 [Исходник](source/lmx/039_retry_async.lm3)
 

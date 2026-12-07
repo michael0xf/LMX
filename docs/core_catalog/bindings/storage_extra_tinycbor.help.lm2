@@ -54,7 +54,7 @@ C99Help_storage_extra_tinycbor:
             c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f: buffer
             return: size_t
             run:
-                return: document\binary\cbor_encoder_get_buffer_size(encoder := encoder; buffer := buffer)
+                return: document\binary\cbor_encoder_get_buffer_size(encoder buffer)
     ---
     Tests:
         []char: file "storage_extra_tinycbor.help.lm2"
@@ -78,10 +78,10 @@ C99Help_storage_extra_tinycbor:
                 @C99Help_storage_extra_tinycbor\Contracts\ObserveBuffer02: savedBuffer02 observeBuffer02
                 c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79: input00_00 encoder
                 c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f: input00_01 buffer
-                size_t: actual00 C99Help_storage_extra_tinycbor\Examples\usage\run(encoder := input00_00; buffer := input00_01)
+                size_t: actual00 C99Help_storage_extra_tinycbor\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (2)
                     return: 0
-                []u8: observed0Buffer02 savedBuffer02(input0 := input00_00; input1 := input00_01; nativeResult := actual00)
+                []u8: observed0Buffer02 savedBuffer02(input00_00 input00_01 actual00)
                 if: length(observed0Buffer02) != 2
                     return: 0
                 if: observed0Buffer02[0] != 24

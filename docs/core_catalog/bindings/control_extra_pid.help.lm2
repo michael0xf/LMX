@@ -54,7 +54,7 @@ C99Help_control_extra_pid:
             float: measurement
             return: float
             run:
-                return: control\PIDController_Update(pid := pid; setpoint := setpoint; measurement := measurement)
+                return: control\PIDController_Update(pid setpoint measurement)
     ---
     Tests:
         []char: file "control_extra_pid.help.lm2"
@@ -72,7 +72,7 @@ C99Help_control_extra_pid:
                 @c.PIDController: input00_00 pid
                 float: input00_01 setpoint
                 float: input00_02 measurement
-                float: actual00 C99Help_control_extra_pid\Examples\usage\run(pid := input00_00; setpoint := input00_01; measurement := input00_02)
+                float: actual00 C99Help_control_extra_pid\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 < (4.0) - (0.000001)
                     return: 0
                 if: (actual00 <= (4.0) + (0.000001)) = 0

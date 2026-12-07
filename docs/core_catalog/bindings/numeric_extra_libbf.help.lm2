@@ -49,7 +49,7 @@ C99Help_numeric_extra_libbf:
             c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: b
             return: int
             run:
-                return: number\real\cmp(a := a; b := b)
+                return: number\real\cmp(a b)
     ---
     Tests:
         []char: file "numeric_extra_libbf.help.lm2"
@@ -65,7 +65,7 @@ C99Help_numeric_extra_libbf:
             check:
                 c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: input00_00 a
                 c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: input00_01 b
-                int: actual00 C99Help_numeric_extra_libbf\Examples\usage\run(a := input00_00; b := input00_01)
+                int: actual00 C99Help_numeric_extra_libbf\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-1)
                     return: 0
                 return: 1

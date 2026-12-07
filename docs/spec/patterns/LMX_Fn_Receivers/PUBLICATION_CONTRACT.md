@@ -80,7 +80,7 @@ of a generated user callable must be dynamic or required.
 | `FxBetween` | `sys\priority("<=")` |
 | `bind` and Pattern `then` | `sys\priority("+")` |
 | Pattern `times`, `atLeast`, `atMost`, `optional` | `sys\priority("*")` |
-| `asOperand(operation; priority)` | Its explicit ready `priority` argument; the standard VALUE publication passes `sys\priority("+")` |
+| `asOperand(operation priority)` | Its explicit ready `priority` argument; the standard VALUE publication passes `sys\priority("+")` |
 
 The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../../EXPRESSION_GROUPING.md).
 
@@ -159,11 +159,11 @@ The ordinary context exposes:
 | --- | --- |
 | `base` | Actual source callable with original owner and ordinary logical inputs |
 | `hasResult` | Source value/void contract; no Array<void> is created |
-| `frame(context; depth; inputs)` | Select maximum traversal for zero or d leading axes for positive d; check matching frames, the base cell contract and result requirements; return `singleResult,count,inputs,read,layout,write,allocate` |
+| `frame(context depth inputs)` | Select maximum traversal for zero or d leading axes for positive d; check matching frames, the base cell contract and result requirements; return `singleResult,count,inputs,read,layout,write,allocate` |
 | `inputs` | Entries distinguish iterated actual Arrays from original scalar or held values; references are read by their real layout |
-| `read(map; index)` | Obtain one scalar/cell without creating a storage object for each logical row |
-| `layout` and `allocate(context; layout)` | Construct valid result backing directly under the complete canonical TypeRef; no empty invalid shaped Array, resize trick or hidden retag |
-| `write(output; index; result)` | Admit/store one scalar or cell result in the selected dense or structural output |
+| `read(map index)` | Obtain one scalar/cell without creating a storage object for each logical row |
+| `layout` and `allocate(context layout)` | Construct valid result backing directly under the complete canonical TypeRef; no empty invalid shaped Array, resize trick or hidden retag |
+| `write(output index result)` | Admit/store one scalar or cell result in the selected dense or structural output |
 
 Dense output has shape `frame + resultCellShape`. A structural result can retain
 heterogeneous actual types and different cell sizes. Empty frames execute no
@@ -223,10 +223,10 @@ The actor context has explicit input routes for:
 
 | Public input | Internal operation | Result |
 | --- | --- | --- |
-| `some(x)` | `FxRecordAdapter\make(T; FxSome\some)` | exact `@FxMaybe` |
-| `ok(x)` | `FxRecordAdapter\make(T; FxOk\ok)` | exact `@FxResult` |
-| `err(x)` | `FxRecordAdapter\make(T; FxErr\err)` | exact `@FxResult` |
-| `done(x)` | `FxRecordAdapter\make(T; FxDone\done)` | exact `@FxBounce` |
+| `some(x)` | `FxRecordAdapter\make(T FxSome\some)` | exact `@FxMaybe` |
+| `ok(x)` | `FxRecordAdapter\make(T FxOk\ok)` | exact `@FxResult` |
+| `err(x)` | `FxRecordAdapter\make(T FxErr\err)` | exact `@FxResult` |
+| `done(x)` | `FxRecordAdapter\make(T FxDone\done)` | exact `@FxBounce` |
 | `type(x)` | shared value capture, then `FxValueType\type` | canonical TypeRef (`@`), direct type description |
 | `literal(x)` / `element(x)` | shared whole-value capture, then their existing constructors | Pattern reference |
 | `arrayView(xs)` | whole Array record, then `RxArrayView\arrayView` | Array view |
@@ -258,8 +258,8 @@ The publication context must use the supplied exact builders:
 
 | Public action | Exact builder | Invocation |
 | --- | --- | --- |
-| `pipe(value; stages)` / `value pipe f g` | `FxPipeBuild\make(T; stages)` | one accepted value `T` → the final stage's exact `R` |
-| `retry(operation; retryOn; limit; delay; arguments)` | `FxRetryBuild\make(...)` | prepared nullary call → the request's exact `R` |
+| `pipe(value stages)` / `value pipe f g` | `FxPipeBuild\make(T stages)` | one accepted value `T` → the final stage's exact `R` |
+| `retry(operation retryOn limit delay arguments)` | `FxRetryBuild\make(...)` | prepared nullary call → the request's exact `R` |
 
 Both builders use `FxWrap`; its shared engine protocol returns a record and its
 generated caller returns the actual value with the selected signature. There
@@ -275,7 +275,7 @@ stage then admits the complete previous value through its actual contract; an
 incompatible value fails at that reached call. Arbitrary type changes between
 stages are supported without copying the algorithm per type.
 
-`retryOn(result; attempt)` decides whether to repeat an ordinary result;
+`retryOn(result attempt)` decides whether to repeat an ordinary result;
 `delay(attempt)` runs only between actual attempts. The last permitted attempt
 returns its actual result without calling a policy that could not cause another
 attempt. Declared-exception retry remains `retryCall` and asynchronous Message

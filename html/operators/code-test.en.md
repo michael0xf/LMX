@@ -33,7 +33,7 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   Assert that logs and break execution flow on failures.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDLTest_Assert`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_test_assert.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L51) · [SDL_test_assert.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L57)
 
@@ -45,7 +45,7 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   **Result:** the assertCondition so it can be used to externally to break execution flow if desired.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDLTest_AssertCheck`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_test_assert.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L59) · [SDL_test_assert.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L67)
 
@@ -55,7 +55,7 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   Explicitly pass without checking an assertion condition. Updates assertion counter.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDLTest_AssertPass`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_test_assert.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L69) · [SDL_test_assert.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L74)
 
@@ -67,7 +67,7 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   **Result:** TEST_RESULT_PASSED, TEST_RESULT_FAILED, or TEST_RESULT_NO_ASSERT
 
-  **Call shape:**
+  **Call shape [`SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L2981):**
 
   ```lm2
   code\test\sdl\SDLTest_AssertSummaryToTestResult()
@@ -83,7 +83,7 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   Logs summary of all assertions (total, pass, fail) since last reset as INFO or ERROR.
 
-  **Call shape:**
+  **Call shape [`SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3019):**
 
   ```lm2
   code\test\sdl\SDLTest_LogAssertSummary()
@@ -99,7 +99,7 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   Resets the assert summary counters to zero.
 
-  **Call shape:**
+  **Call shape [`SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3031):**
 
   ```lm2
   code\test\sdl\SDLTest_ResetAssertSummary()
@@ -131,7 +131,7 @@ Supporting methods display results and information in a test application.
 
   Cleanup textures used by font drawing functions.
 
-  **Call shape:**
+  **Call shape [`SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3007):**
 
   ```lm2
   code\test\sdl\SDLTest_CleanupTextDrawing()
@@ -147,10 +147,10 @@ Supporting methods display results and information in a test application.
 
   Draws various window information (position, size, etc.) to the renderer.
 
-  **Call shape:**
+  **Call shape [`SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L2805):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonDrawWindowInfo(renderer := input_renderer; window := input_window; usedHeight := input_usedHeight)
+  code\test\sdl\SDLTest_CommonDrawWindowInfo(input_renderer input_window input_usedHeight)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -165,10 +165,10 @@ Supporting methods display results and information in a test application.
 
   **Result:** true on success, false on failure.
 
-  **Call shape:**
+  **Call shape [`SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L2773):**
 
   ```lm2
-  code\test\sdl\SDLTest_DrawCharacter(renderer := input_renderer; x := input_x; y := input_y; c := input_c)
+  code\test\sdl\SDLTest_DrawCharacter(input_renderer input_x input_y input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,10 +183,10 @@ Supporting methods display results and information in a test application.
 
   **Result:** true on success, false on failure.
 
-  **Call shape:**
+  **Call shape [`SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L2791):**
 
   ```lm2
-  code\test\sdl\SDLTest_DrawString(renderer := input_renderer; x := input_x; y := input_y; s := input_s)
+  code\test\sdl\SDLTest_DrawString(input_renderer input_x input_y input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -199,7 +199,7 @@ Supporting methods display results and information in a test application.
 
   Add text to a multi-line text output window
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDLTest_TextWindowAddText`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_test_font.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L110) · [SDL_test_font.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L123)
 
@@ -209,10 +209,10 @@ Supporting methods display results and information in a test application.
 
   Add text to a multi-line text output window
 
-  **Call shape:**
+  **Call shape [`SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L2743):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowAddTextWithLength(textwin := input_textwin; text := input_text; len := input_len)
+  code\test\sdl\SDLTest_TextWindowAddTextWithLength(input_textwin input_text input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -225,10 +225,10 @@ Supporting methods display results and information in a test application.
 
   Clear the text in a multi-line text output window
 
-  **Call shape:**
+  **Call shape [`SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3134):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowClear(textwin := input_textwin)
+  code\test\sdl\SDLTest_TextWindowClear(input_textwin)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,10 +243,10 @@ Supporting methods display results and information in a test application.
 
   **Result:** the new window, or NULL on failure.
 
-  **Call shape:**
+  **Call shape [`SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2376):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowCreate(x := input_x; y := input_y; w := input_w; h := input_h)
+  code\test\sdl\SDLTest_TextWindowCreate(input_x input_y input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -259,10 +259,10 @@ Supporting methods display results and information in a test application.
 
   Free the storage associated with a multi-line text output window
 
-  **Call shape:**
+  **Call shape [`SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3140):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowDestroy(textwin := input_textwin)
+  code\test\sdl\SDLTest_TextWindowDestroy(input_textwin)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -275,10 +275,10 @@ Supporting methods display results and information in a test application.
 
   Display a multi-line text output window
 
-  **Call shape:**
+  **Call shape [`SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L2755):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowDisplay(textwin := input_textwin; renderer := input_renderer)
+  code\test\sdl\SDLTest_TextWindowDisplay(input_textwin input_renderer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -306,10 +306,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   **Result:** the number of arguments processed (i.e. 1 for --fullscreen, 2 for --video [videodriver], or -1 on error.
 
-  **Call shape:**
+  **Call shape [`SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L2636):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonArg(state := input_state; index := input_index)
+  code\test\sdl\SDLTest_CommonArg(input_state input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -324,10 +324,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   **Result:** a newly allocated common state object.
 
-  **Call shape:**
+  **Call shape [`SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L2860):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonCreateState(argv := input_argv; flags := input_flags)
+  code\test\sdl\SDLTest_CommonCreateState(input_argv input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -342,10 +342,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   **Result:** false if app should quit, true otherwise.
 
-  **Call shape:**
+  **Call shape [`SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L2652):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonDefaultArgs(state := input_state; argc := input_argc; argv := input_argv)
+  code\test\sdl\SDLTest_CommonDefaultArgs(input_state input_argc input_argv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -358,10 +358,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   Free the common state object.
 
-  **Call shape:**
+  **Call shape [`SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3058):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonDestroyState(state := input_state)
+  code\test\sdl\SDLTest_CommonDestroyState(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -374,10 +374,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   Common event handler for test windows if you use a standard SDL_main.
 
-  **Call shape:**
+  **Call shape [`SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L2666):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonEvent(state := input_state; event := input_event; done := input_done)
+  code\test\sdl\SDLTest_CommonEvent(input_state input_event input_done)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -392,10 +392,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   **Result:** Value suitable for returning from SDL_AppEvent().
 
-  **Call shape:**
+  **Call shape [`SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L2607):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonEventMainCallbacks(state := input_state; event := input_event)
+  code\test\sdl\SDLTest_CommonEventMainCallbacks(input_state input_event)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -410,10 +410,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   **Result:** true if initialization succeeded, false otherwise
 
-  **Call shape:**
+  **Call shape [`SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3049):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonInit(state := input_state)
+  code\test\sdl\SDLTest_CommonInit(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -426,10 +426,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   Logs command line usage info.
 
-  **Call shape:**
+  **Call shape [`SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L2622):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonLogUsage(state := input_state; argv0 := input_argv0; options := input_options)
+  code\test\sdl\SDLTest_CommonLogUsage(input_state input_argv0 input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,10 +442,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   Close test window.
 
-  **Call shape:**
+  **Call shape [`SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3064):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonQuit(state := input_state)
+  code\test\sdl\SDLTest_CommonQuit(input_state)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -460,10 +460,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   **Result:** 0 if the left and right memory block are equal, non-zero if they are non-equal.
 
-  **Call shape:**
+  **Call shape [`SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L2578):**
 
   ```lm2
-  code\test\sdl\SDLTest_CompareMemory(actual := input_actual; size_actual := input_size_actual; reference := input_reference; size_reference := input_size_reference)
+  code\test\sdl\SDLTest_CompareMemory(input_actual input_size_actual input_reference input_size_reference)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -478,10 +478,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   **Result:** 0 if comparison succeeded, >0 (=number of pixels for which the comparison failed) if comparison failed, -1 if any of the surfaces were NULL, -2 if the surface sizes differ.
 
-  **Call shape:**
+  **Call shape [`SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L2823):**
 
   ```lm2
-  code\test\sdl\SDLTest_CompareSurfaces(surface := input_surface; referenceSurface := input_referenceSurface; allowable_error := input_allowable_error)
+  code\test\sdl\SDLTest_CompareSurfaces(input_surface input_referenceSurface input_allowable_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -492,15 +492,15 @@ A runner defines the start, execution and completion of a set of checks.
 
 - [`code\test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L2830)
 
-  **Call shape:**
+  **Call shape [`SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L2830):**
 
   ```lm2
-  code\test\sdl\SDLTest_CompareSurfacesIgnoreTransparentPixels(surface := input_surface; referenceSurface := input_referenceSurface; allowable_error := input_allowable_error)
+  code\test\sdl\SDLTest_CompareSurfacesIgnoreTransparentPixels(input_surface input_referenceSurface input_allowable_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_test_compare.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h#L55)
+  Source: [SDL_test_compare.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h#L55) · [SDL_test_compare.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_compare.c#L199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5334caecdb104eb2).
 
@@ -511,10 +511,10 @@ A runner defines the start, execution and completion of a set of checks.
   **Result:** true on success or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L2704):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32Calc(crcContext := input_crcContext; inBuf := input_inBuf; inLen := input_inLen; crc32 := input_crc32)
+  code\test\sdl\SDLTest_Crc32Calc(input_crcContext input_inBuf input_inLen input_crc32)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -527,10 +527,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   Include memory block in crc
 
-  **Call shape:**
+  **Call shape [`SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L2713):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32CalcBuffer(crcContext := input_crcContext; inBuf := input_inBuf; inLen := input_inLen; crc32 := input_crc32)
+  code\test\sdl\SDLTest_Crc32CalcBuffer(input_crcContext input_inBuf input_inLen input_crc32)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -543,10 +543,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   Finish crc calculation
 
-  **Call shape:**
+  **Call shape [`SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L2679):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32CalcEnd(crcContext := input_crcContext; crc32 := input_crc32)
+  code\test\sdl\SDLTest_Crc32CalcEnd(input_crcContext input_crc32)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -559,10 +559,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   Same routine broken down into three steps
 
-  **Call shape:**
+  **Call shape [`SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L2686):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32CalcStart(crcContext := input_crcContext; crc32 := input_crc32)
+  code\test\sdl\SDLTest_Crc32CalcStart(input_crcContext input_crc32)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -578,10 +578,10 @@ A runner defines the start, execution and completion of a set of checks.
   **Result:** true on success or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3076):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32Done(crcContext := input_crcContext)
+  code\test\sdl\SDLTest_Crc32Done(input_crcContext)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -597,10 +597,10 @@ A runner defines the start, execution and completion of a set of checks.
   **Result:** true on success or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3083):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32Init(crcContext := input_crcContext)
+  code\test\sdl\SDLTest_Crc32Init(input_crcContext)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -615,10 +615,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   **Result:** the test run result: 0 when all tests passed, 1 if any tests failed.
 
-  **Call shape:**
+  **Call shape [`SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L2593):**
 
   ```lm2
-  code\test\sdl\SDLTest_CreateTestSuiteRunner(state := input_state; testSuites := input_testSuites)
+  code\test\sdl\SDLTest_CreateTestSuiteRunner(input_state input_testSuites)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,10 +631,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   Destroy a test suite runner. It will unregister the harness cli arguments to the common SDL state.
 
-  **Call shape:**
+  **Call shape [`SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3124):**
 
   ```lm2
-  code\test\sdl\SDLTest_DestroyTestSuiteRunner(runner := input_runner)
+  code\test\sdl\SDLTest_DestroyTestSuiteRunner(input_runner)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -651,10 +651,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   Test run result; 0 when all tests passed, 1 if any tests failed.
 
-  **Call shape:**
+  **Call shape [`SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3115):**
 
   ```lm2
-  code\test\sdl\SDLTest_ExecuteTestSuiteRunner(runner := input_runner)
+  code\test\sdl\SDLTest_ExecuteTestSuiteRunner(input_runner)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -669,10 +669,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   **Result:** A null-terminated seed string and equal to the in put buffer on success, NULL on failure
 
-  **Call shape:**
+  **Call shape [`SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L2846):**
 
   ```lm2
-  code\test\sdl\SDLTest_GenerateRunSeed(buffer := input_buffer; length := input_length)
+  code\test\sdl\SDLTest_GenerateRunSeed(input_buffer input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -685,7 +685,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   Prints given message with a timestamp in the TEST category and INFO priority.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDLTest_Log`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_test_log.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L53) · [SDL_test_log.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L58)
 
@@ -695,7 +695,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   Print a log of any outstanding allocations
 
-  **Call shape:**
+  **Call shape [`SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3013):**
 
   ```lm2
   code\test\sdl\SDLTest_LogAllocations()
@@ -711,7 +711,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   Prints given message with a timestamp in the TEST category and the ERROR priority.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDLTest_LogError`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_test_log.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L70) · [SDL_test_log.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L75)
 
@@ -721,10 +721,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   Prints given prefix and buffer. Non-printible characters in the raw data are substituted by printible alternatives.
 
-  **Call shape:**
+  **Call shape [`SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L2560):**
 
   ```lm2
-  code\test\sdl\SDLTest_LogEscapedString(prefix := input_prefix; buffer := input_buffer; size := input_size)
+  code\test\sdl\SDLTest_LogEscapedString(input_prefix input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -737,7 +737,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   Prints given message with a timestamp in the TEST category and given priority.
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `SDLTest_LogMessage`:** variadic arguments require a finite typed specialization
 
   Source: [SDL_test_log.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L45) · [SDL_test_log.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_log.h#L51)
 
@@ -747,10 +747,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   complete digest computation
 
-  **Call shape:**
+  **Call shape [`SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3095):**
 
   ```lm2
-  code\test\sdl\SDLTest_Md5Final(mdContext := input_mdContext)
+  code\test\sdl\SDLTest_Md5Final(input_mdContext)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -763,10 +763,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   initialize the context
 
-  **Call shape:**
+  **Call shape [`SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3102):**
 
   ```lm2
-  code\test\sdl\SDLTest_Md5Init(mdContext := input_mdContext)
+  code\test\sdl\SDLTest_Md5Init(input_mdContext)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -779,10 +779,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   update digest from variable length data
 
-  **Call shape:**
+  **Call shape [`SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L2729):**
 
   ```lm2
-  code\test\sdl\SDLTest_Md5Update(mdContext := input_mdContext; inBuf := input_inBuf; inLen := input_inLen)
+  code\test\sdl\SDLTest_Md5Update(input_mdContext input_inBuf input_inLen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -795,10 +795,10 @@ A runner defines the start, execution and completion of a set of checks.
 
   Print the details of an event.
 
-  **Call shape:**
+  **Call shape [`SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L2358):**
 
   ```lm2
-  code\test\sdl\SDLTest_PrintEvent(event := input_event)
+  code\test\sdl\SDLTest_PrintEvent(input_event)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -811,7 +811,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   Fill allocations with random data
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3025):**
 
   ```lm2
   code\test\sdl\SDLTest_RandFillAllocations()
@@ -827,7 +827,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   Start tracking SDL memory allocations
 
-  **Call shape:**
+  **Call shape [`SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3037):**
 
   ```lm2
   code\test\sdl\SDLTest_TrackAllocations()
@@ -853,10 +853,10 @@ Generators prepare assertion values and exercise different input cases.
 
   Initializes the fuzzer for a test
 
-  **Call shape:**
+  **Call shape [`SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2348):**
 
   ```lm2
-  code\test\sdl\SDLTest_FuzzerInit(execKey := input_execKey)
+  code\test\sdl\SDLTest_FuzzerInit(input_execKey)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -871,7 +871,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** the invocation count.
 
-  **Call shape:**
+  **Call shape [`SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L2988):**
 
   ```lm2
   code\test\sdl\SDLTest_GetFuzzerInvocationCount()
@@ -889,7 +889,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a newly allocated random string; or NULL if length was invalid or string could not be allocated.
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L2999):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomAsciiString()
@@ -907,10 +907,10 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a newly allocated random string; or NULL if size was invalid or string could not be allocated.
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2401):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomAsciiStringOfSize(size := input_size)
+  code\test\sdl\SDLTest_RandomAsciiStringOfSize(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,10 +925,10 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a newly allocated random string; or NULL if maxLength was invalid or string could not be allocated.
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2389):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomAsciiStringWithMaximumLength(maxLength := input_maxLength)
+  code\test\sdl\SDLTest_RandomAsciiStringWithMaximumLength(input_maxLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -941,7 +941,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a random double.
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L2950):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomDouble()
@@ -957,7 +957,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a random float.
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L2965):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomFloat()
@@ -975,10 +975,10 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a generated random integer in range
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2338):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomIntegerInRange(min := input_min; max := input_max)
+  code\test\sdl\SDLTest_RandomIntegerInRange(input_min input_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -993,7 +993,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a generated signed integer
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L2871):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint16()
@@ -1011,10 +1011,10 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a random boundary value for the given range and domain or SINT16_MIN with error set
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2419):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint16BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomSint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1029,7 +1029,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a generated integer
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L2881):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint32()
@@ -1047,10 +1047,10 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a random boundary value for the given range and domain or SINT32_MIN with error set
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2437):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint32BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomSint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1065,7 +1065,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a generated signed integer
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L2891):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint64()
@@ -1083,10 +1083,10 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a random boundary value for the given range and domain or SINT64_MIN with error set
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2455):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint64BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomSint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1101,7 +1101,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a generated signed integer
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L2901):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomSint8()
@@ -1119,10 +1119,10 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a random boundary value for the given range and domain or SINT8_MIN with error set
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2473):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint8BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomSint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1137,7 +1137,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a generated integer
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L2911):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint16()
@@ -1155,10 +1155,10 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a random boundary value for the given range and domain or 0 with error set
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2491):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint16BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomUint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1173,7 +1173,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a generated integer
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L2921):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint32()
@@ -1191,10 +1191,10 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a random boundary value for the given range and domain or 0 with error set
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2509):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint32BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomUint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1209,7 +1209,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a generated integer
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L2931):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint64()
@@ -1227,10 +1227,10 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a random boundary value for the given range and domain or 0 with error set
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2527):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint64BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomUint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1245,7 +1245,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a generated integer
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L2941):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUint8()
@@ -1263,10 +1263,10 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a random boundary value for the given range and domain or 0 with error set
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2545):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint8BoundaryValue(boundary1 := input_boundary1; boundary2 := input_boundary2; validDomain := input_validDomain)
+  code\test\sdl\SDLTest_RandomUint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1279,7 +1279,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a random double in range [0.0 - 1.0]
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L2956):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUnitDouble()
@@ -1295,7 +1295,7 @@ Generators prepare assertion values and exercise different input cases.
 
   **Result:** a random float in range [0.0 - 1.0]
 
-  **Call shape:**
+  **Call shape [`SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L2971):**
 
   ```lm2
   code\test\sdl\SDLTest_RandomUnitFloat()

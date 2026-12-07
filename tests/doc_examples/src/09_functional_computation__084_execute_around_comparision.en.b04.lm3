@@ -1,0 +1,48 @@
+Resource:
+    int: value 42
+
+Trace:
+    int: mode 0
+    int: events 0
+    lib:
+        int: x
+        int: failureMode
+        eval:
+            Trace\events := Trace\events * 10 + x
+        code:
+            throws: ResourceFailure
+            eval()
+            if: Trace\mode = failureMode
+                throw: ResourceFailure()
+        end: code
+    Acquire:
+        return: @
+        open:
+            throws: ResourceFailure
+            lib\code(1 2)
+        return: Resource
+    Action:
+        @: resource
+        return: int
+        use:
+            throws: ResourceFailure
+            lib\code(2 1)
+        return: resource\value
+    Release:
+        @: resource
+        close:
+            lib\eval(3)
+        end: close
+    Example:
+        int: mode
+        return: int
+        run:
+            throws: copy(@FxThrows\sequence)
+            Trace\mode := mode
+            Trace\events := 0
+            int: value \bracket(@Acquire\open, @Release\close, @Action\use)
+            return: value * 1000 + Trace\events
+            catch:
+                @: error
+                FxCallFailure:
+                    return: -Trace\events

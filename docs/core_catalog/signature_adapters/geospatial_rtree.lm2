@@ -9,7 +9,7 @@ C99CallbackAdapters_geospatial_rtree:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_delete_with_comparator__arg_compare; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_geospatial_rtree\capi_884a07bfa7f092bb_arg4; sourceId := "capi_884a07bfa7f092bb"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_delete_with_comparator__arg_compare, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_geospatial_rtree\capi_884a07bfa7f092bb_arg4, sourceId := "capi_884a07bfa7f092bb", context := context, owner := owner, lifetime := lifetime)
         ---
         rtree_new_with_allocator__arg_free:
             @C99Signatures_geospatial_rtree\Callbacks\rtree_new_with_allocator__arg_free: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_geospatial_rtree:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_new_with_allocator__arg_free; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_geospatial_rtree\capi_5fe0027fb179e342_arg1; sourceId := "capi_5fe0027fb179e342"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_new_with_allocator__arg_free, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_geospatial_rtree\capi_5fe0027fb179e342_arg1, sourceId := "capi_5fe0027fb179e342", context := context, owner := owner, lifetime := lifetime)
         ---
         rtree_new_with_allocator__arg_malloc:
             @C99Signatures_geospatial_rtree\Callbacks\rtree_new_with_allocator__arg_malloc: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_geospatial_rtree:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_new_with_allocator__arg_malloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_geospatial_rtree\capi_5fe0027fb179e342_arg0; sourceId := "capi_5fe0027fb179e342"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_new_with_allocator__arg_malloc, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_geospatial_rtree\capi_5fe0027fb179e342_arg0, sourceId := "capi_5fe0027fb179e342", context := context, owner := owner, lifetime := lifetime)
         ---
         rtree_scan__arg_iter:
             @C99Signatures_geospatial_rtree\Callbacks\rtree_scan__arg_iter: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_geospatial_rtree:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_scan__arg_iter; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_geospatial_rtree\capi_06279c98eef81c4c_arg1; sourceId := "capi_06279c98eef81c4c"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_scan__arg_iter, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_geospatial_rtree\capi_06279c98eef81c4c_arg1, sourceId := "capi_06279c98eef81c4c", context := context, owner := owner, lifetime := lifetime)
         ---
         rtree_search__arg_iter:
             @C99Signatures_geospatial_rtree\Callbacks\rtree_search__arg_iter: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_geospatial_rtree:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_search__arg_iter; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_geospatial_rtree\capi_56aedb6d5e9b2e25_arg3; sourceId := "capi_56aedb6d5e9b2e25"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_search__arg_iter, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_geospatial_rtree\capi_56aedb6d5e9b2e25_arg3, sourceId := "capi_56aedb6d5e9b2e25", context := context, owner := owner, lifetime := lifetime)
         ---
         rtree_set_item_callbacks__arg_clone:
             @C99Signatures_geospatial_rtree\Callbacks\rtree_set_item_callbacks__arg_clone: target
@@ -64,7 +64,7 @@ C99CallbackAdapters_geospatial_rtree:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_set_item_callbacks__arg_clone; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_geospatial_rtree\capi_28d05c0f42570c11_arg1; sourceId := "capi_28d05c0f42570c11"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_set_item_callbacks__arg_clone, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_geospatial_rtree\capi_28d05c0f42570c11_arg1, sourceId := "capi_28d05c0f42570c11", context := context, owner := owner, lifetime := lifetime)
         ---
         rtree_set_item_callbacks__arg_free:
             @C99Signatures_geospatial_rtree\Callbacks\rtree_set_item_callbacks__arg_free: target
@@ -75,7 +75,7 @@ C99CallbackAdapters_geospatial_rtree:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_set_item_callbacks__arg_free; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_geospatial_rtree\capi_28d05c0f42570c11_arg2; sourceId := "capi_28d05c0f42570c11"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_geospatial_rtree\Callbacks\rtree_set_item_callbacks__arg_free, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_geospatial_rtree\capi_28d05c0f42570c11_arg2, sourceId := "capi_28d05c0f42570c11", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_geospatial_rtree:
     Callbacks:

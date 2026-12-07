@@ -39,7 +39,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 415 | 821 | 25 |
+| LMX процедурный | 414 | 820 | 25 |
 | LMX функциональный | 161 | 235 | 11 |
 | Julia | <span style="color:#176233"><u>90</u></span> | 109 | 5 |
 
@@ -69,13 +69,13 @@ Example:
                     group\key := (key record)
                     @: items ()
                     group\items := items
-                    FxSeqPush\append(out; group)
-                FxSeqPush\append(out[j]\items; (xs[i] record))
+                    FxSeqPush\append(out group)
+                FxSeqPush\append(out[j]\items, (xs[i] record))
             i += 1
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J12.lm3). 415 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J12.lm3). 414 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -92,7 +92,7 @@ Example:
     return: @
     run:
         throws: copy(@groupBy\throws) copy(@unique\throws)
-        return: groupBy(unique(xs); @Parity\key)
+        return: groupBy(unique(xs), @Parity\key)
 ```
 
 [Полный исходник](source/lmx/J12.lm3). 161 непробельных символов; 11 непустых строк. Все объявления и Throws включены.

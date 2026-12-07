@@ -10,7 +10,7 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96313) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96317) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-validation"></a>
 ## DTD and document validation
@@ -25,16 +25,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 | `name`, `pubid`, `sysid`, `content` | DTD declaration name/content: element, attribute, entity or notation. Type/defaultValue sets type/default value; public/system IDs identify an external resource. |
 | `writer`, `format`, `pe`, `varargs`, `argptr`, `ndataid`, `subset` | Writer and declaration format; pe selects a parameter entity, ndataid identifies an external unparsed entity’s notation, and subset supplies DTD text. |
 
-- [`document\xml\xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L108951)
+- [`document\xml\xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L108955)
 
   End an xml DTD.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L108955):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDTD(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndDTD(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -43,16 +43,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6bfb57516dce31b2).
 
-- [`document\xml\xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L108958)
+- [`document\xml\xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L108962)
 
   End an xml DTD attribute list.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L108962):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDTDAttlist(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndDTDAttlist(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -61,16 +61,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a61c66b5c43f7542).
 
-- [`document\xml\xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L108965)
+- [`document\xml\xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L108969)
 
   End an xml DTD element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L108969):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDTDElement(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndDTDElement(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -79,16 +79,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_026b7e57b1db7507).
 
-- [`document\xml\xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L108972)
+- [`document\xml\xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L108976)
 
   End an xml DTD entity.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L108976):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDTDEntity(writer := input_writer)
+  document\xml\libxml2\xmlTextWriterEndDTDEntity(input_writer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,16 +97,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5df57ce24fac0a23).
 
-- [`document\xml\xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L105099)
+- [`document\xml\xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L105103)
 
   DTD
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L105103):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDTD(writer := input_writer; name := input_name; pubid := input_pubid; sysid := input_sysid)
+  document\xml\libxml2\xmlTextWriterStartDTD(input_writer input_name input_pubid input_sysid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -115,16 +115,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9c8bd681fe778d17).
 
-- [`document\xml\xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105547)
+- [`document\xml\xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105551)
 
   DTD attribute list definition
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105551):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDTDAttlist(writer := input_writer; name := input_name)
+  document\xml\libxml2\xmlTextWriterStartDTDAttlist(input_writer input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,16 +133,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_158b5d4c447ff4a3).
 
-- [`document\xml\xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105555)
+- [`document\xml\xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105559)
 
   DTD element definition
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105559):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDTDElement(writer := input_writer; name := input_name)
+  document\xml\libxml2\xmlTextWriterStartDTDElement(input_writer input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -151,16 +151,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9d9cd1b14cc5b1c4).
 
-- [`document\xml\xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105633)
+- [`document\xml\xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105637)
 
   DTD entity definition
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105637):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDTDEntity(writer := input_writer; pe := input_pe; name := input_name)
+  document\xml\libxml2\xmlTextWriterStartDTDEntity(input_writer input_pe input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,16 +169,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_da31f2a133cb9acf).
 
-- [`document\xml\xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L105173)
+- [`document\xml\xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L105177)
 
   Write a DTD.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L105177):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTD(writer := input_writer; name := input_name; pubid := input_pubid; sysid := input_sysid; subset := input_subset)
+  document\xml\libxml2\xmlTextWriterWriteDTD(input_writer input_name input_pubid input_sysid input_subset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -187,16 +187,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_718acdb1b7d1f13c).
 
-- [`document\xml\xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105228)
+- [`document\xml\xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105232)
 
   Write a DTD ATTLIST.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105232):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDAttlist(writer := input_writer; name := input_name; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteDTDAttlist(input_writer input_name input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -205,16 +205,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4fe6d907f2dcf766).
 
-- [`document\xml\xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105237)
+- [`document\xml\xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105241)
 
   Write a DTD element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105241):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDElement(writer := input_writer; name := input_name; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteDTDElement(input_writer input_name input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -223,16 +223,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3a048fa0eb5007e1).
 
-- [`document\xml\xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105657)
+- [`document\xml\xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105661)
 
   Write a DTD entity.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L105661):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDEntity(writer := input_writer; pe := input_pe; name := input_name; pubid := input_pubid; sysid := input_sysid; ndataid := input_ndataid; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteDTDEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -241,16 +241,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_df084bc4133e66ff).
 
-- [`document\xml\xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105717)
+- [`document\xml\xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105721)
 
   Write a DTD external entity. The entity must have been started with #xmlTextWriterStartDTDEntity
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105721):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDExternalEntity(writer := input_writer; pe := input_pe; name := input_name; pubid := input_pubid; sysid := input_sysid; ndataid := input_ndataid)
+  document\xml\libxml2\xmlTextWriterWriteDTDExternalEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -259,16 +259,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f3a93dcb4c4b2463).
 
-- [`document\xml\xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L105153)
+- [`document\xml\xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L105157)
 
   Write the contents of a DTD external entity.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L105157):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDExternalEntityContents(writer := input_writer; pubid := input_pubid; sysid := input_sysid; ndataid := input_ndataid)
+  document\xml\libxml2\xmlTextWriterWriteDTDExternalEntityContents(input_writer input_pubid input_sysid input_ndataid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -277,16 +277,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_16b402ee722004bc).
 
-- [`document\xml\xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105675)
+- [`document\xml\xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105679)
 
   Write a DTD internal entity.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105679):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDInternalEntity(writer := input_writer; pe := input_pe; name := input_name; content := input_content)
+  document\xml\libxml2\xmlTextWriterWriteDTDInternalEntity(input_writer input_pe input_name input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -295,16 +295,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5b80508aa1d4120a).
 
-- [`document\xml\xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L105109)
+- [`document\xml\xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L105113)
 
   DTD notation definition
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L105113):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDNotation(writer := input_writer; name := input_name; pubid := input_pubid; sysid := input_sysid)
+  document\xml\libxml2\xmlTextWriterWriteDTDNotation(input_writer input_name input_pubid input_sysid)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -317,7 +317,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   DTD conveniency functions
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlTextWriterWriteFormatDTD`:** variadic arguments require a finite typed specialization
 
   Source: [xmlwriter.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L310) · [xmlwriter.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L314)
 
@@ -327,7 +327,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   DTD attribute list definition conveniency functions
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlTextWriterWriteFormatDTDAttlist`:** variadic arguments require a finite typed specialization
 
   Source: [xmlwriter.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L378) · [xmlwriter.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L382)
 
@@ -337,7 +337,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   DTD element definition conveniency functions
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlTextWriterWriteFormatDTDElement`:** variadic arguments require a finite typed specialization
 
   Source: [xmlwriter.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L348) · [xmlwriter.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L352)
 
@@ -347,22 +347,22 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   DTD entity definition conveniency functions
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlTextWriterWriteFormatDTDInternalEntity`:** variadic arguments require a finite typed specialization
 
   Source: [xmlwriter.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L408) · [xmlwriter.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L412)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cd4c6b18ab159777).
 
-- [`document\xml\xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L105342)
+- [`document\xml\xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L105346)
 
   Write a DTD with a formatted markup declarations part.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L105346):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatDTD(writer := input_writer; name := input_name; pubid := input_pubid; sysid := input_sysid; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatDTD(input_writer input_name input_pubid input_sysid input_format input_argptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -371,16 +371,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dcc8d03ee95773e1).
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105433)
+- [`document\xml\xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105437)
 
   Write a formatted DTD ATTLIST.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L105437):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatDTDAttlist(writer := input_writer; name := input_name; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatDTDAttlist(input_writer input_name input_format input_argptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -389,16 +389,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a4fe618a16f0a6b0).
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105443)
+- [`document\xml\xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105447)
 
   Write a formatted DTD element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L105447):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatDTDElement(writer := input_writer; name := input_name; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatDTDElement(input_writer input_name input_format input_argptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -407,16 +407,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c92e99246467268a).
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105695)
+- [`document\xml\xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105699)
 
   Write a formatted DTD internal entity.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105699):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatDTDInternalEntity(writer := input_writer; pe := input_pe; name := input_name; format := input_format; argptr := input_argptr)
+  document\xml\libxml2\xmlTextWriterWriteVFormatDTDInternalEntity(input_writer input_pe input_name input_format input_argptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -433,14 +433,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 | `value`, `elem`, `attr`, `name`, `dtd`, `type` | DTD declaration name/content: element, attribute, entity or notation. Type/defaultValue sets type/default value; public/system IDs identify an external resource. |
 | `doc`, `value`, `elem`, `attr`, `reader`, `options`, `qname`, `rng` | A document, node or text value/length to validate and its DTD/Relax NG/XSD model. QName/namespace identifies the element under validation. |
 
-- [`document\xml\xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L108234)
+- [`document\xml\xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L108238)
 
   **Result:** the validation context.
 
-  **Call shape:**
+  **Call shape [`xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L108238):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetValidCtxt(ctxt := input_ctxt)
+  document\xml\libxml2\xmlCtxtGetValidCtxt(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -449,16 +449,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2ec2ebaa42c89d1e).
 
-- [`document\xml\xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L103710)
+- [`document\xml\xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L103714)
 
   Validate a document.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L103714):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtValidateDocument(ctxt := input_ctxt; doc := input_doc)
+  document\xml\libxml2\xmlCtxtValidateDocument(input_ctxt input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -467,16 +467,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b217c1560f490885).
 
-- [`document\xml\xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L103726)
+- [`document\xml\xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L103730)
 
   Validate a document against a DTD.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L103730):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtValidateDtd(ctxt := input_ctxt; doc := input_doc; dtd := input_dtd)
+  document\xml\libxml2\xmlCtxtValidateDtd(input_ctxt input_doc input_dtd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -485,14 +485,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9504dafc05a868de).
 
-- [`document\xml\xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L109061)
+- [`document\xml\xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L109065)
 
   Free a validation context structure.
 
-  **Call shape:**
+  **Call shape [`xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L109065):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeValidCtxt(arg1 := input_arg1)
+  document\xml\libxml2\xmlFreeValidCtxt(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -501,14 +501,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9663ba690f3ce2e9).
 
-- [`document\xml\xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L109127)
+- [`document\xml\xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L109131)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape:**
+  **Call shape [`xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L109131):**
 
   ```lm2
-  document\xml\libxml2\xmlIsBaseChar(ch := input_ch)
+  document\xml\libxml2\xmlIsBaseChar(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -517,14 +517,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0a660bfa071fdc92).
 
-- [`document\xml\xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L109133)
+- [`document\xml\xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L109137)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape:**
+  **Call shape [`xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L109137):**
 
   ```lm2
-  document\xml\libxml2\xmlIsBlank(ch := input_ch)
+  document\xml\libxml2\xmlIsBlank(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -533,14 +533,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_66ca1f3c23b7103c).
 
-- [`document\xml\xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L109139)
+- [`document\xml\xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L109143)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape:**
+  **Call shape [`xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L109143):**
 
   ```lm2
-  document\xml\libxml2\xmlIsChar(ch := input_ch)
+  document\xml\libxml2\xmlIsChar(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -549,14 +549,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_546903b7b98feb45).
 
-- [`document\xml\xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L109145)
+- [`document\xml\xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L109149)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape:**
+  **Call shape [`xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L109149):**
 
   ```lm2
-  document\xml\libxml2\xmlIsCombining(ch := input_ch)
+  document\xml\libxml2\xmlIsCombining(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -565,14 +565,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b78bfcc1fa497252).
 
-- [`document\xml\xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L109151)
+- [`document\xml\xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L109155)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape:**
+  **Call shape [`xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L109155):**
 
   ```lm2
-  document\xml\libxml2\xmlIsDigit(ch := input_ch)
+  document\xml\libxml2\xmlIsDigit(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -581,14 +581,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cf9aa9c3346a9041).
 
-- [`document\xml\xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L109157)
+- [`document\xml\xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L109161)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape:**
+  **Call shape [`xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L109161):**
 
   ```lm2
-  document\xml\libxml2\xmlIsExtender(ch := input_ch)
+  document\xml\libxml2\xmlIsExtender(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -597,17 +597,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ae6146a8c138b3f8).
 
-- [`document\xml\xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L101701)
+- [`document\xml\xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L101705)
 
   Determine whether an attribute is of type ID. In case we have DTD(s) then this is done if DTD loading has been requested. In case of HTML documents parsed with the HTML parser, ID detection is done systematically.
 
   **Result:** 0 or 1 depending on the lookup result or -1 if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L101705):**
 
   ```lm2
-  document\xml\libxml2\xmlIsID(doc := input_doc; elem := input_elem; attr := input_attr)
+  document\xml\libxml2\xmlIsID(input_doc input_elem input_attr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -616,14 +616,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_63fafcd16ed9c0b8).
 
-- [`document\xml\xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L109163)
+- [`document\xml\xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L109167)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape:**
+  **Call shape [`xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L109167):**
 
   ```lm2
-  document\xml\libxml2\xmlIsIdeographic(ch := input_ch)
+  document\xml\libxml2\xmlIsIdeographic(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -632,17 +632,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_644171fc08bb8b74).
 
-- [`document\xml\xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L101113)
+- [`document\xml\xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L101117)
 
   Search in the DTDs whether an element accepts mixed content or ANY (basically if it is supposed to accept text children).
 
   **Result:** 0 if no, 1 if yes, and -1 if no element description
   is available.
 
-  **Call shape:**
+  **Call shape [`xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L101117):**
 
   ```lm2
-  document\xml\libxml2\xmlIsMixedElement(doc := input_doc; name := input_name)
+  document\xml\libxml2\xmlIsMixedElement(input_doc input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -651,14 +651,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d52c3619d8d23a13).
 
-- [`document\xml\xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L109169)
+- [`document\xml\xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L109173)
 
   **Result:** true if argument valid, false otherwise
 
-  **Call shape:**
+  **Call shape [`xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L109173):**
 
   ```lm2
-  document\xml\libxml2\xmlIsPubidChar(ch := input_ch)
+  document\xml\libxml2\xmlIsPubidChar(input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -667,16 +667,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_977e5959e439679b).
 
-- [`document\xml\xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L101685)
+- [`document\xml\xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L101689)
 
   Determine whether an attribute is of type Ref. In case we have DTD(s) then this is simple, otherwise we use an heuristic: name Ref (upper or lowercase).
 
   **Result:** 0 or 1 depending on the lookup result.
 
-  **Call shape:**
+  **Call shape [`xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L101689):**
 
   ```lm2
-  document\xml\libxml2\xmlIsRef(doc := input_doc; elem := input_elem; attr := input_attr)
+  document\xml\libxml2\xmlIsRef(input_doc input_elem input_attr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -685,14 +685,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7a4c3d2b329b3b8d).
 
-- [`document\xml\xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L106571)
+- [`document\xml\xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L106575)
 
   Allocate/Release Validation Contexts
 
   **Result:** the new validation context or NULL if a memory
   allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L106575):**
 
   ```lm2
   document\xml\libxml2\xmlNewValidCtxt()
@@ -704,17 +704,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_74805546136987d9).
 
-- [`document\xml\xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L104702)
+- [`document\xml\xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L104706)
 
   Use RelaxNG schema to validate the document as it is processed. Activation is only possible before the first Read(). If `rng` is NULL, then RelaxNG schema validation is deactivated.
 
   **Result:** 0 in case the schemas validation could be (de)activated and
   -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L104706):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderRelaxNGValidate(reader := input_reader; rng := input_rng)
+  document\xml\libxml2\xmlTextReaderRelaxNGValidate(input_reader input_rng)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -723,17 +723,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a8b8c49d21d9449f).
 
-- [`document\xml\xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105022)
+- [`document\xml\xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105026)
 
   Use RelaxNG schema context to validate the document as it is processed. Activation is only possible before the first Read(). If `ctxt` is NULL, then RelaxNG schema validation is deactivated.
 
   **Result:** 0 in case the schemas validation could be (de)activated and
   -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105026):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderRelaxNGValidateCtxt(reader := input_reader; ctxt := input_ctxt; options := input_options)
+  document\xml\libxml2\xmlTextReaderRelaxNGValidateCtxt(input_reader input_ctxt input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -742,17 +742,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_297e212b4f9b914c).
 
-- [`document\xml\xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L104716)
+- [`document\xml\xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L104720)
 
   Use W3C XSD schema to validate the document as it is processed. Activation is only possible before the first Read(). If `xsd` is NULL, then XML Schema validation is deactivated.
 
   **Result:** 0 in case the schemas validation could be (de)activated and
   -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L104720):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSchemaValidate(reader := input_reader; xsd := input_xsd)
+  document\xml\libxml2\xmlTextReaderSchemaValidate(input_reader input_xsd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -761,17 +761,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c1147984bfecf67c).
 
-- [`document\xml\xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105055)
+- [`document\xml\xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105059)
 
   Use W3C XSD schema context to validate the document as it is processed. Activation is only possible before the first Read(). If `ctxt` is NULL, then XML Schema validation is deactivated.
 
   **Result:** 0 in case the schemas validation could be (de)activated and
   -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L105059):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSchemaValidateCtxt(reader := input_reader; ctxt := input_ctxt; options := input_options)
+  document\xml\libxml2\xmlTextReaderSchemaValidateCtxt(input_reader input_ctxt input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -780,17 +780,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ddbfcca0964dfb19).
 
-- [`document\xml\xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L105944)
+- [`document\xml\xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L105948)
 
   Performs the validation-related extra step of the normalization of attribute values:
 
   **Result:** a new normalized string if normalization is needed, NULL
   otherwise. The caller must free the returned value.
 
-  **Call shape:**
+  **Call shape [`xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L105948):**
 
   ```lm2
-  document\xml\libxml2\xmlValidCtxtNormalizeAttributeValue(ctxt := input_ctxt; doc := input_doc; elem := input_elem; name := input_name; value := input_value)
+  document\xml\libxml2\xmlValidCtxtNormalizeAttributeValue(input_ctxt input_doc input_elem input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -799,16 +799,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fd8c1c7c57d3606e).
 
-- [`document\xml\xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L105858)
+- [`document\xml\xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L105862)
 
   Try to validate a single attribute definition. Performs the following checks as described by the XML-1.0 recommendation:
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L105862):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateAttributeDecl(ctxt := input_ctxt; doc := input_doc; attr := input_attr)
+  document\xml\libxml2\xmlValidateAttributeDecl(input_ctxt input_doc input_attr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -817,16 +817,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9ff46f37155dadb7).
 
-- [`document\xml\xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L99009)
+- [`document\xml\xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L99013)
 
   Validate that the given attribute value matches the proper production.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L99013):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateAttributeValue(type := input_type; value := input_value)
+  document\xml\libxml2\xmlValidateAttributeValue(input_type input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -835,16 +835,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_797deeff265b4d61).
 
-- [`document\xml\xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L105790)
+- [`document\xml\xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L105794)
 
   Try to validate the document instance.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L105794):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateDocument(ctxt := input_ctxt; doc := input_doc)
+  document\xml\libxml2\xmlValidateDocument(input_ctxt input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -853,16 +853,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d381f041796c030c).
 
-- [`document\xml\xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L105761)
+- [`document\xml\xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L105765)
 
   Performs the final step of document validation once all the incremental validation steps have been completed.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L105765):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateDocumentFinal(ctxt := input_ctxt; doc := input_doc)
+  document\xml\libxml2\xmlValidateDocumentFinal(input_ctxt input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -871,16 +871,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_288ec1be5dfaddb6).
 
-- [`document\xml\xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L105874)
+- [`document\xml\xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L105878)
 
   Try to validate the document against the DTD instance.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L105878):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateDtd(ctxt := input_ctxt; doc := input_doc; dtd := input_dtd)
+  document\xml\libxml2\xmlValidateDtd(input_ctxt input_doc input_dtd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -889,16 +889,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bb5688a264e7da97).
 
-- [`document\xml\xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L105769)
+- [`document\xml\xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L105773)
 
   Performs the final validation steps of DTD content once all the subsets have been parsed.
 
   **Result:** 1 if valid or 0 if invalid and -1 if not well-formed.
 
-  **Call shape:**
+  **Call shape [`xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L105773):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateDtdFinal(ctxt := input_ctxt; doc := input_doc)
+  document\xml\libxml2\xmlValidateDtdFinal(input_ctxt input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -907,16 +907,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f49028a4af8ad6f9).
 
-- [`document\xml\xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L105923)
+- [`document\xml\xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L105927)
 
   Try to validate the subtree under an element.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L105927):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateElement(ctxt := input_ctxt; doc := input_doc; elem := input_elem)
+  document\xml\libxml2\xmlValidateElement(input_ctxt input_doc input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,16 +925,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cc1ecf5eaa3aed25).
 
-- [`document\xml\xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L105891)
+- [`document\xml\xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L105895)
 
   Try to validate a single element definition. Performs the following checks as described by the XML-1.0 recommendation:
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L105895):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateElementDecl(ctxt := input_ctxt; doc := input_doc; elem := input_elem)
+  document\xml\libxml2\xmlValidateElementDecl(input_ctxt input_doc input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -943,17 +943,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_08a57dc09b51598d).
 
-- [`document\xml\xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L98543)
+- [`document\xml\xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L98547)
 
   Some helper functions
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape:**
+  **Call shape [`xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L98547):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNCName(value := input_value; space := input_space)
+  document\xml\libxml2\xmlValidateNCName(input_value input_space)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -962,17 +962,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6dff3e929aeedc61).
 
-- [`document\xml\xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L98551)
+- [`document\xml\xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L98555)
 
   Check that a value conforms to the lexical space of NMToken
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape:**
+  **Call shape [`xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L98555):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNMToken(value := input_value; space := input_space)
+  document\xml\libxml2\xmlValidateNMToken(input_value input_space)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -981,17 +981,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_98484020db25d502).
 
-- [`document\xml\xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L98559)
+- [`document\xml\xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L98563)
 
   Check that a value conforms to the lexical space of Name
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape:**
+  **Call shape [`xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L98563):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateName(value := input_value; space := input_space)
+  document\xml\libxml2\xmlValidateName(input_value input_space)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1000,16 +1000,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aefecff9b0ae97b6).
 
-- [`document\xml\xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L97092)
+- [`document\xml\xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L97096)
 
   Validate that the given value matches the Name production.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L97096):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNameValue(value := input_value)
+  document\xml\libxml2\xmlValidateNameValue(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1018,16 +1018,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_03844ef054e50807).
 
-- [`document\xml\xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L97099)
+- [`document\xml\xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L97103)
 
   Validate that the given value matches the Names production.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L97103):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNamesValue(value := input_value)
+  document\xml\libxml2\xmlValidateNamesValue(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1036,16 +1036,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4343db7ce5d44817).
 
-- [`document\xml\xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L97106)
+- [`document\xml\xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L97110)
 
   Validate that the given value matches the Nmtoken production.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L97110):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNmtokenValue(value := input_value)
+  document\xml\libxml2\xmlValidateNmtokenValue(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1054,16 +1054,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fddbddf739579c24).
 
-- [`document\xml\xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L97113)
+- [`document\xml\xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L97117)
 
   Validate that the given value matches the Nmtokens production.
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L97117):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNmtokensValue(value := input_value)
+  document\xml\libxml2\xmlValidateNmtokensValue(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1072,12 +1072,12 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f6cf43b6327e21f2).
 
-- [`document\xml\xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106028)
+- [`document\xml\xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106032)
 
-  **Call shape:**
+  **Call shape [`xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106032):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNotationDecl(ctxt := input_ctxt; doc := input_doc; nota := input_nota)
+  document\xml\libxml2\xmlValidateNotationDecl(input_ctxt input_doc input_nota)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1086,16 +1086,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5f670b24fae27ee9).
 
-- [`document\xml\xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L105841)
+- [`document\xml\xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L105845)
 
   Validate that the given name match a notation declaration. [ VC: Notation Declared ]
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L105845):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNotationUse(ctxt := input_ctxt; doc := input_doc; notationName := input_notationName)
+  document\xml\libxml2\xmlValidateNotationUse(input_ctxt input_doc input_notationName)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1104,16 +1104,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4efc2377ccfd03b9).
 
-- [`document\xml\xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L106014)
+- [`document\xml\xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L106018)
 
   Try to validate a single attribute for an element. Performs the following checks as described by the XML-1.0 recommendation:
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L106018):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateOneAttribute(ctxt := input_ctxt; doc := input_doc; elem := input_elem; attr := input_attr; value := input_value)
+  document\xml\libxml2\xmlValidateOneAttribute(input_ctxt input_doc input_elem input_attr input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1122,16 +1122,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_536ee64d58f86173).
 
-- [`document\xml\xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L105908)
+- [`document\xml\xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L105912)
 
   Try to validate a single element and its attributes. Performs the following checks as described by the XML-1.0 recommendation:
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L105912):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateOneElement(ctxt := input_ctxt; doc := input_doc; elem := input_elem)
+  document\xml\libxml2\xmlValidateOneElement(input_ctxt input_doc input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1140,16 +1140,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_611084e0ec20e5ff).
 
-- [`document\xml\xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L105967)
+- [`document\xml\xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L105971)
 
   Try to validate a single namespace declaration for an element. Performs the following checks as described by the XML-1.0 recommendation:
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L105971):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateOneNamespace(ctxt := input_ctxt; doc := input_doc; elem := input_elem; prefix := input_prefix; ns := input_ns; value := input_value)
+  document\xml\libxml2\xmlValidateOneNamespace(input_ctxt input_doc input_elem input_prefix input_ns input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1158,12 +1158,12 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_67f2dc13b0c54c47).
 
-- [`document\xml\xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L105983)
+- [`document\xml\xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L105987)
 
-  **Call shape:**
+  **Call shape [`xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L105987):**
 
   ```lm2
-  document\xml\libxml2\xmlValidatePopElement(ctxt := input_ctxt; doc := input_doc; elem := input_elem; qname := input_qname)
+  document\xml\libxml2\xmlValidatePopElement(input_ctxt input_doc input_elem input_qname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1172,16 +1172,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ef6d032787434a5).
 
-- [`document\xml\xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L105747)
+- [`document\xml\xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L105751)
 
   Check the CData parsed for validation in the current stack.
 
   **Result:** 1 if no validation problem was found or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L105751):**
 
   ```lm2
-  document\xml\libxml2\xmlValidatePushCData(ctxt := input_ctxt; data := input_data; len := input_len)
+  document\xml\libxml2\xmlValidatePushCData(input_ctxt input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1190,16 +1190,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_845b73372ab2b7ad).
 
-- [`document\xml\xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L105993)
+- [`document\xml\xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L105997)
 
   Push a new element start on the validation stack.
 
   **Result:** 1 if no validation problem was found or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L105997):**
 
   ```lm2
-  document\xml\libxml2\xmlValidatePushElement(ctxt := input_ctxt; doc := input_doc; elem := input_elem; qname := input_qname)
+  document\xml\libxml2\xmlValidatePushElement(input_ctxt input_doc input_elem input_qname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1208,17 +1208,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9c6ebabe7da6e363).
 
-- [`document\xml\xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L98567)
+- [`document\xml\xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L98571)
 
   Check that a value conforms to the lexical space of QName
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape:**
+  **Call shape [`xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L98571):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateQName(value := input_value; space := input_space)
+  document\xml\libxml2\xmlValidateQName(input_value input_space)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1227,16 +1227,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e842b43d81287ebd).
 
-- [`document\xml\xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L105777)
+- [`document\xml\xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L105781)
 
   Try to validate the root element. Performs the following check as described by the XML-1.0 recommendation:
 
   **Result:** 1 if valid or 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L105781):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateRoot(ctxt := input_ctxt; doc := input_doc)
+  document\xml\libxml2\xmlValidateRoot(input_ctxt input_doc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1252,16 +1252,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 | `doc`, `ctxt`, `elem`, `cur`, `ctx`, `reader` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `name`, `table`, `dtd`, `publicId`, `systemId`, `content`, `attr`, `elem` | DTD declaration name/content: element, attribute, entity or notation. Type/defaultValue sets type/default value; public/system IDs identify an external resource. |
 
-- [`document\xml\xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L106056)
+- [`document\xml\xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L106060)
 
   Attribute
 
   **Result:** the attribute decl or NULL on error.
 
-  **Call shape:**
+  **Call shape [`xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L106060):**
 
   ```lm2
-  document\xml\libxml2\xmlAddAttributeDecl(ctxt := input_ctxt; dtd := input_dtd; elem := input_elem; name := input_name; ns := input_ns; type := input_type; def := input_def; defaultValue := input_defaultValue; tree := input_tree)
+  document\xml\libxml2\xmlAddAttributeDecl(input_ctxt input_dtd input_elem input_name input_ns input_type input_def input_defaultValue input_tree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1270,16 +1270,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_91fb2a9233db601a).
 
-- [`document\xml\xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101206)
+- [`document\xml\xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101210)
 
   Add a new entity to the document's external subset.
 
   **Result:** a pointer to the entity or NULL in case of error
 
-  **Call shape:**
+  **Call shape [`xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101210):**
 
   ```lm2
-  document\xml\libxml2\xmlAddDtdEntity(doc := input_doc; name := input_name; type := input_type; publicId := input_publicId; systemId := input_systemId; content := input_content)
+  document\xml\libxml2\xmlAddDtdEntity(input_doc input_name input_type input_publicId input_systemId input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,16 +1288,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5d421e366c4a2670).
 
-- [`document\xml\xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L106096)
+- [`document\xml\xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L106100)
 
   Element
 
   **Result:** the entity or NULL on error.
 
-  **Call shape:**
+  **Call shape [`xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L106100):**
 
   ```lm2
-  document\xml\libxml2\xmlAddElementDecl(ctxt := input_ctxt; dtd := input_dtd; name := input_name; type := input_type; content := input_content)
+  document\xml\libxml2\xmlAddElementDecl(input_ctxt input_dtd input_name input_type input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1306,16 +1306,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1972206efd2a2ca0).
 
-- [`document\xml\xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L105825)
+- [`document\xml\xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L105829)
 
   Add an attribute to the docment's ID table.
 
   **Result:** the new xmlID or NULL on error.
 
-  **Call shape:**
+  **Call shape [`xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L105829):**
 
   ```lm2
-  document\xml\libxml2\xmlAddID(ctxt := input_ctxt; doc := input_doc; value := input_value; attr := input_attr)
+  document\xml\libxml2\xmlAddID(input_ctxt input_doc input_value input_attr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1324,17 +1324,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bc6c5b4eab203ae8).
 
-- [`document\xml\xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L100085)
+- [`document\xml\xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L100089)
 
   IDs
 
   **Result:** 1 on success, 0 if the ID already exists, -1 if a memory
   allocation fails.
 
-  **Call shape:**
+  **Call shape [`xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L100089):**
 
   ```lm2
-  document\xml\libxml2\xmlAddIDSafe(attr := input_attr; value := input_value)
+  document\xml\libxml2\xmlAddIDSafe(input_attr input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1343,16 +1343,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9ec29c264d270ac1).
 
-- [`document\xml\xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106076)
+- [`document\xml\xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106080)
 
   Notation
 
   **Result:** the notation or NULL on error.
 
-  **Call shape:**
+  **Call shape [`xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L106080):**
 
   ```lm2
-  document\xml\libxml2\xmlAddNotationDecl(ctxt := input_ctxt; dtd := input_dtd; name := input_name; publicId := input_publicId; systemId := input_systemId)
+  document\xml\libxml2\xmlAddNotationDecl(input_ctxt input_dtd input_name input_publicId input_systemId)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1361,16 +1361,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b8cb82640e93408a).
 
-- [`document\xml\xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L105808)
+- [`document\xml\xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L105812)
 
   IDREFs
 
   **Result:** the new xmlRef or NULL o error.
 
-  **Call shape:**
+  **Call shape [`xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L105812):**
 
   ```lm2
-  document\xml\libxml2\xmlAddRef(ctxt := input_ctxt; doc := input_doc; value := input_value; attr := input_attr)
+  document\xml\libxml2\xmlAddRef(input_ctxt input_doc input_value input_attr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1379,16 +1379,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_588c29c6d4013795).
 
-- [`document\xml\xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L106248)
+- [`document\xml\xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L106252)
 
   Range checking routine
 
   **Result:** true if character valid, false otherwise
 
-  **Call shape:**
+  **Call shape [`xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L106252):**
 
   ```lm2
-  document\xml\libxml2\xmlCharInRange(val := input_val; group := input_group)
+  document\xml\libxml2\xmlCharInRange(input_val input_group)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1397,16 +1397,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_92b086f98320c12e).
 
-- [`document\xml\xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106897)
+- [`document\xml\xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106901)
 
   Build a copy of an attribute table.
 
   **Result:** the new xmlAttributeTable or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106901):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyAttributeTable(table := input_table)
+  document\xml\libxml2\xmlCopyAttributeTable(input_table)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1415,16 +1415,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0c2a318ce38917ca).
 
-- [`document\xml\xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101459)
+- [`document\xml\xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101463)
 
   Build a copy of an element content description.
 
   **Result:** the new xmlElementContent or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101463):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyDocElementContent(doc := input_doc; content := input_content)
+  document\xml\libxml2\xmlCopyDocElementContent(input_doc input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1433,16 +1433,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9eba0a1fa54191ed).
 
-- [`document\xml\xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L107196)
+- [`document\xml\xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L107200)
 
   Copy a DTD.
 
   **Result:** the copied DTD or NULL if a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L107200):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyDtd(dtd := input_dtd)
+  document\xml\libxml2\xmlCopyDtd(input_dtd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1451,16 +1451,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d068c026176ebce6).
 
-- [`document\xml\xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L107208)
+- [`document\xml\xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L107212)
 
   Build a copy of an element content description. Deprecated, use #xmlCopyDocElementContent instead
 
   **Result:** the new xmlElementContent or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L107212):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyElementContent(content := input_content)
+  document\xml\libxml2\xmlCopyElementContent(input_content)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1469,16 +1469,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cde7102bcda324f6).
 
-- [`document\xml\xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L107241)
+- [`document\xml\xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L107245)
 
   Build a copy of an element table.
 
   **Result:** the new xmlElementTable or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L107245):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyElementTable(table := input_table)
+  document\xml\libxml2\xmlCopyElementTable(input_table)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1487,17 +1487,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1e240510e4390922).
 
-- [`document\xml\xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107285)
+- [`document\xml\xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107289)
 
   Copy an enumeration attribute node (recursive).
 
   **Result:** the xmlEnumeration just created or NULL in case
   of error.
 
-  **Call shape:**
+  **Call shape [`xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107289):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyEnumeration(cur := input_cur)
+  document\xml\libxml2\xmlCopyEnumeration(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1506,16 +1506,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_924af4708d558290).
 
-- [`document\xml\xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107681)
+- [`document\xml\xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107685)
 
   Build a copy of a notation table.
 
   **Result:** the new xmlNotationTable or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107685):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNotationTable(table := input_table)
+  document\xml\libxml2\xmlCopyNotationTable(input_table)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1524,17 +1524,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a0887b42f4925913).
 
-- [`document\xml\xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L96777)
+- [`document\xml\xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L96781)
 
   Enumeration
 
   **Result:** the xmlEnumeration just created or NULL in case
   of error.
 
-  **Call shape:**
+  **Call shape [`xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L96781):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateEnumeration(name := input_name)
+  document\xml\libxml2\xmlCreateEnumeration(input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1543,15 +1543,15 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d3008629552ed819).
 
-- [`document\xml\xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L108072)
+- [`document\xml\xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L108076)
 
   **Result:** the encoding from the encoding declaration. This can differ
   from the actual encoding.
 
-  **Call shape:**
+  **Call shape [`xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L108076):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetDeclaredEncoding(ctxt := input_ctxt)
+  document\xml\libxml2\xmlCtxtGetDeclaredEncoding(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1560,17 +1560,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8ff146de47d138eb).
 
-- [`document\xml\xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L103839)
+- [`document\xml\xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L103843)
 
   Parse a DTD.
 
   **Result:** the resulting xmlDtd or NULL in case of error.
   `input` will be freed by the function in any case.
 
-  **Call shape:**
+  **Call shape [`xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L103843):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtParseDtd(ctxt := input_ctxt; input := input_input; publicId := input_publicId; systemId := input_systemId)
+  document\xml\libxml2\xmlCtxtParseDtd(input_ctxt input_input input_publicId input_systemId)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1579,14 +1579,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_acd8b5e33404b46e).
 
-- [`document\xml\xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L100017)
+- [`document\xml\xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L100021)
 
   Dumps debug information for the DTD
 
-  **Call shape:**
+  **Call shape [`xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L100021):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpDTD(output := input_output; dtd := input_dtd)
+  document\xml\libxml2\xmlDebugDumpDTD(input_output input_dtd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1595,14 +1595,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d1e63310542f0dc5).
 
-- [`document\xml\xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L100521)
+- [`document\xml\xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L100525)
 
   This will dump the content of the attribute declaration as an XML DTD definition.
 
-  **Call shape:**
+  **Call shape [`xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L100525):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpAttributeDecl(buf := input_buf; attr := input_attr)
+  document\xml\libxml2\xmlDumpAttributeDecl(input_buf input_attr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1611,14 +1611,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_50d6a9ead9dc45bf).
 
-- [`document\xml\xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L100534)
+- [`document\xml\xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L100538)
 
   This will dump the content of the attribute table as an XML DTD definition.
 
-  **Call shape:**
+  **Call shape [`xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L100538):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpAttributeTable(buf := input_buf; table := input_table)
+  document\xml\libxml2\xmlDumpAttributeTable(input_buf input_table)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1627,14 +1627,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0e45abf2558a1de0).
 
-- [`document\xml\xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L100596)
+- [`document\xml\xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L100600)
 
   This will dump the content of the element declaration as an XML DTD definition.
 
-  **Call shape:**
+  **Call shape [`xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L100600):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpElementDecl(buf := input_buf; elem := input_elem)
+  document\xml\libxml2\xmlDumpElementDecl(input_buf input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1643,14 +1643,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_990b6527305c671c).
 
-- [`document\xml\xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L100609)
+- [`document\xml\xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L100613)
 
   This will dump the content of the element table as an XML DTD definition.
 
-  **Call shape:**
+  **Call shape [`xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L100613):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpElementTable(buf := input_buf; table := input_table)
+  document\xml\libxml2\xmlDumpElementTable(input_buf input_table)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1659,14 +1659,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ebd4de52e8170e32).
 
-- [`document\xml\xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L100648)
+- [`document\xml\xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L100652)
 
   This will dump the content the notation declaration as an XML DTD definition.
 
-  **Call shape:**
+  **Call shape [`xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L100652):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpNotationDecl(buf := input_buf; nota := input_nota)
+  document\xml\libxml2\xmlDumpNotationDecl(input_buf input_nota)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1675,14 +1675,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ebfddefe57af592).
 
-- [`document\xml\xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L100660)
+- [`document\xml\xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L100664)
 
   XML_DEPRECATED, still used in lxml
 
-  **Call shape:**
+  **Call shape [`xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L100664):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpNotationTable(buf := input_buf; table := input_table)
+  document\xml\libxml2\xmlDumpNotationTable(input_buf input_table)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1691,14 +1691,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5e78000ce0eeafc7).
 
-- [`document\xml\xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106886)
+- [`document\xml\xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106890)
 
   Deallocate the memory used by an entities hash table.
 
-  **Call shape:**
+  **Call shape [`xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L106890):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeAttributeTable(table := input_table)
+  document\xml\libxml2\xmlFreeAttributeTable(input_table)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1707,14 +1707,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e1a5c77d1a71e6e6).
 
-- [`document\xml\xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101471)
+- [`document\xml\xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101475)
 
   Free an element content structure. The whole subtree is removed.
 
-  **Call shape:**
+  **Call shape [`xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101475):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeDocElementContent(doc := input_doc; cur := input_cur)
+  document\xml\libxml2\xmlFreeDocElementContent(input_doc input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1723,14 +1723,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac9c33ea162244f0).
 
-- [`document\xml\xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L107185)
+- [`document\xml\xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L107189)
 
   Free a DTD structure.
 
-  **Call shape:**
+  **Call shape [`xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L107189):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeDtd(cur := input_cur)
+  document\xml\libxml2\xmlFreeDtd(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1739,14 +1739,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_96ce7b7d99cc694e).
 
-- [`document\xml\xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L107219)
+- [`document\xml\xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L107223)
 
   Free an element content structure. The whole subtree is removed. Deprecated, use #xmlFreeDocElementContent instead
 
-  **Call shape:**
+  **Call shape [`xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L107223):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeElementContent(cur := input_cur)
+  document\xml\libxml2\xmlFreeElementContent(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1755,14 +1755,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0e2bacfb694b6a90).
 
-- [`document\xml\xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L107230)
+- [`document\xml\xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L107234)
 
   Deallocate the memory used by an element hash table.
 
-  **Call shape:**
+  **Call shape [`xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L107234):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeElementTable(table := input_table)
+  document\xml\libxml2\xmlFreeElementTable(input_table)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1771,14 +1771,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_97c72168d0a38b28).
 
-- [`document\xml\xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107294)
+- [`document\xml\xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107298)
 
   XML_DEPRECATED, needed for custom attributeDecl SAX handler
 
-  **Call shape:**
+  **Call shape [`xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L107298):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeEnumeration(cur := input_cur)
+  document\xml\libxml2\xmlFreeEnumeration(input_cur)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1787,14 +1787,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5eb0309bddfafa22).
 
-- [`document\xml\xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L107326)
+- [`document\xml\xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L107330)
 
   Deallocate the memory used by an ID hash table.
 
-  **Call shape:**
+  **Call shape [`xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L107330):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeIDTable(table := input_table)
+  document\xml\libxml2\xmlFreeIDTable(input_table)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1803,14 +1803,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_56ee4800bb3558f2).
 
-- [`document\xml\xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107670)
+- [`document\xml\xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107674)
 
   Deallocate the memory used by an entities hash table.
 
-  **Call shape:**
+  **Call shape [`xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L107674):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNotationTable(table := input_table)
+  document\xml\libxml2\xmlFreeNotationTable(input_table)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1819,14 +1819,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ddf47dfb471428ac).
 
-- [`document\xml\xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L108406)
+- [`document\xml\xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L108410)
 
   Deallocate the memory used by an Ref hash table.
 
-  **Call shape:**
+  **Call shape [`xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L108410):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeRefTable(table := input_table)
+  document\xml\libxml2\xmlFreeRefTable(input_table)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1835,16 +1835,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4d4927e91f671660).
 
-- [`document\xml\xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101960)
+- [`document\xml\xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101964)
 
   Search the DTD for the description of this attribute on this element.
 
   **Result:** the xmlAttribute or NULL if not found.
 
-  **Call shape:**
+  **Call shape [`xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101964):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdAttrDesc(dtd := input_dtd; elem := input_elem; name := input_name)
+  document\xml\libxml2\xmlGetDtdAttrDesc(input_dtd input_elem input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1853,16 +1853,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f2d32d81c1de8016).
 
-- [`document\xml\xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101913)
+- [`document\xml\xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101917)
 
   Search the DTD for the description of this element.
 
   **Result:** the xmlElement or NULL if not found.
 
-  **Call shape:**
+  **Call shape [`xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101917):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdElementDesc(dtd := input_dtd; name := input_name)
+  document\xml\libxml2\xmlGetDtdElementDesc(input_dtd input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1871,16 +1871,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_80d20bda7190e2e7).
 
-- [`document\xml\xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101126)
+- [`document\xml\xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101130)
 
   Look up a general entity in the external subset of `doc`.
 
   **Result:** a pointer to the entity or NULL if not found.
 
-  **Call shape:**
+  **Call shape [`xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L101130):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdEntity(doc := input_doc; name := input_name)
+  document\xml\libxml2\xmlGetDtdEntity(input_doc input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1889,16 +1889,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_59b7335254944443).
 
-- [`document\xml\xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L101926)
+- [`document\xml\xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L101930)
 
   Search the DTD for the description of this notation.
 
   **Result:** the xmlNotation or NULL if not found.
 
-  **Call shape:**
+  **Call shape [`xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L101930):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdNotationDesc(dtd := input_dtd; name := input_name)
+  document\xml\libxml2\xmlGetDtdNotationDesc(input_dtd input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1907,16 +1907,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_40aabe17a237c206).
 
-- [`document\xml\xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101944)
+- [`document\xml\xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101948)
 
   Search the DTD for the description of this qualified attribute on this element.
 
   **Result:** the xmlAttribute or NULL if not found.
 
-  **Call shape:**
+  **Call shape [`xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L101948):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdQAttrDesc(dtd := input_dtd; elem := input_elem; name := input_name; prefix := input_prefix)
+  document\xml\libxml2\xmlGetDtdQAttrDesc(input_dtd input_elem input_name input_prefix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1925,16 +1925,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b7bdb58f951474c2).
 
-- [`document\xml\xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101975)
+- [`document\xml\xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101979)
 
   Search the DTD for the description of this element.
 
   **Result:** the xmlElement or NULL if not found.
 
-  **Call shape:**
+  **Call shape [`xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L101979):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdQElementDesc(dtd := input_dtd; name := input_name; prefix := input_prefix)
+  document\xml\libxml2\xmlGetDtdQElementDesc(input_dtd input_name input_prefix)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1943,16 +1943,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e198299448f99fc8).
 
-- [`document\xml\xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L101073)
+- [`document\xml\xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L101077)
 
   Search the document's ID table for the attribute with the given ID.
 
   **Result:** the attribute or NULL if not found.
 
-  **Call shape:**
+  **Call shape [`xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L101077):**
 
   ```lm2
-  document\xml\libxml2\xmlGetID(doc := input_doc; ID := input_ID)
+  document\xml\libxml2\xmlGetID(input_doc input_ID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1961,16 +1961,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d77fc92b47fa72d3).
 
-- [`document\xml\xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L101060)
+- [`document\xml\xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L101064)
 
   Find the set of references for the supplied ID.
 
   **Result:** the list of nodes matching the ID or NULL on error.
 
-  **Call shape:**
+  **Call shape [`xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L101064):**
 
   ```lm2
-  document\xml\libxml2\xmlGetRefs(doc := input_doc; ID := input_ID)
+  document\xml\libxml2\xmlGetRefs(input_doc input_ID)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1979,17 +1979,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d24ae257883b0736).
 
-- [`document\xml\xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104500)
+- [`document\xml\xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104504)
 
   Load and parse a DTD
 
   **Result:** the resulting xmlDtd or NULL in case of error.
   `input` will be freed by the function in any case.
 
-  **Call shape:**
+  **Call shape [`xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104504):**
 
   ```lm2
-  document\xml\libxml2\xmlIOParseDTD(sax := input_sax; input := input_input; enc := input_enc)
+  document\xml\libxml2\xmlIOParseDTD(input_sax input_input input_enc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1998,17 +1998,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3a9fa810b59d59e4).
 
-- [`document\xml\xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101294)
+- [`document\xml\xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101298)
 
   Allocate an element content structure for the document.
 
   **Result:** the new element content structure or NULL on
   error.
 
-  **Call shape:**
+  **Call shape [`xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L101298):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocElementContent(doc := input_doc; name := input_name; type := input_type)
+  document\xml\libxml2\xmlNewDocElementContent(input_doc input_name input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2017,17 +2017,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_17455cf6f6336e6c).
 
-- [`document\xml\xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L101247)
+- [`document\xml\xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L101251)
 
   Create a DTD node.
 
   **Result:** a pointer to the new DTD object or NULL if arguments are
   invalid or a memory allocation failed.
 
-  **Call shape:**
+  **Call shape [`xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L101251):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDtd(doc := input_doc; name := input_name; publicId := input_publicId; systemId := input_systemId)
+  document\xml\libxml2\xmlNewDtd(input_doc input_name input_publicId input_systemId)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2036,17 +2036,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e8feff7aff7bcd4a).
 
-- [`document\xml\xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L98450)
+- [`document\xml\xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L98454)
 
   Element Content
 
   **Result:** the new element content structure or NULL on
   error.
 
-  **Call shape:**
+  **Call shape [`xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L98454):**
 
   ```lm2
-  document\xml\libxml2\xmlNewElementContent(name := input_name; type := input_type)
+  document\xml\libxml2\xmlNewElementContent(input_name input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2055,16 +2055,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_62b8cf8f1d21a52c).
 
-- [`document\xml\xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L96881)
+- [`document\xml\xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L96885)
 
   Load and parse an external subset.
 
   **Result:** the resulting xmlDtd or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L96885):**
 
   ```lm2
-  document\xml\libxml2\xmlParseDTD(publicId := input_publicId; systemId := input_systemId)
+  document\xml\libxml2\xmlParseDTD(input_publicId input_systemId)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2073,14 +2073,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_05b0ba6d58181955).
 
-- [`document\xml\xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L107932)
+- [`document\xml\xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L107936)
 
   Parse a notation declaration. Always consumes '<!'.
 
-  **Call shape:**
+  **Call shape [`xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L107936):**
 
   ```lm2
-  document\xml\libxml2\xmlParseNotationDecl(ctxt := input_ctxt)
+  document\xml\libxml2\xmlParseNotationDecl(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2089,16 +2089,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52088940d4b447db).
 
-- [`document\xml\xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L108062)
+- [`document\xml\xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L108066)
 
   Parse an Notation attribute type.
 
   **Result:** the notation attribute tree built while parsing
 
-  **Call shape:**
+  **Call shape [`xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L108066):**
 
   ```lm2
-  document\xml\libxml2\xmlParseNotationType(ctxt := input_ctxt)
+  document\xml\libxml2\xmlParseNotationType(input_ctxt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2109,7 +2109,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
 - [`document\xml\xmlParserValidityError`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2b0c2f4267011b5a)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlParserValidityError`:** variadic arguments require a finite typed specialization
 
   Source: [xmlerror.h:1028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1028)
 
@@ -2117,22 +2117,22 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
 - [`document\xml\xmlParserValidityWarning`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44bfd6f6e786babb)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `xmlParserValidityWarning`:** variadic arguments require a finite typed specialization
 
   Source: [xmlerror.h:1032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1032)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44bfd6f6e786babb).
 
-- [`document\xml\xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L101445)
+- [`document\xml\xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L101449)
 
   Remove the given attribute from the document's ID table.
 
   **Result:** -1 if the lookup failed and 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L101449):**
 
   ```lm2
-  document\xml\libxml2\xmlRemoveID(doc := input_doc; attr := input_attr)
+  document\xml\libxml2\xmlRemoveID(input_doc input_attr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2141,16 +2141,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7a222dd0bc0519ae).
 
-- [`document\xml\xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L101432)
+- [`document\xml\xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L101436)
 
   Remove the given attribute from the Ref table maintained internally.
 
   **Result:** -1 if the lookup failed and 0 otherwise.
 
-  **Call shape:**
+  **Call shape [`xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L101436):**
 
   ```lm2
-  document\xml\libxml2\xmlRemoveRef(doc := input_doc; attr := input_attr)
+  document\xml\libxml2\xmlRemoveRef(input_doc input_attr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2159,14 +2159,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ef22999403e11e0b).
 
-- [`document\xml\xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L99492)
+- [`document\xml\xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L99496)
 
   What to do when a notation declaration has been parsed.
 
-  **Call shape:**
+  **Call shape [`xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L99496):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2NotationDecl(ctx := input_ctx; name := input_name; publicId := input_publicId; systemId := input_systemId)
+  document\xml\libxml2\xmlSAX2NotationDecl(input_ctx input_name input_publicId input_systemId)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2175,16 +2175,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_69c77bfd4146912b).
 
-- [`document\xml\xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104272)
+- [`document\xml\xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104276)
 
   Load and parse an external subset.
 
   **Result:** the resulting xmlDtd or NULL in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L104276):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseDTD(sax := input_sax; publicId := input_publicId; systemId := input_systemId)
+  document\xml\libxml2\xmlSAXParseDTD(input_sax input_publicId input_systemId)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2193,14 +2193,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_91fce35a17373938).
 
-- [`document\xml\xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106185)
+- [`document\xml\xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106189)
 
   This will dump the content of the element content definition Intended just for the debug routine
 
-  **Call shape:**
+  **Call shape [`xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106189):**
 
   ```lm2
-  document\xml\libxml2\xmlSnprintfElementContent(buf := input_buf; size := input_size; content := input_content; englob := input_englob)
+  document\xml\libxml2\xmlSnprintfElementContent(input_buf input_size input_content input_englob)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2209,12 +2209,12 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8ea2527d2141e380).
 
-- [`document\xml\xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106199)
+- [`document\xml\xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106203)
 
-  **Call shape:**
+  **Call shape [`xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L106203):**
 
   ```lm2
-  document\xml\libxml2\xmlSprintfElementContent(buf := input_buf; content := input_content; englob := input_englob)
+  document\xml\libxml2\xmlSprintfElementContent(input_buf input_content input_englob)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2223,16 +2223,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9a58efbd621692e0).
 
-- [`document\xml\xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L108682)
+- [`document\xml\xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L108686)
 
   Retrieve the validity status from the parser context
 
   **Result:** the flag value 1 if valid, 0 if no, and -1 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L108686):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderIsValid(reader := input_reader)
+  document\xml\libxml2\xmlTextReaderIsValid(input_reader)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2241,16 +2241,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d8f7bfd51e23ef8e).
 
-- [`document\xml\xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97531)
+- [`document\xml\xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97535)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape:**
+  **Call shape [`xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97535):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefDoValidityCheckingDefaultValue(v := input_v)
+  document\xml\libxml2\xmlThrDefDoValidityCheckingDefaultValue(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2259,16 +2259,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_962e810c6d3a30d2).
 
-- [`document\xml\xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97564)
+- [`document\xml\xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97568)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape:**
+  **Call shape [`xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L97568):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefLoadExtDtdDefaultValue(v := input_v)
+  document\xml\libxml2\xmlThrDefLoadExtDtdDefaultValue(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2277,16 +2277,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e28977792512ab6d).
 
-- [`document\xml\xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L106110)
+- [`document\xml\xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L106114)
 
   Validation based on the regexp support
 
   **Result:** 1 in case of success, 0 in case of error
 
-  **Call shape:**
+  **Call shape [`xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L106114):**
 
   ```lm2
-  document\xml\libxml2\xmlValidBuildContentModel(ctxt := input_ctxt; elem := input_elem)
+  document\xml\libxml2\xmlValidBuildContentModel(input_ctxt input_elem)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2295,16 +2295,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ea5ae671f30e91b6).
 
-- [`document\xml\xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L101993)
+- [`document\xml\xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L101997)
 
   Build/extend a list of potential children allowed by the content tree
 
   **Result:** the number of element in the list, or -1 in case of error.
 
-  **Call shape:**
+  **Call shape [`xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L101997):**
 
   ```lm2
-  document\xml\libxml2\xmlValidGetPotentialChildren(ctree := input_ctree; names := input_names; len := input_len; max := input_max)
+  document\xml\libxml2\xmlValidGetPotentialChildren(input_ctree input_names input_len input_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2313,7 +2313,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1d19851a0f102a6).
 
-- [`document\xml\xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L102893)
+- [`document\xml\xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L102897)
 
   only needed for `xmllint --insert`
 
@@ -2321,10 +2321,10 @@ A DTD declares elements, attributes and entities. Validation compares a document
   the function returns the value `max` the caller is invited to grow the
   receiving array and retry.
 
-  **Call shape:**
+  **Call shape [`xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L102897):**
 
   ```lm2
-  document\xml\libxml2\xmlValidGetValidElements(prev := input_prev; next := input_next; names := input_names; max := input_max)
+  document\xml\libxml2\xmlValidGetValidElements(input_prev input_next input_names input_max)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2333,17 +2333,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_96b95b90fd4e63b9).
 
-- [`document\xml\xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L101652)
+- [`document\xml\xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L101656)
 
   Performs the validation-related extra step of the normalization of attribute values:
 
   **Result:** a new normalized string if normalization is needed, NULL
   otherwise. The caller must free the returned value.
 
-  **Call shape:**
+  **Call shape [`xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L101656):**
 
   ```lm2
-  document\xml\libxml2\xmlValidNormalizeAttributeValue(doc := input_doc; elem := input_elem; name := input_name; value := input_value)
+  document\xml\libxml2\xmlValidNormalizeAttributeValue(input_doc input_elem input_name input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

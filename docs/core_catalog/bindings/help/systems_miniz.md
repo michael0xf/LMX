@@ -4,16 +4,18 @@ Pinned source version: `3.1.2`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_c59c05919ff2347f"></a>
 ## `adler32`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `adler` | `mz_ulong` | Parameter of the source C declaration. |
-| `ptr` | `const unsigned char *` | Parameter of the source C declaration. |
-| `buf_len` | `size_t` | Parameter of the source C declaration. |
+| `adler` | `c.mz_ulong` | — |
+| `ptr` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `buf_len` | `size_t` | — |
 
 ```c
 static mz_ulong adler32 ( mz_ulong adler , const unsigned char * ptr , size_t buf_len )
@@ -21,10 +23,10 @@ static mz_ulong adler32 ( mz_ulong adler , const unsigned char * ptr , size_t bu
 
 **Native result:** `mz_ulong`.
 
-**Call shape:**
+**Call shape [`adler32`](../archive.lm2#L7338):**
 
 ```lm2
-archive\miniz\adler32(adler := input_adler; ptr := input_ptr; buf_len := input_buf_len)
+archive\miniz\adler32(input_adler input_ptr input_buf_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,12 +41,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `unsigned char *` | Parameter of the source C declaration. |
-| `pDest_len` | `mz_ulong *` | Parameter of the source C declaration. |
-| `pSource` | `const unsigned char *` | Parameter of the source C declaration. |
-| `source_len` | `mz_ulong` | Parameter of the source C declaration. |
+| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
+| `pDest_len` | `@c.mz_ulong` | — |
+| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `source_len` | `c.mz_ulong` | — |
 
 ```c
 static int compress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
@@ -52,10 +54,10 @@ static int compress ( unsigned char * pDest , mz_ulong * pDest_len , const unsig
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`compress`](../archive.lm2#L7175):**
 
 ```lm2
-archive\miniz\compress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
+archive\miniz\compress(input_pDest input_pDest_len input_pSource input_source_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -70,13 +72,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `unsigned char *` | Parameter of the source C declaration. |
-| `pDest_len` | `mz_ulong *` | Parameter of the source C declaration. |
-| `pSource` | `const unsigned char *` | Parameter of the source C declaration. |
-| `source_len` | `mz_ulong` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
+| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
+| `pDest_len` | `@c.mz_ulong` | — |
+| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `source_len` | `c.mz_ulong` | — |
+| `level` | `int` | — |
 
 ```c
 static int compress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len , int level )
@@ -84,10 +86,10 @@ static int compress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsi
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`compress2`](../archive.lm2#L7150):**
 
 ```lm2
-archive\miniz\compress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len; level := input_level)
+archive\miniz\compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -102,9 +104,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `source_len` | `mz_ulong` | Parameter of the source C declaration. |
+| `source_len` | `c.mz_ulong` | — |
 
 ```c
 static mz_ulong compressBound ( mz_ulong source_len )
@@ -112,10 +114,10 @@ static mz_ulong compressBound ( mz_ulong source_len )
 
 **Native result:** `mz_ulong`.
 
-**Call shape:**
+**Call shape [`compressBound`](../archive.lm2#L6839):**
 
 ```lm2
-archive\miniz\compressBound(source_len := input_source_len)
+archive\miniz\compressBound(input_source_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -130,11 +132,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `mz_ulong` | Parameter of the source C declaration. |
-| `ptr` | `const unsigned char *` | Parameter of the source C declaration. |
-| `buf_len` | `size_t` | Parameter of the source C declaration. |
+| `crc` | `c.mz_ulong` | — |
+| `ptr` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `buf_len` | `size_t` | — |
 
 ```c
 static mz_ulong crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_len )
@@ -142,10 +144,10 @@ static mz_ulong crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_le
 
 **Native result:** `mz_ulong`.
 
-**Call shape:**
+**Call shape [`crc32`](../archive.lm2#L7359):**
 
 ```lm2
-archive\miniz\crc32(crc := input_crc; ptr := input_ptr; buf_len := input_buf_len)
+archive\miniz\crc32(input_crc input_ptr input_buf_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -160,10 +162,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
-| `flush` | `int` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH, or MZ_FINISH. |
+| `flush` | `int` | — |
 
 ```c
 static int deflate ( mz_streamp pStream , int flush )
@@ -171,17 +173,15 @@ static int deflate ( mz_streamp pStream , int flush )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflate`](../archive.lm2#L7233):**
 
 ```lm2
-archive\miniz\deflate(pStream := input_pStream; flush := input_flush)
+archive\miniz\deflate(input_pStream input_flush)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz.h:514](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L514)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [miniz.h:514](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L514) · [miniz.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L514) · [miniz.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L381)
 
 
 <a id="method-capi_d3d8d8ba3bad46b9"></a>
@@ -189,10 +189,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
-| `source_len` | `mz_ulong` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
+| `source_len` | `c.mz_ulong` | — |
 
 ```c
 static mz_ulong deflateBound ( mz_streamp pStream , mz_ulong source_len )
@@ -200,10 +200,10 @@ static mz_ulong deflateBound ( mz_streamp pStream , mz_ulong source_len )
 
 **Native result:** `mz_ulong`.
 
-**Call shape:**
+**Call shape [`deflateBound`](../archive.lm2#L7213):**
 
 ```lm2
-archive\miniz\deflateBound(pStream := input_pStream; source_len := input_source_len)
+archive\miniz\deflateBound(input_pStream input_source_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,9 +218,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
 
 ```c
 static int deflateEnd ( mz_streamp pStream )
@@ -228,10 +228,10 @@ static int deflateEnd ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateEnd`](../archive.lm2#L6776):**
 
 ```lm2
-archive\miniz\deflateEnd(pStream := input_pStream)
+archive\miniz\deflateEnd(input_pStream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -246,10 +246,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
+| `level` | `int` | must be between [MZ_NO_COMPRESSION, MZ_BEST_COMPRESSION]. level 1 enables a specially optimized compression function that's been optimized purely for performance, not ratio. (This special func. is currently only enabled when MINIZ_USE_UNALIGNED_LOADS_AND_STORES and MINIZ_LITTLE_ENDIAN are defined.) |
 
 ```c
 static int deflateInit ( mz_streamp pStream , int level )
@@ -259,15 +259,15 @@ Compatiblity with zlib API. See called functions for documentation
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateInit`](../archive.lm2#L7267):**
 
 ```lm2
-archive\miniz\deflateInit(pStream := input_pStream; level := input_level)
+archive\miniz\deflateInit(input_pStream input_level)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz.h:501](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L501) · [miniz.h:502](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L502)
+Source: [miniz.h:501](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L501) · [miniz.h:502](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L502) · [miniz.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L502) · [miniz.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L359)
 
 
 <a id="method-capi_4e91f329c21442f9"></a>
@@ -275,14 +275,14 @@ Source: [miniz.h:501](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `method` | `int` | Parameter of the source C declaration. |
-| `window_bits` | `int` | Parameter of the source C declaration. |
-| `mem_level` | `int` | Parameter of the source C declaration. |
-| `strategy` | `int` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
+| `level` | `int` | — |
+| `method` | `int` | — |
+| `window_bits` | `int` | — |
+| `mem_level` | `int` | — |
+| `strategy` | `int` | — |
 
 ```c
 static int deflateInit2 ( mz_streamp pStream , int level , int method , int window_bits , int mem_level , int strategy )
@@ -290,10 +290,10 @@ static int deflateInit2 ( mz_streamp pStream , int level , int method , int wind
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateInit2`](../archive.lm2#L7313):**
 
 ```lm2
-archive\miniz\deflateInit2(pStream := input_pStream; level := input_level; method := input_method; window_bits := input_window_bits; mem_level := input_mem_level; strategy := input_strategy)
+archive\miniz\deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -308,9 +308,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
 
 ```c
 static int deflateReset ( mz_streamp pStream )
@@ -318,10 +318,10 @@ static int deflateReset ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`deflateReset`](../archive.lm2#L6781):**
 
 ```lm2
-archive\miniz\deflateReset(pStream := input_pStream)
+archive\miniz\deflateReset(input_pStream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -336,10 +336,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
-| `flush` | `int` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_SYNC_FLUSH, or MZ_FINISH. On the first call, if flush is MZ_FINISH it's assumed the input and output buffers are both sized large enough to decompress the entire stream in a single call (this is slightly faster). MZ_FINISH implies that there are no more source bytes available beside what's already in the input buffer, and that the output buffer is large enough to hold the rest of the decompressed data. |
+| `flush` | `int` | — |
 
 ```c
 static int inflate ( mz_streamp pStream , int flush )
@@ -347,17 +347,15 @@ static int inflate ( mz_streamp pStream , int flush )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflate`](../archive.lm2#L7239):**
 
 ```lm2
-archive\miniz\inflate(pStream := input_pStream; flush := input_flush)
+archive\miniz\inflate(input_pStream input_flush)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz.h:557](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L557)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [miniz.h:557](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L557) · [miniz.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L557) · [miniz.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L424)
 
 
 <a id="method-capi_623881289b95a8ec"></a>
@@ -365,9 +363,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
 
 ```c
 static int inflateEnd ( mz_streamp pStream )
@@ -375,10 +373,10 @@ static int inflateEnd ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateEnd`](../archive.lm2#L6786):**
 
 ```lm2
-archive\miniz\inflateEnd(pStream := input_pStream)
+archive\miniz\inflateEnd(input_pStream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -393,9 +391,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
 
 ```c
 static int inflateInit ( mz_streamp pStream )
@@ -405,10 +403,10 @@ Compatiblity with zlib API. See called functions for documentation
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateInit`](../archive.lm2#L6792):**
 
 ```lm2
-archive\miniz\inflateInit(pStream := input_pStream)
+archive\miniz\inflateInit(input_pStream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,10 +419,10 @@ Source: [miniz.h:541](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
-| `window_bits` | `int` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
+| `window_bits` | `int` | — |
 
 ```c
 static int inflateInit2 ( mz_streamp pStream , int window_bits )
@@ -432,10 +430,10 @@ static int inflateInit2 ( mz_streamp pStream , int window_bits )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateInit2`](../archive.lm2#L7285):**
 
 ```lm2
-archive\miniz\inflateInit2(pStream := input_pStream; window_bits := input_window_bits)
+archive\miniz\inflateInit2(input_pStream input_window_bits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,9 +448,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
 
 ```c
 static int inflateReset ( mz_streamp pStream )
@@ -460,10 +458,10 @@ static int inflateReset ( mz_streamp pStream )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`inflateReset`](../archive.lm2#L6797):**
 
 ```lm2
-archive\miniz\inflateReset(pStream := input_pStream)
+archive\miniz\inflateReset(input_pStream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -478,11 +476,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opaque` | `void *` | Parameter of the source C declaration. |
-| `items` | `size_t` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `opaque` | `@` | — |
+| `items` | `size_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 extern MINIZ_EXPORT void * miniz_def_alloc_func ( void * opaque , size_t items , size_t size )
@@ -490,10 +488,10 @@ extern MINIZ_EXPORT void * miniz_def_alloc_func ( void * opaque , size_t items ,
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`miniz_def_alloc_func`](../archive.lm2#L7426):**
 
 ```lm2
-archive\miniz\miniz_def_alloc_func(opaque := input_opaque; items := input_items; size := input_size)
+archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -508,10 +506,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opaque` | `void *` | Parameter of the source C declaration. |
-| `address` | `void *` | Parameter of the source C declaration. |
+| `opaque` | `@` | — |
+| `address` | `@` | — |
 
 ```c
 extern MINIZ_EXPORT void miniz_def_free_func ( void * opaque , void * address )
@@ -519,10 +517,10 @@ extern MINIZ_EXPORT void miniz_def_free_func ( void * opaque , void * address )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`miniz_def_free_func`](../archive.lm2#L8370):**
 
 ```lm2
-archive\miniz\miniz_def_free_func(opaque := input_opaque; address := input_address)
+archive\miniz\miniz_def_free_func(input_opaque input_address)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -537,12 +535,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opaque` | `void *` | Parameter of the source C declaration. |
-| `address` | `void *` | Parameter of the source C declaration. |
-| `items` | `size_t` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
+| `opaque` | `@` | — |
+| `address` | `@` | — |
+| `items` | `size_t` | — |
+| `size` | `size_t` | — |
 
 ```c
 extern MINIZ_EXPORT void * miniz_def_realloc_func ( void * opaque , void * address , size_t items , size_t size )
@@ -550,10 +548,10 @@ extern MINIZ_EXPORT void * miniz_def_realloc_func ( void * opaque , void * addre
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`miniz_def_realloc_func`](../archive.lm2#L7383):**
 
 ```lm2
-archive\miniz\miniz_def_realloc_func(opaque := input_opaque; address := input_address; items := input_items; size := input_size)
+archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -568,11 +566,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `adler` | `mz_ulong` | Parameter of the source C declaration. |
-| `ptr` | `const unsigned char *` | Parameter of the source C declaration. |
-| `buf_len` | `size_t` | Parameter of the source C declaration. |
+| `adler` | `c.mz_ulong` | — |
+| `ptr` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `buf_len` | `size_t` | — |
 
 ```c
 MINIZ_EXPORT mz_ulong mz_adler32 ( mz_ulong adler , const unsigned char * ptr , size_t buf_len )
@@ -584,10 +582,10 @@ mz_adler32() returns the initial adler-32 value to use when called with ptr==NUL
 
 **Native result:** `mz_ulong`.
 
-**Call shape:**
+**Call shape [`mz_adler32`](../archive.lm2#L7346):**
 
 ```lm2
-archive\miniz\mz_adler32(adler := input_adler; ptr := input_ptr; buf_len := input_buf_len)
+archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -600,12 +598,12 @@ Source: [miniz.c:38](https://github.com/richgel999/miniz/blob/77d0dce8627735138c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `unsigned char *` | Parameter of the source C declaration. |
-| `pDest_len` | `mz_ulong *` | Parameter of the source C declaration. |
-| `pSource` | `const unsigned char *` | Parameter of the source C declaration. |
-| `source_len` | `mz_ulong` | Parameter of the source C declaration. |
+| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
+| `pDest_len` | `@c.mz_ulong` | — |
+| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `source_len` | `c.mz_ulong` | — |
 
 ```c
 MINIZ_EXPORT int mz_compress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
@@ -615,10 +613,10 @@ Returns MZ_OK on success, or one of the error codes from mz_deflate() on failure
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_compress`](../archive.lm2#L7184):**
 
 ```lm2
-archive\miniz\mz_compress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
+archive\miniz\mz_compress(input_pDest input_pDest_len input_pSource input_source_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,13 +629,13 @@ Source: [miniz.h:401](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `unsigned char *` | Parameter of the source C declaration. |
-| `pDest_len` | `mz_ulong *` | Parameter of the source C declaration. |
-| `pSource` | `const unsigned char *` | Parameter of the source C declaration. |
-| `source_len` | `mz_ulong` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
+| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
+| `pDest_len` | `@c.mz_ulong` | — |
+| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `source_len` | `c.mz_ulong` | — |
+| `level` | `int` | — |
 
 ```c
 MINIZ_EXPORT int mz_compress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len , int level )
@@ -645,10 +643,10 @@ MINIZ_EXPORT int mz_compress2 ( unsigned char * pDest , mz_ulong * pDest_len , c
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_compress2`](../archive.lm2#L7159):**
 
 ```lm2
-archive\miniz\mz_compress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len; level := input_level)
+archive\miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -663,9 +661,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `source_len` | `mz_ulong` | Parameter of the source C declaration. |
+| `source_len` | `c.mz_ulong` | — |
 
 ```c
 MINIZ_EXPORT mz_ulong mz_compressBound ( mz_ulong source_len )
@@ -675,10 +673,10 @@ mz_compressBound() returns a (very) conservative upper bound on the amount of da
 
 **Native result:** `mz_ulong`.
 
-**Call shape:**
+**Call shape [`mz_compressBound`](../archive.lm2#L6846):**
 
 ```lm2
-archive\miniz\mz_compressBound(source_len := input_source_len)
+archive\miniz\mz_compressBound(input_source_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -691,11 +689,11 @@ Source: [miniz.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `mz_ulong` | Parameter of the source C declaration. |
-| `ptr` | `const unsigned char *` | Parameter of the source C declaration. |
-| `buf_len` | `size_t` | Parameter of the source C declaration. |
+| `crc` | `c.mz_ulong` | — |
+| `ptr` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `buf_len` | `size_t` | — |
 
 ```c
 MINIZ_EXPORT mz_ulong mz_crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_len )
@@ -705,10 +703,10 @@ mz_crc32() returns the initial CRC-32 value to use when called with ptr==NULL.
 
 **Native result:** `mz_ulong`.
 
-**Call shape:**
+**Call shape [`mz_crc32`](../archive.lm2#L7367):**
 
 ```lm2
-archive\miniz\mz_crc32(crc := input_crc; ptr := input_ptr; buf_len := input_buf_len)
+archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -721,10 +719,10 @@ Source: [miniz.h:253](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
-| `flush` | `int` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH, or MZ_FINISH. |
+| `flush` | `int` | — |
 
 ```c
 MINIZ_EXPORT int mz_deflate ( mz_streamp pStream , int flush )
@@ -734,15 +732,15 @@ MZ_BUF_ERROR if no forward progress is possible because the input and/or output 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_deflate`](../archive.lm2#L7247):**
 
 ```lm2
-archive\miniz\mz_deflate(pStream := input_pStream; flush := input_flush)
+archive\miniz\mz_deflate(input_pStream input_flush)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz.h:388](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L388) · [miniz.h:389](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L389)
+Source: [miniz.h:388](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L388) · [miniz.h:389](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L389) · [miniz.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L381)
 
 
 <a id="method-capi_05b18431bedbddd3"></a>
@@ -750,10 +748,10 @@ Source: [miniz.h:388](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
-| `source_len` | `mz_ulong` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
+| `source_len` | `c.mz_ulong` | — |
 
 ```c
 MINIZ_EXPORT mz_ulong mz_deflateBound ( mz_streamp pStream , mz_ulong source_len )
@@ -763,10 +761,10 @@ mz_deflateBound() returns a (very) conservative upper bound on the amount of dat
 
 **Native result:** `mz_ulong`.
 
-**Call shape:**
+**Call shape [`mz_deflateBound`](../archive.lm2#L7221):**
 
 ```lm2
-archive\miniz\mz_deflateBound(pStream := input_pStream; source_len := input_source_len)
+archive\miniz\mz_deflateBound(input_pStream input_source_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -779,9 +777,9 @@ Source: [miniz.h:397](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
 
 ```c
 MINIZ_EXPORT int mz_deflateEnd ( mz_streamp pStream )
@@ -791,10 +789,10 @@ MZ_STREAM_ERROR if the stream is bogus.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_deflateEnd`](../archive.lm2#L6803):**
 
 ```lm2
-archive\miniz\mz_deflateEnd(pStream := input_pStream)
+archive\miniz\mz_deflateEnd(input_pStream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -807,10 +805,10 @@ Source: [miniz.h:394](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
+| `level` | `int` | must be between [MZ_NO_COMPRESSION, MZ_BEST_COMPRESSION]. level 1 enables a specially optimized compression function that's been optimized purely for performance, not ratio. (This special func. is currently only enabled when MINIZ_USE_UNALIGNED_LOADS_AND_STORES and MINIZ_LITTLE_ENDIAN are defined.) |
 
 ```c
 MINIZ_EXPORT int mz_deflateInit ( mz_streamp pStream , int level )
@@ -820,15 +818,15 @@ MZ_MEM_ERROR on out of memory.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_deflateInit`](../archive.lm2#L7274):**
 
 ```lm2
-archive\miniz\mz_deflateInit(pStream := input_pStream; level := input_level)
+archive\miniz\mz_deflateInit(input_pStream input_level)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L366) · [miniz.h:367](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L367)
+Source: [miniz.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L366) · [miniz.h:367](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L367) · [miniz.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L359)
 
 
 <a id="method-capi_09a1b5e3c4e812f4"></a>
@@ -836,14 +834,14 @@ Source: [miniz.h:366](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
-| `level` | `int` | Parameter of the source C declaration. |
-| `method` | `int` | Parameter of the source C declaration. |
-| `window_bits` | `int` | Parameter of the source C declaration. |
-| `mem_level` | `int` | Parameter of the source C declaration. |
-| `strategy` | `int` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
+| `level` | `int` | — |
+| `method` | `int` | — |
+| `window_bits` | `int` | — |
+| `mem_level` | `int` | — |
+| `strategy` | `int` | — |
 
 ```c
 MINIZ_EXPORT int mz_deflateInit2 ( mz_streamp pStream , int level , int method , int window_bits , int mem_level , int strategy )
@@ -853,10 +851,10 @@ mem_level must be between [1, 9] (it's checked but ignored by miniz.c)
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_deflateInit2`](../archive.lm2#L7324):**
 
 ```lm2
-archive\miniz\mz_deflateInit2(pStream := input_pStream; level := input_level; method := input_method; window_bits := input_window_bits; mem_level := input_mem_level; strategy := input_strategy)
+archive\miniz\mz_deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -869,9 +867,9 @@ Source: [miniz.h:373](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
 
 ```c
 MINIZ_EXPORT int mz_deflateReset ( mz_streamp pStream )
@@ -881,10 +879,10 @@ Quickly resets a compressor without having to reallocate anything. Same as calli
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_deflateReset`](../archive.lm2#L6810):**
 
 ```lm2
-archive\miniz\mz_deflateReset(pStream := input_pStream)
+archive\miniz\mz_deflateReset(input_pStream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -897,9 +895,9 @@ Source: [miniz.h:376](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `int` | Parameter of the source C declaration. |
+| `err` | `int` | — |
 
 ```c
 MINIZ_EXPORT const char * mz_error ( int err )
@@ -909,10 +907,10 @@ Returns a string description of the specified error code, or NULL if the error c
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`mz_error`](../archive.lm2#L6867):**
 
 ```lm2
-archive\miniz\mz_error(err := input_err)
+archive\miniz\mz_error(input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -925,9 +923,9 @@ Source: [miniz.h:447](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `void *` | Parameter of the source C declaration. |
+| `p` | `@` | — |
 
 ```c
 MINIZ_EXPORT void mz_free ( void * p )
@@ -937,10 +935,10 @@ mz_free() internally uses the MZ_FREE() macro (which by default calls free() unl
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mz_free`](../archive.lm2#L8380):**
 
 ```lm2
-archive\miniz\mz_free(p := input_p)
+archive\miniz\mz_free(input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -953,10 +951,10 @@ Source: [miniz.h:245](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
-| `flush` | `int` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | is the stream to read from and write to. You must initialize/update the next_in, avail_in, next_out, and avail_out members. flush may be MZ_NO_FLUSH, MZ_SYNC_FLUSH, or MZ_FINISH. On the first call, if flush is MZ_FINISH it's assumed the input and output buffers are both sized large enough to decompress the entire stream in a single call (this is slightly faster). MZ_FINISH implies that there are no more source bytes available beside what's already in the input buffer, and that the output buffer is large enough to hold the rest of the decompressed data. |
+| `flush` | `int` | — |
 
 ```c
 MINIZ_EXPORT int mz_inflate ( mz_streamp pStream , int flush )
@@ -966,15 +964,15 @@ with more input data, or with more room in the output buffer (except when using 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_inflate`](../archive.lm2#L7255):**
 
 ```lm2
-archive\miniz\mz_inflate(pStream := input_pStream; flush := input_flush)
+archive\miniz\mz_inflate(input_pStream input_flush)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz.h:435](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L435) · [miniz.h:436](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L436)
+Source: [miniz.h:435](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L435) · [miniz.h:436](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz.h#L436) · [miniz.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz.h#L424)
 
 
 <a id="method-capi_9709811cc931661c"></a>
@@ -982,9 +980,9 @@ Source: [miniz.h:435](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
 
 ```c
 MINIZ_EXPORT int mz_inflateEnd ( mz_streamp pStream )
@@ -994,10 +992,10 @@ Deinitializes a decompressor.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_inflateEnd`](../archive.lm2#L6816):**
 
 ```lm2
-archive\miniz\mz_inflateEnd(pStream := input_pStream)
+archive\miniz\mz_inflateEnd(input_pStream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1010,9 +1008,9 @@ Source: [miniz.h:438](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
 
 ```c
 MINIZ_EXPORT int mz_inflateInit ( mz_streamp pStream )
@@ -1022,10 +1020,10 @@ Initializes a decompressor.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_inflateInit`](../archive.lm2#L6822):**
 
 ```lm2
-archive\miniz\mz_inflateInit(pStream := input_pStream)
+archive\miniz\mz_inflateInit(input_pStream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1038,10 +1036,10 @@ Source: [miniz.h:412](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
-| `window_bits` | `int` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
+| `window_bits` | `int` | — |
 
 ```c
 MINIZ_EXPORT int mz_inflateInit2 ( mz_streamp pStream , int window_bits )
@@ -1051,10 +1049,10 @@ window_bits must be MZ_DEFAULT_WINDOW_BITS (to parse zlib header/footer) or -MZ_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_inflateInit2`](../archive.lm2#L7293):**
 
 ```lm2
-archive\miniz\mz_inflateInit2(pStream := input_pStream; window_bits := input_window_bits)
+archive\miniz\mz_inflateInit2(input_pStream input_window_bits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1067,9 +1065,9 @@ Source: [miniz.h:416](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pStream` | `mz_streamp` | Parameter of the source C declaration. |
+| `pStream` | `c.mz_streamp` | — |
 
 ```c
 MINIZ_EXPORT int mz_inflateReset ( mz_streamp pStream )
@@ -1079,10 +1077,10 @@ Quickly resets a compressor without having to reallocate anything. Same as calli
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_inflateReset`](../archive.lm2#L6829):**
 
 ```lm2
-archive\miniz\mz_inflateReset(pStream := input_pStream)
+archive\miniz\mz_inflateReset(input_pStream)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1095,12 +1093,12 @@ Source: [miniz.h:419](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `unsigned char *` | Parameter of the source C declaration. |
-| `pDest_len` | `mz_ulong *` | Parameter of the source C declaration. |
-| `pSource` | `const unsigned char *` | Parameter of the source C declaration. |
-| `source_len` | `mz_ulong` | Parameter of the source C declaration. |
+| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
+| `pDest_len` | `@c.mz_ulong` | — |
+| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `source_len` | `c.mz_ulong` | — |
 
 ```c
 MINIZ_EXPORT int mz_uncompress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
@@ -1110,10 +1108,10 @@ Returns MZ_OK on success, or one of the error codes from mz_inflate() on failure
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_uncompress`](../archive.lm2#L7193):**
 
 ```lm2
-archive\miniz\mz_uncompress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
+archive\miniz\mz_uncompress(input_pDest input_pDest_len input_pSource input_source_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1126,12 +1124,12 @@ Source: [miniz.h:442](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `unsigned char *` | Parameter of the source C declaration. |
-| `pDest_len` | `mz_ulong *` | Parameter of the source C declaration. |
-| `pSource` | `const unsigned char *` | Parameter of the source C declaration. |
-| `pSource_len` | `mz_ulong *` | Parameter of the source C declaration. |
+| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
+| `pDest_len` | `@c.mz_ulong` | — |
+| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `pSource_len` | `@c.mz_ulong` | — |
 
 ```c
 MINIZ_EXPORT int mz_uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong * pSource_len )
@@ -1139,10 +1137,10 @@ MINIZ_EXPORT int mz_uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len ,
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_uncompress2`](../archive.lm2#L7124):**
 
 ```lm2
-archive\miniz\mz_uncompress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; pSource_len := input_pSource_len)
+archive\miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1167,7 +1165,7 @@ Returns the version string of miniz.c.
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`mz_version`](../archive.lm2#L8341):**
 
 ```lm2
 archive\miniz\mz_version()
@@ -1183,15 +1181,15 @@ Source: [miniz.h:351](https://github.com/richgel999/miniz/blob/77d0dce8627735138
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `const char *` | Parameter of the source C declaration. |
-| `pArchive_name` | `const char *` | Parameter of the source C declaration. |
-| `pBuf` | `const void *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `pComment` | `const void *` | Parameter of the source C declaration. |
-| `comment_size` | `mz_uint16` | Parameter of the source C declaration. |
-| `level_and_flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `buf_size` | `size_t` | — |
+| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `comment_size` | `c.mz_uint16` | — |
+| `level_and_flags` | `c.mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place ( const char * pZip_filename , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags )
@@ -1201,15 +1199,15 @@ TODO: Perhaps add an option to leave the existing central dir in place in case t
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_add_mem_to_archive_file_in_place`](../archive.lm2#L6927):**
 
 ```lm2
-archive\miniz\mz_zip_add_mem_to_archive_file_in_place(pZip_filename := input_pZip_filename; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags)
+archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz_zip.h:436](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L436) · [miniz_zip.h:437](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L437)
+Source: [miniz_zip.h:436](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L436) · [miniz_zip.h:437](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L437) · [miniz_zip.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h#L435)
 
 
 <a id="method-capi_aa4632b7dca09c00"></a>
@@ -1217,16 +1215,16 @@ Source: [miniz_zip.h:436](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `const char *` | Parameter of the source C declaration. |
-| `pArchive_name` | `const char *` | Parameter of the source C declaration. |
-| `pBuf` | `const void *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `pComment` | `const void *` | Parameter of the source C declaration. |
-| `comment_size` | `mz_uint16` | Parameter of the source C declaration. |
-| `level_and_flags` | `mz_uint` | Parameter of the source C declaration. |
-| `pErr` | `mz_zip_error *` | Parameter of the source C declaration. |
+| `pZip_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `buf_size` | `size_t` | — |
+| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `comment_size` | `c.mz_uint16` | — |
+| `level_and_flags` | `c.mz_uint` | — |
+| `pErr` | `@c.mz_zip_error` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place_v2 ( const char * pZip_filename , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , mz_zip_error * pErr )
@@ -1234,10 +1232,10 @@ MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place_v2 ( const char * p
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_add_mem_to_archive_file_in_place_v2`](../archive.lm2#L6951):**
 
 ```lm2
-archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(pZip_filename := input_pZip_filename; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; pErr := input_pErr)
+archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_pErr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1252,9 +1250,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT mz_zip_error mz_zip_clear_last_error ( mz_zip_archive * pZip )
@@ -1262,10 +1260,10 @@ MINIZ_EXPORT mz_zip_error mz_zip_clear_last_error ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_error`.
 
-**Call shape:**
+**Call shape [`mz_zip_clear_last_error`](../archive.lm2#L8451):**
 
 ```lm2
-archive\miniz\mz_zip_clear_last_error(pZip := input_pZip)
+archive\miniz\mz_zip_clear_last_error(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1280,9 +1278,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_end ( mz_zip_archive * pZip )
@@ -1292,10 +1290,10 @@ Universal end function - calls either mz_zip_reader_end() or mz_zip_writer_end()
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_end`](../archive.lm2#L8391):**
 
 ```lm2
-archive\miniz\mz_zip_end(pZip := input_pZip)
+archive\miniz\mz_zip_end(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1308,12 +1306,12 @@ Source: [miniz_zip.h:352](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `const char *` | Parameter of the source C declaration. |
-| `pArchive_name` | `const char *` | Parameter of the source C declaration. |
-| `pSize` | `size_t *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pSize` | `@size_t` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap ( const char * pZip_filename , const char * pArchive_name , size_t * pSize , mz_uint flags )
@@ -1323,10 +1321,10 @@ Returns NULL on failure.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`mz_zip_extract_archive_file_to_heap`](../archive.lm2#L6903):**
 
 ```lm2
-archive\miniz\mz_zip_extract_archive_file_to_heap(pZip_filename := input_pZip_filename; pArchive_name := input_pArchive_name; pSize := input_pSize; flags := input_flags)
+archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArchive_name input_pSize input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1339,14 +1337,14 @@ Source: [miniz_zip.h:443](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip_filename` | `const char *` | Parameter of the source C declaration. |
-| `pArchive_name` | `const char *` | Parameter of the source C declaration. |
-| `pComment` | `const char *` | Parameter of the source C declaration. |
-| `pSize` | `size_t *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
-| `pErr` | `mz_zip_error *` | Parameter of the source C declaration. |
+| `pZip_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pComment` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pSize` | `@size_t` | — |
+| `flags` | `c.mz_uint` | — |
+| `pErr` | `@c.mz_zip_error` | — |
 
 ```c
 MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap_v2 ( const char * pZip_filename , const char * pArchive_name , const char * pComment , size_t * pSize , mz_uint flags , mz_zip_error * pErr )
@@ -1354,10 +1352,10 @@ MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap_v2 ( const char * pZip_f
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`mz_zip_extract_archive_file_to_heap_v2`](../archive.lm2#L6971):**
 
 ```lm2
-archive\miniz\mz_zip_extract_archive_file_to_heap_v2(pZip_filename := input_pZip_filename; pArchive_name := input_pArchive_name; pComment := input_pComment; pSize := input_pSize; flags := input_flags; pErr := input_pErr)
+archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_pArchive_name input_pComment input_pSize input_flags input_pErr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1372,9 +1370,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT mz_uint64 mz_zip_get_archive_file_start_offset ( mz_zip_archive * pZip )
@@ -1382,10 +1380,10 @@ MINIZ_EXPORT mz_uint64 mz_zip_get_archive_file_start_offset ( mz_zip_archive * p
 
 **Native result:** `mz_uint64`.
 
-**Call shape:**
+**Call shape [`mz_zip_get_archive_file_start_offset`](../archive.lm2#L8437):**
 
 ```lm2
-archive\miniz\mz_zip_get_archive_file_start_offset(pZip := input_pZip)
+archive\miniz\mz_zip_get_archive_file_start_offset(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1400,9 +1398,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT mz_uint64 mz_zip_get_archive_size ( mz_zip_archive * pZip )
@@ -1410,10 +1408,10 @@ MINIZ_EXPORT mz_uint64 mz_zip_get_archive_size ( mz_zip_archive * pZip )
 
 **Native result:** `mz_uint64`.
 
-**Call shape:**
+**Call shape [`mz_zip_get_archive_size`](../archive.lm2#L8442):**
 
 ```lm2
-archive\miniz\mz_zip_get_archive_size(pZip := input_pZip)
+archive\miniz\mz_zip_get_archive_size(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1428,9 +1426,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT size_t mz_zip_get_central_dir_size ( mz_zip_archive * pZip )
@@ -1440,10 +1438,10 @@ The current max supported size is <= MZ_UINT32_MAX.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`mz_zip_get_central_dir_size`](../archive.lm2#L8499):**
 
 ```lm2
-archive\miniz\mz_zip_get_central_dir_size(pZip := input_pZip)
+archive\miniz\mz_zip_get_central_dir_size(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1456,9 +1454,9 @@ Source: [miniz_zip.h:289](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT MZ_FILE * mz_zip_get_cfile ( mz_zip_archive * pZip )
@@ -1466,10 +1464,10 @@ MINIZ_EXPORT MZ_FILE * mz_zip_get_cfile ( mz_zip_archive * pZip )
 
 **Native result:** `MZ_FILE *`.
 
-**Call shape:**
+**Call shape [`mz_zip_get_cfile`](../archive.lm2#L8489):**
 
 ```lm2
-archive\miniz\mz_zip_get_cfile(pZip := input_pZip)
+archive\miniz\mz_zip_get_cfile(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1484,9 +1482,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `mz_err` | `mz_zip_error` | Parameter of the source C declaration. |
+| `mz_err` | `c.mz_zip_error` | — |
 
 ```c
 MINIZ_EXPORT const char * mz_zip_get_error_string ( mz_zip_error mz_err )
@@ -1494,10 +1492,10 @@ MINIZ_EXPORT const char * mz_zip_get_error_string ( mz_zip_error mz_err )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`mz_zip_get_error_string`](../archive.lm2#L6856):**
 
 ```lm2
-archive\miniz\mz_zip_get_error_string(mz_err := input_mz_err)
+archive\miniz\mz_zip_get_error_string(input_mz_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1512,9 +1510,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT mz_zip_error mz_zip_get_last_error ( mz_zip_archive * pZip )
@@ -1522,10 +1520,10 @@ MINIZ_EXPORT mz_zip_error mz_zip_get_last_error ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_error`.
 
-**Call shape:**
+**Call shape [`mz_zip_get_last_error`](../archive.lm2#L8456):**
 
 ```lm2
-archive\miniz\mz_zip_get_last_error(pZip := input_pZip)
+archive\miniz\mz_zip_get_last_error(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1540,9 +1538,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT mz_zip_mode mz_zip_get_mode ( mz_zip_archive * pZip )
@@ -1552,10 +1550,10 @@ MINIZ_EXPORT mz_zip_mode mz_zip_get_mode ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_mode`.
 
-**Call shape:**
+**Call shape [`mz_zip_get_mode`](../archive.lm2#L8471):**
 
 ```lm2
-archive\miniz\mz_zip_get_mode(pZip := input_pZip)
+archive\miniz\mz_zip_get_mode(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1568,9 +1566,9 @@ Source: [miniz_zip.c:4671](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT mz_zip_type mz_zip_get_type ( mz_zip_archive * pZip )
@@ -1578,10 +1576,10 @@ MINIZ_EXPORT mz_zip_type mz_zip_get_type ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_type`.
 
-**Call shape:**
+**Call shape [`mz_zip_get_type`](../archive.lm2#L8480):**
 
 ```lm2
-archive\miniz\mz_zip_get_type(pZip := input_pZip)
+archive\miniz\mz_zip_get_type(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1596,9 +1594,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_is_zip64 ( mz_zip_archive * pZip )
@@ -1610,10 +1608,10 @@ Note: Just because the archive is not zip64 doesn't necessarily mean it doesn't 
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_is_zip64`](../archive.lm2#L8398):**
 
 ```lm2
-archive\miniz\mz_zip_is_zip64(pZip := input_pZip)
+archive\miniz\mz_zip_is_zip64(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1626,9 +1624,9 @@ Source: [miniz_zip.c:4799](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT mz_zip_error mz_zip_peek_last_error ( mz_zip_archive * pZip )
@@ -1636,10 +1634,10 @@ MINIZ_EXPORT mz_zip_error mz_zip_peek_last_error ( mz_zip_archive * pZip )
 
 **Native result:** `mz_zip_error`.
 
-**Call shape:**
+**Call shape [`mz_zip_peek_last_error`](../archive.lm2#L8461):**
 
 ```lm2
-archive\miniz\mz_zip_peek_last_error(pZip := input_pZip)
+archive\miniz\mz_zip_peek_last_error(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1654,12 +1652,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_ofs` | `mz_uint64` | Parameter of the source C declaration. |
-| `pBuf` | `void *` | Parameter of the source C declaration. |
-| `n` | `size_t` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_ofs` | `c.mz_uint64` | — |
+| `pBuf` | `@` | — |
+| `n` | `size_t` | — |
 
 ```c
 MINIZ_EXPORT size_t mz_zip_read_archive_data ( mz_zip_archive * pZip , mz_uint64 file_ofs , void * pBuf , size_t n )
@@ -1669,10 +1667,10 @@ Reads n bytes of raw archive data, starting at file offset file_ofs, to pBuf.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`mz_zip_read_archive_data`](../archive.lm2#L7957):**
 
 ```lm2
-archive\miniz\mz_zip_read_archive_data(pZip := input_pZip; file_ofs := input_file_ofs; pBuf := input_pBuf; n := input_n)
+archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf input_n)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1685,9 +1683,9 @@ Source: [miniz_zip.h:251](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_end ( mz_zip_archive * pZip )
@@ -1697,10 +1695,10 @@ Ends archive reading, freeing all allocations, and closing the input archive fil
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_end`](../archive.lm2#L8405):**
 
 ```lm2
-archive\miniz\mz_zip_reader_end(pZip := input_pZip)
+archive\miniz\mz_zip_reader_end(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1713,11 +1711,11 @@ Source: [miniz_zip.h:232](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pFilename` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_file_iter_new ( mz_zip_archive * pZip , const char * pFilename , mz_uint flags )
@@ -1725,10 +1723,10 @@ MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_file_iter_
 
 **Native result:** `mz_zip_reader_extract_iter_state *`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_file_iter_new`](../archive.lm2#L7466):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_iter_new(pZip := input_pZip; pFilename := input_pFilename; flags := input_flags)
+archive\miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1743,13 +1741,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pFilename` | `const char *` | Parameter of the source C declaration. |
-| `pCallback` | `mz_file_write_func` | Parameter of the source C declaration. |
-| `pOpaque` | `void *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pCallback` | `c.mz_file_write_func` | — |
+| `pOpaque` | `@` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_callback ( mz_zip_archive * pZip , const char * pFilename , mz_file_write_func pCallback , void * pOpaque , mz_uint flags )
@@ -1757,10 +1755,10 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_callback ( mz_zip_archive * p
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_file_to_callback`](../archive.lm2#L7718):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_to_callback(pZip := input_pZip; pFilename := input_pFilename; pCallback := input_pCallback; pOpaque := input_pOpaque; flags := input_flags)
+archive\miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename input_pCallback input_pOpaque input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1775,12 +1773,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pArchive_filename` | `const char *` | Parameter of the source C declaration. |
-| `pFile` | `MZ_FILE *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pArchive_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pFile` | `@c.MZ_FILE` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_cfile ( mz_zip_archive * pZip , const char * pArchive_filename , MZ_FILE * pFile , mz_uint flags )
@@ -1788,10 +1786,10 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_cfile ( mz_zip_archive * pZip
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_file_to_cfile`](../archive.lm2#L7528):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_to_cfile(pZip := input_pZip; pArchive_filename := input_pArchive_filename; pFile := input_pFile; flags := input_flags)
+archive\miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_filename input_pFile input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1806,12 +1804,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pArchive_filename` | `const char *` | Parameter of the source C declaration. |
-| `pDst_filename` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pArchive_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pDst_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_file ( mz_zip_archive * pZip , const char * pArchive_filename , const char * pDst_filename , mz_uint flags )
@@ -1819,10 +1817,10 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_file ( mz_zip_archive * pZip 
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_file_to_file`](../archive.lm2#L7622):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_to_file(pZip := input_pZip; pArchive_filename := input_pArchive_filename; pDst_filename := input_pDst_filename; flags := input_flags)
+archive\miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filename input_pDst_filename input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1837,12 +1835,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pFilename` | `const char *` | Parameter of the source C declaration. |
-| `pSize` | `size_t *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pSize` | `@size_t` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT void * mz_zip_reader_extract_file_to_heap ( mz_zip_archive * pZip , const char * pFilename , size_t * pSize , mz_uint flags )
@@ -1850,10 +1848,10 @@ MINIZ_EXPORT void * mz_zip_reader_extract_file_to_heap ( mz_zip_archive * pZip ,
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_file_to_heap`](../archive.lm2#L7512):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_to_heap(pZip := input_pZip; pFilename := input_pFilename; pSize := input_pSize; flags := input_flags)
+archive\miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename input_pSize input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1868,13 +1866,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pFilename` | `const char *` | Parameter of the source C declaration. |
-| `pBuf` | `void *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pBuf` | `@` | — |
+| `buf_size` | `size_t` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem ( mz_zip_archive * pZip , const char * pFilename , void * pBuf , size_t buf_size , mz_uint flags )
@@ -1882,10 +1880,10 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem ( mz_zip_archive * pZip ,
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_file_to_mem`](../archive.lm2#L7787):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_to_mem(pZip := input_pZip; pFilename := input_pFilename; pBuf := input_pBuf; buf_size := input_buf_size; flags := input_flags)
+archive\miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input_pBuf input_buf_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1900,15 +1898,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pFilename` | `const char *` | Parameter of the source C declaration. |
-| `pBuf` | `void *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
-| `pUser_read_buf` | `void *` | Parameter of the source C declaration. |
-| `user_read_buf_size` | `size_t` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pBuf` | `@` | — |
+| `buf_size` | `size_t` | — |
+| `flags` | `c.mz_uint` | — |
+| `pUser_read_buf` | `@` | — |
+| `user_read_buf_size` | `size_t` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem_no_alloc ( mz_zip_archive * pZip , const char * pFilename , void * pBuf , size_t buf_size , mz_uint flags , void * pUser_read_buf , size_t user_read_buf_size )
@@ -1916,10 +1914,10 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem_no_alloc ( mz_zip_archive
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_file_to_mem_no_alloc`](../archive.lm2#L7568):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(pZip := input_pZip; pFilename := input_pFilename; pBuf := input_pBuf; buf_size := input_buf_size; flags := input_flags; pUser_read_buf := input_pUser_read_buf; user_read_buf_size := input_user_read_buf_size)
+archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilename input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1934,9 +1932,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pState` | `mz_zip_reader_extract_iter_state *` | Parameter of the source C declaration. |
+| `pState` | `@c.mz_zip_reader_extract_iter_state` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_iter_free ( mz_zip_reader_extract_iter_state * pState )
@@ -1944,10 +1942,10 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_iter_free ( mz_zip_reader_extract_ite
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_iter_free`](../archive.lm2#L8518):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_iter_free(pState := input_pState)
+archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1962,11 +1960,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_index` | `c.mz_uint` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_iter_new ( mz_zip_archive * pZip , mz_uint file_index , mz_uint flags )
@@ -1976,10 +1974,10 @@ Extract a file iteratively
 
 **Native result:** `mz_zip_reader_extract_iter_state *`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_iter_new`](../archive.lm2#L8023):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_iter_new(pZip := input_pZip; file_index := input_file_index; flags := input_flags)
+archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1992,11 +1990,11 @@ Source: [miniz_zip.h:311](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pState` | `mz_zip_reader_extract_iter_state *` | Parameter of the source C declaration. |
-| `pvBuf` | `void *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
+| `pState` | `@c.mz_zip_reader_extract_iter_state` | — |
+| `pvBuf` | `@` | — |
+| `buf_size` | `size_t` | — |
 
 ```c
 MINIZ_EXPORT size_t mz_zip_reader_extract_iter_read ( mz_zip_reader_extract_iter_state * pState , void * pvBuf , size_t buf_size )
@@ -2004,10 +2002,10 @@ MINIZ_EXPORT size_t mz_zip_reader_extract_iter_read ( mz_zip_reader_extract_iter
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_iter_read`](../archive.lm2#L8252):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_iter_read(pState := input_pState; pvBuf := input_pvBuf; buf_size := input_buf_size)
+archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2022,13 +2020,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint` | Parameter of the source C declaration. |
-| `pCallback` | `mz_file_write_func` | Parameter of the source C declaration. |
-| `pOpaque` | `void *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_index` | `c.mz_uint` | — |
+| `pCallback` | `c.mz_file_write_func` | — |
+| `pOpaque` | `@` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_callback ( mz_zip_archive * pZip , mz_uint file_index , mz_file_write_func pCallback , void * pOpaque , mz_uint flags )
@@ -2038,10 +2036,10 @@ Extracts a archive file using a callback function to output the file's data.
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_to_callback`](../archive.lm2#L7993):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_to_callback(pZip := input_pZip; file_index := input_file_index; pCallback := input_pCallback; pOpaque := input_pOpaque; flags := input_flags)
+archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index input_pCallback input_pOpaque input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2054,12 +2052,12 @@ Source: [miniz_zip.h:307](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint` | Parameter of the source C declaration. |
-| `File` | `MZ_FILE *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_index` | `c.mz_uint` | — |
+| `File` | `@c.MZ_FILE` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_cfile ( mz_zip_archive * pZip , mz_uint file_index , MZ_FILE * File , mz_uint flags )
@@ -2069,10 +2067,10 @@ Extracts a archive file starting at the current position in the destination FILE
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_to_cfile`](../archive.lm2#L8082):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_to_cfile(pZip := input_pZip; file_index := input_file_index; File := input_File; flags := input_flags)
+archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_File input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2085,12 +2083,12 @@ Source: [miniz_zip.h:323](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint` | Parameter of the source C declaration. |
-| `pDst_filename` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_index` | `c.mz_uint` | — |
+| `pDst_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_file ( mz_zip_archive * pZip , mz_uint file_index , const char * pDst_filename , mz_uint flags )
@@ -2100,10 +2098,10 @@ This function only extracts files, not archive directory records.
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_to_file`](../archive.lm2#L7974):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_to_file(pZip := input_pZip; file_index := input_file_index; pDst_filename := input_pDst_filename; flags := input_flags)
+archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pDst_filename input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2116,12 +2114,12 @@ Source: [miniz_zip.h:319](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint` | Parameter of the source C declaration. |
-| `pSize` | `size_t *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_index` | `c.mz_uint` | — |
+| `pSize` | `@size_t` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT void * mz_zip_reader_extract_to_heap ( mz_zip_archive * pZip , mz_uint file_index , size_t * pSize , mz_uint flags )
@@ -2131,10 +2129,10 @@ Returns NULL and sets the last error on failure.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_to_heap`](../archive.lm2#L8132):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_to_heap(pZip := input_pZip; file_index := input_file_index; pSize := input_pSize; flags := input_flags)
+archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pSize input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2147,13 +2145,13 @@ Source: [miniz_zip.h:303](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint` | Parameter of the source C declaration. |
-| `pBuf` | `void *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_index` | `c.mz_uint` | — |
+| `pBuf` | `@` | — |
+| `buf_size` | `size_t` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem ( mz_zip_archive * pZip , mz_uint file_index , void * pBuf , size_t buf_size , mz_uint flags )
@@ -2163,10 +2161,10 @@ Extracts a archive file to a memory buffer.
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_to_mem`](../archive.lm2#L8042):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_to_mem(pZip := input_pZip; file_index := input_file_index; pBuf := input_pBuf; buf_size := input_buf_size; flags := input_flags)
+archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBuf input_buf_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2179,15 +2177,15 @@ Source: [miniz_zip.h:297](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint` | Parameter of the source C declaration. |
-| `pBuf` | `void *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
-| `pUser_read_buf` | `void *` | Parameter of the source C declaration. |
-| `user_read_buf_size` | `size_t` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_index` | `c.mz_uint` | — |
+| `pBuf` | `@` | — |
+| `buf_size` | `size_t` | — |
+| `flags` | `c.mz_uint` | — |
+| `pUser_read_buf` | `@` | — |
+| `user_read_buf_size` | `size_t` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem_no_alloc ( mz_zip_archive * pZip , mz_uint file_index , void * pBuf , size_t buf_size , mz_uint flags , void * pUser_read_buf , size_t user_read_buf_size )
@@ -2197,10 +2195,10 @@ There must be at least enough room on the stack to store the inflator's state (~
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_extract_to_mem_no_alloc`](../archive.lm2#L8065):**
 
 ```lm2
-archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(pZip := input_pZip; file_index := input_file_index; pBuf := input_pBuf; buf_size := input_buf_size; flags := input_flags; pUser_read_buf := input_pUser_read_buf; user_read_buf_size := input_user_read_buf_size)
+archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2213,11 +2211,11 @@ Source: [miniz_zip.h:293](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint` | Parameter of the source C declaration. |
-| `pStat` | `mz_zip_archive_file_stat *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_index` | `c.mz_uint` | — |
+| `pStat` | `@c.mz_zip_archive_file_stat` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_file_stat ( mz_zip_archive * pZip , mz_uint file_index , mz_zip_archive_file_stat * pStat )
@@ -2227,10 +2225,10 @@ Returns detailed information about an archive file entry.
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_file_stat`](../archive.lm2#L8097):**
 
 ```lm2
-archive\miniz\mz_zip_reader_file_stat(pZip := input_pZip; file_index := input_file_index; pStat := input_pStat)
+archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2243,12 +2241,12 @@ Source: [miniz_zip.h:281](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint` | Parameter of the source C declaration. |
-| `pFilename` | `char *` | Parameter of the source C declaration. |
-| `filename_buf_size` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_index` | `c.mz_uint` | — |
+| `pFilename` | `@char` | — |
+| `filename_buf_size` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_uint mz_zip_reader_get_filename ( mz_zip_archive * pZip , mz_uint file_index , char * pFilename , mz_uint filename_buf_size )
@@ -2258,10 +2256,10 @@ Returns the number of bytes written to pFilename, or if filename_buf_size is 0 t
 
 **Native result:** `mz_uint`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_get_filename`](../archive.lm2#L8115):**
 
 ```lm2
-archive\miniz\mz_zip_reader_get_filename(pZip := input_pZip; file_index := input_file_index; pFilename := input_pFilename; filename_buf_size := input_filename_buf_size)
+archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFilename input_filename_buf_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2274,9 +2272,9 @@ Source: [miniz_zip.h:272](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT mz_uint mz_zip_reader_get_num_files ( mz_zip_archive * pZip )
@@ -2286,10 +2284,10 @@ Returns the total number of files in the archive.
 
 **Native result:** `mz_uint`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_get_num_files`](../archive.lm2#L8428):**
 
 ```lm2
-archive\miniz\mz_zip_reader_get_num_files(pZip := input_pZip)
+archive\miniz\mz_zip_reader_get_num_files(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2302,11 +2300,11 @@ Source: [miniz_zip.h:244](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `size` | `mz_uint64` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `size` | `c.mz_uint64` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init ( mz_zip_archive * pZip , mz_uint64 size , mz_uint flags )
@@ -2316,10 +2314,10 @@ These functions read and validate the archive's central directory.
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_init`](../archive.lm2#L7940):**
 
 ```lm2
-archive\miniz\mz_zip_reader_init(pZip := input_pZip; size := input_size; flags := input_flags)
+archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2332,12 +2330,12 @@ Source: [miniz_zip.h:214](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pFile` | `MZ_FILE *` | Parameter of the source C declaration. |
-| `archive_size` | `mz_uint64` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pFile` | `@c.MZ_FILE` | — |
+| `archive_size` | `c.mz_uint64` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_cfile ( mz_zip_archive * pZip , MZ_FILE * pFile , mz_uint64 archive_size , mz_uint flags )
@@ -2347,10 +2345,10 @@ The FILE will NOT be closed when mz_zip_reader_end() is called.
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_init_cfile`](../archive.lm2#L8176):**
 
 ```lm2
-archive\miniz\mz_zip_reader_init_cfile(pZip := input_pZip; pFile := input_pFile; archive_size := input_archive_size; flags := input_flags)
+archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2363,11 +2361,11 @@ Source: [miniz_zip.h:228](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pFilename` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint32` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `flags` | `c.mz_uint32` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_file ( mz_zip_archive * pZip , const char * pFilename , mz_uint32 flags )
@@ -2377,10 +2375,10 @@ actual_archive_size is the true total size of the archive, which may be smaller 
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_init_file`](../archive.lm2#L7482):**
 
 ```lm2
-archive\miniz\mz_zip_reader_init_file(pZip := input_pZip; pFilename := input_pFilename; flags := input_flags)
+archive\miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2393,13 +2391,13 @@ Source: [miniz_zip.h:222](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pFilename` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
-| `file_start_ofs` | `mz_uint64` | Parameter of the source C declaration. |
-| `archive_size` | `mz_uint64` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `flags` | `c.mz_uint` | — |
+| `file_start_ofs` | `c.mz_uint64` | — |
+| `archive_size` | `c.mz_uint64` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_file_v2 ( mz_zip_archive * pZip , const char * pFilename , mz_uint flags , mz_uint64 file_start_ofs , mz_uint64 archive_size )
@@ -2407,10 +2405,10 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_file_v2 ( mz_zip_archive * pZip , const 
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_init_file_v2`](../archive.lm2#L7546):**
 
 ```lm2
-archive\miniz\mz_zip_reader_init_file_v2(pZip := input_pZip; pFilename := input_pFilename; flags := input_flags; file_start_ofs := input_file_start_ofs; archive_size := input_archive_size)
+archive\miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags input_file_start_ofs input_archive_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2425,12 +2423,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pMem` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pMem` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `size` | `size_t` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_mem ( mz_zip_archive * pZip , const void * pMem , size_t size , mz_uint flags )
@@ -2438,10 +2436,10 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_mem ( mz_zip_archive * pZip , const void
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_init_mem`](../archive.lm2#L7859):**
 
 ```lm2
-archive\miniz\mz_zip_reader_init_mem(pZip := input_pZip; pMem := input_pMem; size := input_size; flags := input_flags)
+archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2456,10 +2454,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_index` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_is_file_a_directory ( mz_zip_archive * pZip , mz_uint file_index )
@@ -2469,10 +2467,10 @@ MZ_TRUE if the archive file entry is a directory entry.
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_is_file_a_directory`](../archive.lm2#L7872):**
 
 ```lm2
-archive\miniz\mz_zip_reader_is_file_a_directory(pZip := input_pZip; file_index := input_file_index)
+archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2485,10 +2483,10 @@ Source: [miniz_zip.h:262](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_index` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_is_file_encrypted ( mz_zip_archive * pZip , mz_uint file_index )
@@ -2498,10 +2496,10 @@ MZ_TRUE if the file is encrypted/strong encrypted.
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_is_file_encrypted`](../archive.lm2#L7879):**
 
 ```lm2
-archive\miniz\mz_zip_reader_is_file_encrypted(pZip := input_pZip; file_index := input_file_index)
+archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2514,10 +2512,10 @@ Source: [miniz_zip.h:265](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_index` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_is_file_supported ( mz_zip_archive * pZip , mz_uint file_index )
@@ -2527,10 +2525,10 @@ MZ_TRUE if the compression method is supported, and the file is not encrypted, a
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_is_file_supported`](../archive.lm2#L7887):**
 
 ```lm2
-archive\miniz\mz_zip_reader_is_file_supported(pZip := input_pZip; file_index := input_file_index)
+archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2543,12 +2541,12 @@ Source: [miniz_zip.h:268](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pName` | `const char *` | Parameter of the source C declaration. |
-| `pComment` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pName` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pComment` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT int mz_zip_reader_locate_file ( mz_zip_archive * pZip , const char * pName , const char * pComment , mz_uint flags )
@@ -2558,10 +2556,10 @@ Returns -1 if the file cannot be found.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_locate_file`](../archive.lm2#L7638):**
 
 ```lm2
-archive\miniz\mz_zip_reader_locate_file(pZip := input_pZip; pName := input_pName; pComment := input_pComment; flags := input_flags)
+archive\miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2574,13 +2572,13 @@ Source: [miniz_zip.h:277](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pName` | `const char *` | Parameter of the source C declaration. |
-| `pComment` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint32 *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pName` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pComment` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `flags` | `c.mz_uint` | — |
+| `file_index` | `@c.mz_uint32` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_locate_file_v2 ( mz_zip_archive * pZip , const char * pName , const char * pComment , mz_uint flags , mz_uint32 * file_index )
@@ -2588,10 +2586,10 @@ MINIZ_EXPORT mz_bool mz_zip_reader_locate_file_v2 ( mz_zip_archive * pZip , cons
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_reader_locate_file_v2`](../archive.lm2#L7769):**
 
 ```lm2
-archive\miniz\mz_zip_reader_locate_file_v2(pZip := input_pZip; pName := input_pName; pComment := input_pComment; flags := input_flags; file_index := input_file_index)
+archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment input_flags input_file_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2606,10 +2604,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `err_num` | `mz_zip_error` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `err_num` | `c.mz_zip_error` | — |
 
 ```c
 MINIZ_EXPORT mz_zip_error mz_zip_set_last_error ( mz_zip_archive * pZip , mz_zip_error err_num )
@@ -2619,10 +2617,10 @@ Note that the m_last_error functionality is not thread safe.
 
 **Native result:** `mz_zip_error`.
 
-**Call shape:**
+**Call shape [`mz_zip_set_last_error`](../archive.lm2#L8145):**
 
 ```lm2
-archive\miniz\mz_zip_set_last_error(pZip := input_pZip; err_num := input_err_num)
+archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2635,10 +2633,10 @@ Source: [miniz_zip.h:255](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_archive ( mz_zip_archive * pZip , mz_uint flags )
@@ -2648,10 +2646,10 @@ Validates an entire archive by calling mz_zip_validate_file() on each file.
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_validate_archive`](../archive.lm2#L7899):**
 
 ```lm2
-archive\miniz\mz_zip_validate_archive(pZip := input_pZip; flags := input_flags)
+archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2664,11 +2662,11 @@ Source: [miniz_zip.h:343](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `file_index` | `mz_uint` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `file_index` | `c.mz_uint` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_file ( mz_zip_archive * pZip , mz_uint file_index , mz_uint flags )
@@ -2678,10 +2676,10 @@ It also validates that each file can be successfully uncompressed unless the MZ_
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_validate_file`](../archive.lm2#L8009):**
 
 ```lm2
-archive\miniz\mz_zip_validate_file(pZip := input_pZip; file_index := input_file_index; flags := input_flags)
+archive\miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2694,11 +2692,11 @@ Source: [miniz_zip.h:340](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pFilename` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
-| `pErr` | `mz_zip_error *` | Parameter of the source C declaration. |
+| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `flags` | `c.mz_uint` | — |
+| `pErr` | `@c.mz_zip_error` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_file_archive ( const char * pFilename , mz_uint flags , mz_zip_error * pErr )
@@ -2706,10 +2704,10 @@ MINIZ_EXPORT mz_bool mz_zip_validate_file_archive ( const char * pFilename , mz_
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_validate_file_archive`](../archive.lm2#L6985):**
 
 ```lm2
-archive\miniz\mz_zip_validate_file_archive(pFilename := input_pFilename; flags := input_flags; pErr := input_pErr)
+archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pErr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2724,12 +2722,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pMem` | `const void *` | Parameter of the source C declaration. |
-| `size` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
-| `pErr` | `mz_zip_error *` | Parameter of the source C declaration. |
+| `pMem` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `size` | `size_t` | — |
+| `flags` | `c.mz_uint` | — |
+| `pErr` | `@c.mz_zip_error` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_mem_archive ( const void * pMem , size_t size , mz_uint flags , mz_zip_error * pErr )
@@ -2739,10 +2737,10 @@ Misc utils/helpers, valid for ZIP reading or writing
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_validate_mem_archive`](../archive.lm2#L7062):**
 
 ```lm2
-archive\miniz\mz_zip_validate_mem_archive(pMem := input_pMem; size := input_size; flags := input_flags; pErr := input_pErr)
+archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags input_pErr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2755,20 +2753,20 @@ Source: [miniz_zip.h:346](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pArchive_name` | `const char *` | Parameter of the source C declaration. |
-| `pSrc_file` | `MZ_FILE *` | Parameter of the source C declaration. |
-| `max_size` | `mz_uint64` | Parameter of the source C declaration. |
-| `pFile_time` | `const MZ_TIME_T *` | Parameter of the source C declaration. |
-| `pComment` | `const void *` | Parameter of the source C declaration. |
-| `comment_size` | `mz_uint16` | Parameter of the source C declaration. |
-| `level_and_flags` | `mz_uint` | Parameter of the source C declaration. |
-| `user_extra_data_local` | `const char *` | Parameter of the source C declaration. |
-| `user_extra_data_local_len` | `mz_uint` | Parameter of the source C declaration. |
-| `user_extra_data_central` | `const char *` | Parameter of the source C declaration. |
-| `user_extra_data_central_len` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pSrc_file` | `@c.MZ_FILE` | — |
+| `max_size` | `c.mz_uint64` | — |
+| `pFile_time` | `c.lmx_systems_miniz_readonly_MZ_TIME_T_4b2e8fabd8` | — |
+| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `comment_size` | `c.mz_uint16` | — |
+| `level_and_flags` | `c.mz_uint` | — |
+| `user_extra_data_local` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `user_extra_data_local_len` | `c.mz_uint` | — |
+| `user_extra_data_central` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `user_extra_data_central_len` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_cfile ( mz_zip_archive * pZip , const char * pArchive_name , MZ_FILE * pSrc_file , mz_uint64 max_size , const MZ_TIME_T * pFile_time , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )
@@ -2778,10 +2776,10 @@ Like mz_zip_writer_add_file(), except the file data is read from the specified F
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_add_cfile`](../archive.lm2#L7751):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_cfile(pZip := input_pZip; pArchive_name := input_pArchive_name; pSrc_file := input_pSrc_file; max_size := input_max_size; pFile_time := input_pFile_time; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; user_extra_data_local := input_user_extra_data_local; user_extra_data_local_len := input_user_extra_data_local_len; user_extra_data_central := input_user_extra_data_central; user_extra_data_central_len := input_user_extra_data_central_len)
+archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_file input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2794,14 +2792,14 @@ Source: [miniz_zip.h:408](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pArchive_name` | `const char *` | Parameter of the source C declaration. |
-| `pSrc_filename` | `const char *` | Parameter of the source C declaration. |
-| `pComment` | `const void *` | Parameter of the source C declaration. |
-| `comment_size` | `mz_uint16` | Parameter of the source C declaration. |
-| `level_and_flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pSrc_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `comment_size` | `c.mz_uint16` | — |
+| `level_and_flags` | `c.mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_file ( mz_zip_archive * pZip , const char * pArchive_name , const char * pSrc_filename , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags )
@@ -2811,15 +2809,15 @@ level_and_flags - compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSIO
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_add_file`](../archive.lm2#L7590):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_file(pZip := input_pZip; pArchive_name := input_pArchive_name; pSrc_filename := input_pSrc_filename; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags)
+archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_filename input_pComment input_comment_size input_level_and_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz_zip.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L405) · [miniz_zip.h:406](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L406)
+Source: [miniz_zip.h:405](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L405) · [miniz_zip.h:406](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L406) · [miniz_zip.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h#L405)
 
 
 <a id="method-capi_f8f87816cfd0bfa6"></a>
@@ -2827,11 +2825,11 @@ Source: [miniz_zip.h:405](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pSource_zip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `src_file_index` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pSource_zip` | `@c.mz_zip_archive` | — |
+| `src_file_index` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_from_zip_reader ( mz_zip_archive * pZip , mz_zip_archive * pSource_zip , mz_uint src_file_index )
@@ -2843,10 +2841,10 @@ TODO: This func is now pretty freakin complex due to zip64, split it up?
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_add_from_zip_reader`](../archive.lm2#L8193):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_from_zip_reader(pZip := input_pZip; pSource_zip := input_pSource_zip; src_file_index := input_src_file_index)
+archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2859,13 +2857,13 @@ Source: [miniz_zip.c:4043](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pArchive_name` | `const char *` | Parameter of the source C declaration. |
-| `pBuf` | `const void *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `level_and_flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `buf_size` | `size_t` | — |
+| `level_and_flags` | `c.mz_uint` | compression level (0-10, see MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) logically OR'd with zero or more mz_zip_flags, or just set to MZ_DEFAULT_COMPRESSION. |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_mem ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , mz_uint level_and_flags )
@@ -2877,15 +2875,15 @@ TODO: pArchive_name is a terrible name here!
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_add_mem`](../archive.lm2#L7807):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_mem(pZip := input_pZip; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; level_and_flags := input_level_and_flags)
+archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz_zip.c:3080](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L3080) · [miniz_zip.h:385](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L385) · [miniz_zip.h:386](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L386)
+Source: [miniz_zip.c:3080](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L3080) · [miniz_zip.h:385](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L385) · [miniz_zip.h:386](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L386) · [miniz_zip.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_zip.h#L385)
 
 
 <a id="method-capi_ef1b429c0f61b7f1"></a>
@@ -2893,17 +2891,17 @@ Source: [miniz_zip.c:3080](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pArchive_name` | `const char *` | Parameter of the source C declaration. |
-| `pBuf` | `const void *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `pComment` | `const void *` | Parameter of the source C declaration. |
-| `comment_size` | `mz_uint16` | Parameter of the source C declaration. |
-| `level_and_flags` | `mz_uint` | Parameter of the source C declaration. |
-| `uncomp_size` | `mz_uint64` | Parameter of the source C declaration. |
-| `uncomp_crc32` | `mz_uint32` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `buf_size` | `size_t` | — |
+| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `comment_size` | `c.mz_uint16` | — |
+| `level_and_flags` | `c.mz_uint` | — |
+| `uncomp_size` | `c.mz_uint64` | — |
+| `uncomp_crc32` | `c.mz_uint32` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , mz_uint64 uncomp_size , mz_uint32 uncomp_crc32 )
@@ -2913,10 +2911,10 @@ uncomp_size/uncomp_crc32 are only used if the MZ_ZIP_FLAG_COMPRESSED_DATA flag i
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_add_mem_ex`](../archive.lm2#L7665):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_mem_ex(pZip := input_pZip; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; uncomp_size := input_uncomp_size; uncomp_crc32 := input_uncomp_crc32)
+archive\miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2929,22 +2927,22 @@ Source: [miniz_zip.h:389](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pArchive_name` | `const char *` | Parameter of the source C declaration. |
-| `pBuf` | `const void *` | Parameter of the source C declaration. |
-| `buf_size` | `size_t` | Parameter of the source C declaration. |
-| `pComment` | `const void *` | Parameter of the source C declaration. |
-| `comment_size` | `mz_uint16` | Parameter of the source C declaration. |
-| `level_and_flags` | `mz_uint` | Parameter of the source C declaration. |
-| `uncomp_size` | `mz_uint64` | Parameter of the source C declaration. |
-| `uncomp_crc32` | `mz_uint32` | Parameter of the source C declaration. |
-| `last_modified` | `MZ_TIME_T *` | Parameter of the source C declaration. |
-| `user_extra_data_local` | `const char *` | Parameter of the source C declaration. |
-| `user_extra_data_local_len` | `mz_uint` | Parameter of the source C declaration. |
-| `user_extra_data_central` | `const char *` | Parameter of the source C declaration. |
-| `user_extra_data_central_len` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `buf_size` | `size_t` | — |
+| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `comment_size` | `c.mz_uint16` | — |
+| `level_and_flags` | `c.mz_uint` | — |
+| `uncomp_size` | `c.mz_uint64` | — |
+| `uncomp_crc32` | `c.mz_uint32` | — |
+| `last_modified` | `@c.MZ_TIME_T` | — |
+| `user_extra_data_local` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `user_extra_data_local_len` | `c.mz_uint` | — |
+| `user_extra_data_central` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `user_extra_data_central_len` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex_v2 ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , mz_uint64 uncomp_size , mz_uint32 uncomp_crc32 , MZ_TIME_T * last_modified , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )
@@ -2952,10 +2950,10 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex_v2 ( mz_zip_archive * pZip , const
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_add_mem_ex_v2`](../archive.lm2#L7843):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_mem_ex_v2(pZip := input_pZip; pArchive_name := input_pArchive_name; pBuf := input_pBuf; buf_size := input_buf_size; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; uncomp_size := input_uncomp_size; uncomp_crc32 := input_uncomp_crc32; last_modified := input_last_modified; user_extra_data_local := input_user_extra_data_local; user_extra_data_local_len := input_user_extra_data_local_len; user_extra_data_central := input_user_extra_data_central; user_extra_data_central_len := input_user_extra_data_central_len)
+archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32 input_last_modified input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2970,21 +2968,21 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pArchive_name` | `const char *` | Parameter of the source C declaration. |
-| `read_callback` | `mz_file_read_func` | Parameter of the source C declaration. |
-| `callback_opaque` | `void *` | Parameter of the source C declaration. |
-| `max_size` | `mz_uint64` | Parameter of the source C declaration. |
-| `pFile_time` | `const MZ_TIME_T *` | Parameter of the source C declaration. |
-| `pComment` | `const void *` | Parameter of the source C declaration. |
-| `comment_size` | `mz_uint16` | Parameter of the source C declaration. |
-| `level_and_flags` | `mz_uint` | Parameter of the source C declaration. |
-| `user_extra_data_local` | `const char *` | Parameter of the source C declaration. |
-| `user_extra_data_local_len` | `mz_uint` | Parameter of the source C declaration. |
-| `user_extra_data_central` | `const char *` | Parameter of the source C declaration. |
-| `user_extra_data_central_len` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `read_callback` | `c.mz_file_read_func` | — |
+| `callback_opaque` | `@` | — |
+| `max_size` | `c.mz_uint64` | — |
+| `pFile_time` | `c.lmx_systems_miniz_readonly_MZ_TIME_T_4b2e8fabd8` | — |
+| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `comment_size` | `c.mz_uint16` | — |
+| `level_and_flags` | `c.mz_uint` | — |
+| `user_extra_data_local` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `user_extra_data_local_len` | `c.mz_uint` | — |
+| `user_extra_data_central` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `user_extra_data_central_len` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_read_buf_callback ( mz_zip_archive * pZip , const char * pArchive_name , mz_file_read_func read_callback , void * callback_opaque , mz_uint64 max_size , const MZ_TIME_T * pFile_time , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )
@@ -2994,10 +2992,10 @@ File data is supplied via a read callback function. User mz_zip_writer_add_(c)fi
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_add_read_buf_callback`](../archive.lm2#L7700):**
 
 ```lm2
-archive\miniz\mz_zip_writer_add_read_buf_callback(pZip := input_pZip; pArchive_name := input_pArchive_name; read_callback := input_read_callback; callback_opaque := input_callback_opaque; max_size := input_max_size; pFile_time := input_pFile_time; pComment := input_pComment; comment_size := input_comment_size; level_and_flags := input_level_and_flags; user_extra_data_local := input_user_extra_data_local; user_extra_data_local_len := input_user_extra_data_local_len; user_extra_data_central := input_user_extra_data_central; user_extra_data_central_len := input_user_extra_data_central_len)
+archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name input_read_callback input_callback_opaque input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3010,9 +3008,9 @@ Source: [miniz_zip.h:398](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_end ( mz_zip_archive * pZip )
@@ -3022,10 +3020,10 @@ Note for the archive to be valid, it *must* have been finalized before ending (t
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_end`](../archive.lm2#L8412):**
 
 ```lm2
-archive\miniz\mz_zip_writer_end(pZip := input_pZip)
+archive\miniz\mz_zip_writer_end(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3038,9 +3036,9 @@ Source: [miniz_zip.h:428](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_finalize_archive ( mz_zip_archive * pZip )
@@ -3050,10 +3048,10 @@ An archive must be manually finalized by calling this function for it to be vali
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_finalize_archive`](../archive.lm2#L8418):**
 
 ```lm2
-archive\miniz\mz_zip_writer_finalize_archive(pZip := input_pZip)
+archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3066,11 +3064,11 @@ Source: [miniz_zip.h:420](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `ppBuf` | `void * *` | Parameter of the source C declaration. |
-| `pSize` | `size_t *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `ppBuf` | `@@` | — |
+| `pSize` | `@size_t` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_finalize_heap_archive ( mz_zip_archive * pZip , void * * ppBuf , size_t * pSize )
@@ -3080,10 +3078,10 @@ The heap block will be allocated using the mz_zip_archive's alloc/realloc callba
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_finalize_heap_archive`](../archive.lm2#L8208):**
 
 ```lm2
-archive\miniz\mz_zip_writer_finalize_heap_archive(pZip := input_pZip; ppBuf := input_ppBuf; pSize := input_pSize)
+archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_pSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3096,10 +3094,10 @@ Source: [miniz_zip.h:424](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `existing_size` | `mz_uint64` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `existing_size` | `c.mz_uint64` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init ( mz_zip_archive * pZip , mz_uint64 existing_size )
@@ -3109,10 +3107,10 @@ The output is streamable, i.e. file_ofs in mz_file_write_func always increases o
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_init`](../archive.lm2#L7912):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init(pZip := input_pZip; existing_size := input_existing_size)
+archive\miniz\mz_zip_writer_init(input_pZip input_existing_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3125,11 +3123,11 @@ Source: [miniz_zip.h:361](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pFile` | `MZ_FILE *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pFile` | `@c.MZ_FILE` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_cfile ( mz_zip_archive * pZip , MZ_FILE * pFile , mz_uint flags )
@@ -3137,10 +3135,10 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_cfile ( mz_zip_archive * pZip , MZ_FILE 
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_init_cfile`](../archive.lm2#L8159):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_cfile(pZip := input_pZip; pFile := input_pFile; flags := input_flags)
+archive\miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3155,11 +3153,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pFilename` | `const char *` | Parameter of the source C declaration. |
-| `size_to_reserve_at_beginning` | `mz_uint64` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `size_to_reserve_at_beginning` | `c.mz_uint64` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_file ( mz_zip_archive * pZip , const char * pFilename , mz_uint64 size_to_reserve_at_beginning )
@@ -3167,10 +3165,10 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_file ( mz_zip_archive * pZip , const cha
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_init_file`](../archive.lm2#L7496):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_file(pZip := input_pZip; pFilename := input_pFilename; size_to_reserve_at_beginning := input_size_to_reserve_at_beginning)
+archive\miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_reserve_at_beginning)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3185,12 +3183,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pFilename` | `const char *` | Parameter of the source C declaration. |
-| `size_to_reserve_at_beginning` | `mz_uint64` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `size_to_reserve_at_beginning` | `c.mz_uint64` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_file_v2 ( mz_zip_archive * pZip , const char * pFilename , mz_uint64 size_to_reserve_at_beginning , mz_uint flags )
@@ -3198,10 +3196,10 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_file_v2 ( mz_zip_archive * pZip , const 
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_init_file_v2`](../archive.lm2#L7606):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_file_v2(pZip := input_pZip; pFilename := input_pFilename; size_to_reserve_at_beginning := input_size_to_reserve_at_beginning; flags := input_flags)
+archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_to_reserve_at_beginning input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3216,10 +3214,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pFilename` | `const char *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader ( mz_zip_archive * pZip , const char * pFilename )
@@ -3229,10 +3227,10 @@ the archive is finalized the file's central directory will be hosed.
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_init_from_reader`](../archive.lm2#L7439):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_from_reader(pZip := input_pZip; pFilename := input_pFilename)
+archive\miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3245,11 +3243,11 @@ Source: [miniz_zip.h:379](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `pFilename` | `const char *` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader_v2 ( mz_zip_archive * pZip , const char * pFilename , mz_uint flags )
@@ -3257,10 +3255,10 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader_v2 ( mz_zip_archive * pZip ,
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_init_from_reader_v2`](../archive.lm2#L7453):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_from_reader_v2(pZip := input_pZip; pFilename := input_pFilename; flags := input_flags)
+archive\miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3275,11 +3273,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `size_to_reserve_at_beginning` | `size_t` | Parameter of the source C declaration. |
-| `initial_allocation_size` | `size_t` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `size_to_reserve_at_beginning` | `size_t` | — |
+| `initial_allocation_size` | `size_t` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_heap ( mz_zip_archive * pZip , size_t size_to_reserve_at_beginning , size_t initial_allocation_size )
@@ -3287,10 +3285,10 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_heap ( mz_zip_archive * pZip , size_t si
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_init_heap`](../archive.lm2#L8222):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_heap(pZip := input_pZip; size_to_reserve_at_beginning := input_size_to_reserve_at_beginning; initial_allocation_size := input_initial_allocation_size)
+archive\miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3305,12 +3303,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `size_to_reserve_at_beginning` | `size_t` | Parameter of the source C declaration. |
-| `initial_allocation_size` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `size_to_reserve_at_beginning` | `size_t` | — |
+| `initial_allocation_size` | `size_t` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_heap_v2 ( mz_zip_archive * pZip , size_t size_to_reserve_at_beginning , size_t initial_allocation_size , mz_uint flags )
@@ -3318,10 +3316,10 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_heap_v2 ( mz_zip_archive * pZip , size_t
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_init_heap_v2`](../archive.lm2#L8238):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_heap_v2(pZip := input_pZip; size_to_reserve_at_beginning := input_size_to_reserve_at_beginning; initial_allocation_size := input_initial_allocation_size; flags := input_flags)
+archive\miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3336,11 +3334,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
-| `existing_size` | `mz_uint64` | Parameter of the source C declaration. |
-| `flags` | `mz_uint` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
+| `existing_size` | `c.mz_uint64` | — |
+| `flags` | `c.mz_uint` | — |
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_v2 ( mz_zip_archive * pZip , mz_uint64 existing_size , mz_uint flags )
@@ -3348,10 +3346,10 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_v2 ( mz_zip_archive * pZip , mz_uint64 e
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`mz_zip_writer_init_v2`](../archive.lm2#L7926):**
 
 ```lm2
-archive\miniz\mz_zip_writer_init_v2(pZip := input_pZip; existing_size := input_existing_size; flags := input_flags)
+archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3366,9 +3364,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pZip` | `mz_zip_archive *` | Parameter of the source C declaration. |
+| `pZip` | `@c.mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT void mz_zip_zero_struct ( mz_zip_archive * pZip )
@@ -3378,10 +3376,10 @@ Important: This must be done before passing the struct to any mz_zip functions.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`mz_zip_zero_struct`](../archive.lm2#L8508):**
 
 ```lm2
-archive\miniz\mz_zip_zero_struct(pZip := input_pZip)
+archive\miniz\mz_zip_zero_struct(input_pZip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3394,14 +3392,14 @@ Source: [miniz_zip.h:238](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `tdefl_compressor *` | Parameter of the source C declaration. |
-| `pIn_buf` | `const void *` | Parameter of the source C declaration. |
-| `pIn_buf_size` | `size_t *` | Parameter of the source C declaration. |
-| `pOut_buf` | `void *` | Parameter of the source C declaration. |
-| `pOut_buf_size` | `size_t *` | Parameter of the source C declaration. |
-| `flush` | `tdefl_flush` | Parameter of the source C declaration. |
+| `d` | `@c.tdefl_compressor` | — |
+| `pIn_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pIn_buf_size` | `@size_t` | — |
+| `pOut_buf` | `@` | — |
+| `pOut_buf_size` | `@size_t` | — |
+| `flush` | `c.tdefl_flush` | — |
 
 ```c
 MINIZ_EXPORT tdefl_status tdefl_compress ( tdefl_compressor * d , const void * pIn_buf , size_t * pIn_buf_size , void * pOut_buf , size_t * pOut_buf_size , tdefl_flush flush )
@@ -3411,10 +3409,10 @@ Compresses a block of data, consuming as much of the specified input buffer as p
 
 **Native result:** `tdefl_status`.
 
-**Call shape:**
+**Call shape [`tdefl_compress`](../archive.lm2#L8274):**
 
 ```lm2
-archive\miniz\tdefl_compress(d := input_d; pIn_buf := input_pIn_buf; pIn_buf_size := input_pIn_buf_size; pOut_buf := input_pOut_buf; pOut_buf_size := input_pOut_buf_size; flush := input_flush)
+archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut_buf input_pOut_buf_size input_flush)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3427,12 +3425,12 @@ Source: [miniz_tdef.h:171](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `tdefl_compressor *` | Parameter of the source C declaration. |
-| `pIn_buf` | `const void *` | Parameter of the source C declaration. |
-| `in_buf_size` | `size_t` | Parameter of the source C declaration. |
-| `flush` | `tdefl_flush` | Parameter of the source C declaration. |
+| `d` | `@c.tdefl_compressor` | — |
+| `pIn_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `in_buf_size` | `size_t` | — |
+| `flush` | `c.tdefl_flush` | — |
 
 ```c
 MINIZ_EXPORT tdefl_status tdefl_compress_buffer ( tdefl_compressor * d , const void * pIn_buf , size_t in_buf_size , tdefl_flush flush )
@@ -3442,10 +3440,10 @@ tdefl_compress_buffer() always consumes the entire input buffer.
 
 **Native result:** `tdefl_status`.
 
-**Call shape:**
+**Call shape [`tdefl_compress_buffer`](../archive.lm2#L8291):**
 
 ```lm2
-archive\miniz\tdefl_compress_buffer(d := input_d; pIn_buf := input_pIn_buf; in_buf_size := input_in_buf_size; flush := input_flush)
+archive\miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size input_flush)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3458,12 +3456,12 @@ Source: [miniz_tdef.h:175](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pSrc_buf` | `const void *` | Parameter of the source C declaration. |
-| `src_buf_len` | `size_t` | Parameter of the source C declaration. |
-| `pOut_len` | `size_t *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `pSrc_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | Pointer and size of source block to compress. (argument 1 of the source group `pSrc_buf, src_buf_len`). |
+| `src_buf_len` | `size_t` | Pointer and size of source block to compress. (argument 2 of the source group `pSrc_buf, src_buf_len`). |
+| `pOut_len` | `@size_t` | — |
+| `flags` | `int` | The max match finder probes (default is 128) logically OR'd against the above flags. Higher probes are slower but improve compression. |
 
 ```c
 MINIZ_EXPORT void * tdefl_compress_mem_to_heap ( const void * pSrc_buf , size_t src_buf_len , size_t * pOut_len , int flags )
@@ -3473,15 +3471,15 @@ The caller must free() the returned block when it's no longer needed.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`tdefl_compress_mem_to_heap`](../archive.lm2#L7099):**
 
 ```lm2
-archive\miniz\tdefl_compress_mem_to_heap(pSrc_buf := input_pSrc_buf; src_buf_len := input_src_buf_len; pOut_len := input_pOut_len; flags := input_flags)
+archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz_tdef.h:55](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L55) · [miniz_tdef.h:56](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L56)
+Source: [miniz_tdef.h:55](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L55) · [miniz_tdef.h:56](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L56) · [miniz_tdef.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h#L51) · [miniz_tdef.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h#L50)
 
 
 <a id="method-capi_ac070b74ea31a6c0"></a>
@@ -3489,13 +3487,13 @@ Source: [miniz_tdef.h:55](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut_buf` | `void *` | Parameter of the source C declaration. |
-| `out_buf_len` | `size_t` | Parameter of the source C declaration. |
-| `pSrc_buf` | `const void *` | Parameter of the source C declaration. |
-| `src_buf_len` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `pOut_buf` | `@` | — |
+| `out_buf_len` | `size_t` | — |
+| `pSrc_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `src_buf_len` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 MINIZ_EXPORT size_t tdefl_compress_mem_to_mem ( void * pOut_buf , size_t out_buf_len , const void * pSrc_buf , size_t src_buf_len , int flags )
@@ -3505,10 +3503,10 @@ Returns 0 on failure.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`tdefl_compress_mem_to_mem`](../archive.lm2#L7402):**
 
 ```lm2
-archive\miniz\tdefl_compress_mem_to_mem(pOut_buf := input_pOut_buf; out_buf_len := input_out_buf_len; pSrc_buf := input_pSrc_buf; src_buf_len := input_src_buf_len; flags := input_flags)
+archive\miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3521,13 +3519,13 @@ Source: [miniz_tdef.h:59](https://github.com/richgel999/miniz/blob/77d0dce862773
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pBuf` | `const void *` | Parameter of the source C declaration. |
-| `buf_len` | `size_t` | Parameter of the source C declaration. |
-| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | Parameter of the source C declaration. |
-| `pPut_buf_user` | `void *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `buf_len` | `size_t` | — |
+| `pPut_buf_func` | `c.tdefl_put_buf_func_ptr` | — |
+| `pPut_buf_user` | `@` | — |
+| `flags` | `int` | — |
 
 ```c
 MINIZ_EXPORT mz_bool tdefl_compress_mem_to_output ( const void * pBuf , size_t buf_len , tdefl_put_buf_func_ptr pPut_buf_func , void * pPut_buf_user , int flags )
@@ -3537,10 +3535,10 @@ tdefl_compress_mem_to_output() compresses a block to an output stream. The above
 
 **Native result:** `mz_bool`.
 
-**Call shape:**
+**Call shape [`tdefl_compress_mem_to_output`](../archive.lm2#L7082):**
 
 ```lm2
-archive\miniz\tdefl_compress_mem_to_output(pBuf := input_pBuf; buf_len := input_buf_len; pPut_buf_func := input_pPut_buf_func; pPut_buf_user := input_pPut_buf_user; flags := input_flags)
+archive\miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_buf_func input_pPut_buf_user input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3563,7 +3561,7 @@ structure size and allocation mechanism.
 
 **Native result:** `tdefl_compressor *`.
 
-**Call shape:**
+**Call shape [`tdefl_compressor_alloc`](../archive.lm2#L8350):**
 
 ```lm2
 archive\miniz\tdefl_compressor_alloc()
@@ -3579,9 +3577,9 @@ Source: [miniz_tdef.h:190](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pComp` | `tdefl_compressor *` | Parameter of the source C declaration. |
+| `pComp` | `@c.tdefl_compressor` | — |
 
 ```c
 MINIZ_EXPORT void tdefl_compressor_free ( tdefl_compressor * pComp )
@@ -3589,10 +3587,10 @@ MINIZ_EXPORT void tdefl_compressor_free ( tdefl_compressor * pComp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tdefl_compressor_free`](../archive.lm2#L8545):**
 
 ```lm2
-archive\miniz\tdefl_compressor_free(pComp := input_pComp)
+archive\miniz\tdefl_compressor_free(input_pComp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3607,11 +3605,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `level` | `int` | Parameter of the source C declaration. |
-| `window_bits` | `int` | Parameter of the source C declaration. |
-| `strategy` | `int` | Parameter of the source C declaration. |
+| `level` | `int` | — |
+| `window_bits` | `int` | — |
+| `strategy` | `int` | — |
 
 ```c
 MINIZ_EXPORT mz_uint tdefl_create_comp_flags_from_zip_params ( int level , int window_bits , int strategy )
@@ -3623,10 +3621,10 @@ level may actually range from [0,10] (10 is a "hidden" max level, where we want 
 
 **Native result:** `mz_uint`.
 
-**Call shape:**
+**Call shape [`tdefl_create_comp_flags_from_zip_params`](../archive.lm2#L6886):**
 
 ```lm2
-archive\miniz\tdefl_create_comp_flags_from_zip_params(level := input_level; window_bits := input_window_bits; strategy := input_strategy)
+archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3639,9 +3637,9 @@ Source: [miniz_tdef.c:1461](https://github.com/richgel999/miniz/blob/77d0dce8627
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `tdefl_compressor *` | Parameter of the source C declaration. |
+| `d` | `@c.tdefl_compressor` | — |
 
 ```c
 MINIZ_EXPORT mz_uint32 tdefl_get_adler32 ( tdefl_compressor * d )
@@ -3649,10 +3647,10 @@ MINIZ_EXPORT mz_uint32 tdefl_get_adler32 ( tdefl_compressor * d )
 
 **Native result:** `mz_uint32`.
 
-**Call shape:**
+**Call shape [`tdefl_get_adler32`](../archive.lm2#L8528):**
 
 ```lm2
-archive\miniz\tdefl_get_adler32(d := input_d)
+archive\miniz\tdefl_get_adler32(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3667,9 +3665,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `tdefl_compressor *` | Parameter of the source C declaration. |
+| `d` | `@c.tdefl_compressor` | — |
 
 ```c
 MINIZ_EXPORT tdefl_status tdefl_get_prev_return_status ( tdefl_compressor * d )
@@ -3677,10 +3675,10 @@ MINIZ_EXPORT tdefl_status tdefl_get_prev_return_status ( tdefl_compressor * d )
 
 **Native result:** `tdefl_status`.
 
-**Call shape:**
+**Call shape [`tdefl_get_prev_return_status`](../archive.lm2#L8537):**
 
 ```lm2
-archive\miniz\tdefl_get_prev_return_status(d := input_d)
+archive\miniz\tdefl_get_prev_return_status(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3695,11 +3693,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `tdefl_compressor *` | Parameter of the source C declaration. |
-| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | Parameter of the source C declaration. |
-| `pPut_buf_user` | `void *` | Parameter of the source C declaration. |
+| `d` | `@c.tdefl_compressor` | — |
+| `pPut_buf_func` | `c.tdefl_put_buf_func_ptr` | — |
+| `pPut_buf_user` | `@` | — |
 | `flags` | `int` | See the above enums (TDEFL_HUFFMAN_ONLY, TDEFL_WRITE_ZLIB_HEADER, etc.) |
 
 ```c
@@ -3708,10 +3706,10 @@ MINIZ_EXPORT tdefl_status tdefl_init ( tdefl_compressor * d , tdefl_put_buf_func
 
 **Native result:** `tdefl_status`.
 
-**Call shape:**
+**Call shape [`tdefl_init`](../archive.lm2#L8307):**
 
 ```lm2
-archive\miniz\tdefl_init(d := input_d; pPut_buf_func := input_pPut_buf_func; pPut_buf_user := input_pPut_buf_user; flags := input_flags)
+archive\miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3724,13 +3722,13 @@ Source: [miniz_tdef.h:168](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pImage` | `const void *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `num_chans` | `int` | Parameter of the source C declaration. |
-| `pLen_out` | `size_t *` | Parameter of the source C declaration. |
+| `pImage` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `num_chans` | `int` | — |
+| `pLen_out` | `@size_t` | — |
 
 ```c
 MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory ( const void * pImage , int w , int h , int num_chans , size_t * pLen_out )
@@ -3738,10 +3736,10 @@ MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory ( const void * pImag
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`tdefl_write_image_to_png_file_in_memory`](../archive.lm2#L7027):**
 
 ```lm2
-archive\miniz\tdefl_write_image_to_png_file_in_memory(pImage := input_pImage; w := input_w; h := input_h; num_chans := input_num_chans; pLen_out := input_pLen_out)
+archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input_h input_num_chans input_pLen_out)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3756,15 +3754,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pImage` | `const void *` | Parameter of the source C declaration. |
-| `w` | `int` | Parameter of the source C declaration. |
-| `h` | `int` | Parameter of the source C declaration. |
-| `num_chans` | `int` | Parameter of the source C declaration. |
-| `pLen_out` | `size_t *` | Parameter of the source C declaration. |
-| `level` | `mz_uint` | Parameter of the source C declaration. |
-| `flip` | `mz_bool` | Parameter of the source C declaration. |
+| `pImage` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
+| `num_chans` | `int` | — |
+| `pLen_out` | `@size_t` | — |
+| `level` | `c.mz_uint` | — |
+| `flip` | `c.mz_bool` | — |
 
 ```c
 MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory_ex ( const void * pImage , int w , int h , int num_chans , size_t * pLen_out , mz_uint level , mz_bool flip )
@@ -3778,10 +3776,10 @@ This is actually a modification of Alex's original code so PNG files generated b
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`tdefl_write_image_to_png_file_in_memory_ex`](../archive.lm2#L7009):**
 
 ```lm2
-archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(pImage := input_pImage; w := input_w; h := input_h; num_chans := input_num_chans; pLen_out := input_pLen_out; level := input_level; flip := input_flip)
+archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3794,15 +3792,15 @@ Source: [miniz_tdef.c:1487](https://github.com/richgel999/miniz/blob/77d0dce8627
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `tinfl_decompressor *` | Parameter of the source C declaration. |
-| `pIn_buf_next` | `const mz_uint8 *` | Parameter of the source C declaration. |
-| `pIn_buf_size` | `size_t *` | Parameter of the source C declaration. |
-| `pOut_buf_start` | `mz_uint8 *` | Parameter of the source C declaration. |
-| `pOut_buf_next` | `mz_uint8 *` | Parameter of the source C declaration. |
-| `pOut_buf_size` | `size_t *` | Parameter of the source C declaration. |
-| `decomp_flags` | `const mz_uint32` | Parameter of the source C declaration. |
+| `r` | `@c.tinfl_decompressor` | — |
+| `pIn_buf_next` | `c.lmx_systems_miniz_readonly_mz_uint8_b22770d641` | — |
+| `pIn_buf_size` | `@size_t` | — |
+| `pOut_buf_start` | `@c.mz_uint8` | — |
+| `pOut_buf_next` | `@c.mz_uint8` | — |
+| `pOut_buf_size` | `@size_t` | — |
+| `decomp_flags` | `c.lmx_systems_miniz_readonly_mz_uint32_d6dbb22a77` | — |
 
 ```c
 MINIZ_EXPORT tinfl_status tinfl_decompress ( tinfl_decompressor * r , const mz_uint8 * pIn_buf_next , size_t * pIn_buf_size , mz_uint8 * pOut_buf_start , mz_uint8 * pOut_buf_next , size_t * pOut_buf_size , const mz_uint32 decomp_flags )
@@ -3812,10 +3810,10 @@ This is a universal API, i.e. it can be used as a building block to build any de
 
 **Native result:** `tinfl_status`.
 
-**Call shape:**
+**Call shape [`tinfl_decompress`](../archive.lm2#L8331):**
 
 ```lm2
-archive\miniz\tinfl_decompress(r := input_r; pIn_buf_next := input_pIn_buf_next; pIn_buf_size := input_pIn_buf_size; pOut_buf_start := input_pOut_buf_start; pOut_buf_next := input_pOut_buf_next; pOut_buf_size := input_pOut_buf_size; decomp_flags := input_decomp_flags)
+archive\miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size input_pOut_buf_start input_pOut_buf_next input_pOut_buf_size input_decomp_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3828,13 +3826,13 @@ Source: [miniz_tinfl.h:103](https://github.com/richgel999/miniz/blob/77d0dce8627
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pIn_buf` | `const void *` | Parameter of the source C declaration. |
-| `pIn_buf_size` | `size_t *` | Parameter of the source C declaration. |
-| `pPut_buf_func` | `tinfl_put_buf_func_ptr` | Parameter of the source C declaration. |
-| `pPut_buf_user` | `void *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `pIn_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pIn_buf_size` | `@size_t` | — |
+| `pPut_buf_func` | `c.tinfl_put_buf_func_ptr` | — |
+| `pPut_buf_user` | `@` | — |
+| `flags` | `int` | — |
 
 ```c
 MINIZ_EXPORT int tinfl_decompress_mem_to_callback ( const void * pIn_buf , size_t * pIn_buf_size , tinfl_put_buf_func_ptr pPut_buf_func , void * pPut_buf_user , int flags )
@@ -3842,10 +3840,10 @@ MINIZ_EXPORT int tinfl_decompress_mem_to_callback ( const void * pIn_buf , size_
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`tinfl_decompress_mem_to_callback`](../archive.lm2#L7045):**
 
 ```lm2
-archive\miniz\tinfl_decompress_mem_to_callback(pIn_buf := input_pIn_buf; pIn_buf_size := input_pIn_buf_size; pPut_buf_func := input_pPut_buf_func; pPut_buf_user := input_pPut_buf_user; flags := input_flags)
+archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size input_pPut_buf_func input_pPut_buf_user input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3860,12 +3858,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pSrc_buf` | `const void *` | Parameter of the source C declaration. |
-| `src_buf_len` | `size_t` | Parameter of the source C declaration. |
-| `pOut_len` | `size_t *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `pSrc_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | Pointer and size of the Deflate or zlib source data to decompress. (argument 1 of the source group `pSrc_buf, src_buf_len`). |
+| `src_buf_len` | `size_t` | Pointer and size of the Deflate or zlib source data to decompress. (argument 2 of the source group `pSrc_buf, src_buf_len`). |
+| `pOut_len` | `@size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 MINIZ_EXPORT void * tinfl_decompress_mem_to_heap ( const void * pSrc_buf , size_t src_buf_len , size_t * pOut_len , int flags )
@@ -3877,15 +3875,15 @@ Higher level helper functions.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`tinfl_decompress_mem_to_heap`](../archive.lm2#L7108):**
 
 ```lm2
-archive\miniz\tinfl_decompress_mem_to_heap(pSrc_buf := input_pSrc_buf; src_buf_len := input_src_buf_len; pOut_len := input_pOut_len; flags := input_flags)
+archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [miniz_tinfl.c:681](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.c#L681) · [miniz_tinfl.h:31](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L31) · [miniz_tinfl.h:32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L32)
+Source: [miniz_tinfl.c:681](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.c#L681) · [miniz_tinfl.h:31](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L31) · [miniz_tinfl.h:32](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tinfl.h#L32) · [miniz_tinfl.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_tinfl.h#L27)
 
 
 <a id="method-capi_5dc36e2519671f9d"></a>
@@ -3893,13 +3891,13 @@ Source: [miniz_tinfl.c:681](https://github.com/richgel999/miniz/blob/77d0dce8627
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pOut_buf` | `void *` | Parameter of the source C declaration. |
-| `out_buf_len` | `size_t` | Parameter of the source C declaration. |
-| `pSrc_buf` | `const void *` | Parameter of the source C declaration. |
-| `src_buf_len` | `size_t` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `pOut_buf` | `@` | — |
+| `out_buf_len` | `size_t` | — |
+| `pSrc_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `src_buf_len` | `size_t` | — |
+| `flags` | `int` | — |
 
 ```c
 MINIZ_EXPORT size_t tinfl_decompress_mem_to_mem ( void * pOut_buf , size_t out_buf_len , const void * pSrc_buf , size_t src_buf_len , int flags )
@@ -3909,10 +3907,10 @@ Returns TINFL_DECOMPRESS_MEM_TO_MEM_FAILED on failure, or the number of bytes wr
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`tinfl_decompress_mem_to_mem`](../archive.lm2#L7412):**
 
 ```lm2
-archive\miniz\tinfl_decompress_mem_to_mem(pOut_buf := input_pOut_buf; out_buf_len := input_out_buf_len; pSrc_buf := input_pSrc_buf; src_buf_len := input_src_buf_len; flags := input_flags)
+archive\miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3935,7 +3933,7 @@ structure size and allocation mechanism.
 
 **Native result:** `tinfl_decompressor *`.
 
-**Call shape:**
+**Call shape [`tinfl_decompressor_alloc`](../archive.lm2#L8359):**
 
 ```lm2
 archive\miniz\tinfl_decompressor_alloc()
@@ -3951,9 +3949,9 @@ Source: [miniz_tinfl.h:50](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pDecomp` | `tinfl_decompressor *` | Parameter of the source C declaration. |
+| `pDecomp` | `@c.tinfl_decompressor` | — |
 
 ```c
 MINIZ_EXPORT void tinfl_decompressor_free ( tinfl_decompressor * pDecomp )
@@ -3961,10 +3959,10 @@ MINIZ_EXPORT void tinfl_decompressor_free ( tinfl_decompressor * pDecomp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`tinfl_decompressor_free`](../archive.lm2#L8554):**
 
 ```lm2
-archive\miniz\tinfl_decompressor_free(pDecomp := input_pDecomp)
+archive\miniz\tinfl_decompressor_free(input_pDecomp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3979,12 +3977,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `unsigned char *` | Parameter of the source C declaration. |
-| `pDest_len` | `mz_ulong *` | Parameter of the source C declaration. |
-| `pSource` | `const unsigned char *` | Parameter of the source C declaration. |
-| `source_len` | `mz_ulong` | Parameter of the source C declaration. |
+| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
+| `pDest_len` | `@c.mz_ulong` | — |
+| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `source_len` | `c.mz_ulong` | — |
 
 ```c
 static int uncompress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
@@ -3992,10 +3990,10 @@ static int uncompress ( unsigned char * pDest , mz_ulong * pDest_len , const uns
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`uncompress`](../archive.lm2#L7201):**
 
 ```lm2
-archive\miniz\uncompress(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; source_len := input_source_len)
+archive\miniz\uncompress(input_pDest input_pDest_len input_pSource input_source_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4010,12 +4008,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pDest` | `unsigned char *` | Parameter of the source C declaration. |
-| `pDest_len` | `mz_ulong *` | Parameter of the source C declaration. |
-| `pSource` | `const unsigned char *` | Parameter of the source C declaration. |
-| `pSource_len` | `mz_ulong *` | Parameter of the source C declaration. |
+| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
+| `pDest_len` | `@c.mz_ulong` | — |
+| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `pSource_len` | `@c.mz_ulong` | — |
 
 ```c
 static int uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong * pSource_len )
@@ -4023,10 +4021,10 @@ static int uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len , const un
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`uncompress2`](../archive.lm2#L7132):**
 
 ```lm2
-archive\miniz\uncompress2(pDest := input_pDest; pDest_len := input_pDest_len; pSource := input_pSource; pSource_len := input_pSource_len)
+archive\miniz\uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4041,9 +4039,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `int` | Parameter of the source C declaration. |
+| `err` | `int` | — |
 
 ```c
 static const char * zError ( int err )
@@ -4051,10 +4049,10 @@ static const char * zError ( int err )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`zError`](../archive.lm2#L6872):**
 
 ```lm2
-archive\miniz\zError(err := input_err)
+archive\miniz\zError(input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

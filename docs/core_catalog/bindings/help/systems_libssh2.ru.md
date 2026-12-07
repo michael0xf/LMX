@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_f4a34fad7704030c"></a>
 ## `libssh2_agent_connect`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `LIBSSH2_AGENT *` | Параметр исходного C-объявления. |
+| `agent` | `@c.LIBSSH2_AGENT` | — |
 
 ```c
 LIBSSH2_API int libssh2_agent_connect ( LIBSSH2_AGENT * agent )
@@ -31,10 +33,10 @@ libssh2_agent_connect
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_agent_connect`](../net.lm2#L26132):**
 
 ```lm2
-net\ssh\libssh2\agent_connect(agent := input_agent)
+net\ssh\libssh2\agent_connect(input_agent)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -47,9 +49,9 @@ net\ssh\libssh2\agent_connect(agent := input_agent)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `LIBSSH2_AGENT *` | Параметр исходного C-объявления. |
+| `agent` | `@c.LIBSSH2_AGENT` | — |
 
 ```c
 LIBSSH2_API int libssh2_agent_disconnect ( LIBSSH2_AGENT * agent )
@@ -69,10 +71,10 @@ libssh2_agent_disconnect
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_agent_disconnect`](../net.lm2#L26138):**
 
 ```lm2
-net\ssh\libssh2\agent_disconnect(agent := input_agent)
+net\ssh\libssh2\agent_disconnect(input_agent)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -85,9 +87,9 @@ net\ssh\libssh2\agent_disconnect(agent := input_agent)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `LIBSSH2_AGENT *` | Параметр исходного C-объявления. |
+| `agent` | `@c.LIBSSH2_AGENT` | — |
 
 ```c
 LIBSSH2_API void libssh2_agent_free ( LIBSSH2_AGENT * agent )
@@ -103,10 +105,10 @@ libssh2_agent_free
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_agent_free`](../net.lm2#L26153):**
 
 ```lm2
-net\ssh\libssh2\agent_free(agent := input_agent)
+net\ssh\libssh2\agent_free(input_agent)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -119,11 +121,11 @@ net\ssh\libssh2\agent_free(agent := input_agent)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `LIBSSH2_AGENT *` | Параметр исходного C-объявления. |
-| `store` | `struct libssh2_agent_publickey * *` | Параметр исходного C-объявления. |
-| `prev` | `struct libssh2_agent_publickey *` | Параметр исходного C-объявления. |
+| `agent` | `@c.LIBSSH2_AGENT` | — |
+| `store` | `c.lmx_systems_libssh2_struct_libssh2_agent_publickey_d28531ad79` | — |
+| `prev` | `c.lmx_systems_libssh2_struct_libssh2_agent_publickey_7e122caeff` | — |
 
 ```c
 LIBSSH2_API int libssh2_agent_get_identity ( LIBSSH2_AGENT * agent , struct libssh2_agent_publickey * * store , struct libssh2_agent_publickey * prev )
@@ -140,10 +142,10 @@ libssh2_agent_get_identity
 **Результат:** 0, если точный public key был сохранен в 'store'
 1 , если конец public key [отрицательный] при ошибках
 
-**Форма вызова:**
+**Форма вызова [`libssh2_agent_get_identity`](../net.lm2#L24736):**
 
 ```lm2
-net\ssh\libssh2\agent_get_identity(agent := input_agent; store := input_store; prev := input_prev)
+net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -156,9 +158,9 @@ net\ssh\libssh2\agent_get_identity(agent := input_agent; store := input_store; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `LIBSSH2_AGENT *` | Параметр исходного C-объявления. |
+| `agent` | `@c.LIBSSH2_AGENT` | — |
 
 ```c
 LIBSSH2_API const char * libssh2_agent_get_identity_path ( LIBSSH2_AGENT * agent )
@@ -174,10 +176,10 @@ libssh2_agent_get_identity_path
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_agent_get_identity_path`](../net.lm2#L26122):**
 
 ```lm2
-net\ssh\libssh2\agent_get_identity_path(agent := input_agent)
+net\ssh\libssh2\agent_get_identity_path(input_agent)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -190,9 +192,9 @@ net\ssh\libssh2\agent_get_identity_path(agent := input_agent)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_AGENT * libssh2_agent_init ( LIBSSH2_SESSION * session )
@@ -208,10 +210,10 @@ libssh2_agent_init
 
 **Native result:** `LIBSSH2_AGENT *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_agent_init`](../net.lm2#L26320):**
 
 ```lm2
-net\ssh\libssh2\agent_init(session := input_session)
+net\ssh\libssh2\agent_init(input_session)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -224,9 +226,9 @@ net\ssh\libssh2\agent_init(session := input_session)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `LIBSSH2_AGENT *` | Параметр исходного C-объявления. |
+| `agent` | `@c.LIBSSH2_AGENT` | — |
 
 ```c
 LIBSSH2_API int libssh2_agent_list_identities ( LIBSSH2_AGENT * agent )
@@ -246,10 +248,10 @@ libssh2_agent_list_identities
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_agent_list_identities`](../net.lm2#L26144):**
 
 ```lm2
-net\ssh\libssh2\agent_list_identities(agent := input_agent)
+net\ssh\libssh2\agent_list_identities(input_agent)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -262,10 +264,10 @@ net\ssh\libssh2\agent_list_identities(agent := input_agent)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `LIBSSH2_AGENT *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `agent` | `@c.LIBSSH2_AGENT` | — |
+| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
 
 ```c
 LIBSSH2_API void libssh2_agent_set_identity_path ( LIBSSH2_AGENT * agent , const char * path )
@@ -281,10 +283,10 @@ libssh2_agent_set_identity_path
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_agent_set_identity_path`](../net.lm2#L24680):**
 
 ```lm2
-net\ssh\libssh2\agent_set_identity_path(agent := input_agent; path := input_path)
+net\ssh\libssh2\agent_set_identity_path(input_agent input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -297,16 +299,16 @@ net\ssh\libssh2\agent_set_identity_path(agent := input_agent; path := input_path
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `LIBSSH2_AGENT *` | Параметр исходного C-объявления. |
-| `identity` | `struct libssh2_agent_publickey *` | Параметр исходного C-объявления. |
-| `sig` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `s_len` | `size_t *` | Параметр исходного C-объявления. |
-| `data` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `d_len` | `size_t` | Параметр исходного C-объявления. |
-| `method` | `const char *` | Параметр исходного C-объявления. |
-| `method_len` | `unsigned int` | Параметр исходного C-объявления. |
+| `agent` | `@c.LIBSSH2_AGENT` | — |
+| `identity` | `c.lmx_systems_libssh2_struct_libssh2_agent_publickey_7e122caeff` | — |
+| `sig` | `c.lmx_systems_libssh2_unsigned_char_a073358b9a` | — |
+| `s_len` | `@size_t` | — |
+| `data` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
+| `d_len` | `size_t` | — |
+| `method` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `method_len` | `unsigned` | — |
 
 ```c
 LIBSSH2_API int libssh2_agent_sign ( LIBSSH2_AGENT * agent , struct libssh2_agent_publickey * identity , unsigned char * * sig , size_t * s_len , const unsigned char * data , size_t d_len , const char * method , unsigned int method_len )
@@ -326,10 +328,10 @@ libssh2_agent_sign
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_agent_sign`](../net.lm2#L24720):**
 
 ```lm2
-net\ssh\libssh2\agent_sign(agent := input_agent; identity := input_identity; sig := input_sig; s_len := input_s_len; data := input_data; d_len := input_d_len; method := input_method; method_len := input_method_len)
+net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -342,11 +344,11 @@ net\ssh\libssh2\agent_sign(agent := input_agent; identity := input_identity; sig
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `agent` | `LIBSSH2_AGENT *` | Параметр исходного C-объявления. |
-| `username` | `const char *` | Параметр исходного C-объявления. |
-| `identity` | `struct libssh2_agent_publickey *` | Параметр исходного C-объявления. |
+| `agent` | `@c.LIBSSH2_AGENT` | — |
+| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `identity` | `c.lmx_systems_libssh2_struct_libssh2_agent_publickey_7e122caeff` | — |
 
 ```c
 LIBSSH2_API int libssh2_agent_userauth ( LIBSSH2_AGENT * agent , const char * username , struct libssh2_agent_publickey * identity )
@@ -366,10 +368,10 @@ libssh2_agent_userauth
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_agent_userauth`](../net.lm2#L24695):**
 
 ```lm2
-net\ssh\libssh2\agent_userauth(agent := input_agent; username := input_username; identity := input_identity)
+net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -382,10 +384,10 @@ net\ssh\libssh2\agent_userauth(agent := input_agent; username := input_username;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `banner` | `const char *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `banner` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.4 . 0 , "Use libssh2_session_banner_set()" ) LIBSSH2_API int libssh2_banner_set ( LIBSSH2_SESSION * session , const char * banner )
@@ -395,7 +397,7 @@ libssh2_banner_set Установить локальный баннер. уст�
 
 **Native result:** `( 1.4 . 0 , "Use libssh2_session_banner_set()" ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `libssh2_banner_set`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [session.c:422](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L422) · [libssh2.h:666](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L666)
 
@@ -405,13 +407,13 @@ libssh2_banner_set Установить локальный баннер. уст�
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `dest` | `char * *` | Параметр исходного C-объявления. |
-| `dest_len` | `unsigned int *` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `src_len` | `unsigned int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `dest` | `@@char` | — |
+| `dest_len` | `c.lmx_systems_libssh2_unsigned_int_ee11c4c3a8` | — |
+| `src` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `src_len` | `unsigned` | — |
 
 ```c
 LIBSSH2_API int libssh2_base64_decode ( LIBSSH2_SESSION * session , char * * dest , unsigned int * dest_len , const char * src , unsigned int src_len )
@@ -425,10 +427,10 @@ libssh2_base64_decode
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_base64_decode`](../net.lm2#L25791):**
 
 ```lm2
-net\ssh\libssh2\base64_decode(session := input_session; dest := input_dest; dest_len := input_dest_len; src := input_src; src_len := input_src_len)
+net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -441,9 +443,9 @@ net\ssh\libssh2\base64_decode(session := input_session; dest := input_dest; dest
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_close ( LIBSSH2_CHANNEL * channel )
@@ -475,10 +477,10 @@ if(rc == 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_close`](../net.lm2#L26164):**
 
 ```lm2
-net\ssh\libssh2\channel_close(channel := input_channel)
+net\ssh\libssh2\channel_close(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -491,12 +493,12 @@ net\ssh\libssh2\channel_close(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `socket_path` | `const char *` | Параметр исходного C-объявления. |
-| `shost` | `const char *` | Параметр исходного C-объявления. |
-| `sport` | `int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `socket_path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `shost` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `sport` | `int` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_direct_streamlocal_ex ( LIBSSH2_SESSION * session , const char * socket_path , const char * shost , int sport )
@@ -508,10 +510,10 @@ libssh2_channel_direct_streamlocal_ex
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_direct_streamlocal_ex`](../net.lm2#L25349):**
 
 ```lm2
-net\ssh\libssh2\channel_direct_streamlocal_ex(session := input_session; socket_path := input_socket_path; shost := input_shost; sport := input_sport)
+net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -524,13 +526,13 @@ net\ssh\libssh2\channel_direct_streamlocal_ex(session := input_session; socket_p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `host` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
-| `shost` | `const char *` | Параметр исходного C-объявления. |
-| `sport` | `int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `host` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `port` | `int` | — |
+| `shost` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `sport` | `int` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_direct_tcpip_ex ( LIBSSH2_SESSION * session , const char * host , int port , const char * shost , int sport )
@@ -542,10 +544,10 @@ libssh2_channel_direct_tcpip_ex
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_direct_tcpip_ex`](../net.lm2#L25479):**
 
 ```lm2
-net\ssh\libssh2\channel_direct_tcpip_ex(session := input_session; host := input_host; port := input_port; shost := input_shost; sport := input_sport)
+net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -558,9 +560,9 @@ net\ssh\libssh2\channel_direct_tcpip_ex(session := input_session; host := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_eof ( LIBSSH2_CHANNEL * channel )
@@ -572,10 +574,10 @@ libssh2_channel_eof
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_eof`](../net.lm2#L26170):**
 
 ```lm2
-net\ssh\libssh2\channel_eof(channel := input_channel)
+net\ssh\libssh2\channel_eof(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -588,10 +590,10 @@ net\ssh\libssh2\channel_eof(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `streamid` | `int` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `streamid` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_flush_ex ( LIBSSH2_CHANNEL * channel , int streamid )
@@ -603,10 +605,10 @@ libssh2_channel_flush_ex
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_flush_ex`](../net.lm2#L24906):**
 
 ```lm2
-net\ssh\libssh2\channel_flush_ex(channel := input_channel; streamid := input_streamid)
+net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -619,9 +621,9 @@ net\ssh\libssh2\channel_flush_ex(channel := input_channel; streamid := input_str
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `listener` | `LIBSSH2_LISTENER *` | Параметр исходного C-объявления. |
+| `listener` | `@c.LIBSSH2_LISTENER` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_forward_accept ( LIBSSH2_LISTENER * listener )
@@ -633,10 +635,10 @@ libssh2_channel_forward_accept
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_forward_accept`](../net.lm2#L26237):**
 
 ```lm2
-net\ssh\libssh2\channel_forward_accept(listener := input_listener)
+net\ssh\libssh2\channel_forward_accept(input_listener)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -649,9 +651,9 @@ net\ssh\libssh2\channel_forward_accept(listener := input_listener)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `listener` | `LIBSSH2_LISTENER *` | Параметр исходного C-объявления. |
+| `listener` | `@c.LIBSSH2_LISTENER` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_forward_cancel ( LIBSSH2_LISTENER * listener )
@@ -665,10 +667,10 @@ libssh2_channel_forward_cancel
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_forward_cancel`](../net.lm2#L26227):**
 
 ```lm2
-net\ssh\libssh2\channel_forward_cancel(listener := input_listener)
+net\ssh\libssh2\channel_forward_cancel(input_listener)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -681,13 +683,13 @@ net\ssh\libssh2\channel_forward_cancel(listener := input_listener)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `host` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
-| `bound_port` | `int *` | Параметр исходного C-объявления. |
-| `queue_maxsize` | `int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `host` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `port` | `int` | — |
+| `bound_port` | `@int` | — |
+| `queue_maxsize` | `int` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_LISTENER * libssh2_channel_forward_listen_ex ( LIBSSH2_SESSION * session , const char * host , int port , int * bound_port , int queue_maxsize )
@@ -699,10 +701,10 @@ libssh2_channel_forward_listen_ex
 
 **Native result:** `LIBSSH2_LISTENER *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_forward_listen_ex`](../net.lm2#L25368):**
 
 ```lm2
-net\ssh\libssh2\channel_forward_listen_ex(session := input_session; host := input_host; port := input_port; bound_port := input_bound_port; queue_maxsize := input_queue_maxsize)
+net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -715,9 +717,9 @@ net\ssh\libssh2\channel_forward_listen_ex(session := input_session; host := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_free ( LIBSSH2_CHANNEL * channel )
@@ -751,10 +753,10 @@ shutdown:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_free`](../net.lm2#L26176):**
 
 ```lm2
-net\ssh\libssh2\channel_free(channel := input_channel)
+net\ssh\libssh2\channel_free(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -767,15 +769,15 @@ net\ssh\libssh2\channel_free(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `exitsignal` | `char * *` | Параметр исходного C-объявления. |
-| `exitsignal_len` | `size_t *` | Параметр исходного C-объявления. |
-| `errmsg` | `char * *` | Параметр исходного C-объявления. |
-| `errmsg_len` | `size_t *` | Параметр исходного C-объявления. |
-| `langtag` | `char * *` | Параметр исходного C-объявления. |
-| `langtag_len` | `size_t *` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `exitsignal` | `@@char` | — |
+| `exitsignal_len` | `@size_t` | — |
+| `errmsg` | `@@char` | — |
+| `errmsg_len` | `@size_t` | — |
+| `langtag` | `@@char` | — |
+| `langtag_len` | `@size_t` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_get_exit_signal ( LIBSSH2_CHANNEL * channel , char * * exitsignal , size_t * exitsignal_len , char * * errmsg , size_t * errmsg_len , char * * langtag , size_t * langtag_len )
@@ -808,10 +810,10 @@ else
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_get_exit_signal`](../net.lm2#L25000):**
 
 ```lm2
-net\ssh\libssh2\channel_get_exit_signal(channel := input_channel; exitsignal := input_exitsignal; exitsignal_len := input_exitsignal_len; errmsg := input_errmsg; errmsg_len := input_errmsg_len; langtag := input_langtag; langtag_len := input_langtag_len)
+net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -824,9 +826,9 @@ net\ssh\libssh2\channel_get_exit_signal(channel := input_channel; exitsignal := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_get_exit_status ( LIBSSH2_CHANNEL * channel )
@@ -858,10 +860,10 @@ else
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_get_exit_status`](../net.lm2#L26182):**
 
 ```lm2
-net\ssh\libssh2\channel_get_exit_status(channel := input_channel)
+net\ssh\libssh2\channel_get_exit_status(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -874,10 +876,10 @@ net\ssh\libssh2\channel_get_exit_status(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `ignore_mode` | `int` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `ignore_mode` | `int` | — |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.1 . 0 , "libssh2_channel_handle_extended_data2()" ) LIBSSH2_API void libssh2_channel_handle_extended_data ( LIBSSH2_CHANNEL * channel , int ignore_mode )
@@ -892,7 +894,7 @@ standard data? [всё через _read()]? (MERGE) Полностью игно�
 
 **Native result:** `( 1.1 . 0 , "libssh2_channel_handle_extended_data2()" ) void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `libssh2_channel_handle_extended_data`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [channel.c:2042](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2042) · [libssh2.h:1005](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1005)
 
@@ -902,10 +904,10 @@ standard data? [всё через _read()]? (MERGE) Полностью игно�
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `ignore_mode` | `int` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `ignore_mode` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_handle_extended_data2 ( LIBSSH2_CHANNEL * channel , int ignore_mode )
@@ -915,10 +917,10 @@ libssh2_channel_handle_extended_data2
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_handle_extended_data2`](../net.lm2#L24894):**
 
 ```lm2
-net\ssh\libssh2\channel_handle_extended_data2(channel := input_channel; ignore_mode := input_ignore_mode)
+net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -931,15 +933,15 @@ net\ssh\libssh2\channel_handle_extended_data2(channel := input_channel; ignore_m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `channel_type` | `const char *` | Параметр исходного C-объявления. |
-| `channel_type_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `window_size` | `unsigned int` | Параметр исходного C-объявления. |
-| `packet_size` | `unsigned int` | Параметр исходного C-объявления. |
-| `message` | `const char *` | Параметр исходного C-объявления. |
-| `message_len` | `unsigned int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `channel_type` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `channel_type_len` | `unsigned` | — |
+| `window_size` | `unsigned` | — |
+| `packet_size` | `unsigned` | — |
+| `message` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `message_len` | `unsigned` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_open_ex ( LIBSSH2_SESSION * session , const char * channel_type , unsigned int channel_type_len , unsigned int window_size , unsigned int packet_size , const char * message , unsigned int message_len )
@@ -953,10 +955,10 @@ libssh2_channel_open_ex
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_open_ex`](../net.lm2#L25445):**
 
 ```lm2
-net\ssh\libssh2\channel_open_ex(session := input_session; channel_type := input_channel_type; channel_type_len := input_channel_type_len; window_size := input_window_size; packet_size := input_packet_size; message := input_message; message_len := input_message_len)
+net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -969,13 +971,13 @@ net\ssh\libssh2\channel_open_ex(session := input_session; channel_type := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `request` | `const char *` | Параметр исходного C-объявления. |
-| `request_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `message` | `const char *` | Параметр исходного C-объявления. |
-| `message_len` | `unsigned int` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `request` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `request_len` | `unsigned` | — |
+| `message` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `message_len` | `unsigned` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_process_startup ( LIBSSH2_CHANNEL * channel , const char * request , unsigned int request_len , const char * message , unsigned int message_len )
@@ -987,10 +989,10 @@ libssh2_channel_process_startup
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_process_startup`](../net.lm2#L24782):**
 
 ```lm2
-net\ssh\libssh2\channel_process_startup(channel := input_channel; request := input_request; request_len := input_request_len; message := input_message; message_len := input_message_len)
+net\ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1003,12 +1005,12 @@ net\ssh\libssh2\channel_process_startup(channel := input_channel; request := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `stream_id` | `int` | Параметр исходного C-объявления. |
-| `buf` | `char *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `stream_id` | `int` | — |
+| `buf` | `@char` | — |
+| `buflen` | `size_t` | — |
 
 ```c
 LIBSSH2_API ssize_t libssh2_channel_read_ex ( LIBSSH2_CHANNEL * channel , int stream_id , char * buf , size_t buflen )
@@ -1025,10 +1027,10 @@ libssh2_channel_read_ex
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_read_ex`](../net.lm2#L24977):**
 
 ```lm2
-net\ssh\libssh2\channel_read_ex(channel := input_channel; stream_id := input_stream_id; buf := input_buf; buflen := input_buflen)
+net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1041,11 +1043,11 @@ net\ssh\libssh2\channel_read_ex(channel := input_channel; stream_id := input_str
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `adjustment` | `unsigned long` | Параметр исходного C-объявления. |
-| `force` | `unsigned char` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `adjustment` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
+| `force` | `c.lmx_systems_libssh2_unsigned_char_d07f20ab3c` | — |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.1 . 0 , "Use libssh2_channel_receive_window_adjust2()" ) LIBSSH2_API unsigned long libssh2_channel_receive_window_adjust ( LIBSSH2_CHANNEL * channel , unsigned long adjustment , unsigned char force )
@@ -1060,7 +1062,7 @@ libssh2_channel_receive_window_adjust (устарело, не используй
 
 **Native result:** `( 1.1 . 0 , "Use libssh2_channel_receive_window_adjust2()" ) unsigned long`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `libssh2_channel_receive_window_adjust`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [channel.c:1934](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1934) · [libssh2.h:961](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L961)
 
@@ -1070,12 +1072,12 @@ libssh2_channel_receive_window_adjust (устарело, не используй
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `adjustment` | `unsigned long` | Параметр исходного C-объявления. |
-| `force` | `unsigned char` | Параметр исходного C-объявления. |
-| `storewindow` | `unsigned int *` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `adjustment` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
+| `force` | `c.lmx_systems_libssh2_unsigned_char_d07f20ab3c` | — |
+| `storewindow` | `c.lmx_systems_libssh2_unsigned_int_ee11c4c3a8` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_receive_window_adjust2 ( LIBSSH2_CHANNEL * channel , unsigned long adjustment , unsigned char force , unsigned int * storewindow )
@@ -1091,10 +1093,10 @@ libssh2_channel_receive_window_adjust2
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_receive_window_adjust2`](../net.lm2#L24858):**
 
 ```lm2
-net\ssh\libssh2\channel_receive_window_adjust2(channel := input_channel; adjustment := input_adjustment; force := input_force; storewindow := input_storewindow)
+net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1107,9 +1109,9 @@ net\ssh\libssh2\channel_receive_window_adjust2(channel := input_channel; adjustm
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_request_auth_agent ( LIBSSH2_CHANNEL * channel )
@@ -1121,10 +1123,10 @@ libssh2_channel_request_auth_agent
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_request_auth_agent`](../net.lm2#L26188):**
 
 ```lm2
-net\ssh\libssh2\channel_request_auth_agent(channel := input_channel)
+net\ssh\libssh2\channel_request_auth_agent(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1137,17 +1139,17 @@ net\ssh\libssh2\channel_request_auth_agent(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `term` | `const char *` | Параметр исходного C-объявления. |
-| `term_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `modes` | `const char *` | Параметр исходного C-объявления. |
-| `modes_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `width_px` | `int` | Параметр исходного C-объявления. |
-| `height_px` | `int` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `term` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `term_len` | `unsigned` | — |
+| `modes` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `modes_len` | `unsigned` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `width_px` | `int` | — |
+| `height_px` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_request_pty_ex ( LIBSSH2_CHANNEL * channel , const char * term , unsigned int term_len , const char * modes , unsigned int modes_len , int width , int height , int width_px , int height_px )
@@ -1157,10 +1159,10 @@ libssh2_channel_request_pty_ex Да... Запросить PTY
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_request_pty_ex`](../net.lm2#L24763):**
 
 ```lm2
-net\ssh\libssh2\channel_request_pty_ex(channel := input_channel; term := input_term; term_len := input_term_len; modes := input_modes; modes_len := input_modes_len; width := input_width; height := input_height; width_px := input_width_px; height_px := input_height_px)
+net\ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1173,13 +1175,13 @@ net\ssh\libssh2\channel_request_pty_ex(channel := input_channel; term := input_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `width_px` | `int` | Параметр исходного C-объявления. |
-| `height_px` | `int` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `width_px` | `int` | — |
+| `height_px` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_request_pty_size_ex ( LIBSSH2_CHANNEL * channel , int width , int height , int width_px , int height_px )
@@ -1187,10 +1189,10 @@ LIBSSH2_API int libssh2_channel_request_pty_size_ex ( LIBSSH2_CHANNEL * channel 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_request_pty_size_ex`](../net.lm2#L24960):**
 
 ```lm2
-net\ssh\libssh2\channel_request_pty_size_ex(channel := input_channel; width := input_width; height := input_height; width_px := input_width_px; height_px := input_height_px)
+net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1205,9 +1207,9 @@ net\ssh\libssh2\channel_request_pty_size_ex(channel := input_channel; width := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_send_eof ( LIBSSH2_CHANNEL * channel )
@@ -1219,10 +1221,10 @@ libssh2_channel_send_eof
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_send_eof`](../net.lm2#L26194):**
 
 ```lm2
-net\ssh\libssh2\channel_send_eof(channel := input_channel)
+net\ssh\libssh2\channel_send_eof(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1235,10 +1237,10 @@ net\ssh\libssh2\channel_send_eof(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `blocking` | `int` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `blocking` | `int` | — |
 
 ```c
 LIBSSH2_API void libssh2_channel_set_blocking ( LIBSSH2_CHANNEL * channel , int blocking )
@@ -1250,10 +1252,10 @@ libssh2_channel_set_blocking
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_set_blocking`](../net.lm2#L24870):**
 
 ```lm2
-net\ssh\libssh2\channel_set_blocking(channel := input_channel; blocking := input_blocking)
+net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1266,13 +1268,13 @@ net\ssh\libssh2\channel_set_blocking(channel := input_channel; blocking := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `varname` | `const char *` | Параметр исходного C-объявления. |
-| `varname_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `value` | `const char *` | Параметр исходного C-объявления. |
-| `value_len` | `unsigned int` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `varname` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `varname_len` | `unsigned` | — |
+| `value` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `value_len` | `unsigned` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_setenv_ex ( LIBSSH2_CHANNEL * channel , const char * varname , unsigned int varname_len , const char * value , unsigned int value_len )
@@ -1284,10 +1286,10 @@ libssh2_channel_setenv_ex
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_setenv_ex`](../net.lm2#L24800):**
 
 ```lm2
-net\ssh\libssh2\channel_setenv_ex(channel := input_channel; varname := input_varname; varname_len := input_varname_len; value := input_value; value_len := input_value_len)
+net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1300,11 +1302,11 @@ net\ssh\libssh2\channel_setenv_ex(channel := input_channel; varname := input_var
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `signame` | `const char *` | Параметр исходного C-объявления. |
-| `signame_len` | `size_t` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `signame` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `signame_len` | `size_t` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_signal_ex ( LIBSSH2_CHANNEL * channel , const char * signame , size_t signame_len )
@@ -1312,10 +1314,10 @@ LIBSSH2_API int libssh2_channel_signal_ex ( LIBSSH2_CHANNEL * channel , const ch
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_signal_ex`](../net.lm2#L24814):**
 
 ```lm2
-net\ssh\libssh2\channel_signal_ex(channel := input_channel; signame := input_signame; signame_len := input_signame_len)
+net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1330,9 +1332,9 @@ net\ssh\libssh2\channel_signal_ex(channel := input_channel; signame := input_sig
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_wait_closed ( LIBSSH2_CHANNEL * channel )
@@ -1344,10 +1346,10 @@ libssh2_channel_wait_closed
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_wait_closed`](../net.lm2#L26200):**
 
 ```lm2
-net\ssh\libssh2\channel_wait_closed(channel := input_channel)
+net\ssh\libssh2\channel_wait_closed(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1360,9 +1362,9 @@ net\ssh\libssh2\channel_wait_closed(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_wait_eof ( LIBSSH2_CHANNEL * channel )
@@ -1374,10 +1376,10 @@ libssh2_channel_wait_eof
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_wait_eof`](../net.lm2#L26206):**
 
 ```lm2
-net\ssh\libssh2\channel_wait_eof(channel := input_channel)
+net\ssh\libssh2\channel_wait_eof(input_channel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1390,11 +1392,11 @@ net\ssh\libssh2\channel_wait_eof(channel := input_channel)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `read_avail` | `unsigned long *` | Параметр исходного C-объявления. |
-| `window_size_initial` | `unsigned long *` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `read_avail` | `c.lmx_systems_libssh2_unsigned_long_c33dccb51c` | — |
+| `window_size_initial` | `c.lmx_systems_libssh2_unsigned_long_c33dccb51c` | — |
 
 ```c
 LIBSSH2_API unsigned long libssh2_channel_window_read_ex ( LIBSSH2_CHANNEL * channel , unsigned long * read_avail , unsigned long * window_size_initial )
@@ -1402,10 +1404,10 @@ LIBSSH2_API unsigned long libssh2_channel_window_read_ex ( LIBSSH2_CHANNEL * cha
 
 **Native result:** `unsigned long`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_window_read_ex`](../net.lm2#L24828):**
 
 ```lm2
-net\ssh\libssh2\channel_window_read_ex(channel := input_channel; read_avail := input_read_avail; window_size_initial := input_window_size_initial)
+net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1420,10 +1422,10 @@ net\ssh\libssh2\channel_window_read_ex(channel := input_channel; read_avail := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `window_size_initial` | `unsigned long *` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `window_size_initial` | `c.lmx_systems_libssh2_unsigned_long_c33dccb51c` | — |
 
 ```c
 LIBSSH2_API unsigned long libssh2_channel_window_write_ex ( LIBSSH2_CHANNEL * channel , unsigned long * window_size_initial )
@@ -1435,10 +1437,10 @@ libssh2_channel_window_write_ex
 
 **Native result:** `unsigned long`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_window_write_ex`](../net.lm2#L24841):**
 
 ```lm2
-net\ssh\libssh2\channel_window_write_ex(channel := input_channel; window_size_initial := input_window_size_initial)
+net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1451,12 +1453,12 @@ net\ssh\libssh2\channel_window_write_ex(channel := input_channel; window_size_in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `stream_id` | `int` | Параметр исходного C-объявления. |
-| `buf` | `const char *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `stream_id` | `int` | — |
+| `buf` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `buflen` | `size_t` | — |
 
 ```c
 LIBSSH2_API ssize_t libssh2_channel_write_ex ( LIBSSH2_CHANNEL * channel , int stream_id , const char * buf , size_t buflen )
@@ -1468,10 +1470,10 @@ libssh2_channel_write_ex
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_write_ex`](../net.lm2#L24942):**
 
 ```lm2
-net\ssh\libssh2\channel_write_ex(channel := input_channel; stream_id := input_stream_id; buf := input_buf; buflen := input_buflen)
+net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1484,13 +1486,13 @@ net\ssh\libssh2\channel_write_ex(channel := input_channel; stream_id := input_st
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `single_connection` | `int` | Параметр исходного C-объявления. |
-| `auth_proto` | `const char *` | Параметр исходного C-объявления. |
-| `auth_cookie` | `const char *` | Параметр исходного C-объявления. |
-| `screen_number` | `int` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `single_connection` | `int` | — |
+| `auth_proto` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `auth_cookie` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `screen_number` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_channel_x11_req_ex ( LIBSSH2_CHANNEL * channel , int single_connection , const char * auth_proto , const char * auth_cookie , int screen_number )
@@ -1500,10 +1502,10 @@ libssh2_channel_x11_req_ex Переадресация запроса X11
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_channel_x11_req_ex`](../net.lm2#L24925):**
 
 ```lm2
-net\ssh\libssh2\channel_x11_req_ex(channel := input_channel; single_connection := input_single_connection; auth_proto := input_auth_proto; auth_cookie := input_auth_cookie; screen_number := input_screen_number)
+net\ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1524,7 +1526,7 @@ LIBSSH2_API libssh2_crypto_engine_t libssh2_crypto_engine ( void )
 
 **Native result:** `libssh2_crypto_engine_t`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_crypto_engine`](../net.lm2#L26103):**
 
 ```lm2
 net\ssh\libssh2\crypto_engine()
@@ -1574,7 +1576,7 @@ libssh2_exit()
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_exit`](../net.lm2#L26111):**
 
 ```lm2
 net\ssh\libssh2\exit()
@@ -1590,10 +1592,10 @@ net\ssh\libssh2\exit()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `ptr` | `void *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `ptr` | `@` | — |
 
 ```c
 LIBSSH2_API void libssh2_free ( LIBSSH2_SESSION * session , void * ptr )
@@ -1607,10 +1609,10 @@ libssh2_free()
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_free`](../net.lm2#L25732):**
 
 ```lm2
-net\ssh\libssh2\free(session := input_session; ptr := input_ptr)
+net\ssh\libssh2\free(input_session input_ptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1623,10 +1625,10 @@ net\ssh\libssh2\free(session := input_session; ptr := input_ptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `hash_type` | `int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `hash_type` | `int` | — |
 
 ```c
 LIBSSH2_API const char * libssh2_hostkey_hash ( LIBSSH2_SESSION * session , int hash_type )
@@ -1658,10 +1660,10 @@ fprintf(stderr, "\n");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_hostkey_hash`](../net.lm2#L25603):**
 
 ```lm2
-net\ssh\libssh2\hostkey_hash(session := input_session; hash_type := input_hash_type)
+net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1674,9 +1676,9 @@ net\ssh\libssh2\hostkey_hash(session := input_session; hash_type := input_hash_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `int` | Параметр исходного C-объявления. |
+| `flags` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_init ( int flags )
@@ -1714,10 +1716,10 @@ if(rc) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_init`](../net.lm2#L24659):**
 
 ```lm2
-net\ssh\libssh2\init(flags := input_flags)
+net\ssh\libssh2\init(input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1730,11 +1732,11 @@ net\ssh\libssh2\init(flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `want_reply` | `int` | Параметр исходного C-объявления. |
-| `interval` | `unsigned int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `want_reply` | `int` | — |
+| `interval` | `unsigned` | — |
 
 ```c
 LIBSSH2_API void libssh2_keepalive_config ( LIBSSH2_SESSION * session , int want_reply , unsigned int interval )
@@ -1750,10 +1752,10 @@ libssh2_keepalive_config()
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_keepalive_config`](../net.lm2#L25720):**
 
 ```lm2
-net\ssh\libssh2\keepalive_config(session := input_session; want_reply := input_want_reply; interval := input_interval)
+net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1766,10 +1768,10 @@ net\ssh\libssh2\keepalive_config(session := input_session; want_reply := input_w
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `seconds_to_next` | `int *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `seconds_to_next` | `@int` | — |
 
 ```c
 LIBSSH2_API int libssh2_keepalive_send ( LIBSSH2_SESSION * session , int * seconds_to_next )
@@ -1781,10 +1783,10 @@ libssh2_keepalive_send()
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_keepalive_send`](../net.lm2#L25759):**
 
 ```lm2
-net\ssh\libssh2\keepalive_send(session := input_session; seconds_to_next := input_seconds_to_next)
+net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1797,15 +1799,15 @@ net\ssh\libssh2\keepalive_send(session := input_session; seconds_to_next := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `LIBSSH2_KNOWNHOSTS *` | Параметр исходного C-объявления. |
-| `host` | `const char *` | Параметр исходного C-объявления. |
-| `salt` | `const char *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `keylen` | `size_t` | Параметр исходного C-объявления. |
-| `typemask` | `int` | Параметр исходного C-объявления. |
-| `store` | `struct libssh2_knownhost * *` | Параметр исходного C-объявления. |
+| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
+| `host` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `salt` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `key` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `keylen` | `size_t` | — |
+| `typemask` | `int` | — |
+| `store` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e` | — |
 
 ```c
 LIBSSH2_API int libssh2_knownhost_add ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , const char * salt , const char * key , size_t keylen , int typemask , struct libssh2_knownhost * * store )
@@ -1828,10 +1830,10 @@ parameter keylen можно опустить (ноль), если ключ пр�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_knownhost_add`](../net.lm2#L25089):**
 
 ```lm2
-net\ssh\libssh2\knownhost_add(hosts := input_hosts; host := input_host; salt := input_salt; key := input_key; keylen := input_keylen; typemask := input_typemask; store := input_store)
+net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1844,17 +1846,17 @@ net\ssh\libssh2\knownhost_add(hosts := input_hosts; host := input_host; salt := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `LIBSSH2_KNOWNHOSTS *` | Параметр исходного C-объявления. |
-| `host` | `const char *` | Параметр исходного C-объявления. |
-| `salt` | `const char *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `keylen` | `size_t` | Параметр исходного C-объявления. |
-| `comment` | `const char *` | Параметр исходного C-объявления. |
-| `commentlen` | `size_t` | Параметр исходного C-объявления. |
-| `typemask` | `int` | Параметр исходного C-объявления. |
-| `store` | `struct libssh2_knownhost * *` | Параметр исходного C-объявления. |
+| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
+| `host` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `salt` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `key` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `keylen` | `size_t` | — |
+| `comment` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `commentlen` | `size_t` | — |
+| `typemask` | `int` | — |
+| `store` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e` | — |
 
 ```c
 LIBSSH2_API int libssh2_knownhost_addc ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , const char * salt , const char * key , size_t keylen , const char * comment , size_t commentlen , int typemask , struct libssh2_knownhost * * store )
@@ -1897,10 +1899,10 @@ parameter keylen можно опустить (ноль), если ключ пр�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_knownhost_addc`](../net.lm2#L25116):**
 
 ```lm2
-net\ssh\libssh2\knownhost_addc(hosts := input_hosts; host := input_host; salt := input_salt; key := input_key; keylen := input_keylen; comment := input_comment; commentlen := input_commentlen; typemask := input_typemask; store := input_store)
+net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1913,14 +1915,14 @@ net\ssh\libssh2\knownhost_addc(hosts := input_hosts; host := input_host; salt :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `LIBSSH2_KNOWNHOSTS *` | Параметр исходного C-объявления. |
-| `host` | `const char *` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `keylen` | `size_t` | Параметр исходного C-объявления. |
-| `typemask` | `int` | Параметр исходного C-объявления. |
-| `knownhost` | `struct libssh2_knownhost * *` | Параметр исходного C-объявления. |
+| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
+| `host` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `key` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `keylen` | `size_t` | — |
+| `typemask` | `int` | — |
+| `knownhost` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e` | — |
 
 ```c
 LIBSSH2_API int libssh2_knownhost_check ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , const char * key , size_t keylen , int typemask , struct libssh2_knownhost * * knownhost )
@@ -1954,10 +1956,10 @@ LIBSSH2_KNOWNHOST_CHECK_NOTFOUND
 LIBSSH2_KNOWNHOST_CHECK_MATCH
 LIBSSH2_KNOWNHOST_CHECK_MISMATCH
 
-**Форма вызова:**
+**Форма вызова [`libssh2_knownhost_check`](../net.lm2#L25139):**
 
 ```lm2
-net\ssh\libssh2\knownhost_check(hosts := input_hosts; host := input_host; key := input_key; keylen := input_keylen; typemask := input_typemask; knownhost := input_knownhost)
+net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1970,15 +1972,15 @@ net\ssh\libssh2\knownhost_check(hosts := input_hosts; host := input_host; key :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `LIBSSH2_KNOWNHOSTS *` | Параметр исходного C-объявления. |
-| `host` | `const char *` | Параметр исходного C-объявления. |
-| `port` | `int` | Параметр исходного C-объявления. |
-| `key` | `const char *` | Параметр исходного C-объявления. |
-| `keylen` | `size_t` | Параметр исходного C-объявления. |
-| `typemask` | `int` | Параметр исходного C-объявления. |
-| `knownhost` | `struct libssh2_knownhost * *` | Параметр исходного C-объявления. |
+| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
+| `host` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `port` | `int` | — |
+| `key` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `keylen` | `size_t` | — |
+| `typemask` | `int` | — |
+| `knownhost` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e` | — |
 
 ```c
 LIBSSH2_API int libssh2_knownhost_checkp ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , int port , const char * key , size_t keylen , int typemask , struct libssh2_knownhost * * knownhost )
@@ -2023,10 +2025,10 @@ if(fingerprint) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_knownhost_checkp`](../net.lm2#L25066):**
 
 ```lm2
-net\ssh\libssh2\knownhost_checkp(hosts := input_hosts; host := input_host; port := input_port; key := input_key; keylen := input_keylen; typemask := input_typemask; knownhost := input_knownhost)
+net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2039,10 +2041,10 @@ net\ssh\libssh2\knownhost_checkp(hosts := input_hosts; host := input_host; port 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `LIBSSH2_KNOWNHOSTS *` | Параметр исходного C-объявления. |
-| `entry` | `struct libssh2_knownhost *` | Параметр исходного C-объявления. |
+| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
+| `entry` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_6822d761b2` | — |
 
 ```c
 LIBSSH2_API int libssh2_knownhost_del ( LIBSSH2_KNOWNHOSTS * hosts , struct libssh2_knownhost * entry )
@@ -2058,10 +2060,10 @@ Remove хоста из коллекции известных хостов.
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_knownhost_del`](../net.lm2#L25189):**
 
 ```lm2
-net\ssh\libssh2\knownhost_del(hosts := input_hosts; entry := input_entry)
+net\ssh\libssh2\knownhost_del(input_hosts input_entry)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2074,9 +2076,9 @@ net\ssh\libssh2\knownhost_del(hosts := input_hosts; entry := input_entry)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `LIBSSH2_KNOWNHOSTS *` | Параметр исходного C-объявления. |
+| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
 
 ```c
 LIBSSH2_API void libssh2_knownhost_free ( LIBSSH2_KNOWNHOSTS * hosts )
@@ -2112,10 +2114,10 @@ if(strlen(password) != 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_knownhost_free`](../net.lm2#L26216):**
 
 ```lm2
-net\ssh\libssh2\knownhost_free(hosts := input_hosts)
+net\ssh\libssh2\knownhost_free(input_hosts)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2128,11 +2130,11 @@ net\ssh\libssh2\knownhost_free(hosts := input_hosts)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `LIBSSH2_KNOWNHOSTS *` | Параметр исходного C-объявления. |
-| `store` | `struct libssh2_knownhost * *` | Параметр исходного C-объявления. |
-| `prev` | `struct libssh2_knownhost *` | Параметр исходного C-объявления. |
+| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
+| `store` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_a33d66aa6e` | — |
+| `prev` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_6822d761b2` | — |
 
 ```c
 LIBSSH2_API int libssh2_knownhost_get ( LIBSSH2_KNOWNHOSTS * hosts , struct libssh2_knownhost * * store , struct libssh2_knownhost * prev )
@@ -2149,10 +2151,10 @@ libssh2_knownhost_get
 **Результат:** 0, если в 'store'
 1  был сохранен точный хост, если конец хостов [отрицательный] при ошибках
 
-**Форма вызова:**
+**Форма вызова [`libssh2_knownhost_get`](../net.lm2#L25176):**
 
 ```lm2
-net\ssh\libssh2\knownhost_get(hosts := input_hosts; store := input_store; prev := input_prev)
+net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2165,9 +2167,9 @@ net\ssh\libssh2\knownhost_get(hosts := input_hosts; store := input_store; prev :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_KNOWNHOSTS * libssh2_knownhost_init ( LIBSSH2_SESSION * session )
@@ -2203,10 +2205,10 @@ libssh2_knownhost_readfile(nh, "known_hosts",
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_knownhost_init`](../net.lm2#L26330):**
 
 ```lm2
-net\ssh\libssh2\knownhost_init(session := input_session)
+net\ssh\libssh2\knownhost_init(input_session)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2219,11 +2221,11 @@ net\ssh\libssh2\knownhost_init(session := input_session)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `LIBSSH2_KNOWNHOSTS *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
+| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
+| `filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `type` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_knownhost_readfile ( LIBSSH2_KNOWNHOSTS * hosts , const char * filename , int type )
@@ -2265,10 +2267,10 @@ fingerprint = libssh2_session_hostkey(session, &len, &type);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_knownhost_readfile`](../net.lm2#L25015):**
 
 ```lm2
-net\ssh\libssh2\knownhost_readfile(hosts := input_hosts; filename := input_filename; type := input_type)
+net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2281,12 +2283,12 @@ net\ssh\libssh2\knownhost_readfile(hosts := input_hosts; filename := input_filen
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `LIBSSH2_KNOWNHOSTS *` | Параметр исходного C-объявления. |
-| `line` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
+| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
+| `line` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `len` | `size_t` | — |
+| `type` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_knownhost_readline ( LIBSSH2_KNOWNHOSTS * hosts , const char * line , size_t len , int type )
@@ -2324,10 +2326,10 @@ Format строки OpenSSH:
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_knownhost_readline`](../net.lm2#L25040):**
 
 ```lm2
-net\ssh\libssh2\knownhost_readline(hosts := input_hosts; line := input_line; len := input_len; type := input_type)
+net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2340,11 +2342,11 @@ net\ssh\libssh2\knownhost_readline(hosts := input_hosts; line := input_line; len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `LIBSSH2_KNOWNHOSTS *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
+| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
+| `filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `type` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_knownhost_writefile ( LIBSSH2_KNOWNHOSTS * hosts , const char * filename , int type )
@@ -2382,10 +2384,10 @@ if(fingerprint) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_knownhost_writefile`](../net.lm2#L25023):**
 
 ```lm2
-net\ssh\libssh2\knownhost_writefile(hosts := input_hosts; filename := input_filename; type := input_type)
+net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2398,14 +2400,14 @@ net\ssh\libssh2\knownhost_writefile(hosts := input_hosts; filename := input_file
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hosts` | `LIBSSH2_KNOWNHOSTS *` | Параметр исходного C-объявления. |
-| `known` | `struct libssh2_knownhost *` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `buflen` | `size_t` | Параметр исходного C-объявления. |
-| `outlen` | `size_t *` | Параметр исходного C-объявления. |
-| `type` | `int` | Параметр исходного C-объявления. |
+| `hosts` | `@c.LIBSSH2_KNOWNHOSTS` | — |
+| `known` | `c.lmx_systems_libssh2_struct_libssh2_knownhost_6822d761b2` | — |
+| `buffer` | `@char` | — |
+| `buflen` | `size_t` | — |
+| `outlen` | `@size_t` | Объём записанных данных. |
+| `type` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_knownhost_writeline ( LIBSSH2_KNOWNHOSTS * hosts , struct libssh2_knownhost * known , char * buffer , size_t buflen , size_t * outlen , int type )
@@ -2421,15 +2423,15 @@ libssh2_knownhost_writeline()
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_knownhost_writeline`](../net.lm2#L25160):**
 
 ```lm2
-net\ssh\libssh2\knownhost_writeline(hosts := input_hosts; known := input_known; buffer := input_buffer; buflen := input_buflen; outlen := input_outlen; type := input_type)
+net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [libssh2.h:1287](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1287) · [libssh2.h:1300](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1300)
+Источник: [libssh2.h:1287](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1287) · [libssh2.h:1300](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1300) · [libssh2.h:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1303)
 
 
 <a id="method-capi_11a50de4e7a9fece"></a>
@@ -2437,11 +2439,11 @@ net\ssh\libssh2\knownhost_writeline(hosts := input_hosts; known := input_known; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fds` | `LIBSSH2_POLLFD *` | Параметр исходного C-объявления. |
-| `nfds` | `unsigned int` | Параметр исходного C-объявления. |
-| `timeout` | `long` | Параметр исходного C-объявления. |
+| `fds` | `@c.LIBSSH2_POLLFD` | — |
+| `nfds` | `unsigned` | — |
+| `timeout` | `c.long` | — |
 
 ```c
 LIBSSH2_API int libssh2_poll ( LIBSSH2_POLLFD * fds , unsigned int nfds , long timeout )
@@ -2453,10 +2455,10 @@ libssh2_poll
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_poll`](../net.lm2#L25204):**
 
 ```lm2
-net\ssh\libssh2\poll(fds := input_fds; nfds := input_nfds; timeout := input_timeout)
+net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2469,10 +2471,10 @@ net\ssh\libssh2\poll(fds := input_fds; nfds := input_nfds; timeout := input_time
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `channel` | `LIBSSH2_CHANNEL *` | Параметр исходного C-объявления. |
-| `extended` | `int` | Параметр исходного C-объявления. |
+| `channel` | `@c.LIBSSH2_CHANNEL` | — |
+| `extended` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_poll_channel_read ( LIBSSH2_CHANNEL * channel , int extended )
@@ -2484,10 +2486,10 @@ libssh2_poll_channel_read
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_poll_channel_read`](../net.lm2#L24882):**
 
 ```lm2
-net\ssh\libssh2\poll_channel_read(channel := input_channel; extended := input_extended)
+net\ssh\libssh2\poll_channel_read(input_channel input_extended)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2500,16 +2502,16 @@ net\ssh\libssh2\poll_channel_read(channel := input_channel; extended := input_ex
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pkey` | `LIBSSH2_PUBLICKEY *` | Параметр исходного C-объявления. |
-| `name` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `name_len` | `unsigned long` | Параметр исходного C-объявления. |
-| `blob` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `blob_len` | `unsigned long` | Параметр исходного C-объявления. |
-| `overwrite` | `char` | Параметр исходного C-объявления. |
-| `num_attrs` | `unsigned long` | Параметр исходного C-объявления. |
-| `attrs` | `const libssh2_publickey_attribute [ ]` | Параметр исходного C-объявления. |
+| `pkey` | `@c.LIBSSH2_PUBLICKEY` | — |
+| `name` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
+| `name_len` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
+| `blob` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
+| `blob_len` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
+| `overwrite` | `char` | — |
+| `num_attrs` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
+| `attrs` | `c.lmx_systems_libssh2_readonly_libssh2_publickey_attribute_5bf6e79ca9` | — |
 
 ```c
 LIBSSH2_API int libssh2_publickey_add_ex ( LIBSSH2_PUBLICKEY * pkey , const unsigned char * name , unsigned long name_len , const unsigned char * blob , unsigned long blob_len , char overwrite , unsigned long num_attrs , const libssh2_publickey_attribute attrs [ ] )
@@ -2521,10 +2523,10 @@ libssh2_publickey_add_ex
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_publickey_add_ex`](../net.lm2#L25249):**
 
 ```lm2
-net\ssh\libssh2\publickey_add_ex(pkey := input_pkey; name := input_name; name_len := input_name_len; blob := input_blob; blob_len := input_blob_len; overwrite := input_overwrite; num_attrs := input_num_attrs; attrs := input_attrs)
+net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2537,9 +2539,9 @@ net\ssh\libssh2\publickey_add_ex(pkey := input_pkey; name := input_name; name_le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_PUBLICKEY * libssh2_publickey_init ( LIBSSH2_SESSION * session )
@@ -2553,10 +2555,10 @@ libssh2_publickey_init
 
 **Native result:** `LIBSSH2_PUBLICKEY *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_publickey_init`](../net.lm2#L26340):**
 
 ```lm2
-net\ssh\libssh2\publickey_init(session := input_session)
+net\ssh\libssh2\publickey_init(input_session)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2569,11 +2571,11 @@ net\ssh\libssh2\publickey_init(session := input_session)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pkey` | `LIBSSH2_PUBLICKEY *` | Параметр исходного C-объявления. |
-| `num_keys` | `unsigned long *` | Параметр исходного C-объявления. |
-| `pkey_list` | `libssh2_publickey_list * *` | Параметр исходного C-объявления. |
+| `pkey` | `@c.LIBSSH2_PUBLICKEY` | — |
+| `num_keys` | `c.lmx_systems_libssh2_unsigned_long_c33dccb51c` | — |
+| `pkey_list` | `@@c.libssh2_publickey_list` | — |
 
 ```c
 LIBSSH2_API int libssh2_publickey_list_fetch ( LIBSSH2_PUBLICKEY * pkey , unsigned long * num_keys , libssh2_publickey_list * * pkey_list )
@@ -2583,10 +2585,10 @@ libssh2_publickey_list_fetch Получить список поддержива�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_publickey_list_fetch`](../net.lm2#L25264):**
 
 ```lm2
-net\ssh\libssh2\publickey_list_fetch(pkey := input_pkey; num_keys := input_num_keys; pkey_list := input_pkey_list)
+net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2599,10 +2601,10 @@ net\ssh\libssh2\publickey_list_fetch(pkey := input_pkey; num_keys := input_num_k
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pkey` | `LIBSSH2_PUBLICKEY *` | Параметр исходного C-объявления. |
-| `pkey_list` | `libssh2_publickey_list *` | Параметр исходного C-объявления. |
+| `pkey` | `@c.LIBSSH2_PUBLICKEY` | — |
+| `pkey_list` | `@c.libssh2_publickey_list` | — |
 
 ```c
 LIBSSH2_API void libssh2_publickey_list_free ( LIBSSH2_PUBLICKEY * pkey , libssh2_publickey_list * pkey_list )
@@ -2612,10 +2614,10 @@ libssh2_publickey_list_free Освободить ранее полученный
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_publickey_list_free`](../net.lm2#L25276):**
 
 ```lm2
-net\ssh\libssh2\publickey_list_free(pkey := input_pkey; pkey_list := input_pkey_list)
+net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2628,13 +2630,13 @@ net\ssh\libssh2\publickey_list_free(pkey := input_pkey; pkey_list := input_pkey_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pkey` | `LIBSSH2_PUBLICKEY *` | Параметр исходного C-объявления. |
-| `name` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `name_len` | `unsigned long` | Параметр исходного C-объявления. |
-| `blob` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `blob_len` | `unsigned long` | Параметр исходного C-объявления. |
+| `pkey` | `@c.LIBSSH2_PUBLICKEY` | — |
+| `name` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
+| `name_len` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
+| `blob` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
+| `blob_len` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
 
 ```c
 LIBSSH2_API int libssh2_publickey_remove_ex ( LIBSSH2_PUBLICKEY * pkey , const unsigned char * name , unsigned long name_len , const unsigned char * blob , unsigned long blob_len )
@@ -2644,10 +2646,10 @@ libssh2_publickey_remove_ex Удалите существующий открыт
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_publickey_remove_ex`](../net.lm2#L25224):**
 
 ```lm2
-net\ssh\libssh2\publickey_remove_ex(pkey := input_pkey; name := input_name; name_len := input_name_len; blob := input_blob; blob_len := input_blob_len)
+net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2660,9 +2662,9 @@ net\ssh\libssh2\publickey_remove_ex(pkey := input_pkey; name := input_name; name
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pkey` | `LIBSSH2_PUBLICKEY *` | Параметр исходного C-объявления. |
+| `pkey` | `@c.LIBSSH2_PUBLICKEY` | — |
 
 ```c
 LIBSSH2_API int libssh2_publickey_shutdown ( LIBSSH2_PUBLICKEY * pkey )
@@ -2672,10 +2674,10 @@ libssh2_publickey_shutdown Завершите работу подсистемы 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_publickey_shutdown`](../net.lm2#L26248):**
 
 ```lm2
-net\ssh\libssh2\publickey_shutdown(pkey := input_pkey)
+net\ssh\libssh2\publickey_shutdown(input_pkey)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2688,11 +2690,11 @@ net\ssh\libssh2\publickey_shutdown(pkey := input_pkey)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `sb` | `struct stat *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `sb` | `c.lmx_systems_libssh2_struct_stat_60d4daa683` | — |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.7 . 0 , "Use libssh2_scp_recv2()" ) LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_recv ( LIBSSH2_SESSION * session , const char * path , struct stat * sb )
@@ -2706,7 +2708,7 @@ libssh2_scp_recv
 
 **Native result:** `( 1.7 . 0 , "Use libssh2_scp_recv2()" ) LIBSSH2_CHANNEL *`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `libssh2_scp_recv`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [scp.c:796](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L796) · [libssh2.h:1051](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1051)
 
@@ -2716,11 +2718,11 @@ libssh2_scp_recv
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `sb` | `libssh2_struct_stat *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `sb` | `@c.libssh2_struct_stat` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_recv2 ( LIBSSH2_SESSION * session , const char * path , libssh2_struct_stat * sb )
@@ -2734,10 +2736,10 @@ libssh2_scp_recv2
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_scp_recv2`](../net.lm2#L25460):**
 
 ```lm2
-net\ssh\libssh2\scp_recv2(session := input_session; path := input_path; sb := input_sb)
+net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2750,14 +2752,14 @@ net\ssh\libssh2\scp_recv2(session := input_session; path := input_path; sb := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
-| `size` | `libssh2_int64_t` | Параметр исходного C-объявления. |
-| `mtime` | `time_t` | Параметр исходного C-объявления. |
-| `atime` | `time_t` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `mode` | `int` | — |
+| `size` | `c.libssh2_int64_t` | — |
+| `mtime` | `c.time_t` | — |
+| `atime` | `c.time_t` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_send64 ( LIBSSH2_SESSION * session , const char * path , int mode , libssh2_int64_t size , time_t mtime , time_t atime )
@@ -2769,10 +2771,10 @@ libssh2_scp_send64
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_scp_send64`](../net.lm2#L25332):**
 
 ```lm2
-net\ssh\libssh2\scp_send64(session := input_session; path := input_path; mode := input_mode; size := input_size; mtime := input_mtime; atime := input_atime)
+net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2785,14 +2787,14 @@ net\ssh\libssh2\scp_send64(session := input_session; path := input_path; mode :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `mode` | `int` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
-| `mtime` | `long` | Параметр исходного C-объявления. |
-| `atime` | `long` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `mode` | `int` | — |
+| `size` | `size_t` | — |
+| `mtime` | `c.long` | — |
+| `atime` | `c.long` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_send_ex ( LIBSSH2_SESSION * session , const char * path , int mode , size_t size , long mtime , long atime )
@@ -2804,10 +2806,10 @@ libssh2_scp_send_ex
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_scp_send_ex`](../net.lm2#L25500):**
 
 ```lm2
-net\ssh\libssh2\scp_send_ex(session := input_session; path := input_path; mode := input_mode; size := input_size; mtime := input_mtime; atime := input_atime)
+net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2820,9 +2822,9 @@ net\ssh\libssh2\scp_send_ex(session := input_session; path := input_path; mode :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
 
 ```c
 LIBSSH2_API void * * libssh2_session_abstract ( LIBSSH2_SESSION * session )
@@ -2832,10 +2834,10 @@ libssh2_session_abstract Получить pointer на абстрактное с
 
 **Native result:** `void * *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_abstract`](../net.lm2#L26360):**
 
 ```lm2
-net\ssh\libssh2\session_abstract(session := input_session)
+net\ssh\libssh2\session_abstract(input_session)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2848,9 +2850,9 @@ net\ssh\libssh2\session_abstract(session := input_session)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
 
 ```c
 LIBSSH2_API const char * libssh2_session_banner_get ( LIBSSH2_SESSION * session )
@@ -2860,10 +2862,10 @@ libssh2_session_banner_get Получить удаленный баннер (str
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_banner_get`](../net.lm2#L26259):**
 
 ```lm2
-net\ssh\libssh2\session_banner_get(session := input_session)
+net\ssh\libssh2\session_banner_get(input_session)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2876,10 +2878,10 @@ net\ssh\libssh2\session_banner_get(session := input_session)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `banner` | `const char *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `banner` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
 
 ```c
 LIBSSH2_API int libssh2_session_banner_set ( LIBSSH2_SESSION * session , const char * banner )
@@ -2889,10 +2891,10 @@ libssh2_session_banner_set Установите локальный баннер,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_banner_set`](../net.lm2#L25513):**
 
 ```lm2
-net\ssh\libssh2\session_banner_set(session := input_session; banner := input_banner)
+net\ssh\libssh2\session_banner_set(input_session input_banner)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2905,9 +2907,9 @@ net\ssh\libssh2\session_banner_set(session := input_session; banner := input_ban
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
 
 ```c
 LIBSSH2_API int libssh2_session_block_directions ( LIBSSH2_SESSION * session )
@@ -2939,10 +2941,10 @@ libssh2_session_block_directions
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_block_directions`](../net.lm2#L26285):**
 
 ```lm2
-net\ssh\libssh2\session_block_directions(session := input_session)
+net\ssh\libssh2\session_block_directions(input_session)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2955,11 +2957,11 @@ net\ssh\libssh2\session_block_directions(session := input_session)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `cbtype` | `int` | Параметр исходного C-объявления. |
-| `callback` | `void *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `cbtype` | `int` | — |
+| `callback` | `@` | — |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.11 . 1 , "Use libssh2_session_callback_set2()" ) LIBSSH2_API void * libssh2_session_callback_set ( LIBSSH2_SESSION * session , int cbtype , void * callback )
@@ -2969,7 +2971,7 @@ LIBSSH2_DEPRECATED ( 1.11 . 1 , "Use libssh2_session_callback_set2()" ) LIBSSH2_
 
 **Native result:** `( 1.11 . 1 , "Use libssh2_session_callback_set2()" ) void *`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `libssh2_session_callback_set`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [session.c:569](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L569) · [libssh2.h:660](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L660)
 
@@ -2979,11 +2981,11 @@ LIBSSH2_DEPRECATED ( 1.11 . 1 , "Use libssh2_session_callback_set2()" ) LIBSSH2_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `cbtype` | `int` | Параметр исходного C-объявления. |
-| `callback` | `libssh2_cb_generic *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `cbtype` | `int` | — |
+| `callback` | `@c.libssh2_cb_generic` | — |
 
 ```c
 LIBSSH2_API libssh2_cb_generic * libssh2_session_callback_set2 ( LIBSSH2_SESSION * session , int cbtype , libssh2_cb_generic * callback )
@@ -2995,10 +2997,10 @@ libssh2_session_callback_set2
 
 **Native result:** `libssh2_cb_generic *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_callback_set2`](../net.lm2#L25706):**
 
 ```lm2
-net\ssh\libssh2\session_callback_set2(session := input_session; cbtype := input_cbtype; callback := input_callback)
+net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3011,12 +3013,12 @@ net\ssh\libssh2\session_callback_set2(session := input_session; cbtype := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `reason` | `int` | Параметр исходного C-объявления. |
-| `description` | `const char *` | Параметр исходного C-объявления. |
-| `lang` | `const char *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `reason` | `int` | — |
+| `description` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `lang` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
 
 ```c
 LIBSSH2_API int libssh2_session_disconnect_ex ( LIBSSH2_SESSION * session , int reason , const char * description , const char * lang )
@@ -3026,10 +3028,10 @@ libssh2_session_disconnect_ex
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_disconnect_ex`](../net.lm2#L25676):**
 
 ```lm2
-net\ssh\libssh2\session_disconnect_ex(session := input_session; reason := input_reason; description := input_description; lang := input_lang)
+net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3042,11 +3044,11 @@ net\ssh\libssh2\session_disconnect_ex(session := input_session; reason := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `flag` | `int` | Параметр исходного C-объявления. |
-| `value` | `int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `flag` | `int` | — |
+| `value` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_session_flag ( LIBSSH2_SESSION * session , int flag , int value )
@@ -3060,10 +3062,10 @@ libssh2_session_flag
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_flag`](../net.lm2#L25691):**
 
 ```lm2
-net\ssh\libssh2\session_flag(session := input_session; flag := input_flag; value := input_value)
+net\ssh\libssh2\session_flag(input_session input_flag input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3076,9 +3078,9 @@ net\ssh\libssh2\session_flag(session := input_session; flag := input_flag; value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
 
 ```c
 LIBSSH2_API int libssh2_session_free ( LIBSSH2_SESSION * session )
@@ -3110,10 +3112,10 @@ shutdown:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_free`](../net.lm2#L26291):**
 
 ```lm2
-net\ssh\libssh2\session_free(session := input_session)
+net\ssh\libssh2\session_free(input_session)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3126,9 +3128,9 @@ net\ssh\libssh2\session_free(session := input_session)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
 
 ```c
 LIBSSH2_API int libssh2_session_get_blocking ( LIBSSH2_SESSION * session )
@@ -3140,10 +3142,10 @@ libssh2_session_get_blocking
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_get_blocking`](../net.lm2#L26297):**
 
 ```lm2
-net\ssh\libssh2\session_get_blocking(session := input_session)
+net\ssh\libssh2\session_get_blocking(input_session)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3156,9 +3158,9 @@ net\ssh\libssh2\session_get_blocking(session := input_session)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
 
 ```c
 LIBSSH2_API long libssh2_session_get_read_timeout ( LIBSSH2_SESSION * session )
@@ -3170,10 +3172,10 @@ libssh2_session_get_read_timeout
 
 **Native result:** `long`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_get_read_timeout`](../net.lm2#L26269):**
 
 ```lm2
-net\ssh\libssh2\session_get_read_timeout(session := input_session)
+net\ssh\libssh2\session_get_read_timeout(input_session)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3186,9 +3188,9 @@ net\ssh\libssh2\session_get_read_timeout(session := input_session)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
 
 ```c
 LIBSSH2_API long libssh2_session_get_timeout ( LIBSSH2_SESSION * session )
@@ -3200,10 +3202,10 @@ libssh2_session_get_timeout
 
 **Native result:** `long`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_get_timeout`](../net.lm2#L26275):**
 
 ```lm2
-net\ssh\libssh2\session_get_timeout(session := input_session)
+net\ssh\libssh2\session_get_timeout(input_session)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3216,10 +3218,10 @@ net\ssh\libssh2\session_get_timeout(session := input_session)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `sock` | `libssh2_socket_t` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | Struct LIBSSH2_SESSION, выделенная вызывающей программой и принадлежащая ей. |
+| `sock` | `c.libssh2_socket_t` | *Обязательно* должен содержать открытый и подключённый socket. |
 
 ```c
 LIBSSH2_API int libssh2_session_handshake ( LIBSSH2_SESSION * session , libssh2_socket_t sock )
@@ -3249,15 +3251,15 @@ if(rc) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_handshake`](../net.lm2#L25290):**
 
 ```lm2
-net\ssh\libssh2\session_handshake(session := input_session; sock := input_sock)
+net\ssh\libssh2\session_handshake(input_session input_sock)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [session.c:865](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L865) · [libssh2.h:672](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L672) · [sftp.c:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L167)
+Источник: [session.c:865](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L865) · [libssh2.h:672](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L672) · [sftp.c:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L167) · [session.c:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L868) · [session.c:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L869)
 
 
 <a id="method-capi_1ca62bf4663872fe"></a>
@@ -3265,11 +3267,11 @@ net\ssh\libssh2\session_handshake(session := input_session; sock := input_sock)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `len` | `size_t *` | Параметр исходного C-объявления. |
-| `type` | `int *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `len` | `@size_t` | — |
+| `type` | `@int` | — |
 
 ```c
 LIBSSH2_API const char * libssh2_session_hostkey ( LIBSSH2_SESSION * session , size_t * len , int * type )
@@ -3301,10 +3303,10 @@ if(fingerprint) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_hostkey`](../net.lm2#L25823):**
 
 ```lm2
-net\ssh\libssh2\session_hostkey(session := input_session; len := input_len; type := input_type)
+net\ssh\libssh2\session_hostkey(input_session input_len input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3317,12 +3319,12 @@ net\ssh\libssh2\session_hostkey(session := input_session; len := input_len; type
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `abstract` | `LIBSSH2_ALLOC_FUNC ( ( * ) )` | Параметр исходного C-объявления. |
-| `my_free` | `LIBSSH2_FREE_FUNC ( ( * ) )` | Параметр исходного C-объявления. |
-| `my_realloc` | `LIBSSH2_REALLOC_FUNC ( ( * ) )` | Параметр исходного C-объявления. |
-| `abstract` | `void *` | Параметр исходного C-объявления. |
+| `my_alloc` | `c.lmx_systems_libssh2_void_size_t_count_void_abstract_e6592d1d3a` | — |
+| `my_free` | `c.lmx_systems_libssh2_void_void_ptr_void_abstract_e41d46a665` | — |
+| `my_realloc` | `c.lmx_systems_libssh2_void_void_ptr_size_t_count_void_abstract_05f0dbf36c` | — |
+| `abstract` | `@` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_SESSION * libssh2_session_init_ex ( LIBSSH2_ALLOC_FUNC ( ( * my_alloc ) ) , LIBSSH2_FREE_FUNC ( ( * my_free ) ) , LIBSSH2_REALLOC_FUNC ( ( * my_realloc ) ) , void * abstract )
@@ -3336,7 +3338,7 @@ libssh2_session_init_ex
 
 **Native result:** `LIBSSH2_SESSION *`.
 
-**Форма вызова:** argument my_alloc: составное объявление C необходимо уточнить по исходникам; argument my_free: составное объявление C необходимо уточнить по исходникам; argument my_realloc: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `libssh2_session_init_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
 Источник: [session.c:432](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L432) · [libssh2.h:644](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L644) · [libssh2.h:646](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L646)
 
@@ -3346,9 +3348,9 @@ libssh2_session_init_ex
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
 
 ```c
 LIBSSH2_API int libssh2_session_last_errno ( LIBSSH2_SESSION * session )
@@ -3380,10 +3382,10 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_last_errno`](../net.lm2#L26303):**
 
 ```lm2
-net\ssh\libssh2\session_last_errno(session := input_session)
+net\ssh\libssh2\session_last_errno(input_session)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3396,12 +3398,12 @@ net\ssh\libssh2\session_last_errno(session := input_session)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `errmsg` | `char * *` | Параметр исходного C-объявления. |
-| `errmsg_len` | `int *` | Параметр исходного C-объявления. |
-| `want_buf` | `int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `errmsg` | `@@char` | — |
+| `errmsg_len` | `@int` | — |
+| `want_buf` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_session_last_error ( LIBSSH2_SESSION * session , char * * errmsg , int * errmsg_len , int want_buf )
@@ -3433,10 +3435,10 @@ if(!channel) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_last_error`](../net.lm2#L25808):**
 
 ```lm2
-net\ssh\libssh2\session_last_error(session := input_session; errmsg := input_errmsg; errmsg_len := input_errmsg_len; want_buf := input_want_buf)
+net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3449,11 +3451,11 @@ net\ssh\libssh2\session_last_error(session := input_session; errmsg := input_err
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `method_type` | `int` | Параметр исходного C-объявления. |
-| `prefs` | `const char *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `method_type` | `int` | — |
+| `prefs` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
 
 ```c
 LIBSSH2_API int libssh2_session_method_pref ( LIBSSH2_SESSION * session , int method_type , const char * prefs )
@@ -3463,10 +3465,10 @@ libssh2_session_method_pref Установить предпочтительны�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_method_pref`](../net.lm2#L25659):**
 
 ```lm2
-net\ssh\libssh2\session_method_pref(session := input_session; method_type := input_method_type; prefs := input_prefs)
+net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3479,10 +3481,10 @@ net\ssh\libssh2\session_method_pref(session := input_session; method_type := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `method_type` | `int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `method_type` | `int` | — |
 
 ```c
 LIBSSH2_API const char * libssh2_session_methods ( LIBSSH2_SESSION * session , int method_type )
@@ -3496,10 +3498,10 @@ libssh2_session_methods
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_methods`](../net.lm2#L25615):**
 
 ```lm2
-net\ssh\libssh2\session_methods(session := input_session; method_type := input_method_type)
+net\ssh\libssh2\session_methods(input_session input_method_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3512,10 +3514,10 @@ net\ssh\libssh2\session_methods(session := input_session; method_type := input_m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `blocking` | `int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `blocking` | `int` | — |
 
 ```c
 LIBSSH2_API void libssh2_session_set_blocking ( LIBSSH2_SESSION * session , int blocking )
@@ -3547,10 +3549,10 @@ if(rc) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_set_blocking`](../net.lm2#L25591):**
 
 ```lm2
-net\ssh\libssh2\session_set_blocking(session := input_session; blocking := input_blocking)
+net\ssh\libssh2\session_set_blocking(input_session input_blocking)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3563,11 +3565,11 @@ net\ssh\libssh2\session_set_blocking(session := input_session; blocking := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `errcode` | `int` | Параметр исходного C-объявления. |
-| `errmsg` | `const char *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `errcode` | `int` | — |
+| `errmsg` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
 
 ```c
 LIBSSH2_API int libssh2_session_set_last_error ( LIBSSH2_SESSION * session , int errcode , const char * errmsg )
@@ -3581,10 +3583,10 @@ libssh2_session_set_last_error
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_set_last_error`](../net.lm2#L25645):**
 
 ```lm2
-net\ssh\libssh2\session_set_last_error(session := input_session; errcode := input_errcode; errmsg := input_errmsg)
+net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3597,10 +3599,10 @@ net\ssh\libssh2\session_set_last_error(session := input_session; errcode := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `timeout` | `long` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `timeout` | `c.long` | — |
 
 ```c
 LIBSSH2_API void libssh2_session_set_read_timeout ( LIBSSH2_SESSION * session , long timeout )
@@ -3612,10 +3614,10 @@ libssh2_session_set_read_timeout
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_set_read_timeout`](../net.lm2#L25560):**
 
 ```lm2
-net\ssh\libssh2\session_set_read_timeout(session := input_session; timeout := input_timeout)
+net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3628,10 +3630,10 @@ net\ssh\libssh2\session_set_read_timeout(session := input_session; timeout := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `timeout` | `long` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `timeout` | `c.long` | — |
 
 ```c
 LIBSSH2_API void libssh2_session_set_timeout ( LIBSSH2_SESSION * session , long timeout )
@@ -3643,10 +3645,10 @@ libssh2_session_set_timeout
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_set_timeout`](../net.lm2#L25567):**
 
 ```lm2
-net\ssh\libssh2\session_set_timeout(session := input_session; timeout := input_timeout)
+net\ssh\libssh2\session_set_timeout(input_session input_timeout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3659,10 +3661,10 @@ net\ssh\libssh2\session_set_timeout(session := input_session; timeout := input_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `sock` | `int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | Struct LIBSSH2_SESSION, выделенная вызывающей программой и принадлежащая ей. |
+| `sock` | `int` | *Обязательно* должен содержать открытый и подключённый socket. |
 
 ```c
 LIBSSH2_DEPRECATED ( 1.2 . 8 , "Use libssh2_session_handshake()" ) LIBSSH2_API int libssh2_session_startup ( LIBSSH2_SESSION * session , int sock )
@@ -3674,9 +3676,9 @@ libssh2_session_startup
 
 **Результат:** 0 в случае успеха или ненулевое значение в случае неудачи.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `libssh2_session_startup`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
-Источник: [session.c:884](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L884) · [libssh2.h:670](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L670)
+Источник: [session.c:884](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L884) · [libssh2.h:670](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L670) · [session.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L890) · [session.c:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L891)
 
 
 <a id="method-capi_cfa87105ea531c6e"></a>
@@ -3684,11 +3686,11 @@ libssh2_session_startup
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `method_type` | `int` | Параметр исходного C-объявления. |
-| `algs` | `const char * * *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `method_type` | `int` | — |
+| `algs` | `c.lmx_systems_libssh2_readonly_char_8a51a405a6` | — |
 
 ```c
 LIBSSH2_API int libssh2_session_supported_algs ( LIBSSH2_SESSION * session , int method_type , const char * * * algs )
@@ -3704,10 +3706,10 @@ libssh2_session_supported_algs возвращает количество воз�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_session_supported_algs`](../net.lm2#L25630):**
 
 ```lm2
-net\ssh\libssh2\session_supported_algs(session := input_session; method_type := input_method_type; algs := input_algs)
+net\ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3720,9 +3722,9 @@ net\ssh\libssh2\session_supported_algs(session := input_session; method_type := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `LIBSSH2_SFTP_HANDLE *` | Параметр исходного C-объявления. |
+| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_close_handle ( LIBSSH2_SFTP_HANDLE * handle )
@@ -3734,10 +3736,10 @@ libssh2_sftp_close_handle
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_close_handle`](../net.lm2#L26412):**
 
 ```lm2
-net\ssh\libssh2\sftp_close_handle(handle := input_handle)
+net\ssh\libssh2\sftp_close_handle(input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3750,11 +3752,11 @@ net\ssh\libssh2\sftp_close_handle(handle := input_handle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `LIBSSH2_SFTP_HANDLE *` | Параметр исходного C-объявления. |
-| `attrs` | `LIBSSH2_SFTP_ATTRIBUTES *` | Параметр исходного C-объявления. |
-| `setstat` | `int` | Параметр исходного C-объявления. |
+| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `attrs` | `@c.LIBSSH2_SFTP_ATTRIBUTES` | — |
+| `setstat` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_fstat_ex ( LIBSSH2_SFTP_HANDLE * handle , LIBSSH2_SFTP_ATTRIBUTES * attrs , int setstat )
@@ -3764,10 +3766,10 @@ libssh2_sftp_fstat_ex Получить или установить статис�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_fstat_ex`](../net.lm2#L25865):**
 
 ```lm2
-net\ssh\libssh2\sftp_fstat_ex(handle := input_handle; attrs := input_attrs; setstat := input_setstat)
+net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3780,10 +3782,10 @@ net\ssh\libssh2\sftp_fstat_ex(handle := input_handle; attrs := input_attrs; sets
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `LIBSSH2_SFTP_HANDLE *` | Параметр исходного C-объявления. |
-| `st` | `LIBSSH2_SFTP_STATVFS *` | Параметр исходного C-объявления. |
+| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `st` | `@c.LIBSSH2_SFTP_STATVFS` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_fstatvfs ( LIBSSH2_SFTP_HANDLE * handle , LIBSSH2_SFTP_STATVFS * st )
@@ -3793,10 +3795,10 @@ libssh2_sftp_fstatvfs Получить пространство файловой
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_fstatvfs`](../net.lm2#L25879):**
 
 ```lm2
-net\ssh\libssh2\sftp_fstatvfs(handle := input_handle; st := input_st)
+net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3809,9 +3811,9 @@ net\ssh\libssh2\sftp_fstatvfs(handle := input_handle; st := input_st)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `LIBSSH2_SFTP_HANDLE *` | Параметр исходного C-объявления. |
+| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_fsync ( LIBSSH2_SFTP_HANDLE * handle )
@@ -3821,10 +3823,10 @@ libssh2_sftp_fsync Зафиксировать данные handle на диск�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_fsync`](../net.lm2#L26418):**
 
 ```lm2
-net\ssh\libssh2\sftp_fsync(handle := input_handle)
+net\ssh\libssh2\sftp_fsync(input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3837,9 +3839,9 @@ net\ssh\libssh2\sftp_fsync(handle := input_handle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `LIBSSH2_SFTP *` | Параметр исходного C-объявления. |
+| `sftp` | `@c.LIBSSH2_SFTP` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_sftp_get_channel ( LIBSSH2_SFTP * sftp )
@@ -3849,10 +3851,10 @@ libssh2_sftp_get_channel Верните канал sftp, тогда вызыва
 
 **Native result:** `LIBSSH2_CHANNEL *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_get_channel`](../net.lm2#L26391):**
 
 ```lm2
-net\ssh\libssh2\sftp_get_channel(sftp := input_sftp)
+net\ssh\libssh2\sftp_get_channel(input_sftp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3865,9 +3867,9 @@ net\ssh\libssh2\sftp_get_channel(sftp := input_sftp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_SFTP * libssh2_sftp_init ( LIBSSH2_SESSION * session )
@@ -3899,10 +3901,10 @@ fprintf(stderr, "libssh2_sftp_open().\n");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_init`](../net.lm2#L26350):**
 
 ```lm2
-net\ssh\libssh2\sftp_init(session := input_session)
+net\ssh\libssh2\sftp_init(input_session)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3915,9 +3917,9 @@ net\ssh\libssh2\sftp_init(session := input_session)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `LIBSSH2_SFTP *` | Параметр исходного C-объявления. |
+| `sftp` | `@c.LIBSSH2_SFTP` | — |
 
 ```c
 LIBSSH2_API unsigned long libssh2_sftp_last_error ( LIBSSH2_SFTP * sftp )
@@ -3947,10 +3949,10 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_last_error`](../net.lm2#L26371):**
 
 ```lm2
-net\ssh\libssh2\sftp_last_error(sftp := input_sftp)
+net\ssh\libssh2\sftp_last_error(input_sftp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3963,12 +3965,12 @@ net\ssh\libssh2\sftp_last_error(sftp := input_sftp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `LIBSSH2_SFTP *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `path_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `mode` | `long` | Параметр исходного C-объявления. |
+| `sftp` | `@c.LIBSSH2_SFTP` | — |
+| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `path_len` | `unsigned` | — |
+| `mode` | `c.long` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_mkdir_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len , long mode )
@@ -3978,10 +3980,10 @@ libssh2_sftp_mkdir_ex Создайте каталог SFTP.
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_mkdir_ex`](../net.lm2#L25952):**
 
 ```lm2
-net\ssh\libssh2\sftp_mkdir_ex(sftp := input_sftp; path := input_path; path_len := input_path_len; mode := input_mode)
+net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3994,14 +3996,14 @@ net\ssh\libssh2\sftp_mkdir_ex(sftp := input_sftp; path := input_path; path_len :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `LIBSSH2_SFTP *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `filename_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `flags` | `unsigned long` | Параметр исходного C-объявления. |
-| `mode` | `long` | Параметр исходного C-объявления. |
-| `open_type` | `int` | Параметр исходного C-объявления. |
+| `sftp` | `@c.LIBSSH2_SFTP` | — |
+| `filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `filename_len` | `unsigned` | — |
+| `flags` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
+| `mode` | `c.long` | — |
+| `open_type` | `int` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_SFTP_HANDLE * libssh2_sftp_open_ex ( LIBSSH2_SFTP * sftp , const char * filename , unsigned int filename_len , unsigned long flags , long mode , int open_type )
@@ -4013,10 +4015,10 @@ libssh2_sftp_open_ex
 
 **Native result:** `LIBSSH2_SFTP_HANDLE *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_open_ex`](../net.lm2#L26057):**
 
 ```lm2
-net\ssh\libssh2\sftp_open_ex(sftp := input_sftp; filename := input_filename; filename_len := input_filename_len; flags := input_flags; mode := input_mode; open_type := input_open_type)
+net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4029,15 +4031,15 @@ net\ssh\libssh2\sftp_open_ex(sftp := input_sftp; filename := input_filename; fil
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `LIBSSH2_SFTP *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `filename_len` | `size_t` | Параметр исходного C-объявления. |
-| `flags` | `unsigned long` | Параметр исходного C-объявления. |
-| `mode` | `long` | Параметр исходного C-объявления. |
-| `open_type` | `int` | Параметр исходного C-объявления. |
-| `attrs` | `LIBSSH2_SFTP_ATTRIBUTES *` | Параметр исходного C-объявления. |
+| `sftp` | `@c.LIBSSH2_SFTP` | — |
+| `filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `filename_len` | `size_t` | — |
+| `flags` | `c.lmx_systems_libssh2_unsigned_long_c80b636ed2` | — |
+| `mode` | `c.long` | — |
+| `open_type` | `int` | — |
+| `attrs` | `@c.LIBSSH2_SFTP_ATTRIBUTES` | — |
 
 ```c
 LIBSSH2_API LIBSSH2_SFTP_HANDLE * libssh2_sftp_open_ex_r ( LIBSSH2_SFTP * sftp , const char * filename , size_t filename_len , unsigned long flags , long mode , int open_type , LIBSSH2_SFTP_ATTRIBUTES * attrs )
@@ -4047,10 +4049,10 @@ libssh2_sftp_open_ex_r
 
 **Native result:** `LIBSSH2_SFTP_HANDLE *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_open_ex_r`](../net.lm2#L25975):**
 
 ```lm2
-net\ssh\libssh2\sftp_open_ex_r(sftp := input_sftp; filename := input_filename; filename_len := input_filename_len; flags := input_flags; mode := input_mode; open_type := input_open_type; attrs := input_attrs)
+net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4063,13 +4065,13 @@ net\ssh\libssh2\sftp_open_ex_r(sftp := input_sftp; filename := input_filename; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `LIBSSH2_SFTP *` | Параметр исходного C-объявления. |
-| `source_filename` | `const char *` | Параметр исходного C-объявления. |
-| `srouce_filename_len` | `size_t` | Параметр исходного C-объявления. |
-| `dest_filename` | `const char *` | Параметр исходного C-объявления. |
-| `dest_filename_len` | `size_t` | Параметр исходного C-объявления. |
+| `sftp` | `@c.LIBSSH2_SFTP` | — |
+| `source_filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `srouce_filename_len` | `size_t` | — |
+| `dest_filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `dest_filename_len` | `size_t` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_posix_rename_ex ( LIBSSH2_SFTP * sftp , const char * source_filename , size_t srouce_filename_len , const char * dest_filename , size_t dest_filename_len )
@@ -4079,10 +4081,10 @@ libssh2_sftp_posix_rename_ex Переименуйте файл на удален
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_posix_rename_ex`](../net.lm2#L26036):**
 
 ```lm2
-net\ssh\libssh2\sftp_posix_rename_ex(sftp := input_sftp; source_filename := input_source_filename; srouce_filename_len := input_srouce_filename_len; dest_filename := input_dest_filename; dest_filename_len := input_dest_filename_len)
+net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4095,11 +4097,11 @@ net\ssh\libssh2\sftp_posix_rename_ex(sftp := input_sftp; source_filename := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `LIBSSH2_SFTP_HANDLE *` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `buffer_maxlen` | `size_t` | Параметр исходного C-объявления. |
+| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `buffer` | `@char` | — |
+| `buffer_maxlen` | `size_t` | — |
 
 ```c
 LIBSSH2_API ssize_t libssh2_sftp_read ( LIBSSH2_SFTP_HANDLE * handle , char * buffer , size_t buffer_maxlen )
@@ -4129,10 +4131,10 @@ libssh2_sftp_read Чтение из file handle SFTP.
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_read`](../net.lm2#L25894):**
 
 ```lm2
-net\ssh\libssh2\sftp_read(handle := input_handle; buffer := input_buffer; buffer_maxlen := input_buffer_maxlen)
+net\ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4145,14 +4147,14 @@ net\ssh\libssh2\sftp_read(handle := input_handle; buffer := input_buffer; buffer
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `LIBSSH2_SFTP_HANDLE *` | Параметр исходного C-объявления. |
-| `buffer_maxlen` | `\ char *` | Параметр исходного C-объявления. |
-| `longentry` | `size_t` | Параметр исходного C-объявления. |
-| `longentry_maxlen` | `char *` | Параметр исходного C-объявления. |
-| `attrs` | `size_t` | Параметр исходного C-объявления. |
-| `attrs` | `LIBSSH2_SFTP_ATTRIBUTES *` | Параметр исходного C-объявления. |
+| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `buffer` | `@char` | — |
+| `buffer_maxlen` | `size_t` | — |
+| `longentry` | `@char` | — |
+| `longentry_maxlen` | `size_t` | — |
+| `attrs` | `@c.LIBSSH2_SFTP_ATTRIBUTES` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_readdir_ex ( LIBSSH2_SFTP_HANDLE * handle , \ char * buffer , size_t buffer_maxlen , char * longentry , size_t longentry_maxlen , LIBSSH2_SFTP_ATTRIBUTES * attrs )
@@ -4160,7 +4162,7 @@ LIBSSH2_API int libssh2_sftp_readdir_ex ( LIBSSH2_SFTP_HANDLE * handle , \ char 
 
 **Native result:** `int`.
 
-**Форма вызова:** argument buffer: неподдерживаемый спецификатор type C
+**Форма вызова `libssh2_sftp_readdir_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
 Источник: [libssh2_sftp.h:258](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L258)
 
@@ -4172,14 +4174,14 @@ LIBSSH2_API int libssh2_sftp_readdir_ex ( LIBSSH2_SFTP_HANDLE * handle , \ char 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `LIBSSH2_SFTP *` | Параметр исходного C-объявления. |
-| `source_filename` | `const char *` | Параметр исходного C-объявления. |
-| `srouce_filename_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `dest_filename` | `const char *` | Параметр исходного C-объявления. |
-| `dest_filename_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `flags` | `long` | Параметр исходного C-объявления. |
+| `sftp` | `@c.LIBSSH2_SFTP` | — |
+| `source_filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `srouce_filename_len` | `unsigned` | — |
+| `dest_filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `dest_filename_len` | `unsigned` | — |
+| `flags` | `c.long` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_rename_ex ( LIBSSH2_SFTP * sftp , const char * source_filename , unsigned int srouce_filename_len , const char * dest_filename , unsigned int dest_filename_len , long flags )
@@ -4191,10 +4193,10 @@ libssh2_sftp_rename_ex Переименование файла на удален
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_rename_ex`](../net.lm2#L26017):**
 
 ```lm2
-net\ssh\libssh2\sftp_rename_ex(sftp := input_sftp; source_filename := input_source_filename; srouce_filename_len := input_srouce_filename_len; dest_filename := input_dest_filename; dest_filename_len := input_dest_filename_len; flags := input_flags)
+net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4207,11 +4209,11 @@ net\ssh\libssh2\sftp_rename_ex(sftp := input_sftp; source_filename := input_sour
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `LIBSSH2_SFTP *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `path_len` | `unsigned int` | Параметр исходного C-объявления. |
+| `sftp` | `@c.LIBSSH2_SFTP` | — |
+| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `path_len` | `unsigned` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_rmdir_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len )
@@ -4221,10 +4223,10 @@ libssh2_sftp_rmdir_ex Удалить каталог
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_rmdir_ex`](../net.lm2#L25935):**
 
 ```lm2
-net\ssh\libssh2\sftp_rmdir_ex(sftp := input_sftp; path := input_path; path_len := input_path_len)
+net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4237,10 +4239,10 @@ net\ssh\libssh2\sftp_rmdir_ex(sftp := input_sftp; path := input_path; path_len :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `LIBSSH2_SFTP_HANDLE *` | Параметр исходного C-объявления. |
-| `offset` | `size_t` | Параметр исходного C-объявления. |
+| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `offset` | `size_t` | — |
 
 ```c
 LIBSSH2_API void libssh2_sftp_seek ( LIBSSH2_SFTP_HANDLE * handle , size_t offset )
@@ -4250,10 +4252,10 @@ libssh2_sftp_seek Установить pointer чтения/записи в пр
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_seek`](../net.lm2#L25906):**
 
 ```lm2
-net\ssh\libssh2\sftp_seek(handle := input_handle; offset := input_offset)
+net\ssh\libssh2\sftp_seek(input_handle input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4266,10 +4268,10 @@ net\ssh\libssh2\sftp_seek(handle := input_handle; offset := input_offset)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `LIBSSH2_SFTP_HANDLE *` | Параметр исходного C-объявления. |
-| `offset` | `libssh2_uint64_t` | Параметр исходного C-объявления. |
+| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `offset` | `c.libssh2_uint64_t` | — |
 
 ```c
 LIBSSH2_API void libssh2_sftp_seek64 ( LIBSSH2_SFTP_HANDLE * handle , libssh2_uint64_t offset )
@@ -4279,10 +4281,10 @@ libssh2_sftp_seek64 Установить pointer чтения/записи в п
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_seek64`](../net.lm2#L25835):**
 
 ```lm2
-net\ssh\libssh2\sftp_seek64(handle := input_handle; offset := input_offset)
+net\ssh\libssh2\sftp_seek64(input_handle input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4295,9 +4297,9 @@ net\ssh\libssh2\sftp_seek64(handle := input_handle; offset := input_offset)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `LIBSSH2_SFTP *` | Параметр исходного C-объявления. |
+| `sftp` | `@c.LIBSSH2_SFTP` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_shutdown ( LIBSSH2_SFTP * sftp )
@@ -4327,10 +4329,10 @@ shutdown:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_shutdown`](../net.lm2#L26381):**
 
 ```lm2
-net\ssh\libssh2\sftp_shutdown(sftp := input_sftp)
+net\ssh\libssh2\sftp_shutdown(input_sftp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4343,13 +4345,13 @@ net\ssh\libssh2\sftp_shutdown(sftp := input_sftp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `LIBSSH2_SFTP *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `path_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `stat_type` | `int` | Параметр исходного C-объявления. |
-| `attrs` | `LIBSSH2_SFTP_ATTRIBUTES *` | Параметр исходного C-объявления. |
+| `sftp` | `@c.LIBSSH2_SFTP` | — |
+| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `path_len` | `unsigned` | — |
+| `stat_type` | `int` | — |
+| `attrs` | `@c.LIBSSH2_SFTP_ATTRIBUTES` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_stat_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len , int stat_type , LIBSSH2_SFTP_ATTRIBUTES * attrs )
@@ -4359,10 +4361,10 @@ libssh2_sftp_stat_ex Статус файла или символической �
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_stat_ex`](../net.lm2#L26094):**
 
 ```lm2
-net\ssh\libssh2\sftp_stat_ex(sftp := input_sftp; path := input_path; path_len := input_path_len; stat_type := input_stat_type; attrs := input_attrs)
+net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4375,12 +4377,12 @@ net\ssh\libssh2\sftp_stat_ex(sftp := input_sftp; path := input_path; path_len :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `LIBSSH2_SFTP *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `path_len` | `size_t` | Параметр исходного C-объявления. |
-| `st` | `LIBSSH2_SFTP_STATVFS *` | Параметр исходного C-объявления. |
+| `sftp` | `@c.LIBSSH2_SFTP` | — |
+| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `path_len` | `size_t` | — |
+| `st` | `@c.LIBSSH2_SFTP_STATVFS` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_statvfs ( LIBSSH2_SFTP * sftp , const char * path , size_t path_len , LIBSSH2_SFTP_STATVFS * st )
@@ -4390,10 +4392,10 @@ libssh2_sftp_statvfs_ex Получить пространство файлово
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_statvfs`](../net.lm2#L26075):**
 
 ```lm2
-net\ssh\libssh2\sftp_statvfs(sftp := input_sftp; path := input_path; path_len := input_path_len; st := input_st)
+net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4406,14 +4408,14 @@ net\ssh\libssh2\sftp_statvfs(sftp := input_sftp; path := input_path; path_len :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `LIBSSH2_SFTP *` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `path_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `target` | `char *` | Параметр исходного C-объявления. |
-| `target_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `link_type` | `int` | Параметр исходного C-объявления. |
+| `sftp` | `@c.LIBSSH2_SFTP` | — |
+| `path` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `path_len` | `unsigned` | — |
+| `target` | `@char` | — |
+| `target_len` | `unsigned` | — |
+| `link_type` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_symlink_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len , char * target , unsigned int target_len , int link_type )
@@ -4423,10 +4425,10 @@ libssh2_sftp_symlink_ex Чтение или установка символич�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_symlink_ex`](../net.lm2#L25996):**
 
 ```lm2
-net\ssh\libssh2\sftp_symlink_ex(sftp := input_sftp; path := input_path; path_len := input_path_len; target := input_target; target_len := input_target_len; link_type := input_link_type)
+net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4439,9 +4441,9 @@ net\ssh\libssh2\sftp_symlink_ex(sftp := input_sftp; path := input_path; path_len
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `LIBSSH2_SFTP_HANDLE *` | Параметр исходного C-объявления. |
+| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
 
 ```c
 LIBSSH2_API size_t libssh2_sftp_tell ( LIBSSH2_SFTP_HANDLE * handle )
@@ -4451,10 +4453,10 @@ libssh2_sftp_tell Возвращает текущее offset pointer чтени�
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_tell`](../net.lm2#L26428):**
 
 ```lm2
-net\ssh\libssh2\sftp_tell(handle := input_handle)
+net\ssh\libssh2\sftp_tell(input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4467,9 +4469,9 @@ net\ssh\libssh2\sftp_tell(handle := input_handle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `LIBSSH2_SFTP_HANDLE *` | Параметр исходного C-объявления. |
+| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
 
 ```c
 LIBSSH2_API libssh2_uint64_t libssh2_sftp_tell64 ( LIBSSH2_SFTP_HANDLE * handle )
@@ -4479,10 +4481,10 @@ libssh2_sftp_tell64 Возвращает текущее offset pointer чтен�
 
 **Native result:** `libssh2_uint64_t`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_tell64`](../net.lm2#L26402):**
 
 ```lm2
-net\ssh\libssh2\sftp_tell64(handle := input_handle)
+net\ssh\libssh2\sftp_tell64(input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4495,11 +4497,11 @@ net\ssh\libssh2\sftp_tell64(handle := input_handle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sftp` | `LIBSSH2_SFTP *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `filename_len` | `unsigned int` | Параметр исходного C-объявления. |
+| `sftp` | `@c.LIBSSH2_SFTP` | — |
+| `filename` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `filename_len` | `unsigned` | — |
 
 ```c
 LIBSSH2_API int libssh2_sftp_unlink_ex ( LIBSSH2_SFTP * sftp , const char * filename , unsigned int filename_len )
@@ -4509,10 +4511,10 @@ libssh2_sftp_unlink_ex Удалить файл с удаленного серв�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_unlink_ex`](../net.lm2#L25921):**
 
 ```lm2
-net\ssh\libssh2\sftp_unlink_ex(sftp := input_sftp; filename := input_filename; filename_len := input_filename_len)
+net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4525,11 +4527,11 @@ net\ssh\libssh2\sftp_unlink_ex(sftp := input_sftp; filename := input_filename; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `LIBSSH2_SFTP_HANDLE *` | Параметр исходного C-объявления. |
-| `buffer` | `const char *` | Параметр исходного C-объявления. |
-| `count` | `size_t` | Параметр исходного C-объявления. |
+| `handle` | `@c.LIBSSH2_SFTP_HANDLE` | — |
+| `buffer` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `count` | `size_t` | — |
 
 ```c
 LIBSSH2_API ssize_t libssh2_sftp_write ( LIBSSH2_SFTP_HANDLE * handle , const char * buffer , size_t count )
@@ -4539,10 +4541,10 @@ libssh2_sftp_write Запись данных в file handle.
 
 **Native result:** `ssize_t`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sftp_write`](../net.lm2#L25850):**
 
 ```lm2
-net\ssh\libssh2\sftp_write(handle := input_handle; buffer := input_buffer; count := input_count)
+net\ssh\libssh2\sftp_write(input_handle input_buffer input_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4555,14 +4557,14 @@ net\ssh\libssh2\sftp_write(handle := input_handle; buffer := input_buffer; count
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `sig` | `unsigned char * *` | Параметр исходного C-объявления. |
-| `sig_len` | `size_t *` | Параметр исходного C-объявления. |
-| `data` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `data_len` | `size_t` | Параметр исходного C-объявления. |
-| `abstract` | `void * *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `sig` | `c.lmx_systems_libssh2_unsigned_char_a073358b9a` | — |
+| `sig_len` | `@size_t` | — |
+| `data` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
+| `data_len` | `size_t` | — |
+| `abstract` | `@@` | — |
 
 ```c
 int libssh2_sign_sk ( LIBSSH2_SESSION * session , unsigned char * * sig , size_t * sig_len , const unsigned char * data , size_t data_len , void * * abstract )
@@ -4570,10 +4572,10 @@ int libssh2_sign_sk ( LIBSSH2_SESSION * session , unsigned char * * sig , size_t
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_sign_sk`](../net.lm2#L25548):**
 
 ```lm2
-net\ssh\libssh2\sign_sk(session := input_session; sig := input_sig; sig_len := input_sig_len; data := input_data; data_len := input_data_len; abstract := input_abstract)
+net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4588,10 +4590,10 @@ net\ssh\libssh2\sign_sk(session := input_session; sig := input_sig; sig_len := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `bitmask` | `int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `bitmask` | `int` | — |
 
 ```c
 LIBSSH2_API int libssh2_trace ( LIBSSH2_SESSION * session , int bitmask )
@@ -4621,10 +4623,10 @@ LIBSSH2_API int libssh2_trace ( LIBSSH2_SESSION * session , int bitmask )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_trace`](../net.lm2#L25580):**
 
 ```lm2
-net\ssh\libssh2\trace(session := input_session; bitmask := input_bitmask)
+net\ssh\libssh2\trace(input_session input_bitmask)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4637,11 +4639,11 @@ net\ssh\libssh2\trace(session := input_session; bitmask := input_bitmask)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `context` | `void *` | Параметр исходного C-объявления. |
-| `callback` | `libssh2_trace_handler_func` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `context` | `@` | — |
+| `callback` | `c.libssh2_trace_handler_func` | — |
 
 ```c
 LIBSSH2_API int libssh2_trace_sethandler ( LIBSSH2_SESSION * session , void * context , libssh2_trace_handler_func callback )
@@ -4649,10 +4651,10 @@ LIBSSH2_API int libssh2_trace_sethandler ( LIBSSH2_SESSION * session , void * co
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_trace_sethandler`](../net.lm2#L25746):**
 
 ```lm2
-net\ssh\libssh2\trace_sethandler(session := input_session; context := input_context; callback := input_callback)
+net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4667,9 +4669,9 @@ net\ssh\libssh2\trace_sethandler(session := input_session; context := input_cont
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
 
 ```c
 LIBSSH2_API int libssh2_userauth_authenticated ( LIBSSH2_SESSION * session )
@@ -4679,10 +4681,10 @@ libssh2_userauth_authenticated
 
 **Результат:** 0, если еще не аутентифицирован 1, если аутентифицирован уже
 
-**Форма вызова:**
+**Форма вызова [`libssh2_userauth_authenticated`](../net.lm2#L26310):**
 
 ```lm2
-net\ssh\libssh2\userauth_authenticated(session := input_session)
+net\ssh\libssh2\userauth_authenticated(input_session)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4695,10 +4697,10 @@ net\ssh\libssh2\userauth_authenticated(session := input_session)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `banner` | `char * *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `banner` | `@@char` | — |
 
 ```c
 LIBSSH2_API int libssh2_userauth_banner ( LIBSSH2_SESSION * session , char * * banner )
@@ -4711,10 +4713,10 @@ libssh2_userauth_banner
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_userauth_banner`](../net.lm2#L25772):**
 
 ```lm2
-net\ssh\libssh2\userauth_banner(session := input_session; banner := input_banner)
+net\ssh\libssh2\userauth_banner(input_session input_banner)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4727,18 +4729,18 @@ net\ssh\libssh2\userauth_banner(session := input_session; banner := input_banner
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `username` | `const char *` | Параметр исходного C-объявления. |
-| `username_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `publickey` | `const char *` | Параметр исходного C-объявления. |
-| `privatekey` | `const char *` | Параметр исходного C-объявления. |
-| `passphrase` | `const char *` | Параметр исходного C-объявления. |
-| `hostname` | `const char *` | Параметр исходного C-объявления. |
-| `hostname_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `local_username` | `const char *` | Параметр исходного C-объявления. |
-| `local_username_len` | `unsigned int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `username_len` | `unsigned` | — |
+| `publickey` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `privatekey` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `passphrase` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `hostname` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `hostname_len` | `unsigned` | — |
+| `local_username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `local_username_len` | `unsigned` | — |
 
 ```c
 LIBSSH2_API int libssh2_userauth_hostbased_fromfile_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , const char * publickey , const char * privatekey , const char * passphrase , const char * hostname , unsigned int hostname_len , const char * local_username , unsigned int local_username_len )
@@ -4748,10 +4750,10 @@ libssh2_userauth_hostbased_fromfile_ex Аутентификация с испо�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_userauth_hostbased_fromfile_ex`](../net.lm2#L25397):**
 
 ```lm2
-net\ssh\libssh2\userauth_hostbased_fromfile_ex(session := input_session; username := input_username; username_len := input_username_len; publickey := input_publickey; privatekey := input_privatekey; passphrase := input_passphrase; hostname := input_hostname; hostname_len := input_hostname_len; local_username := input_local_username; local_username_len := input_local_username_len)
+net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4764,12 +4766,12 @@ net\ssh\libssh2\userauth_hostbased_fromfile_ex(session := input_session; usernam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `username` | `const char *` | Параметр исходного C-объявления. |
-| `username_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `response_callback` | `LIBSSH2_USERAUTH_KBDINT_RESPONSE_FUNC ( ( * ) )` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `username_len` | `unsigned` | — |
+| `response_callback` | `c.lmx_systems_libssh2_void_readonly_char_name_int_name_len_readonly_ch_1c41b396ba` | — |
 
 ```c
 LIBSSH2_API int libssh2_userauth_keyboard_interactive_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , LIBSSH2_USERAUTH_KBDINT_RESPONSE_FUNC ( ( * response_callback ) ) )
@@ -4783,7 +4785,7 @@ libssh2_userauth_keyboard_interactive_ex
 
 **Native result:** `int`.
 
-**Форма вызова:** argument response_callback: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `libssh2_userauth_keyboard_interactive_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
 Источник: [userauth.c:2368](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2368) · [libssh2.h:788](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L788) · [libssh2.h:795](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L795)
 
@@ -4793,11 +4795,11 @@ libssh2_userauth_keyboard_interactive_ex
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `username` | `const char *` | Параметр исходного C-объявления. |
-| `username_len` | `unsigned int` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `username_len` | `unsigned` | — |
 
 ```c
 LIBSSH2_API char * libssh2_userauth_list ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len )
@@ -4831,10 +4833,10 @@ if(userauthlist) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_userauth_list`](../net.lm2#L25528):**
 
 ```lm2
-net\ssh\libssh2\userauth_list(session := input_session; username := input_username; username_len := input_username_len)
+net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4847,14 +4849,14 @@ net\ssh\libssh2\userauth_list(session := input_session; username := input_userna
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `username` | `const char *` | Параметр исходного C-объявления. |
-| `username_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `password` | `const char *` | Параметр исходного C-объявления. |
-| `password_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `passwd_change_cb` | `LIBSSH2_PASSWD_CHANGEREQ_FUNC ( ( * ) )` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `username_len` | `unsigned` | — |
+| `password` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `password_len` | `unsigned` | — |
+| `passwd_change_cb` | `c.lmx_systems_libssh2_void_LIBSSH2_SESSION_session_char_newpw_int_newp_ea959c18c1` | — |
 
 ```c
 LIBSSH2_API int libssh2_userauth_password_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , const char * password , unsigned int password_len , LIBSSH2_PASSWD_CHANGEREQ_FUNC ( ( * passwd_change_cb ) ) )
@@ -4866,7 +4868,7 @@ libssh2_userauth_password_ex
 
 **Native result:** `int`.
 
-**Форма вызова:** argument passwd_change_cb: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `libssh2_userauth_password_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
 Источник: [userauth.c:541](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L541) · [libssh2.h:717](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L717)
 
@@ -4876,14 +4878,14 @@ libssh2_userauth_password_ex
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `username` | `const char *` | Параметр исходного C-объявления. |
-| `pubkeydata` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `pubkeydata_len` | `size_t` | Параметр исходного C-объявления. |
-| `abstract` | `LIBSSH2_USERAUTH_PUBLICKEY_SIGN_FUNC ( ( * ) )` | Параметр исходного C-объявления. |
-| `abstract` | `void * *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `pubkeydata` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
+| `pubkeydata_len` | `size_t` | — |
+| `sign_callback` | `c.lmx_systems_libssh2_int_LIBSSH2_SESSION_session_unsigned_char_sig_si_1d574d29e8` | — |
+| `abstract` | `@@` | — |
 
 ```c
 LIBSSH2_API int libssh2_userauth_publickey ( LIBSSH2_SESSION * session , const char * username , const unsigned char * pubkeydata , size_t pubkeydata_len , LIBSSH2_USERAUTH_PUBLICKEY_SIGN_FUNC ( ( * sign_callback ) ) , void * * abstract )
@@ -4893,7 +4895,7 @@ libssh2_userauth_publickey_ex Аутентификация с использов
 
 **Native result:** `int`.
 
-**Форма вызова:** argument sign_callback: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `libssh2_userauth_publickey`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
 Источник: [userauth.c:2068](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2068) · [libssh2.h:747](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L747)
 
@@ -4903,14 +4905,14 @@ libssh2_userauth_publickey_ex Аутентификация с использов
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `username` | `const char *` | Параметр исходного C-объявления. |
-| `username_len` | `unsigned int` | Параметр исходного C-объявления. |
-| `publickey` | `const char *` | Параметр исходного C-объявления. |
-| `privatekey` | `const char *` | Параметр исходного C-объявления. |
-| `passphrase` | `const char *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `username_len` | `unsigned` | — |
+| `publickey` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `privatekey` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `passphrase` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
 
 ```c
 LIBSSH2_API int libssh2_userauth_publickey_fromfile_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , const char * publickey , const char * privatekey , const char * passphrase )
@@ -4920,10 +4922,10 @@ libssh2_userauth_publickey_fromfile_ex Аутентификация с испо�
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_userauth_publickey_fromfile_ex`](../net.lm2#L25311):**
 
 ```lm2
-net\ssh\libssh2\userauth_publickey_fromfile_ex(session := input_session; username := input_username; username_len := input_username_len; publickey := input_publickey; privatekey := input_privatekey; passphrase := input_passphrase)
+net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4936,16 +4938,16 @@ net\ssh\libssh2\userauth_publickey_fromfile_ex(session := input_session; usernam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `username` | `const char *` | Параметр исходного C-объявления. |
-| `username_len` | `size_t` | Параметр исходного C-объявления. |
-| `publickeyfiledata` | `const char *` | Параметр исходного C-объявления. |
-| `publickeyfiledata_len` | `size_t` | Параметр исходного C-объявления. |
-| `privatekeyfiledata` | `const char *` | Параметр исходного C-объявления. |
-| `privatekeyfiledata_len` | `size_t` | Параметр исходного C-объявления. |
-| `passphrase` | `const char *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `username_len` | `size_t` | — |
+| `publickeyfiledata` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `publickeyfiledata_len` | `size_t` | — |
+| `privatekeyfiledata` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `privatekeyfiledata_len` | `size_t` | — |
+| `passphrase` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
 
 ```c
 LIBSSH2_API int libssh2_userauth_publickey_frommemory ( LIBSSH2_SESSION * session , const char * username , size_t username_len , const char * publickeyfiledata , size_t publickeyfiledata_len , const char * privatekeyfiledata , size_t privatekeyfiledata_len , const char * passphrase )
@@ -4955,10 +4957,10 @@ libssh2_userauth_publickey_frommemory Аутентификация с испол
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_userauth_publickey_frommemory`](../net.lm2#L25422):**
 
 ```lm2
-net\ssh\libssh2\userauth_publickey_frommemory(session := input_session; username := input_username; username_len := input_username_len; publickeyfiledata := input_publickeyfiledata; publickeyfiledata_len := input_publickeyfiledata_len; privatekeyfiledata := input_privatekeyfiledata; privatekeyfiledata_len := input_privatekeyfiledata_len; passphrase := input_passphrase)
+net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4971,18 +4973,18 @@ net\ssh\libssh2\userauth_publickey_frommemory(session := input_session; username
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `session` | `LIBSSH2_SESSION *` | Параметр исходного C-объявления. |
-| `username` | `const char *` | Параметр исходного C-объявления. |
-| `username_len` | `size_t` | Параметр исходного C-объявления. |
-| `pubkeydata` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `pubkeydata_len` | `size_t` | Параметр исходного C-объявления. |
-| `privatekeydata` | `const char *` | Параметр исходного C-объявления. |
-| `privatekeydata_len` | `size_t` | Параметр исходного C-объявления. |
-| `passphrase` | `const char *` | Параметр исходного C-объявления. |
-| `abstract` | `LIBSSH2_USERAUTH_SK_SIGN_FUNC ( ( * ) )` | Параметр исходного C-объявления. |
-| `abstract` | `void * *` | Параметр исходного C-объявления. |
+| `session` | `@c.LIBSSH2_SESSION` | — |
+| `username` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `username_len` | `size_t` | — |
+| `pubkeydata` | `c.lmx_systems_libssh2_readonly_unsigned_char_ec11ecca2b` | — |
+| `pubkeydata_len` | `size_t` | — |
+| `privatekeydata` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `privatekeydata_len` | `size_t` | — |
+| `passphrase` | `c.lmx_systems_libssh2_readonly_char_b29abb2139` | — |
+| `sign_callback` | `c.lmx_systems_libssh2_int_LIBSSH2_SESSION_session_LIBSSH2_SK_SIG_INFO__2b95cfb49b` | — |
+| `abstract` | `@@` | — |
 
 ```c
 LIBSSH2_API int libssh2_userauth_publickey_sk ( LIBSSH2_SESSION * session , const char * username , size_t username_len , const unsigned char * pubkeydata , size_t pubkeydata_len , const char * privatekeydata , size_t privatekeydata_len , const char * passphrase , LIBSSH2_USERAUTH_SK_SIGN_FUNC ( ( * sign_callback ) ) , void * * abstract )
@@ -4994,7 +4996,7 @@ libssh2_userauth_publickey_sk
 
 **Native result:** `int`.
 
-**Форма вызова:** argument sign_callback: составное объявление C необходимо уточнить по исходникам
+**Форма вызова `libssh2_userauth_publickey_sk`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
 Источник: [userauth.c:2387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2387) · [libssh2.h:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L808)
 
@@ -5004,9 +5006,9 @@ libssh2_userauth_publickey_sk
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `req_version_num` | `int` | Параметр исходного C-объявления. |
+| `req_version_num` | `int` | — |
 
 ```c
 LIBSSH2_API const char * libssh2_version ( int req_version_num )
@@ -5014,10 +5016,10 @@ LIBSSH2_API const char * libssh2_version ( int req_version_num )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`libssh2_version`](../net.lm2#L24668):**
 
 ```lm2
-net\ssh\libssh2\version(req_version_num := input_req_version_num)
+net\ssh\libssh2\version(input_req_version_num)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

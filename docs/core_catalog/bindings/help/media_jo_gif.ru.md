@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_b51b879aeb0dccae"></a>
 ## `jo_gif_end`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `jo_gif_t *` | Параметр исходного C-объявления. |
+| `gif` | `@c.jo_gif_t` | — |
 
 ```c
 extern void jo_gif_end ( jo_gif_t * gif )
@@ -21,10 +23,10 @@ extern void jo_gif_end ( jo_gif_t * gif )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`jo_gif_end`](../image.lm2#L59812):**
 
 ```lm2
-image\jo_gif\jo_gif_end(gif := input_gif)
+image\jo_gif\jo_gif_end(input_gif)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,12 +39,12 @@ image\jo_gif\jo_gif_end(gif := input_gif)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `gif` | `jo_gif_t *` | Параметр исходного C-объявления. |
-| `rgba` | `unsigned char *` | Параметр исходного C-объявления. |
-| `delayCsec` | `short` | Параметр исходного C-объявления. |
-| `localPalette` | `bool` | Параметр исходного C-объявления. |
+| `gif` | `@c.jo_gif_t` | — |
+| `rgba` | `c.lmx_media_jo_gif_unsigned_char_7868052dbf` | — |
+| `delayCsec` | `c.short` | — |
+| `localPalette` | `c.bool` | — |
 
 ```c
 extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCsec , bool localPalette )
@@ -52,10 +54,10 @@ extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCs
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`jo_gif_frame`](../image.lm2#L59802):**
 
 ```lm2
-image\jo_gif\jo_gif_frame(gif := input_gif; rgba := input_rgba; delayCsec := input_delayCsec; localPalette := input_localPalette)
+image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,13 +70,13 @@ image\jo_gif\jo_gif_frame(gif := input_gif; rgba := input_rgba; delayCsec := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `width` | `short` | Параметр исходного C-объявления. |
-| `height` | `short` | Параметр исходного C-объявления. |
-| `repeat` | `short` | Параметр исходного C-объявления. |
-| `palSize` | `int` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_media_jo_gif_readonly_char_ba6cb8fedb` | — |
+| `width` | `c.short` | — |
+| `height` | `c.short` | — |
+| `repeat` | `c.short` | — |
+| `palSize` | `int` | — |
 
 ```c
 extern jo_gif_t jo_gif_start ( const char * filename , short width , short height , short repeat , int palSize )
@@ -84,10 +86,10 @@ extern jo_gif_t jo_gif_start ( const char * filename , short width , short heigh
 
 **Native result:** `jo_gif_t`.
 
-**Форма вызова:**
+**Форма вызова [`jo_gif_start`](../image.lm2#L59784):**
 
 ```lm2
-image\jo_gif\jo_gif_start(filename := input_filename; width := input_width; height := input_height; repeat := input_repeat; palSize := input_palSize)
+image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

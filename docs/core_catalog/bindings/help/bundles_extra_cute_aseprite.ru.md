@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_eb71cc28916198ee"></a>
 ## `cute_aseprite_free`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aseprite` | `ase_t *` | Параметр исходного C-объявления. |
+| `aseprite` | `@c.ase_t` | — |
 
 ```c
 void cute_aseprite_free ( ase_t * aseprite )
@@ -19,10 +21,10 @@ void cute_aseprite_free ( ase_t * aseprite )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_aseprite_free`](../image.lm2#L67713):**
 
 ```lm2
-image\sprite\cute_aseprite\cute_aseprite_free(aseprite := input_aseprite)
+image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,10 +39,10 @@ image\sprite\cute_aseprite\cute_aseprite_free(aseprite := input_aseprite)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `mem_ctx` | `void *` | Параметр исходного C-объявления. |
+| `path` | `c.lmx_bundles_extra_cute_aseprite_readonly_char_c40be75f2c` | — |
+| `mem_ctx` | `@` | — |
 
 ```c
 ase_t * cute_aseprite_load_from_file ( const char * path , void * mem_ctx )
@@ -48,10 +50,10 @@ ase_t * cute_aseprite_load_from_file ( const char * path , void * mem_ctx )
 
 **Native result:** `ase_t *`.
 
-**Форма вызова:**
+**Форма вызова [`cute_aseprite_load_from_file`](../image.lm2#L67690):**
 
 ```lm2
-image\sprite\cute_aseprite\cute_aseprite_load_from_file(path := input_path; mem_ctx := input_mem_ctx)
+image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -66,11 +68,11 @@ image\sprite\cute_aseprite\cute_aseprite_load_from_file(path := input_path; mem_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memory` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `int` | Параметр исходного C-объявления. |
-| `mem_ctx` | `void *` | Параметр исходного C-объявления. |
+| `memory` | `c.lmx_bundles_extra_cute_aseprite_readonly_void_dcf2a6eae8` | — |
+| `size` | `int` | — |
+| `mem_ctx` | `@` | — |
 
 ```c
 ase_t * cute_aseprite_load_from_memory ( const void * memory , int size , void * mem_ctx )
@@ -78,10 +80,10 @@ ase_t * cute_aseprite_load_from_memory ( const void * memory , int size , void *
 
 **Native result:** `ase_t *`.
 
-**Форма вызова:**
+**Форма вызова [`cute_aseprite_load_from_memory`](../image.lm2#L67704):**
 
 ```lm2
-image\sprite\cute_aseprite\cute_aseprite_load_from_memory(memory := input_memory; size := input_size; mem_ctx := input_mem_ctx)
+image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

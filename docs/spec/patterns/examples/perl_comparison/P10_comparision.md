@@ -64,7 +64,7 @@ Example:
             while: j < length(out) && \out[j]\[0] != items[i]
                 j += 1
             if: j = length(out)
-                FxSeqPush\append(out; ((items[i]; 0) record))
+                FxSeqPush\append(out, ((items[i]; 0) record))
             @: row out[j]
             int: count \row[1]
             row[1] := ((count + 1) record)
@@ -88,7 +88,7 @@ Example:
     return: @
     run:
         throws: copy(@map\throws) copy(@groupBy\throws)
-        return: map(groupBy(items); @Frequency\row)
+        return: map(groupBy(items), @Frequency\row)
 ```
 
 [Полный исходник](source/lmx/P10.lm3). 192 непробельных символов; 11 непустых строк. Все объявления и Throws включены.

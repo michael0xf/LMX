@@ -4,16 +4,18 @@ Pinned source version: `R0.03 + official patch1 (2023-05-17; build view)`. Licen
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_ad25fd77f65640fe"></a>
 ## `jd_decomp`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jd` | `JDEC *` | Parameter of the source C declaration. |
-| `outfunc` | `int ( * ) ( JDEC * , void * , JRECT * )` | Parameter of the source C declaration. |
-| `scale` | `uint8_t` | Parameter of the source C declaration. |
+| `jd` | `@c.JDEC` | Initialized decompression object |
+| `outfunc` | `c.lmx_graphics_tjpgdec_int_JDEC_void_JRECT_5fd10576d8` | RGB output function |
+| `scale` | `c.uint8_t` | Output de-scaling factor (0 to 3) |
 
 ```c
 JRESULT jd_decomp ( JDEC * jd , int ( * outfunc ) ( JDEC * , void * , JRECT * ) , uint8_t scale )
@@ -21,17 +23,15 @@ JRESULT jd_decomp ( JDEC * jd , int ( * outfunc ) ( JDEC * , void * , JRECT * ) 
 
 **Native result:** `JRESULT`.
 
-**Call shape:**
+**Call shape [`jd_decomp`](../image.lm2#L73375):**
 
 ```lm2
-image\tjpgdec\jd_decomp(jd := input_jd; outfunc := input_outfunc; scale := input_scale)
+image\tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tjpgd.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.h#L95)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [tjpgd.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.h#L95) · [tjpgd.c:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c#L1119) · [tjpgd.c:1120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c#L1120) · [tjpgd.c:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c#L1121)
 
 
 <a id="method-capi_2d369764c2d816c7"></a>
@@ -39,13 +39,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `jd` | `JDEC *` | Parameter of the source C declaration. |
-| `infunc` | `size_t ( * ) ( JDEC * , uint8_t * , size_t )` | Parameter of the source C declaration. |
-| `pool` | `void *` | Parameter of the source C declaration. |
-| `sz_pool` | `size_t` | Parameter of the source C declaration. |
-| `dev` | `void *` | Parameter of the source C declaration. |
+| `jd` | `@c.JDEC` | Blank decompressor object |
+| `infunc` | `c.lmx_graphics_tjpgdec_size_t_JDEC_uint8_t_size_t_cf2deaacdf` | JPEG strem input function |
+| `pool` | `@` | Working buffer for the decompression session |
+| `sz_pool` | `size_t` | Size of working buffer |
+| `dev` | `@` | I/O device identifier for the session |
 
 ```c
 JRESULT jd_prepare ( JDEC * jd , size_t ( * infunc ) ( JDEC * , uint8_t * , size_t ) , void * pool , size_t sz_pool , void * dev )
@@ -55,12 +55,12 @@ TJpgDec API functions
 
 **Native result:** `JRESULT`.
 
-**Call shape:**
+**Call shape [`jd_prepare`](../image.lm2#L73394):**
 
 ```lm2
-image\tjpgdec\jd_prepare(jd := input_jd; infunc := input_infunc; pool := input_pool; sz_pool := input_sz_pool; dev := input_dev)
+image\tjpgdec\jd_prepare(input_jd input_infunc input_pool input_sz_pool input_dev)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [tjpgd.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.h#L93) · [tjpgd.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.h#L94)
+Source: [tjpgd.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.h#L93) · [tjpgd.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.h#L94) · [tjpgd.c:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c#L967) · [tjpgd.c:964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c#L964) · [tjpgd.c:963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c#L963) · [tjpgd.c:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c#L965) · [tjpgd.c:966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c#L966)

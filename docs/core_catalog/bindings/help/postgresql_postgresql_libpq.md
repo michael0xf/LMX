@@ -4,14 +4,16 @@ Pinned source version: `18.7`. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/M
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_5107febc49b524a0"></a>
 ## `PQbackendPID`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQbackendPID ( const PGconn * conn )
@@ -19,10 +21,10 @@ extern int PQbackendPID ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQbackendPID`](../db.lm2#L18211):**
 
 ```lm2
-db\sql\postgresql_libpq\PQbackendPID(conn := input_conn)
+db\sql\postgresql_libpq\PQbackendPID(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,9 +39,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern int PQbinaryTuples ( const PGresult * res )
@@ -47,10 +49,10 @@ extern int PQbinaryTuples ( const PGresult * res )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQbinaryTuples`](../db.lm2#L18341):**
 
 ```lm2
-db\sql\postgresql_libpq\PQbinaryTuples(res := input_res)
+db\sql\postgresql_libpq\PQbinaryTuples(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,11 +67,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cancel` | `PGcancel *` | Parameter of the source C declaration. |
-| `errbuf` | `char *` | Parameter of the source C declaration. |
-| `errbufsize` | `int` | Parameter of the source C declaration. |
+| `cancel` | `@c.PGcancel` | — |
+| `errbuf` | `@char` | — |
+| `errbufsize` | `int` | — |
 
 ```c
 extern int PQcancel ( PGcancel * cancel , char * errbuf , int errbufsize )
@@ -98,10 +100,10 @@ We also save/restore errno in case the signal handler support doesn't.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQcancel`](../db.lm2#L18901):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancel(cancel := input_cancel; errbuf := input_errbuf; errbufsize := input_errbufsize)
+db\sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -114,9 +116,9 @@ Source: [fe-cancel.c:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `PGcancelConn *` | Parameter of the source C declaration. |
+| `cancelConn` | `@c.PGcancelConn` | — |
 
 ```c
 extern int PQcancelBlocking ( PGcancelConn * cancelConn )
@@ -131,10 +133,10 @@ Returns 1 if successful 0 if not.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQcancelBlocking`](../db.lm2#L19962):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelBlocking(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -147,9 +149,9 @@ Source: [fe-cancel.c:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PGcancelConn * PQcancelCreate ( PGconn * conn )
@@ -167,10 +169,10 @@ PQcancelStart() and PQcancelPoll(), or the blocking PQcancelBlocking().
 
 **Native result:** `PGcancelConn *`.
 
-**Call shape:**
+**Call shape [`PQcancelCreate`](../db.lm2#L20137):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelCreate(conn := input_conn)
+db\sql\postgresql_libpq\PQcancelCreate(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,9 +185,9 @@ Source: [fe-cancel.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `const PGcancelConn *` | Parameter of the source C declaration. |
+| `cancelConn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3` | — |
 
 ```c
 extern char * PQcancelErrorMessage ( const PGcancelConn * cancelConn )
@@ -198,10 +200,10 @@ cancel connection.
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQcancelErrorMessage`](../db.lm2#L18174):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelErrorMessage(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,9 +216,9 @@ Source: [fe-cancel.c:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `PGcancelConn *` | Parameter of the source C declaration. |
+| `cancelConn` | `@c.PGcancelConn` | — |
 
 ```c
 extern void PQcancelFinish ( PGcancelConn * cancelConn )
@@ -228,10 +230,10 @@ Closes and frees the cancel connection.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQcancelFinish`](../db.lm2#L19977):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelFinish(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -244,9 +246,9 @@ Source: [fe-cancel.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `PGcancelConn *` | Parameter of the source C declaration. |
+| `cancelConn` | `@c.PGcancelConn` | — |
 
 ```c
 extern PostgresPollingStatusType PQcancelPoll ( PGcancelConn * cancelConn )
@@ -260,10 +262,10 @@ Poll a cancel connection. For usage details see PQconnectPoll.
 
 **Native result:** `PostgresPollingStatusType`.
 
-**Call shape:**
+**Call shape [`PQcancelPoll`](../db.lm2#L19952):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelPoll(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -276,9 +278,9 @@ Source: [fe-cancel.c:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `PGcancelConn *` | Parameter of the source C declaration. |
+| `cancelConn` | `@c.PGcancelConn` | — |
 
 ```c
 extern void PQcancelReset ( PGcancelConn * cancelConn )
@@ -291,10 +293,10 @@ request.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQcancelReset`](../db.lm2#L19983):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelReset(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelReset(input_cancelConn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -307,9 +309,9 @@ Source: [fe-cancel.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `const PGcancelConn *` | Parameter of the source C declaration. |
+| `cancelConn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3` | — |
 
 ```c
 extern int PQcancelSocket ( const PGcancelConn * cancelConn )
@@ -321,10 +323,10 @@ Get the socket of the cancel connection.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQcancelSocket`](../db.lm2#L18164):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelSocket(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -337,9 +339,9 @@ Source: [fe-cancel.c:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `PGcancelConn *` | Parameter of the source C declaration. |
+| `cancelConn` | `@c.PGcancelConn` | — |
 
 ```c
 extern int PQcancelStart ( PGcancelConn * cancelConn )
@@ -354,10 +356,10 @@ Starts sending a cancellation request in a non-blocking fashion. Returns
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQcancelStart`](../db.lm2#L19968):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelStart(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelStart(input_cancelConn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -370,9 +372,9 @@ Source: [fe-cancel.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cancelConn` | `const PGcancelConn *` | Parameter of the source C declaration. |
+| `cancelConn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3` | — |
 
 ```c
 extern ConnStatusType PQcancelStatus ( const PGcancelConn * cancelConn )
@@ -384,10 +386,10 @@ Get the status of a cancel connection.
 
 **Native result:** `ConnStatusType`.
 
-**Call shape:**
+**Call shape [`PQcancelStatus`](../db.lm2#L18154):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcancelStatus(cancelConn := input_cancelConn)
+db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -400,11 +402,11 @@ Source: [fe-cancel.c:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `user` | `const char *` | Parameter of the source C declaration. |
-| `passwd` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `user` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `passwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGresult * PQchangePassword ( PGconn * conn , const char * user , const char * passwd )
@@ -436,10 +438,10 @@ and PQerrorMessage() used to get more information about such errors.
 
 **Native result:** `PGresult *`.
 
-**Call shape:**
+**Call shape [`PQchangePassword`](../db.lm2#L19118):**
 
 ```lm2
-db\sql\postgresql_libpq\PQchangePassword(conn := input_conn; user := input_user; passwd := input_passwd)
+db\sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -452,9 +454,9 @@ Source: [fe-auth.c:1507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `PGresult *` | Parameter of the source C declaration. |
+| `res` | `@c.PGresult` | — |
 
 ```c
 extern void PQclear ( PGresult * res )
@@ -487,10 +489,10 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape:**
+**Call shape [`PQclear`](../db.lm2#L20215):**
 
 ```lm2
-db\sql\postgresql_libpq\PQclear(res := input_res)
+db\sql\postgresql_libpq\PQclear(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -503,9 +505,9 @@ Source: [fe-exec.c:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQclientEncoding ( const PGconn * conn )
@@ -513,10 +515,10 @@ extern int PQclientEncoding ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQclientEncoding`](../db.lm2#L18216):**
 
 ```lm2
-db\sql\postgresql_libpq\PQclientEncoding(conn := input_conn)
+db\sql\postgresql_libpq\PQclientEncoding(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -531,10 +533,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `portal` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGresult * PQclosePortal ( PGconn * conn , const char * portal )
@@ -548,10 +550,10 @@ used with a portal created by a SQL DECLARE CURSOR command.
 
 **Native result:** `PGresult *`.
 
-**Call shape:**
+**Call shape [`PQclosePortal`](../db.lm2#L19302):**
 
 ```lm2
-db\sql\postgresql_libpq\PQclosePortal(conn := input_conn; portal := input_portal)
+db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -564,10 +566,10 @@ Source: [fe-exec.c:2547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `stmt` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGresult * PQclosePrepared ( PGconn * conn , const char * stmt )
@@ -587,10 +589,10 @@ PQclear() when done with it.
 
 **Native result:** `PGresult *`.
 
-**Call shape:**
+**Call shape [`PQclosePrepared`](../db.lm2#L19368):**
 
 ```lm2
-db\sql\postgresql_libpq\PQclosePrepared(conn := input_conn; stmt := input_stmt)
+db\sql\postgresql_libpq\PQclosePrepared(input_conn input_stmt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -603,9 +605,9 @@ Source: [fe-exec.c:2526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `PGresult *` | Parameter of the source C declaration. |
+| `res` | `@c.PGresult` | — |
 
 ```c
 extern char * PQcmdStatus ( PGresult * res )
@@ -613,10 +615,10 @@ extern char * PQcmdStatus ( PGresult * res )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQcmdStatus`](../db.lm2#L20199):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcmdStatus(res := input_res)
+db\sql\postgresql_libpq\PQcmdStatus(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -631,9 +633,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `PGresult *` | Parameter of the source C declaration. |
+| `res` | `@c.PGresult` | — |
 
 ```c
 extern char * PQcmdTuples ( PGresult * res )
@@ -645,10 +647,10 @@ XXX: this should probably return an int
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQcmdTuples`](../db.lm2#L20206):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcmdTuples(res := input_res)
+db\sql\postgresql_libpq\PQcmdTuples(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -686,7 +688,7 @@ until they are updated to call PQconninfoFree.
 
 **Native result:** `PQconninfoOption *`.
 
-**Call shape:**
+**Call shape [`PQconndefaults`](../db.lm2#L19921):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconndefaults()
@@ -702,9 +704,9 @@ Source: [fe-connect.c:2176](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PostgresPollingStatusType PQconnectPoll ( PGconn * conn )
@@ -738,10 +740,10 @@ may block on gethostname.
 
 **Native result:** `PostgresPollingStatusType`.
 
-**Call shape:**
+**Call shape [`PQconnectPoll`](../db.lm2#L19994):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectPoll(conn := input_conn)
+db\sql\postgresql_libpq\PQconnectPoll(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -754,9 +756,9 @@ Source: [fe-connect.c:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conninfo` | `const char *` | Parameter of the source C declaration. |
+| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGconn * PQconnectStart ( const char * conninfo )
@@ -784,10 +786,10 @@ See PQconnectPoll for more info.
 
 **Native result:** `PGconn *`.
 
-**Call shape:**
+**Call shape [`PQconnectStart`](../db.lm2#L18403):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectStart(conninfo := input_conninfo)
+db\sql\postgresql_libpq\PQconnectStart(input_conninfo)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -800,11 +802,11 @@ Source: [fe-connect.c:928](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `keywords` | `const char * const *` | Parameter of the source C declaration. |
-| `values` | `const char * const *` | Parameter of the source C declaration. |
-| `expand_dbname` | `int` | Parameter of the source C declaration. |
+| `keywords` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `values` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `expand_dbname` | `int` | — |
 
 ```c
 extern PGconn * PQconnectStartParams ( const char * const * keywords , const char * const * values , int expand_dbname )
@@ -830,10 +832,10 @@ See PQconnectPoll for more info.
 
 **Native result:** `PGconn *`.
 
-**Call shape:**
+**Call shape [`PQconnectStartParams`](../db.lm2#L18818):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectStartParams(keywords := input_keywords; values := input_values; expand_dbname := input_expand_dbname)
+db\sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_expand_dbname)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -846,9 +848,9 @@ Source: [fe-connect.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conninfo` | `const char *` | Parameter of the source C declaration. |
+| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGconn * PQconnectdb ( const char * conninfo )
@@ -900,10 +902,10 @@ if (PQstatus(conn) != CONNECTION_OK)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape:**
+**Call shape [`PQconnectdb`](../db.lm2#L18409):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectdb(conninfo := input_conninfo)
+db\sql\postgresql_libpq\PQconnectdb(input_conninfo)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -916,11 +918,11 @@ Source: [fe-connect.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `keywords` | `const char * const *` | Parameter of the source C declaration. |
-| `values` | `const char * const *` | Parameter of the source C declaration. |
-| `expand_dbname` | `int` | Parameter of the source C declaration. |
+| `keywords` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `values` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `expand_dbname` | `int` | — |
 
 ```c
 extern PGconn * PQconnectdbParams ( const char * const * keywords , const char * const * values , int expand_dbname )
@@ -949,10 +951,10 @@ call succeeded.
 
 **Native result:** `PGconn *`.
 
-**Call shape:**
+**Call shape [`PQconnectdbParams`](../db.lm2#L18826):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectdbParams(keywords := input_keywords; values := input_values; expand_dbname := input_expand_dbname)
+db\sql\postgresql_libpq\PQconnectdbParams(input_keywords input_values input_expand_dbname)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -965,9 +967,9 @@ Source: [fe-connect.c:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQconnectionNeedsPassword ( const PGconn * conn )
@@ -975,10 +977,10 @@ extern int PQconnectionNeedsPassword ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQconnectionNeedsPassword`](../db.lm2#L18221):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectionNeedsPassword(conn := input_conn)
+db\sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -993,9 +995,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQconnectionUsedGSSAPI ( const PGconn * conn )
@@ -1003,10 +1005,10 @@ extern int PQconnectionUsedGSSAPI ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQconnectionUsedGSSAPI`](../db.lm2#L18226):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(conn := input_conn)
+db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1021,9 +1023,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQconnectionUsedPassword ( const PGconn * conn )
@@ -1031,10 +1033,10 @@ extern int PQconnectionUsedPassword ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQconnectionUsedPassword`](../db.lm2#L18231):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconnectionUsedPassword(conn := input_conn)
+db\sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1049,9 +1051,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PQconninfoOption * PQconninfo ( PGconn * conn )
@@ -1063,10 +1065,10 @@ Return the connection options used for the connection
 
 **Native result:** `PQconninfoOption *`.
 
-**Call shape:**
+**Call shape [`PQconninfo`](../db.lm2#L20168):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconninfo(conn := input_conn)
+db\sql\postgresql_libpq\PQconninfo(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1079,9 +1081,9 @@ Source: [fe-connect.c:7417](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `connOptions` | `PQconninfoOption *` | Parameter of the source C declaration. |
+| `connOptions` | `@c.PQconninfoOption` | — |
 
 ```c
 extern void PQconninfoFree ( PQconninfoOption * connOptions )
@@ -1091,10 +1093,10 @@ free the data structure returned by PQconndefaults() or PQconninfoParse()
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQconninfoFree`](../db.lm2#L20225):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconninfoFree(connOptions := input_connOptions)
+db\sql\postgresql_libpq\PQconninfoFree(input_connOptions)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1107,10 +1109,10 @@ Source: [libpq-fe.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conninfo` | `const char *` | Parameter of the source C declaration. |
-| `errmsg` | `char * *` | Parameter of the source C declaration. |
+| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `errmsg` | `@@char` | — |
 
 ```c
 extern PQconninfoOption * PQconninfoParse ( const char * conninfo , char * * errmsg )
@@ -1134,10 +1136,10 @@ be freed when no longer needed via PQconninfoFree().
 
 **Native result:** `PQconninfoOption *`.
 
-**Call shape:**
+**Call shape [`PQconninfoParse`](../db.lm2#L18789):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconninfoParse(conninfo := input_conninfo; errmsg := input_errmsg)
+db\sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1150,9 +1152,9 @@ Source: [fe-connect.c:6165](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQconsumeInput ( PGconn * conn )
@@ -1182,10 +1184,10 @@ while ((notify = PQnotifies(conn)) != NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и четыре NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Call shape:**
+**Call shape [`PQconsumeInput`](../db.lm2#L20019):**
 
 ```lm2
-db\sql\postgresql_libpq\PQconsumeInput(conn := input_conn)
+db\sql\postgresql_libpq\PQconsumeInput(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1198,10 +1200,10 @@ Source: [fe-exec.c:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `const PGresult *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `src` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `flags` | `int` | — |
 
 ```c
 extern PGresult * PQcopyResult ( const PGresult * src , int flags )
@@ -1232,10 +1234,10 @@ PG_COPYRES_NOTICEHOOKS - Copy the source result's notice hooks.
 
 **Native result:** `PGresult *`.
 
-**Call shape:**
+**Call shape [`PQcopyResult`](../db.lm2#L18712):**
 
 ```lm2
-db\sql\postgresql_libpq\PQcopyResult(src := input_src; flags := input_flags)
+db\sql\postgresql_libpq\PQcopyResult(input_src input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1248,9 +1250,9 @@ Source: [fe-exec.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQdb ( const PGconn * conn )
@@ -1262,10 +1264,10 @@ Accessor functions for PGconn objects
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQdb`](../db.lm2#L18270):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdb(conn := input_conn)
+db\sql\postgresql_libpq\PQdb(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1278,11 +1280,11 @@ Source: [fe-connect.c:7476](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `PGauthData` | Parameter of the source C declaration. |
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `type` | `c.PGauthData` | — |
+| `conn` | `@c.PGconn` | — |
+| `data` | `@` | — |
 
 ```c
 extern int PQdefaultAuthDataHook ( PGauthData type , PGconn * conn , void * data )
@@ -1290,10 +1292,10 @@ extern int PQdefaultAuthDataHook ( PGauthData type , PGconn * conn , void * data
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQdefaultAuthDataHook`](../db.lm2#L18516):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdefaultAuthDataHook(type := input_type; conn := input_conn; data := input_data)
+db\sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1308,11 +1310,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `char *` | Parameter of the source C declaration. |
-| `size` | `int` | Parameter of the source C declaration. |
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `buf` | `@char` | — |
+| `size` | `int` | — |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQdefaultSSLKeyPassHook_OpenSSL ( char * buf , int size , PGconn * conn )
@@ -1322,10 +1324,10 @@ This is the default handler to return a client cert password from conn->sslpassw
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQdefaultSSLKeyPassHook_OpenSSL`](../db.lm2#L19864):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(buf := input_buf; size := input_size; conn := input_conn)
+db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1338,10 +1340,10 @@ Source: [fe-secure-openssl.c:1930](https://github.com/michael0xf/LMX/blob/43981f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `portal` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGresult * PQdescribePortal ( PGconn * conn , const char * portal )
@@ -1356,10 +1358,10 @@ DECLARE CURSOR command.
 
 **Native result:** `PGresult *`.
 
-**Call shape:**
+**Call shape [`PQdescribePortal`](../db.lm2#L19309):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdescribePortal(conn := input_conn; portal := input_portal)
+db\sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1372,10 +1374,10 @@ Source: [fe-exec.c:2481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `stmt` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGresult * PQdescribePrepared ( PGconn * conn , const char * stmt )
@@ -1397,10 +1399,10 @@ when done with it.
 
 **Native result:** `PGresult *`.
 
-**Call shape:**
+**Call shape [`PQdescribePrepared`](../db.lm2#L19375):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdescribePrepared(conn := input_conn; stmt := input_stmt)
+db\sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1413,14 +1415,14 @@ Source: [fe-exec.c:2458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `fp` | `FILE *` | Parameter of the source C declaration. |
-| `fillAlign` | `int` | Parameter of the source C declaration. |
-| `fieldSep` | `const char *` | Parameter of the source C declaration. |
-| `printHeader` | `int` | Parameter of the source C declaration. |
-| `quiet` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `fp` | `@c.FILE` | where to send the output |
+| `fillAlign` | `int` | pad the fields with spaces |
+| `fieldSep` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | field separator |
+| `printHeader` | `int` | display headers? |
+| `quiet` | `int` | — |
 
 ```c
 extern void PQdisplayTuples ( const PGresult * res , FILE * fp , int fillAlign , const char * fieldSep , int printHeader , int quiet )
@@ -1430,15 +1432,15 @@ really old printing routines
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQdisplayTuples`](../db.lm2#L18591):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdisplayTuples(res := input_res; fp := input_fp; fillAlign := input_fillAlign; fieldSep := input_fieldSep; printHeader := input_printHeader; quiet := input_quiet)
+db\sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input_fieldSep input_printHeader input_quiet)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [libpq-fe.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L668) · [libpq-fe.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L671)
+Source: [libpq-fe.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L668) · [libpq-fe.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L671) · [fe-print.c:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L608) · [fe-print.c:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L607) · [fe-print.c:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L606) · [fe-print.c:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L609)
 
 
 <a id="method-capi_05556c4ba271a7d9"></a>
@@ -1446,10 +1448,10 @@ Source: [libpq-fe.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `encoding` | `int` | Parameter of the source C declaration. |
+| `s` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `encoding` | `int` | — |
 
 ```c
 extern int PQdsplen ( const char * s , int encoding )
@@ -1462,10 +1464,10 @@ specified encoding.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQdsplen`](../db.lm2#L18762):**
 
 ```lm2
-db\sql\postgresql_libpq\PQdsplen(s := input_s; encoding := input_encoding)
+db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1478,10 +1480,10 @@ Source: [fe-misc.c:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `passwd` | `const char *` | Parameter of the source C declaration. |
-| `user` | `const char *` | Parameter of the source C declaration. |
+| `passwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `user` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern char * PQencryptPassword ( const char * passwd , const char * user )
@@ -1496,10 +1498,10 @@ PQencryptPasswordConn instead.
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQencryptPassword`](../db.lm2#L18431):**
 
 ```lm2
-db\sql\postgresql_libpq\PQencryptPassword(passwd := input_passwd; user := input_user)
+db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1512,12 +1514,12 @@ Source: [fe-auth.c:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `passwd` | `const char *` | Parameter of the source C declaration. |
-| `user` | `const char *` | Parameter of the source C declaration. |
-| `algorithm` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `passwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `user` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `algorithm` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern char * PQencryptPasswordConn ( PGconn * conn , const char * passwd , const char * user , const char * algorithm )
@@ -1548,10 +1550,10 @@ returns NULL.
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQencryptPasswordConn`](../db.lm2#L19222):**
 
 ```lm2
-db\sql\postgresql_libpq\PQencryptPasswordConn(conn := input_conn; passwd := input_passwd; user := input_user; algorithm := input_algorithm)
+db\sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user input_algorithm)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1564,9 +1566,9 @@ Source: [fe-auth.c:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQendcopy ( PGconn * conn )
@@ -1580,10 +1582,10 @@ status.
 **Result:** 0 on success
 1 on failure
 
-**Call shape:**
+**Call shape [`PQendcopy`](../db.lm2#L20027):**
 
 ```lm2
-db\sql\postgresql_libpq\PQendcopy(conn := input_conn)
+db\sql\postgresql_libpq\PQendcopy(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1596,9 +1598,9 @@ Source: [fe-exec.c:2953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQenterPipelineMode ( PGconn * conn )
@@ -1626,10 +1628,10 @@ into a state where it can pipeline work.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQenterPipelineMode`](../db.lm2#L20033):**
 
 ```lm2
-db\sql\postgresql_libpq\PQenterPipelineMode(conn := input_conn)
+db\sql\postgresql_libpq\PQenterPipelineMode(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1654,7 +1656,7 @@ Get encoding id from environment variable PGCLIENTENCODING.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQenv2encoding`](../db.lm2#L19900):**
 
 ```lm2
 db\sql\postgresql_libpq\PQenv2encoding()
@@ -1670,9 +1672,9 @@ Source: [fe-misc.c:1425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQerrorMessage ( const PGconn * conn )
@@ -1700,10 +1702,10 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape:**
+**Call shape [`PQerrorMessage`](../db.lm2#L18275):**
 
 ```lm2
-db\sql\postgresql_libpq\PQerrorMessage(conn := input_conn)
+db\sql\postgresql_libpq\PQerrorMessage(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1718,11 +1720,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `const unsigned char *` | Parameter of the source C declaration. |
-| `from_length` | `size_t` | Parameter of the source C declaration. |
-| `to_length` | `size_t *` | Parameter of the source C declaration. |
+| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f` | — |
+| `from_length` | `size_t` | — |
+| `to_length` | `@size_t` | — |
 
 ```c
 extern unsigned char * PQescapeBytea ( const unsigned char * from , size_t from_length , size_t * to_length )
@@ -1730,10 +1732,10 @@ extern unsigned char * PQescapeBytea ( const unsigned char * from , size_t from_
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`PQescapeBytea`](../db.lm2#L18840):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeBytea(from := input_from; from_length := input_from_length; to_length := input_to_length)
+db\sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1748,12 +1750,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `from` | `const unsigned char *` | Parameter of the source C declaration. |
-| `from_length` | `size_t` | Parameter of the source C declaration. |
-| `to_length` | `size_t *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f` | — |
+| `from_length` | `size_t` | — |
+| `to_length` | `@size_t` | — |
 
 ```c
 extern unsigned char * PQescapeByteaConn ( PGconn * conn , const unsigned char * from , size_t from_length , size_t * to_length )
@@ -1761,10 +1763,10 @@ extern unsigned char * PQescapeByteaConn ( PGconn * conn , const unsigned char *
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`PQescapeByteaConn`](../db.lm2#L19473):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeByteaConn(conn := input_conn; from := input_from; from_length := input_from_length; to_length := input_to_length)
+db\sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_length input_to_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1779,11 +1781,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `str` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `len` | `size_t` | — |
 
 ```c
 extern char * PQescapeIdentifier ( PGconn * conn , const char * str , size_t len )
@@ -1791,10 +1793,10 @@ extern char * PQescapeIdentifier ( PGconn * conn , const char * str , size_t len
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQescapeIdentifier`](../db.lm2#L19450):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeIdentifier(conn := input_conn; str := input_str; len := input_len)
+db\sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1809,11 +1811,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `str` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `str` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `len` | `size_t` | — |
 
 ```c
 extern char * PQescapeLiteral ( PGconn * conn , const char * str , size_t len )
@@ -1821,10 +1823,10 @@ extern char * PQescapeLiteral ( PGconn * conn , const char * str , size_t len )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQescapeLiteral`](../db.lm2#L19457):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeLiteral(conn := input_conn; str := input_str; len := input_len)
+db\sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1839,11 +1841,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `to` | `char *` | Parameter of the source C declaration. |
-| `from` | `const char *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
+| `to` | `@char` | — |
+| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `length` | `size_t` | — |
 
 ```c
 extern size_t PQescapeString ( char * to , const char * from , size_t length )
@@ -1853,10 +1855,10 @@ These forms are deprecated!
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`PQescapeString`](../db.lm2#L19848):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeString(to := input_to; from := input_from; length := input_length)
+db\sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1869,13 +1871,13 @@ Source: [libpq-fe.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `to` | `char *` | Parameter of the source C declaration. |
-| `from` | `const char *` | Parameter of the source C declaration. |
-| `length` | `size_t` | Parameter of the source C declaration. |
-| `error` | `int *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `to` | `@char` | — |
+| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `length` | `size_t` | — |
+| `error` | `@int` | — |
 
 ```c
 extern size_t PQescapeStringConn ( PGconn * conn , char * to , const char * from , size_t length , int * error )
@@ -1885,10 +1887,10 @@ Quoting strings before inclusion in queries.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`PQescapeStringConn`](../db.lm2#L19717):**
 
 ```lm2
-db\sql\postgresql_libpq\PQescapeStringConn(conn := input_conn; to := input_to; from := input_from; length := input_length; error := input_error)
+db\sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_length input_error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1901,10 +1903,10 @@ Source: [libpq-fe.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `query` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGresult * PQexec ( PGconn * conn , const char * query )
@@ -1944,10 +1946,10 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape:**
+**Call shape [`PQexec`](../db.lm2#L19335):**
 
 ```lm2
-db\sql\postgresql_libpq\PQexec(conn := input_conn; query := input_query)
+db\sql\postgresql_libpq\PQexec(input_conn input_query)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1960,16 +1962,16 @@ Source: [fe-exec.c:2267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `command` | `const char *` | Parameter of the source C declaration. |
-| `nParams` | `int` | Parameter of the source C declaration. |
-| `paramTypes` | `const Oid *` | Parameter of the source C declaration. |
-| `paramValues` | `const char * const *` | Parameter of the source C declaration. |
-| `paramLengths` | `const int *` | Parameter of the source C declaration. |
-| `paramFormats` | `const int *` | Parameter of the source C declaration. |
-| `resultFormat` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `command` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nParams` | `int` | — |
+| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
+| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `resultFormat` | `int` | — |
 
 ```c
 extern PGresult * PQexecParams ( PGconn * conn , const char * command , int nParams , const Oid * paramTypes , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -1999,10 +2001,10 @@ res = PQexecParams(conn,
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL; сначала выполнить соседний testlibpq3.sql в отдельной тестовой БД.
 
-**Call shape:**
+**Call shape [`PQexecParams`](../db.lm2#L19181):**
 
 ```lm2
-db\sql\postgresql_libpq\PQexecParams(conn := input_conn; command := input_command; nParams := input_nParams; paramTypes := input_paramTypes; paramValues := input_paramValues; paramLengths := input_paramLengths; paramFormats := input_paramFormats; resultFormat := input_resultFormat)
+db\sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2015,15 +2017,15 @@ Source: [fe-exec.c:2288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `stmtName` | `const char *` | Parameter of the source C declaration. |
-| `nParams` | `int` | Parameter of the source C declaration. |
-| `paramValues` | `const char * const *` | Parameter of the source C declaration. |
-| `paramLengths` | `const int *` | Parameter of the source C declaration. |
-| `paramFormats` | `const int *` | Parameter of the source C declaration. |
-| `resultFormat` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nParams` | `int` | — |
+| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `resultFormat` | `int` | — |
 
 ```c
 extern PGresult * PQexecPrepared ( PGconn * conn , const char * stmtName , int nParams , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -2033,10 +2035,10 @@ PQexecPrepared Like PQexec, but execute a previously prepared statement, using e
 
 **Native result:** `PGresult *`.
 
-**Call shape:**
+**Call shape [`PQexecPrepared`](../db.lm2#L19080):**
 
 ```lm2
-db\sql\postgresql_libpq\PQexecPrepared(conn := input_conn; stmtName := input_stmtName; nParams := input_nParams; paramValues := input_paramValues; paramLengths := input_paramLengths; paramFormats := input_paramFormats; resultFormat := input_resultFormat)
+db\sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2049,9 +2051,9 @@ Source: [fe-exec.c:2334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQexitPipelineMode ( PGconn * conn )
@@ -2067,10 +2069,10 @@ be set.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQexitPipelineMode`](../db.lm2#L20039):**
 
 ```lm2
-db\sql\postgresql_libpq\PQexitPipelineMode(conn := input_conn)
+db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2083,10 +2085,10 @@ Source: [fe-exec.c:3093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `field_num` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern int PQfformat ( const PGresult * res , int field_num )
@@ -2094,10 +2096,10 @@ extern int PQfformat ( const PGresult * res , int field_num )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQfformat`](../db.lm2#L18647):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfformat(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQfformat(input_res input_field_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2112,9 +2114,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern void PQfinish ( PGconn * conn )
@@ -2147,10 +2149,10 @@ main(int argc, char **argv)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape:**
+**Call shape [`PQfinish`](../db.lm2#L20177):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfinish(conn := input_conn)
+db\sql\postgresql_libpq\PQfinish(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2163,10 +2165,10 @@ Source: [fe-connect.c:5302](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `res` | `PGresult *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `res` | `@c.PGresult` | — |
 
 ```c
 extern int PQfireResultCreateEvents ( PGconn * conn , PGresult * res )
@@ -2180,10 +2182,10 @@ The conn argument can be NULL if event procedures won't use it.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQfireResultCreateEvents`](../db.lm2#L19698):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfireResultCreateEvents(conn := input_conn; res := input_res)
+db\sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2196,9 +2198,9 @@ Source: [libpq-events.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQflush ( PGconn * conn )
@@ -2210,10 +2212,10 @@ try to force data out, really only useful for non-blocking users
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQflush`](../db.lm2#L20045):**
 
 ```lm2
-db\sql\postgresql_libpq\PQflush(conn := input_conn)
+db\sql\postgresql_libpq\PQflush(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2226,10 +2228,10 @@ Source: [fe-exec.c:4029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `field_num` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern int PQfmod ( const PGresult * res , int field_num )
@@ -2237,10 +2239,10 @@ extern int PQfmod ( const PGresult * res , int field_num )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQfmod`](../db.lm2#L18653):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfmod(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQfmod(input_res input_field_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2255,15 +2257,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `fnid` | `int` | Parameter of the source C declaration. |
-| `result_buf` | `int *` | Parameter of the source C declaration. |
-| `result_len` | `int *` | Parameter of the source C declaration. |
-| `result_is_int` | `int` | Parameter of the source C declaration. |
-| `args` | `const PQArgBlock *` | Parameter of the source C declaration. |
-| `nargs` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | backend connection |
+| `fnid` | `int` | OID of function to be called |
+| `result_buf` | `@int` | pointer to result buffer |
+| `result_len` | `@int` | actual length of result is returned here |
+| `result_is_int` | `int` | If the result is an integer, this must be 1, otherwise this should be 0 |
+| `args` | `c.lmx_postgresql_postgresql_libpq_readonly_PQArgBlock_d1db5c040a` | pointer to an array of function arguments (each has length, if integer, and value/pointer) |
+| `nargs` | `int` | # of arguments in args array. |
 
 ```c
 extern PGresult * PQfn ( PGconn * conn , int fnid , int * result_buf , int * result_len , int result_is_int , const PQArgBlock * args , int nargs )
@@ -2286,15 +2288,15 @@ NULL on communications failure.  conn->errorMessage will be set.
 
 **Native result:** `PGresult *`.
 
-**Call shape:**
+**Call shape [`PQfn`](../db.lm2#L19658):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfn(conn := input_conn; fnid := input_fnid; result_buf := input_result_buf; result_len := input_result_len; result_is_int := input_result_is_int; args := input_args; nargs := input_nargs)
+db\sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result_len input_result_is_int input_args input_nargs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [fe-exec.c:2975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2975) · [libpq-fe.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L569) · [libpq-fe.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L573)
+Source: [fe-exec.c:2975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2975) · [libpq-fe.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L569) · [libpq-fe.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L573) · [fe-exec.c:2984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2984) · [fe-exec.c:2978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2978) · [fe-exec.c:2979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2979) · [fe-exec.c:2986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2986) · [fe-exec.c:2980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2980) · [fe-exec.c:2982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2982) · [fe-exec.c:2981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2981)
 
 
 <a id="method-capi_19121871f8b2c522"></a>
@@ -2302,10 +2304,10 @@ Source: [fe-exec.c:2975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `field_num` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern char * PQfname ( const PGresult * res , int field_num )
@@ -2335,10 +2337,10 @@ for (i = 0; i < PQntuples(res); i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape:**
+**Call shape [`PQfname`](../db.lm2#L18677):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfname(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQfname(input_res input_field_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2351,10 +2353,10 @@ Source: [fe-exec.c:3594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `field_name` | `const char *` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQfnumber ( const PGresult * res , const char * field_name )
@@ -2392,10 +2394,10 @@ for (i = 0; i < PQntuples(res); i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL; сначала выполнить соседний testlibpq3.sql в отдельной тестовой БД.
 
-**Call shape:**
+**Call shape [`PQfnumber`](../db.lm2#L18571):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfnumber(res := input_res; field_name := input_field_name)
+db\sql\postgresql_libpq\PQfnumber(input_res input_field_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2408,9 +2410,9 @@ Source: [fe-exec.c:3608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `cancel` | `PGcancel *` | Parameter of the source C declaration. |
+| `cancel` | `@c.PGcancel` | — |
 
 ```c
 extern void PQfreeCancel ( PGcancel * cancel )
@@ -2422,10 +2424,10 @@ PQfreeCancel: free a cancel structure
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQfreeCancel`](../db.lm2#L19941):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfreeCancel(cancel := input_cancel)
+db\sql\postgresql_libpq\PQfreeCancel(input_cancel)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2438,9 +2440,9 @@ Source: [fe-cancel.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ptr` | `void *` | Parameter of the source C declaration. |
+| `ptr` | `@` | — |
 
 ```c
 extern void PQfreemem ( void * ptr )
@@ -2475,10 +2477,10 @@ fprintf(stderr, "Done.\n");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и четыре NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Call shape:**
+**Call shape [`PQfreemem`](../db.lm2#L19931):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfreemem(ptr := input_ptr)
+db\sql\postgresql_libpq\PQfreemem(input_ptr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2491,10 +2493,10 @@ Source: [fe-exec.c:4056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `field_num` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern int PQfsize ( const PGresult * res , int field_num )
@@ -2502,10 +2504,10 @@ extern int PQfsize ( const PGresult * res , int field_num )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQfsize`](../db.lm2#L18659):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfsize(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQfsize(input_res input_field_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2520,10 +2522,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `field_num` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern Oid PQftable ( const PGresult * res , int field_num )
@@ -2531,10 +2533,10 @@ extern Oid PQftable ( const PGresult * res , int field_num )
 
 **Native result:** `Oid`.
 
-**Call shape:**
+**Call shape [`PQftable`](../db.lm2#L18630):**
 
 ```lm2
-db\sql\postgresql_libpq\PQftable(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQftable(input_res input_field_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2549,10 +2551,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `field_num` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern int PQftablecol ( const PGresult * res , int field_num )
@@ -2560,10 +2562,10 @@ extern int PQftablecol ( const PGresult * res , int field_num )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQftablecol`](../db.lm2#L18665):**
 
 ```lm2
-db\sql\postgresql_libpq\PQftablecol(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQftablecol(input_res input_field_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2578,10 +2580,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `field_num` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern Oid PQftype ( const PGresult * res , int field_num )
@@ -2589,10 +2591,10 @@ extern Oid PQftype ( const PGresult * res , int field_num )
 
 **Native result:** `Oid`.
 
-**Call shape:**
+**Call shape [`PQftype`](../db.lm2#L18636):**
 
 ```lm2
-db\sql\postgresql_libpq\PQftype(res := input_res; field_num := input_field_num)
+db\sql\postgresql_libpq\PQftype(input_res input_field_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2607,9 +2609,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQfullProtocolVersion ( const PGconn * conn )
@@ -2617,10 +2619,10 @@ extern int PQfullProtocolVersion ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQfullProtocolVersion`](../db.lm2#L18236):**
 
 ```lm2
-db\sql\postgresql_libpq\PQfullProtocolVersion(conn := input_conn)
+db\sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2643,7 +2645,7 @@ extern PQauthDataHook_type PQgetAuthDataHook ( void )
 
 **Native result:** `PQauthDataHook_type`.
 
-**Call shape:**
+**Call shape [`PQgetAuthDataHook`](../db.lm2#L19873):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetAuthDataHook()
@@ -2661,9 +2663,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PGcancel * PQgetCancel ( PGconn * conn )
@@ -2681,10 +2683,10 @@ have to stay locked for the duration of the query).
 
 **Native result:** `PGcancel *`.
 
-**Call shape:**
+**Call shape [`PQgetCancel`](../db.lm2#L20127):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetCancel(conn := input_conn)
+db\sql\postgresql_libpq\PQgetCancel(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2697,11 +2699,11 @@ Source: [fe-cancel.c:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `buffer` | `char * *` | Parameter of the source C declaration. |
-| `async` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `buffer` | `@@char` | — |
+| `async` | `int` | — |
 
 ```c
 extern int PQgetCopyData ( PGconn * conn , char * * buffer , int async )
@@ -2717,10 +2719,10 @@ PQerrorMessage).
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQgetCopyData`](../db.lm2#L19769):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetCopyData(conn := input_conn; buffer := input_buffer; async := input_async)
+db\sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2748,7 +2750,7 @@ value for PQsocketPoll's timeout parameter.
 
 **Native result:** `pg_usec_time_t`.
 
-**Call shape:**
+**Call shape [`PQgetCurrentTimeUSec`](../db.lm2#L19891):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetCurrentTimeUSec()
@@ -2764,9 +2766,9 @@ Source: [fe-misc.c:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PGresult * PQgetResult ( PGconn * conn )
@@ -2781,10 +2783,10 @@ result with PQresultStatus(result) == PGRES_PIPELINE_SYNC.
 
 **Native result:** `PGresult *`.
 
-**Call shape:**
+**Call shape [`PQgetResult`](../db.lm2#L20158):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetResult(conn := input_conn)
+db\sql\postgresql_libpq\PQgetResult(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2807,7 +2809,7 @@ Dummy versions of OpenSSL key password hook functions, when built without OpenSS
 
 **Native result:** `PQsslKeyPassHook_OpenSSL_type`.
 
-**Call shape:**
+**Call shape [`PQgetSSLKeyPassHook_OpenSSL`](../db.lm2#L19882):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
@@ -2823,9 +2825,9 @@ Source: [fe-secure.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern void * PQgetgssctx ( PGconn * conn )
@@ -2835,10 +2837,10 @@ Returns GSSAPI context if GSSAPI is in use
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`PQgetgssctx`](../db.lm2#L20110):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetgssctx(conn := input_conn)
+db\sql\postgresql_libpq\PQgetgssctx(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2851,11 +2853,11 @@ Source: [libpq-fe.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `tup_num` | `int` | Parameter of the source C declaration. |
-| `field_num` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `tup_num` | `int` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern int PQgetisnull ( const PGresult * res , int tup_num , int field_num )
@@ -2865,10 +2867,10 @@ PQgetisnull: returns the null status of a field value.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQgetisnull`](../db.lm2#L18727):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetisnull(res := input_res; tup_num := input_tup_num; field_num := input_field_num)
+db\sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2881,11 +2883,11 @@ Source: [fe-exec.c:3928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `tup_num` | `int` | Parameter of the source C declaration. |
-| `field_num` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `tup_num` | `int` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern int PQgetlength ( const PGresult * res , int tup_num , int field_num )
@@ -2915,10 +2917,10 @@ printf(" b = (%d bytes) ", blen);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL; сначала выполнить соседний testlibpq3.sql в отдельной тестовой БД.
 
-**Call shape:**
+**Call shape [`PQgetlength`](../db.lm2#L18735):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetlength(res := input_res; tup_num := input_tup_num; field_num := input_field_num)
+db\sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2931,11 +2933,11 @@ Source: [fe-exec.c:3914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `buffer` | `char *` | Parameter of the source C declaration. |
-| `length` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `buffer` | `@char` | — |
+| `length` | `int` | — |
 
 ```c
 extern int PQgetline ( PGconn * conn , char * buffer , int length )
@@ -2964,10 +2966,10 @@ routine used to always return EOF or 0, assuming that
 the line ended within `length` bytes.)
 1 in other cases (i.e., the buffer was filled before \n is reached)
 
-**Call shape:**
+**Call shape [`PQgetline`](../db.lm2#L19754):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetline(conn := input_conn; buffer := input_buffer; length := input_length)
+db\sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2980,11 +2982,11 @@ Source: [fe-exec.c:2847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `buffer` | `char *` | Parameter of the source C declaration. |
-| `bufsize` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `buffer` | `@char` | — |
+| `bufsize` | `int` | — |
 
 ```c
 extern int PQgetlineAsync ( PGconn * conn , char * buffer , int bufsize )
@@ -3018,10 +3020,10 @@ whether the last returned byte is '\n' or not.
 
 The returned data is *not* null-terminated.
 
-**Call shape:**
+**Call shape [`PQgetlineAsync`](../db.lm2#L19737):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetlineAsync(conn := input_conn; buffer := input_buffer; bufsize := input_bufsize)
+db\sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3034,9 +3036,9 @@ Source: [fe-exec.c:2886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern void * PQgetssl ( PGconn * conn )
@@ -3046,10 +3048,10 @@ Get the OpenSSL structure associated with a connection. Returns NULL for unencry
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`PQgetssl`](../db.lm2#L20117):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetssl(conn := input_conn)
+db\sql\postgresql_libpq\PQgetssl(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3062,11 +3064,11 @@ Source: [libpq-fe.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `tup_num` | `int` | Parameter of the source C declaration. |
-| `field_num` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `tup_num` | `int` | — |
+| `field_num` | `int` | — |
 
 ```c
 extern char * PQgetvalue ( const PGresult * res , int tup_num , int field_num )
@@ -3096,10 +3098,10 @@ res = PQexec(conn, "CLOSE myportal");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape:**
+**Call shape [`PQgetvalue`](../db.lm2#L18749):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgetvalue(res := input_res; tup_num := input_tup_num; field_num := input_field_num)
+db\sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3112,9 +3114,9 @@ Source: [fe-exec.c:3902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQgssEncInUse ( PGconn * conn )
@@ -3126,10 +3128,10 @@ Return true if GSSAPI encryption is in use.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQgssEncInUse`](../db.lm2#L20051):**
 
 ```lm2
-db\sql\postgresql_libpq\PQgssEncInUse(conn := input_conn)
+db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3142,9 +3144,9 @@ Source: [fe-secure-gssapi.c:774](https://github.com/michael0xf/LMX/blob/43981fc2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQhost ( const PGconn * conn )
@@ -3152,10 +3154,10 @@ extern char * PQhost ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQhost`](../db.lm2#L18280):**
 
 ```lm2
-db\sql\postgresql_libpq\PQhost(conn := input_conn)
+db\sql\postgresql_libpq\PQhost(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3170,9 +3172,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQhostaddr ( const PGconn * conn )
@@ -3180,10 +3182,10 @@ extern char * PQhostaddr ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQhostaddr`](../db.lm2#L18285):**
 
 ```lm2
-db\sql\postgresql_libpq\PQhostaddr(conn := input_conn)
+db\sql\postgresql_libpq\PQhostaddr(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3198,10 +3200,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `do_ssl` | `int` | Parameter of the source C declaration. |
-| `do_crypto` | `int` | Parameter of the source C declaration. |
+| `do_ssl` | `int` | — |
+| `do_crypto` | `int` | — |
 
 ```c
 extern void PQinitOpenSSL ( int do_ssl , int do_crypto )
@@ -3216,10 +3218,10 @@ for backwards API compatibility.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQinitOpenSSL`](../db.lm2#L18484):**
 
 ```lm2
-db\sql\postgresql_libpq\PQinitOpenSSL(do_ssl := input_do_ssl; do_crypto := input_do_crypto)
+db\sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3232,9 +3234,9 @@ Source: [fe-secure.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `do_init` | `int` | Parameter of the source C declaration. |
+| `do_init` | `int` | — |
 
 ```c
 extern void PQinitSSL ( int do_init )
@@ -3249,10 +3251,10 @@ for backwards API compatibility.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQinitSSL`](../db.lm2#L18473):**
 
 ```lm2
-db\sql\postgresql_libpq\PQinitSSL(do_init := input_do_init)
+db\sql\postgresql_libpq\PQinitSSL(input_do_init)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3265,10 +3267,10 @@ Source: [fe-secure.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
-| `proc` | `PGEventProc` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `proc` | `c.PGEventProc` | — |
 
 ```c
 extern void * PQinstanceData ( const PGconn * conn , PGEventProc proc )
@@ -3280,10 +3282,10 @@ Obtain the "instance data", if any, for the event.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`PQinstanceData`](../db.lm2#L18529):**
 
 ```lm2
-db\sql\postgresql_libpq\PQinstanceData(conn := input_conn; proc := input_proc)
+db\sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3296,9 +3298,9 @@ Source: [libpq-events.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQisBusy ( PGconn * conn )
@@ -3311,10 +3313,10 @@ Return true if PQgetResult would block waiting for input.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQisBusy`](../db.lm2#L20057):**
 
 ```lm2
-db\sql\postgresql_libpq\PQisBusy(conn := input_conn)
+db\sql\postgresql_libpq\PQisBusy(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3327,9 +3329,9 @@ Source: [fe-exec.c:2042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQisnonblocking ( const PGconn * conn )
@@ -3339,10 +3341,10 @@ return the blocking status of the database connection true == nonblocking, false
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQisnonblocking`](../db.lm2#L18242):**
 
 ```lm2
-db\sql\postgresql_libpq\PQisnonblocking(conn := input_conn)
+db\sql\postgresql_libpq\PQisnonblocking(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3365,7 +3367,7 @@ libpq is thread-safe?
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQisthreadsafe`](../db.lm2#L19906):**
 
 ```lm2
 db\sql\postgresql_libpq\PQisthreadsafe()
@@ -3393,7 +3395,7 @@ PQlibVersion: return the libpq version number
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQlibVersion`](../db.lm2#L19912):**
 
 ```lm2
 db\sql\postgresql_libpq\PQlibVersion()
@@ -3409,10 +3411,10 @@ Source: [fe-misc.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `status` | `ExecStatusType` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `status` | `c.ExecStatusType` | — |
 
 ```c
 extern PGresult * PQmakeEmptyPGresult ( PGconn * conn , ExecStatusType status )
@@ -3431,10 +3433,10 @@ outside callers, so we'd better keep it.
 
 **Native result:** `PGresult *`.
 
-**Call shape:**
+**Call shape [`PQmakeEmptyPGresult`](../db.lm2#L18914):**
 
 ```lm2
-db\sql\postgresql_libpq\PQmakeEmptyPGresult(conn := input_conn; status := input_status)
+db\sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3447,10 +3449,10 @@ Source: [fe-exec.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `encoding` | `int` | Parameter of the source C declaration. |
+| `s` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `encoding` | `int` | — |
 
 ```c
 extern int PQmblen ( const char * s , int encoding )
@@ -3464,10 +3466,10 @@ different behavior in different startups of the executable.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQmblen`](../db.lm2#L18769):**
 
 ```lm2
-db\sql\postgresql_libpq\PQmblen(s := input_s; encoding := input_encoding)
+db\sql\postgresql_libpq\PQmblen(input_s input_encoding)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3480,10 +3482,10 @@ Source: [fe-misc.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const char *` | Parameter of the source C declaration. |
-| `encoding` | `int` | Parameter of the source C declaration. |
+| `s` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `encoding` | `int` | — |
 
 ```c
 extern int PQmblenBounded ( const char * s , int encoding )
@@ -3497,10 +3499,10 @@ different behavior in different startups of the executable.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQmblenBounded`](../db.lm2#L18776):**
 
 ```lm2
-db\sql\postgresql_libpq\PQmblenBounded(s := input_s; encoding := input_encoding)
+db\sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3513,9 +3515,9 @@ Source: [fe-misc.c:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern int PQnfields ( const PGresult * res )
@@ -3543,10 +3545,10 @@ for (i = 0; i < PQntuples(res); i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape:**
+**Call shape [`PQnfields`](../db.lm2#L18346):**
 
 ```lm2
-db\sql\postgresql_libpq\PQnfields(res := input_res)
+db\sql\postgresql_libpq\PQnfields(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3561,9 +3563,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PGnotify * PQnotifies ( PGconn * conn )
@@ -3605,10 +3607,10 @@ while ((notify = PQnotifies(conn)) != NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и четыре NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Call shape:**
+**Call shape [`PQnotifies`](../db.lm2#L20147):**
 
 ```lm2
-db\sql\postgresql_libpq\PQnotifies(conn := input_conn)
+db\sql\postgresql_libpq\PQnotifies(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3621,9 +3623,9 @@ Source: [fe-exec.c:2670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern int PQnparams ( const PGresult * res )
@@ -3633,10 +3635,10 @@ PQnparams: returns the number of input parameters of a prepared statement.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQnparams`](../db.lm2#L18352):**
 
 ```lm2
-db\sql\postgresql_libpq\PQnparams(res := input_res)
+db\sql\postgresql_libpq\PQnparams(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3649,9 +3651,9 @@ Source: [fe-exec.c:3942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern int PQntuples ( const PGresult * res )
@@ -3679,10 +3681,10 @@ PQclear(res);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape:**
+**Call shape [`PQntuples`](../db.lm2#L18357):**
 
 ```lm2
-db\sql\postgresql_libpq\PQntuples(res := input_res)
+db\sql\postgresql_libpq\PQntuples(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3697,9 +3699,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern char * PQoidStatus ( const PGresult * res )
@@ -3713,10 +3715,10 @@ if not, return ""
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQoidStatus`](../db.lm2#L18367):**
 
 ```lm2
-db\sql\postgresql_libpq\PQoidStatus(res := input_res)
+db\sql\postgresql_libpq\PQoidStatus(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3729,9 +3731,9 @@ Source: [fe-exec.c:3790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern Oid PQoidValue ( const PGresult * res )
@@ -3745,10 +3747,10 @@ an Oid type
 
 **Native result:** `Oid`.
 
-**Call shape:**
+**Call shape [`PQoidValue`](../db.lm2#L18332):**
 
 ```lm2
-db\sql\postgresql_libpq\PQoidValue(res := input_res)
+db\sql\postgresql_libpq\PQoidValue(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3761,9 +3763,9 @@ Source: [fe-exec.c:3818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQoptions ( const PGconn * conn )
@@ -3771,10 +3773,10 @@ extern char * PQoptions ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQoptions`](../db.lm2#L18290):**
 
 ```lm2
-db\sql\postgresql_libpq\PQoptions(conn := input_conn)
+db\sql\postgresql_libpq\PQoptions(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3789,10 +3791,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
-| `paramName` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `paramName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern const char * PQparameterStatus ( const PGconn * conn , const char * paramName )
@@ -3800,10 +3802,10 @@ extern const char * PQparameterStatus ( const PGconn * conn , const char * param
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`PQparameterStatus`](../db.lm2#L18541):**
 
 ```lm2
-db\sql\postgresql_libpq\PQparameterStatus(conn := input_conn; paramName := input_paramName)
+db\sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3818,10 +3820,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `param_num` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `param_num` | `int` | — |
 
 ```c
 extern Oid PQparamtype ( const PGresult * res , int param_num )
@@ -3831,10 +3833,10 @@ PQparamtype: returns type Oid of the specified statement parameter.
 
 **Native result:** `Oid`.
 
-**Call shape:**
+**Call shape [`PQparamtype`](../db.lm2#L18700):**
 
 ```lm2
-db\sql\postgresql_libpq\PQparamtype(res := input_res; param_num := input_param_num)
+db\sql\postgresql_libpq\PQparamtype(input_res input_param_num)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3847,9 +3849,9 @@ Source: [fe-exec.c:3953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQpass ( const PGconn * conn )
@@ -3857,10 +3859,10 @@ extern char * PQpass ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQpass`](../db.lm2#L18295):**
 
 ```lm2
-db\sql\postgresql_libpq\PQpass(conn := input_conn)
+db\sql\postgresql_libpq\PQpass(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3875,9 +3877,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conninfo` | `const char *` | Parameter of the source C declaration. |
+| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGPing PQping ( const char * conninfo )
@@ -3889,10 +3891,10 @@ check server status, accepting parameters identical to PQconnectdb
 
 **Native result:** `PGPing`.
 
-**Call shape:**
+**Call shape [`PQping`](../db.lm2#L18393):**
 
 ```lm2
-db\sql\postgresql_libpq\PQping(conninfo := input_conninfo)
+db\sql\postgresql_libpq\PQping(input_conninfo)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3905,11 +3907,11 @@ Source: [fe-connect.c:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `keywords` | `const char * const *` | Parameter of the source C declaration. |
-| `values` | `const char * const *` | Parameter of the source C declaration. |
-| `expand_dbname` | `int` | Parameter of the source C declaration. |
+| `keywords` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `values` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `expand_dbname` | `int` | — |
 
 ```c
 extern PGPing PQpingParams ( const char * const * keywords , const char * const * values , int expand_dbname )
@@ -3921,10 +3923,10 @@ check server status, accepting parameters identical to PQconnectdbParams
 
 **Native result:** `PGPing`.
 
-**Call shape:**
+**Call shape [`PQpingParams`](../db.lm2#L18804):**
 
 ```lm2
-db\sql\postgresql_libpq\PQpingParams(keywords := input_keywords; values := input_values; expand_dbname := input_expand_dbname)
+db\sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_dbname)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3937,9 +3939,9 @@ Source: [fe-connect.c:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern PGpipelineStatus PQpipelineStatus ( const PGconn * conn )
@@ -3947,10 +3949,10 @@ extern PGpipelineStatus PQpipelineStatus ( const PGconn * conn )
 
 **Native result:** `PGpipelineStatus`.
 
-**Call shape:**
+**Call shape [`PQpipelineStatus`](../db.lm2#L18202):**
 
 ```lm2
-db\sql\postgresql_libpq\PQpipelineStatus(conn := input_conn)
+db\sql\postgresql_libpq\PQpipelineStatus(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3965,9 +3967,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQpipelineSync ( PGconn * conn )
@@ -3977,10 +3979,10 @@ PQpipelineSync Send a Sync message as part of a pipeline, and flush to server
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQpipelineSync`](../db.lm2#L20063):**
 
 ```lm2
-db\sql\postgresql_libpq\PQpipelineSync(conn := input_conn)
+db\sql\postgresql_libpq\PQpipelineSync(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3993,9 +3995,9 @@ Source: [fe-exec.c:3298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQport ( const PGconn * conn )
@@ -4003,10 +4005,10 @@ extern char * PQport ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQport`](../db.lm2#L18300):**
 
 ```lm2
-db\sql\postgresql_libpq\PQport(conn := input_conn)
+db\sql\postgresql_libpq\PQport(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4021,13 +4023,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `stmtName` | `const char *` | Parameter of the source C declaration. |
-| `query` | `const char *` | Parameter of the source C declaration. |
-| `nParams` | `int` | Parameter of the source C declaration. |
-| `paramTypes` | `const Oid *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nParams` | `int` | — |
+| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
 
 ```c
 extern PGresult * PQprepare ( PGconn * conn , const char * stmtName , const char * query , int nParams , const Oid * paramTypes )
@@ -4044,10 +4046,10 @@ when done with it.
 
 **Native result:** `PGresult *`.
 
-**Call shape:**
+**Call shape [`PQprepare`](../db.lm2#L19156):**
 
 ```lm2
-db\sql\postgresql_libpq\PQprepare(conn := input_conn; stmtName := input_stmtName; query := input_query; nParams := input_nParams; paramTypes := input_paramTypes)
+db\sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4060,11 +4062,11 @@ Source: [fe-exec.c:2311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fout` | `FILE *` | Parameter of the source C declaration. |
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `po` | `const PQprintOpt *` | Parameter of the source C declaration. |
+| `fout` | `@c.FILE` | output stream |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `po` | `c.lmx_postgresql_postgresql_libpq_readonly_PQprintOpt_4beae41861` | — |
 
 ```c
 extern void PQprint ( FILE * fout , const PGresult * res , const PQprintOpt * po )
@@ -4086,15 +4088,15 @@ by external clients, however.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQprint`](../db.lm2#L18886):**
 
 ```lm2
-db\sql\postgresql_libpq\PQprint(fout := input_fout; res := input_res; po := input_po)
+db\sql\postgresql_libpq\PQprint(input_fout input_res input_po)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [fe-print.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L55) · [libpq-fe.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L662) · [libpq-fe.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L664)
+Source: [fe-print.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L55) · [libpq-fe.h:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L662) · [libpq-fe.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L664) · [libpq-fe.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L664)
 
 
 <a id="method-capi_de477fb6bc7fe76f"></a>
@@ -4102,13 +4104,13 @@ Source: [fe-print.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `fout` | `FILE *` | Parameter of the source C declaration. |
-| `PrintAttNames` | `int` | Parameter of the source C declaration. |
-| `TerseOutput` | `int` | Parameter of the source C declaration. |
-| `colWidth` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `fout` | `@c.FILE` | output stream |
+| `PrintAttNames` | `int` | print attribute names or not |
+| `TerseOutput` | `int` | delimiter bars or not? |
+| `colWidth` | `int` | width of column, if 0, use variable width |
 
 ```c
 extern void PQprintTuples ( const PGresult * res , FILE * fout , int PrintAttNames , int TerseOutput , int colWidth )
@@ -4116,17 +4118,15 @@ extern void PQprintTuples ( const PGresult * res , FILE * fout , int PrintAttNam
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQprintTuples`](../db.lm2#L18558):**
 
 ```lm2
-db\sql\postgresql_libpq\PQprintTuples(res := input_res; fout := input_fout; PrintAttNames := input_PrintAttNames; TerseOutput := input_TerseOutput; colWidth := input_colWidth)
+db\sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames input_TerseOutput input_colWidth)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-Source: [libpq-fe.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L678)
-
-The retained source has no individual prose comment for this declaration. The signature and call shape above are source facts; operation-specific ownership and error conventions are not inferred from names.
+Source: [libpq-fe.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L678) · [fe-print.c:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L704) · [fe-print.c:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L705) · [fe-print.c:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L706) · [fe-print.c:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-print.c#L703)
 
 
 <a id="method-capi_1536917162c64970"></a>
@@ -4134,9 +4134,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQprotocolVersion ( const PGconn * conn )
@@ -4144,10 +4144,10 @@ extern int PQprotocolVersion ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQprotocolVersion`](../db.lm2#L18247):**
 
 ```lm2
-db\sql\postgresql_libpq\PQprotocolVersion(conn := input_conn)
+db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4162,11 +4162,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `buffer` | `const char *` | Parameter of the source C declaration. |
-| `nbytes` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `buffer` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nbytes` | `int` | — |
 
 ```c
 extern int PQputCopyData ( PGconn * conn , const char * buffer , int nbytes )
@@ -4181,10 +4181,10 @@ in nonblock mode), or -1 if an error occurs.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQputCopyData`](../db.lm2#L19428):**
 
 ```lm2
-db\sql\postgresql_libpq\PQputCopyData(conn := input_conn; buffer := input_buffer; nbytes := input_nbytes)
+db\sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4197,10 +4197,10 @@ Source: [fe-exec.c:2705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `errormsg` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `errormsg` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQputCopyEnd ( PGconn * conn , const char * errormsg )
@@ -4214,10 +4214,10 @@ Returns 1 if successful, or -1 if an error occurs.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQputCopyEnd`](../db.lm2#L19257):**
 
 ```lm2
-db\sql\postgresql_libpq\PQputCopyEnd(conn := input_conn; errormsg := input_errormsg)
+db\sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4230,10 +4230,10 @@ Source: [fe-exec.c:2758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `string` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `string` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQputline ( PGconn * conn , const char * string )
@@ -4247,10 +4247,10 @@ send failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQputline`](../db.lm2#L19387):**
 
 ```lm2
-db\sql\postgresql_libpq\PQputline(conn := input_conn; string := input_string)
+db\sql\postgresql_libpq\PQputline(input_conn input_string)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4263,11 +4263,11 @@ Source: [fe-exec.c:2926](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `buffer` | `const char *` | Parameter of the source C declaration. |
-| `nbytes` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `buffer` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nbytes` | `int` | — |
 
 ```c
 extern int PQputnbytes ( PGconn * conn , const char * buffer , int nbytes )
@@ -4277,10 +4277,10 @@ PQputnbytes -- like PQputline, but buffer need not be null-terminated. Returns 0
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQputnbytes`](../db.lm2#L19436):**
 
 ```lm2
-db\sql\postgresql_libpq\PQputnbytes(conn := input_conn; buffer := input_buffer; nbytes := input_nbytes)
+db\sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4293,12 +4293,12 @@ Source: [fe-exec.c:2940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `proc` | `PGEventProc` | Parameter of the source C declaration. |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `passThrough` | `void *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `proc` | `c.PGEventProc` | — |
+| `name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `passThrough` | `@` | — |
 
 ```c
 extern int PQregisterEventProc ( PGconn * conn , PGEventProc proc , const char * name , void * passThrough )
@@ -4325,10 +4325,10 @@ zero is returned.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQregisterEventProc`](../db.lm2#L18999):**
 
 ```lm2
-db\sql\postgresql_libpq\PQregisterEventProc(conn := input_conn; proc := input_proc; name := input_name; passThrough := input_passThrough)
+db\sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name input_passThrough)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4341,9 +4341,9 @@ Source: [libpq-events.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `newhandler` | `pgthreadlock_t` | Parameter of the source C declaration. |
+| `newhandler` | `c.pgthreadlock_t` | — |
 
 ```c
 extern pgthreadlock_t PQregisterThreadLock ( pgthreadlock_t newhandler )
@@ -4351,10 +4351,10 @@ extern pgthreadlock_t PQregisterThreadLock ( pgthreadlock_t newhandler )
 
 **Native result:** `pgthreadlock_t`.
 
-**Call shape:**
+**Call shape [`PQregisterThreadLock`](../db.lm2#L18463):**
 
 ```lm2
-db\sql\postgresql_libpq\PQregisterThreadLock(newhandler := input_newhandler)
+db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4369,9 +4369,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQrequestCancel ( PGconn * conn )
@@ -4392,10 +4392,10 @@ error message buffer, since we dare not try to expand conn->errorMessage!
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQrequestCancel`](../db.lm2#L20069):**
 
 ```lm2
-db\sql\postgresql_libpq\PQrequestCancel(conn := input_conn)
+db\sql\postgresql_libpq\PQrequestCancel(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4408,9 +4408,9 @@ Source: [fe-cancel.c:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `status` | `ExecStatusType` | Parameter of the source C declaration. |
+| `status` | `c.ExecStatusType` | — |
 
 ```c
 extern char * PQresStatus ( ExecStatusType status )
@@ -4418,10 +4418,10 @@ extern char * PQresStatus ( ExecStatusType status )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQresStatus`](../db.lm2#L18125):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresStatus(status := input_status)
+db\sql\postgresql_libpq\PQresStatus(input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4436,9 +4436,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern void PQreset ( PGconn * conn )
@@ -4451,10 +4451,10 @@ existing connection and creating a new one.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQreset`](../db.lm2#L20183):**
 
 ```lm2
-db\sql\postgresql_libpq\PQreset(conn := input_conn)
+db\sql\postgresql_libpq\PQreset(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4467,9 +4467,9 @@ Source: [fe-connect.c:5316](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern PostgresPollingStatusType PQresetPoll ( PGconn * conn )
@@ -4479,10 +4479,10 @@ PQresetPoll: resets the connection to the backend closes the existing connection
 
 **Native result:** `PostgresPollingStatusType`.
 
-**Call shape:**
+**Call shape [`PQresetPoll`](../db.lm2#L20000):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresetPoll(conn := input_conn)
+db\sql\postgresql_libpq\PQresetPoll(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4495,9 +4495,9 @@ Source: [fe-connect.c:5367](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQresetStart ( PGconn * conn )
@@ -4512,10 +4512,10 @@ Returns 1 on success, 0 on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQresetStart`](../db.lm2#L20075):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresetStart(conn := input_conn)
+db\sql\postgresql_libpq\PQresetStart(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4528,10 +4528,10 @@ Source: [fe-connect.c:5347](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `PGresult *` | Parameter of the source C declaration. |
-| `nBytes` | `size_t` | Parameter of the source C declaration. |
+| `res` | `@c.PGresult` | — |
+| `nBytes` | `size_t` | — |
 
 ```c
 extern void * PQresultAlloc ( PGresult * res , size_t nBytes )
@@ -4544,10 +4544,10 @@ whether the value might be binary.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`PQresultAlloc`](../db.lm2#L19833):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultAlloc(res := input_res; nBytes := input_nBytes)
+db\sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4560,10 +4560,10 @@ Source: [fe-exec.c:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `fieldcode` | `int` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `fieldcode` | `int` | — |
 
 ```c
 extern char * PQresultErrorField ( const PGresult * res , int fieldcode )
@@ -4571,10 +4571,10 @@ extern char * PQresultErrorField ( const PGresult * res , int fieldcode )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQresultErrorField`](../db.lm2#L18688):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultErrorField(res := input_res; fieldcode := input_fieldcode)
+db\sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4589,9 +4589,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern char * PQresultErrorMessage ( const PGresult * res )
@@ -4599,10 +4599,10 @@ extern char * PQresultErrorMessage ( const PGresult * res )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQresultErrorMessage`](../db.lm2#L18372):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultErrorMessage(res := input_res)
+db\sql\postgresql_libpq\PQresultErrorMessage(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4617,10 +4617,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `const PGresult *` | Parameter of the source C declaration. |
-| `proc` | `PGEventProc` | Parameter of the source C declaration. |
+| `result` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `proc` | `c.PGEventProc` | — |
 
 ```c
 extern void * PQresultInstanceData ( const PGresult * result , PGEventProc proc )
@@ -4632,10 +4632,10 @@ Obtain the "instance data", if any, for the event.
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`PQresultInstanceData`](../db.lm2#L18604):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultInstanceData(result := input_result; proc := input_proc)
+db\sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4648,9 +4648,9 @@ Source: [libpq-events.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern size_t PQresultMemorySize ( const PGresult * res )
@@ -4660,10 +4660,10 @@ PQresultMemorySize - Returns total space allocated for the PGresult.
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`PQresultMemorySize`](../db.lm2#L18382):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultMemorySize(res := input_res)
+db\sql\postgresql_libpq\PQresultMemorySize(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4676,11 +4676,11 @@ Source: [fe-exec.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `PGresult *` | Parameter of the source C declaration. |
-| `proc` | `PGEventProc` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `result` | `@c.PGresult` | — |
+| `proc` | `c.PGEventProc` | — |
+| `data` | `@` | — |
 
 ```c
 extern int PQresultSetInstanceData ( PGresult * result , PGEventProc proc , void * data )
@@ -4693,10 +4693,10 @@ Returns nonzero on success, zero on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQresultSetInstanceData`](../db.lm2#L19784):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultSetInstanceData(result := input_result; proc := input_proc; data := input_data)
+db\sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4709,9 +4709,9 @@ Source: [libpq-events.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
 
 ```c
 extern ExecStatusType PQresultStatus ( const PGresult * res )
@@ -4743,10 +4743,10 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape:**
+**Call shape [`PQresultStatus`](../db.lm2#L18322):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultStatus(res := input_res)
+db\sql\postgresql_libpq\PQresultStatus(input_res)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4759,11 +4759,11 @@ Source: [fe-exec.c:3439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `const PGresult *` | Parameter of the source C declaration. |
-| `verbosity` | `PGVerbosity` | Parameter of the source C declaration. |
-| `show_context` | `PGContextVisibility` | Parameter of the source C declaration. |
+| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `verbosity` | `c.PGVerbosity` | — |
+| `show_context` | `c.PGContextVisibility` | — |
 
 ```c
 extern char * PQresultVerboseErrorMessage ( const PGresult * res , PGVerbosity verbosity , PGContextVisibility show_context )
@@ -4771,10 +4771,10 @@ extern char * PQresultVerboseErrorMessage ( const PGresult * res , PGVerbosity v
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQresultVerboseErrorMessage`](../db.lm2#L18618):**
 
 ```lm2
-db\sql\postgresql_libpq\PQresultVerboseErrorMessage(res := input_res; verbosity := input_verbosity; show_context := input_show_context)
+db\sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity input_show_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4789,10 +4789,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `portal` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQsendClosePortal ( PGconn * conn , const char * portal )
@@ -4803,10 +4803,10 @@ PQsendClosePortal Submit a Close Portal command, but don't wait for it to finish
 **Result:** 1 if successfully submitted
 0 if error (conn->errorMessage is set)
 
-**Call shape:**
+**Call shape [`PQsendClosePortal`](../db.lm2#L19282):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendClosePortal(conn := input_conn; portal := input_portal)
+db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4819,10 +4819,10 @@ Source: [fe-exec.c:2578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `stmt` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQsendClosePrepared ( PGconn * conn , const char * stmt )
@@ -4833,10 +4833,10 @@ PQsendClosePrepared Submit a Close Statement command, but don't wait for it to f
 **Result:** 1 if successfully submitted
 0 if error (conn->errorMessage is set)
 
-**Call shape:**
+**Call shape [`PQsendClosePrepared`](../db.lm2#L19348):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendClosePrepared(conn := input_conn; stmt := input_stmt)
+db\sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4849,10 +4849,10 @@ Source: [fe-exec.c:2565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `portal` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQsendDescribePortal ( PGconn * conn , const char * portal )
@@ -4863,10 +4863,10 @@ PQsendDescribePortal Submit a Describe Portal command, but don't wait for it to 
 **Result:** 1 if successfully submitted
 0 if error (conn->errorMessage is set)
 
-**Call shape:**
+**Call shape [`PQsendDescribePortal`](../db.lm2#L19290):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendDescribePortal(conn := input_conn; portal := input_portal)
+db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4879,10 +4879,10 @@ Source: [fe-exec.c:2513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `stmt` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQsendDescribePrepared ( PGconn * conn , const char * stmt )
@@ -4893,10 +4893,10 @@ PQsendDescribePrepared Submit a Describe Statement command, but don't wait for i
 **Result:** 1 if successfully submitted
 0 if error (conn->errorMessage is set)
 
-**Call shape:**
+**Call shape [`PQsendDescribePrepared`](../db.lm2#L19356):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendDescribePrepared(conn := input_conn; stmt := input_stmt)
+db\sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4909,9 +4909,9 @@ Source: [fe-exec.c:2500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQsendFlushRequest ( PGconn * conn )
@@ -4921,10 +4921,10 @@ PQsendFlushRequest Send request for server to flush its buffer. Useful in pipeli
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQsendFlushRequest`](../db.lm2#L20082):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendFlushRequest(conn := input_conn)
+db\sql\postgresql_libpq\PQsendFlushRequest(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4937,9 +4937,9 @@ Source: [fe-exec.c:3396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQsendPipelineSync ( PGconn * conn )
@@ -4949,10 +4949,10 @@ PQsendPipelineSync Send a Sync message as part of a pipeline, without flushing t
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQsendPipelineSync`](../db.lm2#L20088):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendPipelineSync(conn := input_conn)
+db\sql\postgresql_libpq\PQsendPipelineSync(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4965,13 +4965,13 @@ Source: [fe-exec.c:3308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `stmtName` | `const char *` | Parameter of the source C declaration. |
-| `query` | `const char *` | Parameter of the source C declaration. |
-| `nParams` | `int` | Parameter of the source C declaration. |
-| `paramTypes` | `const Oid *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nParams` | `int` | — |
+| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
 
 ```c
 extern int PQsendPrepare ( PGconn * conn , const char * stmtName , const char * query , int nParams , const Oid * paramTypes )
@@ -4982,10 +4982,10 @@ PQsendPrepare Submit a Parse message, but don't wait for it to finish
 **Result:** 1 if successfully submitted
 0 if error (conn->errorMessage is set)
 
-**Call shape:**
+**Call shape [`PQsendPrepare`](../db.lm2#L19138):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendPrepare(conn := input_conn; stmtName := input_stmtName; query := input_query; nParams := input_nParams; paramTypes := input_paramTypes)
+db\sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4998,10 +4998,10 @@ Source: [fe-exec.c:1545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `query` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQsendQuery ( PGconn * conn , const char * query )
@@ -5018,10 +5018,10 @@ Submit a query, but don't wait for it to finish
 PQsendQueryContinue is a non-exported version that behaves identically
 except that it doesn't reset conn->errorMessage.
 
-**Call shape:**
+**Call shape [`PQsendQuery`](../db.lm2#L19323):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendQuery(conn := input_conn; query := input_query)
+db\sql\postgresql_libpq\PQsendQuery(input_conn input_query)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5034,16 +5034,16 @@ Source: [fe-exec.c:1422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `command` | `const char *` | Parameter of the source C declaration. |
-| `nParams` | `int` | Parameter of the source C declaration. |
-| `paramTypes` | `const Oid *` | Parameter of the source C declaration. |
-| `paramValues` | `const char * const *` | Parameter of the source C declaration. |
-| `paramLengths` | `const int *` | Parameter of the source C declaration. |
-| `paramFormats` | `const int *` | Parameter of the source C declaration. |
-| `resultFormat` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `command` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nParams` | `int` | — |
+| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
+| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `resultFormat` | `int` | — |
 
 ```c
 extern int PQsendQueryParams ( PGconn * conn , const char * command , int nParams , const Oid * paramTypes , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -5053,10 +5053,10 @@ PQsendQueryParams Like PQsendQuery, but use extended query protocol so we can pa
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQsendQueryParams`](../db.lm2#L19205):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendQueryParams(conn := input_conn; command := input_command; nParams := input_nParams; paramTypes := input_paramTypes; paramValues := input_paramValues; paramLengths := input_paramLengths; paramFormats := input_paramFormats; resultFormat := input_resultFormat)
+db\sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5069,15 +5069,15 @@ Source: [fe-exec.c:1504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `stmtName` | `const char *` | Parameter of the source C declaration. |
-| `nParams` | `int` | Parameter of the source C declaration. |
-| `paramValues` | `const char * const *` | Parameter of the source C declaration. |
-| `paramLengths` | `const int *` | Parameter of the source C declaration. |
-| `paramFormats` | `const int *` | Parameter of the source C declaration. |
-| `resultFormat` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `nParams` | `int` | — |
+| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `resultFormat` | `int` | — |
 
 ```c
 extern int PQsendQueryPrepared ( PGconn * conn , const char * stmtName , int nParams , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -5087,10 +5087,10 @@ PQsendQueryPrepared Like PQsendQuery, but execute a previously prepared statemen
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQsendQueryPrepared`](../db.lm2#L19103):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsendQueryPrepared(conn := input_conn; stmtName := input_stmtName; nParams := input_nParams; paramValues := input_paramValues; paramLengths := input_paramLengths; paramFormats := input_paramFormats; resultFormat := input_resultFormat)
+db\sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5103,9 +5103,9 @@ Source: [fe-exec.c:1644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQserverVersion ( const PGconn * conn )
@@ -5113,10 +5113,10 @@ extern int PQserverVersion ( const PGconn * conn )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQserverVersion`](../db.lm2#L18252):**
 
 ```lm2
-db\sql\postgresql_libpq\PQserverVersion(conn := input_conn)
+db\sql\postgresql_libpq\PQserverVersion(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5131,9 +5131,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hook` | `PQauthDataHook_type` | Parameter of the source C declaration. |
+| `hook` | `c.PQauthDataHook_type` | — |
 
 ```c
 extern void PQsetAuthDataHook ( PQauthDataHook_type hook )
@@ -5141,10 +5141,10 @@ extern void PQsetAuthDataHook ( PQauthDataHook_type hook )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQsetAuthDataHook`](../db.lm2#L18134):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetAuthDataHook(hook := input_hook)
+db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5159,10 +5159,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `chunkSize` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `chunkSize` | `int` | — |
 
 ```c
 extern int PQsetChunkedRowsMode ( PGconn * conn , int chunkSize )
@@ -5172,10 +5172,10 @@ Select chunked results processing mode
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQsetChunkedRowsMode`](../db.lm2#L19498):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetChunkedRowsMode(conn := input_conn; chunkSize := input_chunkSize)
+db\sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5188,10 +5188,10 @@ Source: [fe-exec.c:1978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `encoding` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `encoding` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int PQsetClientEncoding ( PGconn * conn , const char * encoding )
@@ -5199,10 +5199,10 @@ extern int PQsetClientEncoding ( PGconn * conn , const char * encoding )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQsetClientEncoding`](../db.lm2#L19245):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetClientEncoding(conn := input_conn; encoding := input_encoding)
+db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5217,10 +5217,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `show_context` | `PGContextVisibility` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `show_context` | `c.PGContextVisibility` | — |
 
 ```c
 extern PGContextVisibility PQsetErrorContextVisibility ( PGconn * conn , PGContextVisibility show_context )
@@ -5230,10 +5230,10 @@ Set CONTEXT visibility for PQerrorMessage and PQresultErrorMessage
 
 **Native result:** `PGContextVisibility`.
 
-**Call shape:**
+**Call shape [`PQsetErrorContextVisibility`](../db.lm2#L18982):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetErrorContextVisibility(conn := input_conn; show_context := input_show_context)
+db\sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_context)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5246,10 +5246,10 @@ Source: [libpq-fe.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `verbosity` | `PGVerbosity` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `verbosity` | `c.PGVerbosity` | — |
 
 ```c
 extern PGVerbosity PQsetErrorVerbosity ( PGconn * conn , PGVerbosity verbosity )
@@ -5259,10 +5259,10 @@ Set verbosity for PQerrorMessage and PQresultErrorMessage
 
 **Native result:** `PGVerbosity`.
 
-**Call shape:**
+**Call shape [`PQsetErrorVerbosity`](../db.lm2#L19027):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetErrorVerbosity(conn := input_conn; verbosity := input_verbosity)
+db\sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5275,11 +5275,11 @@ Source: [libpq-fe.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `proc` | `PGEventProc` | Parameter of the source C declaration. |
-| `data` | `void *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `proc` | `c.PGEventProc` | — |
+| `data` | `@` | — |
 
 ```c
 extern int PQsetInstanceData ( PGconn * conn , PGEventProc proc , void * data )
@@ -5292,10 +5292,10 @@ Returns nonzero on success, zero on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQsetInstanceData`](../db.lm2#L19014):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetInstanceData(conn := input_conn; proc := input_proc; data := input_data)
+db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5308,11 +5308,11 @@ Source: [libpq-events.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `proc` | `PQnoticeProcessor` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `proc` | `c.PQnoticeProcessor` | — |
+| `arg` | `@` | — |
 
 ```c
 extern PQnoticeProcessor PQsetNoticeProcessor ( PGconn * conn , PQnoticeProcessor proc , void * arg )
@@ -5320,10 +5320,10 @@ extern PQnoticeProcessor PQsetNoticeProcessor ( PGconn * conn , PQnoticeProcesso
 
 **Native result:** `PQnoticeProcessor`.
 
-**Call shape:**
+**Call shape [`PQsetNoticeProcessor`](../db.lm2#L19041):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetNoticeProcessor(conn := input_conn; proc := input_proc; arg := input_arg)
+db\sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5338,11 +5338,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `proc` | `PQnoticeReceiver` | Parameter of the source C declaration. |
-| `arg` | `void *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `proc` | `c.PQnoticeReceiver` | — |
+| `arg` | `@` | — |
 
 ```c
 extern PQnoticeReceiver PQsetNoticeReceiver ( PGconn * conn , PQnoticeReceiver proc , void * arg )
@@ -5352,10 +5352,10 @@ Override default notice handling routines
 
 **Native result:** `PQnoticeReceiver`.
 
-**Call shape:**
+**Call shape [`PQsetNoticeReceiver`](../db.lm2#L19056):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetNoticeReceiver(conn := input_conn; proc := input_proc; arg := input_arg)
+db\sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5368,11 +5368,11 @@ Source: [libpq-fe.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `PGresult *` | Parameter of the source C declaration. |
-| `numAttributes` | `int` | Parameter of the source C declaration. |
-| `attDescs` | `PGresAttDesc *` | Parameter of the source C declaration. |
+| `res` | `@c.PGresult` | — |
+| `numAttributes` | `int` | — |
+| `attDescs` | `@c.PGresAttDesc` | — |
 
 ```c
 extern int PQsetResultAttrs ( PGresult * res , int numAttributes , PGresAttDesc * attDescs )
@@ -5388,10 +5388,10 @@ returns a non-zero value.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQsetResultAttrs`](../db.lm2#L19820):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetResultAttrs(res := input_res; numAttributes := input_numAttributes; attDescs := input_attDescs)
+db\sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_attDescs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5404,9 +5404,9 @@ Source: [fe-exec.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `hook` | `PQsslKeyPassHook_OpenSSL_type` | Parameter of the source C declaration. |
+| `hook` | `c.PQsslKeyPassHook_OpenSSL_type` | — |
 
 ```c
 extern void PQsetSSLKeyPassHook_OpenSSL ( PQsslKeyPassHook_OpenSSL_type hook )
@@ -5414,10 +5414,10 @@ extern void PQsetSSLKeyPassHook_OpenSSL ( PQsslKeyPassHook_OpenSSL_type hook )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQsetSSLKeyPassHook_OpenSSL`](../db.lm2#L18143):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(hook := input_hook)
+db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5432,9 +5432,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQsetSingleRowMode ( PGconn * conn )
@@ -5444,10 +5444,10 @@ Select row-by-row processing mode
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQsetSingleRowMode`](../db.lm2#L20094):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetSingleRowMode(conn := input_conn)
+db\sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5460,10 +5460,10 @@ Source: [fe-exec.c:1961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `flags` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `flags` | `int` | — |
 
 ```c
 extern void PQsetTraceFlags ( PGconn * conn , int flags )
@@ -5475,10 +5475,10 @@ Set flags for current tracing session
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQsetTraceFlags`](../db.lm2#L19540):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetTraceFlags(conn := input_conn; flags := input_flags)
+db\sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5491,15 +5491,15 @@ Source: [fe-trace.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `pghost` | `const char *` | Parameter of the source C declaration. |
-| `pgport` | `const char *` | Parameter of the source C declaration. |
-| `pgoptions` | `const char *` | Parameter of the source C declaration. |
-| `pgtty` | `const char *` | Parameter of the source C declaration. |
-| `dbName` | `const char *` | Parameter of the source C declaration. |
-| `login` | `const char *` | Parameter of the source C declaration. |
-| `pwd` | `const char *` | Parameter of the source C declaration. |
+| `pghost` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `pgport` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `pgoptions` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `pgtty` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `dbName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `login` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `pwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern PGconn * PQsetdbLogin ( const char * pghost , const char * pgport , const char * pgoptions , const char * pgtty , const char * dbName , const char * login , const char * pwd )
@@ -5518,10 +5518,10 @@ then only the errorMessage is likely to be useful.
 
 **Native result:** `PGconn *`.
 
-**Call shape:**
+**Call shape [`PQsetdbLogin`](../db.lm2#L18453):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetdbLogin(pghost := input_pghost; pgport := input_pgport; pgoptions := input_pgoptions; pgtty := input_pgtty; dbName := input_dbName; login := input_login; pwd := input_pwd)
+db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5534,10 +5534,10 @@ Source: [fe-connect.c:2218](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `arg` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `arg` | `int` | — |
 
 ```c
 extern int PQsetnonblocking ( PGconn * conn , int arg )
@@ -5553,10 +5553,10 @@ Needs to be called only on a connected database connection.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQsetnonblocking`](../db.lm2#L19486):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetnonblocking(conn := input_conn; arg := input_arg)
+db\sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5569,13 +5569,13 @@ Source: [fe-exec.c:3968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `PGresult *` | Parameter of the source C declaration. |
-| `tup_num` | `int` | Parameter of the source C declaration. |
-| `field_num` | `int` | Parameter of the source C declaration. |
-| `value` | `char *` | Parameter of the source C declaration. |
-| `len` | `int` | Parameter of the source C declaration. |
+| `res` | `@c.PGresult` | — |
+| `tup_num` | `int` | — |
+| `field_num` | `int` | — |
+| `value` | `@char` | — |
+| `len` | `int` | — |
 
 ```c
 extern int PQsetvalue ( PGresult * res , int tup_num , int field_num , char * value , int len )
@@ -5585,10 +5585,10 @@ Sets the value for a tuple field. The tup_num must be less than or equal to PQnt
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQsetvalue`](../db.lm2#L19805):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsetvalue(res := input_res; tup_num := input_tup_num; field_num := input_field_num; value := input_value; len := input_len)
+db\sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input_value input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5601,9 +5601,9 @@ Source: [fe-exec.c:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern int PQsocket ( const PGconn * conn )
@@ -5633,10 +5633,10 @@ FD_SET(sock, &input_mask);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и четыре NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Call shape:**
+**Call shape [`PQsocket`](../db.lm2#L18260):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsocket(conn := input_conn)
+db\sql\postgresql_libpq\PQsocket(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5649,12 +5649,12 @@ Source: [fe-connect.c:7660](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `int` | Parameter of the source C declaration. |
-| `forRead` | `int` | Parameter of the source C declaration. |
-| `forWrite` | `int` | Parameter of the source C declaration. |
-| `end_time` | `pg_usec_time_t` | Parameter of the source C declaration. |
+| `sock` | `int` | — |
+| `forRead` | `int` | — |
+| `forWrite` | `int` | — |
+| `end_time` | `c.pg_usec_time_t` | — |
 
 ```c
 extern int PQsocketPoll ( int sock , int forRead , int forWrite , pg_usec_time_t end_time )
@@ -5674,10 +5674,10 @@ if end_time is 0 (or indeed, any time before now).
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQsocketPoll`](../db.lm2#L18872):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsocketPoll(sock := input_sock; forRead := input_forRead; forWrite := input_forWrite; end_time := input_end_time)
+db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5690,10 +5690,10 @@ Source: [fe-misc.c:1273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `attribute_name` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `attribute_name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern const char * PQsslAttribute ( PGconn * conn , const char * attribute_name )
@@ -5701,10 +5701,10 @@ extern const char * PQsslAttribute ( PGconn * conn , const char * attribute_name
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`PQsslAttribute`](../db.lm2#L19234):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsslAttribute(conn := input_conn; attribute_name := input_attribute_name)
+db\sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5719,9 +5719,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern const char * const * PQsslAttributeNames ( PGconn * conn )
@@ -5729,10 +5729,10 @@ extern const char * const * PQsslAttributeNames ( PGconn * conn )
 
 **Native result:** `const char * const *`.
 
-**Call shape:**
+**Call shape [`PQsslAttributeNames`](../db.lm2#L20009):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsslAttributeNames(conn := input_conn)
+db\sql\postgresql_libpq\PQsslAttributeNames(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5747,9 +5747,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern int PQsslInUse ( PGconn * conn )
@@ -5759,10 +5759,10 @@ SSL information functions
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`PQsslInUse`](../db.lm2#L20100):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsslInUse(conn := input_conn)
+db\sql\postgresql_libpq\PQsslInUse(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5775,10 +5775,10 @@ Source: [libpq-fe.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `struct_name` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `struct_name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern void * PQsslStruct ( PGconn * conn , const char * struct_name )
@@ -5786,10 +5786,10 @@ extern void * PQsslStruct ( PGconn * conn , const char * struct_name )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`PQsslStruct`](../db.lm2#L19398):**
 
 ```lm2
-db\sql\postgresql_libpq\PQsslStruct(conn := input_conn; struct_name := input_struct_name)
+db\sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5804,9 +5804,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern ConnStatusType PQstatus ( const PGconn * conn )
@@ -5834,10 +5834,10 @@ res = PQexec(conn,
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp). Execution: NOT_RUN. Source prerequisites: PostgreSQL и conninfo в argv либо PG* environment; по умолчанию dbname=postgres.
 
-**Call shape:**
+**Call shape [`PQstatus`](../db.lm2#L18184):**
 
 ```lm2
-db\sql\postgresql_libpq\PQstatus(conn := input_conn)
+db\sql\postgresql_libpq\PQstatus(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5852,10 +5852,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `debug_port` | `FILE *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `debug_port` | `@c.FILE` | — |
 
 ```c
 extern void PQtrace ( PGconn * conn , FILE * debug_port )
@@ -5867,10 +5867,10 @@ Enable tracing
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQtrace`](../db.lm2#L19685):**
 
 ```lm2
-db\sql\postgresql_libpq\PQtrace(conn := input_conn; debug_port := input_debug_port)
+db\sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5883,9 +5883,9 @@ Source: [fe-trace.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern PGTransactionStatusType PQtransactionStatus ( const PGconn * conn )
@@ -5893,10 +5893,10 @@ extern PGTransactionStatusType PQtransactionStatus ( const PGconn * conn )
 
 **Native result:** `PGTransactionStatusType`.
 
-**Call shape:**
+**Call shape [`PQtransactionStatus`](../db.lm2#L18193):**
 
 ```lm2
-db\sql\postgresql_libpq\PQtransactionStatus(conn := input_conn)
+db\sql\postgresql_libpq\PQtransactionStatus(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5911,9 +5911,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQtty ( const PGconn * conn )
@@ -5923,10 +5923,10 @@ No longer does anything, but the function remains for API backwards compatibilit
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQtty`](../db.lm2#L18306):**
 
 ```lm2
-db\sql\postgresql_libpq\PQtty(conn := input_conn)
+db\sql\postgresql_libpq\PQtty(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5939,10 +5939,10 @@ Source: [fe-connect.c:7560](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `strtext` | `const unsigned char *` | Parameter of the source C declaration. |
-| `retbuflen` | `size_t *` | Parameter of the source C declaration. |
+| `strtext` | `c.lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f` | — |
+| `retbuflen` | `@size_t` | — |
 
 ```c
 extern unsigned char * PQunescapeBytea ( const unsigned char * strtext , size_t * retbuflen )
@@ -5957,10 +5957,10 @@ The following transformations are made:
 
 **Native result:** `unsigned char *`.
 
-**Call shape:**
+**Call shape [`PQunescapeBytea`](../db.lm2#L18855):**
 
 ```lm2
-db\sql\postgresql_libpq\PQunescapeBytea(strtext := input_strtext; retbuflen := input_retbuflen)
+db\sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5973,9 +5973,9 @@ Source: [fe-exec.c:4618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
 
 ```c
 extern void PQuntrace ( PGconn * conn )
@@ -5985,10 +5985,10 @@ Disable tracing
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`PQuntrace`](../db.lm2#L20189):**
 
 ```lm2
-db\sql\postgresql_libpq\PQuntrace(conn := input_conn)
+db\sql\postgresql_libpq\PQuntrace(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6001,9 +6001,9 @@ Source: [fe-trace.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `const PGconn *` | Parameter of the source C declaration. |
+| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
 
 ```c
 extern char * PQuser ( const PGconn * conn )
@@ -6011,10 +6011,10 @@ extern char * PQuser ( const PGconn * conn )
 
 **Native result:** `char *`.
 
-**Call shape:**
+**Call shape [`PQuser`](../db.lm2#L18311):**
 
 ```lm2
-db\sql\postgresql_libpq\PQuser(conn := input_conn)
+db\sql\postgresql_libpq\PQuser(input_conn)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6029,10 +6029,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `fd` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
 
 ```c
 extern int lo_close ( PGconn * conn , int fd )
@@ -6045,10 +6045,10 @@ returns -1 upon failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lo_close`](../db.lm2#L19522):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_close(conn := input_conn; fd := input_fd)
+db\sql\postgresql_libpq\lo_close(input_conn input_fd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6061,10 +6061,10 @@ Source: [fe-lobj.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `mode` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `mode` | `int` | — |
 
 ```c
 extern Oid lo_creat ( PGconn * conn , int mode )
@@ -6077,10 +6077,10 @@ InvalidOid upon failure
 
 **Native result:** `Oid`.
 
-**Call shape:**
+**Call shape [`lo_creat`](../db.lm2#L19552):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_creat(conn := input_conn; mode := input_mode)
+db\sql\postgresql_libpq\lo_creat(input_conn input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6093,10 +6093,10 @@ Source: [fe-lobj.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `lobjId` | `Oid` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `lobjId` | `c.Oid` | — |
 
 ```c
 extern Oid lo_create ( PGconn * conn , Oid lobjId )
@@ -6109,10 +6109,10 @@ InvalidOid upon failure
 
 **Native result:** `Oid`.
 
-**Call shape:**
+**Call shape [`lo_create`](../db.lm2#L18927):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_create(conn := input_conn; lobjId := input_lobjId)
+db\sql\postgresql_libpq\lo_create(input_conn input_lobjId)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6125,11 +6125,11 @@ Source: [fe-lobj.c:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `lobjId` | `Oid` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `lobjId` | `c.Oid` | — |
+| `filename` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int lo_export ( PGconn * conn , Oid lobjId , const char * filename )
@@ -6139,10 +6139,10 @@ lo_export - exports an (inversion) large object. returns -1 upon failure, 1 if O
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lo_export`](../db.lm2#L18954):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_export(conn := input_conn; lobjId := input_lobjId; filename := input_filename)
+db\sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6155,10 +6155,10 @@ Source: [fe-lobj.c:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `filename` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern Oid lo_import ( PGconn * conn , const char * filename )
@@ -6171,10 +6171,10 @@ returns InvalidOid upon failure
 
 **Native result:** `Oid`.
 
-**Call shape:**
+**Call shape [`lo_import`](../db.lm2#L19269):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_import(conn := input_conn; filename := input_filename)
+db\sql\postgresql_libpq\lo_import(input_conn input_filename)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6187,11 +6187,11 @@ Source: [fe-lobj.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `filename` | `const char *` | Parameter of the source C declaration. |
-| `lobjId` | `Oid` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `filename` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `lobjId` | `c.Oid` | — |
 
 ```c
 extern Oid lo_import_with_oid ( PGconn * conn , const char * filename , Oid lobjId )
@@ -6204,10 +6204,10 @@ returns InvalidOid upon failure
 
 **Native result:** `Oid`.
 
-**Call shape:**
+**Call shape [`lo_import_with_oid`](../db.lm2#L19413):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_import_with_oid(conn := input_conn; filename := input_filename; lobjId := input_lobjId)
+db\sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjId)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6220,12 +6220,12 @@ Source: [fe-lobj.c:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `fd` | `int` | Parameter of the source C declaration. |
-| `offset` | `int` | Parameter of the source C declaration. |
-| `whence` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
+| `offset` | `int` | — |
+| `whence` | `int` | — |
 
 ```c
 extern int lo_lseek ( PGconn * conn , int fd , int offset , int whence )
@@ -6235,10 +6235,10 @@ lo_lseek change the current read or write location on a large object
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lo_lseek`](../db.lm2#L19618):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_lseek(conn := input_conn; fd := input_fd; offset := input_offset; whence := input_whence)
+db\sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6251,12 +6251,12 @@ Source: [fe-lobj.c:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `fd` | `int` | Parameter of the source C declaration. |
-| `offset` | `int64_t` | Parameter of the source C declaration. |
-| `whence` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
+| `offset` | `c.int64_t` | — |
+| `whence` | `int` | — |
 
 ```c
 extern int64_t lo_lseek64 ( PGconn * conn , int fd , int64_t offset , int whence )
@@ -6266,10 +6266,10 @@ lo_lseek64 change the current read or write location on a large object
 
 **Native result:** `int64_t`.
 
-**Call shape:**
+**Call shape [`lo_lseek64`](../db.lm2#L19584):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_lseek64(conn := input_conn; fd := input_fd; offset := input_offset; whence := input_whence)
+db\sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6282,11 +6282,11 @@ Source: [fe-lobj.c:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `lobjId` | `Oid` | Parameter of the source C declaration. |
-| `mode` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `lobjId` | `c.Oid` | — |
+| `mode` | `int` | — |
 
 ```c
 extern int lo_open ( PGconn * conn , Oid lobjId , int mode )
@@ -6302,10 +6302,10 @@ return -1 upon failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lo_open`](../db.lm2#L18969):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_open(conn := input_conn; lobjId := input_lobjId; mode := input_mode)
+db\sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6318,12 +6318,12 @@ Source: [fe-lobj.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `fd` | `int` | Parameter of the source C declaration. |
-| `buf` | `char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
+| `buf` | `@char` | — |
+| `len` | `size_t` | — |
 
 ```c
 extern int lo_read ( PGconn * conn , int fd , char * buf , size_t len )
@@ -6336,10 +6336,10 @@ the CALLER must have allocated enough space to hold the result returned
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lo_read`](../db.lm2#L19635):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_read(conn := input_conn; fd := input_fd; buf := input_buf; len := input_len)
+db\sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6352,10 +6352,10 @@ Source: [fe-lobj.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `fd` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
 
 ```c
 extern int lo_tell ( PGconn * conn , int fd )
@@ -6365,10 +6365,10 @@ lo_tell returns the current seek location of the large object
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lo_tell`](../db.lm2#L19529):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_tell(conn := input_conn; fd := input_fd)
+db\sql\postgresql_libpq\lo_tell(input_conn input_fd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6381,10 +6381,10 @@ Source: [fe-lobj.c:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `fd` | `int` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
 
 ```c
 extern int64_t lo_tell64 ( PGconn * conn , int fd )
@@ -6394,10 +6394,10 @@ lo_tell64 returns the current seek location of the large object
 
 **Native result:** `int64_t`.
 
-**Call shape:**
+**Call shape [`lo_tell64`](../db.lm2#L19510):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_tell64(conn := input_conn; fd := input_fd)
+db\sql\postgresql_libpq\lo_tell64(input_conn input_fd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6410,11 +6410,11 @@ Source: [fe-lobj.c:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `fd` | `int` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
+| `len` | `size_t` | — |
 
 ```c
 extern int lo_truncate ( PGconn * conn , int fd , size_t len )
@@ -6427,10 +6427,10 @@ returns -1 upon failure
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lo_truncate`](../db.lm2#L19673):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_truncate(conn := input_conn; fd := input_fd; len := input_len)
+db\sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6443,11 +6443,11 @@ Source: [fe-lobj.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `fd` | `int` | Parameter of the source C declaration. |
-| `len` | `int64_t` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
+| `len` | `c.int64_t` | — |
 
 ```c
 extern int lo_truncate64 ( PGconn * conn , int fd , int64_t len )
@@ -6460,10 +6460,10 @@ returns -1 upon failure
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lo_truncate64`](../db.lm2#L19567):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_truncate64(conn := input_conn; fd := input_fd; len := input_len)
+db\sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6476,10 +6476,10 @@ Source: [fe-lobj.c:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `lobjId` | `Oid` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `lobjId` | `c.Oid` | — |
 
 ```c
 extern int lo_unlink ( PGconn * conn , Oid lobjId )
@@ -6489,10 +6489,10 @@ lo_unlink delete a file
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lo_unlink`](../db.lm2#L18939):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_unlink(conn := input_conn; lobjId := input_lobjId)
+db\sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6505,12 +6505,12 @@ Source: [fe-lobj.c:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `conn` | `PGconn *` | Parameter of the source C declaration. |
-| `fd` | `int` | Parameter of the source C declaration. |
-| `buf` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `conn` | `@c.PGconn` | — |
+| `fd` | `int` | — |
+| `buf` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `len` | `size_t` | — |
 
 ```c
 extern int lo_write ( PGconn * conn , int fd , const char * buf , size_t len )
@@ -6522,10 +6522,10 @@ returns the number of bytes written, or -1 on failure.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lo_write`](../db.lm2#L19601):**
 
 ```lm2
-db\sql\postgresql_libpq\lo_write(conn := input_conn; fd := input_fd; buf := input_buf; len := input_len)
+db\sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6538,9 +6538,9 @@ Source: [fe-lobj.c:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `const char *` | Parameter of the source C declaration. |
+| `name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
 
 ```c
 extern int pg_char_to_encoding ( const char * name )
@@ -6554,10 +6554,10 @@ Returns encoding ID, or -1 if not recognized
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pg_char_to_encoding`](../db.lm2#L18419):**
 
 ```lm2
-db\sql\postgresql_libpq\pg_char_to_encoding(name := input_name)
+db\sql\postgresql_libpq\pg_char_to_encoding(input_name)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6570,9 +6570,9 @@ Source: [encnames.c:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoding` | `int` | Parameter of the source C declaration. |
+| `encoding` | `int` | — |
 
 ```c
 extern const char * pg_encoding_to_char ( int encoding )
@@ -6580,10 +6580,10 @@ extern const char * pg_encoding_to_char ( int encoding )
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`pg_encoding_to_char`](../db.lm2#L18502):**
 
 ```lm2
-db\sql\postgresql_libpq\pg_encoding_to_char(encoding := input_encoding)
+db\sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6598,9 +6598,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `encoding` | `int` | Parameter of the source C declaration. |
+| `encoding` | `int` | — |
 
 ```c
 extern int pg_valid_server_encoding_id ( int encoding )
@@ -6608,10 +6608,10 @@ extern int pg_valid_server_encoding_id ( int encoding )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`pg_valid_server_encoding_id`](../db.lm2#L18493):**
 
 ```lm2
-db\sql\postgresql_libpq\pg_valid_server_encoding_id(encoding := input_encoding)
+db\sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -4,16 +4,18 @@ Pinned source version: `3e (2018-01-20)`. License: BSD-3-Clause.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_94277bf8aba65950"></a>
 ## `extF80M_add`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg3` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg3` | `@c.extFloat80_t` | — |
 
 ```c
 void extF80M_add ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )
@@ -21,10 +23,10 @@ void extF80M_add ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`extF80M_add`](../number.lm2#L13516):**
 
 ```lm2
-number\float\softfloat\extF80M_add(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80M_add(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,11 +41,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg3` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg3` | `@c.extFloat80_t` | — |
 
 ```c
 void extF80M_div ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )
@@ -51,10 +53,10 @@ void extF80M_div ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`extF80M_div`](../number.lm2#L13523):**
 
 ```lm2
-number\float\softfloat\extF80M_div(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80M_div(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,10 +71,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `const extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
 
 ```c
 bool extF80M_eq ( const extFloat80_t * , const extFloat80_t * )
@@ -80,10 +82,10 @@ bool extF80M_eq ( const extFloat80_t * , const extFloat80_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80M_eq`](../number.lm2#L12477):**
 
 ```lm2
-number\float\softfloat\extF80M_eq(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80M_eq(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,10 +100,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `const extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
 
 ```c
 bool extF80M_eq_signaling ( const extFloat80_t * , const extFloat80_t * )
@@ -109,10 +111,10 @@ bool extF80M_eq_signaling ( const extFloat80_t * , const extFloat80_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80M_eq_signaling`](../number.lm2#L12483):**
 
 ```lm2
-number\float\softfloat\extF80M_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80M_eq_signaling(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,9 +129,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
 
 ```c
 bool extF80M_isSignalingNaN ( const extFloat80_t * )
@@ -137,10 +139,10 @@ bool extF80M_isSignalingNaN ( const extFloat80_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80M_isSignalingNaN`](../number.lm2#L12516):**
 
 ```lm2
-number\float\softfloat\extF80M_isSignalingNaN(arg1 := input_arg1)
+number\float\softfloat\extF80M_isSignalingNaN(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,10 +157,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `const extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
 
 ```c
 bool extF80M_le ( const extFloat80_t * , const extFloat80_t * )
@@ -166,10 +168,10 @@ bool extF80M_le ( const extFloat80_t * , const extFloat80_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80M_le`](../number.lm2#L12489):**
 
 ```lm2
-number\float\softfloat\extF80M_le(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80M_le(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,10 +186,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `const extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
 
 ```c
 bool extF80M_le_quiet ( const extFloat80_t * , const extFloat80_t * )
@@ -195,10 +197,10 @@ bool extF80M_le_quiet ( const extFloat80_t * , const extFloat80_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80M_le_quiet`](../number.lm2#L12495):**
 
 ```lm2
-number\float\softfloat\extF80M_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80M_le_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -213,10 +215,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `const extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
 
 ```c
 bool extF80M_lt ( const extFloat80_t * , const extFloat80_t * )
@@ -224,10 +226,10 @@ bool extF80M_lt ( const extFloat80_t * , const extFloat80_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80M_lt`](../number.lm2#L12501):**
 
 ```lm2
-number\float\softfloat\extF80M_lt(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80M_lt(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -242,10 +244,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `const extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
 
 ```c
 bool extF80M_lt_quiet ( const extFloat80_t * , const extFloat80_t * )
@@ -253,10 +255,10 @@ bool extF80M_lt_quiet ( const extFloat80_t * , const extFloat80_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80M_lt_quiet`](../number.lm2#L12507):**
 
 ```lm2
-number\float\softfloat\extF80M_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80M_lt_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -271,11 +273,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg3` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg3` | `@c.extFloat80_t` | — |
 
 ```c
 void extF80M_mul ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )
@@ -283,10 +285,10 @@ void extF80M_mul ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`extF80M_mul`](../number.lm2#L13530):**
 
 ```lm2
-number\float\softfloat\extF80M_mul(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80M_mul(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -301,11 +303,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg3` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg3` | `@c.extFloat80_t` | — |
 
 ```c
 void extF80M_rem ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )
@@ -313,10 +315,10 @@ void extF80M_rem ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`extF80M_rem`](../number.lm2#L13537):**
 
 ```lm2
-number\float\softfloat\extF80M_rem(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80M_rem(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -331,12 +333,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
-| `arg4` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
+| `arg4` | `@c.extFloat80_t` | — |
 
 ```c
 void extF80M_roundToInt ( const extFloat80_t * , uint_fast8_t , bool , extFloat80_t * )
@@ -344,10 +346,10 @@ void extF80M_roundToInt ( const extFloat80_t * , uint_fast8_t , bool , extFloat8
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`extF80M_roundToInt`](../number.lm2#L13405):**
 
 ```lm2
-number\float\softfloat\extF80M_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\float\softfloat\extF80M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -362,10 +364,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `@c.extFloat80_t` | — |
 
 ```c
 void extF80M_sqrt ( const extFloat80_t * , extFloat80_t * )
@@ -373,10 +375,10 @@ void extF80M_sqrt ( const extFloat80_t * , extFloat80_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`extF80M_sqrt`](../number.lm2#L13555):**
 
 ```lm2
-number\float\softfloat\extF80M_sqrt(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80M_sqrt(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -391,11 +393,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg3` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg3` | `@c.extFloat80_t` | — |
 
 ```c
 void extF80M_sub ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )
@@ -403,10 +405,10 @@ void extF80M_sub ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`extF80M_sub`](../number.lm2#L13544):**
 
 ```lm2
-number\float\softfloat\extF80M_sub(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80M_sub(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -421,10 +423,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `@c.float128_t` | — |
 
 ```c
 void extF80M_to_f128M ( const extFloat80_t * , float128_t * )
@@ -432,10 +434,10 @@ void extF80M_to_f128M ( const extFloat80_t * , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`extF80M_to_f128M`](../number.lm2#L13566):**
 
 ```lm2
-number\float\softfloat\extF80M_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80M_to_f128M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,9 +452,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
 
 ```c
 float16_t extF80M_to_f16 ( const extFloat80_t * )
@@ -460,10 +462,10 @@ float16_t extF80M_to_f16 ( const extFloat80_t * )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`extF80M_to_f16`](../number.lm2#L12525):**
 
 ```lm2
-number\float\softfloat\extF80M_to_f16(arg1 := input_arg1)
+number\float\softfloat\extF80M_to_f16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -478,9 +480,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
 
 ```c
 float32_t extF80M_to_f32 ( const extFloat80_t * )
@@ -488,10 +490,10 @@ float32_t extF80M_to_f32 ( const extFloat80_t * )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`extF80M_to_f32`](../number.lm2#L12534):**
 
 ```lm2
-number\float\softfloat\extF80M_to_f32(arg1 := input_arg1)
+number\float\softfloat\extF80M_to_f32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,9 +508,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
 
 ```c
 float64_t extF80M_to_f64 ( const extFloat80_t * )
@@ -516,10 +518,10 @@ float64_t extF80M_to_f64 ( const extFloat80_t * )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`extF80M_to_f64`](../number.lm2#L12543):**
 
 ```lm2
-number\float\softfloat\extF80M_to_f64(arg1 := input_arg1)
+number\float\softfloat\extF80M_to_f64(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -534,11 +536,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast32_t extF80M_to_i32 ( const extFloat80_t * , uint_fast8_t , bool )
@@ -546,10 +548,10 @@ int_fast32_t extF80M_to_i32 ( const extFloat80_t * , uint_fast8_t , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`extF80M_to_i32`](../number.lm2#L13464):**
 
 ```lm2
-number\float\softfloat\extF80M_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80M_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -564,10 +566,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast32_t extF80M_to_i32_r_minMag ( const extFloat80_t * , bool )
@@ -575,10 +577,10 @@ int_fast32_t extF80M_to_i32_r_minMag ( const extFloat80_t * , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`extF80M_to_i32_r_minMag`](../number.lm2#L13417):**
 
 ```lm2
-number\float\softfloat\extF80M_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80M_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -593,11 +595,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast64_t extF80M_to_i64 ( const extFloat80_t * , uint_fast8_t , bool )
@@ -605,10 +607,10 @@ int_fast64_t extF80M_to_i64 ( const extFloat80_t * , uint_fast8_t , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`extF80M_to_i64`](../number.lm2#L13477):**
 
 ```lm2
-number\float\softfloat\extF80M_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80M_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -623,10 +625,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast64_t extF80M_to_i64_r_minMag ( const extFloat80_t * , bool )
@@ -634,10 +636,10 @@ int_fast64_t extF80M_to_i64_r_minMag ( const extFloat80_t * , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`extF80M_to_i64_r_minMag`](../number.lm2#L13428):**
 
 ```lm2
-number\float\softfloat\extF80M_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80M_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -652,11 +654,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast32_t extF80M_to_ui32 ( const extFloat80_t * , uint_fast8_t , bool )
@@ -664,10 +666,10 @@ uint_fast32_t extF80M_to_ui32 ( const extFloat80_t * , uint_fast8_t , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`extF80M_to_ui32`](../number.lm2#L13490):**
 
 ```lm2
-number\float\softfloat\extF80M_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80M_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -682,10 +684,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast32_t extF80M_to_ui32_r_minMag ( const extFloat80_t * , bool )
@@ -693,10 +695,10 @@ uint_fast32_t extF80M_to_ui32_r_minMag ( const extFloat80_t * , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`extF80M_to_ui32_r_minMag`](../number.lm2#L13439):**
 
 ```lm2
-number\float\softfloat\extF80M_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80M_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -711,11 +713,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast64_t extF80M_to_ui64 ( const extFloat80_t * , uint_fast8_t , bool )
@@ -723,10 +725,10 @@ uint_fast64_t extF80M_to_ui64 ( const extFloat80_t * , uint_fast8_t , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`extF80M_to_ui64`](../number.lm2#L13503):**
 
 ```lm2
-number\float\softfloat\extF80M_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80M_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -741,10 +743,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const extFloat80_t *` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast64_t extF80M_to_ui64_r_minMag ( const extFloat80_t * , bool )
@@ -752,10 +754,10 @@ uint_fast64_t extF80M_to_ui64_r_minMag ( const extFloat80_t * , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`extF80M_to_ui64_r_minMag`](../number.lm2#L13450):**
 
 ```lm2
-number\float\softfloat\extF80M_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80M_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,10 +772,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.extFloat80_t` | — |
 
 ```c
 extFloat80_t extF80_add ( extFloat80_t , extFloat80_t )
@@ -781,10 +783,10 @@ extFloat80_t extF80_add ( extFloat80_t , extFloat80_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`extF80_add`](../number.lm2#L11687):**
 
 ```lm2
-number\float\softfloat\extF80_add(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_add(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -799,10 +801,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.extFloat80_t` | — |
 
 ```c
 extFloat80_t extF80_div ( extFloat80_t , extFloat80_t )
@@ -810,10 +812,10 @@ extFloat80_t extF80_div ( extFloat80_t , extFloat80_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`extF80_div`](../number.lm2#L11693):**
 
 ```lm2
-number\float\softfloat\extF80_div(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_div(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -828,10 +830,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.extFloat80_t` | — |
 
 ```c
 bool extF80_eq ( extFloat80_t , extFloat80_t )
@@ -839,10 +841,10 @@ bool extF80_eq ( extFloat80_t , extFloat80_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80_eq`](../number.lm2#L11722):**
 
 ```lm2
-number\float\softfloat\extF80_eq(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_eq(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -857,10 +859,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.extFloat80_t` | — |
 
 ```c
 bool extF80_eq_signaling ( extFloat80_t , extFloat80_t )
@@ -868,10 +870,10 @@ bool extF80_eq_signaling ( extFloat80_t , extFloat80_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80_eq_signaling`](../number.lm2#L11728):**
 
 ```lm2
-number\float\softfloat\extF80_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_eq_signaling(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,9 +888,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
 
 ```c
 bool extF80_isSignalingNaN ( extFloat80_t )
@@ -896,10 +898,10 @@ bool extF80_isSignalingNaN ( extFloat80_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80_isSignalingNaN`](../number.lm2#L11761):**
 
 ```lm2
-number\float\softfloat\extF80_isSignalingNaN(arg1 := input_arg1)
+number\float\softfloat\extF80_isSignalingNaN(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -914,10 +916,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.extFloat80_t` | — |
 
 ```c
 bool extF80_le ( extFloat80_t , extFloat80_t )
@@ -925,10 +927,10 @@ bool extF80_le ( extFloat80_t , extFloat80_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80_le`](../number.lm2#L11734):**
 
 ```lm2
-number\float\softfloat\extF80_le(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_le(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -943,10 +945,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.extFloat80_t` | — |
 
 ```c
 bool extF80_le_quiet ( extFloat80_t , extFloat80_t )
@@ -954,10 +956,10 @@ bool extF80_le_quiet ( extFloat80_t , extFloat80_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80_le_quiet`](../number.lm2#L11740):**
 
 ```lm2
-number\float\softfloat\extF80_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_le_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -972,10 +974,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.extFloat80_t` | — |
 
 ```c
 bool extF80_lt ( extFloat80_t , extFloat80_t )
@@ -983,10 +985,10 @@ bool extF80_lt ( extFloat80_t , extFloat80_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80_lt`](../number.lm2#L11746):**
 
 ```lm2
-number\float\softfloat\extF80_lt(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_lt(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1001,10 +1003,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.extFloat80_t` | — |
 
 ```c
 bool extF80_lt_quiet ( extFloat80_t , extFloat80_t )
@@ -1012,10 +1014,10 @@ bool extF80_lt_quiet ( extFloat80_t , extFloat80_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`extF80_lt_quiet`](../number.lm2#L11752):**
 
 ```lm2
-number\float\softfloat\extF80_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_lt_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1030,10 +1032,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.extFloat80_t` | — |
 
 ```c
 extFloat80_t extF80_mul ( extFloat80_t , extFloat80_t )
@@ -1041,10 +1043,10 @@ extFloat80_t extF80_mul ( extFloat80_t , extFloat80_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`extF80_mul`](../number.lm2#L11699):**
 
 ```lm2
-number\float\softfloat\extF80_mul(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_mul(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1059,10 +1061,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.extFloat80_t` | — |
 
 ```c
 extFloat80_t extF80_rem ( extFloat80_t , extFloat80_t )
@@ -1070,10 +1072,10 @@ extFloat80_t extF80_rem ( extFloat80_t , extFloat80_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`extF80_rem`](../number.lm2#L11705):**
 
 ```lm2
-number\float\softfloat\extF80_rem(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_rem(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1088,11 +1090,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 extFloat80_t extF80_roundToInt ( extFloat80_t , uint_fast8_t , bool )
@@ -1100,10 +1102,10 @@ extFloat80_t extF80_roundToInt ( extFloat80_t , uint_fast8_t , bool )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`extF80_roundToInt`](../number.lm2#L12784):**
 
 ```lm2
-number\float\softfloat\extF80_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80_roundToInt(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1118,9 +1120,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
 
 ```c
 extFloat80_t extF80_sqrt ( extFloat80_t )
@@ -1128,10 +1130,10 @@ extFloat80_t extF80_sqrt ( extFloat80_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`extF80_sqrt`](../number.lm2#L11676):**
 
 ```lm2
-number\float\softfloat\extF80_sqrt(arg1 := input_arg1)
+number\float\softfloat\extF80_sqrt(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1146,10 +1148,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.extFloat80_t` | — |
 
 ```c
 extFloat80_t extF80_sub ( extFloat80_t , extFloat80_t )
@@ -1157,10 +1159,10 @@ extFloat80_t extF80_sub ( extFloat80_t , extFloat80_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`extF80_sub`](../number.lm2#L11711):**
 
 ```lm2
-number\float\softfloat\extF80_sub(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_sub(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1175,9 +1177,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
 
 ```c
 float128_t extF80_to_f128 ( extFloat80_t )
@@ -1185,10 +1187,10 @@ float128_t extF80_to_f128 ( extFloat80_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`extF80_to_f128`](../number.lm2#L11770):**
 
 ```lm2
-number\float\softfloat\extF80_to_f128(arg1 := input_arg1)
+number\float\softfloat\extF80_to_f128(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1203,9 +1205,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
 
 ```c
 float16_t extF80_to_f16 ( extFloat80_t )
@@ -1213,10 +1215,10 @@ float16_t extF80_to_f16 ( extFloat80_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`extF80_to_f16`](../number.lm2#L11779):**
 
 ```lm2
-number\float\softfloat\extF80_to_f16(arg1 := input_arg1)
+number\float\softfloat\extF80_to_f16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1231,9 +1233,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
 
 ```c
 float32_t extF80_to_f32 ( extFloat80_t )
@@ -1241,10 +1243,10 @@ float32_t extF80_to_f32 ( extFloat80_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`extF80_to_f32`](../number.lm2#L11788):**
 
 ```lm2
-number\float\softfloat\extF80_to_f32(arg1 := input_arg1)
+number\float\softfloat\extF80_to_f32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,9 +1261,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
 
 ```c
 float64_t extF80_to_f64 ( extFloat80_t )
@@ -1269,10 +1271,10 @@ float64_t extF80_to_f64 ( extFloat80_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`extF80_to_f64`](../number.lm2#L11797):**
 
 ```lm2
-number\float\softfloat\extF80_to_f64(arg1 := input_arg1)
+number\float\softfloat\extF80_to_f64(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1287,11 +1289,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast32_t extF80_to_i32 ( extFloat80_t , uint_fast8_t , bool )
@@ -1299,10 +1301,10 @@ int_fast32_t extF80_to_i32 ( extFloat80_t , uint_fast8_t , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`extF80_to_i32`](../number.lm2#L12797):**
 
 ```lm2
-number\float\softfloat\extF80_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1317,10 +1319,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast32_t extF80_to_i32_r_minMag ( extFloat80_t , bool )
@@ -1328,10 +1330,10 @@ int_fast32_t extF80_to_i32_r_minMag ( extFloat80_t , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`extF80_to_i32_r_minMag`](../number.lm2#L12737):**
 
 ```lm2
-number\float\softfloat\extF80_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1346,11 +1348,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast64_t extF80_to_i64 ( extFloat80_t , uint_fast8_t , bool )
@@ -1358,10 +1360,10 @@ int_fast64_t extF80_to_i64 ( extFloat80_t , uint_fast8_t , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`extF80_to_i64`](../number.lm2#L12810):**
 
 ```lm2
-number\float\softfloat\extF80_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1376,10 +1378,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast64_t extF80_to_i64_r_minMag ( extFloat80_t , bool )
@@ -1387,10 +1389,10 @@ int_fast64_t extF80_to_i64_r_minMag ( extFloat80_t , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`extF80_to_i64_r_minMag`](../number.lm2#L12748):**
 
 ```lm2
-number\float\softfloat\extF80_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1405,11 +1407,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast32_t extF80_to_ui32 ( extFloat80_t , uint_fast8_t , bool )
@@ -1417,10 +1419,10 @@ uint_fast32_t extF80_to_ui32 ( extFloat80_t , uint_fast8_t , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`extF80_to_ui32`](../number.lm2#L12823):**
 
 ```lm2
-number\float\softfloat\extF80_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1435,10 +1437,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast32_t extF80_to_ui32_r_minMag ( extFloat80_t , bool )
@@ -1446,10 +1448,10 @@ uint_fast32_t extF80_to_ui32_r_minMag ( extFloat80_t , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`extF80_to_ui32_r_minMag`](../number.lm2#L12759):**
 
 ```lm2
-number\float\softfloat\extF80_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1464,11 +1466,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast64_t extF80_to_ui64 ( extFloat80_t , uint_fast8_t , bool )
@@ -1476,10 +1478,10 @@ uint_fast64_t extF80_to_ui64 ( extFloat80_t , uint_fast8_t , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`extF80_to_ui64`](../number.lm2#L12836):**
 
 ```lm2
-number\float\softfloat\extF80_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\extF80_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1494,10 +1496,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `extFloat80_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.extFloat80_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast64_t extF80_to_ui64_r_minMag ( extFloat80_t , bool )
@@ -1505,10 +1507,10 @@ uint_fast64_t extF80_to_ui64_r_minMag ( extFloat80_t , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`extF80_to_ui64_r_minMag`](../number.lm2#L12770):**
 
 ```lm2
-number\float\softfloat\extF80_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\extF80_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1523,11 +1525,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg3` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg3` | `@c.float128_t` | — |
 
 ```c
 void f128M_add ( const float128_t * , const float128_t * , float128_t * )
@@ -1535,10 +1537,10 @@ void f128M_add ( const float128_t * , const float128_t * , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f128M_add`](../number.lm2#L13654):**
 
 ```lm2
-number\float\softfloat\f128M_add(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128M_add(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1553,11 +1555,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg3` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg3` | `@c.float128_t` | — |
 
 ```c
 void f128M_div ( const float128_t * , const float128_t * , float128_t * )
@@ -1565,10 +1567,10 @@ void f128M_div ( const float128_t * , const float128_t * , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f128M_div`](../number.lm2#L13661):**
 
 ```lm2
-number\float\softfloat\f128M_div(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128M_div(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1583,10 +1585,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `const float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
 
 ```c
 bool f128M_eq ( const float128_t * , const float128_t * )
@@ -1594,10 +1596,10 @@ bool f128M_eq ( const float128_t * , const float128_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128M_eq`](../number.lm2#L12555):**
 
 ```lm2
-number\float\softfloat\f128M_eq(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128M_eq(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1612,10 +1614,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `const float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
 
 ```c
 bool f128M_eq_signaling ( const float128_t * , const float128_t * )
@@ -1623,10 +1625,10 @@ bool f128M_eq_signaling ( const float128_t * , const float128_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128M_eq_signaling`](../number.lm2#L12561):**
 
 ```lm2
-number\float\softfloat\f128M_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128M_eq_signaling(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1641,9 +1643,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
 
 ```c
 bool f128M_isSignalingNaN ( const float128_t * )
@@ -1651,10 +1653,10 @@ bool f128M_isSignalingNaN ( const float128_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128M_isSignalingNaN`](../number.lm2#L12594):**
 
 ```lm2
-number\float\softfloat\f128M_isSignalingNaN(arg1 := input_arg1)
+number\float\softfloat\f128M_isSignalingNaN(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1669,10 +1671,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `const float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
 
 ```c
 bool f128M_le ( const float128_t * , const float128_t * )
@@ -1680,10 +1682,10 @@ bool f128M_le ( const float128_t * , const float128_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128M_le`](../number.lm2#L12567):**
 
 ```lm2
-number\float\softfloat\f128M_le(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128M_le(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1698,10 +1700,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `const float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
 
 ```c
 bool f128M_le_quiet ( const float128_t * , const float128_t * )
@@ -1709,10 +1711,10 @@ bool f128M_le_quiet ( const float128_t * , const float128_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128M_le_quiet`](../number.lm2#L12573):**
 
 ```lm2
-number\float\softfloat\f128M_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128M_le_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1727,10 +1729,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `const float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
 
 ```c
 bool f128M_lt ( const float128_t * , const float128_t * )
@@ -1738,10 +1740,10 @@ bool f128M_lt ( const float128_t * , const float128_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128M_lt`](../number.lm2#L12579):**
 
 ```lm2
-number\float\softfloat\f128M_lt(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128M_lt(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1756,10 +1758,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `const float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
 
 ```c
 bool f128M_lt_quiet ( const float128_t * , const float128_t * )
@@ -1767,10 +1769,10 @@ bool f128M_lt_quiet ( const float128_t * , const float128_t * )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128M_lt_quiet`](../number.lm2#L12585):**
 
 ```lm2
-number\float\softfloat\f128M_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128M_lt_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1785,11 +1787,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg3` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg3` | `@c.float128_t` | — |
 
 ```c
 void f128M_mul ( const float128_t * , const float128_t * , float128_t * )
@@ -1797,10 +1799,10 @@ void f128M_mul ( const float128_t * , const float128_t * , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f128M_mul`](../number.lm2#L13668):**
 
 ```lm2
-number\float\softfloat\f128M_mul(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128M_mul(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1815,12 +1817,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg3` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg4` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg3` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg4` | `@c.float128_t` | — |
 
 ```c
 void f128M_mulAdd ( const float128_t * , const float128_t * , const float128_t * , float128_t * )
@@ -1828,10 +1830,10 @@ void f128M_mulAdd ( const float128_t * , const float128_t * , const float128_t *
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f128M_mulAdd`](../number.lm2#L13581):**
 
 ```lm2
-number\float\softfloat\f128M_mulAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\float\softfloat\f128M_mulAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1846,11 +1848,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg3` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg3` | `@c.float128_t` | — |
 
 ```c
 void f128M_rem ( const float128_t * , const float128_t * , float128_t * )
@@ -1858,10 +1860,10 @@ void f128M_rem ( const float128_t * , const float128_t * , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f128M_rem`](../number.lm2#L13675):**
 
 ```lm2
-number\float\softfloat\f128M_rem(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128M_rem(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1876,12 +1878,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
-| `arg4` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
+| `arg4` | `@c.float128_t` | — |
 
 ```c
 void f128M_roundToInt ( const float128_t * , uint_fast8_t , bool , float128_t * )
@@ -1889,10 +1891,10 @@ void f128M_roundToInt ( const float128_t * , uint_fast8_t , bool , float128_t * 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f128M_roundToInt`](../number.lm2#L13596):**
 
 ```lm2
-number\float\softfloat\f128M_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+number\float\softfloat\f128M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1907,10 +1909,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `@c.float128_t` | — |
 
 ```c
 void f128M_sqrt ( const float128_t * , float128_t * )
@@ -1918,10 +1920,10 @@ void f128M_sqrt ( const float128_t * , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f128M_sqrt`](../number.lm2#L13757):**
 
 ```lm2
-number\float\softfloat\f128M_sqrt(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128M_sqrt(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1936,11 +1938,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg3` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg3` | `@c.float128_t` | — |
 
 ```c
 void f128M_sub ( const float128_t * , const float128_t * , float128_t * )
@@ -1948,10 +1950,10 @@ void f128M_sub ( const float128_t * , const float128_t * , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f128M_sub`](../number.lm2#L13682):**
 
 ```lm2
-number\float\softfloat\f128M_sub(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128M_sub(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1966,10 +1968,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `@c.extFloat80_t` | — |
 
 ```c
 void f128M_to_extF80M ( const float128_t * , extFloat80_t * )
@@ -1977,10 +1979,10 @@ void f128M_to_extF80M ( const float128_t * , extFloat80_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f128M_to_extF80M`](../number.lm2#L13746):**
 
 ```lm2
-number\float\softfloat\f128M_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128M_to_extF80M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1995,9 +1997,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
 
 ```c
 float16_t f128M_to_f16 ( const float128_t * )
@@ -2005,10 +2007,10 @@ float16_t f128M_to_f16 ( const float128_t * )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`f128M_to_f16`](../number.lm2#L12603):**
 
 ```lm2
-number\float\softfloat\f128M_to_f16(arg1 := input_arg1)
+number\float\softfloat\f128M_to_f16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2023,9 +2025,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
 
 ```c
 float32_t f128M_to_f32 ( const float128_t * )
@@ -2033,10 +2035,10 @@ float32_t f128M_to_f32 ( const float128_t * )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`f128M_to_f32`](../number.lm2#L12612):**
 
 ```lm2
-number\float\softfloat\f128M_to_f32(arg1 := input_arg1)
+number\float\softfloat\f128M_to_f32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2051,9 +2053,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
 
 ```c
 float64_t f128M_to_f64 ( const float128_t * )
@@ -2061,10 +2063,10 @@ float64_t f128M_to_f64 ( const float128_t * )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`f128M_to_f64`](../number.lm2#L12621):**
 
 ```lm2
-number\float\softfloat\f128M_to_f64(arg1 := input_arg1)
+number\float\softfloat\f128M_to_f64(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2079,11 +2081,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast32_t f128M_to_i32 ( const float128_t * , uint_fast8_t , bool )
@@ -2091,10 +2093,10 @@ int_fast32_t f128M_to_i32 ( const float128_t * , uint_fast8_t , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`f128M_to_i32`](../number.lm2#L13696):**
 
 ```lm2
-number\float\softfloat\f128M_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128M_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2109,10 +2111,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast32_t f128M_to_i32_r_minMag ( const float128_t * , bool )
@@ -2120,10 +2122,10 @@ int_fast32_t f128M_to_i32_r_minMag ( const float128_t * , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`f128M_to_i32_r_minMag`](../number.lm2#L13608):**
 
 ```lm2
-number\float\softfloat\f128M_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128M_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2138,11 +2140,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast64_t f128M_to_i64 ( const float128_t * , uint_fast8_t , bool )
@@ -2150,10 +2152,10 @@ int_fast64_t f128M_to_i64 ( const float128_t * , uint_fast8_t , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`f128M_to_i64`](../number.lm2#L13709):**
 
 ```lm2
-number\float\softfloat\f128M_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128M_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2168,10 +2170,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast64_t f128M_to_i64_r_minMag ( const float128_t * , bool )
@@ -2179,10 +2181,10 @@ int_fast64_t f128M_to_i64_r_minMag ( const float128_t * , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`f128M_to_i64_r_minMag`](../number.lm2#L13619):**
 
 ```lm2
-number\float\softfloat\f128M_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128M_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2197,11 +2199,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast32_t f128M_to_ui32 ( const float128_t * , uint_fast8_t , bool )
@@ -2209,10 +2211,10 @@ uint_fast32_t f128M_to_ui32 ( const float128_t * , uint_fast8_t , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`f128M_to_ui32`](../number.lm2#L13722):**
 
 ```lm2
-number\float\softfloat\f128M_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128M_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2227,10 +2229,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast32_t f128M_to_ui32_r_minMag ( const float128_t * , bool )
@@ -2238,10 +2240,10 @@ uint_fast32_t f128M_to_ui32_r_minMag ( const float128_t * , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`f128M_to_ui32_r_minMag`](../number.lm2#L13630):**
 
 ```lm2
-number\float\softfloat\f128M_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128M_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2256,11 +2258,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast64_t f128M_to_ui64 ( const float128_t * , uint_fast8_t , bool )
@@ -2268,10 +2270,10 @@ uint_fast64_t f128M_to_ui64 ( const float128_t * , uint_fast8_t , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`f128M_to_ui64`](../number.lm2#L13735):**
 
 ```lm2
-number\float\softfloat\f128M_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128M_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2286,10 +2288,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const float128_t *` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast64_t f128M_to_ui64_r_minMag ( const float128_t * , bool )
@@ -2297,10 +2299,10 @@ uint_fast64_t f128M_to_ui64_r_minMag ( const float128_t * , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`f128M_to_ui64_r_minMag`](../number.lm2#L13641):**
 
 ```lm2
-number\float\softfloat\f128M_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128M_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2315,10 +2317,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.float128_t` | — |
 
 ```c
 float128_t f128_add ( float128_t , float128_t )
@@ -2326,10 +2328,10 @@ float128_t f128_add ( float128_t , float128_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`f128_add`](../number.lm2#L11818):**
 
 ```lm2
-number\float\softfloat\f128_add(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_add(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2344,10 +2346,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.float128_t` | — |
 
 ```c
 float128_t f128_div ( float128_t , float128_t )
@@ -2355,10 +2357,10 @@ float128_t f128_div ( float128_t , float128_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`f128_div`](../number.lm2#L11824):**
 
 ```lm2
-number\float\softfloat\f128_div(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_div(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2373,10 +2375,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.float128_t` | — |
 
 ```c
 bool f128_eq ( float128_t , float128_t )
@@ -2384,10 +2386,10 @@ bool f128_eq ( float128_t , float128_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128_eq`](../number.lm2#L11866):**
 
 ```lm2
-number\float\softfloat\f128_eq(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_eq(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2402,10 +2404,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.float128_t` | — |
 
 ```c
 bool f128_eq_signaling ( float128_t , float128_t )
@@ -2413,10 +2415,10 @@ bool f128_eq_signaling ( float128_t , float128_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128_eq_signaling`](../number.lm2#L11872):**
 
 ```lm2
-number\float\softfloat\f128_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_eq_signaling(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2431,9 +2433,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
 
 ```c
 bool f128_isSignalingNaN ( float128_t )
@@ -2441,10 +2443,10 @@ bool f128_isSignalingNaN ( float128_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128_isSignalingNaN`](../number.lm2#L11905):**
 
 ```lm2
-number\float\softfloat\f128_isSignalingNaN(arg1 := input_arg1)
+number\float\softfloat\f128_isSignalingNaN(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2459,10 +2461,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.float128_t` | — |
 
 ```c
 bool f128_le ( float128_t , float128_t )
@@ -2470,10 +2472,10 @@ bool f128_le ( float128_t , float128_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128_le`](../number.lm2#L11878):**
 
 ```lm2
-number\float\softfloat\f128_le(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_le(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2488,10 +2490,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.float128_t` | — |
 
 ```c
 bool f128_le_quiet ( float128_t , float128_t )
@@ -2499,10 +2501,10 @@ bool f128_le_quiet ( float128_t , float128_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128_le_quiet`](../number.lm2#L11884):**
 
 ```lm2
-number\float\softfloat\f128_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_le_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2517,10 +2519,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.float128_t` | — |
 
 ```c
 bool f128_lt ( float128_t , float128_t )
@@ -2528,10 +2530,10 @@ bool f128_lt ( float128_t , float128_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128_lt`](../number.lm2#L11890):**
 
 ```lm2
-number\float\softfloat\f128_lt(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_lt(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2546,10 +2548,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.float128_t` | — |
 
 ```c
 bool f128_lt_quiet ( float128_t , float128_t )
@@ -2557,10 +2559,10 @@ bool f128_lt_quiet ( float128_t , float128_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f128_lt_quiet`](../number.lm2#L11896):**
 
 ```lm2
-number\float\softfloat\f128_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_lt_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2575,10 +2577,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.float128_t` | — |
 
 ```c
 float128_t f128_mul ( float128_t , float128_t )
@@ -2586,10 +2588,10 @@ float128_t f128_mul ( float128_t , float128_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`f128_mul`](../number.lm2#L11830):**
 
 ```lm2
-number\float\softfloat\f128_mul(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_mul(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2604,11 +2606,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t` | Parameter of the source C declaration. |
-| `arg3` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.float128_t` | — |
+| `arg3` | `c.float128_t` | — |
 
 ```c
 float128_t f128_mulAdd ( float128_t , float128_t , float128_t )
@@ -2616,10 +2618,10 @@ float128_t f128_mulAdd ( float128_t , float128_t , float128_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`f128_mulAdd`](../number.lm2#L11855):**
 
 ```lm2
-number\float\softfloat\f128_mulAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128_mulAdd(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2634,10 +2636,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.float128_t` | — |
 
 ```c
 float128_t f128_rem ( float128_t , float128_t )
@@ -2645,10 +2647,10 @@ float128_t f128_rem ( float128_t , float128_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`f128_rem`](../number.lm2#L11836):**
 
 ```lm2
-number\float\softfloat\f128_rem(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_rem(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2663,11 +2665,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 float128_t f128_roundToInt ( float128_t , uint_fast8_t , bool )
@@ -2675,10 +2677,10 @@ float128_t f128_roundToInt ( float128_t , uint_fast8_t , bool )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`f128_roundToInt`](../number.lm2#L12895):**
 
 ```lm2
-number\float\softfloat\f128_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128_roundToInt(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2693,9 +2695,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
 
 ```c
 float128_t f128_sqrt ( float128_t )
@@ -2703,10 +2705,10 @@ float128_t f128_sqrt ( float128_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`f128_sqrt`](../number.lm2#L11807):**
 
 ```lm2
-number\float\softfloat\f128_sqrt(arg1 := input_arg1)
+number\float\softfloat\f128_sqrt(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2721,10 +2723,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.float128_t` | — |
 
 ```c
 float128_t f128_sub ( float128_t , float128_t )
@@ -2732,10 +2734,10 @@ float128_t f128_sub ( float128_t , float128_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`f128_sub`](../number.lm2#L11842):**
 
 ```lm2
-number\float\softfloat\f128_sub(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_sub(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2750,9 +2752,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
 
 ```c
 extFloat80_t f128_to_extF80 ( float128_t )
@@ -2760,10 +2762,10 @@ extFloat80_t f128_to_extF80 ( float128_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`f128_to_extF80`](../number.lm2#L11914):**
 
 ```lm2
-number\float\softfloat\f128_to_extF80(arg1 := input_arg1)
+number\float\softfloat\f128_to_extF80(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2778,9 +2780,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
 
 ```c
 float16_t f128_to_f16 ( float128_t )
@@ -2788,10 +2790,10 @@ float16_t f128_to_f16 ( float128_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`f128_to_f16`](../number.lm2#L11923):**
 
 ```lm2
-number\float\softfloat\f128_to_f16(arg1 := input_arg1)
+number\float\softfloat\f128_to_f16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2806,9 +2808,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
 
 ```c
 float32_t f128_to_f32 ( float128_t )
@@ -2816,10 +2818,10 @@ float32_t f128_to_f32 ( float128_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`f128_to_f32`](../number.lm2#L11932):**
 
 ```lm2
-number\float\softfloat\f128_to_f32(arg1 := input_arg1)
+number\float\softfloat\f128_to_f32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2834,9 +2836,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
 
 ```c
 float64_t f128_to_f64 ( float128_t )
@@ -2844,10 +2846,10 @@ float64_t f128_to_f64 ( float128_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`f128_to_f64`](../number.lm2#L11941):**
 
 ```lm2
-number\float\softfloat\f128_to_f64(arg1 := input_arg1)
+number\float\softfloat\f128_to_f64(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2862,11 +2864,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast32_t f128_to_i32 ( float128_t , uint_fast8_t , bool )
@@ -2874,10 +2876,10 @@ int_fast32_t f128_to_i32 ( float128_t , uint_fast8_t , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`f128_to_i32`](../number.lm2#L12908):**
 
 ```lm2
-number\float\softfloat\f128_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2892,10 +2894,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast32_t f128_to_i32_r_minMag ( float128_t , bool )
@@ -2903,10 +2905,10 @@ int_fast32_t f128_to_i32_r_minMag ( float128_t , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`f128_to_i32_r_minMag`](../number.lm2#L12848):**
 
 ```lm2
-number\float\softfloat\f128_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2921,11 +2923,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast64_t f128_to_i64 ( float128_t , uint_fast8_t , bool )
@@ -2933,10 +2935,10 @@ int_fast64_t f128_to_i64 ( float128_t , uint_fast8_t , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`f128_to_i64`](../number.lm2#L12921):**
 
 ```lm2
-number\float\softfloat\f128_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2951,10 +2953,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast64_t f128_to_i64_r_minMag ( float128_t , bool )
@@ -2962,10 +2964,10 @@ int_fast64_t f128_to_i64_r_minMag ( float128_t , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`f128_to_i64_r_minMag`](../number.lm2#L12859):**
 
 ```lm2
-number\float\softfloat\f128_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2980,11 +2982,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast32_t f128_to_ui32 ( float128_t , uint_fast8_t , bool )
@@ -2992,10 +2994,10 @@ uint_fast32_t f128_to_ui32 ( float128_t , uint_fast8_t , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`f128_to_ui32`](../number.lm2#L12934):**
 
 ```lm2
-number\float\softfloat\f128_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3010,10 +3012,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast32_t f128_to_ui32_r_minMag ( float128_t , bool )
@@ -3021,10 +3023,10 @@ uint_fast32_t f128_to_ui32_r_minMag ( float128_t , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`f128_to_ui32_r_minMag`](../number.lm2#L12870):**
 
 ```lm2
-number\float\softfloat\f128_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3039,11 +3041,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast64_t f128_to_ui64 ( float128_t , uint_fast8_t , bool )
@@ -3051,10 +3053,10 @@ uint_fast64_t f128_to_ui64 ( float128_t , uint_fast8_t , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`f128_to_ui64`](../number.lm2#L12947):**
 
 ```lm2
-number\float\softfloat\f128_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f128_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3069,10 +3071,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float128_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float128_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast64_t f128_to_ui64_r_minMag ( float128_t , bool )
@@ -3080,10 +3082,10 @@ uint_fast64_t f128_to_ui64_r_minMag ( float128_t , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`f128_to_ui64_r_minMag`](../number.lm2#L12881):**
 
 ```lm2
-number\float\softfloat\f128_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f128_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3098,10 +3100,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.float16_t` | — |
 
 ```c
 float16_t f16_add ( float16_t , float16_t )
@@ -3109,10 +3111,10 @@ float16_t f16_add ( float16_t , float16_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`f16_add`](../number.lm2#L11962):**
 
 ```lm2
-number\float\softfloat\f16_add(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_add(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3127,10 +3129,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.float16_t` | — |
 
 ```c
 float16_t f16_div ( float16_t , float16_t )
@@ -3138,10 +3140,10 @@ float16_t f16_div ( float16_t , float16_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`f16_div`](../number.lm2#L11968):**
 
 ```lm2
-number\float\softfloat\f16_div(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_div(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3156,10 +3158,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.float16_t` | — |
 
 ```c
 bool f16_eq ( float16_t , float16_t )
@@ -3167,10 +3169,10 @@ bool f16_eq ( float16_t , float16_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f16_eq`](../number.lm2#L12010):**
 
 ```lm2
-number\float\softfloat\f16_eq(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_eq(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3185,10 +3187,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.float16_t` | — |
 
 ```c
 bool f16_eq_signaling ( float16_t , float16_t )
@@ -3196,10 +3198,10 @@ bool f16_eq_signaling ( float16_t , float16_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f16_eq_signaling`](../number.lm2#L12016):**
 
 ```lm2
-number\float\softfloat\f16_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_eq_signaling(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3214,9 +3216,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
 
 ```c
 bool f16_isSignalingNaN ( float16_t )
@@ -3224,10 +3226,10 @@ bool f16_isSignalingNaN ( float16_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f16_isSignalingNaN`](../number.lm2#L12049):**
 
 ```lm2
-number\float\softfloat\f16_isSignalingNaN(arg1 := input_arg1)
+number\float\softfloat\f16_isSignalingNaN(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3242,10 +3244,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.float16_t` | — |
 
 ```c
 bool f16_le ( float16_t , float16_t )
@@ -3253,10 +3255,10 @@ bool f16_le ( float16_t , float16_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f16_le`](../number.lm2#L12022):**
 
 ```lm2
-number\float\softfloat\f16_le(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_le(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3271,10 +3273,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.float16_t` | — |
 
 ```c
 bool f16_le_quiet ( float16_t , float16_t )
@@ -3282,10 +3284,10 @@ bool f16_le_quiet ( float16_t , float16_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f16_le_quiet`](../number.lm2#L12028):**
 
 ```lm2
-number\float\softfloat\f16_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_le_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3300,10 +3302,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.float16_t` | — |
 
 ```c
 bool f16_lt ( float16_t , float16_t )
@@ -3311,10 +3313,10 @@ bool f16_lt ( float16_t , float16_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f16_lt`](../number.lm2#L12034):**
 
 ```lm2
-number\float\softfloat\f16_lt(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_lt(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3329,10 +3331,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.float16_t` | — |
 
 ```c
 bool f16_lt_quiet ( float16_t , float16_t )
@@ -3340,10 +3342,10 @@ bool f16_lt_quiet ( float16_t , float16_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f16_lt_quiet`](../number.lm2#L12040):**
 
 ```lm2
-number\float\softfloat\f16_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_lt_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3358,10 +3360,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.float16_t` | — |
 
 ```c
 float16_t f16_mul ( float16_t , float16_t )
@@ -3369,10 +3371,10 @@ float16_t f16_mul ( float16_t , float16_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`f16_mul`](../number.lm2#L11974):**
 
 ```lm2
-number\float\softfloat\f16_mul(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_mul(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3387,11 +3389,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `float16_t` | Parameter of the source C declaration. |
-| `arg3` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.float16_t` | — |
+| `arg3` | `c.float16_t` | — |
 
 ```c
 float16_t f16_mulAdd ( float16_t , float16_t , float16_t )
@@ -3399,10 +3401,10 @@ float16_t f16_mulAdd ( float16_t , float16_t , float16_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`f16_mulAdd`](../number.lm2#L11999):**
 
 ```lm2
-number\float\softfloat\f16_mulAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f16_mulAdd(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3417,10 +3419,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.float16_t` | — |
 
 ```c
 float16_t f16_rem ( float16_t , float16_t )
@@ -3428,10 +3430,10 @@ float16_t f16_rem ( float16_t , float16_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`f16_rem`](../number.lm2#L11980):**
 
 ```lm2
-number\float\softfloat\f16_rem(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_rem(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3446,11 +3448,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 float16_t f16_roundToInt ( float16_t , uint_fast8_t , bool )
@@ -3458,10 +3460,10 @@ float16_t f16_roundToInt ( float16_t , uint_fast8_t , bool )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`f16_roundToInt`](../number.lm2#L13006):**
 
 ```lm2
-number\float\softfloat\f16_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f16_roundToInt(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3476,9 +3478,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
 
 ```c
 float16_t f16_sqrt ( float16_t )
@@ -3486,10 +3488,10 @@ float16_t f16_sqrt ( float16_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`f16_sqrt`](../number.lm2#L11951):**
 
 ```lm2
-number\float\softfloat\f16_sqrt(arg1 := input_arg1)
+number\float\softfloat\f16_sqrt(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3504,10 +3506,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.float16_t` | — |
 
 ```c
 float16_t f16_sub ( float16_t , float16_t )
@@ -3515,10 +3517,10 @@ float16_t f16_sub ( float16_t , float16_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`f16_sub`](../number.lm2#L11986):**
 
 ```lm2
-number\float\softfloat\f16_sub(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_sub(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3533,9 +3535,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
 
 ```c
 extFloat80_t f16_to_extF80 ( float16_t )
@@ -3543,10 +3545,10 @@ extFloat80_t f16_to_extF80 ( float16_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`f16_to_extF80`](../number.lm2#L12058):**
 
 ```lm2
-number\float\softfloat\f16_to_extF80(arg1 := input_arg1)
+number\float\softfloat\f16_to_extF80(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3561,10 +3563,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `@c.extFloat80_t` | — |
 
 ```c
 void f16_to_extF80M ( float16_t , extFloat80_t * )
@@ -3572,10 +3574,10 @@ void f16_to_extF80M ( float16_t , extFloat80_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f16_to_extF80M`](../number.lm2#L13069):**
 
 ```lm2
-number\float\softfloat\f16_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_to_extF80M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3590,9 +3592,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
 
 ```c
 float128_t f16_to_f128 ( float16_t )
@@ -3600,10 +3602,10 @@ float128_t f16_to_f128 ( float16_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`f16_to_f128`](../number.lm2#L12067):**
 
 ```lm2
-number\float\softfloat\f16_to_f128(arg1 := input_arg1)
+number\float\softfloat\f16_to_f128(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3618,10 +3620,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `@c.float128_t` | — |
 
 ```c
 void f16_to_f128M ( float16_t , float128_t * )
@@ -3629,10 +3631,10 @@ void f16_to_f128M ( float16_t , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f16_to_f128M`](../number.lm2#L13080):**
 
 ```lm2
-number\float\softfloat\f16_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_to_f128M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3647,9 +3649,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
 
 ```c
 float32_t f16_to_f32 ( float16_t )
@@ -3657,10 +3659,10 @@ float32_t f16_to_f32 ( float16_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`f16_to_f32`](../number.lm2#L12076):**
 
 ```lm2
-number\float\softfloat\f16_to_f32(arg1 := input_arg1)
+number\float\softfloat\f16_to_f32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3675,9 +3677,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
 
 ```c
 float64_t f16_to_f64 ( float16_t )
@@ -3685,10 +3687,10 @@ float64_t f16_to_f64 ( float16_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`f16_to_f64`](../number.lm2#L12085):**
 
 ```lm2
-number\float\softfloat\f16_to_f64(arg1 := input_arg1)
+number\float\softfloat\f16_to_f64(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3703,11 +3705,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast32_t f16_to_i32 ( float16_t , uint_fast8_t , bool )
@@ -3715,10 +3717,10 @@ int_fast32_t f16_to_i32 ( float16_t , uint_fast8_t , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`f16_to_i32`](../number.lm2#L13019):**
 
 ```lm2
-number\float\softfloat\f16_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f16_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3733,10 +3735,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast32_t f16_to_i32_r_minMag ( float16_t , bool )
@@ -3744,10 +3746,10 @@ int_fast32_t f16_to_i32_r_minMag ( float16_t , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`f16_to_i32_r_minMag`](../number.lm2#L12959):**
 
 ```lm2
-number\float\softfloat\f16_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3762,11 +3764,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast64_t f16_to_i64 ( float16_t , uint_fast8_t , bool )
@@ -3774,10 +3776,10 @@ int_fast64_t f16_to_i64 ( float16_t , uint_fast8_t , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`f16_to_i64`](../number.lm2#L13032):**
 
 ```lm2
-number\float\softfloat\f16_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f16_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3792,10 +3794,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast64_t f16_to_i64_r_minMag ( float16_t , bool )
@@ -3803,10 +3805,10 @@ int_fast64_t f16_to_i64_r_minMag ( float16_t , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`f16_to_i64_r_minMag`](../number.lm2#L12970):**
 
 ```lm2
-number\float\softfloat\f16_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3821,11 +3823,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast32_t f16_to_ui32 ( float16_t , uint_fast8_t , bool )
@@ -3833,10 +3835,10 @@ uint_fast32_t f16_to_ui32 ( float16_t , uint_fast8_t , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`f16_to_ui32`](../number.lm2#L13045):**
 
 ```lm2
-number\float\softfloat\f16_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f16_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3851,10 +3853,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast32_t f16_to_ui32_r_minMag ( float16_t , bool )
@@ -3862,10 +3864,10 @@ uint_fast32_t f16_to_ui32_r_minMag ( float16_t , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`f16_to_ui32_r_minMag`](../number.lm2#L12981):**
 
 ```lm2
-number\float\softfloat\f16_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3880,11 +3882,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast64_t f16_to_ui64 ( float16_t , uint_fast8_t , bool )
@@ -3892,10 +3894,10 @@ uint_fast64_t f16_to_ui64 ( float16_t , uint_fast8_t , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`f16_to_ui64`](../number.lm2#L13058):**
 
 ```lm2
-number\float\softfloat\f16_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f16_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3910,10 +3912,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float16_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float16_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast64_t f16_to_ui64_r_minMag ( float16_t , bool )
@@ -3921,10 +3923,10 @@ uint_fast64_t f16_to_ui64_r_minMag ( float16_t , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`f16_to_ui64_r_minMag`](../number.lm2#L12992):**
 
 ```lm2
-number\float\softfloat\f16_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f16_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3939,10 +3941,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.float32_t` | — |
 
 ```c
 float32_t f32_add ( float32_t , float32_t )
@@ -3950,10 +3952,10 @@ float32_t f32_add ( float32_t , float32_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`f32_add`](../number.lm2#L12106):**
 
 ```lm2
-number\float\softfloat\f32_add(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_add(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3968,10 +3970,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.float32_t` | — |
 
 ```c
 float32_t f32_div ( float32_t , float32_t )
@@ -3979,10 +3981,10 @@ float32_t f32_div ( float32_t , float32_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`f32_div`](../number.lm2#L12112):**
 
 ```lm2
-number\float\softfloat\f32_div(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_div(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3997,10 +3999,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.float32_t` | — |
 
 ```c
 bool f32_eq ( float32_t , float32_t )
@@ -4008,10 +4010,10 @@ bool f32_eq ( float32_t , float32_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f32_eq`](../number.lm2#L12154):**
 
 ```lm2
-number\float\softfloat\f32_eq(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_eq(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4026,10 +4028,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.float32_t` | — |
 
 ```c
 bool f32_eq_signaling ( float32_t , float32_t )
@@ -4037,10 +4039,10 @@ bool f32_eq_signaling ( float32_t , float32_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f32_eq_signaling`](../number.lm2#L12160):**
 
 ```lm2
-number\float\softfloat\f32_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_eq_signaling(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4055,9 +4057,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
 
 ```c
 bool f32_isSignalingNaN ( float32_t )
@@ -4065,10 +4067,10 @@ bool f32_isSignalingNaN ( float32_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f32_isSignalingNaN`](../number.lm2#L12193):**
 
 ```lm2
-number\float\softfloat\f32_isSignalingNaN(arg1 := input_arg1)
+number\float\softfloat\f32_isSignalingNaN(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4083,10 +4085,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.float32_t` | — |
 
 ```c
 bool f32_le ( float32_t , float32_t )
@@ -4094,10 +4096,10 @@ bool f32_le ( float32_t , float32_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f32_le`](../number.lm2#L12166):**
 
 ```lm2
-number\float\softfloat\f32_le(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_le(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4112,10 +4114,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.float32_t` | — |
 
 ```c
 bool f32_le_quiet ( float32_t , float32_t )
@@ -4123,10 +4125,10 @@ bool f32_le_quiet ( float32_t , float32_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f32_le_quiet`](../number.lm2#L12172):**
 
 ```lm2
-number\float\softfloat\f32_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_le_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4141,10 +4143,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.float32_t` | — |
 
 ```c
 bool f32_lt ( float32_t , float32_t )
@@ -4152,10 +4154,10 @@ bool f32_lt ( float32_t , float32_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f32_lt`](../number.lm2#L12178):**
 
 ```lm2
-number\float\softfloat\f32_lt(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_lt(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4170,10 +4172,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.float32_t` | — |
 
 ```c
 bool f32_lt_quiet ( float32_t , float32_t )
@@ -4181,10 +4183,10 @@ bool f32_lt_quiet ( float32_t , float32_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f32_lt_quiet`](../number.lm2#L12184):**
 
 ```lm2
-number\float\softfloat\f32_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_lt_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4199,10 +4201,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.float32_t` | — |
 
 ```c
 float32_t f32_mul ( float32_t , float32_t )
@@ -4210,10 +4212,10 @@ float32_t f32_mul ( float32_t , float32_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`f32_mul`](../number.lm2#L12118):**
 
 ```lm2
-number\float\softfloat\f32_mul(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_mul(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4228,11 +4230,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `float32_t` | Parameter of the source C declaration. |
-| `arg3` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.float32_t` | — |
+| `arg3` | `c.float32_t` | — |
 
 ```c
 float32_t f32_mulAdd ( float32_t , float32_t , float32_t )
@@ -4240,10 +4242,10 @@ float32_t f32_mulAdd ( float32_t , float32_t , float32_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`f32_mulAdd`](../number.lm2#L12143):**
 
 ```lm2
-number\float\softfloat\f32_mulAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f32_mulAdd(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4258,10 +4260,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.float32_t` | — |
 
 ```c
 float32_t f32_rem ( float32_t , float32_t )
@@ -4269,10 +4271,10 @@ float32_t f32_rem ( float32_t , float32_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`f32_rem`](../number.lm2#L12124):**
 
 ```lm2
-number\float\softfloat\f32_rem(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_rem(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4287,11 +4289,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 float32_t f32_roundToInt ( float32_t , uint_fast8_t , bool )
@@ -4299,10 +4301,10 @@ float32_t f32_roundToInt ( float32_t , uint_fast8_t , bool )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`f32_roundToInt`](../number.lm2#L13139):**
 
 ```lm2
-number\float\softfloat\f32_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f32_roundToInt(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4317,9 +4319,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
 
 ```c
 float32_t f32_sqrt ( float32_t )
@@ -4327,10 +4329,10 @@ float32_t f32_sqrt ( float32_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`f32_sqrt`](../number.lm2#L12095):**
 
 ```lm2
-number\float\softfloat\f32_sqrt(arg1 := input_arg1)
+number\float\softfloat\f32_sqrt(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4345,10 +4347,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.float32_t` | — |
 
 ```c
 float32_t f32_sub ( float32_t , float32_t )
@@ -4356,10 +4358,10 @@ float32_t f32_sub ( float32_t , float32_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`f32_sub`](../number.lm2#L12130):**
 
 ```lm2
-number\float\softfloat\f32_sub(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_sub(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4374,9 +4376,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
 
 ```c
 extFloat80_t f32_to_extF80 ( float32_t )
@@ -4384,10 +4386,10 @@ extFloat80_t f32_to_extF80 ( float32_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`f32_to_extF80`](../number.lm2#L12202):**
 
 ```lm2
-number\float\softfloat\f32_to_extF80(arg1 := input_arg1)
+number\float\softfloat\f32_to_extF80(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4402,10 +4404,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `@c.extFloat80_t` | — |
 
 ```c
 void f32_to_extF80M ( float32_t , extFloat80_t * )
@@ -4413,10 +4415,10 @@ void f32_to_extF80M ( float32_t , extFloat80_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f32_to_extF80M`](../number.lm2#L13202):**
 
 ```lm2
-number\float\softfloat\f32_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_to_extF80M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4431,9 +4433,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
 
 ```c
 float128_t f32_to_f128 ( float32_t )
@@ -4441,10 +4443,10 @@ float128_t f32_to_f128 ( float32_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`f32_to_f128`](../number.lm2#L12211):**
 
 ```lm2
-number\float\softfloat\f32_to_f128(arg1 := input_arg1)
+number\float\softfloat\f32_to_f128(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4459,10 +4461,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `@c.float128_t` | — |
 
 ```c
 void f32_to_f128M ( float32_t , float128_t * )
@@ -4470,10 +4472,10 @@ void f32_to_f128M ( float32_t , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f32_to_f128M`](../number.lm2#L13213):**
 
 ```lm2
-number\float\softfloat\f32_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_to_f128M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4488,9 +4490,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
 
 ```c
 float16_t f32_to_f16 ( float32_t )
@@ -4498,10 +4500,10 @@ float16_t f32_to_f16 ( float32_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`f32_to_f16`](../number.lm2#L12220):**
 
 ```lm2
-number\float\softfloat\f32_to_f16(arg1 := input_arg1)
+number\float\softfloat\f32_to_f16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4516,9 +4518,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
 
 ```c
 float64_t f32_to_f64 ( float32_t )
@@ -4526,10 +4528,10 @@ float64_t f32_to_f64 ( float32_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`f32_to_f64`](../number.lm2#L12229):**
 
 ```lm2
-number\float\softfloat\f32_to_f64(arg1 := input_arg1)
+number\float\softfloat\f32_to_f64(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4544,11 +4546,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast32_t f32_to_i32 ( float32_t , uint_fast8_t , bool )
@@ -4556,10 +4558,10 @@ int_fast32_t f32_to_i32 ( float32_t , uint_fast8_t , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`f32_to_i32`](../number.lm2#L13152):**
 
 ```lm2
-number\float\softfloat\f32_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f32_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4574,10 +4576,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast32_t f32_to_i32_r_minMag ( float32_t , bool )
@@ -4585,10 +4587,10 @@ int_fast32_t f32_to_i32_r_minMag ( float32_t , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`f32_to_i32_r_minMag`](../number.lm2#L13092):**
 
 ```lm2
-number\float\softfloat\f32_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4603,11 +4605,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast64_t f32_to_i64 ( float32_t , uint_fast8_t , bool )
@@ -4615,10 +4617,10 @@ int_fast64_t f32_to_i64 ( float32_t , uint_fast8_t , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`f32_to_i64`](../number.lm2#L13165):**
 
 ```lm2
-number\float\softfloat\f32_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f32_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4633,10 +4635,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast64_t f32_to_i64_r_minMag ( float32_t , bool )
@@ -4644,10 +4646,10 @@ int_fast64_t f32_to_i64_r_minMag ( float32_t , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`f32_to_i64_r_minMag`](../number.lm2#L13103):**
 
 ```lm2
-number\float\softfloat\f32_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4662,11 +4664,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast32_t f32_to_ui32 ( float32_t , uint_fast8_t , bool )
@@ -4674,10 +4676,10 @@ uint_fast32_t f32_to_ui32 ( float32_t , uint_fast8_t , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`f32_to_ui32`](../number.lm2#L13178):**
 
 ```lm2
-number\float\softfloat\f32_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f32_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4692,10 +4694,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast32_t f32_to_ui32_r_minMag ( float32_t , bool )
@@ -4703,10 +4705,10 @@ uint_fast32_t f32_to_ui32_r_minMag ( float32_t , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`f32_to_ui32_r_minMag`](../number.lm2#L13114):**
 
 ```lm2
-number\float\softfloat\f32_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4721,11 +4723,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast64_t f32_to_ui64 ( float32_t , uint_fast8_t , bool )
@@ -4733,10 +4735,10 @@ uint_fast64_t f32_to_ui64 ( float32_t , uint_fast8_t , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`f32_to_ui64`](../number.lm2#L13191):**
 
 ```lm2
-number\float\softfloat\f32_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f32_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4751,10 +4753,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float32_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float32_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast64_t f32_to_ui64_r_minMag ( float32_t , bool )
@@ -4762,10 +4764,10 @@ uint_fast64_t f32_to_ui64_r_minMag ( float32_t , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`f32_to_ui64_r_minMag`](../number.lm2#L13125):**
 
 ```lm2
-number\float\softfloat\f32_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f32_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4780,10 +4782,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.float64_t` | — |
 
 ```c
 float64_t f64_add ( float64_t , float64_t )
@@ -4791,10 +4793,10 @@ float64_t f64_add ( float64_t , float64_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`f64_add`](../number.lm2#L12250):**
 
 ```lm2
-number\float\softfloat\f64_add(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_add(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4809,10 +4811,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.float64_t` | — |
 
 ```c
 float64_t f64_div ( float64_t , float64_t )
@@ -4820,10 +4822,10 @@ float64_t f64_div ( float64_t , float64_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`f64_div`](../number.lm2#L12256):**
 
 ```lm2
-number\float\softfloat\f64_div(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_div(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4838,10 +4840,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.float64_t` | — |
 
 ```c
 bool f64_eq ( float64_t , float64_t )
@@ -4849,10 +4851,10 @@ bool f64_eq ( float64_t , float64_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f64_eq`](../number.lm2#L12298):**
 
 ```lm2
-number\float\softfloat\f64_eq(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_eq(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4867,10 +4869,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.float64_t` | — |
 
 ```c
 bool f64_eq_signaling ( float64_t , float64_t )
@@ -4878,10 +4880,10 @@ bool f64_eq_signaling ( float64_t , float64_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f64_eq_signaling`](../number.lm2#L12304):**
 
 ```lm2
-number\float\softfloat\f64_eq_signaling(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_eq_signaling(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4896,9 +4898,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
 
 ```c
 bool f64_isSignalingNaN ( float64_t )
@@ -4906,10 +4908,10 @@ bool f64_isSignalingNaN ( float64_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f64_isSignalingNaN`](../number.lm2#L12337):**
 
 ```lm2
-number\float\softfloat\f64_isSignalingNaN(arg1 := input_arg1)
+number\float\softfloat\f64_isSignalingNaN(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4924,10 +4926,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.float64_t` | — |
 
 ```c
 bool f64_le ( float64_t , float64_t )
@@ -4935,10 +4937,10 @@ bool f64_le ( float64_t , float64_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f64_le`](../number.lm2#L12310):**
 
 ```lm2
-number\float\softfloat\f64_le(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_le(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4953,10 +4955,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.float64_t` | — |
 
 ```c
 bool f64_le_quiet ( float64_t , float64_t )
@@ -4964,10 +4966,10 @@ bool f64_le_quiet ( float64_t , float64_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f64_le_quiet`](../number.lm2#L12316):**
 
 ```lm2
-number\float\softfloat\f64_le_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_le_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4982,10 +4984,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.float64_t` | — |
 
 ```c
 bool f64_lt ( float64_t , float64_t )
@@ -4993,10 +4995,10 @@ bool f64_lt ( float64_t , float64_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f64_lt`](../number.lm2#L12322):**
 
 ```lm2
-number\float\softfloat\f64_lt(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_lt(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5011,10 +5013,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.float64_t` | — |
 
 ```c
 bool f64_lt_quiet ( float64_t , float64_t )
@@ -5022,10 +5024,10 @@ bool f64_lt_quiet ( float64_t , float64_t )
 
 **Native result:** `bool`.
 
-**Call shape:**
+**Call shape [`f64_lt_quiet`](../number.lm2#L12328):**
 
 ```lm2
-number\float\softfloat\f64_lt_quiet(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_lt_quiet(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5040,10 +5042,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.float64_t` | — |
 
 ```c
 float64_t f64_mul ( float64_t , float64_t )
@@ -5051,10 +5053,10 @@ float64_t f64_mul ( float64_t , float64_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`f64_mul`](../number.lm2#L12262):**
 
 ```lm2
-number\float\softfloat\f64_mul(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_mul(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5069,11 +5071,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `float64_t` | Parameter of the source C declaration. |
-| `arg3` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.float64_t` | — |
+| `arg3` | `c.float64_t` | — |
 
 ```c
 float64_t f64_mulAdd ( float64_t , float64_t , float64_t )
@@ -5081,10 +5083,10 @@ float64_t f64_mulAdd ( float64_t , float64_t , float64_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`f64_mulAdd`](../number.lm2#L12287):**
 
 ```lm2
-number\float\softfloat\f64_mulAdd(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f64_mulAdd(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5099,10 +5101,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.float64_t` | — |
 
 ```c
 float64_t f64_rem ( float64_t , float64_t )
@@ -5110,10 +5112,10 @@ float64_t f64_rem ( float64_t , float64_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`f64_rem`](../number.lm2#L12268):**
 
 ```lm2
-number\float\softfloat\f64_rem(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_rem(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5128,11 +5130,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 float64_t f64_roundToInt ( float64_t , uint_fast8_t , bool )
@@ -5140,10 +5142,10 @@ float64_t f64_roundToInt ( float64_t , uint_fast8_t , bool )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`f64_roundToInt`](../number.lm2#L13272):**
 
 ```lm2
-number\float\softfloat\f64_roundToInt(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f64_roundToInt(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5158,9 +5160,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
 
 ```c
 float64_t f64_sqrt ( float64_t )
@@ -5168,10 +5170,10 @@ float64_t f64_sqrt ( float64_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`f64_sqrt`](../number.lm2#L12239):**
 
 ```lm2
-number\float\softfloat\f64_sqrt(arg1 := input_arg1)
+number\float\softfloat\f64_sqrt(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5186,10 +5188,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.float64_t` | — |
 
 ```c
 float64_t f64_sub ( float64_t , float64_t )
@@ -5197,10 +5199,10 @@ float64_t f64_sub ( float64_t , float64_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`f64_sub`](../number.lm2#L12274):**
 
 ```lm2
-number\float\softfloat\f64_sub(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_sub(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5215,9 +5217,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
 
 ```c
 extFloat80_t f64_to_extF80 ( float64_t )
@@ -5225,10 +5227,10 @@ extFloat80_t f64_to_extF80 ( float64_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`f64_to_extF80`](../number.lm2#L12346):**
 
 ```lm2
-number\float\softfloat\f64_to_extF80(arg1 := input_arg1)
+number\float\softfloat\f64_to_extF80(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5243,10 +5245,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `@c.extFloat80_t` | — |
 
 ```c
 void f64_to_extF80M ( float64_t , extFloat80_t * )
@@ -5254,10 +5256,10 @@ void f64_to_extF80M ( float64_t , extFloat80_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f64_to_extF80M`](../number.lm2#L13335):**
 
 ```lm2
-number\float\softfloat\f64_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_to_extF80M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5272,9 +5274,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
 
 ```c
 float128_t f64_to_f128 ( float64_t )
@@ -5282,10 +5284,10 @@ float128_t f64_to_f128 ( float64_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`f64_to_f128`](../number.lm2#L12355):**
 
 ```lm2
-number\float\softfloat\f64_to_f128(arg1 := input_arg1)
+number\float\softfloat\f64_to_f128(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5300,10 +5302,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `@c.float128_t` | — |
 
 ```c
 void f64_to_f128M ( float64_t , float128_t * )
@@ -5311,10 +5313,10 @@ void f64_to_f128M ( float64_t , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`f64_to_f128M`](../number.lm2#L13346):**
 
 ```lm2
-number\float\softfloat\f64_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_to_f128M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5329,9 +5331,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
 
 ```c
 float16_t f64_to_f16 ( float64_t )
@@ -5339,10 +5341,10 @@ float16_t f64_to_f16 ( float64_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`f64_to_f16`](../number.lm2#L12364):**
 
 ```lm2
-number\float\softfloat\f64_to_f16(arg1 := input_arg1)
+number\float\softfloat\f64_to_f16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5357,9 +5359,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
 
 ```c
 float32_t f64_to_f32 ( float64_t )
@@ -5367,10 +5369,10 @@ float32_t f64_to_f32 ( float64_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`f64_to_f32`](../number.lm2#L12373):**
 
 ```lm2
-number\float\softfloat\f64_to_f32(arg1 := input_arg1)
+number\float\softfloat\f64_to_f32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5385,11 +5387,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast32_t f64_to_i32 ( float64_t , uint_fast8_t , bool )
@@ -5397,10 +5399,10 @@ int_fast32_t f64_to_i32 ( float64_t , uint_fast8_t , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`f64_to_i32`](../number.lm2#L13285):**
 
 ```lm2
-number\float\softfloat\f64_to_i32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f64_to_i32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5415,10 +5417,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast32_t f64_to_i32_r_minMag ( float64_t , bool )
@@ -5426,10 +5428,10 @@ int_fast32_t f64_to_i32_r_minMag ( float64_t , bool )
 
 **Native result:** `int_fast32_t`.
 
-**Call shape:**
+**Call shape [`f64_to_i32_r_minMag`](../number.lm2#L13225):**
 
 ```lm2
-number\float\softfloat\f64_to_i32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_to_i32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5444,11 +5446,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 int_fast64_t f64_to_i64 ( float64_t , uint_fast8_t , bool )
@@ -5456,10 +5458,10 @@ int_fast64_t f64_to_i64 ( float64_t , uint_fast8_t , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`f64_to_i64`](../number.lm2#L13298):**
 
 ```lm2
-number\float\softfloat\f64_to_i64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f64_to_i64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5474,10 +5476,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 int_fast64_t f64_to_i64_r_minMag ( float64_t , bool )
@@ -5485,10 +5487,10 @@ int_fast64_t f64_to_i64_r_minMag ( float64_t , bool )
 
 **Native result:** `int_fast64_t`.
 
-**Call shape:**
+**Call shape [`f64_to_i64_r_minMag`](../number.lm2#L13236):**
 
 ```lm2
-number\float\softfloat\f64_to_i64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_to_i64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5503,11 +5505,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast32_t f64_to_ui32 ( float64_t , uint_fast8_t , bool )
@@ -5515,10 +5517,10 @@ uint_fast32_t f64_to_ui32 ( float64_t , uint_fast8_t , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`f64_to_ui32`](../number.lm2#L13311):**
 
 ```lm2
-number\float\softfloat\f64_to_ui32(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f64_to_ui32(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5533,10 +5535,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast32_t f64_to_ui32_r_minMag ( float64_t , bool )
@@ -5544,10 +5546,10 @@ uint_fast32_t f64_to_ui32_r_minMag ( float64_t , bool )
 
 **Native result:** `uint_fast32_t`.
 
-**Call shape:**
+**Call shape [`f64_to_ui32_r_minMag`](../number.lm2#L13247):**
 
 ```lm2
-number\float\softfloat\f64_to_ui32_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_to_ui32_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5562,11 +5564,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `uint_fast8_t` | Parameter of the source C declaration. |
-| `arg3` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.uint_fast8_t` | — |
+| `arg3` | `c.bool` | — |
 
 ```c
 uint_fast64_t f64_to_ui64 ( float64_t , uint_fast8_t , bool )
@@ -5574,10 +5576,10 @@ uint_fast64_t f64_to_ui64 ( float64_t , uint_fast8_t , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`f64_to_ui64`](../number.lm2#L13324):**
 
 ```lm2
-number\float\softfloat\f64_to_ui64(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+number\float\softfloat\f64_to_ui64(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5592,10 +5594,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `float64_t` | Parameter of the source C declaration. |
-| `arg2` | `bool` | Parameter of the source C declaration. |
+| `arg1` | `c.float64_t` | — |
+| `arg2` | `c.bool` | — |
 
 ```c
 uint_fast64_t f64_to_ui64_r_minMag ( float64_t , bool )
@@ -5603,10 +5605,10 @@ uint_fast64_t f64_to_ui64_r_minMag ( float64_t , bool )
 
 **Native result:** `uint_fast64_t`.
 
-**Call shape:**
+**Call shape [`f64_to_ui64_r_minMag`](../number.lm2#L13258):**
 
 ```lm2
-number\float\softfloat\f64_to_ui64_r_minMag(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\f64_to_ui64_r_minMag(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5621,9 +5623,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.int32_t` | — |
 
 ```c
 extFloat80_t i32_to_extF80 ( int32_t )
@@ -5631,10 +5633,10 @@ extFloat80_t i32_to_extF80 ( int32_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`i32_to_extF80`](../number.lm2#L12383):**
 
 ```lm2
-number\float\softfloat\i32_to_extF80(arg1 := input_arg1)
+number\float\softfloat\i32_to_extF80(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5649,10 +5651,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int32_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.int32_t` | — |
+| `arg2` | `@c.extFloat80_t` | — |
 
 ```c
 void i32_to_extF80M ( int32_t , extFloat80_t * )
@@ -5660,10 +5662,10 @@ void i32_to_extF80M ( int32_t , extFloat80_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`i32_to_extF80M`](../number.lm2#L13357):**
 
 ```lm2
-number\float\softfloat\i32_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\i32_to_extF80M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5678,9 +5680,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.int32_t` | — |
 
 ```c
 float128_t i32_to_f128 ( int32_t )
@@ -5688,10 +5690,10 @@ float128_t i32_to_f128 ( int32_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`i32_to_f128`](../number.lm2#L12392):**
 
 ```lm2
-number\float\softfloat\i32_to_f128(arg1 := input_arg1)
+number\float\softfloat\i32_to_f128(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5706,10 +5708,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int32_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.int32_t` | — |
+| `arg2` | `@c.float128_t` | — |
 
 ```c
 void i32_to_f128M ( int32_t , float128_t * )
@@ -5717,10 +5719,10 @@ void i32_to_f128M ( int32_t , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`i32_to_f128M`](../number.lm2#L13368):**
 
 ```lm2
-number\float\softfloat\i32_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\i32_to_f128M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5735,9 +5737,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.int32_t` | — |
 
 ```c
 float16_t i32_to_f16 ( int32_t )
@@ -5745,10 +5747,10 @@ float16_t i32_to_f16 ( int32_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`i32_to_f16`](../number.lm2#L12401):**
 
 ```lm2
-number\float\softfloat\i32_to_f16(arg1 := input_arg1)
+number\float\softfloat\i32_to_f16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5763,9 +5765,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.int32_t` | — |
 
 ```c
 float32_t i32_to_f32 ( int32_t )
@@ -5773,10 +5775,10 @@ float32_t i32_to_f32 ( int32_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`i32_to_f32`](../number.lm2#L12410):**
 
 ```lm2
-number\float\softfloat\i32_to_f32(arg1 := input_arg1)
+number\float\softfloat\i32_to_f32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5791,9 +5793,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.int32_t` | — |
 
 ```c
 float64_t i32_to_f64 ( int32_t )
@@ -5801,10 +5803,10 @@ float64_t i32_to_f64 ( int32_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`i32_to_f64`](../number.lm2#L12419):**
 
 ```lm2
-number\float\softfloat\i32_to_f64(arg1 := input_arg1)
+number\float\softfloat\i32_to_f64(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5819,9 +5821,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.int64_t` | — |
 
 ```c
 extFloat80_t i64_to_extF80 ( int64_t )
@@ -5829,10 +5831,10 @@ extFloat80_t i64_to_extF80 ( int64_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`i64_to_extF80`](../number.lm2#L12429):**
 
 ```lm2
-number\float\softfloat\i64_to_extF80(arg1 := input_arg1)
+number\float\softfloat\i64_to_extF80(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5847,10 +5849,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int64_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.int64_t` | — |
+| `arg2` | `@c.extFloat80_t` | — |
 
 ```c
 void i64_to_extF80M ( int64_t , extFloat80_t * )
@@ -5858,10 +5860,10 @@ void i64_to_extF80M ( int64_t , extFloat80_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`i64_to_extF80M`](../number.lm2#L13379):**
 
 ```lm2
-number\float\softfloat\i64_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\i64_to_extF80M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5876,9 +5878,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.int64_t` | — |
 
 ```c
 float128_t i64_to_f128 ( int64_t )
@@ -5886,10 +5888,10 @@ float128_t i64_to_f128 ( int64_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`i64_to_f128`](../number.lm2#L12438):**
 
 ```lm2
-number\float\softfloat\i64_to_f128(arg1 := input_arg1)
+number\float\softfloat\i64_to_f128(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5904,10 +5906,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int64_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.int64_t` | — |
+| `arg2` | `@c.float128_t` | — |
 
 ```c
 void i64_to_f128M ( int64_t , float128_t * )
@@ -5915,10 +5917,10 @@ void i64_to_f128M ( int64_t , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`i64_to_f128M`](../number.lm2#L13390):**
 
 ```lm2
-number\float\softfloat\i64_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\i64_to_f128M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5933,9 +5935,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.int64_t` | — |
 
 ```c
 float16_t i64_to_f16 ( int64_t )
@@ -5943,10 +5945,10 @@ float16_t i64_to_f16 ( int64_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`i64_to_f16`](../number.lm2#L12447):**
 
 ```lm2
-number\float\softfloat\i64_to_f16(arg1 := input_arg1)
+number\float\softfloat\i64_to_f16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5961,9 +5963,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.int64_t` | — |
 
 ```c
 float32_t i64_to_f32 ( int64_t )
@@ -5971,10 +5973,10 @@ float32_t i64_to_f32 ( int64_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`i64_to_f32`](../number.lm2#L12456):**
 
 ```lm2
-number\float\softfloat\i64_to_f32(arg1 := input_arg1)
+number\float\softfloat\i64_to_f32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -5989,9 +5991,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `int64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.int64_t` | — |
 
 ```c
 float64_t i64_to_f64 ( int64_t )
@@ -5999,10 +6001,10 @@ float64_t i64_to_f64 ( int64_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`i64_to_f64`](../number.lm2#L12465):**
 
 ```lm2
-number\float\softfloat\i64_to_f64(arg1 := input_arg1)
+number\float\softfloat\i64_to_f64(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6017,9 +6019,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint_fast8_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uint_fast8_t` | — |
 
 ```c
 void softfloat_raiseFlags ( uint_fast8_t )
@@ -6029,10 +6031,10 @@ void softfloat_raiseFlags ( uint_fast8_t )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`softfloat_raiseFlags`](../number.lm2#L12725):**
 
 ```lm2
-number\float\softfloat\softfloat_raiseFlags(arg1 := input_arg1)
+number\float\softfloat\softfloat_raiseFlags(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6045,9 +6047,9 @@ Source: [softfloat_raiseFlags.c:40](https://github.com/michael0xf/LMX/blob/43981
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
 
 ```c
 extFloat80_t ui32_to_extF80 ( uint32_t )
@@ -6055,10 +6057,10 @@ extFloat80_t ui32_to_extF80 ( uint32_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`ui32_to_extF80`](../number.lm2#L12631):**
 
 ```lm2
-number\float\softfloat\ui32_to_extF80(arg1 := input_arg1)
+number\float\softfloat\ui32_to_extF80(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6073,10 +6075,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
+| `arg2` | `@c.extFloat80_t` | — |
 
 ```c
 void ui32_to_extF80M ( uint32_t , extFloat80_t * )
@@ -6084,10 +6086,10 @@ void ui32_to_extF80M ( uint32_t , extFloat80_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ui32_to_extF80M`](../number.lm2#L13768):**
 
 ```lm2
-number\float\softfloat\ui32_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\ui32_to_extF80M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6102,9 +6104,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
 
 ```c
 float128_t ui32_to_f128 ( uint32_t )
@@ -6112,10 +6114,10 @@ float128_t ui32_to_f128 ( uint32_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`ui32_to_f128`](../number.lm2#L12640):**
 
 ```lm2
-number\float\softfloat\ui32_to_f128(arg1 := input_arg1)
+number\float\softfloat\ui32_to_f128(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6130,10 +6132,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
+| `arg2` | `@c.float128_t` | — |
 
 ```c
 void ui32_to_f128M ( uint32_t , float128_t * )
@@ -6141,10 +6143,10 @@ void ui32_to_f128M ( uint32_t , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ui32_to_f128M`](../number.lm2#L13779):**
 
 ```lm2
-number\float\softfloat\ui32_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\ui32_to_f128M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6159,9 +6161,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
 
 ```c
 float16_t ui32_to_f16 ( uint32_t )
@@ -6169,10 +6171,10 @@ float16_t ui32_to_f16 ( uint32_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`ui32_to_f16`](../number.lm2#L12649):**
 
 ```lm2
-number\float\softfloat\ui32_to_f16(arg1 := input_arg1)
+number\float\softfloat\ui32_to_f16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6187,9 +6189,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
 
 ```c
 float32_t ui32_to_f32 ( uint32_t )
@@ -6197,10 +6199,10 @@ float32_t ui32_to_f32 ( uint32_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`ui32_to_f32`](../number.lm2#L12658):**
 
 ```lm2
-number\float\softfloat\ui32_to_f32(arg1 := input_arg1)
+number\float\softfloat\ui32_to_f32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6215,9 +6217,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint32_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uint32_t` | — |
 
 ```c
 float64_t ui32_to_f64 ( uint32_t )
@@ -6225,10 +6227,10 @@ float64_t ui32_to_f64 ( uint32_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`ui32_to_f64`](../number.lm2#L12667):**
 
 ```lm2
-number\float\softfloat\ui32_to_f64(arg1 := input_arg1)
+number\float\softfloat\ui32_to_f64(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6243,9 +6245,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uint64_t` | — |
 
 ```c
 extFloat80_t ui64_to_extF80 ( uint64_t )
@@ -6253,10 +6255,10 @@ extFloat80_t ui64_to_extF80 ( uint64_t )
 
 **Native result:** `extFloat80_t`.
 
-**Call shape:**
+**Call shape [`ui64_to_extF80`](../number.lm2#L12677):**
 
 ```lm2
-number\float\softfloat\ui64_to_extF80(arg1 := input_arg1)
+number\float\softfloat\ui64_to_extF80(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6271,10 +6273,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint64_t` | Parameter of the source C declaration. |
-| `arg2` | `extFloat80_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.uint64_t` | — |
+| `arg2` | `@c.extFloat80_t` | — |
 
 ```c
 void ui64_to_extF80M ( uint64_t , extFloat80_t * )
@@ -6282,10 +6284,10 @@ void ui64_to_extF80M ( uint64_t , extFloat80_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ui64_to_extF80M`](../number.lm2#L13790):**
 
 ```lm2
-number\float\softfloat\ui64_to_extF80M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\ui64_to_extF80M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6300,9 +6302,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uint64_t` | — |
 
 ```c
 float128_t ui64_to_f128 ( uint64_t )
@@ -6310,10 +6312,10 @@ float128_t ui64_to_f128 ( uint64_t )
 
 **Native result:** `float128_t`.
 
-**Call shape:**
+**Call shape [`ui64_to_f128`](../number.lm2#L12686):**
 
 ```lm2
-number\float\softfloat\ui64_to_f128(arg1 := input_arg1)
+number\float\softfloat\ui64_to_f128(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6328,10 +6330,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint64_t` | Parameter of the source C declaration. |
-| `arg2` | `float128_t *` | Parameter of the source C declaration. |
+| `arg1` | `c.uint64_t` | — |
+| `arg2` | `@c.float128_t` | — |
 
 ```c
 void ui64_to_f128M ( uint64_t , float128_t * )
@@ -6339,10 +6341,10 @@ void ui64_to_f128M ( uint64_t , float128_t * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ui64_to_f128M`](../number.lm2#L13801):**
 
 ```lm2
-number\float\softfloat\ui64_to_f128M(arg1 := input_arg1; arg2 := input_arg2)
+number\float\softfloat\ui64_to_f128M(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6357,9 +6359,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uint64_t` | — |
 
 ```c
 float16_t ui64_to_f16 ( uint64_t )
@@ -6367,10 +6369,10 @@ float16_t ui64_to_f16 ( uint64_t )
 
 **Native result:** `float16_t`.
 
-**Call shape:**
+**Call shape [`ui64_to_f16`](../number.lm2#L12695):**
 
 ```lm2
-number\float\softfloat\ui64_to_f16(arg1 := input_arg1)
+number\float\softfloat\ui64_to_f16(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6385,9 +6387,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uint64_t` | — |
 
 ```c
 float32_t ui64_to_f32 ( uint64_t )
@@ -6395,10 +6397,10 @@ float32_t ui64_to_f32 ( uint64_t )
 
 **Native result:** `float32_t`.
 
-**Call shape:**
+**Call shape [`ui64_to_f32`](../number.lm2#L12704):**
 
 ```lm2
-number\float\softfloat\ui64_to_f32(arg1 := input_arg1)
+number\float\softfloat\ui64_to_f32(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -6413,9 +6415,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `uint64_t` | Parameter of the source C declaration. |
+| `arg1` | `c.uint64_t` | — |
 
 ```c
 float64_t ui64_to_f64 ( uint64_t )
@@ -6423,10 +6425,10 @@ float64_t ui64_to_f64 ( uint64_t )
 
 **Native result:** `float64_t`.
 
-**Call shape:**
+**Call shape [`ui64_to_f64`](../number.lm2#L12713):**
 
 ```lm2
-number\float\softfloat\ui64_to_f64(arg1 := input_arg1)
+number\float\softfloat\ui64_to_f64(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

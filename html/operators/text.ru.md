@@ -86,10 +86,10 @@
 
   Получите строковое представление ASCII для данного SDL_GUID.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GUIDToString`](../../docs/core_catalog/bindings/text.lm2#L7411):**
 
   ```lm2
-  text\sdl\GUIDToString(guid := input_guid; pszGUID := input_pszGUID; cbGUID := input_cbGUID)
+  text\sdl\GUIDToString(input_guid input_pszGUID input_cbGUID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -104,10 +104,10 @@
 
   **Результат:** завершенный array pointer локали NULL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetPreferredLocales`](../../docs/core_catalog/bindings/text.lm2#L7770):**
 
   ```lm2
-  text\sdl\GetPreferredLocales(count := input_count)
+  text\sdl\GetPreferredLocales(input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -122,10 +122,10 @@
 
   **Результат:** structure SDL_GUID.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_StringToGUID`](../../docs/core_catalog/bindings/text.lm2#L7210):**
 
   ```lm2
-  text\sdl\StringToGUID(pchGUID := input_pchGUID)
+  text\sdl\StringToGUID(input_pchGUID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -140,10 +140,10 @@
 
   **Результат:** длина (в byte, исключая нулевой терминатор) `src`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strlen`](../../docs/core_catalog/bindings/text.lm2#L7294):**
 
   ```lm2
-  text\sdl\strlen(str := input_str)
+  text\sdl\strlen(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -158,10 +158,10 @@
 
   **Результат:** в эту function передан pointer `str`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strlwr`](../../docs/core_catalog/bindings/text.lm2#L7743):**
 
   ```lm2
-  text\sdl\strlwr(str := input_str)
+  text\sdl\strlwr(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,10 +176,10 @@
 
   **Результат:** длина (в byte, исключая нулевой терминатор) `src`, но не более `maxlen`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strnlen`](../../docs/core_catalog/bindings/text.lm2#L7618):**
 
   ```lm2
-  text\sdl\strnlen(str := input_str; maxlen := input_maxlen)
+  text\sdl\strnlen(input_str input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -194,10 +194,10 @@
 
   **Результат:** pointer на первый instance `needle` в string или NULL, если он не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strnstr`](../../docs/core_catalog/bindings/text.lm2#L7459):**
 
   ```lm2
-  text\sdl\strnstr(haystack := input_haystack; needle := input_needle; maxlen := input_maxlen)
+  text\sdl\strnstr(input_haystack input_needle input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -212,10 +212,10 @@
 
   **Результат:** pointer на местоположение в строке первого появления символа, присутствующего в наборе разрывов, или NULL, если он не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L7250):**
 
   ```lm2
-  text\sdl\strpbrk(str := input_str; breakset := input_breakset)
+  text\sdl\strpbrk(input_str input_breakset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -230,10 +230,10 @@
 
   **Результат:** `str`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strrev`](../../docs/core_catalog/bindings/text.lm2#L7750):**
 
   ```lm2
-  text\sdl\strrev(str := input_str)
+  text\sdl\strrev(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -248,10 +248,10 @@
 
   **Результат:** в эту function передан pointer `str`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strupr`](../../docs/core_catalog/bindings/text.lm2#L7757):**
 
   ```lm2
-  text\sdl\strupr(str := input_str)
+  text\sdl\strupr(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -264,10 +264,10 @@
 
   Разберите string C `str` на unsigned битовое число 32 и верните его в формате `*n.`. Предположим, что число представлено в базе 10. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_atoui`](../../docs/core_catalog/bindings/text.lm2#L316):**
 
   ```lm2
-  text\apr\cstr_atoui(n := input_n; str := input_str)
+  text\apr\cstr_atoui(input_n input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -280,10 +280,10 @@
 
   Разберите string C `str` на unsigned битовое число 64 и верните его в формате `*n.`. Предположим, что число представлено в базе 10. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_atoui64`](../../docs/core_catalog/bindings/text.lm2#L806):**
 
   ```lm2
-  text\apr\cstr_atoui64(n := input_n; str := input_str)
+  text\apr\cstr_atoui64(input_n input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -296,10 +296,10 @@
 
   Возвращает количество разрывов строк в `msg`, допуская любой вид завершения новой строки (CR, LF, CRLF,  или LFCR), даже несовместимый.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_count_newlines`](../../docs/core_catalog/bindings/text.lm2#L62):**
 
   ```lm2
-  text\apr\cstr_count_newlines(msg := input_msg)
+  text\apr\cstr_count_newlines(input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -312,10 +312,10 @@
 
   Пропустите общий префикс `prefix` из string C `str` и верните pointer на следующий символ после префикса. Верните `NULL`, если `str` не начинается с `prefix.`.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_skip_prefix`](../../docs/core_catalog/bindings/text.lm2#L111):**
 
   ```lm2
-  text\apr\cstr_skip_prefix(str := input_str; prefix := input_prefix)
+  text\apr\cstr_skip_prefix(input_str input_prefix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +330,10 @@
 
   **Результат:** последний элемент пути
 
-  **Форма вызова:**
+  **Форма вызова [`apr_filepath_name_get`](../../docs/core_catalog/bindings/text.lm2#L73):**
 
   ```lm2
-  text\apr\filepath_name_get(pathname := input_pathname)
+  text\apr\filepath_name_get(input_pathname)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -348,10 +348,10 @@
 
   **Результат:** Строковое представление числа
 
-  **Форма вызова:**
+  **Форма вызова [`apr_off_t_toa`](../../docs/core_catalog/bindings/text.lm2#L474):**
 
   ```lm2
-  text\apr\off_t_toa(p := input_p; n := input_n)
+  text\apr\off_t_toa(input_p input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -366,10 +366,10 @@
 
   **Результат:** Буф передан в apr_strfsize().
 
-  **Форма вызова:**
+  **Форма вызова [`apr_strfsize`](../../docs/core_catalog/bindings/text.lm2#L127):**
 
   ```lm2
-  text\apr\strfsize(size := input_size; buf := input_buf)
+  text\apr\strfsize(input_size input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -380,10 +380,10 @@
 
 - [`text\str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L2999)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_str_has_prefix`](../../docs/core_catalog/bindings/text.lm2#L2999):**
 
   ```lm2
-  text\gb\str_has_prefix(str := input_str; prefix := input_prefix)
+  text\gb\str_has_prefix(input_str input_prefix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -394,10 +394,10 @@
 
 - [`text\str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3010)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_str_has_suffix`](../../docs/core_catalog/bindings/text.lm2#L3010):**
 
   ```lm2
-  text\gb\str_has_suffix(str := input_str; suffix := input_suffix)
+  text\gb\str_has_suffix(input_str input_suffix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -408,10 +408,10 @@
 
 - [`text\str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3256)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_str_to_f32`](../../docs/core_catalog/bindings/text.lm2#L3256):**
 
   ```lm2
-  text\gb\str_to_f32(str := input_str; end_ptr := input_end_ptr)
+  text\gb\str_to_f32(input_str input_end_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,10 +422,10 @@
 
 - [`text\str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3267)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_str_to_f64`](../../docs/core_catalog/bindings/text.lm2#L3267):**
 
   ```lm2
-  text\gb\str_to_f64(str := input_str; end_ptr := input_end_ptr)
+  text\gb\str_to_f64(input_str input_end_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -436,10 +436,10 @@
 
 - [`text\str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3281)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_str_to_i64`](../../docs/core_catalog/bindings/text.lm2#L3281):**
 
   ```lm2
-  text\gb\str_to_i64(str := input_str; end_ptr := input_end_ptr; base := input_base)
+  text\gb\str_to_i64(input_str input_end_ptr input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -452,10 +452,10 @@
 
   Сделать лучше
 
-  **Форма вызова:**
+  **Форма вызова [`gb_str_to_u64`](../../docs/core_catalog/bindings/text.lm2#L3295):**
 
   ```lm2
-  text\gb\str_to_u64(str := input_str; end_ptr := input_end_ptr; base := input_base)
+  text\gb\str_to_u64(input_str input_end_ptr input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -466,10 +466,10 @@
 
 - [`text\string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3050)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_capacity`](../../docs/core_catalog/bindings/text.lm2#L3050):**
 
   ```lm2
-  text\gb\string_capacity(str := input_str)
+  text\gb\string_capacity(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,10 +480,10 @@
 
 - [`text\string_clear`](../../docs/core_catalog/bindings/text.lm2#L2971)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_clear`](../../docs/core_catalog/bindings/text.lm2#L2971):**
 
   ```lm2
-  text\gb\string_clear(str := input_str)
+  text\gb\string_clear(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -494,10 +494,10 @@
 
 - [`text\string_free`](../../docs/core_catalog/bindings/text.lm2#L2976)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_free`](../../docs/core_catalog/bindings/text.lm2#L2976):**
 
   ```lm2
-  text\gb\string_free(str := input_str)
+  text\gb\string_free(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -508,10 +508,10 @@
 
 - [`text\string_length`](../../docs/core_catalog/bindings/text.lm2#L3055)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_length`](../../docs/core_catalog/bindings/text.lm2#L3055):**
 
   ```lm2
-  text\gb\string_length(str := input_str)
+  text\gb\string_length(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -522,10 +522,10 @@
 
 - [`text\string_make`](../../docs/core_catalog/bindings/text.lm2#L3079)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_make`](../../docs/core_catalog/bindings/text.lm2#L3079):**
 
   ```lm2
-  text\gb\string_make(a := input_a; str := input_str)
+  text\gb\string_make(input_a input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -536,10 +536,10 @@
 
 - [`text\string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3105)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_make_length`](../../docs/core_catalog/bindings/text.lm2#L3105):**
 
   ```lm2
-  text\gb\string_make_length(a := input_a; str := input_str; num_bytes := input_num_bytes)
+  text\gb\string_make_length(input_a input_str input_num_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -550,10 +550,10 @@
 
 - [`text\string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3067)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_make_reserve`](../../docs/core_catalog/bindings/text.lm2#L3067):**
 
   ```lm2
-  text\gb\string_make_reserve(a := input_a; capacity := input_capacity)
+  text\gb\string_make_reserve(input_a input_capacity)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -564,10 +564,10 @@
 
 - [`text\string_set`](../../docs/core_catalog/bindings/text.lm2#L3141)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_set`](../../docs/core_catalog/bindings/text.lm2#L3141):**
 
   ```lm2
-  text\gb\string_set(str := input_str; cstr := input_cstr)
+  text\gb\string_set(input_str input_cstr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -578,10 +578,10 @@
 
 - [`text\strlen`](../../docs/core_catalog/bindings/text.lm2#L3019)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_strlen`](../../docs/core_catalog/bindings/text.lm2#L3019):**
 
   ```lm2
-  text\gb\strlen(str := input_str)
+  text\gb\strlen(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -592,10 +592,10 @@
 
 - [`text\strnlen`](../../docs/core_catalog/bindings/text.lm2#L3201)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_strnlen`](../../docs/core_catalog/bindings/text.lm2#L3201):**
 
   ```lm2
-  text\gb\strnlen(str := input_str; max_len := input_max_len)
+  text\gb\strnlen(input_str input_max_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -606,10 +606,10 @@
 
 - [`text\strrev`](../../docs/core_catalog/bindings/text.lm2#L3407)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_strrev`](../../docs/core_catalog/bindings/text.lm2#L3407):**
 
   ```lm2
-  text\gb\strrev(str := input_str)
+  text\gb\strrev(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -620,10 +620,10 @@
 
 - [`text\lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1235)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strcoll`](../../docs/core_catalog/bindings/text.lm2#L1235):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strcoll(a := input_a; b := input_b)
+  text\ea_libc\lmx_ea_strcoll(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -634,10 +634,10 @@
 
 - [`text\lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1297)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strlen`](../../docs/core_catalog/bindings/text.lm2#L1297):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strlen(s := input_s)
+  text\ea_libc\lmx_ea_strlen(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -648,10 +648,10 @@
 
 - [`text\lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1472)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strnlen`](../../docs/core_catalog/bindings/text.lm2#L1472):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strnlen(s := input_s; max_n := input_max_n)
+  text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -662,10 +662,10 @@
 
 - [`text\lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1409)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strnstr`](../../docs/core_catalog/bindings/text.lm2#L1409):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strnstr(s := input_s; needle := input_needle; n := input_n)
+  text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -676,10 +676,10 @@
 
 - [`text\lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1246)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strpbrk`](../../docs/core_catalog/bindings/text.lm2#L1246):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strpbrk(s := input_s; accept := input_accept)
+  text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -694,10 +694,10 @@
 
   **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова:**
+  **Форма вызова [`lwc_intern_string`](../../docs/core_catalog/bindings/text.lm2#L3516):**
 
   ```lm2
-  text\libwapcaplet\lwc_intern_string(s := input_s; slen := input_slen; ret := input_ret)
+  text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -710,10 +710,10 @@
 
   Переберите context и верните каждую string в нем.
 
-  **Форма вызова:**
+  **Форма вызова [`lwc_iterate_strings`](../../docs/core_catalog/bindings/text.lm2#L3528):**
 
   ```lm2
-  text\libwapcaplet\lwc_iterate_strings(cb := input_cb; pw := input_pw)
+  text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -726,10 +726,10 @@
 
   Уничтожьте необработанный lwc_string.
 
-  **Форма вызова:**
+  **Форма вызова [`lwc_string_destroy`](../../docs/core_catalog/bindings/text.lm2#L3611):**
 
   ```lm2
-  text\libwapcaplet\lwc_string_destroy(str := input_str)
+  text\libwapcaplet\lwc_string_destroy(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -752,6 +752,14 @@
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
+  **Форма вызова [`lwc_string_ref`](../../docs/core_catalog/bindings/text.lm2#L3602):**
+
+  ```lm2
+  text\libwapcaplet\lwc_string_ref(input_str)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
   Источник: [libwapcaplet.h:119](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L119) · [libwapcaplet.h:140](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libwapcaplet.ru.md#method-capi_2f48884dda930af0).
@@ -771,7 +779,7 @@ Examples:
         @@c.lwc_string: ret
         return: c.lwc_error
         run:
-            return: text\lwc_intern_string(s := s; slen := slen; ret := ret)
+            return: text\lwc_intern_string(s slen ret)
 ```
 
 Нативные входы этого примера:
@@ -816,10 +824,10 @@ Examples:
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_isalnum`](../../docs/core_catalog/bindings/text.lm2#L7306):**
 
   ```lm2
-  text\sdl\isalnum(x := input_x)
+  text\sdl\isalnum(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -834,10 +842,10 @@ Examples:
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_isalpha`](../../docs/core_catalog/bindings/text.lm2#L7313):**
 
   ```lm2
-  text\sdl\isalpha(x := input_x)
+  text\sdl\isalpha(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -852,10 +860,10 @@ Examples:
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_isblank`](../../docs/core_catalog/bindings/text.lm2#L7320):**
 
   ```lm2
-  text\sdl\isblank(x := input_x)
+  text\sdl\isblank(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -870,10 +878,10 @@ Examples:
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L7327):**
 
   ```lm2
-  text\sdl\iscntrl(x := input_x)
+  text\sdl\iscntrl(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -888,10 +896,10 @@ Examples:
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_isdigit`](../../docs/core_catalog/bindings/text.lm2#L7334):**
 
   ```lm2
-  text\sdl\isdigit(x := input_x)
+  text\sdl\isdigit(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -906,10 +914,10 @@ Examples:
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_isgraph`](../../docs/core_catalog/bindings/text.lm2#L7341):**
 
   ```lm2
-  text\sdl\isgraph(x := input_x)
+  text\sdl\isgraph(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -924,10 +932,10 @@ Examples:
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_islower`](../../docs/core_catalog/bindings/text.lm2#L7348):**
 
   ```lm2
-  text\sdl\islower(x := input_x)
+  text\sdl\islower(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -942,10 +950,10 @@ Examples:
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_isprint`](../../docs/core_catalog/bindings/text.lm2#L7355):**
 
   ```lm2
-  text\sdl\isprint(x := input_x)
+  text\sdl\isprint(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -960,10 +968,10 @@ Examples:
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ispunct`](../../docs/core_catalog/bindings/text.lm2#L7362):**
 
   ```lm2
-  text\sdl\ispunct(x := input_x)
+  text\sdl\ispunct(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -978,10 +986,10 @@ Examples:
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_isspace`](../../docs/core_catalog/bindings/text.lm2#L7369):**
 
   ```lm2
-  text\sdl\isspace(x := input_x)
+  text\sdl\isspace(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -996,10 +1004,10 @@ Examples:
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_isupper`](../../docs/core_catalog/bindings/text.lm2#L7376):**
 
   ```lm2
-  text\sdl\isupper(x := input_x)
+  text\sdl\isupper(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1014,10 +1022,10 @@ Examples:
 
   **Результат:** ненулевое значение, если x попадает в class символов, и ноль в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L7383):**
 
   ```lm2
-  text\sdl\isxdigit(x := input_x)
+  text\sdl\isxdigit(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1032,10 +1040,10 @@ Examples:
 
   **Результат:** pointer на первый instance `needle` в string или NULL, если он не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strcasestr`](../../docs/core_catalog/bindings/text.lm2#L7191):**
 
   ```lm2
-  text\sdl\strcasestr(haystack := input_haystack; needle := input_needle)
+  text\sdl\strcasestr(input_haystack input_needle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1050,10 +1058,10 @@ Examples:
 
   **Результат:** версия x в нижнем регистре или x, если преобразование недоступно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_tolower`](../../docs/core_catalog/bindings/text.lm2#L7390):**
 
   ```lm2
-  text\sdl\tolower(x := input_x)
+  text\sdl\tolower(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1068,10 +1076,10 @@ Examples:
 
   **Результат:** версия x с заглавной буквы или x, если преобразование недоступно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_toupper`](../../docs/core_catalog/bindings/text.lm2#L7397):**
 
   ```lm2
-  text\sdl\toupper(x := input_x)
+  text\sdl\toupper(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1086,10 +1094,10 @@ Examples:
 
   **Результат:** pointer на нулевой ограничитель целевой string.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_collapse_spaces`](../../docs/core_catalog/bindings/text.lm2#L837):**
 
   ```lm2
-  text\apr\collapse_spaces(dest := input_dest; src := input_src)
+  text\apr\collapse_spaces(input_dest input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1102,10 +1110,10 @@ Examples:
 
   Только ASCII
 
-  **Форма вызова:**
+  **Форма вызова [`gb_str_to_lower`](../../docs/core_catalog/bindings/text.lm2#L3416):**
 
   ```lm2
-  text\gb\str_to_lower(str := input_str)
+  text\gb\str_to_lower(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1116,10 +1124,10 @@ Examples:
 
 - [`text\str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3421)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_str_to_upper`](../../docs/core_catalog/bindings/text.lm2#L3421):**
 
   ```lm2
-  text\gb\str_to_upper(str := input_str)
+  text\gb\str_to_upper(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1130,10 +1138,10 @@ Examples:
 
 - [`text\string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3045)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_available_space`](../../docs/core_catalog/bindings/text.lm2#L3045):**
 
   ```lm2
-  text\gb\string_available_space(str := input_str)
+  text\gb\string_available_space(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1144,10 +1152,10 @@ Examples:
 
 - [`text\string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3129)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_make_space_for`](../../docs/core_catalog/bindings/text.lm2#L3129):**
 
   ```lm2
-  text\gb\string_make_space_for(str := input_str; add_len := input_add_len)
+  text\gb\string_make_space_for(input_str input_add_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1158,10 +1166,10 @@ Examples:
 
 - [`text\lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1307)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_isalnum`](../../docs/core_catalog/bindings/text.lm2#L1307):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isalnum(ch := input_ch)
+  text\ea_libc\lmx_ea_isalnum(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1172,10 +1180,10 @@ Examples:
 
 - [`text\lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1312)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_isalpha`](../../docs/core_catalog/bindings/text.lm2#L1312):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isalpha(ch := input_ch)
+  text\ea_libc\lmx_ea_isalpha(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1186,10 +1194,10 @@ Examples:
 
 - [`text\lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1317)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_isascii`](../../docs/core_catalog/bindings/text.lm2#L1317):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isascii(ch := input_ch)
+  text\ea_libc\lmx_ea_isascii(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1200,10 +1208,10 @@ Examples:
 
 - [`text\lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1322)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_isblank`](../../docs/core_catalog/bindings/text.lm2#L1322):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isblank(ch := input_ch)
+  text\ea_libc\lmx_ea_isblank(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1214,10 +1222,10 @@ Examples:
 
 - [`text\lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1327)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_iscntrl`](../../docs/core_catalog/bindings/text.lm2#L1327):**
 
   ```lm2
-  text\ea_libc\lmx_ea_iscntrl(ch := input_ch)
+  text\ea_libc\lmx_ea_iscntrl(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1228,10 +1236,10 @@ Examples:
 
 - [`text\lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1332)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_isdigit`](../../docs/core_catalog/bindings/text.lm2#L1332):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isdigit(ch := input_ch)
+  text\ea_libc\lmx_ea_isdigit(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1242,10 +1250,10 @@ Examples:
 
 - [`text\lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1337)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_isgraph`](../../docs/core_catalog/bindings/text.lm2#L1337):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isgraph(ch := input_ch)
+  text\ea_libc\lmx_ea_isgraph(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1256,10 +1264,10 @@ Examples:
 
 - [`text\lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1342)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_islower`](../../docs/core_catalog/bindings/text.lm2#L1342):**
 
   ```lm2
-  text\ea_libc\lmx_ea_islower(ch := input_ch)
+  text\ea_libc\lmx_ea_islower(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1270,10 +1278,10 @@ Examples:
 
 - [`text\lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1347)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_isprint`](../../docs/core_catalog/bindings/text.lm2#L1347):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isprint(ch := input_ch)
+  text\ea_libc\lmx_ea_isprint(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1284,10 +1292,10 @@ Examples:
 
 - [`text\lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1352)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_ispunct`](../../docs/core_catalog/bindings/text.lm2#L1352):**
 
   ```lm2
-  text\ea_libc\lmx_ea_ispunct(ch := input_ch)
+  text\ea_libc\lmx_ea_ispunct(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1298,10 +1306,10 @@ Examples:
 
 - [`text\lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1357)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_isspace`](../../docs/core_catalog/bindings/text.lm2#L1357):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isspace(ch := input_ch)
+  text\ea_libc\lmx_ea_isspace(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1312,10 +1320,10 @@ Examples:
 
 - [`text\lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1362)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_isupper`](../../docs/core_catalog/bindings/text.lm2#L1362):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isupper(ch := input_ch)
+  text\ea_libc\lmx_ea_isupper(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1326,10 +1334,10 @@ Examples:
 
 - [`text\lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1367)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_isxdigit`](../../docs/core_catalog/bindings/text.lm2#L1367):**
 
   ```lm2
-  text\ea_libc\lmx_ea_isxdigit(ch := input_ch)
+  text\ea_libc\lmx_ea_isxdigit(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1340,10 +1348,10 @@ Examples:
 
 - [`text\lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1372)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_toascii`](../../docs/core_catalog/bindings/text.lm2#L1372):**
 
   ```lm2
-  text\ea_libc\lmx_ea_toascii(ch := input_ch)
+  text\ea_libc\lmx_ea_toascii(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1354,10 +1362,10 @@ Examples:
 
 - [`text\lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1377)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_tolower`](../../docs/core_catalog/bindings/text.lm2#L1377):**
 
   ```lm2
-  text\ea_libc\lmx_ea_tolower(ch := input_ch)
+  text\ea_libc\lmx_ea_tolower(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1368,10 +1376,10 @@ Examples:
 
 - [`text\lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1382)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_toupper`](../../docs/core_catalog/bindings/text.lm2#L1382):**
 
   ```lm2
-  text\ea_libc\lmx_ea_toupper(ch := input_ch)
+  text\ea_libc\lmx_ea_toupper(input_ch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1386,10 +1394,10 @@ Examples:
 
   **Результат:** Результат операции: если не все в порядке, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова:**
+  **Форма вызова [`lwc_string_caseless_hash_value`](../../docs/core_catalog/bindings/text.lm2#L3542):**
 
   ```lm2
-  text\libwapcaplet\lwc_string_caseless_hash_value(str := input_str; hash := input_hash)
+  text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1404,10 +1412,10 @@ Examples:
 
   **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова:**
+  **Форма вызова [`lwc_string_tolower`](../../docs/core_catalog/bindings/text.lm2#L3572):**
 
   ```lm2
-  text\libwapcaplet\lwc_string_tolower(str := input_str; ret := input_ret)
+  text\libwapcaplet\lwc_string_tolower(input_str input_ret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1433,10 +1441,10 @@ Examples:
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strcasecmp`](../../docs/core_catalog/bindings/text.lm2#L7224):**
 
   ```lm2
-  text\sdl\strcasecmp(str1 := input_str1; str2 := input_str2)
+  text\sdl\strcasecmp(input_str1 input_str2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1451,10 +1459,10 @@ Examples:
 
   **Результат:** pointer на первый instance `c` в string или NULL, если он не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strchr`](../../docs/core_catalog/bindings/text.lm2#L7499):**
 
   ```lm2
-  text\sdl\strchr(str := input_str; c := input_c)
+  text\sdl\strchr(input_str input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1469,10 +1477,10 @@ Examples:
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strcmp`](../../docs/core_catalog/bindings/text.lm2#L7233):**
 
   ```lm2
-  text\sdl\strcmp(str1 := input_str1; str2 := input_str2)
+  text\sdl\strcmp(input_str1 input_str2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1487,10 +1495,10 @@ Examples:
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strncasecmp`](../../docs/core_catalog/bindings/text.lm2#L7475):**
 
   ```lm2
-  text\sdl\strncasecmp(str1 := input_str1; str2 := input_str2; maxlen := input_maxlen)
+  text\sdl\strncasecmp(input_str1 input_str2 input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1505,10 +1513,10 @@ Examples:
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strncmp`](../../docs/core_catalog/bindings/text.lm2#L7485):**
 
   ```lm2
-  text\sdl\strncmp(str1 := input_str1; str2 := input_str2; maxlen := input_maxlen)
+  text\sdl\strncmp(input_str1 input_str2 input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1523,10 +1531,10 @@ Examples:
 
   **Результат:** pointer на последний instance `c` в string или NULL, если он не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strrchr`](../../docs/core_catalog/bindings/text.lm2#L7507):**
 
   ```lm2
-  text\sdl\strrchr(str := input_str; c := input_c)
+  text\sdl\strrchr(input_str input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1541,10 +1549,10 @@ Examples:
 
   **Результат:** pointer на первый instance `needle` в string или NULL, если он не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strstr`](../../docs/core_catalog/bindings/text.lm2#L7199):**
 
   ```lm2
-  text\sdl\strstr(haystack := input_haystack; needle := input_needle)
+  text\sdl\strstr(input_haystack input_needle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1557,10 +1565,10 @@ Examples:
 
   Выполните сравнение двух string `atr1` и `atr2` без учета регистра, рассматривая значения верхнего и нижнего регистра буквенных символов стандарта 26 C/POSIX как эквивалентные. Расширенные латинские символы за пределами этого набора рассматриваются как уникальные октеты, независимо от текущей локали.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_casecmp`](../../docs/core_catalog/bindings/text.lm2#L98):**
 
   ```lm2
-  text\apr\cstr_casecmp(str1 := input_str1; str2 := input_str2)
+  text\apr\cstr_casecmp(input_str1 input_str2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1573,10 +1581,10 @@ Examples:
 
   Выполните сравнение двух string `atr1` и `atr2` без учета регистра, рассматривая значения верхнего и нижнего регистра буквенных символов стандарта 26 C/POSIX как эквивалентные. Расширенные латинские символы за пределами этого набора рассматриваются как уникальные октеты, независимо от текущей локали.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_casecmpn`](../../docs/core_catalog/bindings/text.lm2#L181):**
 
   ```lm2
-  text\apr\cstr_casecmpn(str1 := input_str1; str2 := input_str2; n := input_n)
+  text\apr\cstr_casecmpn(input_str1 input_str2 input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1589,10 +1597,10 @@ Examples:
 
   Возвращает `TRUE`, если `str` соответствует любому из элементов `list`, списка из нуля или более шаблонов glob.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_match_glob_list`](../../docs/core_catalog/bindings/text.lm2#L157):**
 
   ```lm2
-  text\apr\cstr_match_glob_list(str := input_str; list := input_list)
+  text\apr\cstr_match_glob_list(input_str input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1605,10 +1613,10 @@ Examples:
 
   Возвращает `TRUE` тогда и только тогда, когда `str` точно соответствует любому из элементов `list.`.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_match_list`](../../docs/core_catalog/bindings/text.lm2#L164):**
 
   ```lm2
-  text\apr\cstr_match_list(str := input_str; list := input_list)
+  text\apr\cstr_match_list(input_str input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1621,10 +1629,10 @@ Examples:
 
   Попробуйте сопоставить string с заданным шаблоном, верните APR_SUCCESS, если соответствует, иначе верните APR_FNM_NOMATCH. Обратите внимание, что не существует такого понятия, как незаконный шаблон.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_fnmatch`](../../docs/core_catalog/bindings/text.lm2#L199):**
 
   ```lm2
-  text\apr\fnmatch(pattern := input_pattern; strings := input_strings; flags := input_flags)
+  text\apr\fnmatch(input_pattern input_strings input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1639,10 +1647,10 @@ Examples:
 
   **Результат:** ненулевое значение, если в шаблоне есть какие-либо символы-шарики
 
-  **Форма вызова:**
+  **Форма вызова [`apr_fnmatch_test`](../../docs/core_catalog/bindings/text.lm2#L84):**
 
   ```lm2
-  text\apr\fnmatch_test(pattern := input_pattern)
+  text\apr\fnmatch_test(input_pattern)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1657,10 +1665,10 @@ Examples:
 
   **Результат:** APR_SUCCESS, если ошибок обработки не произошло, в противном случае error code APR.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_match_glob`](../../docs/core_catalog/bindings/text.lm2#L252):**
 
   ```lm2
-  text\apr\match_glob(dir_pattern := input_dir_pattern; result := input_result; p := input_p)
+  text\apr\match_glob(input_dir_pattern input_result input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1675,10 +1683,10 @@ Examples:
 
   **Результат:** Либо <0, 0, или >0.  Если первая string меньше второй, возвращается <0, если они эквивалентны, возвращается 0, а если первая string больше второй, возвращается >0.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_strnatcasecmp`](../../docs/core_catalog/bindings/text.lm2#L30):**
 
   ```lm2
-  text\apr\strnatcasecmp(a := input_a; b := input_b)
+  text\apr\strnatcasecmp(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1693,10 +1701,10 @@ Examples:
 
   **Результат:** Либо <0, 0, или >0.  Если первая string меньше второй, возвращается <0, если они эквивалентны, возвращается 0, а если первая string больше второй, возвращается >0.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_strnatcmp`](../../docs/core_catalog/bindings/text.lm2#L39):**
 
   ```lm2
-  text\apr\strnatcmp(a := input_a; b := input_b)
+  text\apr\strnatcmp(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1707,10 +1715,10 @@ Examples:
 
 - [`text\strcmp`](../../docs/core_catalog/bindings/text.lm2#L2988)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_strcmp`](../../docs/core_catalog/bindings/text.lm2#L2988):**
 
   ```lm2
-  text\gb\strcmp(s1 := input_s1; s2 := input_s2)
+  text\gb\strcmp(input_s1 input_s2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1721,10 +1729,10 @@ Examples:
 
 - [`text\string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3031)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_are_equal`](../../docs/core_catalog/bindings/text.lm2#L3031):**
 
   ```lm2
-  text\gb\string_are_equal(lhs := input_lhs; rhs := input_rhs)
+  text\gb\string_are_equal(input_lhs input_rhs)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1735,10 +1743,10 @@ Examples:
 
 - [`text\strncmp`](../../docs/core_catalog/bindings/text.lm2#L3215)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_strncmp`](../../docs/core_catalog/bindings/text.lm2#L3215):**
 
   ```lm2
-  text\gb\strncmp(s1 := input_s1; s2 := input_s2; len := input_len)
+  text\gb\strncmp(input_s1 input_s2 input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1749,10 +1757,10 @@ Examples:
 
 - [`text\lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1421)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strchr`](../../docs/core_catalog/bindings/text.lm2#L1421):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strchr(s := input_s; c := input_c)
+  text\ea_libc\lmx_ea_strchr(input_s input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1763,10 +1771,10 @@ Examples:
 
 - [`text\lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1427)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strchrnul`](../../docs/core_catalog/bindings/text.lm2#L1427):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strchrnul(s := input_s; c := input_c)
+  text\ea_libc\lmx_ea_strchrnul(input_s input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1777,10 +1785,10 @@ Examples:
 
 - [`text\lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1229)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strcmp`](../../docs/core_catalog/bindings/text.lm2#L1229):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strcmp(a := input_a; b := input_b)
+  text\ea_libc\lmx_ea_strcmp(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1791,10 +1799,10 @@ Examples:
 
 - [`text\lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1279)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strcspn`](../../docs/core_catalog/bindings/text.lm2#L1279):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strcspn(s := input_s; reject := input_reject)
+  text\ea_libc\lmx_ea_strcspn(input_s input_reject)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1805,10 +1813,10 @@ Examples:
 
 - [`text\lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1396)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strncmp`](../../docs/core_catalog/bindings/text.lm2#L1396):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strncmp(a := input_a; b := input_b; n := input_n)
+  text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1819,10 +1827,10 @@ Examples:
 
 - [`text\lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1433)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strrchr`](../../docs/core_catalog/bindings/text.lm2#L1433):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strrchr(s := input_s; c := input_c)
+  text\ea_libc\lmx_ea_strrchr(input_s input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1833,10 +1841,10 @@ Examples:
 
 - [`text\lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1257)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strspn`](../../docs/core_catalog/bindings/text.lm2#L1257):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strspn(s := input_s; accept := input_accept)
+  text\ea_libc\lmx_ea_strspn(input_s input_accept)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1847,10 +1855,10 @@ Examples:
 
 - [`text\lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1268)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strstr`](../../docs/core_catalog/bindings/text.lm2#L1268):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strstr(s := input_s; needle := input_needle)
+  text\ea_libc\lmx_ea_strstr(input_s input_needle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1865,10 +1873,10 @@ Examples:
 
   **Результат:** Результат операции: если не все в порядке, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова:**
+  **Форма вызова [`lwc_string_caseless_isequal`](../../docs/core_catalog/bindings/text.lm2#L3558):**
 
   ```lm2
-  text\libwapcaplet\lwc_string_caseless_isequal(str1 := input_str1; str2 := input_str2; ret := input_ret)
+  text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1881,10 +1889,10 @@ Examples:
 
   Скомпилируйте шаблон string регулярного выражения в array regex_t.
 
-  **Форма вызова:**
+  **Форма вызова [`re_compile`](../../docs/core_catalog/bindings/text.lm2#L8313):**
 
   ```lm2
-  text\tiny_regex_c\re_compile(pattern := input_pattern)
+  text\tiny_regex_c\re_compile(input_pattern)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1897,10 +1905,10 @@ Examples:
 
   Найдите совпадения с шаблоном txt внутри текста (сначала скомпилируется автоматически).
 
-  **Форма вызова:**
+  **Форма вызова [`re_match`](../../docs/core_catalog/bindings/text.lm2#L8328):**
 
   ```lm2
-  text\tiny_regex_c\re_match(pattern := input_pattern; text := input_text; matchlength := input_matchlength)
+  text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1913,10 +1921,10 @@ Examples:
 
   Найдите совпадения скомпилированного шаблона внутри текста.
 
-  **Форма вызова:**
+  **Форма вызова [`re_matchp`](../../docs/core_catalog/bindings/text.lm2#L8343):**
 
   ```lm2
-  text\tiny_regex_c\re_matchp(pattern := input_pattern; text := input_text; matchlength := input_matchlength)
+  text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1940,7 +1948,7 @@ Examples:
         @int: matchlength
         return: int
         run:
-            return: text\re_match(pattern := pattern; text := text; matchlength := matchlength)
+            return: text\re_match(pattern text matchlength)
 ```
 
 Нативные входы этого примера:
@@ -1984,10 +1992,10 @@ Examples:
 
   **Результат:** pointer на вновь выделенную string.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strdup`](../../docs/core_catalog/bindings/text.lm2#L7261):**
 
   ```lm2
-  text\sdl\strdup(str := input_str)
+  text\sdl\strdup(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2002,7 +2010,7 @@ Examples:
 
   **Результат:** длина (в символах, исключая нулевой признак) string в `dst` плюс длина `src`.
 
-  **Форма вызова:** argument dst: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_strlcat`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [SDL_stdinc.h:3120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3120) · [SDL_stdinc.h:3146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3146)
 
@@ -2014,7 +2022,7 @@ Examples:
 
   **Результат:** длина (в символах, исключая нулевой знак-терминатор) `src`.
 
-  **Форма вызова:** argument dst: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_strlcpy`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [SDL_stdinc.h:3063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3063) · [SDL_stdinc.h:3090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3090)
 
@@ -2026,10 +2034,10 @@ Examples:
 
   **Результат:** pointer на вновь выделенную string.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strndup`](../../docs/core_catalog/bindings/text.lm2#L7605):**
 
   ```lm2
-  text\sdl\strndup(str := input_str; maxlen := input_maxlen)
+  text\sdl\strndup(input_str input_maxlen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2044,10 +2052,10 @@ Examples:
 
   **Результат:** pointer на признак конца NUL string назначения, dst
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cpystrn`](../../docs/core_catalog/bindings/text.lm2#L1002):**
 
   ```lm2
-  text\apr\cpystrn(dst := input_dst; src := input_src; dst_size := input_dst_size)
+  text\apr\cpystrn(input_dst input_src input_dst_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2060,10 +2068,10 @@ Examples:
 
   Аналогично apr_cstr_split(), но добавляется к существующему `array` вместо создания нового. Выделите скопированные подстроки в `pool` (т. е. вызывающая сторона решает, передавать ли `array`->pool как `pool` или нет).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_split_append`](../../docs/core_catalog/bindings/text.lm2#L355):**
 
   ```lm2
-  text\apr\cstr_split_append(array := input_array; input := input_input; sep_chars := input_sep_chars; chop_whitespace := input_chop_whitespace; pool := input_pool)
+  text\apr\cstr_split_append(input_array input_input input_sep_chars input_chop_whitespace input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2078,10 +2086,10 @@ Examples:
 
   **Результат:** Новый блок memory или NULL, если m == NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pmemdup`](../../docs/core_catalog/bindings/text.lm2#L706):**
 
   ```lm2
-  text\apr\pmemdup(p := input_p; m := input_m; n := input_n)
+  text\apr\pmemdup(input_p input_m input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2096,7 +2104,7 @@ Examples:
 
   **Результат:** Новая string
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `apr_pstrcat`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [apr_strings.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L141) · [apr_strings.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L147)
 
@@ -2108,10 +2116,10 @@ Examples:
 
   **Результат:** Новая string
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pstrcatv`](../../docs/core_catalog/bindings/text.lm2#L690):**
 
   ```lm2
-  text\apr\pstrcatv(p := input_p; vec := input_vec; nvec := input_nvec; nbytes := input_nbytes)
+  text\apr\pstrcatv(input_p input_vec input_nvec input_nbytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2126,10 +2134,10 @@ Examples:
 
   **Результат:** Новая string или NULL, если s == NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pstrdup`](../../docs/core_catalog/bindings/text.lm2#L533):**
 
   ```lm2
-  text\apr\pstrdup(p := input_p; s := input_s)
+  text\apr\pstrdup(input_p input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2144,10 +2152,10 @@ Examples:
 
   **Результат:** Новая string или NULL, если s == NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pstrmemdup`](../../docs/core_catalog/bindings/text.lm2#L551):**
 
   ```lm2
-  text\apr\pstrmemdup(p := input_p; s := input_s; n := input_n)
+  text\apr\pstrmemdup(input_p input_s input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2162,10 +2170,10 @@ Examples:
 
   **Результат:** Новая string или NULL, если s == NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pstrndup`](../../docs/core_catalog/bindings/text.lm2#L562):**
 
   ```lm2
-  text\apr\pstrndup(p := input_p; s := input_s; n := input_n)
+  text\apr\pstrndup(input_p input_s input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2176,10 +2184,10 @@ Examples:
 
 - [`text\str_concat`](../../docs/core_catalog/bindings/text.lm2#L3328)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_str_concat`](../../docs/core_catalog/bindings/text.lm2#L3328):**
 
   ```lm2
-  text\gb\str_concat(dest := input_dest; dest_len := input_dest_len; src_a := input_src_a; src_a_len := input_src_a_len; src_b := input_src_b; src_b_len := input_src_b_len)
+  text\gb\str_concat(input_dest input_dest_len input_src_a input_src_a_len input_src_b input_src_b_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2190,10 +2198,10 @@ Examples:
 
 - [`text\strcpy`](../../docs/core_catalog/bindings/text.lm2#L3356)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_strcpy`](../../docs/core_catalog/bindings/text.lm2#L3356):**
 
   ```lm2
-  text\gb\strcpy(dest := input_dest; source := input_source)
+  text\gb\strcpy(input_dest input_source)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2204,10 +2212,10 @@ Examples:
 
 - [`text\string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3040)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_allocation_size`](../../docs/core_catalog/bindings/text.lm2#L3040):**
 
   ```lm2
-  text\gb\string_allocation_size(str := input_str)
+  text\gb\string_allocation_size(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2218,10 +2226,10 @@ Examples:
 
 - [`text\string_append`](../../docs/core_catalog/bindings/text.lm2#L3175)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_append`](../../docs/core_catalog/bindings/text.lm2#L3175):**
 
   ```lm2
-  text\gb\string_append(str := input_str; other := input_other)
+  text\gb\string_append(input_str input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2232,7 +2240,7 @@ Examples:
 
 - [`text\string_append_fmt`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_65b4a0d41341f720)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `gb_string_append_fmt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [gb.h:1537](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1537)
 
@@ -2240,10 +2248,10 @@ Examples:
 
 - [`text\string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3189)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_append_length`](../../docs/core_catalog/bindings/text.lm2#L3189):**
 
   ```lm2
-  text\gb\string_append_length(str := input_str; other := input_other; num_bytes := input_num_bytes)
+  text\gb\string_append_length(input_str input_other input_num_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2254,10 +2262,10 @@ Examples:
 
 - [`text\string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3163)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_appendc`](../../docs/core_catalog/bindings/text.lm2#L3163):**
 
   ```lm2
-  text\gb\string_appendc(str := input_str; other := input_other)
+  text\gb\string_appendc(input_str input_other)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2268,10 +2276,10 @@ Examples:
 
 - [`text\string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3091)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_duplicate`](../../docs/core_catalog/bindings/text.lm2#L3091):**
 
   ```lm2
-  text\gb\string_duplicate(a := input_a; str := input_str)
+  text\gb\string_duplicate(input_a input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2282,10 +2290,10 @@ Examples:
 
 - [`text\string_trim`](../../docs/core_catalog/bindings/text.lm2#L3152)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_trim`](../../docs/core_catalog/bindings/text.lm2#L3152):**
 
   ```lm2
-  text\gb\string_trim(str := input_str; cut_set := input_cut_set)
+  text\gb\string_trim(input_str input_cut_set)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2296,10 +2304,10 @@ Examples:
 
 - [`text\string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L2963)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_trim_space`](../../docs/core_catalog/bindings/text.lm2#L2963):**
 
   ```lm2
-  text\gb\string_trim_space(str := input_str)
+  text\gb\string_trim_space(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2310,10 +2318,10 @@ Examples:
 
 - [`text\strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3383)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_strlcpy`](../../docs/core_catalog/bindings/text.lm2#L3383):**
 
   ```lm2
-  text\gb\strlcpy(dest := input_dest; source := input_source; len := input_len)
+  text\gb\strlcpy(input_dest input_source input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2324,10 +2332,10 @@ Examples:
 
 - [`text\strncpy`](../../docs/core_catalog/bindings/text.lm2#L3370)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_strncpy`](../../docs/core_catalog/bindings/text.lm2#L3370):**
 
   ```lm2
-  text\gb\strncpy(dest := input_dest; source := input_source; len := input_len)
+  text\gb\strncpy(input_dest input_source input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2338,10 +2346,10 @@ Examples:
 
 - [`text\lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1288)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strdup`](../../docs/core_catalog/bindings/text.lm2#L1288):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strdup(s := input_s)
+  text\ea_libc\lmx_ea_strdup(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2352,10 +2360,10 @@ Examples:
 
 - [`text\lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1483)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strndup`](../../docs/core_catalog/bindings/text.lm2#L1483):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strndup(s := input_s; n := input_n)
+  text\ea_libc\lmx_ea_strndup(input_s input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2370,10 +2378,10 @@ Examples:
 
   **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
-  **Форма вызова:**
+  **Форма вызова [`lwc_intern_substring`](../../docs/core_catalog/bindings/text.lm2#L3590):**
 
   ```lm2
-  text\libwapcaplet\lwc_intern_substring(str := input_str; ssoffset := input_ssoffset; sslen := input_sslen; ret := input_ret)
+  text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2397,10 +2405,10 @@ Examples:
 
   Разделите `input` на подстроки, интерпретируя любой char из `sep` как разделитель token.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_split`](../../docs/core_catalog/bindings/text.lm2#L216):**
 
   ```lm2
-  text\apr\cstr_split(input := input_input; sep_chars := input_sep_chars; chop_whitespace := input_chop_whitespace; pool := input_pool)
+  text\apr\cstr_split(input_input input_sep_chars input_chop_whitespace input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2413,10 +2421,10 @@ Examples:
 
   Получите следующий token из `*str`, интерпретируя любой char из `sep` как разделитель token. Разделители в начале `str` будут пропущены. Возвращает pointer на начало первого token в `*str` или NULL, если token не осталось. Изменяет `str` таким образом, что следующий вызов вернет следующий token.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_tokenize`](../../docs/core_catalog/bindings/text.lm2#L267):**
 
   ```lm2
-  text\apr\cstr_tokenize(sep := input_sep; str := input_str)
+  text\apr\cstr_tokenize(input_sep input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2431,10 +2439,10 @@ Examples:
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_escape_echo`](../../docs/core_catalog/bindings/text.lm2#L964):**
 
   ```lm2
-  text\apr\escape_echo(escaped := input_escaped; str := input_str; slen := input_slen; quote := input_quote; len := input_len)
+  text\apr\escape_echo(input_escaped input_str input_slen input_quote input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2449,10 +2457,10 @@ Examples:
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_escape_entity`](../../docs/core_catalog/bindings/text.lm2#L984):**
 
   ```lm2
-  text\apr\escape_entity(escaped := input_escaped; str := input_str; slen := input_slen; toasc := input_toasc; len := input_len)
+  text\apr\escape_entity(input_escaped input_str input_slen input_toasc input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2467,10 +2475,10 @@ Examples:
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если string была NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_escape_hex`](../../docs/core_catalog/bindings/text.lm2#L1040):**
 
   ```lm2
-  text\apr\escape_hex(dest := input_dest; src := input_src; srclen := input_srclen; colon := input_colon; len := input_len)
+  text\apr\escape_hex(input_dest input_src input_srclen input_colon input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2485,10 +2493,10 @@ Examples:
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если string была NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_escape_ldap`](../../docs/core_catalog/bindings/text.lm2#L1060):**
 
   ```lm2
-  text\apr\escape_ldap(dest := input_dest; src := input_src; srclen := input_srclen; flags := input_flags; len := input_len)
+  text\apr\escape_ldap(input_dest input_src input_srclen input_flags input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2503,10 +2511,10 @@ Examples:
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_escape_path`](../../docs/core_catalog/bindings/text.lm2#L943):**
 
   ```lm2
-  text\apr\escape_path(escaped := input_escaped; path := input_path; slen := input_slen; partial := input_partial; len := input_len)
+  text\apr\escape_path(input_escaped input_path input_slen input_partial input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2521,10 +2529,10 @@ Examples:
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_escape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L880):**
 
   ```lm2
-  text\apr\escape_path_segment(escaped := input_escaped; str := input_str; slen := input_slen; len := input_len)
+  text\apr\escape_path_segment(input_escaped input_str input_slen input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2539,10 +2547,10 @@ Examples:
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_escape_shell`](../../docs/core_catalog/bindings/text.lm2#L890):**
 
   ```lm2
-  text\apr\escape_shell(escaped := input_escaped; str := input_str; slen := input_slen; len := input_len)
+  text\apr\escape_shell(input_escaped input_str input_slen input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2557,10 +2565,10 @@ Examples:
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или если движение было NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_escape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L900):**
 
   ```lm2
-  text\apr\escape_urlencoded(escaped := input_escaped; str := input_str; slen := input_slen; len := input_len)
+  text\apr\escape_urlencoded(input_escaped input_str input_slen input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2577,10 +2585,10 @@ Examples:
 
   APR_EOF -- Больше нет опций для анализа APR_BADCH -- Обнаружен неверный символ опции APR_BADARG -- За flag опции не следует argument APR_SUCCESS -- Найдена следующая опция.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_getopt`](../../docs/core_catalog/bindings/text.lm2#L403):**
 
   ```lm2
-  text\apr\getopt(os := input_os; opts := input_opts; option_ch := input_option_ch; option_arg := input_option_arg)
+  text\apr\getopt(input_os input_opts input_option_ch input_option_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2593,10 +2601,10 @@ Examples:
 
   Инициализируйте argument для анализа с помощью apr_getopt(). argument 3 и 4 чаще всего представляют собой argc и argv из main(argc, argv). Параметр (*os)->errfn инициализируется значением fprintf(stderr..., но может быть переопределен.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_getopt_init`](../../docs/core_catalog/bindings/text.lm2#L1092):**
 
   ```lm2
-  text\apr\getopt_init(os := input_os; cont := input_cont; argc := input_argc; argv := input_argv)
+  text\apr\getopt_init(input_os input_cont input_argc input_argv)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2615,10 +2623,10 @@ Examples:
 
   Когда возвращается APR_SUCCESS, os->ind возвращает index первого argument, не являющегося опцией.  В случае ошибки сообщение будет выведено на стандартный вывод, если для параметра os->err установлено значение 0.  Если для os->interleave установлено ненулевое значение, параметры могут идти после argument, а os->argv будет переставлен так, чтобы в конце оставались argument, не являющиеся параметрами (исходный argv не затрагивается).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_getopt_long`](../../docs/core_catalog/bindings/text.lm2#L382):**
 
   ```lm2
-  text\apr\getopt_long(os := input_os; opts := input_opts; option_ch := input_option_ch; option_arg := input_option_arg)
+  text\apr\getopt_long(input_os input_opts input_option_ch input_option_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2631,10 +2639,10 @@ Examples:
 
   Отобразите приглашение и прочитайте пароль со стандартного ввода. Если введенный пароль необходимо обрезать, чтобы он поместился в предоставленный buffer, будет возвращен APR_ENAMETOOLONG. Обратите внимание, что параметр bufsize передается по ссылке без причины; его значение никогда не будет изменено function apr_password_get().
 
-  **Форма вызова:**
+  **Форма вызова [`apr_password_get`](../../docs/core_catalog/bindings/text.lm2#L233):**
 
   ```lm2
-  text\apr\password_get(prompt := input_prompt; pwbuf := input_pwbuf; bufsize := input_bufsize)
+  text\apr\password_get(input_prompt input_pwbuf input_bufsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2649,10 +2657,10 @@ Examples:
 
   **Результат:** string, выделяемая из пула в случае успеха, исходная string, если символы не закодированы или string имеет вид NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pescape_echo`](../../docs/core_catalog/bindings/text.lm2#L613):**
 
   ```lm2
-  text\apr\pescape_echo(p := input_p; str := input_str; quote := input_quote)
+  text\apr\pescape_echo(input_p input_str input_quote)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2667,10 +2675,10 @@ Examples:
 
   **Результат:** string, выделяемая из пула в случае успеха, исходная string, если символы не закодированы или string имеет вид NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pescape_entity`](../../docs/core_catalog/bindings/text.lm2#L631):**
 
   ```lm2
-  text\apr\pescape_entity(p := input_p; str := input_str; toasc := input_toasc)
+  text\apr\pescape_entity(input_p input_str input_toasc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2685,10 +2693,10 @@ Examples:
 
   **Результат:** buffer с нулевым заполнением, выделенный из пула в случае успеха, или NULL, если src был NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pescape_hex`](../../docs/core_catalog/bindings/text.lm2#L743):**
 
   ```lm2
-  text\apr\pescape_hex(p := input_p; src := input_src; slen := input_slen; colon := input_colon)
+  text\apr\pescape_hex(input_p input_src input_slen input_colon)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2703,10 +2711,10 @@ Examples:
 
   **Результат:** buffer с нулевым заполнением, выделенный из пула в случае успеха, или NULL, если src был NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pescape_ldap`](../../docs/core_catalog/bindings/text.lm2#L725):**
 
   ```lm2
-  text\apr\pescape_ldap(p := input_p; src := input_src; slen := input_slen; flags := input_flags)
+  text\apr\pescape_ldap(input_p input_src input_slen input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2721,10 +2729,10 @@ Examples:
 
   **Результат:** string, выделенная из пула в случае успеха, исходная string, если символы не закодированы или если string была NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pescape_path`](../../docs/core_catalog/bindings/text.lm2#L595):**
 
   ```lm2
-  text\apr\pescape_path(p := input_p; str := input_str; partial := input_partial)
+  text\apr\pescape_path(input_p input_str input_partial)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2739,10 +2747,10 @@ Examples:
 
   **Результат:** string, выделяемая из пула в случае успеха, исходная string, если символы не закодированы или string имеет вид NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pescape_path_segment`](../../docs/core_catalog/bindings/text.lm2#L489):**
 
   ```lm2
-  text\apr\pescape_path_segment(p := input_p; str := input_str)
+  text\apr\pescape_path_segment(input_p input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2757,10 +2765,10 @@ Examples:
 
   **Результат:** закодированная string, выделенная из пула, или исходная string, если не было экранирования или string была NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pescape_shell`](../../docs/core_catalog/bindings/text.lm2#L498):**
 
   ```lm2
-  text\apr\pescape_shell(p := input_p; str := input_str)
+  text\apr\pescape_shell(input_p input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2775,10 +2783,10 @@ Examples:
 
   **Результат:** string, выделенная из пула в случае успеха, исходная string, если символы не закодированы или если string была NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pescape_urlencoded`](../../docs/core_catalog/bindings/text.lm2#L508):**
 
   ```lm2
-  text\apr\pescape_urlencoded(p := input_p; str := input_str)
+  text\apr\pescape_urlencoded(input_p input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2793,10 +2801,10 @@ Examples:
 
   **Результат:** string, выделяемая из пула в случае успеха, исходная string, если символы не закодированы или string имеет вид NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_punescape_entity`](../../docs/core_catalog/bindings/text.lm2#L520):**
 
   ```lm2
-  text\apr\punescape_entity(p := input_p; str := input_str)
+  text\apr\punescape_entity(input_p input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2811,10 +2819,10 @@ Examples:
 
   **Результат:** buffer, выделенный из пула в случае успеха, или NULL, если src был NULL, или присутствовал неверный символ.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_punescape_hex`](../../docs/core_catalog/bindings/text.lm2#L672):**
 
   ```lm2
-  text\apr\punescape_hex(p := input_p; str := input_str; colon := input_colon; len := input_len)
+  text\apr\punescape_hex(input_p input_str input_colon input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2829,10 +2837,10 @@ Examples:
 
   **Результат:** string, выделенная из пула в случае успеха, исходная string, если никакие символы не декодированы, или NULL, если найдена неверная escape-последовательность или если найден символ в запрещенном списке, или если исходная string была NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_punescape_url`](../../docs/core_catalog/bindings/text.lm2#L653):**
 
   ```lm2
-  text\apr\punescape_url(p := input_p; url := input_url; forbid := input_forbid; reserved := input_reserved; plus := input_plus)
+  text\apr\punescape_url(input_p input_url input_forbid input_reserved input_plus)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2845,10 +2853,10 @@ Examples:
 
   Преобразуйте argument программы из одной string в array string, заканчивающийся pointer NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_tokenize_to_argv`](../../docs/core_catalog/bindings/text.lm2#L302):**
 
   ```lm2
-  text\apr\tokenize_to_argv(arg_str := input_arg_str; argv_out := input_argv_out; token_context := input_token_context)
+  text\apr\tokenize_to_argv(input_arg_str input_argv_out input_token_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2863,10 +2871,10 @@ Examples:
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если изменений в string не обнаружено или string была NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_unescape_entity`](../../docs/core_catalog/bindings/text.lm2#L920):**
 
   ```lm2
-  text\apr\unescape_entity(unescaped := input_unescaped; str := input_str; slen := input_slen; len := input_len)
+  text\apr\unescape_entity(input_unescaped input_str input_slen input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2881,10 +2889,10 @@ Examples:
 
   **Результат:** APR_SUCCESS или APR_NOTFOUND, если string была NULL, или APR_BADCH, если присутствует нешестнадцатеричный символ.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_unescape_hex`](../../docs/core_catalog/bindings/text.lm2#L336):**
 
   ```lm2
-  text\apr\unescape_hex(dest := input_dest; str := input_str; slen := input_slen; colon := input_colon; len := input_len)
+  text\apr\unescape_hex(input_dest input_str input_slen input_colon input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2899,10 +2907,10 @@ Examples:
 
   **Результат:** APR_SUCCESS в случае успеха, APR_NOTFOUND, если символы не декодированы или string имеет вид NULL, APR_EINVAL , если найдена неверная escape-последовательность, APR_BADCH, если найден символ в запрещенном списке.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_unescape_url`](../../docs/core_catalog/bindings/text.lm2#L862):**
 
   ```lm2
-  text\apr\unescape_url(escaped := input_escaped; url := input_url; slen := input_slen; forbid := input_forbid; reserved := input_reserved; plus := input_plus; len := input_len)
+  text\apr\unescape_url(input_escaped input_url input_slen input_forbid input_reserved input_plus input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2930,10 +2938,10 @@ Examples:
 
   **Результат:** разобранный `double`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_atof`](../../docs/core_catalog/bindings/text.lm2#L7272):**
 
   ```lm2
-  text\sdl\atof(str := input_str)
+  text\sdl\atof(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2948,10 +2956,10 @@ Examples:
 
   **Результат:** разобранный `int`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_atoi`](../../docs/core_catalog/bindings/text.lm2#L7283):**
 
   ```lm2
-  text\sdl\atoi(str := input_str)
+  text\sdl\atoi(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2966,7 +2974,7 @@ Examples:
 
   **Результат:** количество элементов, соответствующих string format.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDL_sscanf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_stdinc.h:4092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4092) · [SDL_stdinc.h:4107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4107)
 
@@ -2978,10 +2986,10 @@ Examples:
 
   **Результат:** проанализированный `double` или 0, если число не может быть проанализировано.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strtod`](../../docs/core_catalog/bindings/text.lm2#L7522):**
 
   ```lm2
-  text\sdl\strtod(str := input_str; endp := input_endp)
+  text\sdl\strtod(input_str input_endp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2996,10 +3004,10 @@ Examples:
 
   **Результат:** pointer на следующий token или NULL, если token не осталось.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L7698):**
 
   ```lm2
-  text\sdl\strtok_r(str := input_str; delim := input_delim; saveptr := input_saveptr)
+  text\sdl\strtok_r(input_str input_delim input_saveptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3014,10 +3022,10 @@ Examples:
 
   **Результат:** проанализированный `long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strtol`](../../docs/core_catalog/bindings/text.lm2#L7591):**
 
   ```lm2
-  text\sdl\strtol(str := input_str; endp := input_endp; base := input_base)
+  text\sdl\strtol(input_str input_endp input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3032,10 +3040,10 @@ Examples:
 
   **Результат:** проанализированный `long long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strtoll`](../../docs/core_catalog/bindings/text.lm2#L7540):**
 
   ```lm2
-  text\sdl\strtoll(str := input_str; endp := input_endp; base := input_base)
+  text\sdl\strtoll(input_str input_endp input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3050,10 +3058,10 @@ Examples:
 
   **Результат:** проанализированный `unsigned long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strtoul`](../../docs/core_catalog/bindings/text.lm2#L7557):**
 
   ```lm2
-  text\sdl\strtoul(str := input_str; endp := input_endp; base := input_base)
+  text\sdl\strtoul(input_str input_endp input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3068,10 +3076,10 @@ Examples:
 
   **Результат:** проанализированный `unsigned long long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_strtoull`](../../docs/core_catalog/bindings/text.lm2#L7574):**
 
   ```lm2
-  text\sdl\strtoull(str := input_str; endp := input_endp; base := input_base)
+  text\sdl\strtoull(input_str input_endp input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3086,10 +3094,10 @@ Examples:
 
   **Результат:** количество элементов, соответствующих string format.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_vsscanf`](../../docs/core_catalog/bindings/text.lm2#L7443):**
 
   ```lm2
-  text\sdl\vsscanf(text := input_text; fmt := input_fmt; ap := input_ap)
+  text\sdl\vsscanf(input_text input_fmt input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3104,10 +3112,10 @@ Examples:
 
   **Результат:** Числовое значение string.  При переполнении errno устанавливается в ERANGE.  В случае успеха errno устанавливается на 0.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L51):**
 
   ```lm2
-  text\apr\atoi64(buf := input_buf)
+  text\apr\atoi64(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3120,10 +3128,10 @@ Examples:
 
   Разберите string C `str` в битовое число 32 и верните его в `*n.`. Предположим, что число представлено в базе 10. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_atoi`](../../docs/core_catalog/bindings/text.lm2#L1074):**
 
   ```lm2
-  text\apr\cstr_atoi(n := input_n; str := input_str)
+  text\apr\cstr_atoi(input_n input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3136,10 +3144,10 @@ Examples:
 
   Разберите string C `str` в битовое число 64 и верните его в `*n.`. Предположим, что число представлено в базе 10. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_atoi64`](../../docs/core_catalog/bindings/text.lm2#L417):**
 
   ```lm2
-  text\apr\cstr_atoi64(n := input_n; str := input_str)
+  text\apr\cstr_atoi64(input_n input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3152,10 +3160,10 @@ Examples:
 
   Разберите string C `str` в битовое число 64 и верните его в формате `*n.`. Предположим, что число представлено в базе `base.`. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения), или если преобразованное число меньше, чем `minval`, или больше, чем `maxval.`
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L438):**
 
   ```lm2
-  text\apr\cstr_strtoi64(n := input_n; str := input_str; minval := input_minval; maxval := input_maxval; base := input_base)
+  text\apr\cstr_strtoi64(input_n input_str input_minval input_maxval input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3168,10 +3176,10 @@ Examples:
 
   Разберите string C `str` в unsigned битовое число 64 и верните его в формате `*n.`. Предположим, что число представлено в базе `base.`. Вызовите ошибку, если преобразование не удалось (например, из-за переполнения), или если преобразованное число меньше, чем `minval`, или больше, чем `maxval.`
 
-  **Форма вызова:**
+  **Форма вызова [`apr_cstr_strtoui64`](../../docs/core_catalog/bindings/text.lm2#L792):**
 
   ```lm2
-  text\apr\cstr_strtoui64(n := input_n; str := input_str; minval := input_minval; maxval := input_maxval; base := input_base)
+  text\apr\cstr_strtoui64(input_n input_str input_minval input_maxval input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3184,10 +3192,10 @@ Examples:
 
   Преобразуйте числовую string в числовое значение apr_off_t. *безопасность type концевых разрывов; где *buf — константа, *end необходимо объявить как const в APR 2.0
 
-  **Форма вызова:**
+  **Форма вызова [`apr_strtoff`](../../docs/core_catalog/bindings/text.lm2#L460):**
 
   ```lm2
-  text\apr\strtoff(offset := input_offset; buf := input_buf; end := input_end; base := input_base)
+  text\apr\strtoff(input_offset input_buf input_end input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3202,10 +3210,10 @@ Examples:
 
   **Результат:** Числовое значение string.  При переполнении errno устанавливается в ERANGE.  В случае успеха errno устанавливается на 0.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_strtoi64`](../../docs/core_catalog/bindings/text.lm2#L287):**
 
   ```lm2
-  text\apr\strtoi64(buf := input_buf; end := input_end; base := input_base)
+  text\apr\strtoi64(input_buf input_end input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3220,10 +3228,10 @@ Examples:
 
   **Результат:** Следующий token из string
 
-  **Форма вызова:**
+  **Форма вызова [`apr_strtok`](../../docs/core_catalog/bindings/text.lm2#L1020):**
 
   ```lm2
-  text\apr\strtok(str := input_str; sep := input_sep; last := input_last)
+  text\apr\strtok(input_str input_sep input_last)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3234,10 +3242,10 @@ Examples:
 
 - [`text\gb\strtok`](../../docs/core_catalog/bindings/text.lm2#L3397)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_strtok`](../../docs/core_catalog/bindings/text.lm2#L3397):**
 
   ```lm2
-  text\gb\strtok(output := input_output; src := input_src; delimit := input_delimit)
+  text\gb\strtok(input_output input_src input_delimit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3248,10 +3256,10 @@ Examples:
 
 - [`text\lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1495)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strtok`](../../docs/core_catalog/bindings/text.lm2#L1495):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strtok(s := input_s; delimiters := input_delimiters)
+  text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3262,10 +3270,10 @@ Examples:
 
 - [`text\lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1509)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strtok_r`](../../docs/core_catalog/bindings/text.lm2#L1509):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strtok_r(s := input_s; delimiters := input_delimiters; state := input_state)
+  text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3276,10 +3284,10 @@ Examples:
 
 - [`text\lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1447)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strtoll`](../../docs/core_catalog/bindings/text.lm2#L1447):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strtoll(s := input_s; end := input_end; base := input_base)
+  text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3290,10 +3298,10 @@ Examples:
 
 - [`text\lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1460)
 
-  **Форма вызова:**
+  **Форма вызова [`lmx_ea_strtoull`](../../docs/core_catalog/bindings/text.lm2#L1460):**
 
   ```lm2
-  text\ea_libc\lmx_ea_strtoull(s := input_s; end := input_end; base := input_base)
+  text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3310,10 +3318,10 @@ Examples:
 
 - [`text\d2exp`](../../docs/core_catalog/bindings/text.lm2#L7065)
 
-  **Форма вызова:**
+  **Форма вызова [`d2exp`](../../docs/core_catalog/bindings/text.lm2#L7065):**
 
   ```lm2
-  text\ryu\d2exp(d := input_d; precision := input_precision)
+  text\ryu\d2exp(input_d input_precision)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3324,10 +3332,10 @@ Examples:
 
 - [`text\d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L7104)
 
-  **Форма вызова:**
+  **Форма вызова [`d2exp_buffered`](../../docs/core_catalog/bindings/text.lm2#L7104):**
 
   ```lm2
-  text\ryu\d2exp_buffered(d := input_d; precision := input_precision; result := input_result)
+  text\ryu\d2exp_buffered(input_d input_precision input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3338,10 +3346,10 @@ Examples:
 
 - [`text\d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7085)
 
-  **Форма вызова:**
+  **Форма вызова [`d2exp_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7085):**
 
   ```lm2
-  text\ryu\d2exp_buffered_n(d := input_d; precision := input_precision; result := input_result)
+  text\ryu\d2exp_buffered_n(input_d input_precision input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3352,10 +3360,10 @@ Examples:
 
 - [`text\d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7071)
 
-  **Форма вызова:**
+  **Форма вызова [`d2fixed`](../../docs/core_catalog/bindings/text.lm2#L7071):**
 
   ```lm2
-  text\ryu\d2fixed(d := input_d; precision := input_precision)
+  text\ryu\d2fixed(input_d input_precision)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3366,10 +3374,10 @@ Examples:
 
 - [`text\d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L7111)
 
-  **Форма вызова:**
+  **Форма вызова [`d2fixed_buffered`](../../docs/core_catalog/bindings/text.lm2#L7111):**
 
   ```lm2
-  text\ryu\d2fixed_buffered(d := input_d; precision := input_precision; result := input_result)
+  text\ryu\d2fixed_buffered(input_d input_precision input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3380,10 +3388,10 @@ Examples:
 
 - [`text\d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7092)
 
-  **Форма вызова:**
+  **Форма вызова [`d2fixed_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7092):**
 
   ```lm2
-  text\ryu\d2fixed_buffered_n(d := input_d; precision := input_precision; result := input_result)
+  text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3394,10 +3402,10 @@ Examples:
 
 - [`text\d2s`](../../docs/core_catalog/bindings/text.lm2#L7043)
 
-  **Форма вызова:**
+  **Форма вызова [`d2s`](../../docs/core_catalog/bindings/text.lm2#L7043):**
 
   ```lm2
-  text\ryu\d2s(f := input_f)
+  text\ryu\d2s(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3408,10 +3416,10 @@ Examples:
 
 - [`text\d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7133)
 
-  **Форма вызова:**
+  **Форма вызова [`d2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7133):**
 
   ```lm2
-  text\ryu\d2s_buffered(f := input_f; result := input_result)
+  text\ryu\d2s_buffered(input_f input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3422,10 +3430,10 @@ Examples:
 
 - [`text\d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7123)
 
-  **Форма вызова:**
+  **Форма вызова [`d2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7123):**
 
   ```lm2
-  text\ryu\d2s_buffered_n(f := input_f; result := input_result)
+  text\ryu\d2s_buffered_n(input_f input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3436,10 +3444,10 @@ Examples:
 
 - [`text\f2s`](../../docs/core_catalog/bindings/text.lm2#L7053)
 
-  **Форма вызова:**
+  **Форма вызова [`f2s`](../../docs/core_catalog/bindings/text.lm2#L7053):**
 
   ```lm2
-  text\ryu\f2s(f := input_f)
+  text\ryu\f2s(input_f)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3450,10 +3458,10 @@ Examples:
 
 - [`text\f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7155)
 
-  **Форма вызова:**
+  **Форма вызова [`f2s_buffered`](../../docs/core_catalog/bindings/text.lm2#L7155):**
 
   ```lm2
-  text\ryu\f2s_buffered(f := input_f; result := input_result)
+  text\ryu\f2s_buffered(input_f input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3464,10 +3472,10 @@ Examples:
 
 - [`text\f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7145)
 
-  **Форма вызова:**
+  **Форма вызова [`f2s_buffered_n`](../../docs/core_catalog/bindings/text.lm2#L7145):**
 
   ```lm2
-  text\ryu\f2s_buffered_n(f := input_f; result := input_result)
+  text\ryu\f2s_buffered_n(input_f input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3490,7 +3498,7 @@ Examples:
         @char: result
         return: int
         run:
-            return: text\d2s_buffered_n(f := f; result := result)
+            return: text\d2s_buffered_n(f result)
 ```
 
 Нативные входы этого примера:
@@ -3526,7 +3534,7 @@ Examples:
 
   **Результат:** количество byte во вновь выделенной string, не считая нулевого терминатора char или отрицательного значения в случае ошибки.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDL_asprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_stdinc.h:4236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4236) · [SDL_stdinc.h:4263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4263)
 
@@ -3538,10 +3546,10 @@ Examples:
 
   **Результат:** `str`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_itoa`](../../docs/core_catalog/bindings/text.lm2#L7682):**
 
   ```lm2
-  text\sdl\itoa(value := input_value; str := input_str; radix := input_radix)
+  text\sdl\itoa(input_value input_str input_radix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3556,10 +3564,10 @@ Examples:
 
   **Результат:** `str`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_lltoa`](../../docs/core_catalog/bindings/text.lm2#L7427):**
 
   ```lm2
-  text\sdl\lltoa(value := input_value; str := input_str; radix := input_radix)
+  text\sdl\lltoa(input_value input_str input_radix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3574,10 +3582,10 @@ Examples:
 
   **Результат:** `str`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ltoa`](../../docs/core_catalog/bindings/text.lm2#L7666):**
 
   ```lm2
-  text\sdl\ltoa(value := input_value; str := input_str; radix := input_radix)
+  text\sdl\ltoa(input_value input_str input_radix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3592,7 +3600,7 @@ Examples:
 
   **Результат:** количество byte, которые необходимо записать, не считая нулевого терминатора char или отрицательного значения в случае ошибки.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; argument text: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [SDL_stdinc.h:4128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4128) · [SDL_stdinc.h:4159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4159)
 
@@ -3604,7 +3612,7 @@ Examples:
 
   **Результат:** количество широких символов, которые следует записать, не считая null terminator-терминатора char или отрицательного значения в случае ошибки.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; argument text: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_swprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [SDL_stdinc.h:4161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4161) · [SDL_stdinc.h:4193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4193)
 
@@ -3616,10 +3624,10 @@ Examples:
 
   **Результат:** `str`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_uitoa`](../../docs/core_catalog/bindings/text.lm2#L7731):**
 
   ```lm2
-  text\sdl\uitoa(value := input_value; str := input_str; radix := input_radix)
+  text\sdl\uitoa(input_value input_str input_radix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3634,10 +3642,10 @@ Examples:
 
   **Результат:** `str`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ulltoa`](../../docs/core_catalog/bindings/text.lm2#L7650):**
 
   ```lm2
-  text\sdl\ulltoa(value := input_value; str := input_str; radix := input_radix)
+  text\sdl\ulltoa(input_value input_str input_radix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3652,10 +3660,10 @@ Examples:
 
   **Результат:** `str`.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ultoa`](../../docs/core_catalog/bindings/text.lm2#L7634):**
 
   ```lm2
-  text\sdl\ultoa(value := input_value; str := input_str; radix := input_radix)
+  text\sdl\ultoa(input_value input_str input_radix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3670,10 +3678,10 @@ Examples:
 
   **Результат:** количество byte во вновь выделенной string, не считая нулевого терминатора char или отрицательного значения в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_vasprintf`](../../docs/core_catalog/bindings/text.lm2#L7715):**
 
   ```lm2
-  text\sdl\vasprintf(strp := input_strp; fmt := input_fmt; ap := input_ap)
+  text\sdl\vasprintf(input_strp input_fmt input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3688,7 +3696,7 @@ Examples:
 
   **Результат:** количество byte, которые необходимо записать, не считая нулевого терминатора char или отрицательного значения в случае ошибки.
 
-  **Форма вызова:** argument text: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_vsnprintf`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [SDL_string.c:2131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_string.c#L2131) · [SDL_stdinc.h:4195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4195)
 
@@ -3700,7 +3708,7 @@ Examples:
 
   **Результат:** количество широких символов, которые следует записать, не считая null terminator-терминатора char или отрицательного значения в случае ошибки.
 
-  **Форма вызова:** argument text: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `SDL_vswprintf`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   Источник: [SDL_stdinc.h:4215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4215) · [SDL_stdinc.h:4234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4234)
 
@@ -3712,10 +3720,10 @@ Examples:
 
   **Результат:** Строковое представление числа
 
-  **Форма вызова:**
+  **Форма вызова [`apr_itoa`](../../docs/core_catalog/bindings/text.lm2#L771):**
 
   ```lm2
-  text\apr\itoa(p := input_p; n := input_n)
+  text\apr\itoa(input_p input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3730,10 +3738,10 @@ Examples:
 
   **Результат:** Строковое представление числа
 
-  **Форма вызова:**
+  **Форма вызова [`apr_ltoa`](../../docs/core_catalog/bindings/text.lm2#L757):**
 
   ```lm2
-  text\apr\ltoa(p := input_p; n := input_n)
+  text\apr\ltoa(input_p input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3748,7 +3756,7 @@ Examples:
 
   **Результат:** Новая string
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `apr_psprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [apr_strings.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L174) · [apr_strings.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L182)
 
@@ -3760,10 +3768,10 @@ Examples:
 
   **Результат:** Новая string
 
-  **Форма вызова:**
+  **Форма вызова [`apr_pvsprintf`](../../docs/core_catalog/bindings/text.lm2#L578):**
 
   ```lm2
-  text\apr\pvsprintf(p := input_p; fmt := input_fmt; ap := input_ap)
+  text\apr\pvsprintf(input_p input_fmt input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3776,7 +3784,7 @@ Examples:
 
   Процедура snprintf, основанная на apr_vformatter. Это означает, что он понимает те же расширения. ... argument, используемые для заполнения string format.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `apr_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [apr_strings.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L271) · [apr_strings.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L279)
 
@@ -3786,10 +3794,10 @@ Examples:
 
   apr_vformatter() — это стандартная процедура форматирования в стиле printf с некоторыми расширениями.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_vformatter`](../../docs/core_catalog/bindings/text.lm2#L144):**
 
   ```lm2
-  text\apr\vformatter(flush_func := input_flush_func; c := input_c; fmt := input_fmt; ap := input_ap)
+  text\apr\vformatter(input_flush_func input_c input_fmt input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3802,10 +3810,10 @@ Examples:
 
   Процедура vsnprintf, основанная на apr_vformatter. Это означает, что он понимает те же расширения.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L823):**
 
   ```lm2
-  text\apr\vsnprintf(buf := input_buf; len := input_len; format := input_format; ap := input_ap)
+  text\apr\vsnprintf(input_buf input_len input_format input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3816,7 +3824,7 @@ Examples:
 
 - [`text\bprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a4bd26179e4e6f15)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `gb_bprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [gb.h:2093](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2093)
 
@@ -3824,10 +3832,10 @@ Examples:
 
 - [`text\bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3244)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_bprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3244):**
 
   ```lm2
-  text\gb\bprintf_va(fmt := input_fmt; va := input_va)
+  text\gb\bprintf_va(input_fmt input_va)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3838,7 +3846,7 @@ Examples:
 
 - [`text\fprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7948c4b2f5180726)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `gb_fprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [gb.h:2090](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2090)
 
@@ -3846,10 +3854,10 @@ Examples:
 
 - [`text\fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3309)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_fprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3309):**
 
   ```lm2
-  text\gb\fprintf_va(f := input_f; fmt := input_fmt; va := input_va)
+  text\gb\fprintf_va(input_f input_fmt input_va)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3862,7 +3870,7 @@ Examples:
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `gb_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [gb.h:2080](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2080) · [gb.h:2086](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2086)
 
@@ -3870,7 +3878,7 @@ Examples:
 
 - [`text\printf_err`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fb6e0e7cad74521d)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `gb_printf_err`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [gb.h:2088](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2088)
 
@@ -3878,10 +3886,10 @@ Examples:
 
 - [`text\printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3227)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_printf_err_va`](../../docs/core_catalog/bindings/text.lm2#L3227):**
 
   ```lm2
-  text\gb\printf_err_va(fmt := input_fmt; va := input_va)
+  text\gb\printf_err_va(input_fmt input_va)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3892,10 +3900,10 @@ Examples:
 
 - [`text\printf_va`](../../docs/core_catalog/bindings/text.lm2#L3233)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_printf_va`](../../docs/core_catalog/bindings/text.lm2#L3233):**
 
   ```lm2
-  text\gb\printf_va(fmt := input_fmt; va := input_va)
+  text\gb\printf_va(input_fmt input_va)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3906,7 +3914,7 @@ Examples:
 
 - [`text\gb\snprintf`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_74ffa131aa7d55ca)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `gb_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [gb.h:2095](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2095)
 
@@ -3914,10 +3922,10 @@ Examples:
 
 - [`text\snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3344)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_snprintf_va`](../../docs/core_catalog/bindings/text.lm2#L3344):**
 
   ```lm2
-  text\gb\snprintf_va(str := input_str; n := input_n; fmt := input_fmt; va := input_va)
+  text\gb\snprintf_va(input_str input_n input_fmt input_va)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3928,10 +3936,10 @@ Examples:
 
 - [`text\stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L8245)
 
-  **Форма вызова:**
+  **Форма вызова [`stbsp_set_separators`](../../docs/core_catalog/bindings/text.lm2#L8245):**
 
   ```lm2
-  text\stb\stbsp_set_separators(comma := input_comma; period := input_period)
+  text\stb\stbsp_set_separators(input_comma input_period)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3942,7 +3950,7 @@ Examples:
 
 - [`text\stbsp_snprintf`](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_756a3c9aeecce38b)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `stbsp_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [stb_sprintf.h:211](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L211)
 
@@ -3950,7 +3958,7 @@ Examples:
 
 - [`text\stbsp_sprintf`](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_92920780d2264111)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `stbsp_sprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [stb_sprintf.h:210](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_sprintf.h#L210)
 
@@ -3958,10 +3966,10 @@ Examples:
 
 - [`text\stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L8293)
 
-  **Форма вызова:**
+  **Форма вызова [`stbsp_vsnprintf`](../../docs/core_catalog/bindings/text.lm2#L8293):**
 
   ```lm2
-  text\stb\stbsp_vsnprintf(buf := input_buf; count := input_count; fmt := input_fmt; va := input_va)
+  text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3972,10 +3980,10 @@ Examples:
 
 - [`text\stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L8277)
 
-  **Форма вызова:**
+  **Форма вызова [`stbsp_vsprintf`](../../docs/core_catalog/bindings/text.lm2#L8277):**
 
   ```lm2
-  text\stb\stbsp_vsprintf(buf := input_buf; fmt := input_fmt; va := input_va)
+  text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3986,10 +3994,10 @@ Examples:
 
 - [`text\stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L8263)
 
-  **Форма вызова:**
+  **Форма вызова [`stbsp_vsprintfcb`](../../docs/core_catalog/bindings/text.lm2#L8263):**
 
   ```lm2
-  text\stb\stbsp_vsprintfcb(callback := input_callback; user := input_user; buf := input_buf; fmt := input_fmt; va := input_va)
+  text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4010,10 +4018,10 @@ UTF-8 представляет кодовую точку одним или не�
 
 - [`text\string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3117)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_string_append_rune`](../../docs/core_catalog/bindings/text.lm2#L3117):**
 
   ```lm2
-  text\gb\string_append_rune(str := input_str; r := input_r)
+  text\gb\string_append_rune(input_str input_r)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4026,10 +4034,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно, без учета регистра.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8casecmp`](../../docs/core_catalog/bindings/text.lm2#L10209):**
 
   ```lm2
-  text\utf8\utf8casecmp(src1 := input_src1; src2 := input_src2)
+  text\utf8\utf8casecmp(input_src1 input_src2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4042,10 +4050,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Положение иглы string utf8 в стоге сена string utf8, без учета регистра.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8casestr`](../../docs/core_catalog/bindings/text.lm2#L10190):**
 
   ```lm2
-  text\utf8\utf8casestr(haystack := input_haystack; needle := input_needle)
+  text\utf8\utf8casestr(input_haystack input_needle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4058,10 +4066,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Добавьте string utf8 src к string utf8 dst.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8cat`](../../docs/core_catalog/bindings/text.lm2#L10560):**
 
   ```lm2
-  text\utf8\utf8cat(dst := input_dst; src := input_src)
+  text\utf8\utf8cat(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4074,10 +4082,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Запишите кодовую точку в данную string и верните адрес в следующее место после записанной кодовой точки. Передайте количество byte, оставшихся в buffer, в n. Если для кодовой точки недостаточно места, эта function возвращает значение null.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8catcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10598):**
 
   ```lm2
-  text\utf8\utf8catcodepoint(str := input_str; chr := input_chr; n := input_n)
+  text\utf8\utf8catcodepoint(input_str input_chr input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4090,10 +4098,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Найдите первое совпадение кодовой точки utf8 chr в string utf8 src.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8chr`](../../docs/core_catalog/bindings/text.lm2#L10422):**
 
   ```lm2
-  text\utf8\utf8chr(src := input_src; chr := input_chr)
+  text\utf8\utf8chr(input_src input_chr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4106,10 +4114,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8cmp`](../../docs/core_catalog/bindings/text.lm2#L10216):**
 
   ```lm2
-  text\utf8\utf8cmp(src1 := input_src1; src2 := input_src2)
+  text\utf8\utf8cmp(input_src1 input_src2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4122,10 +4130,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Устанавливает out_codepoint в текущий код utf8 в str и возвращает адрес следующего кодового знака utf8 после текущего в str.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8codepoint`](../../docs/core_catalog/bindings/text.lm2#L10513):**
 
   ```lm2
-  text\utf8\utf8codepoint(str := input_str; out_codepoint := input_out_codepoint)
+  text\utf8\utf8codepoint(input_str input_out_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4138,10 +4146,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Вычисляет размер следующего кода utf8 в str.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L10276):**
 
   ```lm2
-  text\utf8\utf8codepointcalcsize(str := input_str)
+  text\utf8\utf8codepointcalcsize(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4154,10 +4162,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Возвращает размер заданной кодовой точки в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8codepointsize`](../../docs/core_catalog/bindings/text.lm2#L10352):**
 
   ```lm2
-  text\utf8\utf8codepointsize(chr := input_chr)
+  text\utf8\utf8codepointsize(input_chr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4168,7 +4176,7 @@ UTF-8 представляет кодовую точку одним или не�
 
 - [`text\utf8coll`](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_54e0658770c43c1e)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `utf8coll`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [utf8.h:429](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L429)
 
@@ -4178,10 +4186,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Скопируйте string utf8 src в memory, выделенную в dst.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8cpy`](../../docs/core_catalog/bindings/text.lm2#L10567):**
 
   ```lm2
-  text\utf8\utf8cpy(dst := input_dst; src := input_src)
+  text\utf8\utf8cpy(input_dst input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4194,10 +4202,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Количество кодовых точек utf8 в string utf8 src, которая полностью состоит из кодовых точек utf8, а не из отклоненной string utf8.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8cspn`](../../docs/core_catalog/bindings/text.lm2#L10242):**
 
   ```lm2
-  text\utf8\utf8cspn(src := input_src; reject := input_reject)
+  text\utf8\utf8cspn(input_src input_reject)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4210,10 +4218,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Дублируйте string utf8 src, получив ее размер, выделив новый buffer, скопировав данные, и вернув его. Или 0, если malloc не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8dup`](../../docs/core_catalog/bindings/text.lm2#L10253):**
 
   ```lm2
-  text\utf8\utf8dup(src := input_src)
+  text\utf8\utf8dup(input_src)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4226,10 +4234,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Дублируйте string utf8 src, получив ее размер, вызвав alloc_func_ptr для копирования данных в новый buffer и вернув его. Или 0, если alloc_func_ptr вернул ноль.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8dup_ex`](../../docs/core_catalog/bindings/text.lm2#L10384):**
 
   ```lm2
-  text\utf8\utf8dup_ex(src := input_src; alloc_func_ptr := input_alloc_func_ptr; user_data := input_user_data)
+  text\utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4240,7 +4248,7 @@ UTF-8 представляет кодовую точку одним или не�
 
 - [`text\utf8fry`](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_dc43988428ce0c5f)
 
-  **Форма вызова:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
+  **Форма вызова `utf8fry`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
   Источник: [utf8.h:540](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L540)
 
@@ -4250,10 +4258,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Возвращает 1, если заданный символ в нижнем регистре, или 0, если это не так.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8islower`](../../docs/core_catalog/bindings/text.lm2#L10336):**
 
   ```lm2
-  text\utf8\utf8islower(chr := input_chr)
+  text\utf8\utf8islower(input_chr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4266,10 +4274,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Возвращает 1, если заданный символ в верхнем регистре, или 0, если это не так.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8isupper`](../../docs/core_catalog/bindings/text.lm2#L10342):**
 
   ```lm2
-  text\utf8\utf8isupper(chr := input_chr)
+  text\utf8\utf8isupper(input_chr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4282,10 +4290,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Количество кодовых точек utf8 в string utf8 str, исключая нулевой завершающий byte.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8len`](../../docs/core_catalog/bindings/text.lm2#L10286):**
 
   ```lm2
-  text\utf8\utf8len(str := input_str)
+  text\utf8\utf8len(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4298,10 +4306,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Преобразуйте данную string во все кодовые точки нижнего регистра.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L10319):**
 
   ```lm2
-  text\utf8\utf8lwr(str := input_str)
+  text\utf8\utf8lwr(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4314,10 +4322,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Если возможно, используйте строчные буквы кода.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10362):**
 
   ```lm2
-  text\utf8\utf8lwrcodepoint(cp := input_cp)
+  text\utf8\utf8lwrcodepoint(input_cp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4330,10 +4338,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Учитывая string с нулевым завершением, делает string допустимой, заменяя недопустимые кодовые точки заменой 1-byte. В случае успеха возвращает 0.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8makevalid`](../../docs/core_catalog/bindings/text.lm2#L10581):**
 
   ```lm2
-  text\utf8\utf8makevalid(str := input_str; replacement := input_replacement)
+  text\utf8\utf8makevalid(input_str input_replacement)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4346,10 +4354,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно, без учета регистра. Проверка не более n byte каждой string utf8.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8ncasecmp`](../../docs/core_catalog/bindings/text.lm2#L10400):**
 
   ```lm2
-  text\utf8\utf8ncasecmp(src1 := input_src1; src2 := input_src2; n := input_n)
+  text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4362,10 +4370,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Добавьте string utf8 src к string utf8 dst, записав не более n+1 byte. Может создать недопустимую string utf8, если n находится на середине кодовой точки utf8.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8ncat`](../../docs/core_catalog/bindings/text.lm2#L10537):**
 
   ```lm2
-  text\utf8\utf8ncat(dst := input_dst; src := input_src; n := input_n)
+  text\utf8\utf8ncat(input_dst input_src input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4378,10 +4386,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно. Проверка не более n byte каждой string utf8.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8ncmp`](../../docs/core_catalog/bindings/text.lm2#L10409):**
 
   ```lm2
-  text\utf8\utf8ncmp(src1 := input_src1; src2 := input_src2; n := input_n)
+  text\utf8\utf8ncmp(input_src1 input_src2 input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4394,10 +4402,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Скопируйте string utf8 src в memory, выделенную в dst. Копирует не более n byte. Если n попадает в кодовую точку utf8 или если в dst недостаточно места для нулевого терминатора, последняя string будет обрезана, чтобы сохранить валидность utf8.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8ncpy`](../../docs/core_catalog/bindings/text.lm2#L10547):**
 
   ```lm2
-  text\utf8\utf8ncpy(dst := input_dst; src := input_src; n := input_n)
+  text\utf8\utf8ncpy(input_dst input_src input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4410,10 +4418,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Аналогично utf8dup, за исключением того, что копируется не более n byte src. Если src длиннее n, копируются только n byte и добавляется нулевой byte.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8ndup`](../../docs/core_catalog/bindings/text.lm2#L10449):**
 
   ```lm2
-  text\utf8\utf8ndup(src := input_src; n := input_n)
+  text\utf8\utf8ndup(input_src input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4426,10 +4434,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Аналогично utf8dup, за исключением того, что копируется не более n byte src. Если src длиннее n, копируются только n byte и добавляется нулевой byte.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8ndup_ex`](../../docs/core_catalog/bindings/text.lm2#L10499):**
 
   ```lm2
-  text\utf8\utf8ndup_ex(src := input_src; n := input_n; alloc_func_ptr := input_alloc_func_ptr; user_data := input_user_data)
+  text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4442,10 +4450,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Аналогично utf8len, за исключением того, что просматривается не более n byte src.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8nlen`](../../docs/core_catalog/bindings/text.lm2#L10461):**
 
   ```lm2
-  text\utf8\utf8nlen(str := input_str; n := input_n)
+  text\utf8\utf8nlen(input_str input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4458,10 +4466,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Аналогично utf8size, за исключением того, что просматривается не более n byte src и исключается нулевой завершающий byte.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8nsize_lazy`](../../docs/core_catalog/bindings/text.lm2#L10469):**
 
   ```lm2
-  text\utf8\utf8nsize_lazy(str := input_str; n := input_n)
+  text\utf8\utf8nsize_lazy(input_str input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4474,10 +4482,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Аналогично utf8valid, за исключением того, что просматривается не более n byte src.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8nvalid`](../../docs/core_catalog/bindings/text.lm2#L10481):**
 
   ```lm2
-  text\utf8\utf8nvalid(str := input_str; n := input_n)
+  text\utf8\utf8nvalid(input_str input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4490,10 +4498,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Находит в utf8 string str первое вхождение любого byte из utf8 string accept, либо возвращает 0, если совпадений нет.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8pbrk`](../../docs/core_catalog/bindings/text.lm2#L10266):**
 
   ```lm2
-  text\utf8\utf8pbrk(str := input_str; accept := input_accept)
+  text\utf8\utf8pbrk(input_str input_accept)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4506,10 +4514,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Найдите последнее совпадение кодовой точки utf8 chr в string utf8 src.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8rchr`](../../docs/core_catalog/bindings/text.lm2#L10435):**
 
   ```lm2
-  text\utf8\utf8rchr(src := input_src; chr := input_chr)
+  text\utf8\utf8rchr(input_src input_chr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4522,10 +4530,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Устанавливает out_codepoint в текущий код utf8 в str и возвращает адрес предыдущего кодового знака utf8 перед текущим в str.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8rcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10521):**
 
   ```lm2
-  text\utf8\utf8rcodepoint(str := input_str; out_codepoint := input_out_codepoint)
+  text\utf8\utf8rcodepoint(input_str input_out_codepoint)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4538,10 +4546,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Количество byte в string utf8 str, включая нулевой завершающий byte.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8size`](../../docs/core_catalog/bindings/text.lm2#L10292):**
 
   ```lm2
-  text\utf8\utf8size(str := input_str)
+  text\utf8\utf8size(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4554,10 +4562,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Аналогично utf8size, за исключением того, что нулевой завершающий byte исключается.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8size_lazy`](../../docs/core_catalog/bindings/text.lm2#L10298):**
 
   ```lm2
-  text\utf8\utf8size_lazy(str := input_str)
+  text\utf8\utf8size_lazy(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4570,10 +4578,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Количество кодовых точек utf8 в string utf8 src, которая полностью состоит из кодовых точек utf8 из string utf8 Accept.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8spn`](../../docs/core_catalog/bindings/text.lm2#L10229):**
 
   ```lm2
-  text\utf8\utf8spn(src := input_src; accept := input_accept)
+  text\utf8\utf8spn(input_src input_accept)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4586,10 +4594,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Положение иглы string utf8 в стоге сена string utf8.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8str`](../../docs/core_catalog/bindings/text.lm2#L10197):**
 
   ```lm2
-  text\utf8\utf8str(haystack := input_haystack; needle := input_needle)
+  text\utf8\utf8str(input_haystack input_needle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4602,10 +4610,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Преобразуйте данную string во все кодовые точки в верхнем регистре.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8upr`](../../docs/core_catalog/bindings/text.lm2#L10325):**
 
   ```lm2
-  text\utf8\utf8upr(str := input_str)
+  text\utf8\utf8upr(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4618,10 +4626,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Если возможно, используйте верхний регистр кода.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8uprcodepoint`](../../docs/core_catalog/bindings/text.lm2#L10368):**
 
   ```lm2
-  text\utf8\utf8uprcodepoint(cp := input_cp)
+  text\utf8\utf8uprcodepoint(input_cp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4634,10 +4642,10 @@ UTF-8 представляет кодовую точку одним или не�
 
   Возвращайте 0 в случае успеха или позицию недопустимого кода utf8 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`utf8valid`](../../docs/core_catalog/bindings/text.lm2#L10308):**
 
   ```lm2
-  text\utf8\utf8valid(str := input_str)
+  text\utf8\utf8valid(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4659,7 +4667,7 @@ Examples:
         c.utf8_int32_t: chr
         return: size_t
         run:
-            return: text\utf8codepointsize(chr := chr)
+            return: text\utf8codepointsize(chr)
 ```
 
 Нативные входы этого примера:

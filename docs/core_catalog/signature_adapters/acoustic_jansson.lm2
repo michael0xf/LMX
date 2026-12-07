@@ -9,7 +9,7 @@ C99CallbackAdapters_acoustic_jansson:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_jansson\Callbacks\json_dump_callback_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_jansson\capi_f9c1d55a12124b87; sourceId := "capi_f9c1d55a12124b87"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_acoustic_jansson\Callbacks\json_dump_callback_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_acoustic_jansson\capi_f9c1d55a12124b87, sourceId := "capi_f9c1d55a12124b87", context := context, owner := owner, lifetime := lifetime)
         ---
         json_free_t:
             @C99Signatures_acoustic_jansson\Callbacks\json_free_t: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_acoustic_jansson:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_jansson\Callbacks\json_free_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_jansson\capi_f36c1c79ed5dd930; sourceId := "capi_f36c1c79ed5dd930"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_acoustic_jansson\Callbacks\json_free_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_acoustic_jansson\capi_f36c1c79ed5dd930, sourceId := "capi_f36c1c79ed5dd930", context := context, owner := owner, lifetime := lifetime)
         ---
         json_load_callback_t:
             @C99Signatures_acoustic_jansson\Callbacks\json_load_callback_t: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_acoustic_jansson:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_jansson\Callbacks\json_load_callback_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_jansson\capi_ee9f072b189f1a3a; sourceId := "capi_ee9f072b189f1a3a"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_acoustic_jansson\Callbacks\json_load_callback_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_acoustic_jansson\capi_ee9f072b189f1a3a, sourceId := "capi_ee9f072b189f1a3a", context := context, owner := owner, lifetime := lifetime)
         ---
         json_malloc_t:
             @C99Signatures_acoustic_jansson\Callbacks\json_malloc_t: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_acoustic_jansson:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_jansson\Callbacks\json_malloc_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_jansson\capi_94a632ccca88d99d; sourceId := "capi_94a632ccca88d99d"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_acoustic_jansson\Callbacks\json_malloc_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_acoustic_jansson\capi_94a632ccca88d99d, sourceId := "capi_94a632ccca88d99d", context := context, owner := owner, lifetime := lifetime)
         ---
         json_realloc_t:
             @C99Signatures_acoustic_jansson\Callbacks\json_realloc_t: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_acoustic_jansson:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_jansson\Callbacks\json_realloc_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_jansson\capi_12966c7ea2eb8942; sourceId := "capi_12966c7ea2eb8942"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_acoustic_jansson\Callbacks\json_realloc_t, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_acoustic_jansson\capi_12966c7ea2eb8942, sourceId := "capi_12966c7ea2eb8942", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_acoustic_jansson:
     Callbacks:

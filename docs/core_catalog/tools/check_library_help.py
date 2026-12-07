@@ -15,6 +15,7 @@ import re
 
 from build_adapter_drafts import binding_index
 from check_lmx_sources import check as lexical_check
+from call_syntax import format_actuals
 
 PRIMITIVES = set('int unsigned long ulong llong ullong size_t i8 u8 i16 u16 i32 u32 i64 u64 float double short ushort char uchar bool _Bool ptrdiff_t'.split())
 STRINGS = re.compile(r'^\s*\[\]char: (\w+) ("(?:[^"\\]|\\.)*")\s*$', re.M)
@@ -285,7 +286,7 @@ def run(project):
                     text_binding = read(core / binding['adapter_file'])
                     require(header(text_binding, binding['data_path']) == selected['actual_data_header'], cid, 'actual DATA differs from index')
                     invoke = block(text_binding, binding['body_path'])
-                    operands = '; '.join(f['name'] for f in formals)
+                    operands = format_actuals(f['name'] for f in formals)
                     require(binding['native_gate'] + '(' + operands + ')' in invoke, cid, 'native body does not pass exact native operands')
                     require(binding['native_gate'].startswith('c.') and not binding['native_gate'].startswith('c.lmx_bridge_'), cid, 'body uses a bridge wrapper')
                     require(text_binding.splitlines()[selected['binding_source']['line'] - 1].strip() == binding['body_path'].rsplit('\\', 1)[-1] + ':', cid, 'provenance is not the first method declaration')
@@ -334,7 +335,7 @@ def run(project):
                 example_path, test_path = root + '\\Examples\\usage\\run', root + '\\Tests\\behavior\\check'
                 example, check = block(text, example_path), block(text, test_path)
                 require(('entry', test_path) in fields and ('exampleEntry', example_path) in fields, cid, 'missing example/check links')
-                forwarded = '; '.join(f['name'] + ' := ' + f['name'] for f in formals)
+                forwarded = format_actuals(f['name'] for f in formals)
                 require(selected['public_path'] + '(' + forwarded + ')' in example, cid, 'example does not forward its own native DATA to the adapter')
                 require(example_path + '(' in check and 'return: 1' in check, cid, 'check does not invoke its example and return success')
                 cases = topic.get('direct_cases', [])
@@ -374,7 +375,7 @@ def run(project):
                         saved = formal['type'] + ': ' + name + ' ' + value
                         require(saved in check, cid, 'native input snapshot differs from scenario')
                         snapshots.append(name)
-                    call = example_path + '(' + '; '.join(f['name'] + ' := ' + saved for f, saved in zip(formals, snapshots)) + ')'
+                    call = example_path + '(' + format_actuals(snapshots) + ')'
                     require(call in check, cid, 'check passes different arguments to example')
                     require(all(check.find(f['type'] + ': ' + saved + ' ') < check.find(call) for f, saved in zip(formals, snapshots)), cid, 'input snapshot occurs after native call')
                     actual = f'actual{i:02}'
@@ -387,10 +388,10 @@ def run(project):
                             comparison(check, actual, spec, cid)
                     for token, local, typ, spec in observers:
                         actual_observed = 'observed' + str(i) + token
-                        passed = ['input' + str(pos) + ' := ' + value for pos, value in enumerate(snapshots)]
+                        passed = list(snapshots)
                         if native_result != 'void':
-                            passed.append('nativeResult := ' + actual)
-                        observation_call = typ + ': ' + actual_observed + ' ' + local + '(' + '; '.join(passed) + ')'
+                            passed.append(actual)
+                        observation_call = typ + ': ' + actual_observed + ' ' + local + '(' + format_actuals(passed) + ')'
                         require(observation_call in check and check.find(observation_call) > check.find(call), cid, 'observer does not inspect actual completed native call')
                         spec = dict(spec)
                         if fixture_expected and spec.get('expected_lmx') == fixture_expected['name']:

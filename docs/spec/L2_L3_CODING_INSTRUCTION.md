@@ -135,9 +135,9 @@ refs:
             size_t: need
             return: int
             grow:
-                if: need <= reserve\of(arena; refs)
+                if: need <= reserve\of(arena refs)
                     return: 0
-                return: reserve\extend(arena; refs; need)
+                return: reserve\extend(arena refs need)
 ```
 
 - `append` is a public method: every one of its inputs is a place of its own parent `arena_refs_item`, so a call
@@ -292,8 +292,8 @@ Until the first build is accepted, `src/` uses only the forms that the bootstrap
   A fence of 3–80 dashes retains its structural role. `return` and `end` are ordinary parser nodes:
   `return` acts at its written position and `end` is interpreted by the semantic consumer. Written
   parentheses, blank lines and fences retain their independent structural effects;
-- calls by path: positional actuals are separated by spaces or commas; a semicolon closes a named actual, a
-  comma would leave it open ([separators](../../html/LMX_grammar.en.md#separators)); the C door `c.name(args)` only
+- calls by path: positional and named actuals are separated by spaces or commas; `:=` is an ordinary
+  operator and `;` retains its structural role ([separators](../../html/LMX_grammar.en.md#separators)); the C door `c.name(args)` only
   inside a reusable LMX method; `sizeof` on an expression or a TYPE; `cast: (T) value` as an ordinary Frame
   ([basic operators](../../html/operators/basic.en.md));
 - typed references and `Name :: DATA`.
@@ -306,7 +306,7 @@ graph.
 No authored C header is added to the draft.
 
 Five more forms are listed with their [bootstrap translation](../../lmx-dev/bootstrap/README.md):
-`sys\c\zero(c.Layout)` (a zeroed local C object), `sys\c\callback(reference; argument)` (a callback carrier),
+`sys\c\zero(c.Layout)` (a zeroed local C object), `sys\c\callback(reference argument)` (a callback carrier),
 `sys\c\tls:` (OS-thread-local places read as `c.name`), the doors `c.__atomic_*` with `c.__ATOMIC_*`, and `os:`
 with `win:` and `default:` branches ([L2 §20](L2_spec_en.md#lowlevel-abi)); only the explicit target's branch
 is translated.
@@ -340,13 +340,13 @@ The pass that adds an operator also uses it at every place of the sources that d
 other means. The runtime is assembled from the graph, so every operator of the kernel and of the build is
 available in the language. The author, the same day: «так как язык не просто пишется на себе а рантайм собирается из графа, в языке будут доступны все егооператоры ядра и сборки тем или иным способом, поэтому одновременно с внесением операторов старайтесь их же и использовать в исходном коде везде».
 
-**Actuals are separated by spaces.** `f(a b)` and `f(a, b)` give `f` two fields; `f(a; b)` gives it two
+**Actuals follow the common Expression rules.** `f(a b)` and `f(a, b)` give `f` two fields; `f(a; b)` gives it two
 anonymous Structures ([separators](../../html/LMX_grammar.en.md#separators)). That form is correct and works,
 because the grouper unwraps a Structure that holds one atom; it is only pointless, like `(((1))) + (((1)))`.
 It stays in the tests, and code does not use it. Code writes `f(a b c)`; a comma may set off a complex
 actual, as in `f(a, 1 + 1, c)`. Without the commas that call is the same, because an operator takes only its
-immediate neighbours; the comma is for reading and as a safeguard. A semicolon is written only to close a
-short form such as a named actual `x := 1`. The author, 7 December 2026: «"int: outcome Thread\execution\turn(child; 0; reading)" -- точка с запятой принимаются только поотому что группировщик раскрывает безымянные структуры с одним только атомом внутри, на самом деле ты записал три безымянные структуры. Оставь такие примеры как тест, но в кодепиши нормально через пробелы (разрешена запятая для читаемости и длястраховки от присоединения к выражению если вдруг случайно оператор выражения в аргументы попадет и съест чего-нибудь», «Эта запись сама по себе --не ошибка и должна работать, просто она бессмысленна как писать (((1))) + (((1)))» and «то есть записывайте нормально f(a b c) или если хотите явно разделить какие-то то сложные аргументы то f(a, 1 + 1, c) (Запись без запятых в последнем случае тоже корректна так как "+" съедает только непосредственны соседей».
+immediate neighbours; the comma is for reading and as a safeguard. A semicolon closes a genuine short form such as `x: 1` or separates anonymous Structures.
+A named actual `x := 1` is an ordinary Expression and follows the same rules as other actuals. The author, 7 December 2026: «"int: outcome Thread\execution\turn(child; 0; reading)" -- точка с запятой принимаются только поотому что группировщик раскрывает безымянные структуры с одним только атомом внутри, на самом деле ты записал три безымянные структуры. Оставь такие примеры как тест, но в кодепиши нормально через пробелы (разрешена запятая для читаемости и длястраховки от присоединения к выражению если вдруг случайно оператор выражения в аргументы попадет и съест чего-нибудь», «Эта запись сама по себе --не ошибка и должна работать, просто она бессмысленна как писать (((1))) + (((1)))» and «то есть записывайте нормально f(a b c) или если хотите явно разделить какие-то то сложные аргументы то f(a, 1 + 1, c) (Запись без запятых в последнем случае тоже корректна так как "+" съедает только непосредственны соседей».
 
 **Closing several levels: a rule of coding style and of the current second check, not of the grammar.** A
 dedent closes any number of levels, and no marker is required; the kernel's own parser needs none. Where a line

@@ -4,15 +4,17 @@ Pinned source version: `0.3.7 README version at pinned snapshot`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_987d276ada44983a"></a>
 ## `SPIFFS_buffer_bytes_for_cache`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | Parameter of the source C declaration. |
-| `num_pages` | `u32_t` | Parameter of the source C declaration. |
+| `fs` | `@c.spiffs` | — |
+| `num_pages` | `c.u32_t` | — |
 
 ```c
 u32_t SPIFFS_buffer_bytes_for_cache ( spiffs * fs , u32_t num_pages )
@@ -22,10 +24,10 @@ Returns number of bytes needed for the cache buffer given amount of cache pages.
 
 **Native result:** `u32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_buffer_bytes_for_cache`](../fs.lm2#L3553):**
 
 ```lm2
-fs\spiffs\SPIFFS_buffer_bytes_for_cache(fs := input_fs; num_pages := input_num_pages)
+fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,10 +40,10 @@ Source: [spiffs.h:811](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | Parameter of the source C declaration. |
-| `num_descs` | `u32_t` | Parameter of the source C declaration. |
+| `fs` | `@c.spiffs` | — |
+| `num_descs` | `c.u32_t` | — |
 
 ```c
 u32_t SPIFFS_buffer_bytes_for_filedescs ( spiffs * fs , u32_t num_descs )
@@ -51,10 +53,10 @@ Returns number of bytes needed for the filedescriptor buffer given amount of fil
 
 **Native result:** `u32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_buffer_bytes_for_filedescs`](../fs.lm2#L3541):**
 
 ```lm2
-fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(fs := input_fs; num_descs := input_num_descs)
+fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,10 +69,10 @@ Source: [spiffs.h:804](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `bytes` | `u32_t` | number of file data bytes to map |
+| `fs` | `@c.spiffs` | the file system struct |
+| `bytes` | `c.u32_t` | number of file data bytes to map |
 
 ```c
 s32_t SPIFFS_bytes_to_ix_map_entries ( spiffs * fs , u32_t bytes )
@@ -81,10 +83,10 @@ Utility function to get number of spiffs_page_ix entries a map buffer must conta
 **Result:** needed number of elements in a spiffs_page_ix array needed to
 map given amount of bytes in a file
 
-**Call shape:**
+**Call shape [`SPIFFS_bytes_to_ix_map_entries`](../fs.lm2#L3514):**
 
 ```lm2
-fs\spiffs\SPIFFS_bytes_to_ix_map_entries(fs := input_fs; bytes := input_bytes)
+fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,9 +99,9 @@ Source: [spiffs.h:770](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
+| `fs` | `@c.spiffs` | the file system struct |
 
 ```c
 s32_t SPIFFS_check ( spiffs * fs )
@@ -109,10 +111,10 @@ Runs a consistency check on given filesystem.
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_check`](../fs.lm2#L3625):**
 
 ```lm2
-fs\spiffs\SPIFFS_check(fs := input_fs)
+fs\spiffs\SPIFFS_check(input_fs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,9 +127,9 @@ Source: [spiffs.h:601](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
+| `fs` | `@c.spiffs` | the file system struct |
 
 ```c
 void SPIFFS_clearerr ( spiffs * fs )
@@ -137,10 +139,10 @@ Clears last error.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`SPIFFS_clearerr`](../fs.lm2#L3662):**
 
 ```lm2
-fs\spiffs\SPIFFS_clearerr(fs := input_fs)
+fs\spiffs\SPIFFS_clearerr(input_fs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -153,10 +155,10 @@ Source: [spiffs.h:570](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | the filehandle of the file to close |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | the filehandle of the file to close |
 
 ```c
 s32_t SPIFFS_close ( spiffs * fs , spiffs_file fh )
@@ -166,10 +168,10 @@ Closes a filehandle. If there are pending write operations, these are finalized 
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_close`](../fs.lm2#L3276):**
 
 ```lm2
-fs\spiffs\SPIFFS_close(fs := input_fs; fh := input_fh)
+fs\spiffs\SPIFFS_close(input_fs input_fh)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -182,9 +184,9 @@ Source: [spiffs.h:531](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `spiffs_DIR *` | the directory stream to close |
+| `d` | `@c.spiffs_DIR` | the directory stream to close |
 
 ```c
 s32_t SPIFFS_closedir ( spiffs_DIR * d )
@@ -194,10 +196,10 @@ Closes a directory stream
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_closedir`](../fs.lm2#L3679):**
 
 ```lm2
-fs\spiffs\SPIFFS_closedir(d := input_d)
+fs\spiffs\SPIFFS_closedir(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -210,11 +212,11 @@ Source: [spiffs.h:587](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `path` | `const char *` | the path of the new file |
-| `mode` | `spiffs_mode` | ignored, for posix compliance |
+| `fs` | `@c.spiffs` | the file system struct |
+| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | the path of the new file |
+| `mode` | `c.spiffs_mode` | ignored, for posix compliance |
 
 ```c
 s32_t SPIFFS_creat ( spiffs * fs , const char * path , spiffs_mode mode )
@@ -224,10 +226,10 @@ Creates a new file.
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_creat`](../fs.lm2#L3162):**
 
 ```lm2
-fs\spiffs\SPIFFS_creat(fs := input_fs; path := input_path; mode := input_mode)
+fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -240,10 +242,10 @@ Source: [spiffs.h:403](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | the filehandle of the file to check |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | the filehandle of the file to check |
 
 ```c
 s32_t SPIFFS_eof ( spiffs * fs , spiffs_file fh )
@@ -253,10 +255,10 @@ Check if EOF reached.
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_eof`](../fs.lm2#L3283):**
 
 ```lm2
-fs\spiffs\SPIFFS_eof(fs := input_fs; fh := input_fh)
+fs\spiffs\SPIFFS_eof(input_fs input_fh)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -269,9 +271,9 @@ Source: [spiffs.h:686](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
+| `fs` | `@c.spiffs` | the file system struct |
 
 ```c
 s32_t SPIFFS_errno ( spiffs * fs )
@@ -281,10 +283,10 @@ Returns last error of last file operation.
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_errno`](../fs.lm2#L3631):**
 
 ```lm2
-fs\spiffs\SPIFFS_errno(fs := input_fs)
+fs\spiffs\SPIFFS_errno(input_fs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -297,10 +299,10 @@ Source: [spiffs.h:564](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | the filehandle of the file to flush |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | the filehandle of the file to flush |
 
 ```c
 s32_t SPIFFS_fflush ( spiffs * fs , spiffs_file fh )
@@ -310,10 +312,10 @@ Flushes all pending write operations from cache for given file
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_fflush`](../fs.lm2#L3290):**
 
 ```lm2
-fs\spiffs\SPIFFS_fflush(fs := input_fs; fh := input_fh)
+fs\spiffs\SPIFFS_fflush(input_fs input_fh)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -326,9 +328,9 @@ Source: [spiffs.h:524](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
+| `fs` | `@c.spiffs` | the file system struct |
 
 ```c
 s32_t SPIFFS_format ( spiffs * fs )
@@ -345,10 +347,10 @@ SPIFFS_unmount first.
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_format`](../fs.lm2#L3637):**
 
 ```lm2
-fs\spiffs\SPIFFS_format(fs := input_fs)
+fs\spiffs\SPIFFS_format(input_fs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -361,10 +363,10 @@ Source: [spiffs.h:621](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | the filehandle of the file to remove |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | the filehandle of the file to remove |
 
 ```c
 s32_t SPIFFS_fremove ( spiffs * fs , spiffs_file fh )
@@ -374,10 +376,10 @@ Removes a file by filehandle
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_fremove`](../fs.lm2#L3297):**
 
 ```lm2
-fs\spiffs\SPIFFS_fremove(fs := input_fs; fh := input_fh)
+fs\spiffs\SPIFFS_fremove(input_fs input_fh)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -390,11 +392,11 @@ Source: [spiffs.h:492](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | the filehandle of the file to stat |
-| `s` | `spiffs_stat *` | the stat struct to populate |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | the filehandle of the file to stat |
+| `s` | `@c.spiffs_stat` | the stat struct to populate |
 
 ```c
 s32_t SPIFFS_fstat ( spiffs * fs , spiffs_file fh , spiffs_stat * s )
@@ -404,10 +406,10 @@ Gets file status by filehandle
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_fstat`](../fs.lm2#L3464):**
 
 ```lm2
-fs\spiffs\SPIFFS_fstat(fs := input_fs; fh := input_fh; s := input_s)
+fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -420,11 +422,11 @@ Source: [spiffs.h:516](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | the filehandle of the file to truncate |
-| `new_size` | `u32_t` | the new size, must be less than existing file size |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | the filehandle of the file to truncate |
+| `new_size` | `c.u32_t` | the new size, must be less than existing file size |
 
 ```c
 s32_t SPIFFS_ftruncate ( spiffs * fs , spiffs_file fh , u32_t new_size )
@@ -434,10 +436,10 @@ Truncates a file at given size
 
 **Result:** 0 on success, error code otherwise
 
-**Call shape:**
+**Call shape [`SPIFFS_ftruncate`](../fs.lm2#L3365):**
 
 ```lm2
-fs\spiffs\SPIFFS_ftruncate(fs := input_fs; fh := input_fh; new_size := input_new_size)
+fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,11 +452,11 @@ Source: [spiffs.h:499](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | file handle of the file |
-| `meta` | `const void *` | new metadata. must be SPIFFS_OBJ_META_LEN bytes long. |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | file handle of the file |
+| `meta` | `c.lmx_storage_extra_spiffs_readonly_void_4ea8a15844` | new metadata. must be SPIFFS_OBJ_META_LEN bytes long. |
 
 ```c
 s32_t SPIFFS_fupdate_meta ( spiffs * fs , spiffs_file fh , const void * meta )
@@ -464,10 +466,10 @@ Updates file's metadata
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_fupdate_meta`](../fs.lm2#L3329):**
 
 ```lm2
-fs\spiffs\SPIFFS_fupdate_meta(fs := input_fs; fh := input_fh; meta := input_meta)
+fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,10 +482,10 @@ Source: [spiffs.h:555](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `size` | `u32_t` | amount of bytes that should be freed |
+| `fs` | `@c.spiffs` | the file system struct |
+| `size` | `c.u32_t` | amount of bytes that should be freed |
 
 ```c
 s32_t SPIFFS_gc ( spiffs * fs , u32_t size )
@@ -499,10 +501,10 @@ Use with care.
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_gc`](../fs.lm2#L3568):**
 
 ```lm2
-fs\spiffs\SPIFFS_gc(fs := input_fs; size := input_size)
+fs\spiffs\SPIFFS_gc(input_fs input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -515,10 +517,10 @@ Source: [spiffs.h:667](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `max_free_pages` | `u16_t` | maximum number allowed free pages in block |
+| `fs` | `@c.spiffs` | the file system struct |
+| `max_free_pages` | `c.u16_t` | maximum number allowed free pages in block |
 
 ```c
 s32_t SPIFFS_gc_quick ( spiffs * fs , u16_t max_free_pages )
@@ -541,10 +543,10 @@ or other error.
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_gc_quick`](../fs.lm2#L3499):**
 
 ```lm2
-fs\spiffs\SPIFFS_gc_quick(fs := input_fs; max_free_pages := input_max_free_pages)
+fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -557,11 +559,11 @@ Source: [spiffs.h:642](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `total` | `u32_t *` | total number of bytes in filesystem |
-| `used` | `u32_t *` | used number of bytes in filesystem |
+| `fs` | `@c.spiffs` | the file system struct |
+| `total` | `@c.u32_t` | total number of bytes in filesystem |
+| `used` | `@c.u32_t` | used number of bytes in filesystem |
 
 ```c
 s32_t SPIFFS_info ( spiffs * fs , u32_t * total , u32_t * used )
@@ -571,10 +573,10 @@ Returns number of total bytes available and number of used bytes. This is an est
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_info`](../fs.lm2#L3614):**
 
 ```lm2
-fs\spiffs\SPIFFS_info(fs := input_fs; total := input_total; used := input_used)
+fs\spiffs\SPIFFS_info(input_fs input_total input_used)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -587,14 +589,14 @@ Source: [spiffs.h:607](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | the file handle of the file to map |
-| `map` | `spiffs_ix_map *` | a spiffs_ix_map struct, describing the index map |
-| `offset` | `u32_t` | absolute file offset where to start the index map |
-| `len` | `u32_t` | length of the mapping in actual file bytes |
-| `map_buf` | `spiffs_page_ix *` | the array buffer for the look up data - number of required elements in the array can be derived from function SPIFFS_bytes_to_ix_map_entries given the length |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | the file handle of the file to map |
+| `map` | `@c.spiffs_ix_map` | a spiffs_ix_map struct, describing the index map |
+| `offset` | `c.u32_t` | absolute file offset where to start the index map |
+| `len` | `c.u32_t` | length of the mapping in actual file bytes |
+| `map_buf` | `@c.spiffs_page_ix` | the array buffer for the look up data - number of required elements in the array can be derived from function SPIFFS_bytes_to_ix_map_entries given the length |
 
 ```c
 s32_t SPIFFS_ix_map ( spiffs * fs , spiffs_file fh , spiffs_ix_map * map , u32_t offset , u32_t len , spiffs_page_ix * map_buf )
@@ -604,10 +606,10 @@ Maps the first level index lookup to a given memory map. This will make reading 
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_ix_map`](../fs.lm2#L3449):**
 
 ```lm2
-fs\spiffs\SPIFFS_ix_map(fs := input_fs; fh := input_fh; map := input_map; offset := input_offset; len := input_len; map_buf := input_map_buf)
+fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -620,10 +622,10 @@ Source: [spiffs.h:718](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `map_page_ix_entries` | `u32_t` | number of entries in a spiffs_page_ix array |
+| `fs` | `@c.spiffs` | the file system struct |
+| `map_page_ix_entries` | `c.u32_t` | number of entries in a spiffs_page_ix array |
 
 ```c
 s32_t SPIFFS_ix_map_entries_to_bytes ( spiffs * fs , u32_t map_page_ix_entries )
@@ -634,10 +636,10 @@ Utility function to amount of file data bytes that can be mapped when mapping a 
 **Result:** amount of file data in bytes that can be mapped given a map
 buffer having given amount of spiffs_page_ix entries
 
-**Call shape:**
+**Call shape [`SPIFFS_ix_map_entries_to_bytes`](../fs.lm2#L3529):**
 
 ```lm2
-fs\spiffs\SPIFFS_ix_map_entries_to_bytes(fs := input_fs; map_page_ix_entries := input_map_page_ix_entries)
+fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -650,11 +652,11 @@ Source: [spiffs.h:781](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | the mapped file handle of the file to remap |
-| `offs` | `u32_t` | Parameter of the source C declaration. |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | the mapped file handle of the file to remap |
+| `offs` | `c.u32_t` | — |
 
 ```c
 s32_t SPIFFS_ix_remap ( spiffs * fs , spiffs_file fh , u32_t offs )
@@ -664,10 +666,10 @@ Moves the offset for the index map given in function SPIFFS_ix_map. Parts or all
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_ix_remap`](../fs.lm2#L3380):**
 
 ```lm2
-fs\spiffs\SPIFFS_ix_remap(fs := input_fs; fh := input_fh; offs := input_offs)
+fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -680,10 +682,10 @@ Source: [spiffs.h:761](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | the file handle of the file to unmap |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | the file handle of the file to unmap |
 
 ```c
 s32_t SPIFFS_ix_unmap ( spiffs * fs , spiffs_file fh )
@@ -693,10 +695,10 @@ Unmaps the index lookup from this filehandle. All future readings will proceed a
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_ix_unmap`](../fs.lm2#L3307):**
 
 ```lm2
-fs\spiffs\SPIFFS_ix_unmap(fs := input_fs; fh := input_fh)
+fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -709,11 +711,11 @@ Source: [spiffs.h:748](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | the filehandle |
-| `offs` | `s32_t` | how much/where to move the offset |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | the filehandle |
+| `offs` | `c.s32_t` | how much/where to move the offset |
 | `whence` | `int` | if SPIFFS_SEEK_SET, the file offset shall be set to offset bytes if SPIFFS_SEEK_CUR, the file offset shall be set to its current location plus offset if SPIFFS_SEEK_END, the file offset shall be set to the size of the file plus offse, which should be negative |
 
 ```c
@@ -724,10 +726,10 @@ Moves the read/write file offset. Resulting offset is returned or negative if er
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_lseek`](../fs.lm2#L3349):**
 
 ```lm2
-fs\spiffs\SPIFFS_lseek(fs := input_fs; fh := input_fh; offs := input_offs; whence := input_whence)
+fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -740,16 +742,16 @@ Source: [spiffs.h:473](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `config` | `spiffs_config *` | the physical and logical configuration of the file system |
-| `work` | `u8_t *` | a memory work buffer comprising 2*config->log_page_size bytes used throughout all file system operations |
-| `fd_space` | `u8_t *` | memory for file descriptors |
-| `fd_space_size` | `u32_t` | memory size of file descriptors |
-| `cache` | `void *` | memory for cache, may be null |
-| `cache_size` | `u32_t` | memory size of cache |
-| `check_cb_f` | `spiffs_check_callback` | callback function for reporting during consistency checks |
+| `fs` | `@c.spiffs` | the file system struct |
+| `config` | `@c.spiffs_config` | the physical and logical configuration of the file system |
+| `work` | `@c.u8_t` | a memory work buffer comprising 2*config->log_page_size bytes used throughout all file system operations |
+| `fd_space` | `@c.u8_t` | memory for file descriptors |
+| `fd_space_size` | `c.u32_t` | memory size of file descriptors |
+| `cache` | `@` | memory for cache, may be null |
+| `cache_size` | `c.u32_t` | memory size of cache |
+| `check_cb_f` | `c.spiffs_check_callback` | callback function for reporting during consistency checks |
 
 ```c
 s32_t SPIFFS_mount ( spiffs * fs , spiffs_config * config , u8_t * work , u8_t * fd_space , u32_t fd_space_size , void * cache , u32_t cache_size , spiffs_check_callback check_cb_f )
@@ -759,10 +761,10 @@ Initializes the file system dynamic parameters and mounts the filesystem. If SPI
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_mount`](../fs.lm2#L3596):**
 
 ```lm2
-fs\spiffs\SPIFFS_mount(fs := input_fs; config := input_config; work := input_work; fd_space := input_fd_space; fd_space_size := input_fd_space_size; cache := input_cache; cache_size := input_cache_size; check_cb_f := input_check_cb_f)
+fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -775,9 +777,9 @@ Source: [spiffs.h:376](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
+| `fs` | `@c.spiffs` | the file system struct |
 
 ```c
 u8_t SPIFFS_mounted ( spiffs * fs )
@@ -787,10 +789,10 @@ Returns nonzero if spiffs is mounted, or zero if unmounted.
 
 **Native result:** `u8_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_mounted`](../fs.lm2#L3653):**
 
 ```lm2
-fs\spiffs\SPIFFS_mounted(fs := input_fs)
+fs\spiffs\SPIFFS_mounted(input_fs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,12 +805,12 @@ Source: [spiffs.h:636](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `path` | `const char *` | the path of the new file |
-| `flags` | `spiffs_flags` | the flags for the open command, can be combinations of SPIFFS_O_APPEND, SPIFFS_O_TRUNC, SPIFFS_O_CREAT, SPIFFS_O_RDONLY, SPIFFS_O_WRONLY, SPIFFS_O_RDWR, SPIFFS_O_DIRECT, SPIFFS_O_EXCL |
-| `mode` | `spiffs_mode` | ignored, for posix compliance |
+| `fs` | `@c.spiffs` | the file system struct |
+| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | the path of the new file |
+| `flags` | `c.spiffs_flags` | the flags for the open command, can be combinations of SPIFFS_O_APPEND, SPIFFS_O_TRUNC, SPIFFS_O_CREAT, SPIFFS_O_RDONLY, SPIFFS_O_WRONLY, SPIFFS_O_RDWR, SPIFFS_O_DIRECT, SPIFFS_O_EXCL |
+| `mode` | `c.spiffs_mode` | ignored, for posix compliance |
 
 ```c
 spiffs_file SPIFFS_open ( spiffs * fs , const char * path , spiffs_flags flags , spiffs_mode mode )
@@ -818,10 +820,10 @@ Opens/creates a file.
 
 **Native result:** `spiffs_file`.
 
-**Call shape:**
+**Call shape [`SPIFFS_open`](../fs.lm2#L3227):**
 
 ```lm2
-fs\spiffs\SPIFFS_open(fs := input_fs; path := input_path; flags := input_flags; mode := input_mode)
+fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -834,12 +836,12 @@ Source: [spiffs.h:411](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `e` | `struct spiffs_dirent *` | the dir entry to the file |
-| `flags` | `spiffs_flags` | the flags for the open command, can be combinations of SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT will have no effect in this case. |
-| `mode` | `spiffs_mode` | ignored, for posix compliance |
+| `fs` | `@c.spiffs` | the file system struct |
+| `e` | `c.lmx_storage_extra_spiffs_struct_spiffs_dirent_c962c16e26` | the dir entry to the file |
+| `flags` | `c.spiffs_flags` | the flags for the open command, can be combinations of SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT will have no effect in this case. |
+| `mode` | `c.spiffs_mode` | ignored, for posix compliance |
 
 ```c
 spiffs_file SPIFFS_open_by_dirent ( spiffs * fs , struct spiffs_dirent * e , spiffs_flags flags , spiffs_mode mode )
@@ -849,10 +851,10 @@ Opens a file by given dir entry. Optimization purposes, when traversing a file s
 
 **Native result:** `spiffs_file`.
 
-**Call shape:**
+**Call shape [`SPIFFS_open_by_dirent`](../fs.lm2#L3263):**
 
 ```lm2
-fs\spiffs\SPIFFS_open_by_dirent(fs := input_fs; e := input_e; flags := input_flags; mode := input_mode)
+fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,12 +867,12 @@ Source: [spiffs.h:422](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `page_ix` | `spiffs_page_ix` | the page index |
-| `flags` | `spiffs_flags` | the flags for the open command, can be combinations of SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT will have no effect in this case. |
-| `mode` | `spiffs_mode` | ignored, for posix compliance |
+| `fs` | `@c.spiffs` | the file system struct |
+| `page_ix` | `c.spiffs_page_ix` | the page index |
+| `flags` | `c.spiffs_flags` | the flags for the open command, can be combinations of SPIFFS_APPEND, SPIFFS_TRUNC, SPIFFS_CREAT, SPIFFS_RD_ONLY, SPIFFS_WR_ONLY, SPIFFS_RDWR, SPIFFS_DIRECT. SPIFFS_CREAT will have no effect in this case. |
+| `mode` | `c.spiffs_mode` | ignored, for posix compliance |
 
 ```c
 spiffs_file SPIFFS_open_by_page ( spiffs * fs , spiffs_page_ix page_ix , spiffs_flags flags , spiffs_mode mode )
@@ -880,10 +882,10 @@ Opens a file by given page index. Optimization purposes, opens a file by directl
 
 **Native result:** `spiffs_file`.
 
-**Call shape:**
+**Call shape [`SPIFFS_open_by_page`](../fs.lm2#L3484):**
 
 ```lm2
-fs\spiffs\SPIFFS_open_by_page(fs := input_fs; page_ix := input_page_ix; flags := input_flags; mode := input_mode)
+fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -896,11 +898,11 @@ Source: [spiffs.h:437](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `name` | `const char *` | the name of the directory |
-| `d` | `spiffs_DIR *` | pointer the directory stream to be populated |
+| `fs` | `@c.spiffs` | the file system struct |
+| `name` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | the name of the directory |
+| `d` | `@c.spiffs_DIR` | pointer the directory stream to be populated |
 
 ```c
 spiffs_DIR * SPIFFS_opendir ( spiffs * fs , const char * name , spiffs_DIR * d )
@@ -910,10 +912,10 @@ Opens a directory stream corresponding to the given name. The stream is position
 
 **Native result:** `spiffs_DIR *`.
 
-**Call shape:**
+**Call shape [`SPIFFS_opendir`](../fs.lm2#L3179):**
 
 ```lm2
-fs\spiffs\SPIFFS_opendir(fs := input_fs; name := input_name; d := input_d)
+fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -926,9 +928,9 @@ Source: [spiffs.h:576](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `spiffs_config *` | essential parts of the physical and logical configuration of the file system. |
+| `config` | `@c.spiffs_config` | essential parts of the physical and logical configuration of the file system. |
 
 ```c
 s32_t SPIFFS_probe_fs ( spiffs_config * config )
@@ -960,10 +962,10 @@ SPIFFS_errno.
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_probe_fs`](../fs.lm2#L3691):**
 
 ```lm2
-fs\spiffs\SPIFFS_probe_fs(config := input_config)
+fs\spiffs\SPIFFS_probe_fs(input_config)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -976,12 +978,12 @@ Source: [spiffs.h:343](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | the filehandle |
-| `buf` | `void *` | where to put read data |
-| `len` | `s32_t` | how much to read |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | the filehandle |
+| `buf` | `@` | where to put read data |
+| `len` | `c.s32_t` | how much to read |
 
 ```c
 s32_t SPIFFS_read ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
@@ -991,10 +993,10 @@ Reads from given filehandle.
 
 **Result:** number of bytes read, or -1 if error
 
-**Call shape:**
+**Call shape [`SPIFFS_read`](../fs.lm2#L3414):**
 
 ```lm2
-fs\spiffs\SPIFFS_read(fs := input_fs; fh := input_fh; buf := input_buf; len := input_len)
+fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1007,10 +1009,10 @@ Source: [spiffs.h:453](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `spiffs_DIR *` | pointer to the directory stream |
-| `e` | `struct spiffs_dirent *` | the dirent struct to be populated |
+| `d` | `@c.spiffs_DIR` | pointer to the directory stream |
+| `e` | `c.lmx_storage_extra_spiffs_struct_spiffs_dirent_c962c16e26` | the dirent struct to be populated |
 
 ```c
 struct spiffs_dirent * SPIFFS_readdir ( spiffs_DIR * d , struct spiffs_dirent * e )
@@ -1020,10 +1022,10 @@ Reads a directory into given spifs_dirent struct.
 
 **Result:** null if error or end of stream, else given dirent is returned
 
-**Call shape:**
+**Call shape [`SPIFFS_readdir`](../fs.lm2#L3134):**
 
 ```lm2
-fs\spiffs\SPIFFS_readdir(d := input_d; e := input_e)
+fs\spiffs\SPIFFS_readdir(input_d input_e)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1036,10 +1038,10 @@ Source: [spiffs.h:593](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `path` | `const char *` | the path of the file to remove |
+| `fs` | `@c.spiffs` | the file system struct |
+| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | the path of the file to remove |
 
 ```c
 s32_t SPIFFS_remove ( spiffs * fs , const char * path )
@@ -1049,10 +1051,10 @@ Removes a file by path
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_remove`](../fs.lm2#L3147):**
 
 ```lm2
-fs\spiffs\SPIFFS_remove(fs := input_fs; path := input_path)
+fs\spiffs\SPIFFS_remove(input_fs input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1065,11 +1067,11 @@ Source: [spiffs.h:485](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `old` | `const char *` | path of file to rename |
-| `newPath` | `const char *` | new path of file |
+| `fs` | `@c.spiffs` | the file system struct |
+| `old` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | path of file to rename |
+| `newPath` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | new path of file |
 
 ```c
 s32_t SPIFFS_rename ( spiffs * fs , const char * old , const char * newPath )
@@ -1079,10 +1081,10 @@ Renames a file
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_rename`](../fs.lm2#L3242):**
 
 ```lm2
-fs\spiffs\SPIFFS_rename(fs := input_fs; old := input_old; newPath := input_newPath)
+fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1095,10 +1097,10 @@ Source: [spiffs.h:538](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `cb_func` | `spiffs_file_callback` | the callback on file operations |
+| `fs` | `@c.spiffs` | the file system struct |
+| `cb_func` | `c.spiffs_file_callback` | the callback on file operations |
 
 ```c
 s32_t SPIFFS_set_file_callback_func ( spiffs * fs , spiffs_file_callback cb_func )
@@ -1108,10 +1110,10 @@ Registers a callback function that keeps track on operations on file headers. Do
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_set_file_callback_func`](../fs.lm2#L3396):**
 
 ```lm2
-fs\spiffs\SPIFFS_set_file_callback_func(fs := input_fs; cb_func := input_cb_func)
+fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1124,11 +1126,11 @@ Source: [spiffs.h:700](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `path` | `const char *` | the path of the file to stat |
-| `s` | `spiffs_stat *` | the stat struct to populate |
+| `fs` | `@c.spiffs` | the file system struct |
+| `path` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | the path of the file to stat |
+| `s` | `@c.spiffs_stat` | the stat struct to populate |
 
 ```c
 s32_t SPIFFS_stat ( spiffs * fs , const char * path , spiffs_stat * s )
@@ -1138,10 +1140,10 @@ Gets file status by path
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_stat`](../fs.lm2#L3194):**
 
 ```lm2
-fs\spiffs\SPIFFS_stat(fs := input_fs; path := input_path; s := input_s)
+fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1154,10 +1156,10 @@ Source: [spiffs.h:508](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | the filehandle of the file to check |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | the filehandle of the file to check |
 
 ```c
 s32_t SPIFFS_tell ( spiffs * fs , spiffs_file fh )
@@ -1167,10 +1169,10 @@ Get position in file.
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_tell`](../fs.lm2#L3314):**
 
 ```lm2
-fs\spiffs\SPIFFS_tell(fs := input_fs; fh := input_fh)
+fs\spiffs\SPIFFS_tell(input_fs input_fh)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1183,9 +1185,9 @@ Source: [spiffs.h:693](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
+| `fs` | `@c.spiffs` | the file system struct |
 
 ```c
 void SPIFFS_unmount ( spiffs * fs )
@@ -1195,10 +1197,10 @@ Unmounts the file system. All file handles will be flushed of any cached writes 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`SPIFFS_unmount`](../fs.lm2#L3668):**
 
 ```lm2
-fs\spiffs\SPIFFS_unmount(fs := input_fs)
+fs\spiffs\SPIFFS_unmount(input_fs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1211,11 +1213,11 @@ Source: [spiffs.h:396](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `name` | `const char *` | Parameter of the source C declaration. |
-| `meta` | `const void *` | new metadata. must be SPIFFS_OBJ_META_LEN bytes long. |
+| `fs` | `@c.spiffs` | the file system struct |
+| `name` | `c.lmx_storage_extra_spiffs_readonly_char_37c7de8107` | — |
+| `meta` | `c.lmx_storage_extra_spiffs_readonly_void_4ea8a15844` | new metadata. must be SPIFFS_OBJ_META_LEN bytes long. |
 
 ```c
 s32_t SPIFFS_update_meta ( spiffs * fs , const char * name , const void * meta )
@@ -1225,10 +1227,10 @@ Updates file's metadata
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_update_meta`](../fs.lm2#L3209):**
 
 ```lm2
-fs\spiffs\SPIFFS_update_meta(fs := input_fs; name := input_name; meta := input_meta)
+fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1241,9 +1243,9 @@ Source: [spiffs.h:547](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
+| `fs` | `@c.spiffs` | the file system struct |
 
 ```c
 s32_t SPIFFS_vis ( spiffs * fs )
@@ -1253,10 +1255,10 @@ Prints out a visualization of the filesystem.
 
 **Native result:** `s32_t`.
 
-**Call shape:**
+**Call shape [`SPIFFS_vis`](../fs.lm2#L3643):**
 
 ```lm2
-fs\spiffs\SPIFFS_vis(fs := input_fs)
+fs\spiffs\SPIFFS_vis(input_fs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1269,12 +1271,12 @@ Source: [spiffs.h:796](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `fs` | `spiffs *` | the file system struct |
-| `fh` | `spiffs_file` | the filehandle |
-| `buf` | `void *` | the data to write |
-| `len` | `s32_t` | how much to write |
+| `fs` | `@c.spiffs` | the file system struct |
+| `fh` | `c.spiffs_file` | the filehandle |
+| `buf` | `@` | the data to write |
+| `len` | `c.s32_t` | how much to write |
 
 ```c
 s32_t SPIFFS_write ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
@@ -1284,10 +1286,10 @@ Writes to given filehandle.
 
 **Result:** number of bytes written, or -1 if error
 
-**Call shape:**
+**Call shape [`SPIFFS_write`](../fs.lm2#L3424):**
 
 ```lm2
-fs\spiffs\SPIFFS_write(fs := input_fs; fh := input_fh; buf := input_buf; len := input_len)
+fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

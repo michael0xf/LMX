@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_dc5efa89fe030619"></a>
 ## `xtbuild`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nips` | `int` | Параметр исходного C-объявления. |
-| `nhid` | `int` | Параметр исходного C-объявления. |
-| `nops` | `int` | Параметр исходного C-объявления. |
+| `nips` | `int` | — |
+| `nhid` | `int` | — |
+| `nops` | `int` | — |
 
 ```c
 Tinn xtbuild ( int nips , int nhid , int nops )
@@ -21,10 +23,10 @@ Tinn xtbuild ( int nips , int nhid , int nops )
 
 **Native result:** `Tinn`.
 
-**Форма вызова:**
+**Форма вызова [`xtbuild`](../ml.lm2#L6969):**
 
 ```lm2
-ml\tinn\xtbuild(nips := input_nips; nhid := input_nhid; nops := input_nops)
+ml\tinn\xtbuild(input_nips input_nhid input_nops)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,9 +41,9 @@ ml\tinn\xtbuild(nips := input_nips; nhid := input_nhid; nops := input_nops)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `Tinn` | Параметр исходного C-объявления. |
+| `arg1` | `c.Tinn` | — |
 
 ```c
 void xtfree ( Tinn )
@@ -49,10 +51,10 @@ void xtfree ( Tinn )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xtfree`](../ml.lm2#L6945):**
 
 ```lm2
-ml\tinn\xtfree(arg1 := input_arg1)
+ml\tinn\xtfree(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,9 +69,9 @@ ml\tinn\xtfree(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `path` | `c.lmx_micro_mlp_tinn_readonly_char_a1e8ea21e9` | — |
 
 ```c
 Tinn xtload ( const char * path )
@@ -77,10 +79,10 @@ Tinn xtload ( const char * path )
 
 **Native result:** `Tinn`.
 
-**Форма вызова:**
+**Форма вызова [`xtload`](../ml.lm2#L6955):**
 
 ```lm2
-ml\tinn\xtload(path := input_path)
+ml\tinn\xtload(input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,10 +97,10 @@ ml\tinn\xtload(path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `Tinn` | Параметр исходного C-объявления. |
-| `in` | `const float *` | Параметр исходного C-объявления. |
+| `arg1` | `c.Tinn` | — |
+| `in` | `c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8` | — |
 
 ```c
 float * xtpredict ( Tinn , const float * in )
@@ -106,10 +108,10 @@ float * xtpredict ( Tinn , const float * in )
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`xtpredict`](../ml.lm2#L6992):**
 
 ```lm2
-ml\tinn\xtpredict(arg1 := input_arg1; in := input_in)
+ml\tinn\xtpredict(input_arg1 input_in)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -124,10 +126,10 @@ ml\tinn\xtpredict(arg1 := input_arg1; in := input_in)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `const float *` | Параметр исходного C-объявления. |
-| `size` | `const int` | Параметр исходного C-объявления. |
+| `arr` | `c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8` | — |
+| `size` | `c.lmx_micro_mlp_tinn_readonly_int_a177cf1c4d` | — |
 
 ```c
 void xtprint ( const float * arr , const int size )
@@ -137,10 +139,10 @@ void xtprint ( const float * arr , const int size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xtprint`](../ml.lm2#L7020):**
 
 ```lm2
-ml\tinn\xtprint(arr := input_arr; size := input_size)
+ml\tinn\xtprint(input_arr input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -153,10 +155,10 @@ ml\tinn\xtprint(arr := input_arr; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `Tinn` | Параметр исходного C-объявления. |
-| `path` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.Tinn` | — |
+| `path` | `c.lmx_micro_mlp_tinn_readonly_char_a1e8ea21e9` | — |
 
 ```c
 void xtsave ( Tinn , const char * path )
@@ -164,10 +166,10 @@ void xtsave ( Tinn , const char * path )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`xtsave`](../ml.lm2#L6980):**
 
 ```lm2
-ml\tinn\xtsave(arg1 := input_arg1; path := input_path)
+ml\tinn\xtsave(input_arg1 input_path)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -182,12 +184,12 @@ ml\tinn\xtsave(arg1 := input_arg1; path := input_path)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `Tinn` | Параметр исходного C-объявления. |
-| `in` | `const float *` | Параметр исходного C-объявления. |
-| `tg` | `const float *` | Параметр исходного C-объявления. |
-| `rate` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.Tinn` | — |
+| `in` | `c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8` | — |
+| `tg` | `c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8` | — |
+| `rate` | `float` | — |
 
 ```c
 float xttrain ( Tinn , const float * in , const float * tg , float rate )
@@ -195,10 +197,10 @@ float xttrain ( Tinn , const float * in , const float * tg , float rate )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`xttrain`](../ml.lm2#L7008):**
 
 ```lm2
-ml\tinn\xttrain(arg1 := input_arg1; in := input_in; tg := input_tg; rate := input_rate)
+ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

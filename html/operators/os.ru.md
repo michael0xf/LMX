@@ -15,7 +15,7 @@
 | gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L1564) | Память, строки, контейнеры, файлы и системные службы. |
 | Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L14) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
 | Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L1377) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5428) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5430) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -57,7 +57,7 @@
 
   **Результат:** SDL_APP_FAILURE для завершения с ошибкой, SDL_APP_SUCCESS для успешного завершения, SDL_APP_CONTINUE для продолжения.
 
-  **Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+  **Форма вызова `SDL_AppEvent`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
   Источник: [load-bitmaps.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L60) · [SDL_main.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L398)
 
@@ -69,7 +69,7 @@
 
   **Результат:** SDL_APP_FAILURE для завершения с ошибкой, SDL_APP_SUCCESS для успешного завершения, SDL_APP_CONTINUE для продолжения.
 
-  **Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+  **Форма вызова `SDL_AppInit`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
   Источник: [load-bitmaps.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L26) · [SDL_main.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L298)
 
@@ -81,7 +81,7 @@
 
   **Результат:** SDL_APP_FAILURE для завершения с ошибкой, SDL_APP_SUCCESS для успешного завершения, SDL_APP_CONTINUE для продолжения.
 
-  **Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+  **Форма вызова `SDL_AppIterate`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
   Источник: [load-bitmaps.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L70) · [SDL_main.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L347)
 
@@ -91,22 +91,22 @@
 
   Реализованная в приложении точка входа deinit для приложений SDL_MAIN_USE_CALLBACKS.
 
-  **Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+  **Форма вызова `SDL_AppQuit`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
   Источник: [load-bitmaps.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L113) · [SDL_main.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L447)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ebd2fb37871bcc9c).
 
-- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L5945)
+- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L5947)
 
   Точка входа для использования SDL в SDL_MAIN_USE_CALLBACKS.
 
   **Результат:** стандартное основное return value Unix.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L5947):**
 
   ```lm2
-  os\sdl\EnterAppMainCallbacks(argc := input_argc; argv := input_argv; appinit := input_appinit; appiter := input_appiter; appevent := input_appevent; appquit := input_appquit)
+  os\sdl\EnterAppMainCallbacks(input_argc input_argv input_appinit input_appiter input_appevent input_appquit)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -115,13 +115,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d2a983008b88633a).
 
-- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L6220)
+- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L6222)
 
   Возвращает значение, является ли это main thread.
 
   **Результат:** true, если этот thread является основным, или false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L6222):**
 
   ```lm2
   os\sdl\IsMainThread()
@@ -133,16 +133,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d101cc35c238a113).
 
-- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L5828)
+- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L5830)
 
   Зарегистрируйте class окна win32 для использования SDL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L5830):**
 
   ```lm2
-  os\sdl\RegisterApp(name := input_name; style := input_style; hInst := input_hInst)
+  os\sdl\RegisterApp(input_name input_style input_hInst)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -151,16 +151,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f2c3d41a0b2497a3).
 
-- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L5969)
+- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L5971)
 
   Инициализирует и запускает приложение SDL, выполняя инициализацию для конкретной платформы перед вызовом вашего mainFunction и очистку после его возврата, если это необходимо для конкретной платформы, в противном случае он просто вызывает mainFunction.
 
   **Результат:** return value из mainFunction: 0  в случае успеха, в противном случае — неудачи; SDL_GetError() может содержать дополнительную информацию об ошибке.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RunApp`](../../docs/core_catalog/bindings/os.lm2#L5971):**
 
   ```lm2
-  os\sdl\RunApp(argc := input_argc; argv := input_argv; mainFunction := input_mainFunction; reserved := input_reserved)
+  os\sdl\RunApp(input_argc input_argv input_mainFunction input_reserved)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -169,16 +169,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58b8860345fb186f).
 
-- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L5682)
+- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L5684)
 
   Вызов function в main thread во время обработки события.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L5684):**
 
   ```lm2
-  os\sdl\RunOnMainThread(callback := input_callback; userdata := input_userdata; wait_complete := input_wait_complete)
+  os\sdl\RunOnMainThread(input_callback input_userdata input_wait_complete)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -187,11 +187,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_47a3c881b263302a).
 
-- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L6448)
+- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L6450)
 
   Обход сбоя SDL_Init(), если SDL_main() не используется в качестве точки входа.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L6450):**
 
   ```lm2
   os\sdl\SetMainReady()
@@ -203,11 +203,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3e399e4afaaea0e0).
 
-- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L6454)
+- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L6456)
 
   Отмените регистрацию class окна win32 из вызова SDL_RegisterApp.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L6456):**
 
   ```lm2
   os\sdl\UnregisterApp()
@@ -225,7 +225,7 @@
 
   **Результат:** основной код возврата ANSI-C; обычно 0 считается успешным завершением программы, а небольшие ненулевые значения считаются ошибками.
 
-  **Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+  **Форма вызова `SDL_main`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
   Источник: [SDL_main.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L501) · [SDL_main.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L532)
 
@@ -241,16 +241,16 @@
 | `name`, `envvar`, `value`, `overwrite` | Имя выбирает переменную; setter записывает `value`, `overwrite` разрешает замену. APR env_get записывает найденное значение через выходной `value`. |
 | `pool` | APR `pool` владеет возвращённой копией строкового значения. |
 
-- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L5509)
+- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L5511)
 
   Создайте набор переменных среды
 
   **Результат:** pointer на новую среду или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L5511):**
 
   ```lm2
-  os\sdl\CreateEnvironment(populated := input_populated)
+  os\sdl\CreateEnvironment(input_populated)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -259,14 +259,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_49e2d8e9e0cf1f7a).
 
-- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6477)
+- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6479)
 
   Уничтожить набор переменных среды.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6479):**
 
   ```lm2
-  os\sdl\DestroyEnvironment(env := input_env)
+  os\sdl\DestroyEnvironment(input_env)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -275,13 +275,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0b176b03917fb8f2).
 
-- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6358)
+- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6360)
 
   Получите среду процесса.
 
   **Результат:** pointer на среду процесса или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L6360):**
 
   ```lm2
   os\sdl\GetEnvironment()
@@ -293,16 +293,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0dd8ca0d8e317684).
 
-- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5996)
+- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5998)
 
   Получите значение переменной в среде.
 
   **Результат:** pointer на значение переменной или NULL, если его невозможно найти.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5998):**
 
   ```lm2
-  os\sdl\GetEnvironmentVariable(env := input_env; name := input_name)
+  os\sdl\GetEnvironmentVariable(input_env input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -311,16 +311,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5ac6eab9fd1974fe).
 
-- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L6468)
+- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L6470)
 
   Получите все переменные в среде.
 
   **Результат:** NULL завершаемый array pointer на переменные среды в форме "variable=value" или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L6470):**
 
   ```lm2
-  os\sdl\GetEnvironmentVariables(env := input_env)
+  os\sdl\GetEnvironmentVariables(input_env)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -329,16 +329,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7e2f2a62dfd4e5bf).
 
-- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L6015)
+- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L6017)
 
   Установите значение переменной в среде.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L6017):**
 
   ```lm2
-  os\sdl\SetEnvironmentVariable(env := input_env; name := input_name; value := input_value; overwrite := input_overwrite)
+  os\sdl\SetEnvironmentVariable(input_env input_name input_value input_overwrite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -347,16 +347,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae736995ea2c6229).
 
-- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5983)
+- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5985)
 
   Очистите переменную из среды.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L5985):**
 
   ```lm2
-  os\sdl\UnsetEnvironmentVariable(env := input_env; name := input_name)
+  os\sdl\UnsetEnvironmentVariable(input_env input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -365,16 +365,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2cd888fe531c9cf6).
 
-- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L5564)
+- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L5566)
 
   Получите значение переменной в среде.
 
   **Результат:** pointer на значение переменной или NULL, если его невозможно найти.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_getenv`](../../docs/core_catalog/bindings/os.lm2#L5566):**
 
   ```lm2
-  os\sdl\getenv(name := input_name)
+  os\sdl\getenv(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -383,16 +383,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da1d10744d2ccfef).
 
-- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5571)
+- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5573)
 
   Получите значение переменной в среде.
 
   **Результат:** pointer на значение переменной или NULL, если его невозможно найти.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5573):**
 
   ```lm2
-  os\sdl\getenv_unsafe(name := input_name)
+  os\sdl\getenv_unsafe(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -401,16 +401,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7f72c3a1b39c910a).
 
-- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5859)
+- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5861)
 
   Установите значение переменной в среде.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5861):**
 
   ```lm2
-  os\sdl\setenv_unsafe(name := input_name; value := input_value; overwrite := input_overwrite)
+  os\sdl\setenv_unsafe(input_name input_value input_overwrite)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -419,16 +419,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5793bd5f4d36ffd).
 
-- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5582)
+- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5584)
 
   Очистите переменную из среды.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L5584):**
 
   ```lm2
-  os\sdl\unsetenv_unsafe(name := input_name)
+  os\sdl\unsetenv_unsafe(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -441,10 +441,10 @@
 
   Удаление переменной из среды
 
-  **Форма вызова:**
+  **Форма вызова [`apr_env_delete`](../../docs/core_catalog/bindings/os.lm2#L164):**
 
   ```lm2
-  os\apr\env_delete(envvar := input_envvar; pool := input_pool)
+  os\apr\env_delete(input_envvar input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -457,10 +457,10 @@
 
   Получить значение переменной среды
 
-  **Форма вызова:**
+  **Форма вызова [`apr_env_get`](../../docs/core_catalog/bindings/os.lm2#L1073):**
 
   ```lm2
-  os\apr\env_get(value := input_value; envvar := input_envvar; pool := input_pool)
+  os\apr\env_get(input_value input_envvar input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -473,10 +473,10 @@
 
   Установите значение переменной среды
 
-  **Форма вызова:**
+  **Форма вызова [`apr_env_set`](../../docs/core_catalog/bindings/os.lm2#L137):**
 
   ```lm2
-  os\apr\env_set(envvar := input_envvar; value := input_value; pool := input_pool)
+  os\apr\env_set(input_envvar input_value input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -487,10 +487,10 @@
 
 - [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L1659)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_set_env`](../../docs/core_catalog/bindings/os.lm2#L1659):**
 
   ```lm2
-  os\gb\set_env(name := input_name; value := input_value)
+  os\gb\set_env(input_name input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -501,10 +501,10 @@
 
 - [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L1649)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_unset_env`](../../docs/core_catalog/bindings/os.lm2#L1649):**
 
   ```lm2
-  os\gb\unset_env(name := input_name)
+  os\gb\unset_env(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -519,11 +519,11 @@
 
 Аргументов нет: `SDL_GDKSuspendComplete` сообщает системе о завершении подготовки к suspend; `SDL_GetAndroidJNIEnv` возвращает JNI environment текущего потока.
 
-- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L6376)
+- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L6378)
 
   callback из приложения, чтобы продолжить приостановку.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L6378):**
 
   ```lm2
   os\sdl\GDKSuspendComplete()
@@ -535,13 +535,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2291481e9710e35a).
 
-- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L6347)
+- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L6349)
 
   Получите среду собственного интерфейса Android Java текущего thread.
 
   **Результат:** pointer на object собственного интерфейса Java (JNIEnv), к которому прикреплен текущий thread, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L6349):**
 
   ```lm2
   os\sdl\GetAndroidJNIEnv()
@@ -566,10 +566,10 @@
 
   Преобразование mutex proc из type apr в type, специфичный для ОС.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L289):**
 
   ```lm2
-  os\apr\os_proc_mutex_get(ospmutex := input_ospmutex; pmutex := input_pmutex)
+  os\apr\os_proc_mutex_get(input_ospmutex input_pmutex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -582,10 +582,10 @@
 
   Преобразование mutex proc из type apr в type, специфичный для ОС, а также предоставление механизма, используемого mutex apr. Позволяет устранить неоднозначность для платформ с несколькими доступными механизмами.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L305):**
 
   ```lm2
-  os\apr\os_proc_mutex_get_ex(ospmutex := input_ospmutex; pmutex := input_pmutex; mech := input_mech)
+  os\apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -598,10 +598,10 @@
 
   Преобразование mutex proc из type, специфичного для ОС, в type APR
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L918):**
 
   ```lm2
-  os\apr\os_proc_mutex_put(pmutex := input_pmutex; ospmutex := input_ospmutex; cont := input_cont)
+  os\apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -614,10 +614,10 @@
 
   Преобразуйте mutex proc из type, специфичного для операционной системы, в type apr, используя указанный механизм. Позволяет устранить неоднозначность для платформ с несколькими доступными механизмами.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L903):**
 
   ```lm2
-  os\apr\os_proc_mutex_put_ex(pmutex := input_pmutex; ospmutex := input_ospmutex; mech := input_mech; register_cleanup := input_register_cleanup; cont := input_cont)
+  os\apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -628,10 +628,10 @@
 
 - [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L1826)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L1826):**
 
   ```lm2
-  os\gb\dll_proc_address(dll := input_dll; proc_name := input_proc_name)
+  os\gb\dll_proc_address(input_dll input_proc_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -648,10 +648,10 @@
 
 - [`os\exit`](../../docs/core_catalog/bindings/os.lm2#L1700)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_exit`](../../docs/core_catalog/bindings/os.lm2#L1700):**
 
   ```lm2
-  os\gb\exit(code := input_code)
+  os\gb\exit(input_code)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -671,16 +671,16 @@
 | `dso`, `res_handle`, `ressym`, `symname`, `aprdso`, `thedso` | Выходы получают module/symbol; get/put преобразует APR `dso` `handle` в native `handle` и обратно. |
 | `buf`, `bufsize` | `dso_error` записывает текст ошибки в буфер указанной ёмкость в байтах. |
 
-- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L6041)
+- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L6043)
 
   Найдите адрес именованной function в общем object.
 
   **Результат:** pointer на function или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L6043):**
 
   ```lm2
-  os\sdl\LoadFunction(handle := input_handle; name := input_name)
+  os\sdl\LoadFunction(input_handle input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -689,16 +689,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aee954a28fa03a60).
 
-- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L5612)
+- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L5614)
 
   Динамическая загрузка общего object.
 
   **Результат:** непрозрачный pointer на handle object или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_LoadObject`](../../docs/core_catalog/bindings/os.lm2#L5614):**
 
   ```lm2
-  os\sdl\LoadObject(sofile := input_sofile)
+  os\sdl\LoadObject(input_sofile)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -707,14 +707,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ab0e88c4c9760931).
 
-- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L6487)
+- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L6489)
 
   Выгрузить общий object из memory.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L6489):**
 
   ```lm2
-  os\sdl\UnloadObject(handle := input_handle)
+  os\sdl\UnloadObject(input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -727,10 +727,10 @@
 
   Сообщайте дополнительную информацию в случае сбоя function DSO.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dso_error`](../../docs/core_catalog/bindings/os.lm2#L222):**
 
   ```lm2
-  os\apr\dso_error(dso := input_dso; buf := input_buf; bufsize := input_bufsize)
+  os\apr\dso_error(input_dso input_buf input_bufsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -743,10 +743,10 @@
 
   Загрузите библиотеку DSO. Нам необходимо предоставить альтернативу RTLD_GLOBAL, которая на сегодняшний день является единственным поддерживаемым method загрузки DSO.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dso_load`](../../docs/core_catalog/bindings/os.lm2#L778):**
 
   ```lm2
-  os\apr\dso_load(res_handle := input_res_handle; path := input_path; ctx := input_ctx)
+  os\apr\dso_load(input_res_handle input_path input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -759,10 +759,10 @@
 
   Загрузите символ из handle DSO.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dso_sym`](../../docs/core_catalog/bindings/os.lm2#L207):**
 
   ```lm2
-  os\apr\dso_sym(ressym := input_ressym; handle := input_handle; symname := input_symname)
+  os\apr\dso_sym(input_ressym input_handle input_symname)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -775,10 +775,10 @@
 
   Закройте библиотеку DSO.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1134):**
 
   ```lm2
-  os\apr\dso_unload(handle := input_handle)
+  os\apr\dso_unload(input_handle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -791,10 +791,10 @@
 
   преобразовать handle apr dso в специфичный для ОС
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L250):**
 
   ```lm2
-  os\apr\os_dso_handle_get(dso := input_dso; aprdso := input_aprdso)
+  os\apr\os_dso_handle_get(input_dso input_aprdso)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -807,10 +807,10 @@
 
   преобразовать handle dso из ОС, специфичной для апреля
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L762):**
 
   ```lm2
-  os\apr\os_dso_handle_put(dso := input_dso; thedso := input_thedso; pool := input_pool)
+  os\apr\os_dso_handle_put(input_dso input_thedso input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -838,13 +838,13 @@
 | `str`, `index`, `left_motor`, `right_motor`, `x`, `y` | Clipboard/`title` получает строку; controller vibration выбирает `index` и силы моторов, позиционирование — координаты. |
 | `fullscreen_desktop`, `show`, `varargs` | `fullscreen_desktop` выбирает полноэкранный режим рабочего стола; `show` управляет видимостью курсора. `varargs` передаёт значения для строки формата заголовка окна. |
 
-- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L6339)
+- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L6341)
 
   Получите instance Java class активности Android.
 
   **Результат:** проект задания, представляющий instance class Activity приложения Android, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L6341):**
 
   ```lm2
   os\sdl\GetAndroidActivity()
@@ -856,13 +856,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_61c08d1b0022821a).
 
-- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L6252)
+- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L6254)
 
   Получите путь, используемый для кэширования данных для этого приложения Android.
 
   **Результат:** путь, используемый для cache этого приложения в случае успеха, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L6254):**
 
   ```lm2
   os\sdl\GetAndroidCachePath()
@@ -874,13 +874,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_16df6890f201f682).
 
-- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6260)
+- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6262)
 
   Получите путь, используемый для внешнего storage для этого приложения Android.
 
   **Результат:** путь, используемый для внешнего storage этого приложения в случае успеха, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6262):**
 
   ```lm2
   os\sdl\GetAndroidExternalStoragePath()
@@ -892,13 +892,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_56a1ce6be78b67ac).
 
-- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L6091)
+- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L6093)
 
   Получите текущее состояние внешнего storage для этого приложения Android.
 
   **Результат:** текущее состояние внешнего storage или 0, если внешнее storage в данный момент недоступно.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L6093):**
 
   ```lm2
   os\sdl\GetAndroidExternalStorageState()
@@ -910,13 +910,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f94d0851df334f41).
 
-- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6267)
+- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6269)
 
   Получите путь, используемый для внутренней памяти этого приложения Android.
 
   **Результат:** путь, используемый для внутреннего storage, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L6269):**
 
   ```lm2
   os\sdl\GetAndroidInternalStoragePath()
@@ -928,13 +928,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d605b5595ddb91a5).
 
-- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L6292)
+- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L6294)
 
   Запросить уровень Android API текущего устройства.
 
   **Результат:** уровень Android API.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L6294):**
 
   ```lm2
   os\sdl\GetAndroidSDKVersion()
@@ -946,13 +946,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e21c7bd64425c08b).
 
-- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L6299)
+- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L6301)
 
   Определите размер строки cache L1 для CPU.
 
   **Результат:** размер строки cache L1 для CPU в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L6301):**
 
   ```lm2
   os\sdl\GetCPUCacheLineSize()
@@ -964,16 +964,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_13df3323a48f3c3b).
 
-- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L5640)
+- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L5642)
 
   Получите index адаптера и выхода DXGI для указанного дисплея.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L5642):**
 
   ```lm2
-  os\sdl\GetDXGIOutputInfo(displayID := input_displayID; adapterIndex := input_adapterIndex; outputIndex := input_outputIndex)
+  os\sdl\GetDXGIOutputInfo(input_displayID input_adapterIndex input_outputIndex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -982,16 +982,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_766ba448b566e769).
 
-- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L5438)
+- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L5440)
 
   Получите index адаптера D3D9, соответствующий указанному дисплею.
 
   **Результат:** index адаптера D3D9 в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L5440):**
 
   ```lm2
-  os\sdl\GetDirect3D9AdapterIndex(displayID := input_displayID)
+  os\sdl\GetDirect3D9AdapterIndex(input_displayID)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1000,16 +1000,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7fee4d8f55ef52d7).
 
-- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L6511)
+- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L6513)
 
   Получает ссылку на handle пользователя по умолчанию для GDK.
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L6513):**
 
   ```lm2
-  os\sdl\GetGDKDefaultUser(outUserHandle := input_outUserHandle)
+  os\sdl\GetGDKDefaultUser(input_outUserHandle)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1018,16 +1018,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6b3390127801f7d6).
 
-- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L6499)
+- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L6501)
 
   Получает ссылку на глобальный handle queue асинхронных задач для GDK, инициализируя при необходимости.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L6501):**
 
   ```lm2
-  os\sdl\GetGDKTaskQueue(outTaskQueue := input_outTaskQueue)
+  os\sdl\GetGDKTaskQueue(input_outTaskQueue)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1036,16 +1036,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_872e7e2f3583dcaf).
 
-- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L6528)
+- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L6530)
 
   Получите текущие сведения об источнике питания.
 
   **Результат:** текущее состояние батареи или `SDL_POWERSTATE_ERROR` в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L6530):**
 
   ```lm2
-  os\sdl\GetPowerInfo(seconds := input_seconds; percent := input_percent)
+  os\sdl\GetPowerInfo(input_seconds input_percent)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1054,13 +1054,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4664260aa60f8771).
 
-- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L6282)
+- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L6284)
 
   Получите версию кода библиотеки SDL, связанной с вашей программой.
 
   **Результат:** произвольная string, однозначно определяющая точную версию используемой библиотеки SDL.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRevision`](../../docs/core_catalog/bindings/os.lm2#L6284):**
 
   ```lm2
   os\sdl\GetRevision()
@@ -1072,13 +1072,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f6a0b123543054c1).
 
-- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L6368)
+- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L6370)
 
   Сообщите о согласовании, которое необходимо этой системе для распределений SIMD.
 
   **Результат:** alignment в byte, необходимое для доступных, известных инструкций SIMD.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L6370):**
 
   ```lm2
   os\sdl\GetSIMDAlignment()
@@ -1090,13 +1090,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_748e7ae9415dcbdb).
 
-- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L6314)
+- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L6316)
 
   Сообщите размер страницы memory.
 
   **Результат:** размер одной страницы memory в byte или 0, если SDL не может определить эту информацию.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L6316):**
 
   ```lm2
   os\sdl\GetSystemPageSize()
@@ -1108,13 +1108,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da41d10165d3f622).
 
-- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L6321)
+- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L6323)
 
   Получите сумму RAM, настроенную в системе.
 
   **Результат:** Объём RAM, установленной в системе, в MiB.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L6323):**
 
   ```lm2
   os\sdl\GetSystemRAM()
@@ -1126,13 +1126,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_622efd5d67b10966).
 
-- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L6328)
+- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L6330)
 
   Получите версию SDL, связанную с вашей программой.
 
   **Результат:** версия связанной библиотеки.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetVersion`](../../docs/core_catalog/bindings/os.lm2#L6330):**
 
   ```lm2
   os\sdl\GetVersion()
@@ -1144,13 +1144,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a394e04aaf5c17f8).
 
-- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L6108)
+- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L6110)
 
   Определите, поддерживает ли CPU функции ARM SIMD (ARMv6).
 
   **Результат:** true, если CPU имеет функции ARM SIMD , или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L6110):**
 
   ```lm2
   os\sdl\HasARMSIMD()
@@ -1162,13 +1162,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8288bd332e40020).
 
-- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L6115)
+- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L6117)
 
   Определите, имеет ли CPU функции AVX.
 
   **Результат:** true, если CPU имеет функции AVX, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasAVX`](../../docs/core_catalog/bindings/os.lm2#L6117):**
 
   ```lm2
   os\sdl\HasAVX()
@@ -1180,13 +1180,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0ce97b6961d18ee4).
 
-- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L6122)
+- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L6124)
 
   Определите, имеет ли CPU функции AVX2.
 
   **Результат:** true, если CPU имеет функции AVX2, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L6124):**
 
   ```lm2
   os\sdl\HasAVX2()
@@ -1198,13 +1198,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c4cd3c9c99491684).
 
-- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L6129)
+- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L6131)
 
   Определите, имеет ли CPU функции AVX-512F (foundation).
 
   **Результат:** true, если CPU имеет функции AVX-512F , или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L6131):**
 
   ```lm2
   os\sdl\HasAVX512F()
@@ -1216,13 +1216,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f31c629140eaff62).
 
-- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L6136)
+- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L6138)
 
   Определите, поддерживает ли CPU функции AltiVec.
 
   **Результат:** true, если CPU имеет функции AltiVec, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L6138):**
 
   ```lm2
   os\sdl\HasAltiVec()
@@ -1234,13 +1234,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_06308db5aacdc075).
 
-- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L6143)
+- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L6145)
 
   Определите, имеет ли CPU функции LASX (LOONGARCH SIMD) .
 
   **Результат:** true, если CPU имеет функции LOONGARCH LASX , или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasLASX`](../../docs/core_catalog/bindings/os.lm2#L6145):**
 
   ```lm2
   os\sdl\HasLASX()
@@ -1252,13 +1252,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_81b9c5c9f3911665).
 
-- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L6150)
+- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L6152)
 
   Определите, имеет ли CPU функции LSX (LOONGARCH SIMD) .
 
   **Результат:** true, если CPU имеет функции LOONGARCH LSX , или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasLSX`](../../docs/core_catalog/bindings/os.lm2#L6152):**
 
   ```lm2
   os\sdl\HasLSX()
@@ -1270,13 +1270,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2f52d67ce6ce55f2).
 
-- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L6157)
+- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L6159)
 
   Определите, имеет ли CPU функции MMX.
 
   **Результат:** true, если CPU имеет функции MMX, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasMMX`](../../docs/core_catalog/bindings/os.lm2#L6159):**
 
   ```lm2
   os\sdl\HasMMX()
@@ -1288,13 +1288,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_af61232b51f75aec).
 
-- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L6164)
+- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L6166)
 
   Определите, имеет ли CPU функции NEON (ARM SIMD) .
 
   **Результат:** true, если CPU имеет функции ARM NEON , или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasNEON`](../../docs/core_catalog/bindings/os.lm2#L6166):**
 
   ```lm2
   os\sdl\HasNEON()
@@ -1306,13 +1306,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c7a434ef3ee9b3a7).
 
-- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L6171)
+- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L6173)
 
   Определите, имеет ли CPU функции SSE.
 
   **Результат:** true, если CPU имеет функции SSE, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasSSE`](../../docs/core_catalog/bindings/os.lm2#L6173):**
 
   ```lm2
   os\sdl\HasSSE()
@@ -1324,13 +1324,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_849460993c8712d6).
 
-- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L6178)
+- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L6180)
 
   Определите, имеет ли CPU функции SSE2.
 
   **Результат:** true, если CPU имеет функции SSE2, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L6180):**
 
   ```lm2
   os\sdl\HasSSE2()
@@ -1342,13 +1342,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8dd9654c9a5ba5c0).
 
-- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L6185)
+- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L6187)
 
   Определите, имеет ли CPU функции SSE3.
 
   **Результат:** true, если CPU имеет функции SSE3, или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L6187):**
 
   ```lm2
   os\sdl\HasSSE3()
@@ -1360,13 +1360,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e210b56211613350).
 
-- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L6192)
+- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L6194)
 
   Определите, имеет ли CPU функции SSE4.1 .
 
   **Результат:** true, если CPU имеет функции SSE4.1 , или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L6194):**
 
   ```lm2
   os\sdl\HasSSE41()
@@ -1378,13 +1378,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b36cb2a1ebb24604).
 
-- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L6199)
+- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L6201)
 
   Определите, имеет ли CPU функции SSE4.2 .
 
   **Результат:** true, если CPU имеет функции SSE4.2 , или false, если нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L6201):**
 
   ```lm2
   os\sdl\HasSSE42()
@@ -1396,16 +1396,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b1c9112d034f75dc).
 
-- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L5810)
+- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L5812)
 
   Запрашивайте разрешения во время выполнения асинхронно.
 
   **Результат:** true, если запрос был отправлен, false, если при отправке произошла ошибка. Результат запроса сообщается только через callback, а не через return value.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L5812):**
 
   ```lm2
-  os\sdl\RequestAndroidPermission(permission := input_permission; cb := input_cb; userdata := input_userdata)
+  os\sdl\RequestAndroidPermission(input_permission input_cb input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1414,11 +1414,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e1f257b8e07dad10).
 
-- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L6442)
+- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L6444)
 
   Запустите поведение кнопки «Назад» в системе Android.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L6444):**
 
   ```lm2
   os\sdl\SendAndroidBackButton()
@@ -1430,16 +1430,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3cf603e2f92d3ea1).
 
-- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L5750)
+- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L5752)
 
   Отправьте пользовательскую команду в SDLActivity.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L5752):**
 
   ```lm2
-  os\sdl\SendAndroidMessage(command := input_command; param := input_param)
+  os\sdl\SendAndroidMessage(input_command input_param)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1448,16 +1448,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_415bdc74e890f9a8).
 
-- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L5895)
+- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L5897)
 
   Показывает всплывающее уведомление Android.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L5897):**
 
   ```lm2
-  os\sdl\ShowAndroidToast(message := input_message; duration := input_duration; gravity := input_gravity; xoffset := input_xoffset; yoffset := input_yoffset)
+  os\sdl\ShowAndroidToast(input_message input_duration input_gravity input_xoffset input_yoffset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1468,10 +1468,10 @@
 
 - [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2323)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2323):**
 
   ```lm2
-  os\gb\platform_destroy(p := input_p)
+  os\gb\platform_destroy(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1482,10 +1482,10 @@
 
 - [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L2328)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_display`](../../docs/core_catalog/bindings/os.lm2#L2328):**
 
   ```lm2
-  os\gb\platform_display(p := input_p)
+  os\gb\platform_display(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1498,10 +1498,10 @@
 
   Ручка UTF-8
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2084):**
 
   ```lm2
-  os\gb\platform_get_clipboard_text(p := input_p; a := input_a)
+  os\gb\platform_get_clipboard_text(input_p input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1512,10 +1512,10 @@
 
 - [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2315)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2315):**
 
   ```lm2
-  os\gb\platform_has_clipboard_text(p := input_p)
+  os\gb\platform_has_clipboard_text(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1526,10 +1526,10 @@
 
 - [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2333)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2333):**
 
   ```lm2
-  os\gb\platform_hide_window(p := input_p)
+  os\gb\platform_hide_window(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1542,10 +1542,10 @@
 
   OpenGL-рендеринг
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2158):**
 
   ```lm2
-  os\gb\platform_init_with_opengl(p := input_p; window_title := input_window_title; width := input_width; height := input_height; window_flags := input_window_flags; major := input_major; minor := input_minor; core := input_core; compatible := input_compatible)
+  os\gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1558,10 +1558,10 @@
 
   Программный рендеринг
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2177):**
 
   ```lm2
-  os\gb\platform_init_with_software(p := input_p; window_title := input_window_title; width := input_width; height := input_height; window_flags := input_window_flags)
+  os\gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1572,10 +1572,10 @@
 
 - [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2338)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2338):**
 
   ```lm2
-  os\gb\platform_make_opengl_context_current(p := input_p)
+  os\gb\platform_make_opengl_context_current(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1588,10 +1588,10 @@
 
   Ручка UTF-8
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2131):**
 
   ```lm2
-  os\gb\platform_set_clipboard_text(p := input_p; str := input_str)
+  os\gb\platform_set_clipboard_text(input_p input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1602,10 +1602,10 @@
 
 - [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2119)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2119):**
 
   ```lm2
-  os\gb\platform_set_controller_vibration(p := input_p; index := input_index; left_motor := input_left_motor; right_motor := input_right_motor)
+  os\gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1616,10 +1616,10 @@
 
 - [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2097)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2097):**
 
   ```lm2
-  os\gb\platform_set_mouse_position(p := input_p; x := input_x; y := input_y)
+  os\gb\platform_set_mouse_position(input_p input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1630,10 +1630,10 @@
 
 - [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2104)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2104):**
 
   ```lm2
-  os\gb\platform_set_window_position(p := input_p; x := input_x; y := input_y)
+  os\gb\platform_set_window_position(input_p input_x input_y)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1644,7 +1644,7 @@
 
 - [`os\platform_set_window_title`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_29a693d83677efb4)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `gb_platform_set_window_title`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [gb.h:2517](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L2517)
 
@@ -1652,10 +1652,10 @@
 
 - [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2071)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2071):**
 
   ```lm2
-  os\gb\platform_show_cursor(p := input_p; show := input_show)
+  os\gb\platform_show_cursor(input_p input_show)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1666,10 +1666,10 @@
 
 - [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2343)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2343):**
 
   ```lm2
-  os\gb\platform_show_window(p := input_p)
+  os\gb\platform_show_window(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1680,10 +1680,10 @@
 
 - [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2348)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2348):**
 
   ```lm2
-  os\gb\platform_toggle_borderless(p := input_p)
+  os\gb\platform_toggle_borderless(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1694,10 +1694,10 @@
 
 - [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2061)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2061):**
 
   ```lm2
-  os\gb\platform_toggle_fullscreen(p := input_p; fullscreen_desktop := input_fullscreen_desktop)
+  os\gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1708,10 +1708,10 @@
 
 - [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L2353)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_platform_update`](../../docs/core_catalog/bindings/os.lm2#L2353):**
 
   ```lm2
-  os\gb\platform_update(p := input_p)
+  os\gb\platform_update(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1730,13 +1730,13 @@
 | `callback`, `userdata`, `window`, `interval`, `callbackParam`, `enabled` | Платформенные hooks получают `callback` и пользовательскими данными; iOS animation `callback` связан с `window` и интервалом кадров. `enabled` управляет iOS event pump. |
 | `pvsn`, `x` | APR version записывает версию в `pvsn`; `gb_is_power_of_two` проверяет целое `x`. |
 
-- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L6081)
+- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L6083)
 
   Получите изолированную среду приложения, если таковая имеется.
 
   **Результат:** изолированная среда приложения или SDL_SANDBOX_NONE, если приложение не работает в изолированной среде.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L6083):**
 
   ```lm2
   os\sdl\GetSandbox()
@@ -1748,13 +1748,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b9bbc068ab7ab25c).
 
-- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L6206)
+- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L6208)
 
   Запросите, работает ли приложение на Chromebook.
 
   **Результат:** true, если это Chromebook, и false в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L6208):**
 
   ```lm2
   os\sdl\IsChromebook()
@@ -1766,13 +1766,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1f058ab29f4766e2).
 
-- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L6213)
+- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L6215)
 
   Запросите, работает ли приложение на док-станции Samsung DeX.
 
   **Результат:** true, если это док-станция DeX, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L6215):**
 
   ```lm2
   os\sdl\IsDeXMode()
@@ -1784,13 +1784,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_76784b9def00f934).
 
-- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L6227)
+- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L6229)
 
   Запросите, является ли текущее устройство TV.
 
   **Результат:** true, если устройство является TV, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_IsTV`](../../docs/core_catalog/bindings/os.lm2#L6229):**
 
   ```lm2
   os\sdl\IsTV()
@@ -1802,13 +1802,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c68521cf3f51f5a1).
 
-- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L6234)
+- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L6236)
 
   Запросить, является ли текущее устройство планшетом.
 
   **Результат:** true, если устройство является планшетом, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_IsTablet`](../../docs/core_catalog/bindings/os.lm2#L6236):**
 
   ```lm2
   os\sdl\IsTablet()
@@ -1820,16 +1820,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dcee8ef3fee32b93).
 
-- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L5720)
+- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L5722)
 
   Устанавливает красивое значение UNIX для thread.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L5722):**
 
   ```lm2
-  os\sdl\SetLinuxThreadPriority(threadID := input_threadID; priority := input_priority)
+  os\sdl\SetLinuxThreadPriority(input_threadID input_priority)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1838,16 +1838,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9938693bf1dfef49).
 
-- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L5736)
+- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L5738)
 
   Устанавливает приоритет (не хороший уровень) и политику планирования для thread.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L5738):**
 
   ```lm2
-  os\sdl\SetLinuxThreadPriorityAndPolicy(threadID := input_threadID; sdlPriority := input_sdlPriority; schedPolicy := input_schedPolicy)
+  os\sdl\SetLinuxThreadPriorityAndPolicy(input_threadID input_sdlPriority input_schedPolicy)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1856,14 +1856,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1cbfd36e1d121c19).
 
-- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L5694)
+- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L5696)
 
   Установите callback для каждого сообщения Windows, запускайте его перед TranslateMessage().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L5696):**
 
   ```lm2
-  os\sdl\SetWindowsMessageHook(callback := input_callback; userdata := input_userdata)
+  os\sdl\SetWindowsMessageHook(input_callback input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1872,14 +1872,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_83f66e1603a9542d).
 
-- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L5706)
+- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L5708)
 
   Установите callback для каждого события X11.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L5708):**
 
   ```lm2
-  os\sdl\SetX11EventHook(callback := input_callback; userdata := input_userdata)
+  os\sdl\SetX11EventHook(input_callback input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1888,16 +1888,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_65fc7bb5ef3d0535).
 
-- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L6059)
+- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L6061)
 
   Используйте эту function, чтобы установить callback анимации на Apple iOS.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L6061):**
 
   ```lm2
-  os\sdl\SetiOSAnimationCallback(window := input_window; interval := input_interval; callback := input_callback; callbackParam := input_callbackParam)
+  os\sdl\SetiOSAnimationCallback(input_window input_interval input_callback input_callbackParam)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1906,14 +1906,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a1cc519a8f1a1150).
 
-- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L5498)
+- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L5500)
 
   Используйте эту function, чтобы включить или отключить насос событий SDL на Apple iOS.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L5500):**
 
   ```lm2
-  os\sdl\SetiOSEventPump(enabled := input_enabled)
+  os\sdl\SetiOSEventPump(input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1926,10 +1926,10 @@
 
   Возвращает информацию о версии APR в числовой форме.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_version`](../../docs/core_catalog/bindings/os.lm2#L1207):**
 
   ```lm2
-  os\apr\version(pvsn := input_pvsn)
+  os\apr\version(input_pvsn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1942,10 +1942,10 @@
 
   Возвращает информацию о версии APR-util в числовой форме.
 
-  **Форма вызова:**
+  **Форма вызова [`apu_version`](../../docs/core_catalog/bindings/os.lm2#L1535):**
 
   ```lm2
-  os\apr_util\apu_version(pvsn := input_pvsn)
+  os\apr_util\apu_version(input_pvsn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1958,10 +1958,10 @@
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова:**
+  **Форма вызова [`gb_is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L1630):**
 
   ```lm2
-  os\gb\is_power_of_two(x := input_x)
+  os\gb\is_power_of_two(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1976,16 +1976,16 @@
 
 `flags` — битовая маска SDL_INIT_*; выбранные подсистемы инициализируются или завершаются.
 
-- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5469)
+- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5471)
 
   function совместимости для инициализации библиотеки SDL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5471):**
 
   ```lm2
-  os\sdl\InitSubSystem(flags := input_flags)
+  os\sdl\InitSubSystem(input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1994,14 +1994,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_409294002a7c55de).
 
-- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5478)
+- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5480)
 
   Завершите работу определенных подсистем SDL.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L5480):**
 
   ```lm2
-  os\sdl\QuitSubSystem(flags := input_flags)
+  os\sdl\QuitSubSystem(input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2016,11 +2016,11 @@
 
 Аргументов нет: каждая функция сообщает SDL о названном в её имени событии жизненного цикла приложения.
 
-- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L6382)
+- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L6384)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidChangeStatusBarOrientation.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L6384):**
 
   ```lm2
   os\sdl\OnApplicationDidChangeStatusBarOrientation()
@@ -2032,11 +2032,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_487aa4fa878cacea).
 
-- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6388)
+- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6390)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidEnterBackground.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6390):**
 
   ```lm2
   os\sdl\OnApplicationDidEnterBackground()
@@ -2048,11 +2048,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b05faf77ff165a92).
 
-- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6394)
+- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6396)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidBecomeActive.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6396):**
 
   ```lm2
   os\sdl\OnApplicationDidEnterForeground()
@@ -2064,11 +2064,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_57ce2af1b08dd481).
 
-- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L6400)
+- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L6402)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidReceiveMemoryWarning.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L6402):**
 
   ```lm2
   os\sdl\OnApplicationDidReceiveMemoryWarning()
@@ -2080,11 +2080,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7d4df74aee44a6ae).
 
-- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6406)
+- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6408)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationWillResignActive.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L6408):**
 
   ```lm2
   os\sdl\OnApplicationWillEnterBackground()
@@ -2096,11 +2096,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff0e31513d1acad6).
 
-- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6412)
+- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6414)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationWillEnterForeground.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L6414):**
 
   ```lm2
   os\sdl\OnApplicationWillEnterForeground()
@@ -2112,11 +2112,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3c2415525a8f0f03).
 
-- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L6418)
+- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L6420)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationWillTerminate.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L6420):**
 
   ```lm2
   os\sdl\OnApplicationWillTerminate()
@@ -2138,7 +2138,7 @@
 
   Верните информацию о версии APR в виде string.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_version_string`](../../docs/core_catalog/bindings/os.lm2#L1103):**
 
   ```lm2
   os\apr\version_string()
@@ -2154,7 +2154,7 @@
 
   Верните информацию о версии APU в виде string.
 
-  **Форма вызова:**
+  **Форма вызова [`apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1511):**
 
   ```lm2
   os\apr_util\apu_version_string()
@@ -2177,16 +2177,16 @@
 | `ostime`, `aprtime`, `cont` | APR native-time get/put преобразует системное время и время APR; `cont` владеет созданным представлением. |
 | `ms` | `gb_sleep_ms` задаёт задержку в миллисекундах; yield и utc_time_now вызываются без аргументов. |
 
-- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L5875)
+- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L5877)
 
   Установите подсказку с определенным приоритетом.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L5877):**
 
   ```lm2
-  os\sdl\SetHintWithPriority(name := input_name; value := input_value; priority := input_priority)
+  os\sdl\SetHintWithPriority(input_name input_value input_priority)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2199,10 +2199,10 @@
 
   Получите развернутое время в собственном format платформы.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L856):**
 
   ```lm2
-  os\apr\os_exp_time_get(ostime := input_ostime; aprtime := input_aprtime)
+  os\apr\os_exp_time_get(input_ostime input_aprtime)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2215,10 +2215,10 @@
 
   Поместите время в разобранном виде в format APR.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L667):**
 
   ```lm2
-  os\apr\os_exp_time_put(aprtime := input_aprtime; ostime := input_ostime; cont := input_cont)
+  os\apr\os_exp_time_put(input_aprtime input_ostime input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2231,10 +2231,10 @@
 
   Получите сжатое время в собственном format платформы.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L869):**
 
   ```lm2
-  os\apr\os_imp_time_get(ostime := input_ostime; aprtime := input_aprtime)
+  os\apr\os_imp_time_get(input_ostime input_aprtime)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2247,10 +2247,10 @@
 
   Поместите сжатое время в format APR.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L682):**
 
   ```lm2
-  os\apr\os_imp_time_put(aprtime := input_aprtime; ostime := input_ostime; cont := input_cont)
+  os\apr\os_imp_time_put(input_aprtime input_ostime input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2261,10 +2261,10 @@
 
 - [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L1717)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L1717):**
 
   ```lm2
-  os\gb\sleep_ms(ms := input_ms)
+  os\gb\sleep_ms(input_ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2275,7 +2275,7 @@
 
 - [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2251)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2251):**
 
   ```lm2
   os\gb\utc_time_now()
@@ -2289,7 +2289,7 @@
 
 - [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L2273)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_yield`](../../docs/core_catalog/bindings/os.lm2#L2273):**
 
   ```lm2
   os\gb\yield()
@@ -2305,7 +2305,7 @@
 
   Заборы
 
-  **Форма вызова:**
+  **Форма вызова [`gb_yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2279):**
 
   ```lm2
   os\gb\yield_thread()
@@ -2328,16 +2328,16 @@
 | `fmt`, `varargs`, `ap`, `statcode`, `buf`, `bufsize` | SetError форматирует текст ошибки; `apr_strerror` преобразует `statcode` в строку с заданной ёмкость в байтах. |
 | `szName`, `szHookName`, `pfn`, `nOrder`, `aszPre`, `aszSucc`, `aHooks` | APR hooks регистрируются по имени с функцией, порядком и зависимостями before/after; `aHooks` задаёт сортируемый набор. |
 
-- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5780)
+- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5782)
 
   Добавьте function для просмотра конкретной подсказки.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5782):**
 
   ```lm2
-  os\sdl\AddHintCallback(name := input_name; callback := input_callback; userdata := input_userdata)
+  os\sdl\AddHintCallback(input_name input_callback input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2346,16 +2346,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_22cae20e06e2905e).
 
-- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L5557)
+- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L5559)
 
   Получите значение подсказки.
 
   **Результат:** строковое значение подсказки или NULL, если подсказка не установлена.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetHint`](../../docs/core_catalog/bindings/os.lm2#L5559):**
 
   ```lm2
-  os\sdl\GetHint(name := input_name)
+  os\sdl\GetHint(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2364,16 +2364,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_94be8a349b936058).
 
-- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L5842)
+- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L5844)
 
   Получите boolean значение переменной подсказки.
 
   **Результат:** boolean значение подсказки или предоставленное значение по умолчанию, если подсказка не существует.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L5844):**
 
   ```lm2
-  os\sdl\GetHintBoolean(name := input_name; default_value := input_default_value)
+  os\sdl\GetHintBoolean(input_name input_default_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2382,14 +2382,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a023738841552e12).
 
-- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5793)
+- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5795)
 
   Удалить function, наблюдающую за конкретной подсказкой.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L5795):**
 
   ```lm2
-  os\sdl\RemoveHintCallback(name := input_name; callback := input_callback; userdata := input_userdata)
+  os\sdl\RemoveHintCallback(input_name input_callback input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2398,16 +2398,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_10db4ea264fc1277).
 
-- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L5538)
+- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L5540)
 
   Сбросьте подсказку к значению по умолчанию.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ResetHint`](../../docs/core_catalog/bindings/os.lm2#L5540):**
 
   ```lm2
-  os\sdl\ResetHint(name := input_name)
+  os\sdl\ResetHint(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2416,11 +2416,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_32657fa205e68ea7).
 
-- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L6430)
+- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L6432)
 
   Сбросьте все подсказки к значениям по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ResetHints`](../../docs/core_catalog/bindings/os.lm2#L6432):**
 
   ```lm2
   os\sdl\ResetHints()
@@ -2438,22 +2438,22 @@
 
   **Результат:** ложь.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDL_SetError`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_error.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L62) · [SDL_error.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L89)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4eb1dada236a9155).
 
-- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L5764)
+- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L5766)
 
   Установите сообщение об ошибке SDL для текущего thread.
 
   **Результат:** ложь.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L5766):**
 
   ```lm2
-  os\sdl\SetErrorV(fmt := input_fmt; ap := input_ap)
+  os\sdl\SetErrorV(input_fmt input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2462,16 +2462,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b7b6140197a0c24).
 
-- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L5601)
+- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L5603)
 
   Установите подсказку с обычным приоритетом.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetHint`](../../docs/core_catalog/bindings/os.lm2#L5603):**
 
   ```lm2
-  os\sdl\SetHint(name := input_name; value := input_value)
+  os\sdl\SetHint(input_name input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2484,10 +2484,10 @@
 
   Выведите всю информацию о текущем хуке. Это используется в целях отладки.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1452):**
 
   ```lm2
-  os\apr_util\hook_debug_show(szName := input_szName; aszPre := input_aszPre; aszSucc := input_aszSucc)
+  os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2500,7 +2500,7 @@
 
   Удалить все зарегистрированные на данный момент function.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1519):**
 
   ```lm2
   os\apr_util\hook_deregister_all()
@@ -2516,7 +2516,7 @@
 
   Сортировка всех зарегистрированных function для данного хука.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1525):**
 
   ```lm2
   os\apr_util\hook_sort_all()
@@ -2532,10 +2532,10 @@
 
   Зарегистрируйте function-перехватчик для сортировки.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1475):**
 
   ```lm2
-  os\apr_util\hook_sort_register(szHookName := input_szHookName; aHooks := input_aHooks)
+  os\apr_util\hook_sort_register(input_szHookName input_aHooks)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2548,10 +2548,10 @@
 
   function для реализации макроса APR_OPTIONAL_HOOK
 
-  **Форма вызова:**
+  **Форма вызова [`apr_optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1438):**
 
   ```lm2
-  os\apr_util\optional_hook_add(szName := input_szName; pfn := input_pfn; aszPre := input_aszPre; aszSucc := input_aszSucc; nOrder := input_nOrder)
+  os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2564,10 +2564,10 @@
 
   **Результат:** structure хука для данного хука
 
-  **Форма вызова:**
+  **Форма вызова [`apr_optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1386):**
 
   ```lm2
-  os\apr_util\optional_hook_get(szName := input_szName)
+  os\apr_util\optional_hook_get(input_szName)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2580,10 +2580,10 @@
 
   Возвращает удобочитаемую string, описывающую указанную ошибку.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_strerror`](../../docs/core_catalog/bindings/os.lm2#L122):**
 
   ```lm2
-  os\apr\strerror(statcode := input_statcode; buf := input_buf; bufsize := input_bufsize)
+  os\apr\strerror(input_statcode input_buf input_bufsize)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2603,16 +2603,16 @@
 
 `appname`, `appversion`, `appidentifier` задают основные metadata приложения. Для отдельного свойства `name` выбирает ключ, `value` задаёт значение; операция чтения возвращает сохранённую строку.
 
-- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5550)
+- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5552)
 
   Получите метаданные о вашем приложении.
 
   **Результат:** текущее значение свойства метаданных или значение по умолчанию, если оно не установлено, NULL для свойств без значения по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5552):**
 
   ```lm2
-  os\sdl\GetAppMetadataProperty(name := input_name)
+  os\sdl\GetAppMetadataProperty(input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2621,16 +2621,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7dd0ba0b89583c9f).
 
-- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L5527)
+- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L5529)
 
   Укажите основные метаданные о вашем приложении.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L5529):**
 
   ```lm2
-  os\sdl\SetAppMetadata(appname := input_appname; appversion := input_appversion; appidentifier := input_appidentifier)
+  os\sdl\SetAppMetadata(input_appname input_appversion input_appidentifier)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2639,17 +2639,17 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_00cb291fde5be83f).
 
-- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5593)
+- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5595)
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L5595):**
 
   ```lm2
-  os\sdl\SetAppMetadataProperty(name := input_name; value := input_value)
+  os\sdl\SetAppMetadataProperty(input_name input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_init.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L469)
+  Источник: [SDL_init.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L469) · [SDL_init.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_186b0da8a461c7ac).
 
@@ -2662,16 +2662,16 @@
 | `flags`, `argc`, `argv`, `env` | SDL `flags` выбирает подсистемы; APR app init получает `argv`/environment и обновляет параметры согласно платформенному startup. |
 | `a`, `core`, `thread` | GB affinity `a` хранит топологию CPU; `core`/`thread` выбирает доступный аппаратный поток для привязки. |
 
-- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L5462)
+- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L5464)
 
   Инициализировать библиотеку SDL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_Init`](../../docs/core_catalog/bindings/os.lm2#L5464):**
 
   ```lm2
-  os\sdl\Init(flags := input_flags)
+  os\sdl\Init(input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2680,11 +2680,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2aa61475695e0c60).
 
-- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L6424)
+- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L6426)
 
   Завершить работу всех инициализированных подсистем и освободить их ресурсы.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_Quit`](../../docs/core_catalog/bindings/os.lm2#L6426):**
 
   ```lm2
   os\sdl\Quit()
@@ -2696,16 +2696,16 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67dc2ab451e17925).
 
-- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L5451)
+- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L5453)
 
   Получите mask указанных подсистем, которые в данный момент инициализированы.
 
   **Результат:** mask всех инициализированных подсистем, если `flags` равна 0, в противном случае возвращается статус инициализации указанных подсистем.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_WasInit`](../../docs/core_catalog/bindings/os.lm2#L5453):**
 
   ```lm2
-  os\sdl\WasInit(flags := input_flags)
+  os\sdl\WasInit(input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2718,10 +2718,10 @@
 
   Настройте приложение с нормализованными argc, argv (и, возможно, env), чтобы справиться со странностями, специфичными для платформы, такими как службы Win32, кодовые страницы и сигналы. Это должна быть первая function, вызываемая для любой программы APR. См. apr_initialize(), если это потребитель библиотеки апреля. В противном случае этот вызов идентичен apr_initialize() и должен быть закрыт вызовом apr_terminate() в конце выполнения программы.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_app_initialize`](../../docs/core_catalog/bindings/os.lm2#L732):**
 
   ```lm2
-  os\apr\app_initialize(argc := input_argc; argv := input_argv; env := input_env)
+  os\apr\app_initialize(input_argc input_argv input_env)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2734,7 +2734,7 @@
 
   Настройте любые внутренние structure данных APR. Это должна быть первая function, вызываемая для любой библиотеки APR. Безопасно вызывать apr_initialize несколько раз, пока apr_terminate() вызывается одинаковое количество раз. См. apr_app_initialize(), если это приложение, а не потребитель библиотеки апреля.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_initialize`](../../docs/core_catalog/bindings/os.lm2#L1094):**
 
   ```lm2
   os\apr\initialize()
@@ -2750,7 +2750,7 @@
 
   Уничтожьте все внутренние structure данных APR, которые не были удалены автоматически. apr_terminate необходимо вызывать один раз для каждого вызова apr_initialize() или apr_app_initialize(). Программа APR должна вызвать эту function при завершении работы после прекращения использования служб APR. Разработчики APR предлагают использовать atexit(apr_terminate) для обеспечения этого вызова. При использовании APR из языка, отличного от C, который имеет проблемы с calling convention, вместо этого используйте apr_terminate2().
 
-  **Форма вызова:**
+  **Форма вызова [`apr_terminate`](../../docs/core_catalog/bindings/os.lm2#L1114):**
 
   ```lm2
   os\apr\terminate()
@@ -2766,7 +2766,7 @@
 
   Уничтожьте все внутренние structure данных APR, которые не были удалены автоматически, аналогично apr_terminate(). Программа APR должна вызвать function apr_terminate() или apr_terminate2 после завершения использования сервисов APR. Разработчики APR предлагают использовать `atexit`(apr_terminate) , чтобы убедиться в этом. apr_terminate2 существует для того, чтобы разрешить приложениям на языке, отличном от C, удалять apr, а apr_terminate() рекомендуется для приложений на языке C.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_terminate2`](../../docs/core_catalog/bindings/os.lm2#L1123):**
 
   ```lm2
   os\apr\terminate2()
@@ -2782,10 +2782,10 @@
 
   важный TODO(счет): Этот gbAffinity для Linux нуждается в значительном улучшении! примечание (zangent): мне нужно прочитать /proc/cpuinfo, чтобы узнать количество thread на ядро.
 
-  **Форма вызова:**
+  **Форма вызова [`gb_affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2295):**
 
   ```lm2
-  os\gb\affinity_init(a := input_a)
+  os\gb\affinity_init(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2796,10 +2796,10 @@
 
 - [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2039)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2039):**
 
   ```lm2
-  os\gb\affinity_set(a := input_a; core := input_core; thread := input_thread)
+  os\gb\affinity_set(input_a input_core input_thread)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2810,10 +2810,10 @@
 
 - [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2025)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2025):**
 
   ```lm2
-  os\gb\affinity_thread_count_for_core(a := input_a; core := input_core)
+  os\gb\affinity_thread_count_for_core(input_a input_core)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2838,7 +2838,7 @@
 
   APR LDAP получить function опции
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `apr_ldap_get_option`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [apr_ldap_option.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L205) · [apr_ldap_option.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L217)
 
@@ -2848,7 +2848,7 @@
 
   APR LDAP информационная function
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `apr_ldap_info`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [apr_ldap_init.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L146) · [apr_ldap_init.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L154)
 
@@ -2858,7 +2858,7 @@
 
   APR LDAP инициализация function
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `apr_ldap_init`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [apr_ldap_init.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L105) · [apr_ldap_init.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L139)
 
@@ -2868,7 +2868,7 @@
 
   APR LDAP Инициализировать повторную lock
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `apr_ldap_rebind_init`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [apr_ldap_rebind.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L45) · [apr_ldap_rebind.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L51)
 
@@ -2878,7 +2878,7 @@
 
   APR LDAP установить function опции
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `apr_ldap_set_option`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [apr_ldap_option.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L223) · [apr_ldap_option.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_option.h#L239)
 
@@ -2888,7 +2888,7 @@
 
   APR LDAP SSL function деинициализации
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `apr_ldap_ssl_deinit`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [apr_ldap_init.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L94) · [apr_ldap_init.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L103)
 
@@ -2898,7 +2898,7 @@
 
   APR LDAP SSL Инициализация function
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `apr_ldap_ssl_init`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [apr_ldap_init.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L66) · [apr_ldap_init.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_init.h#L89)
 
@@ -2917,10 +2917,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Удалите каждый элемент из списка пропуска.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L393):**
 
   ```lm2
-  os\apr\skiplist_destroy(sl := input_sl; myfree := input_myfree)
+  os\apr\skiplist_destroy(input_sl input_myfree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2933,10 +2933,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Выделение нового списка пропуска. В отличие от большинства function APR, пул не является обязательным. Если пул не указан, вместо него будут использоваться function heap стандартной библиотеки C.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L949):**
 
   ```lm2
-  os\apr\skiplist_init(sl := input_sl; p := input_p)
+  os\apr\skiplist_init(input_sl input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2949,10 +2949,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Установите function сравнения, которые будут использоваться для поиска в списке пропуска. Если заменяются существующие function сравнения, index будет заменен во время этого вызова. Это потенциально дорогостоящая операция.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L368):**
 
   ```lm2
-  os\apr\skiplist_set_compare(sl := input_sl; XXX1 := input_XXX1; XXX2 := input_XXX2)
+  os\apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2965,10 +2965,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Установите предопределенную максимальную высоту для списка пропуска. Когда используется предварительная высота, высота каждого вставленного элемента вычисляется случайным образом до этой предварительной высоты вместо высоты текущего списка пропуска плюс высоты, используемой реализацией по умолчанию. Использование предварительной высоты, вероятно, может обеспечить большую справедливость с долгоживущими элементами (поскольку при адаптивной высоте предыдущие элементы могли быть созданы с низкой высотой, следовательно, самый длинный путь для достижения их, пока список пропуска растет). С другой стороны, поведение по умолчанию (предварительная высота <= 0) с увеличением и уменьшением максимальной высоты более адаптивно/подходит для значений с коротким сроком службы.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L414):**
 
   ```lm2
-  os\apr\skiplist_set_preheight(sl := input_sl; to := input_to)
+  os\apr\skiplist_set_preheight(input_sl input_to)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2985,10 +2985,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2288)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2288):**
 
   ```lm2
-  os\gb\affinity_destroy(a := input_a)
+  os\gb\affinity_destroy(input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3005,10 +3005,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L1736)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L1736):**
 
   ```lm2
-  os\gb\count_set_bits(mask := input_mask)
+  os\gb\count_set_bits(input_mask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3025,10 +3025,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2202)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2202):**
 
   ```lm2
-  os\gb\scratch_memory_init(s := input_s; start := input_start; size := input_size)
+  os\gb\scratch_memory_init(input_s input_start input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3045,7 +3045,7 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2237)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2237):**
 
   ```lm2
   os\gb\video_mode_get_desktop()
@@ -3059,10 +3059,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2214)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2214):**
 
   ```lm2
-  os\gb\video_mode_get_fullscreen_modes(modes := input_modes; max_mode_count := input_max_mode_count)
+  os\gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3089,7 +3089,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   Зарегистрируйте сообщение с помощью SDL_LOG_CATEGORY_APPLICATION и SDL_LOG_PRIORITY_INFO.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDL_Log`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_log.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L227) · [SDL_log.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L248)
 
@@ -3099,7 +3099,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_CRITICAL.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDL_LogCritical`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_log.h:393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L393) · [SDL_log.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L415)
 
@@ -3109,7 +3109,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_DEBUG.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDL_LogDebug`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_log.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L297) · [SDL_log.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L319)
 
@@ -3119,7 +3119,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_INFO.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDL_LogInfo`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_log.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L321) · [SDL_log.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L343)
 
@@ -3129,20 +3129,20 @@ Skip list хранит элементы в заданном порядке ср�
 
   Зарегистрируйте сообщение с указанной категорией и приоритетом.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDL_LogMessage`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_log.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L417) · [SDL_log.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L440)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2a2aaec18f6532e8).
 
-- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L5923)
+- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L5925)
 
   Зарегистрируйте сообщение с указанной категорией и приоритетом.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L5925):**
 
   ```lm2
-  os\sdl\LogMessageV(category := input_category; priority := input_priority; fmt := input_fmt; ap := input_ap)
+  os\sdl\LogMessageV(input_category input_priority input_fmt input_ap)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3155,7 +3155,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_TRACE.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDL_LogTrace`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_log.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L250) · [SDL_log.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L272)
 
@@ -3165,7 +3165,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_VERBOSE.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDL_LogVerbose`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_log.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L274) · [SDL_log.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L295)
 
@@ -3175,19 +3175,19 @@ Skip list хранит элементы в заданном порядке ср�
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_WARN.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDL_LogWarn`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_log.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L345) · [SDL_log.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_79b174b0ec5c4b5b).
 
-- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L6307)
+- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L6309)
 
   Получите количество доступных логических ядер CPU.
 
   **Результат:** общее количество логических ядер CPU. В процессорах, в которых используются такие технологии, как гиперпоточность, количество логических ядер может превышать количество физических ядер.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L6309):**
 
   ```lm2
   os\sdl\GetNumLogicalCPUCores()
@@ -3199,16 +3199,16 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9d9cdddf02e8d36c).
 
-- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5624)
+- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5626)
 
   Получите приоритет определенной категории журнала.
 
   **Результат:** SDL_LogPriority для запрошенной категории.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5626):**
 
   ```lm2
-  os\sdl\GetLogPriority(category := input_category)
+  os\sdl\GetLogPriority(input_category)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3217,14 +3217,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ab35f1945c1cf10).
 
-- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5907)
+- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5909)
 
   Установите приоритет определенной категории журнала.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L5909):**
 
   ```lm2
-  os\sdl\SetLogPriority(category := input_category; priority := input_priority)
+  os\sdl\SetLogPriority(input_category input_priority)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3233,16 +3233,16 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5c9a339abddbdc0d).
 
-- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L5666)
+- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L5668)
 
   Установите текст, добавляемый в начало, для регистрации сообщений с заданным приоритетом.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L5668):**
 
   ```lm2
-  os\sdl\SetLogPriorityPrefix(priority := input_priority; prefix := input_prefix)
+  os\sdl\SetLogPriorityPrefix(input_priority input_prefix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3251,13 +3251,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae4227a432913277).
 
-- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L6101)
+- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L6103)
 
   Удалите все предыдущие сообщения об ошибках для этого thread.
 
   **Результат:** правда.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ClearError`](../../docs/core_catalog/bindings/os.lm2#L6103):**
 
   ```lm2
   os\sdl\ClearError()
@@ -3269,13 +3269,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee181ac0f24ca426).
 
-- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L6275)
+- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L6277)
 
   Получить сообщение о последней ошибке, произошедшей в текущем thread.
 
   **Результат:** сообщение с информацией о конкретной произошедшей ошибке или пустая string, если сообщение об ошибке не было установлено с момента последнего вызова SDL_ClearError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetError`](../../docs/core_catalog/bindings/os.lm2#L6277):**
 
   ```lm2
   os\sdl\GetError()
@@ -3291,19 +3291,19 @@ Skip list хранит элементы в заданном порядке ср�
 
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_ERROR.
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `SDL_LogError`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [SDL_log.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L369) · [SDL_log.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L391)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e03aba7bf5e45f79).
 
-- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L6241)
+- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L6243)
 
   Установите ошибку, указывающую, что memory allocation не удалось.
 
   **Результат:** ложь.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L6243):**
 
   ```lm2
   os\sdl\OutOfMemory()
@@ -3315,13 +3315,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0751845f66631d7a).
 
-- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6070)
+- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6072)
 
   Получите function вывода журнала по умолчанию.
 
   **Результат:** callback вывода журнала по умолчанию. Его следует вызывать с NULL в качестве argument пользовательских данных.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6072):**
 
   ```lm2
   os\sdl\GetDefaultLogOutputFunction()
@@ -3333,14 +3333,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_98b82d2ba78262eb).
 
-- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6027)
+- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6029)
 
   Получите текущую function вывода журнала.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L6029):**
 
   ```lm2
-  os\sdl\GetLogOutputFunction(callback := input_callback; userdata := input_userdata)
+  os\sdl\GetLogOutputFunction(input_callback input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3349,11 +3349,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c49dc98dcd21b67e).
 
-- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6436)
+- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6438)
 
   Сбросьте все приоритеты по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6438):**
 
   ```lm2
   os\sdl\ResetLogPriorities()
@@ -3365,14 +3365,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9d24cc31ddcd3450).
 
-- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L5652)
+- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L5654)
 
   Замените function вывода журнала по умолчанию на свою собственную.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L5654):**
 
   ```lm2
-  os\sdl\SetLogOutputFunction(callback := input_callback; userdata := input_userdata)
+  os\sdl\SetLogOutputFunction(input_callback input_userdata)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3381,14 +3381,14 @@ Skip list хранит элементы в заданном порядке ср�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4b05f6f68c14bc14).
 
-- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L5488)
+- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L5490)
 
   Установите приоритет всех категорий журналов.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L5490):**
 
   ```lm2
-  os\sdl\SetLogPriorities(priority := input_priority)
+  os\sdl\SetLogPriorities(input_priority)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3412,10 +3412,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1463)
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1463):**
 
   ```lm2
-  os\apr_util\dynamic_fn_register(szName := input_szName; pfn := input_pfn)
+  os\apr_util\dynamic_fn_register(input_szName input_pfn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3428,10 +3428,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Частная function! не используйте!
 
-  **Форма вызова:**
+  **Форма вызова [`apr_dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1396):**
 
   ```lm2
-  os\apr_util\dynamic_fn_retrieve(szName := input_szName)
+  os\apr_util\dynamic_fn_retrieve(input_szName)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3444,10 +3444,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Генерировать случайные byte.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L192):**
 
   ```lm2
-  os\apr\generate_random_bytes(buf := input_buf; length := input_length)
+  os\apr\generate_random_bytes(input_buf input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3458,10 +3458,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L1966)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_align_forward`](../../docs/core_catalog/bindings/os.lm2#L1966):**
 
   ```lm2
-  os\gb\align_forward(ptr := input_ptr; alignment := input_alignment)
+  os\gb\align_forward(input_ptr input_alignment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3472,7 +3472,7 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\assert_handler`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a1413e0e84d174cd)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `gb_assert_handler`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [gb.h:788](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L788)
 
@@ -3482,10 +3482,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Возвращает index или -1, если не найден.
 
-  **Форма вызова:**
+  **Форма вызова [`gb_binary_search`](../../docs/core_catalog/bindings/os.lm2#L1908):**
 
   ```lm2
-  os\gb\binary_search(base := input_base; count := input_count; size := input_size; key := input_key; compare_proc := input_compare_proc)
+  os\gb\binary_search(input_base input_count input_size input_key input_compare_proc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3498,10 +3498,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Используйте это, если вам не нужно выделение размера "fancy".
 
-  **Форма вызова:**
+  **Форма вызова [`gb_default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L1814):**
 
   ```lm2
-  os\gb\default_resize_align(a := input_a; ptr := input_ptr; old_size := input_old_size; new_size := input_new_size; alignment := input_alignment)
+  os\gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3514,10 +3514,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова:**
+  **Форма вызова [`gb_dll_load`](../../docs/core_catalog/bindings/os.lm2#L1641):**
 
   ```lm2
-  os\gb\dll_load(filepath := input_filepath)
+  os\gb\dll_load(input_filepath)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3528,10 +3528,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L1571)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_dll_unload`](../../docs/core_catalog/bindings/os.lm2#L1571):**
 
   ```lm2
-  os\gb\dll_unload(dll := input_dll)
+  os\gb\dll_unload(input_dll)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3542,10 +3542,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L1691)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L1691):**
 
   ```lm2
-  os\gb\endian_swap16(i := input_i)
+  os\gb\endian_swap16(input_i)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3556,10 +3556,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L1709)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L1709):**
 
   ```lm2
-  os\gb\endian_swap32(i := input_i)
+  os\gb\endian_swap32(input_i)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3570,10 +3570,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L1727)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L1727):**
 
   ```lm2
-  os\gb\endian_swap64(i := input_i)
+  os\gb\endian_swap64(input_i)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3584,10 +3584,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2050)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2050):**
 
   ```lm2
-  os\gb\key_state_update(s := input_s; is_down := input_is_down)
+  os\gb\key_state_update(input_s input_is_down)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3598,7 +3598,7 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L2258)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_lfence`](../../docs/core_catalog/bindings/os.lm2#L2258):**
 
   ```lm2
   os\gb\lfence()
@@ -3612,7 +3612,7 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L2263)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_mfence`](../../docs/core_catalog/bindings/os.lm2#L2263):**
 
   ```lm2
   os\gb\mfence()
@@ -3626,10 +3626,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L1977)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_pointer_add`](../../docs/core_catalog/bindings/os.lm2#L1977):**
 
   ```lm2
-  os\gb\pointer_add(ptr := input_ptr; bytes := input_bytes)
+  os\gb\pointer_add(input_ptr input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3640,10 +3640,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L1883)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L1883):**
 
   ```lm2
-  os\gb\pointer_add_const(ptr := input_ptr; bytes := input_bytes)
+  os\gb\pointer_add_const(input_ptr input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3654,10 +3654,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L1681)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L1681):**
 
   ```lm2
-  os\gb\pointer_diff(begin := input_begin; end := input_end)
+  os\gb\pointer_diff(input_begin input_end)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3668,10 +3668,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L1983)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L1983):**
 
   ```lm2
-  os\gb\pointer_sub(ptr := input_ptr; bytes := input_bytes)
+  os\gb\pointer_sub(input_ptr input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3682,10 +3682,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L1889)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L1889):**
 
   ```lm2
-  os\gb\pointer_sub_const(ptr := input_ptr; bytes := input_bytes)
+  os\gb\pointer_sub_const(input_ptr input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3698,7 +3698,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова:**
+  **Форма вызова [`gb_rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2246):**
 
   ```lm2
   os\gb\rdtsc()
@@ -3712,10 +3712,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L2006)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_reverse`](../../docs/core_catalog/bindings/os.lm2#L2006):**
 
   ```lm2
-  os\gb\reverse(base := input_base; count := input_count; size := input_size)
+  os\gb\reverse(input_base input_count input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3726,7 +3726,7 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L2268)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_sfence`](../../docs/core_catalog/bindings/os.lm2#L2268):**
 
   ```lm2
   os\gb\sfence()
@@ -3740,10 +3740,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L2013)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_shuffle`](../../docs/core_catalog/bindings/os.lm2#L2013):**
 
   ```lm2
-  os\gb\shuffle(base := input_base; count := input_count; size := input_size)
+  os\gb\shuffle(input_base input_count input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3754,10 +3754,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L1605)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_vm_purge`](../../docs/core_catalog/bindings/os.lm2#L1605):**
 
   ```lm2
-  os\gb\vm_purge(vm := input_vm)
+  os\gb\vm_purge(input_vm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3768,10 +3768,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L1840)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_vm_trim`](../../docs/core_catalog/bindings/os.lm2#L1840):**
 
   ```lm2
-  os\gb\vm_trim(vm := input_vm; lead_size := input_lead_size; size := input_size)
+  os\gb\vm_trim(input_vm input_lead_size input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3782,10 +3782,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L1993)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_zero_size`](../../docs/core_catalog/bindings/os.lm2#L1993):**
 
   ```lm2
-  os\gb\zero_size(ptr := input_ptr; size := input_size)
+  os\gb\zero_size(input_ptr input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3798,10 +3798,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Вспомогательный макрос для APR_STRINGIFY
 
-  **Форма вызова:**
+  **Форма вызова [`memchr`](../../docs/core_catalog/bindings/os.lm2#L179):**
 
   ```lm2
-  os\apr\memchr(s := input_s; c := input_c; n := input_n)
+  os\apr\memchr(input_s input_c input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3826,10 +3826,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Результат:** APR_SUCCESS, если structure apr_gid_t идентифицируют одну и ту же группу, APR_EMISMATCH, если нет, APR_BADARG, если apr_gid_t недействителен.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_gid_compare`](../../docs/core_catalog/bindings/os.lm2#L27):**
 
   ```lm2
-  os\apr\gid_compare(left := input_left; right := input_right)
+  os\apr\gid_compare(input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3842,10 +3842,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Получить идентификатор группы для указанного имени группы. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_gid_get`](../../docs/core_catalog/bindings/os.lm2#L237):**
 
   ```lm2
-  os\apr\gid_get(groupid := input_groupid; groupname := input_groupname; p := input_p)
+  os\apr\gid_get(input_groupid input_groupname input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3858,10 +3858,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Получить имя группы для указанного идентификатора группы. Эта function доступна, только если определен APR_HAS_USER.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1029):**
 
   ```lm2
-  os\apr\gid_name_get(groupname := input_groupname; groupid := input_groupid; p := input_p)
+  os\apr\gid_name_get(input_groupname input_groupid input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3876,10 +3876,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Результат:** APR_SUCCESS, если structure apr_uid_t идентифицируют одного и того же пользователя, APR_EMISMATCH, если нет, APR_BADARG, если apr_uid_t недействителен.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_uid_compare`](../../docs/core_catalog/bindings/os.lm2#L56):**
 
   ```lm2
-  os\apr\uid_compare(left := input_left; right := input_right)
+  os\apr\uid_compare(input_left input_right)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3892,10 +3892,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Получить идентификатор пользователя (и идентификатор группы) вызывающего процесса. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_uid_current`](../../docs/core_catalog/bindings/os.lm2#L715):**
 
   ```lm2
-  os\apr\uid_current(userid := input_userid; groupid := input_groupid; p := input_p)
+  os\apr\uid_current(input_userid input_groupid input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3908,10 +3908,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Получить идентификатор пользователя (и идентификатор группы) для указанного имени пользователя. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_uid_get`](../../docs/core_catalog/bindings/os.lm2#L700):**
 
   ```lm2
-  os\apr\uid_get(userid := input_userid; groupid := input_groupid; username := input_username; p := input_p)
+  os\apr\uid_get(input_userid input_groupid input_username input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3924,10 +3924,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Получить домашний каталог указанного пользователя. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1059):**
 
   ```lm2
-  os\apr\uid_homepath_get(dirname := input_dirname; username := input_username; p := input_p)
+  os\apr\uid_homepath_get(input_dirname input_username input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3940,10 +3940,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Получить имя пользователя для указанного идентификатора пользователя. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1044):**
 
   ```lm2
-  os\apr\uid_name_get(username := input_username; userid := input_userid; p := input_p)
+  os\apr\uid_name_get(input_username input_userid input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3966,10 +3966,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Это URL URL-адрес ldap? ldap://
 
-  **Форма вызова:**
+  **Форма вызова [`apr_ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1406):**
 
   ```lm2
-  os\apr_util\ldap_is_ldap_url(url := input_url)
+  os\apr_util\ldap_is_ldap_url(input_url)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3982,10 +3982,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Это URL URL-адрес socket ldap? лдапи://
 
-  **Форма вызова:**
+  **Форма вызова [`apr_ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1412):**
 
   ```lm2
-  os\apr_util\ldap_is_ldapi_url(url := input_url)
+  os\apr_util\ldap_is_ldapi_url(input_url)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3998,10 +3998,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Это URL URL-адрес SSL ldap? ldaps://
 
-  **Форма вызова:**
+  **Форма вызова [`apr_ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1418):**
 
   ```lm2
-  os\apr_util\ldap_is_ldaps_url(url := input_url)
+  os\apr_util\ldap_is_ldaps_url(input_url)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4014,7 +4014,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   APR LDAP rebind_add function
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `apr_ldap_rebind_add`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [apr_ldap_rebind.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L54) · [apr_ldap_rebind.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L75)
 
@@ -4024,7 +4024,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   APR LDAP rebind_remove function
 
-  **Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+  **Форма вызова `apr_ldap_rebind_remove`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
   Источник: [apr_ldap_rebind.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L80) · [apr_ldap_rebind.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L91)
 
@@ -4034,10 +4034,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Разобрать LDAP URL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1492):**
 
   ```lm2
-  os\apr_util\ldap_url_parse(pool := input_pool; url_in := input_url_in; ludpp := input_ludpp; result_err := input_result_err)
+  os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4050,10 +4050,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Разобрать LDAP URL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1501):**
 
   ```lm2
-  os\apr_util\ldap_url_parse_ext(pool := input_pool; url_in := input_url_in; ludpp := input_ludpp; result_err := input_result_err)
+  os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4077,10 +4077,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Получите имя системного набора символов по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1145):**
 
   ```lm2
-  os\apr\os_default_encoding(pool := input_pool)
+  os\apr\os_default_encoding(input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4093,10 +4093,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   преобразовать каталог из type apr в type, специфичный для ОС.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L843):**
 
   ```lm2
-  os\apr\os_dir_get(thedir := input_thedir; dir := input_dir)
+  os\apr\os_dir_get(input_thedir input_dir)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4109,10 +4109,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   преобразовать каталог из type, специфичного для ОС, в type APR.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L747):**
 
   ```lm2
-  os\apr\os_dir_put(dir := input_dir; thedir := input_thedir; cont := input_cont)
+  os\apr\os_dir_put(input_dir input_thedir input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4125,10 +4125,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   преобразовать файл из type APR в type, специфичный для ОС. В Unix можно получить file descriptor только из type файла apr.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_file_get`](../../docs/core_catalog/bindings/os.lm2#L264):**
 
   ```lm2
-  os\apr\os_file_get(thefile := input_thefile; file := input_file)
+  os\apr\os_file_get(input_thefile input_file)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4141,10 +4141,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   преобразовать файл из type, специфичного для ОС, в type APR. В Unix можно поместить file descriptor только в type файла apr.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_file_put`](../../docs/core_catalog/bindings/os.lm2#L796):**
 
   ```lm2
-  os\apr\os_file_put(file := input_file; thefile := input_thefile; flags := input_flags; cont := input_cont)
+  os\apr\os_file_put(input_file input_thefile input_flags input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4155,10 +4155,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L276)
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L276):**
 
   ```lm2
-  os\apr\os_global_mutex_get(ospmutex := input_ospmutex; pmutex := input_pmutex)
+  os\apr\os_global_mutex_get(input_ospmutex input_pmutex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4171,10 +4171,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Получите имя текущего набора символов локали. Отправляется к apr_os_default_encoding(), если данные текущей локали не могут быть получены в этой системе.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1152):**
 
   ```lm2
-  os\apr\os_locale_encoding(pool := input_pool)
+  os\apr\os_locale_encoding(input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4187,10 +4187,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   преобразовать файл из type, специфичного для ОС, в type APR. В Unix можно поместить file descriptor только в type файла apr.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L830):**
 
   ```lm2
-  os\apr\os_pipe_put(file := input_file; thefile := input_thefile; cont := input_cont)
+  os\apr\os_pipe_put(input_file input_thefile input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4203,10 +4203,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   преобразовать файл из type, специфичного для ОС, в type APR. В Unix можно поместить file descriptor только в type файла apr.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L814):**
 
   ```lm2
-  os\apr\os_pipe_put_ex(file := input_file; thefile := input_thefile; register_cleanup := input_register_cleanup; cont := input_cont)
+  os\apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4219,10 +4219,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   преобразовать shm из type apr в type, специфичный для ОС.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L318):**
 
   ```lm2
-  os\apr\os_shm_get(osshm := input_osshm; shm := input_shm)
+  os\apr\os_shm_get(input_osshm input_shm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4235,10 +4235,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   преобразовать общую memory из type, специфичного для ОС, в type APR. В архитектурах с разветвлением () это обычно не что иное, как сопоставленный блок memory. В архитектурах без разветвлений это обычно некий внутренний handle для передачи сопоставления от процесса к процессу.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L935):**
 
   ```lm2
-  os\apr\os_shm_put(shm := input_shm; osshm := input_osshm; cont := input_cont)
+  os\apr\os_shm_put(input_shm input_osshm input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4251,10 +4251,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Преобразование socket из type apr в специальный socket OS.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L331):**
 
   ```lm2
-  os\apr\os_sock_get(thesock := input_thesock; sock := input_sock)
+  os\apr\os_sock_get(input_thesock input_sock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4267,10 +4267,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Создайте socket из существующего дескриптора, а также локальных и удаленных address socket. Если вы знаете только дескриптор/дескриптор или если это не настоящий socket, используйте вместо него apr_os_sock_put().
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L966):**
 
   ```lm2
-  os\apr\os_sock_make(apr_sock := input_apr_sock; os_sock_info := input_os_sock_info; cont := input_cont)
+  os\apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4283,10 +4283,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Преобразуйте socket из type, специфичного для конкретной ОС, в type APR. Если sock указывает на NULL, socket будет создан из предоставленного пула. Если **sock не указывает на NULL, structure, на которую указывает sock, будет повторно использоваться и обновляться с использованием данного socket. Если это настоящий socket, лучше всего вызвать apr_os_sock_make() и предоставить APR дополнительную информацию о socket.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L984):**
 
   ```lm2
-  os\apr\os_sock_put(sock := input_sock; thesock := input_thesock; cont := input_cont)
+  os\apr\os_sock_put(input_sock input_thesock input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4299,7 +4299,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   Получить тему ID
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1083):**
 
   ```lm2
   os\apr\os_thread_current()
@@ -4317,10 +4317,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Результат:** ненулевое значение, если два thread равны, ноль в противном случае
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L41):**
 
   ```lm2
-  os\apr\os_thread_equal(tid1 := input_tid1; tid2 := input_tid2)
+  os\apr\os_thread_equal(input_tid1 input_tid2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4333,10 +4333,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   преобразовать thread в type ОС из type APR.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L882):**
 
   ```lm2
-  os\apr\os_thread_get(thethd := input_thethd; thd := input_thd)
+  os\apr\os_thread_get(input_thethd input_thd)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4349,10 +4349,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   преобразовать thread из type, специфичного для ОС, в type APR.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L999):**
 
   ```lm2
-  os\apr\os_thread_put(thd := input_thd; thethd := input_thethd; cont := input_cont)
+  os\apr\os_thread_put(input_thd input_thethd input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4365,10 +4365,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   преобразовать ключ частной memory thread в type, специфичный для ОС, из type APR.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L344):**
 
   ```lm2
-  os\apr\os_threadkey_get(thekey := input_thekey; key := input_key)
+  os\apr\os_threadkey_get(input_thekey input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4381,10 +4381,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   преобразовать ключ частной memory thread из type, специфичного для ОС, в type APR.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1014):**
 
   ```lm2
-  os\apr\os_threadkey_put(key := input_key; thekey := input_thekey; cont := input_cont)
+  os\apr\os_threadkey_put(input_key input_thekey input_cont)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4397,10 +4397,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Частное: модуль apr_uuid от apr-util, если он поддерживается платформой.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L107):**
 
   ```lm2
-  os\apr\os_uuid_get(uuid_data := input_uuid_data)
+  os\apr\os_uuid_get(input_uuid_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4426,10 +4426,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Добавьте элемент в список пропуска, используя существующую function сравнения, допускающую дубликаты. Если для списка пропуска не задана function сравнения, элемент не будет вставлен и будет возвращен NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L428):**
 
   ```lm2
-  os\apr\skiplist_add(sl := input_sl; data := input_data)
+  os\apr\skiplist_add(input_sl input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4442,10 +4442,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Добавьте элемент в список пропуска, используя указанную function сравнения, допускающую дубликаты.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L465):**
 
   ```lm2
-  os\apr\skiplist_add_compare(sl := input_sl; data := input_data; comp := input_comp)
+  os\apr\skiplist_add_compare(input_sl input_data input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4458,10 +4458,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Установите в качестве function индексирования указанные function сравнения и перестройте index. Если index уже существует, он не будет заменен и function сравнения не будут изменены.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L359):**
 
   ```lm2
-  os\apr\skiplist_add_index(sl := input_sl; XXX1 := input_XXX1; XXX2 := input_XXX2)
+  os\apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4474,10 +4474,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Выделите memory, используя тот же механизм, что и для списка пропуска. Если для apr_skiplist_init() был предоставлен пул, memory будет выделена из пула или из списка свободных ресурсов, поддерживаемого списком пропуска. В противном случае memory будет выделена с использованием function heap стандартной библиотеки C.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L652):**
 
   ```lm2
-  os\apr\skiplist_alloc(sl := input_sl; size := input_size)
+  os\apr\skiplist_alloc(input_sl input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4490,10 +4490,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Вернуть элемент узла списка пропуска
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1197):**
 
   ```lm2
-  os\apr\skiplist_element(iter := input_iter)
+  os\apr\skiplist_element(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4506,10 +4506,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Верните следующий соответствующий элемент в списке пропуска, используя текущую function сравнения.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L559):**
 
   ```lm2
-  os\apr\skiplist_find(sl := input_sl; data := input_data; iter := input_iter)
+  os\apr\skiplist_find(input_sl input_data input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4522,10 +4522,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Верните следующий соответствующий элемент в списке пропуска, используя указанную function сравнения.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L600):**
 
   ```lm2
-  os\apr\skiplist_find_compare(sl := input_sl; data := input_data; iter := input_iter; func := input_func)
+  os\apr\skiplist_find_compare(input_sl input_data input_iter input_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4538,10 +4538,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Освободите memory, используя тот же механизм, что и список пропуска. Если для apr_skiplist_init() был предоставлен пул, memory будет добавлена ​​в свободный список, поддерживаемый списком пропуска, и будет доступна для операций в списке пропуска или для других вызовов apr_skiplist_alloc(). В противном случае memory будет освобождена с помощью function heap стандартной библиотеки C.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L450):**
 
   ```lm2
-  os\apr\skiplist_free(sl := input_sl; mem := input_mem)
+  os\apr\skiplist_free(input_sl input_mem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4554,10 +4554,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Возвращает список, поддерживаемый абстракцией списка пропуска.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1186):**
 
   ```lm2
-  os\apr\skiplist_getlist(sl := input_sl)
+  os\apr\skiplist_getlist(input_sl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4570,10 +4570,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Возвращает высоту списка (количество путей пропуска) в O(1).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L67):**
 
   ```lm2
-  os\apr\skiplist_height(sl := input_sl)
+  os\apr\skiplist_height(input_sl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4586,10 +4586,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Вставить элемент в skip list, если такого элемента в нём ещё нет, используя существующую function сравнения. Если function сравнения для списка не задана, элемент не вставляется и возвращается NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L436):**
 
   ```lm2
-  os\apr\skiplist_insert(sl := input_sl; data := input_data)
+  os\apr\skiplist_insert(input_sl input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4602,10 +4602,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Вставьте элемент в список пропуска, используя указанную function сравнения, если он еще не существует.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L473):**
 
   ```lm2
-  os\apr\skiplist_insert_compare(sl := input_sl; data := input_data; comp := input_comp)
+  os\apr\skiplist_insert_compare(input_sl input_data input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4618,10 +4618,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Верните последний соответствующий элемент в списке пропуска, используя текущую function сравнения.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L567):**
 
   ```lm2
-  os\apr\skiplist_last(sl := input_sl; data := input_data; iter := input_iter)
+  os\apr\skiplist_last(input_sl input_data input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4634,10 +4634,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Верните последний соответствующий элемент в списке пропуска, используя указанную function сравнения.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L584):**
 
   ```lm2
-  os\apr\skiplist_last_compare(sl := input_sl; data := input_data; iter := input_iter; comp := input_comp)
+  os\apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4650,10 +4650,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Объедините два списка пропуска. XXX SEMANTICS
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1165):**
 
   ```lm2
-  os\apr\skiplist_merge(sl1 := input_sl1; sl2 := input_sl2)
+  os\apr\skiplist_merge(input_sl1 input_sl2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4666,10 +4666,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Возвращает следующий элемент в списке пропуска. Если iter указывает на значение NULL при записи, будет возвращен NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L629):**
 
   ```lm2
-  os\apr\skiplist_next(sl := input_sl; iter := input_iter)
+  os\apr\skiplist_next(input_sl input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4682,10 +4682,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Верните первый элемент в списке пропуска, оставив элемент в списке пропуска. NULL будет возвращен, если элементов нет.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1176):**
 
   ```lm2
-  os\apr\skiplist_peek(sl := input_sl)
+  os\apr\skiplist_peek(input_sl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4698,10 +4698,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Возвращает первый элемент в списке пропуска, удаляя элемент из списка пропуска. NULL будет возвращен, если элементов нет.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L382):**
 
   ```lm2
-  os\apr\skiplist_pop(sl := input_sl; myfree := input_myfree)
+  os\apr\skiplist_pop(input_sl input_myfree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4714,10 +4714,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Возвращает предопределенную максимальную высоту списка пропуска.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L73):**
 
   ```lm2
-  os\apr\skiplist_preheight(sl := input_sl)
+  os\apr\skiplist_preheight(input_sl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4730,10 +4730,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Вернуть предыдущий элемент в списке пропуска. Если iter указывает на значение NULL при записи, будет возвращен NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L637):**
 
   ```lm2
-  os\apr\skiplist_previous(sl := input_sl; iter := input_iter)
+  os\apr\skiplist_previous(input_sl input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4746,10 +4746,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Удалите элемент из списка пропуска, используя существующую function сравнения для поиска элемента. В случае дубликатов первая запись будет удалена. Если элемент не найден, будет возвращен 0. В противном случае будет возвращен heightXXX. Если для списка пропуска не задана function сравнения, элемент не будет удален и будет возвращен 0.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L491):**
 
   ```lm2
-  os\apr\skiplist_remove(sl := input_sl; data := input_data; myfree := input_myfree)
+  os\apr\skiplist_remove(input_sl input_data input_myfree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4762,10 +4762,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Удалите все элементы из списка пропуска.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L400):**
 
   ```lm2
-  os\apr\skiplist_remove_all(sl := input_sl; myfree := input_myfree)
+  os\apr\skiplist_remove_all(input_sl input_myfree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4778,10 +4778,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Удалите элемент из списка пропуска, используя указанную function сравнения для поиска элемента. В случае дубликатов первая запись будет удалена. Если элемент не найден, будет возвращен 0. В противном случае будет возвращен heightXXX.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L526):**
 
   ```lm2
-  os\apr\skiplist_remove_compare(sl := input_sl; data := input_data; myfree := input_myfree; comp := input_comp)
+  os\apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4794,10 +4794,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Удалить узел из списка пропуска.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L615):**
 
   ```lm2
-  os\apr\skiplist_remove_node(sl := input_sl; iter := input_iter; myfree := input_myfree)
+  os\apr\skiplist_remove_node(input_sl input_iter input_myfree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4810,10 +4810,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Добавьте элемент в список пропуска, используя существующую function сравнения, удалив существующие дубликаты. Если для списка пропуска не задана function сравнения, элемент не будет вставлен, не будет заменен и будет возвращен NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L507):**
 
   ```lm2
-  os\apr\skiplist_replace(sl := input_sl; data := input_data; myfree := input_myfree)
+  os\apr\skiplist_replace(input_sl input_data input_myfree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4826,10 +4826,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Добавьте элемент в список пропуска, используя указанную function сравнения, удалив существующие дубликаты. Если для списка пропуска не задана function сравнения, элемент не будет вставлен, не будет заменен и будет возвращен NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L544):**
 
   ```lm2
-  os\apr\skiplist_replace_compare(sl := input_sl; data := input_data; myfree := input_myfree; comp := input_comp)
+  os\apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4842,10 +4842,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Возвращает размер списка (количество элементов) в O(1).
 
-  **Форма вызова:**
+  **Форма вызова [`apr_skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L83):**
 
   ```lm2
-  os\apr\skiplist_size(sl := input_sl)
+  os\apr\skiplist_size(input_sl)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4866,10 +4866,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L1865)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L1865):**
 
   ```lm2
-  os\gb\char_first_occurence(str := input_str; c := input_c)
+  os\gb\char_first_occurence(input_str input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4880,10 +4880,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L1761)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L1761):**
 
   ```lm2
-  os\gb\char_is_alpha(c := input_c)
+  os\gb\char_is_alpha(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4894,10 +4894,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L1766)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L1766):**
 
   ```lm2
-  os\gb\char_is_alphanumeric(c := input_c)
+  os\gb\char_is_alphanumeric(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4908,10 +4908,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L1771)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L1771):**
 
   ```lm2
-  os\gb\char_is_digit(c := input_c)
+  os\gb\char_is_digit(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4922,10 +4922,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L1776)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L1776):**
 
   ```lm2
-  os\gb\char_is_hex_digit(c := input_c)
+  os\gb\char_is_hex_digit(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4936,10 +4936,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L1781)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_char_is_space`](../../docs/core_catalog/bindings/os.lm2#L1781):**
 
   ```lm2
-  os\gb\char_is_space(c := input_c)
+  os\gb\char_is_space(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4950,10 +4950,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L1871)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L1871):**
 
   ```lm2
-  os\gb\char_last_occurence(str := input_str; c := input_c)
+  os\gb\char_last_occurence(input_str input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4966,10 +4966,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова:**
+  **Форма вызова [`gb_char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L1747):**
 
   ```lm2
-  os\gb\char_to_lower(c := input_c)
+  os\gb\char_to_lower(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4980,10 +4980,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L1752)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L1752):**
 
   ```lm2
-  os\gb\char_to_upper(c := input_c)
+  os\gb\char_to_upper(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4994,10 +4994,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1790)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1790):**
 
   ```lm2
-  os\gb\digit_to_int(c := input_c)
+  os\gb\digit_to_int(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5008,10 +5008,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1795)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L1795):**
 
   ```lm2
-  os\gb\hex_digit_to_int(c := input_c)
+  os\gb\hex_digit_to_int(input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5022,10 +5022,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1853)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1853):**
 
   ```lm2
-  os\gb\i64_to_str(value := input_value; string := input_string; base := input_base)
+  os\gb\i64_to_str(input_value input_string input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5036,10 +5036,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1921)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L1921):**
 
   ```lm2
-  os\gb\u64_to_str(value := input_value; string := input_string; base := input_base)
+  os\gb\u64_to_str(input_value input_string input_base)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5050,10 +5050,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2228)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2228):**
 
   ```lm2
-  os\gb\ucs2_to_utf8(buffer := input_buffer; len := input_len; str := input_str)
+  os\gb\ucs2_to_utf8(input_buffer input_len input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5064,10 +5064,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L1669)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L1669):**
 
   ```lm2
-  os\gb\ucs2_to_utf8_buf(str := input_str)
+  os\gb\ucs2_to_utf8_buf(input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5080,10 +5080,10 @@ Skip list хранит элементы в заданном порядке ср�
 
   Пара прототипов function на случай, если на какой-то платформе их нет.
 
-  **Форма вызова:**
+  **Форма вызова [`strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L96):**
 
   ```lm2
-  os\apr\strcasecmp(a := input_a; b := input_b)
+  os\apr\strcasecmp(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5094,10 +5094,10 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L151)
 
-  **Форма вызова:**
+  **Форма вызова [`strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L151):**
 
   ```lm2
-  os\apr\strncasecmp(a := input_a; b := input_b; n := input_n)
+  os\apr\strncasecmp(input_a input_b input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5119,7 +5119,7 @@ Examples:
         char: c
         return: char
         run:
-            return: os\char_to_lower(c := c)
+            return: os\char_to_lower(c)
 ```
 
 Нативные входы этого примера:
@@ -5152,10 +5152,10 @@ Examples:
 
   type распределения: выделить, бесплатно, free_all, изменить размер.
 
-  **Форма вызова:**
+  **Форма вызова [`gb_scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2364):**
 
   ```lm2
-  os\gb\scratch_allocator(s := input_s)
+  os\gb\scratch_allocator(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5166,10 +5166,10 @@ Examples:
 
 - [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L1943)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L1943):**
 
   ```lm2
-  os\gb\scratch_allocator_proc(allocator_data := input_allocator_data; type := input_type; size := input_size; alignment := input_alignment; old_memory := input_old_memory; old_size := input_old_size; flags := input_flags)
+  os\gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5180,10 +5180,10 @@ Examples:
 
 - [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2189)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2189):**
 
   ```lm2
-  os\gb\scratch_memory_is_in_use(s := input_s; ptr := input_ptr)
+  os\gb\scratch_memory_is_in_use(input_s input_ptr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5194,10 +5194,10 @@ Examples:
 
 - [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2305)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2305):**
 
   ```lm2
-  os\gb\temp_arena_memory_begin(arena := input_arena)
+  os\gb\temp_arena_memory_begin(input_arena)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5208,10 +5208,10 @@ Examples:
 
 - [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L1580)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L1580):**
 
   ```lm2
-  os\gb\temp_arena_memory_end(tmp_mem := input_tmp_mem)
+  os\gb\temp_arena_memory_end(input_tmp_mem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5222,10 +5222,10 @@ Examples:
 
 - [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L1955)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L1955):**
 
   ```lm2
-  os\gb\vm_alloc(addr := input_addr; size := input_size)
+  os\gb\vm_alloc(input_addr input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5236,10 +5236,10 @@ Examples:
 
 - [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L1600)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_vm_free`](../../docs/core_catalog/bindings/os.lm2#L1600):**
 
   ```lm2
-  os\gb\vm_free(vm := input_vm)
+  os\gb\vm_free(input_vm)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5259,10 +5259,10 @@ Examples:
 
 - [`os\video_mode`](../../docs/core_catalog/bindings/os.lm2#L1619)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_video_mode`](../../docs/core_catalog/bindings/os.lm2#L1619):**
 
   ```lm2
-  os\gb\video_mode(width := input_width; height := input_height; bits_per_pixel := input_bits_per_pixel)
+  os\gb\video_mode(input_width input_height input_bits_per_pixel)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5273,10 +5273,10 @@ Examples:
 
 - [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L1590)
 
-  **Форма вызова:**
+  **Форма вызова [`gb_video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L1590):**
 
   ```lm2
-  os\gb\video_mode_is_valid(mode := input_mode)
+  os\gb\video_mode_is_valid(input_mode)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

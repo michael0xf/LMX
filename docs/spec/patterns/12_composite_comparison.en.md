@@ -12,7 +12,7 @@ A finite acyclic binary tree: each internal node has exactly two children, and d
 
 ## LMX architecture
 
-The Leaf and Pair structures reproduce the two roles of the Python prototype. Pair does not identify the specific child kind: it calls the same total method. `merge` combines the model with an explicitly supplied value structure and produces a field stream. The core operation `derive(base; extension)` performs the same `(merge(base; extension))` and returns the assembled instance. It requires no import; the core source is shown separately in [structures.lmx](LMX_Fn_Receivers/src/structures.lmx). The left/right fields are populated under the ordinary rules of one merge; the receiving variable does not participate in the merge. Both sources are processed as standard CODE arguments. [Field streams and grouping](../LMX_semantics.en.md#stream-or-group) A binary tree needs neither a variable-length container nor length.
+The Leaf and Pair structures reproduce the two roles of the Python prototype. Pair does not identify the specific child kind: it calls the same total method. `merge` combines the model with an explicitly supplied value structure and produces a field stream. The core operation `derive(base extension)` performs the same `(merge(base extension))` and returns the assembled instance. It requires no import; the core source is shown separately in [structures.lmx](LMX_Fn_Receivers/src/structures.lmx). The left/right fields are populated under the ordinary rules of one merge; the receiving variable does not participate in the merge. Both sources are processed as standard CODE arguments. [Field streams and grouping](../LMX_semantics.en.md#stream-or-group) A binary tree needs neither a variable-length container nor length.
 
 The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
 
@@ -51,11 +51,11 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a derive(@Leaf; (int: value 2))
-        @: b derive(@Leaf; (int: value 3))
-        @: c derive(@Leaf; (int: value 5))
-        @: inner derive(@Pair; (@: left b; @: right c))
-        @: tree derive(@Pair; (@: left a; @: right inner))
+        @: a derive(@Leaf, (int: value 2))
+        @: b derive(@Leaf, (int: value 3))
+        @: c derive(@Leaf, (int: value 5))
+        @: inner derive(@Pair, (@: left b; @: right c))
+        @: tree derive(@Pair, (@: left a; @: right inner))
         return: tree\total()
 ```
 External invocation: `Pair\demo()`. It is excluded from the measurement.
@@ -329,4 +329,4 @@ Online examples were used to check the pattern's roles. The programs shown are i
 
 ### A small variation without repeating the listing
 
-`derive(base; overlay)` can be replaced with `(merge(base; overlay))` on the five node-creation lines. The remaining lines and the algorithm are identical, so a second full listing is omitted.
+`derive(base overlay)` can be replaced with `(merge(base overlay))` on the five node-creation lines. The remaining lines and the algorithm are identical, so a second full listing is omitted.

@@ -44,7 +44,7 @@ BufferMake:
             i += 1
         []int: current [copy(cells)]
         []int: next []
-        sys\resize(next; length(cells))
+        sys\resize(next, length(cells))
         @: state (@: current 0; @: next 0)
         state\current := @current
         state\next := @next
@@ -83,12 +83,12 @@ Evolve:
     return: @
     run:
         throws: copy(@BufferMake\make\throws)
-        @: state BufferMake\make(cells; steps)
+        @: state BufferMake\make(cells steps)
         int: tick 0
         while: tick < steps
             int: i 0
             while: i < length(cells)
-                state\next[i] := Ring\value(state; i)
+                state\next[i] := Ring\value(state i)
                 i += 1
             Publish\swap(state)
             tick += 1
@@ -105,7 +105,7 @@ Fill:
     int: index
     return: @
     cell:
-        state\next[index] := Ring\value(state; index)
+        state\next[index] := Ring\value(state index)
         return: state
 
 Generation:
@@ -114,7 +114,7 @@ Generation:
     return: @
     advance:
         throws: copy(@foldl\throws) copy(@range\throws)
-        foldl(range(0; length(state\current)); state; @Fill\cell)
+        foldl(range(0, length(state\current)), state, @Fill\cell)
         return: Publish\swap(state)
 
 Evolve:
@@ -123,8 +123,8 @@ Evolve:
     return: @
     run:
         throws: copy(@BufferMake\make\throws) copy(@foldl\throws) copy(@range\throws)
-        @: initial BufferMake\make(cells; steps)
-        @: state foldl(range(0; steps); initial; @Generation\advance)
+        @: initial BufferMake\make(cells steps)
+        @: state foldl(range(0 steps), initial, @Generation\advance)
         return: state\current
 ```
 
@@ -136,7 +136,7 @@ Evolve:
 
 Здесь «функциональный» обозначает композицию обходов, а не чистоту без эффектов: наблюдаемый контракт паттерна включает публикацию и переиспользование буферов. Замена механизма на новый неизменяемый массив при каждом поколении дала бы другую политику памяти. Эта подмена в сравнение не включена.
 
-Операционный вызов после запуска корня: `Evolve\run([1 0 0 0 0]; 1)`. Обмен `(state\current state\next) := state\next state\current` использует обычное связывание левой группы; новая специальная обработка скобок не вводится.
+Операционный вызов после запуска корня: `Evolve\run([1 0 0 0 0], 1)`. Обмен `(state\current state\next) := state\next state\current` использует обычное связывание левой группы; новая специальная обработка скобок не вводится.
 
 ## C++
 
@@ -233,8 +233,8 @@ A binary ring evolves synchronously from two neighbours of the previous generati
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 917 | 58 |
-| LMX — функциональный | 1166 | 66 |
+| LMX — процедурный | 915 | 58 |
+| LMX — функциональный | 1163 | 66 |
 | C++ | 516 | 19 |
 | Go | <span style="color:#176233"><u>478</u></span> | 28 |
 

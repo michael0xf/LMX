@@ -4,18 +4,20 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_4b1df25f0240a045"></a>
 ## `jo_write_mpeg`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `FILE *` | Параметр исходного C-объявления. |
-| `rgbx` | `const unsigned char *` | Параметр исходного C-объявления. |
-| `width` | `int` | Параметр исходного C-объявления. |
-| `height` | `int` | Параметр исходного C-объявления. |
-| `fps` | `int` | Параметр исходного C-объявления. |
+| `fp` | `@c.FILE` | — |
+| `rgbx` | `c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2` | — |
+| `width` | `int` | — |
+| `height` | `int` | — |
+| `fps` | `int` | — |
 
 ```c
 extern void jo_write_mpeg ( FILE * fp , const unsigned char * rgbx , int width , int height , int fps )
@@ -27,10 +29,10 @@ extern void jo_write_mpeg ( FILE * fp , const unsigned char * rgbx , int width ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`jo_write_mpeg`](../video.lm2#L2026):**
 
 ```lm2
-video\jo_mpeg\jo_write_mpeg(fp := input_fp; rgbx := input_rgbx; width := input_width; height := input_height; fps := input_fps)
+video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

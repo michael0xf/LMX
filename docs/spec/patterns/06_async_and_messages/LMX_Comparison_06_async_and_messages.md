@@ -1,6 +1,6 @@
 # Асинхронность, исполнители и Message
 
-Редакция 5 декабря 2026 года. Полные размеры листингов.
+Редакция 7 декабря 2026 года. Полные размеры листингов.
 
 ## Асинхронность, исполнители и Message
 
@@ -13,16 +13,16 @@
 | 060 | Actor Model | <span style="color:#176233"><u>100</u></span> | 141 | 144 | Сценарий |
 | 061 | Active Object | <span style="color:#176233"><u>143</u></span> | 247 | 194 | Сценарий |
 | 062 | Reactor | <span style="color:#176233"><u>100</u></span> | 157 | 168 | Сценарий |
-| 063 | Proactor | 140 | 214 | <span style="color:#176233"><u>106</u></span> | Сценарий |
-| 064 | Future / Promise | 268 | <span style="color:#176233"><u>256</u></span> | 292 | Сценарий |
+| 063 | Proactor | 138 | 214 | <span style="color:#176233"><u>106</u></span> | Сценарий |
+| 064 | Future / Promise | 267 | <span style="color:#176233"><u>256</u></span> | 292 | Сценарий |
 | 071 | Half-Sync / Half-Async | <span style="color:#176233"><u>174</u></span> | 205 | 259 | Сценарий |
 | 088 | Structured Concurrency | <span style="color:#176233"><u>316</u></span> | 517 | 602 | Сценарий |
 | 089 | Supervision Tree | 205 | <span style="color:#176233"><u>181</u></span> | 269 | Сценарий |
 | 090 | MapReduce | <span style="color:#176233"><u>216</u></span> | 290 | 267 | Сценарий |
-| 109 | Request-Response / Ask | 907 | <span style="color:#176233"><u>799</u></span> | 1024 | Сценарий |
-| 110 | Become / Selective Stash | 1072 | <span style="color:#176233"><u>936</u></span> | 1120 | Сценарий |
-| 111 | Phased Message Lifecycle | 1482 | <span style="color:#176233"><u>1233</u></span> | 1858 | Сценарий |
-| 112 | External Blocking Adapter | <span style="color:#176233"><u>837</u></span> | 1031 | 1109 | Сценарий |
+| 109 | Request-Response / Ask | 901 | <span style="color:#176233"><u>799</u></span> | 1024 | Сценарий |
+| 110 | Become / Selective Stash | 1067 | <span style="color:#176233"><u>936</u></span> | 1120 | Сценарий |
+| 111 | Phased Message Lifecycle | 1478 | <span style="color:#176233"><u>1233</u></span> | 1858 | Сценарий |
+| 112 | External Blocking Adapter | <span style="color:#176233"><u>832</u></span> | 1031 | 1109 | Сценарий |
 
 Go показывает каналы и goroutine, Erlang — изолированные процессы, mail и OTP supervision. Это характерные контроли для Message-модели LMX. Сравнения явно различают логического исполнителя, OS thread, readiness и завершение I/O.
 

@@ -222,14 +222,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Reducer:\n    int: state\n    int: delta\n    return: int\n    reduce:\n        return: state + delta\n\nStore:\n    int: state 0\n    int: delta\n    dispatch:\n        node\\state := Reducer\\reduce(node\\state; delta)\n\nDemo:\n    return: int\n    run:\n        Store\\state := 0\n        Store\\dispatch(delta := 2)\n        int: previous Store\\state\n        Store\\dispatch(delta := 3)\n        return: previous * 10 + Store\\state\n",
+          "code": "Reducer:\n    int: state\n    int: delta\n    return: int\n    reduce:\n        return: state + delta\n\nStore:\n    int: state 0\n    int: delta\n    dispatch:\n        node\\state := Reducer\\reduce(node\\state delta)\n\nDemo:\n    return: int\n    run:\n        Store\\state := 0\n        Store\\dispatch(delta := 2)\n        int: previous Store\\state\n        Store\\dispatch(delta := 3)\n        return: previous * 10 + Store\\state\n",
           "notes_ru": "Вызов Demo\\run(). Редуктор чист в данном примере; изменяется только ссылка/значение store. Состояние — скаляр, поэтому старое значение сохраняется обычным копированием.",
           "notes_en": "Call Demo\\run(). The reducer is pure in this example; only the store changes. Scalar state retains its previous value by ordinary value copying.",
           "metrics": {
-            "characters": 273,
+            "characters": 272,
             "nonblank_lines": 19,
-            "utf8_bytes": 412,
-            "sha256": "6de2e9fa3d57136dc9261c868eaf71e6c6fbf2b0f4f11f8a9632bd8ce7d909b0"
+            "utf8_bytes": 411,
+            "sha256": "5f959f4879912da97b32ca35c113b20ccc2f7e49ef05a5756694439ed61ee844"
           }
         },
         {
@@ -288,14 +288,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Front:\n    int: admitted\n    int: route\n    return: int\n    handle:\n        if: admitted = 0\n            return: 403\n        if: route = 1\n            return: 200\n        return: 404\n    demo:\n        return: handle(1; 1)\n",
+          "code": "Front:\n    int: admitted\n    int: route\n    return: int\n    handle:\n        if: admitted = 0\n            return: 403\n        if: route = 1\n            return: 200\n        return: 404\n    demo:\n        return: handle(1 1)\n",
           "notes_ru": "Вызов Front\\demo(). Это принимающее ядро HTTP-профиля: провайдер декодирует application/lmx в Message, нормализует endpoint/route и выполняет admission до вызова handle. Числа — результаты выбранного тестового response-mapping.",
           "notes_en": "Call Front\\demo(). This is the receiving core of the HTTP profile: its provider decodes application/lmx into a Message, normalizes endpoint/route, and performs admission before handle. Numbers are the test response mapping.",
           "metrics": {
-            "characters": 120,
+            "characters": 119,
             "nonblank_lines": 12,
-            "utf8_bytes": 222,
-            "sha256": "00daa19789c7d0c7181f546ee6e8739e16b0170a7d6e7afc87603fee173078c1"
+            "utf8_bytes": 221,
+            "sha256": "9933945c2273214e112fc65f0ba49d81ae977110df1cb7e2d09461373ab497f7"
           }
         },
         {

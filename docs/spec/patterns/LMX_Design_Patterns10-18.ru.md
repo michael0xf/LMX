@@ -34,13 +34,13 @@
 | Chain of Responsibility | 309 | 297 | 549 | 361 | 461 | 437 | 441 | 434 |
 | Composite | 301 | 295 | 480 | 453 | 469 | 499 | 312 | 379 |
 | Proxy | 198 | 181 | 346 | 209 | 274 | 256 | 217 | 220 |
-| Facade | 209 | 204 | 274 | 236 | 286 | 316 | 244 | 235 |
+| Facade | 205 | 204 | 274 | 236 | 286 | 316 | 244 | 235 |
 | Builder | 360 | 499 | 574 | 436 | 581 | 514 | 543 | 565 |
 | Prototype | 181 | 209 | 280 | 165 | 273 | 219 | 199 | 225 |
 | Memento | 343 | 396 | 460 | 381 | 450 | 440 | 450 | 456 |
-| Bridge | 319 | 320 | 645 | 399 | 487 | 490 | 413 | 425 |
-| **Сумма** | **2493** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
-| **Сумма / LMX** | 1.000× | 1.063× | 1.578× | 1.182× | 1.423× | 1.385× | 1.261× | 1.315× |
+| Bridge | 315 | 320 | 645 | 399 | 487 | 490 | 413 | 425 |
+| **Сумма** | **2485** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
+| **Сумма / LMX** | 1.000× | 1.067× | 1.583× | 1.186× | 1.428× | 1.390× | 1.265× | 1.320× |
 
 ## 10. State — Состояние
 
@@ -103,7 +103,7 @@ chain:
         int: result dispatch(-2)
         result += dispatch(4)
         result += dispatch(3)
-        result += dispatch(-2; @even; @negative)
+        result += dispatch(-2, @even, @negative)
         return: result
 ```
 **Вызов:** `chain\demo()`. **Ожидаемый результат: 5.**
@@ -134,14 +134,14 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a derive(@Leaf; (int: value 2))
-        @: b derive(@Leaf; (int: value 3))
-        @: c derive(@Leaf; (int: value 5))
-        @: inner derive(@Pair; (@: left b; @: right c))
-        @: tree derive(@Pair; (@: left a; @: right inner))
+        @: a derive(@Leaf, (int: value 2))
+        @: b derive(@Leaf, (int: value 3))
+        @: c derive(@Leaf, (int: value 5))
+        @: inner derive(@Pair, (@: left b; @: right c))
+        @: tree derive(@Pair, (@: left a; @: right inner))
         return: tree\total()
 ```
-`derive(base; extension)` является операцией текущего ядра и возвращает тот же собранный результат merge. Основной вариант содержит 296 символов; [процедурный эквивалент в 301 символ](12_composite_comparison.md#небольшое-отличие-без-повторного-листинга) сохранён рядом.
+`derive(base extension)` является операцией текущего ядра и возвращает тот же собранный результат merge. Основной вариант содержит 296 символов; [процедурный эквивалент в 301 символ](12_composite_comparison.md#небольшое-отличие-без-повторного-листинга) сохранён рядом.
 
 **Вызов:** `Pair\demo()`. **Ожидаемый результат: 10.**
 
@@ -170,11 +170,11 @@ Pair:
     total:
         return: left\total() + right\total()
     demo:
-        @: a (merge(@Leaf; (int: value 2)))
-        @: b (merge(@Leaf; (int: value 3)))
-        @: c (merge(@Leaf; (int: value 5)))
-        @: inner (merge(@Pair; (@: left b; @: right c)))
-        @: tree (merge(@Pair; (@: left a; @: right inner)))
+        @: a (merge(@Leaf, (int: value 2)))
+        @: b (merge(@Leaf, (int: value 3)))
+        @: c (merge(@Leaf, (int: value 5)))
+        @: inner (merge(@Pair, (@: left b; @: right c)))
+        @: tree (merge(@Pair, (@: left a; @: right inner)))
         return: tree\total()
 ```
 ## 13. Proxy — контроль перед обращением к службе
@@ -224,17 +224,17 @@ checkout:
     fee:
         return: weight * 2 + zone * 5
     quote:
-        return: subtotal(quantity; price) + fee(weight := weight; zone := zone)
+        return: subtotal(quantity price) + fee(weight := weight, zone := zone)
     demo:
-        return: quote(3; 10; 2; 1)
+        return: quote(3 10 2 1)
 ```
 **Вызов:** `checkout\demo()`. **Ожидаемый результат: 39.**
 
-quote(3; 10; 2; 1) получает subtotal = 30 и fee = 9, затем возвращает 39. Дополнительный сценарий quote(1; 8; 3; 2) возвращает 24.
+quote(3 10 2 1) получает subtotal = 30 и fee = 9, затем возвращает 39. Дополнительный сценарий quote(1 8 3 2) возвращает 24.
 
 Фасад координирует две самостоятельно вызываемые операции расчёта товаров и доставки. Им не нужны отдельные namespace или классы, чтобы оставаться отдельными операциями: как и в Python, они собраны в одну группу. Оплаты, складских транзакций и правил округления в задаче нет.
 
-**LMX: 209** непробельных символов. [Сравнение на восьми языках](14_facade_comparison.md).
+**LMX: 205** непробельных символов. [Сравнение на восьми языках](14_facade_comparison.md).
 
 [Refactoring.Guru — Facade in Python, conceptual example](https://refactoring.guru/design-patterns/facade/python/example)
 
@@ -257,7 +257,7 @@ Rectangle:
         set_height:
             node\height := value
         finish:
-            return: (merge(@Rectangle; ()))
+            return: (merge(@Rectangle, ()))
     ---
     demo:
         builder\set_width(3)
@@ -292,8 +292,8 @@ Point:
         return: x * 10 + y
     demo:
         throws: ReceiverParent
-        @: original bindFields(@Point\score; (int: x 7))
-        @: replica bindFields(original; (int: y 9))
+        @: original bindFields(@Point\score, (int: x 7))
+        @: replica bindFields(original, (int: y 9))
         return: original() + replica()
 ```
 **Вызов:** `Point\demo()`. **Ожидаемый результат: 153.**
@@ -319,10 +319,10 @@ Point:
     score:
         return: x * 10 + y
     demo:
-        @: original (merge(@Point; ()))
+        @: original (merge(@Point, ()))
         original := parent(original\score)
         original\x := 7
-        @: replica (merge(original; ()))
+        @: replica (merge(original, ()))
         replica := parent(replica\score)
         replica\y := 9
         return: original\score() + replica\score()
@@ -346,7 +346,7 @@ Editor:
         @: snapshot
         return: Editor
         save:
-            return: (merge(@Editor; ()))
+            return: (merge(@Editor, ()))
         restore:
             node\state := snapshot\state
     ---
@@ -392,13 +392,13 @@ bridge:
     demo:
         @: control @basic
         @: output @radio
-        int: total control(4; output)
+        int: total control(4 output)
         output := @speaker
-        total += control(4; output)
+        total += control(4 output)
         control := @boost
-        total += control(4; output)
+        total += control(4 output)
         output := @radio
-        return: total + control(4; output)
+        return: total + control(4 output)
 ```
 **Вызов:** `bridge\demo()`. **Ожидаемый результат: 45.**
 
@@ -406,7 +406,7 @@ bridge:
 
 Это функциональная запись Bridge: независимые семейства абстракций и реализаций выражены функциями, а не обязательными иерархиями классов. Обе оси показаны в demo; пример не сводится к единственной функции с одной заменяемой стратегией. Возвращаемые числа моделируют действие устройства, реальных драйверов здесь нет.
 
-**LMX: 319** непробельных символов. [Сравнение на восьми языках](18_bridge_comparison.md).
+**LMX: 315** непробельных символов. [Сравнение на восьми языках](18_bridge_comparison.md).
 
 [Refactoring.Guru — Bridge in Python, conceptual example](https://refactoring.guru/design-patterns/bridge/python/example)
 

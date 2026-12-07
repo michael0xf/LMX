@@ -9,7 +9,7 @@ C99CallbackAdapters_base_libsodium:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_libsodium\Callbacks\buf; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_libsodium\capi_cd41d8be83ff90cc; sourceId := "capi_cd41d8be83ff90cc"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_libsodium\Callbacks\buf, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_libsodium\capi_cd41d8be83ff90cc, sourceId := "capi_cd41d8be83ff90cc", context := context, owner := owner, lifetime := lifetime)
         ---
         close:
             @C99Signatures_base_libsodium\Callbacks\close: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_base_libsodium:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_libsodium\Callbacks\close; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_libsodium\capi_37093c0f52ef97e9; sourceId := "capi_37093c0f52ef97e9"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_libsodium\Callbacks\close, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_libsodium\capi_37093c0f52ef97e9, sourceId := "capi_37093c0f52ef97e9", context := context, owner := owner, lifetime := lifetime)
         ---
         implementation_name:
             @C99Signatures_base_libsodium\Callbacks\implementation_name: target
@@ -31,7 +31,7 @@ C99CallbackAdapters_base_libsodium:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_libsodium\Callbacks\implementation_name; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_libsodium\capi_e6235e53ebea20a1; sourceId := "capi_e6235e53ebea20a1"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_libsodium\Callbacks\implementation_name, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_libsodium\capi_e6235e53ebea20a1, sourceId := "capi_e6235e53ebea20a1", context := context, owner := owner, lifetime := lifetime)
         ---
         random:
             @C99Signatures_base_libsodium\Callbacks\random: target
@@ -42,7 +42,7 @@ C99CallbackAdapters_base_libsodium:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_libsodium\Callbacks\random; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_libsodium\capi_3c5acfe9f9a9ac1e; sourceId := "capi_3c5acfe9f9a9ac1e"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_libsodium\Callbacks\random, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_libsodium\capi_3c5acfe9f9a9ac1e, sourceId := "capi_3c5acfe9f9a9ac1e", context := context, owner := owner, lifetime := lifetime)
         ---
         sodium_set_misuse_handler__arg_handler:
             @C99Signatures_base_libsodium\Callbacks\sodium_set_misuse_handler__arg_handler: target
@@ -53,7 +53,7 @@ C99CallbackAdapters_base_libsodium:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_libsodium\Callbacks\sodium_set_misuse_handler__arg_handler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_libsodium\capi_39977212e73887f4_arg0; sourceId := "capi_39977212e73887f4"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_libsodium\Callbacks\sodium_set_misuse_handler__arg_handler, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_libsodium\capi_39977212e73887f4_arg0, sourceId := "capi_39977212e73887f4", context := context, owner := owner, lifetime := lifetime)
         ---
         stir:
             @C99Signatures_base_libsodium\Callbacks\stir: target
@@ -64,7 +64,7 @@ C99CallbackAdapters_base_libsodium:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_libsodium\Callbacks\stir; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_libsodium\capi_c69c6d9922dead76; sourceId := "capi_c69c6d9922dead76"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_libsodium\Callbacks\stir, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_libsodium\capi_c69c6d9922dead76, sourceId := "capi_c69c6d9922dead76", context := context, owner := owner, lifetime := lifetime)
         ---
         uniform:
             @C99Signatures_base_libsodium\Callbacks\uniform: target
@@ -75,7 +75,7 @@ C99CallbackAdapters_base_libsodium:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_libsodium\Callbacks\uniform; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_libsodium\capi_073649e3d2f5189d; sourceId := "capi_073649e3d2f5189d"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_base_libsodium\Callbacks\uniform, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_base_libsodium\capi_073649e3d2f5189d, sourceId := "capi_073649e3d2f5189d", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_base_libsodium:
     Callbacks:

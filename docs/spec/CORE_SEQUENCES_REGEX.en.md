@@ -368,23 +368,23 @@ TYPE from a sized source [5]T. A dynamic result with capacity=length needs no ex
 
 | Receivers | Contract |
 | --- | --- |
-| `map(items; transform)` | One ordinary callback per item; reference-array of result records |
-| `filter(items; accepts)` | Stable selection preserving the actual element storage profile |
-| `foldl(items; seed; step)` | Left fold; empty source returns seed |
-| `scanl(items; seed; step)` | Seed followed by all accumulated result records |
-| `zip(first; second)` / `zipWith(first; second; combine)` | Pair/combine up to the shorter length; unlike equal-length array arithmetic |
+| `map(items transform)` | One ordinary callback per item; reference-array of result records |
+| `filter(items accepts)` | Stable selection preserving the actual element storage profile |
+| `foldl(items seed step)` | Left fold; empty source returns seed |
+| `scanl(items seed step)` | Seed followed by all accumulated result records |
+| `zip(first second)` / `zipWith(first second combine)` | Pair/combine up to the shorter length; unlike equal-length array arithmetic |
 | `traverse`, `bind`, `list`, `groupBy`, `transpose` | Existing container meaning, now accepting dense and reference sources through shared access |
 | `select`, `omit`, `reorder` | Physical indices; selection preserves storage profile; reorder requires a full permutation |
 | `project` | Selection followed by deep merge composition under one shared graph map |
-| `range(start; stop; step := 1)` | Materialized half-open range through an explicit step/order profile; the default exact-integer profile retains dense int output and checked extent |
-| `slice(source; begin; end)` | Existing strict half-open interval profile |
-| `slice(source; spec)` / `source[start:stop:step]` | Common normalized strided selection, signed slice bounds and distinct omitted endpoints; [contract](TERNARY_AND_SLICES.en.md#slice-contract) |
+| `range(start, stop, step := 1)` | Materialized half-open range through an explicit step/order profile; the default exact-integer profile retains dense int output and checked extent |
+| `slice(source begin end)` | Existing strict half-open interval profile |
+| `slice(source spec)` / `source[start:stop:step]` | Common normalized strided selection, signed slice bounds and distinct omitted endpoints; [contract](TERNARY_AND_SLICES.en.md#slice-contract) |
 | `reverse(source)` | New container in reverse physical order |
 | `concat(parts)` | Same dense T when all parts have the same dense T; otherwise a reference-array |
-| `compress(source; mask)` | Same-length int truth mask, stable selection |
+| `compress(source mask)` | Same-length int truth mask, stable selection |
 | `any`, `all`, `index`, `count` | Ordinary predicate calls in order; early stop where specified; index returns Maybe of an int index, none() when absent |
 | `replaceRange`, `append`, `insert`, `deleteAt` | Explicit mutation, same target descriptor returned |
-| `splice(target; begin; end; values)` | Same interval mutation, fresh removed-elements snapshot preserving the target's actual element type and storage profile |
+| `splice(target begin end values)` | Same interval mutation, fresh removed-elements snapshot preserving the target's actual element type and storage profile |
 
 Exact bounds, defaults, empty cases, and failure names are defined in the [sequence specification](#sequences-details) and the [implementation contract](patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md). Public names are direct kernel receivers. There is no `toArray` conversion family and no separate user collection kind.
 
@@ -392,7 +392,7 @@ Callbacks receive one explicit actual for map/filter/query and two for fold/scan
 
 ### Mutation and graph editing
 
-`replaceRange(target; begin; end; values)` replaces the half-open interval `[begin,end)` with the immediate pre-write insertion values and returns the **same target descriptor**. The new `splice(target; begin; end; values)` performs that same mutation but returns a **fresh outer container of the removed pre-write elements**. These are separate ordinary receiver names. See the [naming contract differences](NAMING_2026-11-22.md#1-sequences-and-mutation).
+`replaceRange(target begin end values)` replaces the half-open interval `[begin,end)` with the immediate pre-write insertion values and returns the **same target descriptor**. The new `splice(target begin end values)` performs that same mutation but returns a **fresh outer container of the removed pre-write elements**. These are separate ordinary receiver names. See the [naming contract differences](NAMING_2026-11-22.md#1-sequences-and-mutation).
 
 Both entrances first validate bounds, resulting size, source kind, and all dense-target admissions. Overlapping insertion values and the removed interval needed by `splice` are stabilized before the first write or resize that could change them. Thus appending A to itself duplicates its original elements once. Commit runs no user converter or callback. Range/type errors leave target unchanged; already evaluated actual effects and resource failures do not acquire general transactional rollback.
 
@@ -405,7 +405,7 @@ Code is the same editable graph. These operations can inspect or edit its immedi
 <a id="sequences-details"></a>
 ### Exact sequence contracts
 
-`unique(items; same := 0)` preserves the first representative of each equality
+`unique(items, same := 0)` preserves the first representative of each equality
 class and its original order in a fresh outer container of the source's actual
 storage profile. `same=0` is an explicit API policy selecting default equality;
 it is not a language-wide equivalence of omission, null and uninitialized
@@ -413,7 +413,7 @@ state. A supplied comparator consumes two whole typed records, previous
 representative first, candidate second, and its result is admitted by the common
 predicate consumer. Source membership and length remain unchanged.
 
-`equalFields(first; second; same := 0)` checks ordered lengths/elements.
+`equalFields(first, second, same := 0)` checks ordered lengths/elements.
 `FxValueSame` chooses the comparator; the sole paired traversal is
 `FxSequenceDifference`, with independent first/second starts and checked count.
 Default scalar comparison uses the actual `=` contract. Two finite acyclic
@@ -426,33 +426,33 @@ propagate rather than becoming inequality. There is no extra `sameText` loop.
 The [complete equality contract](GENERIC_EQUALITY.md) includes all failure,
 identity, numerical-profile and complexity guarantees.
 
-`range(start; stop; step := 1)` uses a step/order profile and materializes its
+`range(start, stop, step := 1)` uses a step/order profile and materializes its
 finite result. The default exact-integer profile returns dense `[]int`. Positive
 steps include values below stop, negative steps values above stop; stop is
 excluded. A zero or nonprogressing step is refused with `SequenceStep`. Equal
 bounds or a step directed away from stop give an empty result. Each actual is
 evaluated once. The exact-integer profile computes count in `bigint`, checks
 maxLength and byte extent before allocation and does not evaluate a value after
-the last included element: `range(MAX_INT - 1; MAX_INT; step := 2)` has one
+the last included element: `range(MAX_INT - 1, MAX_INT, step := 2)` has one
 element without an artificial overflow. Other admitted numeric/domain profiles
 define next-value construction, order, direction, length limits and the complete
 element requirement. Rounded arithmetic checks actual advancement; the sign of
 the written step alone is not a termination proof. The result is not a lazy
 iterator or a grammatical meaning of colon.
 
-`slice(source; begin; end)` returns a new container of the immediate elements with `begin <= i < end`. It requires `0 <= begin <= end <= length(source)`; an empty interval is allowed, including at the end of the array. A negative index is not counted from the end, and a bound out of range is refused with `ReceiverIndex`, not clipped. The result has the storage profile of the source. This strict three-argument profile has no step parameter; use the signed/strided `slice(source; spec)` overload or `source[start:stop:step]`, which share the selection traversal, or explicitly compose `select` with `range`.
+`slice(source begin end)` returns a new container of the immediate elements with `begin <= i < end`. It requires `0 <= begin <= end <= length(source)`; an empty interval is allowed, including at the end of the array. A negative index is not counted from the end, and a bound out of range is refused with `ReceiverIndex`, not clipped. The result has the storage profile of the source. This strict three-argument profile has no step parameter; use the signed/strided `slice(source spec)` overload or `source[start:stop:step]`, which share the selection traversal, or explicitly compose `select` with `range`.
 
 `reverse(source)` returns a new outer container in reverse physical order with the storage profile of the source. Empty and one-element sources are allowed. The source does not change; reference targets are neither copied deeply nor reparented.
 
 concat(parts) takes one sequence of sequences and joins immediate elements in order. Dense parts of one complete T can produce a new dense []T; heterogeneous parts require the declared graph-value construction contract, not an untyped reinterpretation of numeric payloads as []@ addresses. Empty input uses the declared empty-result contract. A nested Array remains one element. No implicit numeric conversion chooses a common T; callers request a dense result with a typed constructor. Name matching is unrelated to physical concatenation, so concat does not use merge. A named structural parts source is passed as @Parts.
 
-`compress(source; mask)` takes a source and an int truth mask of the same length: 0 excludes an element, any nonzero int includes it. The result is a stable selection with the storage profile of the source. The mask is a dense `[]int` or an ordinary sequence of integers through `@`; its values are checked by their actual type, and an array of references is not a mask because its addresses are nonzero. Length and element types are checked before the result is formed; an empty mask is valid exactly for an empty source. The separate name keeps the indices `[0 1]` apart from the mask `[0 1]`.
+`compress(source mask)` takes a source and an int truth mask of the same length: 0 excludes an element, any nonzero int includes it. The result is a stable selection with the storage profile of the source. The mask is a dense `[]int` or an ordinary sequence of integers through `@`; its values are checked by their actual type, and an array of references is not a mask because its addresses are nonzero. Length and element types are checked before the result is formed; an empty mask is valid exactly for an empty source. The separate name keeps the indices `[0 1]` apart from the mask `[0 1]`.
 
 `any`, `all`, `index` and `count` take `items; accepts`. `accepts` receives one explicit actual, the current value, and its result is read as int zero or nonzero. `any` stops at the first true and gives int 0 or 1, and 0 for an empty input. `all` stops at the first false and gives 0 or 1, and 1 for an empty input. `index` stops at the first true and gives the existing Maybe of the zero-based index, `some(i)`, or `none()` when nothing matches or the input is empty. `count` visits every element from left to right and gives the number of true results, 0 for an empty input. After the deciding element no further callback is called, and no callback is called in advance to determine a type. There is no SearchResult, no −1 sentinel and no second wrapper around the Maybe.
 
 | Condition | Failure |
 | --- | --- |
-| An invalid physical index; invalid bounds of strict `slice(source; begin; end)`, `replaceRange` or `splice` | `ReceiverIndex` |
+| An invalid physical index; invalid bounds of strict `slice(source begin end)`, `replaceRange` or `splice` | `ReceiverIndex` |
 | Not a complete permutation | `ReceiverPermutation` |
 | Unequal lengths of numeric arrays or of a mask; rows of unequal length | `FxShape` |
 | An invalid or unsupported type token | `FxTypeToken` |
@@ -531,11 +531,11 @@ All these operations accept a Pattern or an explicit compatible literal-source r
 
 | Receiver | Result | Accepted match |
 | --- | --- | --- |
-| `wholeMatch(source; pattern)` | Maybe of Match | Begins at 0 and ends at source end |
-| `matches(source; pattern)` | int 1/0 | The same whole-source condition |
-| `hasPrefix(source; pattern)` | int 1/0 | Begins at 0; may end before source end |
-| `hasSuffix(source; pattern)` | int 1/0 | Begins at any valid position and ends at source end |
-| `contains(source; pattern)` | int 1/0 | May begin and end anywhere |
+| `wholeMatch(source pattern)` | Maybe of Match | Begins at 0 and ends at source end |
+| `matches(source pattern)` | int 1/0 | The same whole-source condition |
+| `hasPrefix(source pattern)` | int 1/0 | Begins at 0; may end before source end |
+| `hasSuffix(source pattern)` | int 1/0 | Begins at any valid position and ends at source end |
+| `contains(source pattern)` | int 1/0 | May begin and end anywhere |
 
 `hasSuffix` considers candidates at every relevant valid start, including overlapping starts and later alternatives at the same start. It cannot be defined as checking the last nonoverlapping `find`/`eachMatch` result. For source `ab`, pattern `literal("a") | "ab"` succeeds as a suffix: rejection of the earlier incomplete candidate must allow the later complete candidate. For `ababa` and literal `aba`, the candidate starting at 2 succeeds even though a nonoverlapping enumeration may have selected the match at 0. This does not undo a Pattern's explicit `atomic` restriction.
 
@@ -601,7 +601,7 @@ consumption, not None.
 `FxValueSame` equality after domain preparation. Their order and duplicate
 members do not introduce alternative captures. Empty membership sets give
 `neverPattern` and `anyElement`. Each successful class consumes one unit.
-`within(first; last)` uses an explicitly selected ordered-value profile;
+`within(first last)` uses an explicitly selected ordered-value profile;
 inclusive bounds and reversed-bound failure remain specified. The text profile
 admits one decoded unit per bound and preserves the old numeric character
 order. This contract is distinct from the numeric sequence constructor `range`.
@@ -628,7 +628,7 @@ then(patterns := @S) and choice(patterns := @S) accept the ready named structura
 
 At one start position every Pattern sets an order of candidates. `P | Q` considers the candidates of P before those of Q. `P then Q` considers, for the current candidate of P, the fitting continuations of Q; when they are exhausted, it returns for the next candidate of P. The order is kept under nesting. `extendFirst` tries one more iteration before stopping at each permitted point; `stopFirst` tries stopping before one more iteration. Stopping is forbidden before the minimum is reached, and continuing is forbidden at the maximum; inside the body its own order of alternatives is kept. This is a local order of search, not a global sorting by length or by the number of iterations: the alternatives `literal("aa") | "a"` may give one iteration `aa` before two iterations `a`, and neither the start position nor the order of the written alternatives is rearranged for a longer match. `emptyPattern times 3` succeeds, and `emptyPattern atLeast 0` creates no infinite chain: with `extendFirst` it makes one empty iteration, and with `stopFirst` it first offers zero iterations. When the body has other variants, backtracking keeps the possibility of trying them, and captures reflect exactly the chosen number of executed iterations. No rollback of the external graph follows from this: only the attempt's own data, the position and the capture journal, are discarded. The ordinary `retry` is not redefined and does not become a transaction.
 
-`capture(name; pattern)` keeps the start position, runs `pattern` and adds its successful range to the history of the name. The name is an ordinary string compared by content; there is no global registry of captures. The history holds all completed captures of the successful path, repetitions included. Several occurrences of one explicit name add elements to one history, in the order of completion: an inner capture of the same name completes before the outer one. `sameAs(name)` consumes a range equal to the last completed capture of that name on the current path, using the shared two-start comparator in the selected source units. With no such capture it is an ordinary mismatch, and a later capture to the right does not count as already obtained. Captures neither write into the locals of the caller nor use them as a fallback source. `ahead(pattern := P)` tests that P has a result from the current start. `behind(pattern := P)` tests that P has a result ending exactly at the current position; its possible starts lie between 0 and that position, and no statically known width is required, although an optimization of fixed ranges is allowed. The negative forms succeed when there is no such result; the outer position does not change. Lookaround is a pure test: its inner captures are not published outward, while earlier captures can be read through `sameAs`. An error inside a test remains an error and never becomes a success of the negative form. Full compatibility with the capture behavior of Perl is not claimed.
+`capture(name pattern)` keeps the start position, runs `pattern` and adds its successful range to the history of the name. The name is an ordinary string compared by content; there is no global registry of captures. The history holds all completed captures of the successful path, repetitions included. Several occurrences of one explicit name add elements to one history, in the order of completion: an inner capture of the same name completes before the outer one. `sameAs(name)` consumes a range equal to the last completed capture of that name on the current path, using the shared two-start comparator in the selected source units. With no such capture it is an ordinary mismatch, and a later capture to the right does not count as already obtained. Captures neither write into the locals of the caller nor use them as a fallback source. `ahead(pattern := P)` tests that P has a result from the current start. `behind(pattern := P)` tests that P has a result ending exactly at the current position; its possible starts lie between 0 and that position, and no statically known width is required, although an optimization of fixed ranges is allowed. The negative forms succeed when there is no such result; the outer position does not change. Lookaround is a pure test: its inner captures are not published outward, while earlier captures can be read through `sameAs`. An error inside a test remains an error and never becomes a success of the negative form. Full compatibility with the capture behavior of Perl is not claimed.
 
 `find` tries start positions from 0 to the length inclusive, selecting the least successful start and, within it, the first admissible candidate. `contains` tests the presence of a `find` result and `matches` the presence of a `wholeMatch` result; neither materializes capture text to obtain the Boolean. After a nonempty result `[s,e)`, `eachMatch` searches anew from e. After an empty result `[s,s)` it first tests the same start again, excluding every zero-length candidate: a nonempty candidate there is emitted, otherwise the start advances by one unit. At the end of the input the search completes after the last empty result. `eachMatch` need not emit every zero-length variant of one start again. The capture history of each emitted match starts anew. The iterator uses the ordinary `yield` and completion by `throw: Stop`; another declared exit remains an error. `replaceFirst` uses the first result of `find`, and `replace` the sequence of `eachMatch`; both return a new value assembled by the selected source profile and do not change the source. With no match the result equals the source by value; identity of the address is not promised. When a replacement callback fails, no partial result is returned, and the external effects of callbacks already made are not rolled back. The copying cursor of source fragments and the position of the next search are different values, so advancing after an empty match loses no source element between insertions. `split` uses the same order of non-overlapping separators. It produces the source-profile values between their intervals, excludes the separators and keeps empty fields, the outer ones included; captures of a separator are not added to the result, and the parts are fresh outer arrays admitted by the source profile. With no separator the result is one element, the whole input; an empty input with no separator gives one empty element. An empty input with `emptyPattern` has one empty separator and gives two outer empty fields. There are no implicit modes that remove outer empty fields, insert captures, search with overlap or limit the number of replacements.
 
@@ -671,4 +671,4 @@ Examples retain genuinely different algorithms from the uploaded archive; minor 
 
 
 <a id="strided-slice-profile"></a>
-The strict three-argument interval profile remains strict. The new `slice(source; spec)` overload and suffix form use [normalized signed slice bounds](TERNARY_AND_SLICES.en.md#slice-contract) and the same selection traversal. Negative slice bounds are not negative scalar Array indices.
+The strict three-argument interval profile remains strict. The new `slice(source spec)` overload and suffix form use [normalized signed slice bounds](TERNARY_AND_SLICES.en.md#slice-contract) and the same selection traversal. Negative slice bounds are not negative scalar Array indices.

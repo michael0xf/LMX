@@ -9,9 +9,9 @@ BridgeAbiFast64Read:
         @: fields sys\descriptor(text)
         @char: bytes (cast: (@char) \(fields\storage))
         c.int_fast64_t: value 0
-        int: status c.lmx_abi_read_fast64(bytes; length(text); (@value))
+        int: status c.lmx_abi_read_fast64(bytes, length(text), (@value))
         if: status != 0
-            throw: BridgeAbiError(status; "Integer does not fit int_fast64_t")
+            throw: BridgeAbiError(status "Integer does not fit int_fast64_t")
         return: value
 ---
 BridgeAbiFast64Write:
@@ -21,18 +21,18 @@ BridgeAbiFast64Write:
         throws: BridgeAbiError
         size_t: capacity c.lmx_abi_integer_text_capacity()
         if: capacity = 0
-            throw: BridgeAbiError(3; "Integer text capacity overflow")
+            throw: BridgeAbiError(3 "Integer text capacity overflow")
         @char: bytes (cast: (@char) c.malloc(capacity))
         if: bytes = 0
-            throw: BridgeAbiError(1; "Integer text allocation failed")
+            throw: BridgeAbiError(1 "Integer text allocation failed")
         finally:
             c.free(bytes)
         size_t: written 0
-        int: status c.lmx_abi_write_fast64(value; bytes; capacity; (@written))
+        int: status c.lmx_abi_write_fast64(value, bytes, capacity, (@written))
         if: status != 0
-            throw: BridgeAbiError(status; "Integer text conversion failed")
+            throw: BridgeAbiError(status "Integer text conversion failed")
         @: text ([]char: [])
-        sys\resize(text; written)
+        sys\resize(text written)
         size_t: i 0
         while: i < written
             text[i] := bytes[i]

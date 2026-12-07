@@ -21,7 +21,7 @@ FutureMessage:
     @: waiters
     @: replies
     reply:
-        replies\send(requestId; node\value)
+        replies\send(requestId node\value)
     get:
         if: node\ready = 1
             reply()
@@ -96,7 +96,7 @@ LMX/Erlang сохраняют ожидающих у владельца. Go close
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 268 | 21 |
+| LMX | 267 | 21 |
 | Go | 256 | 7 |
 | Erlang | 292 | 11 |
 

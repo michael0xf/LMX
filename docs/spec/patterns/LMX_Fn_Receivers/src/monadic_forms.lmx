@@ -27,7 +27,7 @@ FxBindChain:
         while: i < length(steps)
             if: active(input := current) = 0
                 return: current
-            current := step(input := current; next := \steps[i])
+            current := step(input := current, next := \steps[i])
             i += 1
         return: current
 
@@ -42,7 +42,7 @@ FxMaybeBindOperand:
     return: @FxMaybe
     bind:
         throws: copy(@FxThrows\call) FxArity
-        return: FxBind\bind(input := \left; next := \right)
+        return: FxBind\bind(input := \left, next := \right)
 
 FxResultBindOperand:
     @@FxResult: left
@@ -50,10 +50,10 @@ FxResultBindOperand:
     return: @FxResult
     bind:
         throws: copy(@FxThrows\call) FxArity
-        return: FxBindResult\bind(input := \left; next := \right)
+        return: FxBindResult\bind(input := \left, next := \right)
 
 MonadBindings:
     import: FxBind FxBindResult FxMaybeBindOperand FxResultBindOperand
 
 ArrayBinding:
-    const: @: bind FxAsOperand\asOperand(@FxListBind\bind; sys\priority("+"))
+    const: @: bind FxAsOperand\asOperand(@FxListBind\bind, sys\priority("+"))

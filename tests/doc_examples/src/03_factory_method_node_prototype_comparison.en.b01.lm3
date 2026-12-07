@@ -1,0 +1,23 @@
+Product:
+    int: payload 0
+    return: int
+    read:
+        return: payload
+    create:
+        return: Product
+        small:
+            Product\payload := 10
+            return: (merge(@Product, ()))
+        large:
+            Product\payload := 20
+            return: (merge(@Product, ()))
+
+add1:
+    @: product @Product
+    return: int
+    execute:
+        return: product\read() + 1
+    demo:
+        import: Product
+        int: first execute(create\small())
+        return: first + execute(create\large())

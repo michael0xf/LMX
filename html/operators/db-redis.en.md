@@ -58,16 +58,24 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
+  **Call shape [`redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L14624):**
+
+  ```lm2
+  db\redis\hiredis\redisAsyncConnect(input_ip input_port)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [async.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L120) · [example-poll.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L45)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0c4e7861afb94ae4).
 
 - [`db\redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L14657)
 
-  **Call shape:**
+  **Call shape [`redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L14657):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncConnectBind(ip := input_ip; port := input_port; source_addr := input_source_addr)
+  db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -78,10 +86,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14664)
 
-  **Call shape:**
+  **Call shape [`redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14664):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncConnectBindWithReuse(ip := input_ip; port := input_port; source_addr := input_source_addr)
+  db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -92,10 +100,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14083)
 
-  **Call shape:**
+  **Call shape [`redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14083):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncConnectUnix(path := input_path)
+  db\redis\hiredis\redisAsyncConnectUnix(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -108,10 +116,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Functions that proxy to hiredis
 
-  **Call shape:**
+  **Call shape [`redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L14117):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncConnectWithOptions(options := input_options)
+  db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -144,16 +152,24 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
+  **Call shape [`redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L16612):**
+
+  ```lm2
+  db\redis\hiredis\redisAsyncDisconnect(input_ac)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [async.c:454](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.c#L454) · [async.h:131](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_58e2fd3c29629174).
 
 - [`db\redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L16631)
 
-  **Call shape:**
+  **Call shape [`redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L16631):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncHandleTimeout(ac := input_ac)
+  db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -184,16 +200,24 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
+  **Call shape [`redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L15425):**
+
+  ```lm2
+  db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [async.h:125](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L125) · [example-poll.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ef18b315062a682b).
 
 - [`db\redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L15437)
 
-  **Call shape:**
+  **Call shape [`redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L15437):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncSetConnectCallbackNC(ac := input_ac; fn := input_fn)
+  db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -224,16 +248,24 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
+  **Call shape [`redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L15449):**
+
+  ```lm2
+  db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [async.h:127](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L127) · [example-poll.c:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L54)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_06aaf1ab1be2401e).
 
 - [`db\redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15305)
 
-  **Call shape:**
+  **Call shape [`redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15305):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncSetTimeout(ac := input_ac; tv := input_tv)
+  db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -264,6 +296,14 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
+  **Call shape [`redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L14612):**
+
+  ```lm2
+  db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [hiredis.h:308](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L308) · [example.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L76)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3b8a2746a2ea4b2f).
@@ -290,16 +330,24 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
+  **Call shape [`redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L14698):**
+
+  ```lm2
+  db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [hiredis.h:301](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L301) · [example.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L78)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_13bae3d6d987b06a).
 
 - [`db\redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15736)
 
-  **Call shape:**
+  **Call shape [`redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15736):**
 
   ```lm2
-  db\redis\hiredis\redisContextSetTcpUserTimeout(c := input_c; timeout := input_timeout)
+  db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -310,10 +358,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15569)
 
-  **Call shape:**
+  **Call shape [`redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15569):**
 
   ```lm2
-  db\redis\hiredis\redisContextSetTimeout(c := input_c; tv := input_tv)
+  db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -324,10 +372,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15035)
 
-  **Call shape:**
+  **Call shape [`redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15035):**
 
   ```lm2
-  db\redis\hiredis\redisLibevSetTimeout(privdata := input_privdata; tv := input_tv)
+  db\redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -338,10 +386,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L14486)
 
-  **Call shape:**
+  **Call shape [`redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L14486):**
 
   ```lm2
-  db\redis\hiredis\redisLibevTimeout(timer := input_timer; revents := input_revents)
+  db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -352,10 +400,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15041)
 
-  **Call shape:**
+  **Call shape [`redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15041):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventSetTimeout(privdata := input_privdata; tv := input_tv)
+  db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,10 +414,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15047)
 
-  **Call shape:**
+  **Call shape [`redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15047):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvSetTimeout(privdata := input_privdata; tv := input_tv)
+  db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -380,10 +428,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L16576)
 
-  **Call shape:**
+  **Call shape [`redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L16576):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvTimeout(timer := input_timer)
+  db\redis\hiredis\redisLibhvTimeout(input_timer)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,10 +442,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15069)
 
-  **Call shape:**
+  **Call shape [`redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15069):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventSetTimeout(userdata := input_userdata; tv := input_tv)
+  db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -408,10 +456,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L15797)
 
-  **Call shape:**
+  **Call shape [`redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L15797):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventTimeoutHandler(s := input_s; usec := input_usec; userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -422,10 +470,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15053)
 
-  **Call shape:**
+  **Call shape [`redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15053):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvSetTimeout(privdata := input_privdata; tv := input_tv)
+  db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -436,10 +484,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L15885)
 
-  **Call shape:**
+  **Call shape [`redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L15885):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvTimeout(timer := input_timer; status := input_status)
+  db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -450,10 +498,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15059)
 
-  **Call shape:**
+  **Call shape [`redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15059):**
 
   ```lm2
-  db\redis\hiredis\redisModuleSetTimeout(privdata := input_privdata; tv := input_tv)
+  db\redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -464,10 +512,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L15137)
 
-  **Call shape:**
+  **Call shape [`redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L15137):**
 
   ```lm2
-  db\redis\hiredis\redisModuleTimeout(ctx := input_ctx; privdata := input_privdata)
+  db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,10 +528,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Set the socket option TCP_USER_TIMEOUT.
 
-  **Call shape:**
+  **Call shape [`redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15743):**
 
   ```lm2
-  db\redis\hiredis\redisSetTcpUserTimeout(c := input_c; timeout := input_timeout)
+  db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -496,10 +544,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Set read/write timeout on a blocking socket.
 
-  **Call shape:**
+  **Call shape [`redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15576):**
 
   ```lm2
-  db\redis\hiredis\redisSetTimeout(c := input_c; tv := input_tv)
+  db\redis\hiredis\redisSetTimeout(input_c input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -518,10 +566,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L15690)
 
-  **Call shape:**
+  **Call shape [`redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L15690):**
 
   ```lm2
-  db\redis\hiredis\redisCheckConnectDone(c := input_c; completed := input_completed)
+  db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -534,10 +582,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Connect to a Redis instance. On error the field error in the returned context will be set to the return value of the error function. When no set of reply functions is given, the default set will be used.
 
-  **Call shape:**
+  **Call shape [`redisConnect`](../../docs/core_catalog/bindings/db.lm2#L14637):**
 
   ```lm2
-  db\redis\hiredis\redisConnect(ip := input_ip; port := input_port)
+  db\redis\hiredis\redisConnect(input_ip input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -548,10 +596,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14677)
 
-  **Call shape:**
+  **Call shape [`redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14677):**
 
   ```lm2
-  db\redis\hiredis\redisConnectBindNonBlock(ip := input_ip; port := input_port; source_addr := input_source_addr)
+  db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -562,10 +610,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14684)
 
-  **Call shape:**
+  **Call shape [`redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14684):**
 
   ```lm2
-  db\redis\hiredis\redisConnectBindNonBlockWithReuse(ip := input_ip; port := input_port; source_addr := input_source_addr)
+  db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -576,10 +624,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L14201)
 
-  **Call shape:**
+  **Call shape [`redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L14201):**
 
   ```lm2
-  db\redis\hiredis\redisConnectFd(fd := input_fd)
+  db\redis\hiredis\redisConnectFd(input_fd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -590,10 +638,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14643)
 
-  **Call shape:**
+  **Call shape [`redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14643):**
 
   ```lm2
-  db\redis\hiredis\redisConnectNonBlock(ip := input_ip; port := input_port)
+  db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -604,10 +652,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14092)
 
-  **Call shape:**
+  **Call shape [`redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14092):**
 
   ```lm2
-  db\redis\hiredis\redisConnectUnix(path := input_path)
+  db\redis\hiredis\redisConnectUnix(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,10 +666,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14097)
 
-  **Call shape:**
+  **Call shape [`redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14097):**
 
   ```lm2
-  db\redis\hiredis\redisConnectUnixNonBlock(path := input_path)
+  db\redis\hiredis\redisConnectUnixNonBlock(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -652,6 +700,14 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis 6+ с RESP3, без обязательного TLS/auth; тестовые key:* будут изменены.
 
+  **Call shape [`redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L14126):**
+
+  ```lm2
+  db\redis\hiredis\redisConnectWithOptions(input_options)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [hiredis.h:299](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L299) · [example-push.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-push.c#L130)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_56cc03626d7bd5c0).
@@ -660,10 +716,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Initiate SSL/TLS negotiation on a provided OpenSSL SSL object.
 
-  **Call shape:**
+  **Call shape [`redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L15589):**
 
   ```lm2
-  db\redis\hiredis\redisInitiateSSL(c := input_c; ssl := input_ssl)
+  db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -676,10 +732,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Initiate SSL on an existing redisContext.
 
-  **Call shape:**
+  **Call shape [`redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L15664):**
 
   ```lm2
-  db\redis\hiredis\redisInitiateSSLWithContext(c := input_c; redis_ssl_ctx := input_redis_ssl_ctx)
+  db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -692,10 +748,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Reconnect the given context using the saved information.
 
-  **Call shape:**
+  **Call shape [`redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L16693):**
 
   ```lm2
-  db\redis\hiredis\redisReconnect(c := input_c)
+  db\redis\hiredis\redisReconnect(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -715,10 +771,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L15543)
 
-  **Call shape:**
+  **Call shape [`redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L15543):**
 
   ```lm2
-  db\redis\hiredis\redisContextConnectBindTcp(c := input_c; addr := input_addr; port := input_port; timeout := input_timeout; source_addr := input_source_addr)
+  db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -729,10 +785,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L15525)
 
-  **Call shape:**
+  **Call shape [`redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L15525):**
 
   ```lm2
-  db\redis\hiredis\redisContextConnectTcp(c := input_c; addr := input_addr; port := input_port; timeout := input_timeout)
+  db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -743,10 +799,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L15557)
 
-  **Call shape:**
+  **Call shape [`redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L15557):**
 
   ```lm2
-  db\redis\hiredis\redisContextConnectUnix(c := input_c; path := input_path; timeout := input_timeout)
+  db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -759,10 +815,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Helper function to initialize an OpenSSL context that can be used to initiate SSL connections.
 
-  **Call shape:**
+  **Call shape [`redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L14570):**
 
   ```lm2
-  db\redis\hiredis\redisCreateSSLContext(cacert_filename := input_cacert_filename; capath := input_capath; cert_filename := input_cert_filename; private_key_filename := input_private_key_filename; server_name := input_server_name; error := input_error)
+  db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -775,10 +831,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Helper function to initialize an OpenSSL context that can be used to initiate SSL connections. This is a more extensible version of redisCreateSSLContext().
 
-  **Call shape:**
+  **Call shape [`redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L15783):**
 
   ```lm2
-  db\redis\hiredis\redisCreateSSLContextWithOptions(options := input_options; error := input_error)
+  db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -791,10 +847,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Free a previously created OpenSSL context.
 
-  **Call shape:**
+  **Call shape [`redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L16759):**
 
   ```lm2
-  db\redis\hiredis\redisFreeSSLContext(redis_ssl_ctx := input_redis_ssl_ctx)
+  db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -807,7 +863,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Helper function to initialize the OpenSSL library.
 
-  **Call shape:**
+  **Call shape [`redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L16172):**
 
   ```lm2
   db\redis\hiredis\redisInitOpenSSL()
@@ -823,10 +879,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Return the error message corresponding with the specified error code.
 
-  **Call shape:**
+  **Call shape [`redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L14212):**
 
   ```lm2
-  db\redis\hiredis\redisSSLContextGetError(error := input_error)
+  db\redis\hiredis\redisSSLContextGetError(input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -837,10 +893,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L14327)
 
-  **Call shape:**
+  **Call shape [`win32_bind`](../../docs/core_catalog/bindings/db.lm2#L14327):**
 
   ```lm2
-  db\redis\hiredis\win32_bind(sockfd := input_sockfd; addr := input_addr; addrlen := input_addrlen)
+  db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -851,10 +907,10 @@ A synchronous context waits for command replies. An asynchronous context attache
 
 - [`db\redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L14334)
 
-  **Call shape:**
+  **Call shape [`win32_connect`](../../docs/core_catalog/bindings/db.lm2#L14334):**
 
   ```lm2
-  db\redis\hiredis\win32_connect(sockfd := input_sockfd; addr := input_addr; addrlen := input_addrlen)
+  db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -877,7 +933,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
 - [`db\redis\redisAppendCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_17e4234e0279bd7a)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `redisAppendCommand`:** variadic arguments require a finite typed specialization
 
   Source: [hiredis.h:347](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L347)
 
@@ -885,10 +941,10 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
 - [`db\redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15623)
 
-  **Call shape:**
+  **Call shape [`redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15623):**
 
   ```lm2
-  db\redis\hiredis\redisAppendCommandArgv(c := input_c; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+  db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -901,10 +957,10 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   Write a formatted command to the output buffer. Use these functions in blocking mode to get a pipeline of commands.
 
-  **Call shape:**
+  **Call shape [`redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15509):**
 
   ```lm2
-  db\redis\hiredis\redisAppendFormattedCommand(c := input_c; cmd := input_cmd; len := input_len)
+  db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -915,7 +971,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
 - [`db\redis\redisAsyncCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b1ee0ce1c286c18)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `redisAsyncCommand`:** variadic arguments require a finite typed specialization
 
   **Upstream usage excerpt:**
 
@@ -943,10 +999,10 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
 - [`db\redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15413)
 
-  **Call shape:**
+  **Call shape [`redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15413):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncCommandArgv(ac := input_ac; fn := input_fn; privdata := input_privdata; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+  db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -957,10 +1013,10 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
 - [`db\redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15373)
 
-  **Call shape:**
+  **Call shape [`redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15373):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncFormattedCommand(ac := input_ac; fn := input_fn; privdata := input_privdata; cmd := input_cmd; len := input_len)
+  db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -971,7 +1027,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
 - [`db\redis\redisCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_180454d543fad9c2)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `redisCommand`:** variadic arguments require a finite typed specialization
 
   **Upstream usage excerpt:**
 
@@ -1019,13 +1075,21 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
+  **Call shape [`redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15638):**
+
+  ```lm2
+  db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [hiredis.h:357](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L357) · [example.c:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b917bba49abc7171).
 
 - [`db\redis\redisFormatCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3cb82f2fc80432)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `redisFormatCommand`:** variadic arguments require a finite typed specialization
 
   Source: [hiredis.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L141)
 
@@ -1035,10 +1099,10 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   Format a command according to the Redis protocol. This function takes the number of arguments, an array with arguments and an array with their lengths. If the latter is set to NULL, strlen will be used to compute the argument lengths.
 
-  **Call shape:**
+  **Call shape [`redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15935):**
 
   ```lm2
-  db\redis\hiredis\redisFormatCommandArgv(target := input_target; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+  db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1051,10 +1115,10 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   Format a command according to the Redis protocol using an sds string and sdscatfmt for the processing of arguments. This function takes the number of arguments, an array with arguments and an array with their lengths. If the latter is set to NULL, strlen will be used to compute the argument lengths.
 
-  **Call shape:**
+  **Call shape [`redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15844):**
 
   ```lm2
-  db\redis\hiredis\redisFormatSdsCommandArgv(target := input_target; argc := input_argc; argv := input_argv; argvlen := input_argvlen)
+  db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1065,10 +1129,10 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
 - [`db\redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L16782)
 
-  **Call shape:**
+  **Call shape [`redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L16782):**
 
   ```lm2
-  db\redis\hiredis\redisFreeCommand(cmd := input_cmd)
+  db\redis\hiredis\redisFreeCommand(input_cmd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1079,10 +1143,10 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
 - [`db\redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L14221)
 
-  **Call shape:**
+  **Call shape [`redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L14221):**
 
   ```lm2
-  db\redis\hiredis\redisFreeSdsCommand(cmd := input_cmd)
+  db\redis\hiredis\redisFreeSdsCommand(input_cmd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1095,10 +1159,10 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   Write a command to the output buffer. Use these functions in blocking mode to get a pipeline of commands.
 
-  **Call shape:**
+  **Call shape [`redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L15476):**
 
   ```lm2
-  db\redis\hiredis\redisvAppendCommand(c := input_c; format := input_format; ap := input_ap)
+  db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1111,10 +1175,10 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   Command functions for an async context. Write the command to the output buffer and register the provided callback.
 
-  **Call shape:**
+  **Call shape [`redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L15393):**
 
   ```lm2
-  db\redis\hiredis\redisvAsyncCommand(ac := input_ac; fn := input_fn; privdata := input_privdata; format := input_format; ap := input_ap)
+  db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1127,10 +1191,10 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   Issue a command to Redis. In a blocking context, it is identical to calling redisAppendCommand, followed by redisGetReply. The function will return NULL if there was an error in performing the request, otherwise it will return the reply. In a non-blocking context, it is identical to calling only redisAppendCommand and will always return NULL.
 
-  **Call shape:**
+  **Call shape [`redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L15493):**
 
   ```lm2
-  db\redis\hiredis\redisvCommand(c := input_c; format := input_format; ap := input_ap)
+  db\redis\hiredis\redisvCommand(input_c input_format input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1143,10 +1207,10 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   Functions to format a command according to the protocol.
 
-  **Call shape:**
+  **Call shape [`redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L15916):**
 
   ```lm2
-  db\redis\hiredis\redisvFormatCommand(target := input_target; format := input_format; ap := input_ap)
+  db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1171,7 +1235,7 @@ Examples:
         c.lmx_databases_hiredis_readonly_size_t_13549e12b0: argvlen
         return: c.lmx_databases_hiredis_long_long_ab8c7467e7
         run:
-            return: db\redis\redisFormatSdsCommandArgv(target := target; argc := argc; argv := argv; argvlen := argvlen)
+            return: db\redis\redisFormatSdsCommandArgv(target argc argv argvlen)
 ```
 
 Native inputs of this example:
@@ -1212,10 +1276,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L16122)
 
-  **Call shape:**
+  **Call shape [`ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L16122):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_double(len := input_len; input := input_input; out := input_out)
+  db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1228,10 +1292,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   A simplified API; the result will be 0.0 on error, not uninitialized. If outcome is null, it will not be written to
 
-  **Call shape:**
+  **Call shape [`ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L16093):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_double_simple(len := input_len; input := input_input; outcome := input_outcome)
+  db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1242,10 +1306,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L16136)
 
-  **Call shape:**
+  **Call shape [`ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L16136):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_float(len := input_len; s := input_s; out := input_out)
+  db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1258,10 +1322,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   A simplified API; the result will be 0.0 on error, not uninitialized. If outcome is null, it will not be written to
 
-  **Call shape:**
+  **Call shape [`ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L16108):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_float_simple(len := input_len; s := input_s; outcome := input_outcome)
+  db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1272,10 +1336,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L16029)
 
-  **Call shape:**
+  **Call shape [`ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L16029):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_i32(len := input_len; input := input_input; base := input_base; out := input_out)
+  db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1286,10 +1350,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L15966)
 
-  **Call shape:**
+  **Call shape [`ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L15966):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_i32_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+  db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1300,10 +1364,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L16045)
 
-  **Call shape:**
+  **Call shape [`ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L16045):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_i64(len := input_len; input := input_input; base := input_base; out := input_out)
+  db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1316,10 +1380,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   A simplified API; the result will be 0 on error, not uninitialized. If outcome is null, it will not be written to
 
-  **Call shape:**
+  **Call shape [`ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L15983):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_i64_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+  db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1330,10 +1394,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L14584)
 
-  **Call shape:**
+  **Call shape [`ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L14584):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_json_number(start := input_start; end := input_end; out := input_out)
+  db\redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1346,7 +1410,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   section: parse
 
-  **Call shape:**
+  **Call shape [`ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L16146):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_options_default()
@@ -1360,10 +1424,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L16061)
 
-  **Call shape:**
+  **Call shape [`ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L16061):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_u32(len := input_len; input := input_input; base := input_base; out := input_out)
+  db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1374,10 +1438,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L15998)
 
-  **Call shape:**
+  **Call shape [`ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L15998):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_u32_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+  db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1388,10 +1452,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L16077)
 
-  **Call shape:**
+  **Call shape [`ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L16077):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_u64(len := input_len; input := input_input; base := input_base; out := input_out)
+  db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1402,10 +1466,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L16013)
 
-  **Call shape:**
+  **Call shape [`ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L16013):**
 
   ```lm2
-  db\redis\hiredis\ffc_parse_u64_simple(len := input_len; input := input_input; base := input_base; outcome := input_outcome)
+  db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1423,7 +1487,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L16186)
 
-  **Call shape:**
+  **Call shape [`redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L16186):**
 
   ```lm2
   db\redis\hiredis\redisReaderCreate()
@@ -1439,10 +1503,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   Public API for the protocol parser.
 
-  **Call shape:**
+  **Call shape [`redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L16749):**
 
   ```lm2
-  db\redis\hiredis\redisReaderCreateWithFunctions(fn := input_fn)
+  db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1453,10 +1517,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L15757)
 
-  **Call shape:**
+  **Call shape [`redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L15757):**
 
   ```lm2
-  db\redis\hiredis\redisReaderFeed(r := input_r; buf := input_buf; len := input_len)
+  db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1467,10 +1531,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L16738)
 
-  **Call shape:**
+  **Call shape [`redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L16738):**
 
   ```lm2
-  db\redis\hiredis\redisReaderFree(r := input_r)
+  db\redis\hiredis\redisReaderFree(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1481,10 +1545,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L15769)
 
-  **Call shape:**
+  **Call shape [`redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L15769):**
 
   ```lm2
-  db\redis\hiredis\redisReaderGetReply(r := input_r; reply := input_reply)
+  db\redis\hiredis\redisReaderGetReply(input_r input_reply)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1525,16 +1589,24 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
+  **Call shape [`freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L16471):**
+
+  ```lm2
+  db\redis\hiredis\freeReplyObject(input_reply)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [hiredis.c:90](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L90) · [hiredis.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_622ed1acc07f52ac).
 
 - [`db\redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L16244)
 
-  **Call shape:**
+  **Call shape [`redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L16244):**
 
   ```lm2
-  db\redis\hiredis\redisAeAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisAeAddRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1545,10 +1617,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L16259)
 
-  **Call shape:**
+  **Call shape [`redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L16259):**
 
   ```lm2
-  db\redis\hiredis\redisAeDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisAeDelRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1559,10 +1631,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15152)
 
-  **Call shape:**
+  **Call shape [`redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15152):**
 
   ```lm2
-  db\redis\hiredis\redisAeReadEvent(el := input_el; fd := input_fd; privdata := input_privdata; mask := input_mask)
+  db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1575,10 +1647,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   Handle read/write events
 
-  **Call shape:**
+  **Call shape [`redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L16626):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncHandleRead(ac := input_ac)
+  db\redis\hiredis\redisAsyncHandleRead(input_ac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1589,10 +1661,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L16641)
 
-  **Call shape:**
+  **Call shape [`redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L16641):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncRead(ac := input_ac)
+  db\redis\hiredis\redisAsyncRead(input_ac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1605,10 +1677,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   Use this function to handle a read event on the descriptor. It will try and read some bytes from the socket and feed them to the reply parser.
 
-  **Call shape:**
+  **Call shape [`redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L16676):**
 
   ```lm2
-  db\redis\hiredis\redisBufferRead(c := input_c)
+  db\redis\hiredis\redisBufferRead(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1621,10 +1693,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   In a blocking context, this function first checks if there are unconsumed replies to return and returns one if so. Otherwise, it flushes the output buffer to the socket and reads until it has a reply. In a non-blocking context, it will return unconsumed replies until there are no more.
 
-  **Call shape:**
+  **Call shape [`redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L15717):**
 
   ```lm2
-  db\redis\hiredis\redisGetReply(c := input_c; reply := input_reply)
+  db\redis\hiredis\redisGetReply(input_c input_reply)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1637,10 +1709,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   Get a reply from our reader or set an error in the context.
 
-  **Call shape:**
+  **Call shape [`redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L15724):**
 
   ```lm2
-  db\redis\hiredis\redisGetReplyFromReader(c := input_c; reply := input_reply)
+  db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1651,10 +1723,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L16269)
 
-  **Call shape:**
+  **Call shape [`redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L16269):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisIvykisAddRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1665,10 +1737,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L16284)
 
-  **Call shape:**
+  **Call shape [`redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L16284):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisIvykisDelRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1679,10 +1751,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L16203)
 
-  **Call shape:**
+  **Call shape [`redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L16203):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisReadEvent(arg := input_arg)
+  db\redis\hiredis\redisIvykisReadEvent(input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1693,10 +1765,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L16294)
 
-  **Call shape:**
+  **Call shape [`redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L16294):**
 
   ```lm2
-  db\redis\hiredis\redisLibevAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibevAddRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1707,10 +1779,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L16309)
 
-  **Call shape:**
+  **Call shape [`redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L16309):**
 
   ```lm2
-  db\redis\hiredis\redisLibevDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibevDelRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1721,10 +1793,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L14469)
 
-  **Call shape:**
+  **Call shape [`redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L14469):**
 
   ```lm2
-  db\redis\hiredis\redisLibevReadEvent(watcher := input_watcher; revents := input_revents)
+  db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1735,10 +1807,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16324)
 
-  **Call shape:**
+  **Call shape [`redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16324):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibeventAddRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1749,10 +1821,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16339)
 
-  **Call shape:**
+  **Call shape [`redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16339):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibeventDelRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1763,10 +1835,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16349)
 
-  **Call shape:**
+  **Call shape [`redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16349):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibhvAddRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1777,10 +1849,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16364)
 
-  **Call shape:**
+  **Call shape [`redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16364):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibhvDelRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1791,10 +1863,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16479)
 
-  **Call shape:**
+  **Call shape [`redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16479):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventAddRead(userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventAddRead(input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1805,10 +1877,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16494)
 
-  **Call shape:**
+  **Call shape [`redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16494):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventDelRead(userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventDelRead(input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1819,10 +1891,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16374)
 
-  **Call shape:**
+  **Call shape [`redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16374):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibuvAddRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1833,10 +1905,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16389)
 
-  **Call shape:**
+  **Call shape [`redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16389):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisLibuvDelRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1847,10 +1919,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L16399)
 
-  **Call shape:**
+  **Call shape [`redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L16399):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisMacOSAddRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1861,10 +1933,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L16414)
 
-  **Call shape:**
+  **Call shape [`redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L16414):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisMacOSDelRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1875,10 +1947,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L16424)
 
-  **Call shape:**
+  **Call shape [`redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L16424):**
 
   ```lm2
-  db\redis\hiredis\redisModuleAddRead(privdata := input_privdata)
+  db\redis\hiredis\redisModuleAddRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1889,10 +1961,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L16439)
 
-  **Call shape:**
+  **Call shape [`redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L16439):**
 
   ```lm2
-  db\redis\hiredis\redisModuleDelRead(privdata := input_privdata)
+  db\redis\hiredis\redisModuleDelRead(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1903,10 +1975,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15007)
 
-  **Call shape:**
+  **Call shape [`redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15007):**
 
   ```lm2
-  db\redis\hiredis\redisModuleReadEvent(fd := input_fd; privdata := input_privdata; mask := input_mask)
+  db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1917,10 +1989,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L15678)
 
-  **Call shape:**
+  **Call shape [`redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L15678):**
 
   ```lm2
-  db\redis\hiredis\redisNetRead(c := input_c; buf := input_buf; bufcap := input_bufcap)
+  db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1931,10 +2003,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L16216)
 
-  **Call shape:**
+  **Call shape [`redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L16216):**
 
   ```lm2
-  db\redis\hiredis\redisPollAddRead(data := input_data)
+  db\redis\hiredis\redisPollAddRead(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1945,10 +2017,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L16231)
 
-  **Call shape:**
+  **Call shape [`redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L16231):**
 
   ```lm2
-  db\redis\hiredis\redisPollDelRead(data := input_data)
+  db\redis\hiredis\redisPollDelRead(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1959,10 +2031,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L14022)
 
-  **Call shape:**
+  **Call shape [`redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L14022):**
 
   ```lm2
-  db\redis\hiredis\redis_source_add_read(data := input_data)
+  db\redis\hiredis\redis_source_add_read(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1973,10 +2045,10 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
 - [`db\redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L14037)
 
-  **Call shape:**
+  **Call shape [`redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L14037):**
 
   ```lm2
-  db\redis\hiredis\redis_source_del_read(data := input_data)
+  db\redis\hiredis\redis_source_del_read(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1998,10 +2070,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L16768)
 
-  **Call shape:**
+  **Call shape [`on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L16768):**
 
   ```lm2
-  db\redis\hiredis\on_handle_close(handle := input_handle)
+  db\redis\hiredis\on_handle_close(input_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2012,10 +2084,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15160)
 
-  **Call shape:**
+  **Call shape [`redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15160):**
 
   ```lm2
-  db\redis\hiredis\redisAeWriteEvent(el := input_el; fd := input_fd; privdata := input_privdata; mask := input_mask)
+  db\redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2028,10 +2100,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   Free the async context. When this function is called from a callback, control needs to be returned to redisProcessCallbacks() before actual free'ing. To do so, a flag is set on the context which is picked up by redisProcessCallbacks(). Otherwise, the context is immediately free'd.
 
-  **Call shape:**
+  **Call shape [`redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L16620):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncFree(ac := input_ac)
+  db\redis\hiredis\redisAsyncFree(input_ac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2042,10 +2114,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L16636)
 
-  **Call shape:**
+  **Call shape [`redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L16636):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncHandleWrite(ac := input_ac)
+  db\redis\hiredis\redisAsyncHandleWrite(input_ac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2056,10 +2128,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15355)
 
-  **Call shape:**
+  **Call shape [`redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15355):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncSetPushCallback(ac := input_ac; fn := input_fn)
+  db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2070,10 +2142,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L16646)
 
-  **Call shape:**
+  **Call shape [`redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L16646):**
 
   ```lm2
-  db\redis\hiredis\redisAsyncWrite(ac := input_ac)
+  db\redis\hiredis\redisAsyncWrite(input_ac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2084,10 +2156,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L16208)
 
-  **Call shape:**
+  **Call shape [`redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L16208):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisWriteEvent(arg := input_arg)
+  db\redis\hiredis\redisIvykisWriteEvent(input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2098,10 +2170,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L14475)
 
-  **Call shape:**
+  **Call shape [`redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L14475):**
 
   ```lm2
-  db\redis\hiredis\redisLibevWriteEvent(watcher := input_watcher; revents := input_revents)
+  db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2112,10 +2184,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16329)
 
-  **Call shape:**
+  **Call shape [`redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16329):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibeventAddWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2126,10 +2198,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15281)
 
-  **Call shape:**
+  **Call shape [`redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15281):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventAttach(ac := input_ac; base := input_base)
+  db\redis\hiredis\redisLibeventAttach(input_ac input_base)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2140,10 +2212,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16334)
 
-  **Call shape:**
+  **Call shape [`redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16334):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisLibeventCleanup(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2154,10 +2226,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16344)
 
-  **Call shape:**
+  **Call shape [`redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16344):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibeventDelWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2168,10 +2240,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16720)
 
-  **Call shape:**
+  **Call shape [`redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16720):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventDestroy(e := input_e)
+  db\redis\hiredis\redisLibeventDestroy(input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2182,10 +2254,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L14441)
 
-  **Call shape:**
+  **Call shape [`redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L14441):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventHandler(fd := input_fd; event := input_event; arg := input_arg)
+  db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2196,10 +2268,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L15082)
 
-  **Call shape:**
+  **Call shape [`redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L15082):**
 
   ```lm2
-  db\redis\hiredis\redisLibeventUpdate(privdata := input_privdata; flag := input_flag; isRemove := input_isRemove)
+  db\redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2210,10 +2282,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L16556)
 
-  **Call shape:**
+  **Call shape [`redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L16556):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvHandleEvents(io := input_io)
+  db\redis\hiredis\redisLibhvHandleEvents(input_io)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2224,10 +2296,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16484)
 
-  **Call shape:**
+  **Call shape [`redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16484):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventAddWrite(userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2238,10 +2310,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15293)
 
-  **Call shape:**
+  **Call shape [`redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15293):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventAttach(ac := input_ac; event := input_event)
+  db\redis\hiredis\redisLibsdeventAttach(input_ac input_event)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2252,10 +2324,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16489)
 
-  **Call shape:**
+  **Call shape [`redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16489):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventCleanup(userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventCleanup(input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2266,10 +2338,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16499)
 
-  **Call shape:**
+  **Call shape [`redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16499):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventDelWrite(userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2280,10 +2352,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16729)
 
-  **Call shape:**
+  **Call shape [`redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16729):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventDestroy(e := input_e)
+  db\redis\hiredis\redisLibsdeventDestroy(input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2294,10 +2366,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L15813)
 
-  **Call shape:**
+  **Call shape [`redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L15813):**
 
   ```lm2
-  db\redis\hiredis\redisLibsdeventHandler(s := input_s; fd := input_fd; event := input_event; userdata := input_userdata)
+  db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2308,10 +2380,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L15874)
 
-  **Call shape:**
+  **Call shape [`redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L15874):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvPoll(handle := input_handle; status := input_status; events := input_events)
+  db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2322,10 +2394,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L14458)
 
-  **Call shape:**
+  **Call shape [`redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L14458):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSAsyncCallback(s := input_s; callbackType := input_callbackType; address := input_address; data := input_data; info := input_info)
+  db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2336,10 +2408,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15014)
 
-  **Call shape:**
+  **Call shape [`redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15014):**
 
   ```lm2
-  db\redis\hiredis\redisModuleWriteEvent(fd := input_fd; privdata := input_privdata; mask := input_mask)
+  db\redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2350,10 +2422,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16221)
 
-  **Call shape:**
+  **Call shape [`redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16221):**
 
   ```lm2
-  db\redis\hiredis\redisPollAddWrite(data := input_data)
+  db\redis\hiredis\redisPollAddWrite(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2384,16 +2456,24 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
+  **Call shape [`redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L16591):**
+
+  ```lm2
+  db\redis\hiredis\redisPollAttach(input_ac)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [poll.h:166](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L166) · [example-poll.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example-poll.c#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_da040babca26d447).
 
 - [`db\redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L16226)
 
-  **Call shape:**
+  **Call shape [`redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L16226):**
 
   ```lm2
-  db\redis\hiredis\redisPollCleanup(data := input_data)
+  db\redis\hiredis\redisPollCleanup(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2404,10 +2484,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16236)
 
-  **Call shape:**
+  **Call shape [`redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16236):**
 
   ```lm2
-  db\redis\hiredis\redisPollDelWrite(data := input_data)
+  db\redis\hiredis\redisPollDelWrite(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2418,7 +2498,7 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L16163)
 
-  **Call shape:**
+  **Call shape [`redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L16163):**
 
   ```lm2
   db\redis\hiredis\redisPollGetNow()
@@ -2432,10 +2512,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L15025)
 
-  **Call shape:**
+  **Call shape [`redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L15025):**
 
   ```lm2
-  db\redis\hiredis\redisPollScheduleTimer(data := input_data; tv := input_tv)
+  db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2464,16 +2544,24 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
+  **Call shape [`redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L15319):**
+
+  ```lm2
+  db\redis\hiredis\redisPollTick(input_ac input_timeout)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [poll.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L49) · [poll.h:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/adapters/poll.h#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_84c7c7d74a5b2376).
 
 - [`db\redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L14191)
 
-  **Call shape:**
+  **Call shape [`redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L14191):**
 
   ```lm2
-  db\redis\hiredis\redisPollTimevalToDouble(tv := input_tv)
+  db\redis\hiredis\redisPollTimevalToDouble(input_tv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2486,10 +2574,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   Set a user provided RESP3 PUSH handler and return any old one set.
 
-  **Call shape:**
+  **Call shape [`redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15651):**
 
   ```lm2
-  db\redis\hiredis\redisSetPushCallback(c := input_c; fn := input_fn)
+  db\redis\hiredis\redisSetPushCallback(input_c input_fn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2500,10 +2588,10 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
 - [`db\redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L14772)
 
-  **Call shape:**
+  **Call shape [`win32_poll`](../../docs/core_catalog/bindings/db.lm2#L14772):**
 
   ```lm2
-  db\redis\hiredis\win32_poll(fds := input_fds; nfds := input_nfds; timeout := input_timeout)
+  db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2529,10 +2617,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Return the pointer of the actual SDS allocation (normally SDS strings are referenced by the start of the string buffer).
 
-  **Call shape:**
+  **Call shape [`sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L14243):**
 
   ```lm2
-  db\redis\hiredis\sdsAllocPtr(s := input_s)
+  db\redis\hiredis\sdsAllocPtr(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2545,10 +2633,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Return the total size of the allocation of the specifed sds string, including: 1) The sds header before the pointer. 2) The string. 3) The free buffer at the end if any. 4) The implicit null term.
 
-  **Call shape:**
+  **Call shape [`sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L14254):**
 
   ```lm2
-  db\redis\hiredis\sdsAllocSize(s := input_s)
+  db\redis\hiredis\sdsAllocSize(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2561,10 +2649,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Increment the sds length and decrements the left free space at the end of the string according to 'incr'. Also set the null term in the new end of the string.
 
-  **Call shape:**
+  **Call shape [`sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L14930):**
 
   ```lm2
-  db\redis\hiredis\sdsIncrLen(s := input_s; incr := input_incr)
+  db\redis\hiredis\sdsIncrLen(input_s input_incr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2577,10 +2665,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Low level functions exposed to the user API
 
-  **Call shape:**
+  **Call shape [`sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L14943):**
 
   ```lm2
-  db\redis\hiredis\sdsMakeRoomFor(s := input_s; addlen := input_addlen)
+  db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2593,10 +2681,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Reallocate the sds string so that it has no free space at the end. The contained string remains not altered, but next concatenation operations will require a reallocation.
 
-  **Call shape:**
+  **Call shape [`sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L14232):**
 
   ```lm2
-  db\redis\hiredis\sdsRemoveFreeSpace(s := input_s)
+  db\redis\hiredis\sdsRemoveFreeSpace(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2607,10 +2695,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L14994)
 
-  **Call shape:**
+  **Call shape [`sdsTest`](../../docs/core_catalog/bindings/db.lm2#L14994):**
 
   ```lm2
-  db\redis\hiredis\sdsTest(argc := input_argc; argv := input_argv)
+  db\redis\hiredis\sdsTest(input_argc input_argv)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2621,10 +2709,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L16462)
 
-  **Call shape:**
+  **Call shape [`sds_free`](../../docs/core_catalog/bindings/db.lm2#L16462):**
 
   ```lm2
-  db\redis\hiredis\sds_free(ptr := input_ptr)
+  db\redis\hiredis\sds_free(input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2637,10 +2725,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Export the allocator used by SDS to the program using SDS. Sometimes the program SDS is linked to, may use a different set of allocators, but may want to allocate or free things that SDS will respectively free or allocate.
 
-  **Call shape:**
+  **Call shape [`sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L16811):**
 
   ```lm2
-  db\redis\hiredis\sds_malloc(size := input_size)
+  db\redis\hiredis\sds_malloc(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2651,10 +2739,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L15100)
 
-  **Call shape:**
+  **Call shape [`sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L15100):**
 
   ```lm2
-  db\redis\hiredis\sds_realloc(ptr := input_ptr; size := input_size)
+  db\redis\hiredis\sds_realloc(input_ptr input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2667,10 +2755,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   sdsalloc() = sdsavail() + sdslen()
 
-  **Call shape:**
+  **Call shape [`sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L14162):**
 
   ```lm2
-  db\redis\hiredis\sdsalloc(s := input_s)
+  db\redis\hiredis\sdsalloc(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2681,10 +2769,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L14167)
 
-  **Call shape:**
+  **Call shape [`sdsavail`](../../docs/core_catalog/bindings/db.lm2#L14167):**
 
   ```lm2
-  db\redis\hiredis\sdsavail(s := input_s)
+  db\redis\hiredis\sdsavail(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2697,10 +2785,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Append the specified null termianted C string to the sds string 's'.
 
-  **Call shape:**
+  **Call shape [`sdscat`](../../docs/core_catalog/bindings/db.lm2#L14798):**
 
   ```lm2
-  db\redis\hiredis\sdscat(s := input_s; t := input_t)
+  db\redis\hiredis\sdscat(input_s input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2711,7 +2799,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\sdscatfmt`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ea1817eabf280a90)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `sdscatfmt`:** variadic arguments require a finite typed specialization
 
   Source: [sds.h:248](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L248)
 
@@ -2721,10 +2809,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Append the specified binary-safe string pointed by 't' of 'len' bytes to the end of the specified sds string 's'.
 
-  **Call shape:**
+  **Call shape [`sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L14899):**
 
   ```lm2
-  db\redis\hiredis\sdscatlen(s := input_s; t := input_t; len := input_len)
+  db\redis\hiredis\sdscatlen(input_s input_t input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2735,7 +2823,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\sdscatprintf`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22804c7b2d8d47ab)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `sdscatprintf`:** variadic arguments require a finite typed specialization
 
   Source: [sds.h:242](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L242)
 
@@ -2745,10 +2833,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Append to the sds string "s" an escaped string representation where all the non-printable characters (tested with isprint()) are turned into escapes in the form "\n\r\a...." or "\x<hex-number>".
 
-  **Call shape:**
+  **Call shape [`sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L14855):**
 
   ```lm2
-  db\redis\hiredis\sdscatrepr(s := input_s; p := input_p; len := input_len)
+  db\redis\hiredis\sdscatrepr(input_s input_p input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2761,10 +2849,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Append the specified sds 't' to the existing sds 's'.
 
-  **Call shape:**
+  **Call shape [`sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L14883):**
 
   ```lm2
-  db\redis\hiredis\sdscatsds(s := input_s; t := input_t)
+  db\redis\hiredis\sdscatsds(input_s input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2777,10 +2865,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Like sdscatprintf() but gets va_list instead of being variadic.
 
-  **Call shape:**
+  **Call shape [`sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L14839):**
 
   ```lm2
-  db\redis\hiredis\sdscatvprintf(s := input_s; fmt := input_fmt; ap := input_ap)
+  db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2793,10 +2881,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Modify an sds string in-place to make it empty (zero length). However all the existing buffer is not discarded but set as free space so that next append operations will not require allocations up to the number of bytes previously available.
 
-  **Call shape:**
+  **Call shape [`sdsclear`](../../docs/core_catalog/bindings/db.lm2#L14265):**
 
   ```lm2
-  db\redis\hiredis\sdsclear(s := input_s)
+  db\redis\hiredis\sdsclear(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2817,10 +2905,10 @@ SDS strings track length and capacity separately from content. They can grow or 
   additional characters, the longer string is considered to be greater than
   the smaller one.
 
-  **Call shape:**
+  **Call shape [`sdscmp`](../../docs/core_catalog/bindings/db.lm2#L14142):**
 
   ```lm2
-  db\redis\hiredis\sdscmp(s1 := input_s1; s2 := input_s2)
+  db\redis\hiredis\sdscmp(input_s1 input_s2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2833,10 +2921,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Like sdscpylen() but 't' must be a null-terminated string so that the length of the string is obtained with strlen().
 
-  **Call shape:**
+  **Call shape [`sdscpy`](../../docs/core_catalog/bindings/db.lm2#L14806):**
 
   ```lm2
-  db\redis\hiredis\sdscpy(s := input_s; t := input_t)
+  db\redis\hiredis\sdscpy(input_s input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2849,10 +2937,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Destructively modify the sds string 's' to hold the specified binary safe string pointed by 't' of length 'len' bytes.
 
-  **Call shape:**
+  **Call shape [`sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L14870):**
 
   ```lm2
-  db\redis\hiredis\sdscpylen(s := input_s; t := input_t; len := input_len)
+  db\redis\hiredis\sdscpylen(input_s input_t input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2865,10 +2953,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Duplicate an sds string.
 
-  **Call shape:**
+  **Call shape [`sdsdup`](../../docs/core_catalog/bindings/db.lm2#L14152):**
 
   ```lm2
-  db\redis\hiredis\sdsdup(s := input_s)
+  db\redis\hiredis\sdsdup(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2881,7 +2969,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Create an empty (zero length) sds string. Even in this case the string always has an implicit null term.
 
-  **Call shape:**
+  **Call shape [`sdsempty`](../../docs/core_catalog/bindings/db.lm2#L16155):**
 
   ```lm2
   db\redis\hiredis\sdsempty()
@@ -2897,10 +2985,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Free an sds string. No operation is performed if 's' is NULL.
 
-  **Call shape:**
+  **Call shape [`sdsfree`](../../docs/core_catalog/bindings/db.lm2#L14271):**
 
   ```lm2
-  db\redis\hiredis\sdsfree(s := input_s)
+  db\redis\hiredis\sdsfree(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2913,10 +3001,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Free the result returned by sdssplitlen(), or do nothing if 'tokens' is NULL.
 
-  **Call shape:**
+  **Call shape [`sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L15825):**
 
   ```lm2
-  db\redis\hiredis\sdsfreesplitres(tokens := input_tokens; count := input_count)
+  db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2929,10 +3017,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Create an sds string from a long long value. It is much faster than:
 
-  **Call shape:**
+  **Call shape [`sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L14063):**
 
   ```lm2
-  db\redis\hiredis\sdsfromlonglong(value := input_value)
+  db\redis\hiredis\sdsfromlonglong(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2945,10 +3033,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Grow the sds to have the specified length. Bytes that were not part of the original length of the sds will be set to zero.
 
-  **Call shape:**
+  **Call shape [`sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L14966):**
 
   ```lm2
-  db\redis\hiredis\sdsgrowzero(s := input_s; len := input_len)
+  db\redis\hiredis\sdsgrowzero(input_s input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2959,10 +3047,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L14953)
 
-  **Call shape:**
+  **Call shape [`sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L14953):**
 
   ```lm2
-  db\redis\hiredis\sdsinclen(s := input_s; inc := input_inc)
+  db\redis\hiredis\sdsinclen(input_s input_inc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2975,10 +3063,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Join an array of C strings using the specified separator (also a C string). Returns the result as an sds string.
 
-  **Call shape:**
+  **Call shape [`sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L15950):**
 
   ```lm2
-  db\redis\hiredis\sdsjoin(argv := input_argv; argc := input_argc; sep := input_sep)
+  db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2991,10 +3079,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Like sdsjoin, but joins an array of SDS strings.
 
-  **Call shape:**
+  **Call shape [`sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L15861):**
 
   ```lm2
-  db\redis\hiredis\sdsjoinsds(argv := input_argv; argc := input_argc; sep := input_sep; seplen := input_seplen)
+  db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3005,10 +3093,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L14172)
 
-  **Call shape:**
+  **Call shape [`sdslen`](../../docs/core_catalog/bindings/db.lm2#L14172):**
 
   ```lm2
-  db\redis\hiredis\sdslen(s := input_s)
+  db\redis\hiredis\sdslen(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3021,10 +3109,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Modify the string substituting all the occurrences of the set of characters specified in the 'from' string to the corresponding character in the 'to' array.
 
-  **Call shape:**
+  **Call shape [`sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L14824):**
 
   ```lm2
-  db\redis\hiredis\sdsmapchars(s := input_s; from := input_from; to := input_to; setlen := input_setlen)
+  db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3037,10 +3125,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Create a new sds string starting from a null terminated C string.
 
-  **Call shape:**
+  **Call shape [`sdsnew`](../../docs/core_catalog/bindings/db.lm2#L14074):**
 
   ```lm2
-  db\redis\hiredis\sdsnew(init := input_init)
+  db\redis\hiredis\sdsnew(input_init)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3053,10 +3141,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Create a new sds string with the content specified by the 'init' pointer and 'initlen'. If NULL is used for 'init' the string is initialized with zero bytes.
 
-  **Call shape:**
+  **Call shape [`sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L14758):**
 
   ```lm2
-  db\redis\hiredis\sdsnewlen(init := input_init; initlen := input_initlen)
+  db\redis\hiredis\sdsnewlen(input_init input_initlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3077,10 +3165,10 @@ SDS strings track length and capacity separately from content. They can grow or 
   s = sdsnew("Hello World");
   sdsrange(s,1,-1); => "ello World"
 
-  **Call shape:**
+  **Call shape [`sdsrange`](../../docs/core_catalog/bindings/db.lm2#L14917):**
 
   ```lm2
-  db\redis\hiredis\sdsrange(s := input_s; start := input_start; end := input_end)
+  db\redis\hiredis\sdsrange(input_s input_start input_end)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3091,10 +3179,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L14976)
 
-  **Call shape:**
+  **Call shape [`sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L14976):**
 
   ```lm2
-  db\redis\hiredis\sdssetalloc(s := input_s; newlen := input_newlen)
+  db\redis\hiredis\sdssetalloc(input_s input_newlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3105,10 +3193,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L14982)
 
-  **Call shape:**
+  **Call shape [`sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L14982):**
 
   ```lm2
-  db\redis\hiredis\sdssetlen(s := input_s; newlen := input_newlen)
+  db\redis\hiredis\sdssetlen(input_s input_newlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3121,10 +3209,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Split a line into arguments, where every argument can be in the following programming-language REPL-alike form:
 
-  **Call shape:**
+  **Call shape [`sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L14731):**
 
   ```lm2
-  db\redis\hiredis\sdssplitargs(line := input_line; argc := input_argc)
+  db\redis\hiredis\sdssplitargs(input_line input_argc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3137,10 +3225,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Split 's' with separator in 'sep'. An array of sds strings is returned. *count will be set by reference to the number of tokens returned.
 
-  **Call shape:**
+  **Call shape [`sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L14718):**
 
   ```lm2
-  db\redis\hiredis\sdssplitlen(s := input_s; len := input_len; sep := input_sep; seplen := input_seplen; count := input_count)
+  db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3153,10 +3241,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Apply tolower() to every character of the sds string 's'.
 
-  **Call shape:**
+  **Call shape [`sdstolower`](../../docs/core_catalog/bindings/db.lm2#L14277):**
 
   ```lm2
-  db\redis\hiredis\sdstolower(s := input_s)
+  db\redis\hiredis\sdstolower(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3169,10 +3257,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Apply toupper() to every character of the sds string 's'.
 
-  **Call shape:**
+  **Call shape [`sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L14283):**
 
   ```lm2
-  db\redis\hiredis\sdstoupper(s := input_s)
+  db\redis\hiredis\sdstoupper(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3185,10 +3273,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Remove the part of the string from left and from right composed just of contiguous characters found in 'cset', that is a null terminted C string.
 
-  **Call shape:**
+  **Call shape [`sdstrim`](../../docs/core_catalog/bindings/db.lm2#L14786):**
 
   ```lm2
-  db\redis\hiredis\sdstrim(s := input_s; cset := input_cset)
+  db\redis\hiredis\sdstrim(input_s input_cset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3201,10 +3289,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Set the sds string length to the length as obtained with strlen(), so considering as content only up to the first null term character.
 
-  **Call shape:**
+  **Call shape [`sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L14290):**
 
   ```lm2
-  db\redis\hiredis\sdsupdatelen(s := input_s)
+  db\redis\hiredis\sdsupdatelen(input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3222,10 +3310,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L16527)
 
-  **Call shape:**
+  **Call shape [`freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L16527):**
 
   ```lm2
-  db\redis\hiredis\freeRedisRunLoop(redisRunLoop := input_redisRunLoop)
+  db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3236,10 +3324,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L16794)
 
-  **Call shape:**
+  **Call shape [`hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L16794):**
 
   ```lm2
-  db\redis\hiredis\hi_calloc(nmemb := input_nmemb; size := input_size)
+  db\redis\hiredis\hi_calloc(input_nmemb input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3250,10 +3338,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L16457)
 
-  **Call shape:**
+  **Call shape [`hi_free`](../../docs/core_catalog/bindings/db.lm2#L16457):**
 
   ```lm2
-  db\redis\hiredis\hi_free(ptr := input_ptr)
+  db\redis\hiredis\hi_free(input_ptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3264,10 +3352,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L16803)
 
-  **Call shape:**
+  **Call shape [`hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L16803):**
 
   ```lm2
-  db\redis\hiredis\hi_malloc(size := input_size)
+  db\redis\hiredis\hi_malloc(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3278,10 +3366,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L15094)
 
-  **Call shape:**
+  **Call shape [`hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L15094):**
 
   ```lm2
-  db\redis\hiredis\hi_realloc(ptr := input_ptr; size := input_size)
+  db\redis\hiredis\hi_realloc(input_ptr input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3292,10 +3380,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L14106)
 
-  **Call shape:**
+  **Call shape [`hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L14106):**
 
   ```lm2
-  db\redis\hiredis\hi_strdup(str := input_str)
+  db\redis\hiredis\hi_strdup(input_str)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3308,7 +3396,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Reset allocators to use libc defaults
 
-  **Call shape:**
+  **Call shape [`hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L16194):**
 
   ```lm2
   db\redis\hiredis\hiredisResetAllocators()
@@ -3324,10 +3412,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Override hiredis' allocators with ones supplied by the user
 
-  **Call shape:**
+  **Call shape [`hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L16567):**
 
   ```lm2
-  db\redis\hiredis\hiredisSetAllocators(ha := input_ha)
+  db\redis\hiredis\hiredisSetAllocators(input_ha)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3358,16 +3446,24 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
+  **Call shape [`redisFree`](../../docs/core_catalog/bindings/db.lm2#L16706):**
+
+  ```lm2
+  db\redis\hiredis\redisFree(input_c)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [hiredis.h:328](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L328) · [example.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/hiredis/examples/example.c#L83)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_14aab942ef923835).
 
 - [`db\redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L16656)
 
-  **Call shape:**
+  **Call shape [`redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L16656):**
 
   ```lm2
-  db\redis\hiredis\redisFreeKeepFd(c := input_c)
+  db\redis\hiredis\redisFreeKeepFd(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3378,10 +3474,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
 - [`db\redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14181)
 
-  **Call shape:**
+  **Call shape [`win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14181):**
 
   ```lm2
-  db\redis\hiredis\win32_freeaddrinfo(res := input_res)
+  db\redis\hiredis\win32_freeaddrinfo(input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3401,10 +3497,10 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Write the output buffer to the socket.
 
-  **Call shape:**
+  **Call shape [`redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L15702):**
 
   ```lm2
-  db\redis\hiredis\redisBufferWrite(c := input_c; done := input_done)
+  db\redis\hiredis\redisBufferWrite(input_c input_done)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3432,10 +3528,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Adds a server to a client object Adding servers is not thread safe, and should be done once at startup.
 
-  **Call shape:**
+  **Call shape [`apr_redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L13951):**
 
   ```lm2
-  db\redis\apr_util\redis_add_server(rc := input_rc; server := input_server)
+  db\redis\apr_util\redis_add_server(input_rc input_server)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3448,10 +3544,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Creates a new redisd client object
 
-  **Call shape:**
+  **Call shape [`apr_redis_create`](../../docs/core_catalog/bindings/db.lm2#L13688):**
 
   ```lm2
-  db\redis\apr_util\redis_create(p := input_p; max_servers := input_max_servers; flags := input_flags; rc := input_rc)
+  db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3464,10 +3560,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Decrements a value
 
-  **Call shape:**
+  **Call shape [`apr_redis_decr`](../../docs/core_catalog/bindings/db.lm2#L13819):**
 
   ```lm2
-  db\redis\apr_util\redis_decr(rc := input_rc; key := input_key; inc := input_inc; new_value := input_new_value)
+  db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3480,10 +3576,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Deletes a key from a server
 
-  **Call shape:**
+  **Call shape [`apr_redis_delete`](../../docs/core_catalog/bindings/db.lm2#L13860):**
 
   ```lm2
-  db\redis\apr_util\redis_delete(rc := input_rc; key := input_key; timeout := input_timeout)
+  db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3496,10 +3592,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Disable a Server
 
-  **Call shape:**
+  **Call shape [`apr_redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L13932):**
 
   ```lm2
-  db\redis\apr_util\redis_disable_server(rc := input_rc; rs := input_rs)
+  db\redis\apr_util\redis_disable_server(input_rc input_rs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3512,10 +3608,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Enables a Server for use again
 
-  **Call shape:**
+  **Call shape [`apr_redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L13939):**
 
   ```lm2
-  db\redis\apr_util\redis_enable_server(rc := input_rc; rs := input_rs)
+  db\redis\apr_util\redis_enable_server(input_rc input_rs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3530,10 +3626,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **Result:** Server with matching Hostname and Port, or NULL if none was found.
 
-  **Call shape:**
+  **Call shape [`apr_redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L13783):**
 
   ```lm2
-  db\redis\apr_util\redis_find_server(rc := input_rc; host := input_host; port := input_port)
+  db\redis\apr_util\redis_find_server(input_rc input_host input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3548,10 +3644,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **Result:** server that controls specified hash
 
-  **Call shape:**
+  **Call shape [`apr_redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L13767):**
 
   ```lm2
-  db\redis\apr_util\redis_find_server_hash(rc := input_rc; hash := input_hash)
+  db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3564,10 +3660,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   server selection compatible with the standard Perl Client.
 
-  **Call shape:**
+  **Call shape [`apr_redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L13671):**
 
   ```lm2
-  db\redis\apr_util\redis_find_server_hash_default(baton := input_baton; rc := input_rc; hash := input_hash)
+  db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3580,10 +3676,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Gets a value from the server, allocating the value out of p
 
-  **Call shape:**
+  **Call shape [`apr_redis_getp`](../../docs/core_catalog/bindings/db.lm2#L13902):**
 
   ```lm2
-  db\redis\apr_util\redis_getp(rc := input_rc; p := input_p; key := input_key; baton := input_baton; len := input_len; flags := input_flags)
+  db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3598,10 +3694,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   **Result:** crc32 hash of data
 
-  **Call shape:**
+  **Call shape [`apr_redis_hash`](../../docs/core_catalog/bindings/db.lm2#L13845):**
 
   ```lm2
-  db\redis\apr_util\redis_hash(rc := input_rc; data := input_data; data_len := input_data_len)
+  db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3614,10 +3710,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Pure CRC32 Hash. Used by some clients.
 
-  **Call shape:**
+  **Call shape [`apr_redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L13648):**
 
   ```lm2
-  db\redis\apr_util\redis_hash_crc32(baton := input_baton; data := input_data; data_len := input_data_len)
+  db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3630,10 +3726,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   hash compatible with the standard Perl Client.
 
-  **Call shape:**
+  **Call shape [`apr_redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L13656):**
 
   ```lm2
-  db\redis\apr_util\redis_hash_default(baton := input_baton; data := input_data; data_len := input_data_len)
+  db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3646,10 +3742,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Increments a value
 
-  **Call shape:**
+  **Call shape [`apr_redis_incr`](../../docs/core_catalog/bindings/db.lm2#L13828):**
 
   ```lm2
-  db\redis\apr_util\redis_incr(rc := input_rc; key := input_key; inc := input_inc; new_value := input_new_value)
+  db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3662,10 +3758,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Query a server's INFO
 
-  **Call shape:**
+  **Call shape [`apr_redis_info`](../../docs/core_catalog/bindings/db.lm2#L13745):**
 
   ```lm2
-  db\redis\apr_util\redis_info(rs := input_rs; p := input_p; baton := input_baton)
+  db\redis\apr_util\redis_info(input_rs input_p input_baton)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3678,10 +3774,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Gets multiple values from the server, allocating the values out of p
 
-  **Call shape:**
+  **Call shape [`apr_redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L13919):**
 
   ```lm2
-  db\redis\apr_util\redis_multgetp(rc := input_rc; temp_pool := input_temp_pool; data_pool := input_data_pool; values := input_values)
+  db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3694,10 +3790,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Pings the server
 
-  **Call shape:**
+  **Call shape [`apr_redis_ping`](../../docs/core_catalog/bindings/db.lm2#L13962):**
 
   ```lm2
-  db\redis\apr_util\redis_ping(rs := input_rs)
+  db\redis\apr_util\redis_ping(input_rs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3710,10 +3806,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Creates a new Server Object min, smax, and max are only used when APR_HAS_THREADS
 
-  **Call shape:**
+  **Call shape [`apr_redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L13715):**
 
   ```lm2
-  db\redis\apr_util\redis_server_create(p := input_p; host := input_host; port := input_port; min := input_min; smax := input_smax; max := input_max; ttl := input_ttl; rwto := input_rwto; ns := input_ns)
+  db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3726,10 +3822,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Sets a value by key on the server
 
-  **Call shape:**
+  **Call shape [`apr_redis_set`](../../docs/core_catalog/bindings/db.lm2#L13802):**
 
   ```lm2
-  db\redis\apr_util\redis_set(rc := input_rc; key := input_key; baton := input_baton; data_size := input_data_size; flags := input_flags)
+  db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3742,10 +3838,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Sets a value by key on the server
 
-  **Call shape:**
+  **Call shape [`apr_redis_setex`](../../docs/core_catalog/bindings/db.lm2#L13881):**
 
   ```lm2
-  db\redis\apr_util\redis_setex(rc := input_rc; key := input_key; baton := input_baton; data_size := input_data_size; timeout := input_timeout; flags := input_flags)
+  db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3758,10 +3854,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Query a server for statistics
 
-  **Call shape:**
+  **Call shape [`apr_redis_stats`](../../docs/core_catalog/bindings/db.lm2#L13730):**
 
   ```lm2
-  db\redis\apr_util\redis_stats(rs := input_rs; p := input_p; stats := input_stats)
+  db\redis\apr_util\redis_stats(input_rs input_p input_stats)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3774,10 +3870,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Query a server's version
 
-  **Call shape:**
+  **Call shape [`apr_redis_version`](../../docs/core_catalog/bindings/db.lm2#L13753):**
 
   ```lm2
-  db\redis\apr_util\redis_version(rs := input_rs; p := input_p; baton := input_baton)
+  db\redis\apr_util\redis_version(input_rs input_p input_baton)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3796,10 +3892,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   When included from a FFC_IMPL translation unit, the critical-path API functions are declared always_inline so GCC inlines them at call sites in the same TU. In non-FFC_IMPL TUs the declarations are plain extern.
 
-  **Call shape:**
+  **Call shape [`ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L14549):**
 
   ```lm2
-  db\redis\hiredis\ffc_from_chars_double(start := input_start; end := input_end; out := input_out)
+  db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3810,10 +3906,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L14519)
 
-  **Call shape:**
+  **Call shape [`ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L14519):**
 
   ```lm2
-  db\redis\hiredis\ffc_from_chars_double_options(start := input_start; end := input_end; out := input_out; options := input_options)
+  db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3824,10 +3920,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L14533)
 
-  **Call shape:**
+  **Call shape [`ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L14533):**
 
   ```lm2
-  db\redis\hiredis\ffc_from_chars_float(start := input_start; end := input_end; out := input_out)
+  db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3838,10 +3934,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L14600)
 
-  **Call shape:**
+  **Call shape [`ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L14600):**
 
   ```lm2
-  db\redis\hiredis\ffc_from_chars_float_options(start := input_start; end := input_end; out := input_out; options := input_options)
+  db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3859,10 +3955,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16249)
 
-  **Call shape:**
+  **Call shape [`redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16249):**
 
   ```lm2
-  db\redis\hiredis\redisAeAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisAeAddWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3873,10 +3969,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L15172)
 
-  **Call shape:**
+  **Call shape [`redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L15172):**
 
   ```lm2
-  db\redis\hiredis\redisAeAttach(loop := input_loop; ac := input_ac)
+  db\redis\hiredis\redisAeAttach(input_loop input_ac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3887,10 +3983,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L16254)
 
-  **Call shape:**
+  **Call shape [`redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L16254):**
 
   ```lm2
-  db\redis\hiredis\redisAeCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisAeCleanup(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3901,10 +3997,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16264)
 
-  **Call shape:**
+  **Call shape [`redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16264):**
 
   ```lm2
-  db\redis\hiredis\redisAeDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisAeDelWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3915,10 +4011,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16274)
 
-  **Call shape:**
+  **Call shape [`redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16274):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisIvykisAddWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3929,10 +4025,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L16586)
 
-  **Call shape:**
+  **Call shape [`redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L16586):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisAttach(ac := input_ac)
+  db\redis\hiredis\redisIvykisAttach(input_ac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3943,10 +4039,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L16279)
 
-  **Call shape:**
+  **Call shape [`redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L16279):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisIvykisCleanup(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3957,10 +4053,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16289)
 
-  **Call shape:**
+  **Call shape [`redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16289):**
 
   ```lm2
-  db\redis\hiredis\redisIvykisDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisIvykisDelWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3971,10 +4067,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16299)
 
-  **Call shape:**
+  **Call shape [`redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16299):**
 
   ```lm2
-  db\redis\hiredis\redisLibevAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibevAddWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3985,10 +4081,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L14052)
 
-  **Call shape:**
+  **Call shape [`redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L14052):**
 
   ```lm2
-  db\redis\hiredis\redisLibevAttach(ac := input_ac)
+  db\redis\hiredis\redisLibevAttach(input_ac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3999,10 +4095,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L16304)
 
-  **Call shape:**
+  **Call shape [`redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L16304):**
 
   ```lm2
-  db\redis\hiredis\redisLibevCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisLibevCleanup(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4013,10 +4109,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16314)
 
-  **Call shape:**
+  **Call shape [`redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16314):**
 
   ```lm2
-  db\redis\hiredis\redisLibevDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibevDelWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4027,10 +4123,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16319)
 
-  **Call shape:**
+  **Call shape [`redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16319):**
 
   ```lm2
-  db\redis\hiredis\redisLibevStopTimer(privdata := input_privdata)
+  db\redis\hiredis\redisLibevStopTimer(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4041,10 +4137,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16354)
 
-  **Call shape:**
+  **Call shape [`redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16354):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibhvAddWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4055,10 +4151,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L15343)
 
-  **Call shape:**
+  **Call shape [`redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L15343):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvAttach(ac := input_ac; loop := input_loop)
+  db\redis\hiredis\redisLibhvAttach(input_ac input_loop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4069,10 +4165,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16359)
 
-  **Call shape:**
+  **Call shape [`redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16359):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisLibhvCleanup(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4083,10 +4179,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16369)
 
-  **Call shape:**
+  **Call shape [`redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16369):**
 
   ```lm2
-  db\redis\hiredis\redisLibhvDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibhvDelWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4097,10 +4193,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16379)
 
-  **Call shape:**
+  **Call shape [`redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16379):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibuvAddWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4111,10 +4207,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L15461)
 
-  **Call shape:**
+  **Call shape [`redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L15461):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvAttach(ac := input_ac; loop := input_loop)
+  db\redis\hiredis\redisLibuvAttach(input_ac input_loop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4125,10 +4221,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16384)
 
-  **Call shape:**
+  **Call shape [`redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16384):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisLibuvCleanup(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4139,10 +4235,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16394)
 
-  **Call shape:**
+  **Call shape [`redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16394):**
 
   ```lm2
-  db\redis\hiredis\redisLibuvDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisLibuvDelWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4163,7 +4259,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\c99_snprintf`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cafc2c3b84540eff)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `c99_snprintf`:** variadic arguments require a finite typed specialization
 
   Source: [win32.h:38](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/win32.h#L38)
 
@@ -4171,10 +4267,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L15901)
 
-  **Call shape:**
+  **Call shape [`c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L15901):**
 
   ```lm2
-  db\redis\hiredis\c99_vsnprintf(str := input_str; size := input_size; format := input_format; ap := input_ap)
+  db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4187,10 +4283,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Add an element to the target hash table
 
-  **Call shape:**
+  **Call shape [`dictAdd`](../../docs/core_catalog/bindings/db.lm2#L15248):**
 
   ```lm2
-  db\redis\hiredis\dictAdd(ht := input_ht; key := input_key; val := input_val)
+  db\redis\hiredis\dictAdd(input_ht input_key input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4203,10 +4299,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Create a new hash table
 
-  **Call shape:**
+  **Call shape [`dictCreate`](../../docs/core_catalog/bindings/db.lm2#L15196):**
 
   ```lm2
-  db\redis\hiredis\dictCreate(type := input_type; privDataPtr := input_privDataPtr)
+  db\redis\hiredis\dictCreate(input_type input_privDataPtr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4219,10 +4315,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Search and remove an element
 
-  **Call shape:**
+  **Call shape [`dictDelete`](../../docs/core_catalog/bindings/db.lm2#L15209):**
 
   ```lm2
-  db\redis\hiredis\dictDelete(ht := input_ht; key := input_key)
+  db\redis\hiredis\dictDelete(input_ht input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4235,10 +4331,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Expand or create the hashtable
 
-  **Call shape:**
+  **Call shape [`dictExpand`](../../docs/core_catalog/bindings/db.lm2#L15233):**
 
   ```lm2
-  db\redis\hiredis\dictExpand(ht := input_ht; size := input_size)
+  db\redis\hiredis\dictExpand(input_ht input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4249,10 +4345,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L15220)
 
-  **Call shape:**
+  **Call shape [`dictFind`](../../docs/core_catalog/bindings/db.lm2#L15220):**
 
   ```lm2
-  db\redis\hiredis\dictFind(ht := input_ht; key := input_key)
+  db\redis\hiredis\dictFind(input_ht input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4265,10 +4361,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   API
 
-  **Call shape:**
+  **Call shape [`dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L14744):**
 
   ```lm2
-  db\redis\hiredis\dictGenHashFunction(buf := input_buf; len := input_len)
+  db\redis\hiredis\dictGenHashFunction(input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4279,10 +4375,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L15183)
 
-  **Call shape:**
+  **Call shape [`dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L15183):**
 
   ```lm2
-  db\redis\hiredis\dictInitIterator(iter := input_iter; ht := input_ht)
+  db\redis\hiredis\dictInitIterator(input_iter input_ht)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4293,10 +4389,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L16547)
 
-  **Call shape:**
+  **Call shape [`dictNext`](../../docs/core_catalog/bindings/db.lm2#L16547):**
 
   ```lm2
-  db\redis\hiredis\dictNext(iter := input_iter)
+  db\redis\hiredis\dictNext(input_iter)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4309,10 +4405,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Clear & Release the hash table
 
-  **Call shape:**
+  **Call shape [`dictRelease`](../../docs/core_catalog/bindings/db.lm2#L16537):**
 
   ```lm2
-  db\redis\hiredis\dictRelease(ht := input_ht)
+  db\redis\hiredis\dictRelease(input_ht)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4325,10 +4421,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Add an element, discarding the old if the key already exists. Return 1 if the key was added from scratch, 0 if there was already an element with such key and dictReplace() just performed a value update operation.
 
-  **Call shape:**
+  **Call shape [`dictReplace`](../../docs/core_catalog/bindings/db.lm2#L15257):**
 
   ```lm2
-  db\redis\hiredis\dictReplace(ht := input_ht; key := input_key; val := input_val)
+  db\redis\hiredis\dictReplace(input_ht input_key input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4339,10 +4435,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L16773)
 
-  **Call shape:**
+  **Call shape [`on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L16773):**
 
   ```lm2
-  db\redis\hiredis\on_timer_close(handle := input_handle)
+  db\redis\hiredis\on_timer_close(input_handle)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4353,10 +4449,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L16681)
 
-  **Call shape:**
+  **Call shape [`redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L16681):**
 
   ```lm2
-  db\redis\hiredis\redisCheckSocketError(c := input_c)
+  db\redis\hiredis\redisCheckSocketError(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4369,10 +4465,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Enable connection KeepAlive.
 
-  **Call shape:**
+  **Call shape [`redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L16687):**
 
   ```lm2
-  db\redis\hiredis\redisEnableKeepAlive(c := input_c)
+  db\redis\hiredis\redisEnableKeepAlive(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4383,10 +4479,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L15601)
 
-  **Call shape:**
+  **Call shape [`redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L15601):**
 
   ```lm2
-  db\redis\hiredis\redisEnableKeepAliveWithInterval(c := input_c; interval := input_interval)
+  db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4397,10 +4493,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L15607)
 
-  **Call shape:**
+  **Call shape [`redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L15607):**
 
   ```lm2
-  db\redis\hiredis\redisKeepAlive(c := input_c; interval := input_interval)
+  db\redis\hiredis\redisKeepAlive(input_c input_interval)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4411,10 +4507,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16404)
 
-  **Call shape:**
+  **Call shape [`redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16404):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisMacOSAddWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4425,10 +4521,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L15269)
 
-  **Call shape:**
+  **Call shape [`redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L15269):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSAttach(redisAsyncCtx := input_redisAsyncCtx; runLoop := input_runLoop)
+  db\redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4439,10 +4535,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L16409)
 
-  **Call shape:**
+  **Call shape [`redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L16409):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisMacOSCleanup(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4453,10 +4549,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16419)
 
-  **Call shape:**
+  **Call shape [`redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16419):**
 
   ```lm2
-  db\redis\hiredis\redisMacOSDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisMacOSDelWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4467,10 +4563,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16429)
 
-  **Call shape:**
+  **Call shape [`redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16429):**
 
   ```lm2
-  db\redis\hiredis\redisModuleAddWrite(privdata := input_privdata)
+  db\redis\hiredis\redisModuleAddWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4481,10 +4577,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L15331)
 
-  **Call shape:**
+  **Call shape [`redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L15331):**
 
   ```lm2
-  db\redis\hiredis\redisModuleAttach(ac := input_ac; module_ctx := input_module_ctx)
+  db\redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4495,10 +4591,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L16434)
 
-  **Call shape:**
+  **Call shape [`redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L16434):**
 
   ```lm2
-  db\redis\hiredis\redisModuleCleanup(privdata := input_privdata)
+  db\redis\hiredis\redisModuleCleanup(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4511,7 +4607,7 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Check if Redis version is compatible with the adapter.
 
-  **Call shape:**
+  **Call shape [`redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L16178):**
 
   ```lm2
   db\redis\hiredis\redisModuleCompatibilityCheck()
@@ -4525,10 +4621,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16444)
 
-  **Call shape:**
+  **Call shape [`redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16444):**
 
   ```lm2
-  db\redis\hiredis\redisModuleDelWrite(privdata := input_privdata)
+  db\redis\hiredis\redisModuleDelWrite(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4539,10 +4635,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16449)
 
-  **Call shape:**
+  **Call shape [`redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16449):**
 
   ```lm2
-  db\redis\hiredis\redisModuleStopTimer(privdata := input_privdata)
+  db\redis\hiredis\redisModuleStopTimer(input_privdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4553,10 +4649,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L16711)
 
-  **Call shape:**
+  **Call shape [`redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L16711):**
 
   ```lm2
-  db\redis\hiredis\redisNetClose(c := input_c)
+  db\redis\hiredis\redisNetClose(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4567,10 +4663,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L16665)
 
-  **Call shape:**
+  **Call shape [`redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L16665):**
 
   ```lm2
-  db\redis\hiredis\redisNetWrite(c := input_c)
+  db\redis\hiredis\redisNetWrite(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4581,10 +4677,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L16698)
 
-  **Call shape:**
+  **Call shape [`redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L16698):**
 
   ```lm2
-  db\redis\hiredis\redisSetTcpNoDelay(c := input_c)
+  db\redis\hiredis\redisSetTcpNoDelay(input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4595,10 +4691,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L14027)
 
-  **Call shape:**
+  **Call shape [`redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L14027):**
 
   ```lm2
-  db\redis\hiredis\redis_source_add_write(data := input_data)
+  db\redis\hiredis\redis_source_add_write(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4609,10 +4705,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L16509)
 
-  **Call shape:**
+  **Call shape [`redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L16509):**
 
   ```lm2
-  db\redis\hiredis\redis_source_check(source := input_source)
+  db\redis\hiredis\redis_source_check(input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4623,10 +4719,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L14032)
 
-  **Call shape:**
+  **Call shape [`redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L14032):**
 
   ```lm2
-  db\redis\hiredis\redis_source_cleanup(data := input_data)
+  db\redis\hiredis\redis_source_cleanup(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4637,10 +4733,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L14042)
 
-  **Call shape:**
+  **Call shape [`redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L14042):**
 
   ```lm2
-  db\redis\hiredis\redis_source_del_write(data := input_data)
+  db\redis\hiredis\redis_source_del_write(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4651,10 +4747,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L15114)
 
-  **Call shape:**
+  **Call shape [`redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L15114):**
 
   ```lm2
-  db\redis\hiredis\redis_source_dispatch(source := input_source; callback := input_callback; user_data := input_user_data)
+  db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4665,10 +4761,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L16517)
 
-  **Call shape:**
+  **Call shape [`redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L16517):**
 
   ```lm2
-  db\redis\hiredis\redis_source_finalize(source := input_source)
+  db\redis\hiredis\redis_source_finalize(input_source)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4679,10 +4775,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L16600)
 
-  **Call shape:**
+  **Call shape [`redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L16600):**
 
   ```lm2
-  db\redis\hiredis\redis_source_new(ac := input_ac)
+  db\redis\hiredis\redis_source_new(input_ac)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4693,10 +4789,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L15126)
 
-  **Call shape:**
+  **Call shape [`redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L15126):**
 
   ```lm2
-  db\redis\hiredis\redis_source_prepare(source := input_source; timeout_ := input_timeout_)
+  db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4707,10 +4803,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L14013)
 
-  **Call shape:**
+  **Call shape [`win32_close`](../../docs/core_catalog/bindings/db.lm2#L14013):**
 
   ```lm2
-  db\redis\hiredis\win32_close(fd := input_fd)
+  db\redis\hiredis\win32_close(input_fd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4721,10 +4817,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L14313)
 
-  **Call shape:**
+  **Call shape [`win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L14313):**
 
   ```lm2
-  db\redis\hiredis\win32_gai_strerror(errcode := input_errcode)
+  db\redis\hiredis\win32_gai_strerror(input_errcode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4737,10 +4833,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   Emulate the parts of the BSD socket API that we need (override the winsock signatures).
 
-  **Call shape:**
+  **Call shape [`win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14503):**
 
   ```lm2
-  db\redis\hiredis\win32_getaddrinfo(node := input_node; service := input_service; hints := input_hints; res := input_res)
+  db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4751,10 +4847,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L14412)
 
-  **Call shape:**
+  **Call shape [`win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L14412):**
 
   ```lm2
-  db\redis\hiredis\win32_getsockopt(sockfd := input_sockfd; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+  db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4765,10 +4861,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L14364)
 
-  **Call shape:**
+  **Call shape [`win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L14364):**
 
   ```lm2
-  db\redis\hiredis\win32_ioctl(fd := input_fd; request := input_request; argp := input_argp)
+  db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4779,10 +4875,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L14428)
 
-  **Call shape:**
+  **Call shape [`win32_recv`](../../docs/core_catalog/bindings/db.lm2#L14428):**
 
   ```lm2
-  db\redis\hiredis\win32_recv(sockfd := input_sockfd; buf := input_buf; len := input_len; flags := input_flags)
+  db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4793,10 +4889,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L14376)
 
-  **Call shape:**
+  **Call shape [`win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L14376):**
 
   ```lm2
-  db\redis\hiredis\win32_redisKeepAlive(sockfd := input_sockfd; interval_ms := input_interval_ms)
+  db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4807,10 +4903,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L14350)
 
-  **Call shape:**
+  **Call shape [`win32_send`](../../docs/core_catalog/bindings/db.lm2#L14350):**
 
   ```lm2
-  db\redis\hiredis\win32_send(sockfd := input_sockfd; buf := input_buf; len := input_len; flags := input_flags)
+  db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4821,10 +4917,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L14394)
 
-  **Call shape:**
+  **Call shape [`win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L14394):**
 
   ```lm2
-  db\redis\hiredis\win32_setsockopt(sockfd := input_sockfd; level := input_level; optname := input_optname; optval := input_optval; optlen := input_optlen)
+  db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4835,10 +4931,10 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
 - [`db\redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L14304)
 
-  **Call shape:**
+  **Call shape [`win32_socket`](../../docs/core_catalog/bindings/db.lm2#L14304):**
 
   ```lm2
-  db\redis\hiredis\win32_socket(domain := input_domain; type := input_type; protocol := input_protocol)
+  db\redis\hiredis\win32_socket(input_domain input_type input_protocol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

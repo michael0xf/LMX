@@ -5,7 +5,7 @@
 ## Client and one-line equivalent
 
 The complete scenario lives in [R01.lm3](../haskell_comparision/source/lmx/R01.lm3). It uses direct core
-`derive(@RecordModel; @RecordPatch)`. The spelling `(merge(@RecordModel; @RecordPatch))`
+`derive(@RecordModel, @RecordPatch)`. The spelling `(merge(@RecordModel, @RecordPatch))`
 uses the same composition; no second full client listing is needed.
 
 ## Complete LMX implementation
@@ -19,7 +19,7 @@ RxDerive:
     @: extension
     return: @
     derive:
-        return: (merge(base; extension))
+        return: (merge(base extension))
 ```
 
 `copy` creates distinct result slots containing the stored addresses; addressed records and their parents remain shared. `merge` instead constructs a deep graph composition through one common copy map, preserving internal sharing and cycles and remapping copied internal parents under its existing independent/immutable rules. The receiving DATA is not an implicit merge source. Independent mutable state uses fresh declarations or explicit multi-source `merge`; duplicate same-level variable declarations are rejected. [Storage and assignment](../../../ARRAY_STORAGE.en.md).

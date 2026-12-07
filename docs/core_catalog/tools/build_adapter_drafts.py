@@ -21,6 +21,7 @@ import sys
 import build_c_catalog as catalog
 import extract_inventory as census
 import native_bindings
+import native_type_resolution
 
 TYPES_DIR = Path(__file__).resolve().parents[1] / "types"
 sys.path.insert(0, str(TYPES_DIR))
@@ -30,8 +31,13 @@ INPUT_PATHS = (Path(__file__).resolve(), Path(catalog.__file__).resolve(),
                Path(census.__file__).resolve(), TYPES_DIR / "c_abi_types.py",
                Path(__file__).resolve().with_name("signature_callbacks.py"),
                Path(native_bindings.__file__).resolve(),
+               Path(native_type_resolution.__file__).resolve(),
                Path(__file__).resolve().with_name("method_help.py"),
+               Path(__file__).resolve().with_name("argument_help.py"),
                Path(__file__).resolve().parents[1] / "bindings/method_help.ru.json")
+ARGUMENT_HELP_SOURCE = Path(__file__).resolve().parents[1] / "bindings/argument_help_sources.json.gz"
+if ARGUMENT_HELP_SOURCE.is_file():
+    INPUT_PATHS += (ARGUMENT_HELP_SOURCE,)
 IMPORTED_INPUT_HASHES = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in INPUT_PATHS}
 
 FORMAT = "lmx.typed-adapter-plans.v1"
@@ -133,8 +139,18 @@ def resolve_alias(c_type, aliases):
     return result, proofs
 
 
-def abi_plan(c_type, component, aliases, parameter=None, callback_shape=None):
-    resolved, proof = resolve_alias(c_type, aliases)
+def abi_plan(c_type, component, aliases, parameter=None, callback_shape=None, source_entry=None, project=None):
+    normalization = None
+    if parameter is not None and source_entry is not None:
+        # An already representable spelling (including harmless object-like
+        # annotations in an exact C typedef) keeps its existing DATA identity.
+        try:
+            native_bindings.type_requirement(c_type, component, parameter=True,
+                abi={"callback_shape": callback_shape} if callback_shape else None)
+        except native_bindings.NativeDeclarationError:
+            normalization = native_type_resolution.resolve_parameter(parameter, source_entry, project)
+    spelling = normalization["resolved_c_type"] if normalization else c_type
+    resolved, proof = resolve_alias(spelling, aliases)
     # The canonical callback flag identifies a callback-bearing declaration.
     # A separately resolved shape distinguishes values from pointer cells.
     result = classify_c_type(resolved, component=component, parameter=parameter,
@@ -142,6 +158,8 @@ def abi_plan(c_type, component, aliases, parameter=None, callback_shape=None):
     result["source_c_type"] = c_type
     result["c_spelling"] = c_type or ""
     result["resolved_spelling"] = resolved
+    if normalization:
+        result["source_type_resolution"] = normalization
     if proof:
         result["typedef_provenance"] = proof
     if any(p["status"] != "SOURCE_ALIAS" for p in proof):
@@ -388,7 +406,7 @@ def make_plan(entry, placement, aliases, callback_shapes=None):
     parameters, names = [], lmx_names(entry.get("parameters", []))
     for i, (source, name) in enumerate(zip(entry.get("parameters", []), names)):
         abi = abi_plan(source.get("c_type"), entry["component"], aliases, source,
-                       (callback_shapes or {}).get(i))
+                       (callback_shapes or {}).get(i), source_entry=entry)
         semantic = semantic_model(source, placement["primaryModel"])
         if semantic["converter"] == "callback_trampoline" and abi["kind"] != "callback":
             semantic = {"lmx_type": abi["lmx_type"], "converter": abi["conversion"],
@@ -595,6 +613,146 @@ def source_locations(text):
     return locations
 
 
+def read_binding_policy(text):
+    """Per-method choices override the preferred libraries of their group."""
+    choices, priorities = {}, {"math": ("sdl",)}
+    seen_priorities = set()
+    for line in text.splitlines():
+        match = re.fullmatch(r"    @: (choice|libraryPriority)\d+ (.*)", line)
+        if not match:
+            continue
+        path, value = catalog.NativeReader(match[2]).read()
+        if match[1] == "choice":
+            if path in choices or not isinstance(value, str):
+                raise ValueError("Duplicate or invalid default binding choice: " + str(path))
+            choices[path] = value
+        else:
+            if (path in seen_priorities or not isinstance(value, tuple) or not value or
+                    any(not isinstance(name, str) or not re.fullmatch(r"[A-Za-z_]\w*", name) for name in value) or
+                    len(set(value)) != len(value)):
+                raise ValueError("Duplicate or invalid library priority: " + str(path))
+            seen_priorities.add(path)
+            priorities[path] = value
+    return choices, priorities
+
+
+def binding_policy_text(choices, priorities):
+    lines = ["C99DefaultBindings:"]
+    lines += ["    @: libraryPriority" + str(i) + " " + catalog.native((path, tuple(libraries)))
+              for i, (path, libraries) in enumerate(sorted(priorities.items()))]
+    lines += ["    @: choice" + str(i) + " " + catalog.native(row)
+              for i, row in enumerate(sorted(choices))]
+    return "\n".join(lines) + "\n"
+
+
+def native_graph_paths(entries):
+    """Names occupied by DATA, method bodies and library-local references."""
+    paths = set()
+    for row in entries.values():
+        for field in ("body_path", "alias_path", "signature_path"):
+            parts = row[field].split("\\")
+            paths.update("\\".join(parts[:i]) for i in range(1, len(parts) + 1))
+    return paths
+
+
+def public_aliases(entries, unavailable, choices, priorities, occupied=None):
+    """Keep every library variant and let the short default name select one."""
+    occupied = native_graph_paths(entries) if occupied is None else set(occupied)
+    groups = defaultdict(list)
+    old_defaults = {row.get("default_path") for row in (*entries.values(), *unavailable.values())} - {None, ""}
+    for row in (*entries.values(), *unavailable.values()):
+        row["public_path"] = row["alias_path"]
+        row["default_path"] = ""
+        for key in ("prefixed_path", "prefixed_line", "default_target_path"):
+            row.pop(key, None)
+    for row in entries.values():
+        groups[(row["package"], row["alias_path"].rsplit("\\", 1)[-1])].append(row)
+    public_paths, public_names = {}, set()
+    for package, name in groups:
+        path = package + "\\" + name
+        if path in occupied:
+            path += "_call"
+        if path in occupied or path in public_names:
+            raise ValueError("Default alias shadows a graph name: " + path)
+        public_paths[(package, name)] = path
+        public_names.add(path)
+
+    aliases, owners = {}, {}
+    for (package, name), candidates in sorted(groups.items()):
+        if len(candidates) < 2:
+            continue
+        for row in sorted(candidates, key=lambda item: (item["library"], item["id"])):
+            path = package + "\\" + row["library"] + "_" + name
+            if path in occupied or path in aliases or path in public_names:
+                raise ValueError("Library-prefixed alias shadows a graph name: " + path)
+            row["prefixed_path"] = path
+            aliases[path] = {"id": row["id"], "signature": row["signature_path"],
+                             "target": row["body_path"], "kind": "prefixed"}
+            owners[path] = row["id"]
+
+    by_route = {}
+    for row in (*entries.values(), *unavailable.values()):
+        for route in (row["id"], row["alias_path"], row.get("prefixed_path")):
+            if route:
+                by_route[route] = row
+    policy_rows, handled = [], set()
+    for (package, name), candidates in sorted(groups.items()):
+        public = public_paths[(package, name)]
+        handled.add(public)
+        selected = by_route.get(choices[public]) if public in choices else None
+        if public in choices and (selected is None or selected["package"] != package or
+                                  selected["alias_path"].rsplit("\\", 1)[-1] != name):
+            raise ValueError("Default no longer belongs to " + public + ": " + choices[public])
+        if selected is None:
+            preferred = priorities.get(package, ())
+            selected = min(candidates, key=lambda row: (
+                preferred.index(row["library"]) if row["library"] in preferred else len(preferred),
+                0 if row["mode"] == "direct_scalar" else 1, row["library"], row["symbol"], row["id"]))
+        selected["default_path"] = selected["public_path"] = public
+        owners[public] = selected["id"]
+        if selected["id"] in entries:
+            target = selected.get("prefixed_path", selected["body_path"])
+            selected["default_target_path"] = target
+            aliases[public] = {"id": selected["id"], "signature": selected["signature_path"],
+                               "target": target, "kind": "default"}
+        if len(candidates) > 1 or public in choices:
+            policy_rows.append((public, selected["alias_path"]))
+
+    # An unavailable explicit choice remains recorded without a fake alias.
+    for public, choice in sorted(choices.items()):
+        if public in handled:
+            continue
+        row = by_route.get(choice)
+        if row is None or row["id"] not in unavailable:
+            raise ValueError("Default choice has no retained native candidate: " + public + ": " + choice)
+        row["default_path"] = row["public_path"] = public
+        owners[public] = row["id"]
+        policy_rows.append((public, row["alias_path"]))
+    for row in (*entries.values(), *unavailable.values()):
+        # A changed explicit default transfers only that public name; source
+        # IDs, method bodies and all library-qualified routes remain intact.
+        row["old_routes"] = sorted(path for path in row.get("old_routes", [])
+                                   if path not in old_defaults or owners.get(path) == row["id"])
+    return dict(sorted(aliases.items())), sorted(policy_rows)
+
+
+def alias_source_line(path, alias):
+    return "@" + alias["signature"] + ": " + path.rsplit("\\", 1)[-1] + " " + alias["target"]
+
+
+def binding_routes(entries, unavailable):
+    routes, owners = {}, {}
+    for row in (*entries.values(), *unavailable.values()):
+        current = {row.get(key) for key in ("body_path", "alias_path", "prefixed_path", "public_path", "default_path")}
+        row["old_routes"] = sorted(set(row.get("old_routes", [])) | (current - {None, ""}))
+        target = row["body_path"] if row["id"] in entries else row["help_file"] + "#" + row["help_anchor"]
+        for path in row["old_routes"]:
+            if path in owners and owners[path] != row["id"]:
+                raise ValueError("Native public/default route collision: " + path)
+            owners[path], routes[path] = row["id"], target
+    return dict(sorted(routes.items())), dict(sorted(owners.items()))
+
+
 def native_grouped_route(entry, placement, native):
     fields = [(p["type"], p["name"]) for p in native["data"]]
     types = [typ for typ, _ in fields]
@@ -610,7 +768,7 @@ def native_grouped_route(entry, placement, native):
 
 def grouped_sources(root, components, plans_by_component, project=None):
     """One ordinary native wrapper per admitted fixed source declaration."""
-    from method_help import MethodHelp
+    from method_help import MethodHelp, enrich_binding_contracts
     help_renderer = MethodHelp(project if project is not None else root.parents[1], root)
 
     def node():
@@ -624,7 +782,7 @@ def grouped_sources(root, components, plans_by_component, project=None):
         return current
 
     index, unavailable, shapes = {}, {}, {}
-    aliases, defaults, headers = defaultdict(dict), defaultdict(list), defaultdict(set)
+    aliases, headers = defaultdict(dict), defaultdict(set)
     old_routes, legacy_paths, native_records = {}, {}, defaultdict(list)
     previous = binding_index(root) if (root / "bindings/index.json.gz").exists() else {}
     previous_entries = {**previous.get("entries", {}), **previous.get("unavailable", {})}
@@ -660,6 +818,7 @@ def grouped_sources(root, components, plans_by_component, project=None):
                 "native_implementation": native["native_implementation"],
                 "native_build_requirements": native["native_build_requirements"],
                 "native_aliases": native["aliases"], "native_facts": "bindings/native/" + component.ci + ".lmx",
+                "type_resolution": native["type_resolution"],
                 "requirements": native["requirements"], "mode": native["mode"],
                 "data": [{"name": f["name"], "type": f["type"]} for f in native["data"]],
                 "parameter_mapping": [{"name": f["name"], "c_name": f["c_name"], "c_type": f["c_type"]} for f in native["data"]],
@@ -698,7 +857,7 @@ def grouped_sources(root, components, plans_by_component, project=None):
             body = at(body_path)
             if body["code"] is not None:
                 raise ValueError("Native methods collide: " + body_path)
-            body["code"] = [("return: " if native["return"] else "") + native["native_gate"] + "(" + "; ".join(name for _, name in fields) + ")"]
+            body["code"] = [("return: " if native["return"] else "") + native["native_gate"] + "(" + " ".join(name for _, name in fields) + ")"]
             tail = data_path[len(library_path) + 1:]
             signature_name = short_group(("SDL" if library == "sdl" else library) + "_" + tail.replace("\\", "_"))
             signature_path = library_path + "\\" + signature_name
@@ -709,10 +868,9 @@ def grouped_sources(root, components, plans_by_component, project=None):
             record.update(adapter_file="bindings/" + package.split("\\")[0] + ".lm2",
                           data_path=data_path, body_path=body_path, alias_path=alias_path,
                           signature_path=signature_path, prepared_binding_path=body_path,
-                          public_path=alias_path, default_path="")
+                          public_path=alias_path, default_path=previous_row.get("default_path", ""))
             body["before"] = help_renderer.comment_lines(entry, record)
             index[plan["id"]] = record
-            defaults[(package, method)].append(record)
             headers[package.split("\\")[0]].add("lmx_native/" + component.ci + ".h")
             old_routes.update({path: body_path for path in previous_paths})
 
@@ -731,65 +889,14 @@ def grouped_sources(root, components, plans_by_component, project=None):
                 raise ValueError("Alias shadows native DATA group: " + library_path + "\\" + name)
             target["after"].append("@" + signature_path.rsplit("\\", 1)[1] + ": " + name + " " + body_path)
 
-    choices = {}
     policy_path = root / "bindings/defaults.lmx"
     if not policy_path.exists():
         policy_path = root / "default_bindings.lmx"
-    if policy_path.exists():
-        for line in policy_path.read_text().splitlines():
-            match = re.fullmatch(r'    @: choice\d+ (.*)', line)
-            if match:
-                path, target = catalog.NativeReader(match[1]).read()
-                choices[path] = target
-    policy_rows, handled_choices = [], set()
-    for (package, name), candidates in sorted(defaults.items()):
-        public = package + "\\" + name
-        if name in at(package)["children"]:
-            public += "_call"
-        handled_choices.add(public)
-        selected = choices.get(public)
-        if selected is not None and not selected.startswith("capi_"):
-            selected = next((r["id"] for r in candidates if r["alias_path"] == selected),
-                            next((r["id"] for r in unavailable.values() if r["alias_path"] == selected), selected))
-        if selected in unavailable:
-            unavailable[selected]["default_path"] = unavailable[selected]["public_path"] = public
-            policy_rows.append((public, unavailable[selected]["alias_path"]))
-            continue
-        if selected is not None and not any(r["id"] == selected for r in candidates):
-            raise ValueError("Default no longer belongs to " + public + ": " + selected)
-        selected = selected or min(candidates, key=lambda r: (
-            0 if package == "math" and r["library"] == "sdl" else 1,
-            0 if r["mode"] == "direct_scalar" else 1, r["library"], r["symbol"], r["id"]))["id"]
-        row = index[selected]
-        row["default_path"] = row["public_path"] = public
-        at(package)["after"].append("@" + row["signature_path"] + ": " + public.rsplit("\\", 1)[1] + " " + row["body_path"])
-        if len(candidates) > 1 or public in choices:
-            policy_rows.append((public, row["alias_path"]))
-
-    # An explicit choice remains reviewable even when every candidate under
-    # that short name requires more source information. It does not create a
-    # fictitious executable alias, and can become active after resolution.
-    for public, selected in choices.items():
-        if public in handled_choices:
-            continue
-        row = next((r for r in unavailable.values() if selected in {r["id"], r["alias_path"]}), None)
-        if row is None:
-            raise ValueError("Default choice has no retained native candidate: " + public + ": " + selected)
-        row["default_path"] = row["public_path"] = public
-        policy_rows.append((public, row["alias_path"]))
-    policy_rows.sort()
-
-    # Include newly selected public/default aliases immediately. Regeneration
-    # must not discover its own aliases only through the previous index.
-    for record in (*index.values(), *unavailable.values()):
-        current = {record.get(key) for key in ("body_path", "alias_path", "public_path", "default_path")}
-        record["old_routes"] = sorted(set(record["old_routes"]) | (current - {None, ""}))
-        target = record["body_path"] if record["id"] in index else record["help_file"] + "#" + record["help_anchor"]
-        for path in record["old_routes"]:
-            if path in legacy_paths and legacy_paths[path] != record["id"]:
-                raise ValueError("Native public/default route collision: " + path)
-            legacy_paths[path] = record["id"]
-            old_routes[path] = target
+    choices, priorities = read_binding_policy(policy_path.read_text() if policy_path.exists() else "")
+    package_aliases, policy_rows = public_aliases(index, unavailable, choices, priorities)
+    for path, alias in package_aliases.items():
+        at(path.rsplit("\\", 1)[0])["after"].append(alias_source_line(path, alias))
+    old_routes, legacy_paths = binding_routes(index, unavailable)
 
     outputs = {}
     def render(name, current, depth, lines):
@@ -816,13 +923,15 @@ def grouped_sources(root, components, plans_by_component, project=None):
                 continue
             for field, key in (("body_line", "body_path"), ("data_line", "data_path"),
                                ("alias_line", "alias_path"), ("public_line", "public_path"),
-                               ("library_line", "library_path"), ("prepared_line", "prepared_binding_path")):
-                row[field] = locations[row[key]]
+                               ("library_line", "library_path"), ("prepared_line", "prepared_binding_path"),
+                               ("prefixed_line", "prefixed_path")):
+                if row.get(key):
+                    row[field] = locations[row[key]]
     for component, records in native_records.items():
         outputs["bindings/native/" + catalog.ident(component) + ".lmx"] = native_bindings.facts_text(component, records)
-    policy = ["C99DefaultBindings:"]
-    policy += ["    @: choice" + str(i) + " " + catalog.native(row) for i, row in enumerate(policy_rows)]
-    outputs["bindings/defaults.lmx"] = "\n".join(policy) + "\n"
+    outputs["bindings/defaults.lmx"] = binding_policy_text(policy_rows, priorities)
+    help_renderer.records = enrich_binding_contracts(help_renderer.records,
+                                                    {"entries": index, "unavailable": unavailable})
     outputs.update(help_renderer.output_files())
     projection = {"format": "lmx.native-bindings.v2", "entries": index, "unavailable": unavailable,
                   "old_routes": old_routes, "legacy_paths": legacy_paths,
@@ -830,7 +939,8 @@ def grouped_sources(root, components, plans_by_component, project=None):
                                       for name, content in outputs.items()},
                   "counts": {"entries": len(index), "unavailable": len(unavailable),
                              "source_candidates": len(index) + len(unavailable), "data_groups": len(shapes),
-                             "package_files": len(tree["children"]), "default_choices": len(policy_rows)}}
+                             "package_files": len(tree["children"]), "default_choices": len(policy_rows),
+                             "prefixed_aliases": sum(alias["kind"] == "prefixed" for alias in package_aliases.values())}}
     return outputs, projection
 
 

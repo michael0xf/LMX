@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96313) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96317) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 ## Операции по назначению
 
@@ -43,14 +43,14 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 | `reader`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `comp`, `stream`, `pattern`, `namespaces`, `name`, `ns`, `dict`, `flags` | Текст/скомпилированный шаблон пути и окружение namespace; stream хранит стек текущего пути, name/ns/nodeType описывают очередной узел. |
 
-- [`document\xml\xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L108368)
+- [`document\xml\xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L108372)
 
   Освободите memory, выделенную `comp`.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L108372):**
 
   ```lm2
-  document\xml\libxml2\xmlFreePattern(comp := input_comp)
+  document\xml\libxml2\xmlFreePattern(input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -59,14 +59,14 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b4104191c4ee0c99).
 
-- [`document\xml\xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L108374)
+- [`document\xml\xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L108378)
 
   Освободить memory, выделенную всеми элементами `comp`
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L108378):**
 
   ```lm2
-  document\xml\libxml2\xmlFreePatternList(comp := input_comp)
+  document\xml\libxml2\xmlFreePatternList(input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -75,14 +75,14 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f8c1573992f99c54).
 
-- [`document\xml\xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108509)
+- [`document\xml\xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108513)
 
   Освободите context stream
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108513):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeStreamCtxt(stream := input_stream)
+  document\xml\libxml2\xmlFreeStreamCtxt(input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -91,16 +91,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5990d4940586f60c).
 
-- [`document\xml\xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L98619)
+- [`document\xml\xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L98623)
 
   Составьте выкройку.
 
   **Результат:** 0 в случае успеха, 1 в случае ошибки, -1, если memory allocation не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L98623):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternCompileSafe(pattern := input_pattern; dict := input_dict; flags := input_flags; namespaces := input_namespaces; patternOut := input_patternOut)
+  document\xml\libxml2\xmlPatternCompileSafe(input_pattern input_dict input_flags input_namespaces input_patternOut)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -109,16 +109,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_11a959fa37667ee0).
 
-- [`document\xml\xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L108327)
+- [`document\xml\xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L108331)
 
   Проверьте, нужно ли рассматривать узор от корня.
 
   **Результат:** 1, если истинно, 0, если ложно, и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L108331):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternFromRoot(comp := input_comp)
+  document\xml\libxml2\xmlPatternFromRoot(input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,16 +127,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c19eb807171847ae).
 
-- [`document\xml\xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108359)
+- [`document\xml\xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108363)
 
   Получите context потоковой передачи для этого шаблона. Используйте #xmlFreeStreamCtxt, чтобы освободить context.
 
   **Результат:** pointer на context или NULL в случае неудачи
 
-  **Форма вызова:**
+  **Форма вызова [`xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L108363):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternGetStreamCtxt(comp := input_comp)
+  document\xml\libxml2\xmlPatternGetStreamCtxt(input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -145,16 +145,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1bb57b191ff8cd26).
 
-- [`document\xml\xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L104115)
+- [`document\xml\xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L104119)
 
   Проверьте, соответствует ли узел шаблону
 
   **Результат:** 1, если соответствует, 0, если нет, и -1 в случае сбоя.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L104119):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternMatch(comp := input_comp; node := input_node)
+  document\xml\libxml2\xmlPatternMatch(input_comp input_node)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,16 +163,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_504adcf6dcf62f37).
 
-- [`document\xml\xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L108334)
+- [`document\xml\xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L108338)
 
   Проверьте максимальную глубину, достижимую по шаблону
 
   **Результат:** -2, если нет предела (с использованием //), в противном случае — глубина, и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L108338):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternMaxDepth(comp := input_comp)
+  document\xml\libxml2\xmlPatternMaxDepth(input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -181,16 +181,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_39c96492762a0ae4).
 
-- [`document\xml\xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L108341)
+- [`document\xml\xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L108345)
 
   Проверьте минимальную глубину, достижимую по шаблону, 0 означает / или . являются частью набора.
 
   **Результат:** -1 в случае ошибки в противном случае глубина,
 
-  **Форма вызова:**
+  **Форма вызова [`xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L108345):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternMinDepth(comp := input_comp)
+  document\xml\libxml2\xmlPatternMinDepth(input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -199,16 +199,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fff975d22ba69cf6).
 
-- [`document\xml\xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L108348)
+- [`document\xml\xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L108352)
 
   Проверьте, является ли шаблон потоковым, т. е. #xmlPatternGetStreamCtxt должен работать.
 
   **Результат:** 1, если доступна потоковая передача, 0, если нет, и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L108352):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternStreamable(comp := input_comp)
+  document\xml\libxml2\xmlPatternStreamable(input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -217,16 +217,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a2945aa41b65f53f).
 
-- [`document\xml\xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L98637)
+- [`document\xml\xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L98641)
 
   Составьте выкройку.
 
   **Результат:** скомпилированная форма паттерна или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L98641):**
 
   ```lm2
-  document\xml\libxml2\xmlPatterncompile(pattern := input_pattern; dict := input_dict; flags := input_flags; namespaces := input_namespaces)
+  document\xml\libxml2\xmlPatterncompile(input_pattern input_dict input_flags input_namespaces)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -235,16 +235,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f04d436c85b1fcb3).
 
-- [`document\xml\xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L108492)
+- [`document\xml\xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L108496)
 
   оттолкнуться на один уровень от stream.
 
   **Результат:** -1 в случае ошибки, 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L108496):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPop(stream := input_stream)
+  document\xml\libxml2\xmlStreamPop(input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -253,16 +253,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a510e8c2c6d1e8c1).
 
-- [`document\xml\xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L104581)
+- [`document\xml\xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L104585)
 
   Вставляйте новые данные в stream. примечание: если вызов #xmlPatterncompile указывает на словарь, то ожидается, что string name и ns будут взяты из словаря. И `name`, и `ns`, будучи NULL, означают /, то есть корень документа. Это также может действовать как сброс. В противном случае function будет действовать так, как если бы ей был присвоен элемент-узел.
 
   **Результат:** -1 в случае ошибки, 1, если текущее состояние stream совпадает, и 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L104585):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPush(stream := input_stream; name := input_name; ns := input_ns)
+  document\xml\libxml2\xmlStreamPush(input_stream input_name input_ns)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -271,16 +271,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_14727a8fbe2a029f).
 
-- [`document\xml\xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L104590)
+- [`document\xml\xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L104594)
 
   Вставьте новые данные атрибутов в stream.
 
   **Результат:** -1 в случае ошибки, 1, если текущее состояние stream совпадает, и 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L104594):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPushAttr(stream := input_stream; name := input_name; ns := input_ns)
+  document\xml\libxml2\xmlStreamPushAttr(input_stream input_name input_ns)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -289,16 +289,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b6787248c3e97fb9).
 
-- [`document\xml\xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L104611)
+- [`document\xml\xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L104615)
 
   Вставляйте новые данные в stream. примечание: если вызов #xmlPatterncompile указывает на словарь, то ожидается, что string name и ns будут взяты из словаря. И `name`, и `ns`, будучи NULL, означают /, то есть корень документа. Это также может действовать как сброс. В отличие от #xmlStreamPush, эта function может быть снабжена узлами type: элемент-, атрибут-, текст-, раздел-cdata-, комментарий- и узел-инструкции по обработке.
 
   **Результат:** -1 в случае ошибки, 1, если текущее состояние stream совпадает, и 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L104615):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPushNode(stream := input_stream; name := input_name; ns := input_ns; nodeType := input_nodeType)
+  document\xml\libxml2\xmlStreamPushNode(input_stream input_name input_ns input_nodeType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -307,16 +307,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9b9f862e4e5fa34a).
 
-- [`document\xml\xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L108500)
+- [`document\xml\xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L108504)
 
   Запросите, нужно ли дополнительно снабжать шаблон потоковой передачи текстовыми узлами, узлами разделов cdata, комментариями и инструкциями по обработке. Если результатом является 0, то необходимо отправить только узлы-элементы и узлы-атрибуты.
 
   **Результат:** 1 в случае необходимости узлов вышеописанных type, 0 в противном случае. -1 об ошибках API.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L108504):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamWantsAnyNode(stream := input_stream)
+  document\xml\libxml2\xmlStreamWantsAnyNode(input_stream)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -325,16 +325,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cd7c181271118f53).
 
-- [`document\xml\xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L104733)
+- [`document\xml\xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L104737)
 
   Это сообщает считывателю XML сохранять все узлы, соответствующие шаблону. Вызывающий также должен использовать #xmlTextReaderCurrentDoc, чтобы сохранить handle результирующего документа после завершения синтаксического анализа.
 
   **Результат:** неотрицательное число в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L104737):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderPreservePattern(reader := input_reader; pattern := input_pattern; namespaces := input_namespaces)
+  document\xml\libxml2\xmlTextReaderPreservePattern(input_reader input_pattern input_namespaces)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -349,16 +349,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 | --- | --- |
 | `am`, `from`, `to`, `token`, `data`, `min`, `max`, `token2` | Автомат, исходное/целевое состояние и метка перехода. Min/max/counter ограничивают повторения; data передаётся обработчику перехода. |
 
-- [`document\xml\xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L106920)
+- [`document\xml\xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L106924)
 
   Скомпилируйте автоматы в Reg Exp, готовый к выполнению. После этого автоматы должны быть свободны.
 
   **Результат:** скомпилированное регулярное выражение или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L106924):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataCompile(am := input_am)
+  document\xml\libxml2\xmlAutomataCompile(input_am)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -367,16 +367,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_73c1265e67b2cbc2).
 
-- [`document\xml\xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L106941)
+- [`document\xml\xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L106945)
 
   Поиск начального состояния
 
   **Результат:** начальное состояние автоматов
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L106945):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataGetInitState(am := input_am)
+  document\xml\libxml2\xmlAutomataGetInitState(input_am)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -385,16 +385,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_07df8119261b24cb).
 
-- [`document\xml\xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L106909)
+- [`document\xml\xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L106913)
 
   Проверяет, является ли автомат детерминированным.
 
   **Результат:** 1, если истинно, 0, если нет, и -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L106913):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataIsDeterminist(am := input_am)
+  document\xml\libxml2\xmlAutomataIsDeterminist(input_am)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -403,16 +403,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2374d5b61f79312d).
 
-- [`document\xml\xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L100323)
+- [`document\xml\xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L100327)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход ALL из состояния `from` в целевое состояние. Этот переход является эпсилон-переходом, разрешенным только тогда, когда все переходы из узла `from` активированы.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L100327):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewAllTrans(am := input_am; from := input_from; to := input_to; lax := input_lax)
+  document\xml\libxml2\xmlAutomataNewAllTrans(input_am input_from input_to input_lax)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -421,16 +421,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e2dc667c7bbeae5e).
 
-- [`document\xml\xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L100141)
+- [`document\xml\xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L100145)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из состояния `from` в целевое состояние, активируемое последовательным вводом значения `token` и номер которого находится между `min` и `max`.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L100145):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCountTrans(am := input_am; from := input_from; to := input_to; token := input_token; min := input_min; max := input_max; data := input_data)
+  document\xml\libxml2\xmlAutomataNewCountTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -439,16 +439,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_73d72b15e254bb0a).
 
-- [`document\xml\xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L100221)
+- [`document\xml\xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L100225)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из состояния `from` в целевое состояние, активируемое последовательным вводом значений `token` и `token2` и номер которого находится между `min` и `max`
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L100225):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCountTrans2(am := input_am; from := input_from; to := input_to; token := input_token; token2 := input_token2; min := input_min; max := input_max; data := input_data)
+  document\xml\libxml2\xmlAutomataNewCountTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -457,16 +457,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_de0a705aabe03bd0).
 
-- [`document\xml\xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L100293)
+- [`document\xml\xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L100297)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автомате, а затем добавляет эпсилон-переход из состояния `from` в целевое состояние, что увеличит предоставленный счетчик.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L100297):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCountedTrans(am := input_am; from := input_from; to := input_to; counter := input_counter)
+  document\xml\libxml2\xmlAutomataNewCountedTrans(input_am input_from input_to input_counter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -475,16 +475,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c90fdcbc5703584f).
 
-- [`document\xml\xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L100101)
+- [`document\xml\xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L100105)
 
   Создать новый счетчик
 
   **Результат:** номер счетчика или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L100105):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCounter(am := input_am; min := input_min; max := input_max)
+  document\xml\libxml2\xmlAutomataNewCounter(input_am input_min input_max)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -493,16 +493,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8c58b7861cf116e2).
 
-- [`document\xml\xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L100304)
+- [`document\xml\xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L100308)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет эпсилон-переход из состояния `from` в целевое состояние, которое будет разрешено только в том случае, если счетчик находится в правильном диапазоне.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L100308):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCounterTrans(am := input_am; from := input_from; to := input_to; counter := input_counter)
+  document\xml\libxml2\xmlAutomataNewCounterTrans(input_am input_from input_to input_counter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -511,16 +511,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_62ead8ceac0608b0).
 
-- [`document\xml\xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L100274)
+- [`document\xml\xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L100278)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет эпсилон-переход из состояния `from` в целевое состояние.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L100278):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewEpsilon(am := input_am; from := input_from; to := input_to)
+  document\xml\libxml2\xmlAutomataNewEpsilon(input_am input_from input_to)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -529,16 +529,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c5328f496a6c28ae).
 
-- [`document\xml\xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L100180)
+- [`document\xml\xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L100184)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из `from` в целевое состояние, активируемое любым значением, кроме (`token`,`token2`) . Обратите внимание, что если `token2` не NULL, то (X, NULL) не будет соответствовать семантике XSD \#\#other
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L100184):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewNegTrans(am := input_am; from := input_from; to := input_to; token := input_token; token2 := input_token2; data := input_data)
+  document\xml\libxml2\xmlAutomataNewNegTrans(input_am input_from input_to input_token input_token2 input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,16 +547,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e3794d415376009d).
 
-- [`document\xml\xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L100156)
+- [`document\xml\xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L100160)
 
   Если `to` равен NULL, то это создает сначала новое целевое состояние в автоматах, а затем добавляет переход из `from` в целевое состояние, активируемое последовательным вводом значения `token` и номер которого находится между `min` и `max`, причем этот переход может быть только пересек один раз.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L100160):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewOnceTrans(am := input_am; from := input_from; to := input_to; token := input_token; min := input_min; max := input_max; data := input_data)
+  document\xml\libxml2\xmlAutomataNewOnceTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -565,16 +565,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9543f77ca350f07d).
 
-- [`document\xml\xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L100237)
+- [`document\xml\xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L100241)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из состояния `from` в целевое состояние, активируемое последовательным вводом значений `token` и `token2` и номер которого находится между `min` и `max`, причем этот переход можно пересечь только один раз.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L100241):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewOnceTrans2(am := input_am; from := input_from; to := input_to; token := input_token; token2 := input_token2; min := input_min; max := input_max; data := input_data)
+  document\xml\libxml2\xmlAutomataNewOnceTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -583,16 +583,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7fa71123c535976e).
 
-- [`document\xml\xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L106948)
+- [`document\xml\xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L106952)
 
   Создать новое отключенное состояние в автоматах
 
   **Результат:** новое состояние или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L106952):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewState(am := input_am)
+  document\xml\libxml2\xmlAutomataNewState(input_am)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -601,16 +601,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_04f3d747cc7b6e5d).
 
-- [`document\xml\xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L100257)
+- [`document\xml\xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L100261)
 
   Добавьте переход.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L100261):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewTransition(am := input_am; from := input_from; to := input_to; token := input_token; data := input_data)
+  document\xml\libxml2\xmlAutomataNewTransition(input_am input_from input_to input_token input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -619,16 +619,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_76eb637c9ec92c89).
 
-- [`document\xml\xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L100193)
+- [`document\xml\xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L100197)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из состояния `from` в целевое состояние, активируемое значением `token`.
 
   **Результат:** целевое состояние или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L100197):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewTransition2(am := input_am; from := input_from; to := input_to; token := input_token; token2 := input_token2; data := input_data)
+  document\xml\libxml2\xmlAutomataNewTransition2(input_am input_from input_to input_token input_token2 input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -637,16 +637,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dbc3e2c06b908f86).
 
-- [`document\xml\xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L100115)
+- [`document\xml\xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L100119)
 
   Делает это состояние окончательным.
 
   **Результат:** 0 или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L100119):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataSetFinalState(am := input_am; state := input_state)
+  document\xml\libxml2\xmlAutomataSetFinalState(input_am input_state)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -655,14 +655,14 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a0faf7226d723b19).
 
-- [`document\xml\xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L106930)
+- [`document\xml\xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L106934)
 
   Освободите автомат
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L106934):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeAutomata(am := input_am)
+  document\xml\libxml2\xmlFreeAutomata(input_am)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -671,13 +671,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ef5d71770a668b87).
 
-- [`document\xml\xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L106391)
+- [`document\xml\xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L106395)
 
   Здание API
 
   **Результат:** новый object или NULL в случае сбоя
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L106395):**
 
   ```lm2
   document\xml\libxml2\xmlNewAutomata()
@@ -695,16 +695,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 | --- | --- |
 | `exec`, `regexp`, `comp`, `value`, `data`, `nbval`, `nbneg`, `values` | Скомпилированное regex, контекст выполнения и очередной token. Callback/data получают события, values/nbval возвращают допустимые следующие значения. |
 
-- [`document\xml\xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L104140)
+- [`document\xml\xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L104144)
 
   Извлеките информацию об ошибке из выполнения регулярного выражения. parameter `string` будет обновлен с добавленным и непринятым значением. parameter `values` должен указывать на array pointer string `nbval` при возврате. nbval будет содержать количество возможных string в этом состоянии, и array `values` будет обновлен с их учетом. Возвращенные строковые значения будут освобождены с помощью context `exec`, и их не нужно освобождать.
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L104144):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecErrInfo(exec := input_exec; string := input_string; nbval := input_nbval; nbneg := input_nbneg; values := input_values; terminal := input_terminal)
+  document\xml\libxml2\xmlRegExecErrInfo(input_exec input_string input_nbval input_nbneg input_values input_terminal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -713,16 +713,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_37d497b18f16a3b1).
 
-- [`document\xml\xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L104196)
+- [`document\xml\xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L104200)
 
   Извлеките информацию из выполнения регулярного выражения. parameter `values` должен указывать на array pointer string `nbval` при возврате. nbval будет содержать количество возможных string в этом состоянии, и array `values` будет обновлен с их учетом. Возвращенные строковые значения будут освобождены с помощью context `exec`, и их не нужно освобождать.
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L104200):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecNextValues(exec := input_exec; nbval := input_nbval; nbneg := input_nbneg; values := input_values; terminal := input_terminal)
+  document\xml\libxml2\xmlRegExecNextValues(input_exec input_nbval input_nbneg input_values input_terminal)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -731,16 +731,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b6c1f11ec205426d).
 
-- [`document\xml\xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L104174)
+- [`document\xml\xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L104178)
 
   Нажмите один входной token в context выполнения.
 
   **Результат:** 1, если регулярное выражение достигло конечного состояния, 0, если оно не окончательное, и отрицательное значение в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L104178):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecPushString(exec := input_exec; value := input_value; data := input_data)
+  document\xml\libxml2\xmlRegExecPushString(input_exec input_value input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -749,16 +749,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b3dd04b21d789d73).
 
-- [`document\xml\xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L104158)
+- [`document\xml\xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L104162)
 
   Нажмите один входной token в context выполнения.
 
   **Результат:** 1, если регулярное выражение достигло конечного состояния, 0, если оно не окончательное, и отрицательное значение в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L104162):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecPushString2(exec := input_exec; value := input_value; value2 := input_value2; data := input_data)
+  document\xml\libxml2\xmlRegExecPushString2(input_exec input_value input_value2 input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -767,14 +767,14 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cb4af7b2e00350f7).
 
-- [`document\xml\xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L108417)
+- [`document\xml\xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L108421)
 
   Освободите structure, связанные с context оценки регулярного выражения.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L108421):**
 
   ```lm2
-  document\xml\libxml2\xmlRegFreeExecCtxt(exec := input_exec)
+  document\xml\libxml2\xmlRegFreeExecCtxt(input_exec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -783,14 +783,14 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_22a11015eb53cdb2).
 
-- [`document\xml\xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L108438)
+- [`document\xml\xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L108442)
 
   Освободите регулярное выражение.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L108442):**
 
   ```lm2
-  document\xml\libxml2\xmlRegFreeRegexp(regexp := input_regexp)
+  document\xml\libxml2\xmlRegFreeRegexp(input_regexp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -799,16 +799,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_901c4a0771c995a7).
 
-- [`document\xml\xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L104227)
+- [`document\xml\xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L104231)
 
   Прогрессивный API
 
   **Результат:** новый context
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L104231):**
 
   ```lm2
-  document\xml\libxml2\xmlRegNewExecCtxt(comp := input_comp; callback := input_callback; data := input_data)
+  document\xml\libxml2\xmlRegNewExecCtxt(input_comp input_callback input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -817,16 +817,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cbd561e9ff74475c).
 
-- [`document\xml\xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L96892)
+- [`document\xml\xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L96896)
 
   POSIX похож на API
 
   **Результат:** скомпилированное выражение или NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L96896):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpCompile(regexp := input_regexp)
+  document\xml\libxml2\xmlRegexpCompile(input_regexp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -835,16 +835,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cfa196f97efa8598).
 
-- [`document\xml\xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L104210)
+- [`document\xml\xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L104214)
 
   Проверьте, соответствует ли регулярное выражение string.
 
   **Результат:** 1, если соответствует, 0, если нет, и отрицательное значение в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L104214):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpExec(comp := input_comp; value := input_value)
+  document\xml\libxml2\xmlRegexpExec(input_comp input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -853,16 +853,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b83ad0672e4d4a19).
 
-- [`document\xml\xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L108429)
+- [`document\xml\xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L108433)
 
   Проверьте, является ли регулярное выражение детерминированным.
 
   **Результат:** 1, если да, 0, если нет, и отрицательное значение в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L108433):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpIsDeterminist(comp := input_comp)
+  document\xml\libxml2\xmlRegexpIsDeterminist(input_comp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -871,12 +871,12 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_72e43d2b92ba2845).
 
-- [`document\xml\xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L100059)
+- [`document\xml\xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L100063)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L100063):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpPrint(output := input_output; regexp := input_regexp)
+  document\xml\libxml2\xmlRegexpPrint(input_output input_regexp)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -892,16 +892,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 | `ctx`, `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `str`, `here`, `origin` | Текст выражения или скомпилированная форма и место результата. Node/here/origin задают узлы контекста XPath/XPointer. |
 
-- [`document\xml\xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L98651)
+- [`document\xml\xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L98655)
 
   Оцените выражение XPointer.
 
   **Результат:** xmlXPathObject, полученный в результате оценки, или NULL в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L98655):**
 
   ```lm2
-  document\xml\libxml2\xmlXPtrEval(str := input_str; ctx := input_ctx)
+  document\xml\libxml2\xmlXPtrEval(input_str input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -910,16 +910,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25050b49d133e7b1).
 
-- [`document\xml\xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L101717)
+- [`document\xml\xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L101721)
 
   function.
 
   **Результат:** только что выделенный xmlXPathContext.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L101721):**
 
   ```lm2
-  document\xml\libxml2\xmlXPtrNewContext(doc := input_doc; here := input_here; origin := input_origin)
+  document\xml\libxml2\xmlXPtrNewContext(input_doc input_here input_origin)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -938,12 +938,12 @@ HTTP-помощники загружают внешний ресурс и пре
 | `ctx`, `ctxt` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `URL`, `contentType`, `filename`, `method`, `input`, `ilen`, `headers`, `redir` | Адрес, HTTP-метод, тело с длиной и заголовки. ContentType/redir принимают сведения ответа; dest/len предоставляют буфер чтения тела. |
 
-- [`document\xml\xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L106687)
+- [`document\xml\xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L106691)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L106691):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPAuthHeader(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPAuthHeader(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -952,9 +952,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e159a90b65314056).
 
-- [`document\xml\xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L106351)
+- [`document\xml\xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L106355)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L106355):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPCleanup()
@@ -966,12 +966,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a6ed54e84f47c364).
 
-- [`document\xml\xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106711)
+- [`document\xml\xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106715)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106715):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPClose(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPClose(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -980,12 +980,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_204366aa37c4d91e).
 
-- [`document\xml\xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L106673)
+- [`document\xml\xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L106677)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L106677):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPContentLength(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPContentLength(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -994,12 +994,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_60f7fa9c1e6274db).
 
-- [`document\xml\xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L106692)
+- [`document\xml\xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L106696)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L106696):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPEncoding(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPEncoding(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1008,12 +1008,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b6aca7df5bc60724).
 
-- [`document\xml\xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L97686)
+- [`document\xml\xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L97690)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L97690):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPFetch(URL := input_URL; filename := input_filename; contentType := input_contentType)
+  document\xml\libxml2\xmlNanoHTTPFetch(input_URL input_filename input_contentType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1022,9 +1022,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_77d761177be086e3).
 
-- [`document\xml\xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L106356)
+- [`document\xml\xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L106360)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L106360):**
 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPInit()
@@ -1036,12 +1036,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6d0bbe59924a0ce3).
 
-- [`document\xml\xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L97724)
+- [`document\xml\xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L97728)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L97728):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPMethod(URL := input_URL; method := input_method; input := input_input; contentType := input_contentType; headers := input_headers; ilen := input_ilen)
+  document\xml\libxml2\xmlNanoHTTPMethod(input_URL input_method input_input input_contentType input_headers input_ilen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1050,12 +1050,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d1f84c87560d1a19).
 
-- [`document\xml\xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L97762)
+- [`document\xml\xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L97766)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L97766):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPMethodRedir(URL := input_URL; method := input_method; input := input_input; contentType := input_contentType; redir := input_redir; headers := input_headers; ilen := input_ilen)
+  document\xml\libxml2\xmlNanoHTTPMethodRedir(input_URL input_method input_input input_contentType input_redir input_headers input_ilen)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1064,12 +1064,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_77c85085ee6a470a).
 
-- [`document\xml\xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L106697)
+- [`document\xml\xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L106701)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L106701):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPMimeType(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPMimeType(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1078,12 +1078,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a3b54dc6c65785f8).
 
-- [`document\xml\xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L98283)
+- [`document\xml\xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L98287)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L98287):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPOpen(URL := input_URL; contentType := input_contentType)
+  document\xml\libxml2\xmlNanoHTTPOpen(input_URL input_contentType)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1092,12 +1092,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_edaedf2106f7b7bf).
 
-- [`document\xml\xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L98192)
+- [`document\xml\xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L98196)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L98196):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPOpenRedir(URL := input_URL; contentType := input_contentType; redir := input_redir)
+  document\xml\libxml2\xmlNanoHTTPOpenRedir(input_URL input_contentType input_redir)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1106,12 +1106,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2386403e898a9971).
 
-- [`document\xml\xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99746)
+- [`document\xml\xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99750)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99750):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPRead(ctx := input_ctx; dest := input_dest; len := input_len)
+  document\xml\libxml2\xmlNanoHTTPRead(input_ctx input_dest input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1120,12 +1120,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cdb46916e59747b5).
 
-- [`document\xml\xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L106702)
+- [`document\xml\xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L106706)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L106706):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPRedir(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPRedir(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1134,12 +1134,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_047b67719597c85a).
 
-- [`document\xml\xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L106678)
+- [`document\xml\xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L106682)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L106682):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPReturnCode(ctx := input_ctx)
+  document\xml\libxml2\xmlNanoHTTPReturnCode(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1148,12 +1148,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_35ab21dfb551961c).
 
-- [`document\xml\xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L99335)
+- [`document\xml\xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L99339)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L99339):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPSave(ctxt := input_ctxt; filename := input_filename)
+  document\xml\libxml2\xmlNanoHTTPSave(input_ctxt input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1162,12 +1162,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c0bc5011f5e2f645).
 
-- [`document\xml\xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L96332)
+- [`document\xml\xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L96336)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L96336):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPScanProxy(URL := input_URL)
+  document\xml\libxml2\xmlNanoHTTPScanProxy(input_URL)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1186,16 +1186,16 @@ HTTP-помощники загружают внешний ресурс и пре
 | `ctxt` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `context`, `filename`, `buffer`, `len`, `path`, `matchFunc`, `openFunc`, `readFunc` | Ресурс ввода-вывода и callbacks его открытия, чтения/записи и закрытия. Буфер сопровождается длиной, context/ioctx связывает вызовы одного ресурса. |
 
-- [`document\xml\xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L96536)
+- [`document\xml\xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L96540)
 
   если статистика недоступна на целевой машине,
 
   **Результат:** 0, если stat завершился неудачно, 2, если stat завершился успешно и файл является каталогом, 1 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L96540):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckFilename(path := input_path)
+  document\xml\libxml2\xmlCheckFilename(input_path)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1204,12 +1204,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb182d0fdc95d7f7).
 
-- [`document\xml\xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L103805)
+- [`document\xml\xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L103809)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L103809):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckHTTPInput(ctxt := input_ctxt; ret := input_ret)
+  document\xml\libxml2\xmlCheckHTTPInput(input_ctxt input_ret)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1218,14 +1218,14 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ddaab9a35233f1b4).
 
-- [`document\xml\xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L97639)
+- [`document\xml\xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L97643)
 
   проверьте скомпилированную версию библиотеки на соответствие включенной.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L97643):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckVersion(version := input_version)
+  document\xml\libxml2\xmlCheckVersion(input_version)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1234,11 +1234,11 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_865b38068cd7cbfc).
 
-- [`document\xml\xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106585)
+- [`document\xml\xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106589)
 
   Интерфейсы ввода
 
-  **Форма вызова:**
+  **Форма вызова [`xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106589):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupInputCallbacks()
@@ -1250,14 +1250,14 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0c74599ac68e6961).
 
-- [`document\xml\xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L106659)
+- [`document\xml\xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L106663)
 
   **Результат:** 0 или -1 error code случай ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L106663):**
 
   ```lm2
-  document\xml\libxml2\xmlFileClose(context := input_context)
+  document\xml\libxml2\xmlFileClose(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1266,12 +1266,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f8a10795fee2c6ce).
 
-- [`document\xml\xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L96374)
+- [`document\xml\xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L96378)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L96378):**
 
   ```lm2
-  document\xml\libxml2\xmlFileMatch(filename := input_filename)
+  document\xml\libxml2\xmlFileMatch(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1280,14 +1280,14 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fa54c07bff3fac4c).
 
-- [`document\xml\xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L96390)
+- [`document\xml\xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L96394)
 
   **Результат:** context IO или NULL в случае сбоя
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L96394):**
 
   ```lm2
-  document\xml\libxml2\xmlFileOpen(filename := input_filename)
+  document\xml\libxml2\xmlFileOpen(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1296,14 +1296,14 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7b7547100b950b8e).
 
-- [`document\xml\xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L99772)
+- [`document\xml\xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L99776)
 
   **Результат:** количество прочитанных byte или < 0 в случае сбоя
 
-  **Форма вызова:**
+  **Форма вызова [`xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L99776):**
 
   ```lm2
-  document\xml\libxml2\xmlFileRead(context := input_context; buffer := input_buffer; len := input_len)
+  document\xml\libxml2\xmlFileRead(input_context input_buffer input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1312,12 +1312,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_168eaf0500a016b1).
 
-- [`document\xml\xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106664)
+- [`document\xml\xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106668)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L106668):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPClose(context := input_context)
+  document\xml\libxml2\xmlIOHTTPClose(input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1326,14 +1326,14 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b612567c44953abb).
 
-- [`document\xml\xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L96380)
+- [`document\xml\xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L96384)
 
   IGNORE
 
-  **Форма вызова:**
+  **Форма вызова [`xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L96384):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPMatch(filename := input_filename)
+  document\xml\libxml2\xmlIOHTTPMatch(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1342,12 +1342,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5332422e4e9a7761).
 
-- [`document\xml\xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L96395)
+- [`document\xml\xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L96399)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L96399):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPOpen(filename := input_filename)
+  document\xml\libxml2\xmlIOHTTPOpen(input_filename)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1356,12 +1356,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_58addad0b88a4272).
 
-- [`document\xml\xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L98023)
+- [`document\xml\xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L98027)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L98027):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPOpenW(post_uri := input_post_uri; compression := input_compression)
+  document\xml\libxml2\xmlIOHTTPOpenW(input_post_uri input_compression)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1370,12 +1370,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_79f5dce2dd025752).
 
-- [`document\xml\xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99779)
+- [`document\xml\xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99783)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L99783):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPRead(context := input_context; buffer := input_buffer; len := input_len)
+  document\xml\libxml2\xmlIOHTTPRead(input_context input_buffer input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1384,13 +1384,13 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6aab0cf2d6f129bb).
 
-- [`document\xml\xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106483)
+- [`document\xml\xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106487)
 
   Очистите верхний callback ввода из stack ввода. это включает в себя встроенный ввод-вывод.
 
   **Результат:** номер зарегистрированного входного callback или -1 в случае ошибки.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106487):**
 
   ```lm2
   document\xml\libxml2\xmlPopInputCallbacks()
@@ -1402,11 +1402,11 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bd1c5757646c61a3).
 
-- [`document\xml\xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106621)
+- [`document\xml\xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106625)
 
   Регистрирует скомпилированные обработчики ввода-вывода по умолчанию.
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106625):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterDefaultInputCallbacks()
@@ -1418,9 +1418,9 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f5a0e0edaa5a7138).
 
-- [`document\xml\xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106361)
+- [`document\xml\xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106365)
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106365):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterHTTPPostCallbacks()
@@ -1432,16 +1432,16 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cd66fbe6e088b682).
 
-- [`document\xml\xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99082)
+- [`document\xml\xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99086)
 
   Зарегистрируйте новый набор callback ввода-вывода для обработки входных данных анализатора.
 
   **Результат:** зарегистрированный номер обработчика или -1 в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99086):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterInputCallbacks(matchFunc := input_matchFunc; openFunc := input_openFunc; readFunc := input_readFunc; closeFunc := input_closeFunc)
+  document\xml\libxml2\xmlRegisterInputCallbacks(input_matchFunc input_openFunc input_readFunc input_closeFunc)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

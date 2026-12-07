@@ -31,43 +31,43 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\Swap16`](../../docs/core_catalog/bindings/document.lm2#L14382)
 
-  **Call shape:**
+  **Call shape [`SDL_Swap16`](../../docs/core_catalog/bindings/document.lm2#L14382):**
 
   ```lm2
-  document\binary\sdl\Swap16(arg1 := input_arg1)
+  document\binary\sdl\Swap16(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_endian.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L273)
+  Source: [SDL_endian.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L273) · [SDL_endian.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dd0247853a9ed5b4).
 
 - [`document\binary\Swap32`](../../docs/core_catalog/bindings/document.lm2#L14392)
 
-  **Call shape:**
+  **Call shape [`SDL_Swap32`](../../docs/core_catalog/bindings/document.lm2#L14392):**
 
   ```lm2
-  document\binary\sdl\Swap32(arg1 := input_arg1)
+  document\binary\sdl\Swap32(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_endian.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L322)
+  Source: [SDL_endian.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L322) · [SDL_endian.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1c31924966645fd).
 
 - [`document\binary\Swap64`](../../docs/core_catalog/bindings/document.lm2#L14402)
 
-  **Call shape:**
+  **Call shape [`SDL_Swap64`](../../docs/core_catalog/bindings/document.lm2#L14402):**
 
   ```lm2
-  document\binary\sdl\Swap64(arg1 := input_arg1)
+  document\binary\sdl\Swap64(input_arg1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_endian.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L365)
+  Source: [SDL_endian.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L365) · [SDL_endian.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eaea77c5039271de).
 
@@ -77,10 +77,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   **Result:** x, with its bytes in the opposite endian order.
 
-  **Call shape:**
+  **Call shape [`SDL_SwapFloat`](../../docs/core_catalog/bindings/document.lm2#L14414):**
 
   ```lm2
-  document\binary\sdl\SwapFloat(x := input_x)
+  document\binary\sdl\SwapFloat(input_x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -93,10 +93,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Booleans
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_boolean`](../../docs/core_catalog/bindings/document.lm2#L14504):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_boolean(value := input_value)
+  document\binary\tinycbor\cbor_value_is_boolean(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -107,10 +107,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L14515)
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_double`](../../docs/core_catalog/bindings/document.lm2#L14515):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_double(value := input_value)
+  document\binary\tinycbor\cbor_value_is_double(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,10 +121,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L14520)
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_float`](../../docs/core_catalog/bindings/document.lm2#L14520):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_float(value := input_value)
+  document\binary\tinycbor\cbor_value_is_float(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -137,10 +137,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Floating point
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_half_float`](../../docs/core_catalog/bindings/document.lm2#L14526):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_half_float(value := input_value)
+  document\binary\tinycbor\cbor_value_is_half_float(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -153,10 +153,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Integers
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_integer`](../../docs/core_catalog/bindings/document.lm2#L14532):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_integer(value := input_value)
+  document\binary\tinycbor\cbor_value_is_integer(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -167,10 +167,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L14547)
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_negative_integer`](../../docs/core_catalog/bindings/document.lm2#L14547):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_negative_integer(value := input_value)
+  document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -181,10 +181,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L14580)
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_unsigned_integer`](../../docs/core_catalog/bindings/document.lm2#L14580):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_unsigned_integer(value := input_value)
+  document\binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,10 +195,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L720)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_bool`](../../docs/core_catalog/bindings/document.lm2#L720):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_bool(obj := input_obj; b := input_b)
+  document\binary\cmp\cmp_object_as_bool(input_obj input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -209,10 +209,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L883)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_double`](../../docs/core_catalog/bindings/document.lm2#L883):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_double(obj := input_obj; d := input_d)
+  document\binary\cmp\cmp_object_as_double(input_obj input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -223,10 +223,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L895)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_float`](../../docs/core_catalog/bindings/document.lm2#L895):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_float(obj := input_obj; f := input_f)
+  document\binary\cmp\cmp_object_as_float(input_obj input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -237,10 +237,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L744)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_int`](../../docs/core_catalog/bindings/document.lm2#L744):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_int(obj := input_obj; i := input_i)
+  document\binary\cmp\cmp_object_as_int(input_obj input_i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -251,10 +251,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L762)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_sinteger`](../../docs/core_catalog/bindings/document.lm2#L762):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_sinteger(obj := input_obj; d := input_d)
+  document\binary\cmp\cmp_object_as_sinteger(input_obj input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -265,10 +265,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L812)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_uint`](../../docs/core_catalog/bindings/document.lm2#L812):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_uint(obj := input_obj; i := input_i)
+  document\binary\cmp\cmp_object_as_uint(input_obj input_i)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,10 +279,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L853)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_uinteger`](../../docs/core_catalog/bindings/document.lm2#L853):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_uinteger(obj := input_obj; u := input_u)
+  document\binary\cmp\cmp_object_as_uinteger(input_obj input_u)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -293,10 +293,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L622)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_bool`](../../docs/core_catalog/bindings/document.lm2#L622):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_bool(obj := input_obj)
+  document\binary\cmp\cmp_object_is_bool(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -307,10 +307,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L632)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_double`](../../docs/core_catalog/bindings/document.lm2#L632):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_double(obj := input_obj)
+  document\binary\cmp\cmp_object_is_double(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -321,10 +321,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L642)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_float`](../../docs/core_catalog/bindings/document.lm2#L642):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_float(obj := input_obj)
+  document\binary\cmp\cmp_object_is_float(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -335,10 +335,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L647)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_int`](../../docs/core_catalog/bindings/document.lm2#L647):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_int(obj := input_obj)
+  document\binary\cmp\cmp_object_is_int(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -349,10 +349,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L678)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_sinteger`](../../docs/core_catalog/bindings/document.lm2#L678):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_sinteger(obj := input_obj)
+  document\binary\cmp\cmp_object_is_sinteger(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -363,10 +363,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L693)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_uint`](../../docs/core_catalog/bindings/document.lm2#L693):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_uint(obj := input_obj)
+  document\binary\cmp\cmp_object_is_uint(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,10 +377,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L698)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_uinteger`](../../docs/core_catalog/bindings/document.lm2#L698):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_uinteger(obj := input_obj)
+  document\binary\cmp\cmp_object_is_uinteger(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -393,10 +393,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the bool value of the node. If this node is not of the correct type, false is returned and mpack_error_type is raised.
 
-  **Call shape:**
+  **Call shape [`mpack_node_bool`](../../docs/core_catalog/bindings/document.lm2#L2694):**
 
   ```lm2
-  document\binary\mpack\mpack_node_bool(node := input_node)
+  document\binary\mpack\mpack_node_bool(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -409,10 +409,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the double value of the node. The underlying value can be an integer, float or double; the value is converted to a double.
 
-  **Call shape:**
+  **Call shape [`mpack_node_double`](../../docs/core_catalog/bindings/document.lm2#L2906):**
 
   ```lm2
-  document\binary\mpack\mpack_node_double(node := input_node)
+  document\binary\mpack\mpack_node_double(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -425,10 +425,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the double value of the node. The underlying value must be a float or double, not an integer. This ensures no loss of precision can occur.
 
-  **Call shape:**
+  **Call shape [`mpack_node_double_strict`](../../docs/core_catalog/bindings/document.lm2#L2913):**
 
   ```lm2
-  document\binary\mpack\mpack_node_double_strict(node := input_node)
+  document\binary\mpack\mpack_node_double_strict(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -441,10 +441,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the float value of the node. The underlying value can be an integer, float or double; the value is converted to a float.
 
-  **Call shape:**
+  **Call shape [`mpack_node_float`](../../docs/core_catalog/bindings/document.lm2#L2924):**
 
   ```lm2
-  document\binary\mpack\mpack_node_float(node := input_node)
+  document\binary\mpack\mpack_node_float(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -457,10 +457,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the float value of the node. The underlying value must be a float, not a double or an integer. This ensures no loss of precision can occur.
 
-  **Call shape:**
+  **Call shape [`mpack_node_float_strict`](../../docs/core_catalog/bindings/document.lm2#L2931):**
 
   ```lm2
-  document\binary\mpack\mpack_node_float_strict(node := input_node)
+  document\binary\mpack\mpack_node_float_strict(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -473,10 +473,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the 16-bit signed value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape:**
+  **Call shape [`mpack_node_i16`](../../docs/core_catalog/bindings/document.lm2#L2717):**
 
   ```lm2
-  document\binary\mpack\mpack_node_i16(node := input_node)
+  document\binary\mpack\mpack_node_i16(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -489,10 +489,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the 32-bit signed value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape:**
+  **Call shape [`mpack_node_i32`](../../docs/core_catalog/bindings/document.lm2#L2728):**
 
   ```lm2
-  document\binary\mpack\mpack_node_i32(node := input_node)
+  document\binary\mpack\mpack_node_i32(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -505,10 +505,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the 64-bit signed value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape:**
+  **Call shape [`mpack_node_i64`](../../docs/core_catalog/bindings/document.lm2#L2739):**
 
   ```lm2
-  document\binary\mpack\mpack_node_i64(node := input_node)
+  document\binary\mpack\mpack_node_i64(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -521,10 +521,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the 8-bit signed value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape:**
+  **Call shape [`mpack_node_i8`](../../docs/core_catalog/bindings/document.lm2#L2762):**
 
   ```lm2
-  document\binary\mpack\mpack_node_i8(node := input_node)
+  document\binary\mpack\mpack_node_i8(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -537,10 +537,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the int value of the node.
 
-  **Call shape:**
+  **Call shape [`mpack_node_int`](../../docs/core_catalog/bindings/document.lm2#L2941):**
 
   ```lm2
-  document\binary\mpack\mpack_node_int(node := input_node)
+  document\binary\mpack\mpack_node_int(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -553,10 +553,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns true if the given node map contains exactly one entry with the given integer key.
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_contains_int`](../../docs/core_catalog/bindings/document.lm2#L3334):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_contains_int(node := input_node; num := input_num)
+  document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -569,10 +569,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns true if the given node map contains exactly one entry with the given unsigned integer key.
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_contains_uint`](../../docs/core_catalog/bindings/document.lm2#L3500):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_contains_uint(node := input_node; num := input_num)
+  document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -587,10 +587,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   **Result:** The value node for the given key, or a nil node in case of error
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_int`](../../docs/core_catalog/bindings/document.lm2#L3312):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_int(node := input_node; num := input_num)
+  document\binary\mpack\mpack_node_map_int(input_node input_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -606,10 +606,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Result:** The value node for the given key, or a missing node if the key does
   not exist, or a nil node in case of error
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_int_optional`](../../docs/core_catalog/bindings/document.lm2#L3322):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_int_optional(node := input_node; num := input_num)
+  document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -624,10 +624,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   **Result:** The value node for the given key, or a nil node in case of error
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_uint`](../../docs/core_catalog/bindings/document.lm2#L3478):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_uint(node := input_node; num := input_num)
+  document\binary\mpack\mpack_node_map_uint(input_node input_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -643,10 +643,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Result:** The value node for the given key, or a missing node if the key does
   not exist, or a nil node in case of error
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_uint_optional`](../../docs/core_catalog/bindings/document.lm2#L3488):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_uint_optional(node := input_node; num := input_num)
+  document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -659,10 +659,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Deprecated.
 
-  **Call shape:**
+  **Call shape [`mpack_node_print`](../../docs/core_catalog/bindings/document.lm2#L3020):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print(node := input_node)
+  document\binary\mpack\mpack_node_print(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -675,10 +675,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Converts a node to a pseudo-JSON string for debugging purposes, placing the result in the given buffer with a null-terminator.
 
-  **Call shape:**
+  **Call shape [`mpack_node_print_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3527):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print_to_buffer(node := input_node; buffer := input_buffer; buffer_size := input_buffer_size)
+  document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -691,10 +691,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Converts a node to pseudo-JSON for debugging purposes, calling the given callback as many times as is necessary to output the character data.
 
-  **Call shape:**
+  **Call shape [`mpack_node_print_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3464):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print_to_callback(node := input_node; callback := input_callback; context := input_context)
+  document\binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -707,10 +707,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Converts a node to pseudo-JSON for debugging purposes and pretty-prints it to the given file.
 
-  **Call shape:**
+  **Call shape [`mpack_node_print_to_file`](../../docs/core_catalog/bindings/document.lm2#L3512):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print_to_file(node := input_node; file := input_file)
+  document\binary\mpack\mpack_node_print_to_file(input_node input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -723,10 +723,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Converts a node to pseudo-JSON for debugging purposes and pretty-prints it to stdout.
 
-  **Call shape:**
+  **Call shape [`mpack_node_print_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L3026):**
 
   ```lm2
-  document\binary\mpack\mpack_node_print_to_stdout(node := input_node)
+  document\binary\mpack\mpack_node_print_to_stdout(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -739,10 +739,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the double value of the node as a raw uint64_t. The underlying value must be a double, not a float or an integer.
 
-  **Call shape:**
+  **Call shape [`mpack_node_raw_double`](../../docs/core_catalog/bindings/document.lm2#L2877):**
 
   ```lm2
-  document\binary\mpack\mpack_node_raw_double(node := input_node)
+  document\binary\mpack\mpack_node_raw_double(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -755,10 +755,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the float value of the node as a raw uint32_t. The underlying value must be a float, not a double or an integer.
 
-  **Call shape:**
+  **Call shape [`mpack_node_raw_float`](../../docs/core_catalog/bindings/document.lm2#L2852):**
 
   ```lm2
-  document\binary\mpack\mpack_node_raw_float(node := input_node)
+  document\binary\mpack\mpack_node_raw_float(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -771,10 +771,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the 16-bit unsigned value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape:**
+  **Call shape [`mpack_node_u16`](../../docs/core_catalog/bindings/document.lm2#L2835):**
 
   ```lm2
-  document\binary\mpack\mpack_node_u16(node := input_node)
+  document\binary\mpack\mpack_node_u16(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -787,10 +787,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the 32-bit unsigned value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape:**
+  **Call shape [`mpack_node_u32`](../../docs/core_catalog/bindings/document.lm2#L2866):**
 
   ```lm2
-  document\binary\mpack\mpack_node_u32(node := input_node)
+  document\binary\mpack\mpack_node_u32(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,10 +803,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the 64-bit unsigned value of the node. If this node is not of a compatible type, `mpack_error_type` is raised, and zero is returned.
 
-  **Call shape:**
+  **Call shape [`mpack_node_u64`](../../docs/core_catalog/bindings/document.lm2#L2884):**
 
   ```lm2
-  document\binary\mpack\mpack_node_u64(node := input_node)
+  document\binary\mpack\mpack_node_u64(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -819,10 +819,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the 8-bit unsigned value of the node. If this node is not of a compatible type, `mpack_error_type` is raised and zero is returned.
 
-  **Call shape:**
+  **Call shape [`mpack_node_u8`](../../docs/core_catalog/bindings/document.lm2#L2895):**
 
   ```lm2
-  document\binary\mpack\mpack_node_u8(node := input_node)
+  document\binary\mpack\mpack_node_u8(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -835,10 +835,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the unsigned int value of the node.
 
-  **Call shape:**
+  **Call shape [`mpack_node_uint`](../../docs/core_catalog/bindings/document.lm2#L2981):**
 
   ```lm2
-  document\binary\mpack\mpack_node_uint(node := input_node)
+  document\binary\mpack\mpack_node_uint(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -851,10 +851,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Performs a manual shortening conversion on the raw 64-bit representation of a double. This is useful for parsing doubles on platforms that only support floats (such as AVR.)
 
-  **Call shape:**
+  **Call shape [`mpack_shorten_raw_double_to_float`](../../docs/core_catalog/bindings/document.lm2#L3115):**
 
   ```lm2
-  document\binary\mpack\mpack_shorten_raw_double_to_float(d := input_d)
+  document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -865,10 +865,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L2474)
 
-  **Call shape:**
+  **Call shape [`mpack_tag_bool`](../../docs/core_catalog/bindings/document.lm2#L2474):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bool(value := input_value)
+  document\binary\mpack\mpack_tag_bool(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -881,10 +881,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Gets the boolean value of a bool-type tag. The tag must be of type @ref mpack_type_bool.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_bool_value`](../../docs/core_catalog/bindings/document.lm2#L6274):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bool_value(tag := input_tag)
+  document\binary\mpack\mpack_tag_bool_value(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -895,10 +895,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L3140)
 
-  **Call shape:**
+  **Call shape [`mpack_tag_double`](../../docs/core_catalog/bindings/document.lm2#L3140):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_double(value := input_value)
+  document\binary\mpack\mpack_tag_double(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -909,10 +909,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L3150)
 
-  **Call shape:**
+  **Call shape [`mpack_tag_float`](../../docs/core_catalog/bindings/document.lm2#L3150):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_float(value := input_value)
+  document\binary\mpack\mpack_tag_float(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -923,10 +923,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2519)
 
-  **Call shape:**
+  **Call shape [`mpack_tag_int`](../../docs/core_catalog/bindings/document.lm2#L2519):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_int(value := input_value)
+  document\binary\mpack\mpack_tag_int(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -939,10 +939,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Gets the signed integer value of an int-type tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_int_value`](../../docs/core_catalog/bindings/document.lm2#L6284):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_int_value(tag := input_tag)
+  document\binary\mpack\mpack_tag_int_value(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -955,10 +955,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Generates a bool tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_make_bool`](../../docs/core_catalog/bindings/document.lm2#L2480):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_bool(value := input_value)
+  document\binary\mpack\mpack_tag_make_bool(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -971,10 +971,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Generates a signed int tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_make_int`](../../docs/core_catalog/bindings/document.lm2#L2525):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_int(value := input_value)
+  document\binary\mpack\mpack_tag_make_int(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -987,7 +987,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Generates a double tag from a raw uint64_t.
 
-  **Call form:** result: compound C declarator needs source resolution
+  **Call form `mpack_tag_make_raw_double`:** result: compound C declarator needs source resolution
 
   Source: [mpack-common.h:363](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L363) · [mpack-common.h:364](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L364)
 
@@ -997,7 +997,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Generates a float tag from a raw uint32_t.
 
-  **Call form:** result: compound C declarator needs source resolution
+  **Call form `mpack_tag_make_raw_float`:** result: compound C declarator needs source resolution
 
   Source: [mpack-common.h:349](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L349) · [mpack-common.h:350](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L350)
 
@@ -1007,10 +1007,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Generates an unsigned int tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_make_uint`](../../docs/core_catalog/bindings/document.lm2#L3125):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_uint(value := input_value)
+  document\binary\mpack\mpack_tag_make_uint(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1021,7 +1021,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\mpack_tag_raw_double_value`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_69d5efcc0ccbab75)
 
-  **Call form:** result: parenthesized declarator has no target
+  **Call form `mpack_tag_raw_double_value`:** result: parenthesized declarator has no target
 
   Source: [mpack-common.h:521](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L521)
 
@@ -1029,7 +1029,7 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\mpack_tag_raw_float_value`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_035698215d372cec)
 
-  **Call form:** result: parenthesized declarator has no target
+  **Call form `mpack_tag_raw_float_value`:** result: parenthesized declarator has no target
 
   Source: [mpack-common.h:499](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L499)
 
@@ -1037,10 +1037,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L3130)
 
-  **Call shape:**
+  **Call shape [`mpack_tag_uint`](../../docs/core_catalog/bindings/document.lm2#L3130):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_uint(value := input_value)
+  document\binary\mpack\mpack_tag_uint(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1053,10 +1053,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Gets the unsigned integer value of a uint-type tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_uint_value`](../../docs/core_catalog/bindings/document.lm2#L6354):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_uint_value(tag := input_tag)
+  document\binary\mpack\mpack_tag_uint_value(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1077,10 +1077,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Advances the CBOR value `it` by one element, skipping over containers. Unlike cbor_value_advance_fixed(), this function can be called on a CBOR value of any type. However, if the type is a container (map or array) or a string with a chunked payload, this function will not run in constant time and will recurse into itself (it will run on O(n) time for the number of elements or chunks and will use O(n) memory for the number of nested containers).
 
-  **Call shape:**
+  **Call shape [`cbor_value_advance`](../../docs/core_catalog/bindings/document.lm2#L15370):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_advance(it := input_it)
+  document\binary\tinycbor\cbor_value_advance(input_it)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1093,10 +1093,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Advances the CBOR value `it` by one fixed-size position. Fixed-size types are: integers, tags, simple types (including boolean, null and undefined values) and floating point types.
 
-  **Call shape:**
+  **Call shape [`cbor_value_advance_fixed`](../../docs/core_catalog/bindings/document.lm2#L15377):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_advance_fixed(it := input_it)
+  document\binary\tinycbor\cbor_value_advance_fixed(input_it)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1109,10 +1109,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Creates a CborValue iterator pointing to the first element of the container represented by `it` and saves it in `recursed.` The `it` container object needs to be kept and passed again to cbor_value_leave_container() in order to continue iterating past this container.
 
-  **Call shape:**
+  **Call shape [`cbor_value_enter_container`](../../docs/core_catalog/bindings/document.lm2#L14787):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_enter_container(it := input_it; recursed := input_recursed)
+  document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,10 +1125,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Maps and arrays
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_array`](../../docs/core_catalog/bindings/document.lm2#L14498):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_array(value := input_value)
+  document\binary\tinycbor\cbor_value_is_array(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1139,10 +1139,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L14470)
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_container`](../../docs/core_catalog/bindings/document.lm2#L14470):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_container(it := input_it)
+  document\binary\tinycbor\cbor_value_is_container(input_it)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1153,10 +1153,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L14542)
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_map`](../../docs/core_catalog/bindings/document.lm2#L14542):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_map(value := input_value)
+  document\binary\tinycbor\cbor_value_is_map(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1169,10 +1169,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Updates `it` to point to the next element after the container. The \a recursed object needs to point to the element obtained either by advancing the last element of the container (via cbor_value_advance(), cbor_value_advance_fixed(), a nested cbor_value_leave_container(), or the \c next pointer from cbor_value_copy_string() or cbor_value_dup_string()).
 
-  **Call shape:**
+  **Call shape [`cbor_value_leave_container`](../../docs/core_catalog/bindings/document.lm2#L15300):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_leave_container(it := input_it; recursed := input_recursed)
+  document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1185,10 +1185,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Attempts to find the value in map `map` that corresponds to the text string entry `string.` If the iterator `value` does not point to a CBOR map, the behaviour is undefined, so checking with `cbor_value_get_type` or \ref cbor_value_is_map is recommended.
 
-  **Call shape:**
+  **Call shape [`cbor_value_map_find_value`](../../docs/core_catalog/bindings/document.lm2#L14669):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_map_find_value(map := input_map; string := input_string; element := input_element)
+  document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1201,10 +1201,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Converts the current CBOR type pointed to by `value` to its textual representation and writes it to the `out` stream. If an error occurs, this function returns an error code similar to CborParsing.
 
-  **Call shape:**
+  **Call shape [`cbor_value_to_pretty_advance`](../../docs/core_catalog/bindings/document.lm2#L15326):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_to_pretty_advance(out := input_out; value := input_value)
+  document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1217,10 +1217,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   The following API requires a hosted C implementation (uses FILE*)
 
-  **Call shape:**
+  **Call shape [`cbor_value_to_pretty_advance_flags`](../../docs/core_catalog/bindings/document.lm2#L15341):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_to_pretty_advance_flags(out := input_out; value := input_value; flags := input_flags)
+  document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1231,10 +1231,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L823)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_array`](../../docs/core_catalog/bindings/document.lm2#L823):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_array(obj := input_obj; size := input_size)
+  document\binary\cmp\cmp_object_as_array(input_obj input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1245,10 +1245,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L835)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_map`](../../docs/core_catalog/bindings/document.lm2#L835):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_map(obj := input_obj; size := input_size)
+  document\binary\cmp\cmp_object_as_map(input_obj input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1259,10 +1259,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L612)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_array`](../../docs/core_catalog/bindings/document.lm2#L612):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_array(obj := input_obj)
+  document\binary\cmp\cmp_object_is_array(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1273,10 +1273,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L663)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_map`](../../docs/core_catalog/bindings/document.lm2#L663):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_map(obj := input_obj)
+  document\binary\cmp\cmp_object_is_map(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1289,10 +1289,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the node in the given array at the given index. If the node is not an array, `mpack_error_type` is raised and a nil node is returned. If the given index is out of bounds, `mpack_error_data` is raised and a nil node is returned.
 
-  **Call shape:**
+  **Call shape [`mpack_node_array_at`](../../docs/core_catalog/bindings/document.lm2#L3601):**
 
   ```lm2
-  document\binary\mpack\mpack_node_array_at(node := input_node; index := input_index)
+  document\binary\mpack\mpack_node_array_at(input_node input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1305,10 +1305,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the length of the given array node. Raises mpack_error_type and returns 0 if the given node is not an array.
 
-  **Call shape:**
+  **Call shape [`mpack_node_array_length`](../../docs/core_catalog/bindings/document.lm2#L2952):**
 
   ```lm2
-  document\binary\mpack\mpack_node_array_length(node := input_node)
+  document\binary\mpack\mpack_node_array_length(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1321,10 +1321,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns a pointer to the data contained by this bin node.
 
-  **Call shape:**
+  **Call shape [`mpack_node_bin_data`](../../docs/core_catalog/bindings/document.lm2#L2772):**
 
   ```lm2
-  document\binary\mpack\mpack_node_bin_data(node := input_node)
+  document\binary\mpack\mpack_node_bin_data(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1337,10 +1337,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the number of bytes in the given bin node.
 
-  **Call shape:**
+  **Call shape [`mpack_node_bin_size`](../../docs/core_catalog/bindings/document.lm2#L2958):**
 
   ```lm2
-  document\binary\mpack\mpack_node_bin_size(node := input_node)
+  document\binary\mpack\mpack_node_bin_size(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1353,10 +1353,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Checks that the given node contains a valid UTF-8 string.
 
-  **Call shape:**
+  **Call shape [`mpack_node_check_utf8`](../../docs/core_catalog/bindings/document.lm2#L2990):**
 
   ```lm2
-  document\binary\mpack\mpack_node_check_utf8(node := input_node)
+  document\binary\mpack\mpack_node_check_utf8(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1369,10 +1369,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Checks that the given node contains a valid UTF-8 string with no NUL bytes.
 
-  **Call shape:**
+  **Call shape [`mpack_node_check_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L2996):**
 
   ```lm2
-  document\binary\mpack\mpack_node_check_utf8_cstr(node := input_node)
+  document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1383,10 +1383,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3587)
 
-  **Call shape:**
+  **Call shape [`mpack_node_child`](../../docs/core_catalog/bindings/document.lm2#L3587):**
 
   ```lm2
-  document\binary\mpack\mpack_node_child(node := input_node; child := input_child)
+  document\binary\mpack\mpack_node_child(input_node input_child)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1399,10 +1399,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Checks that the given node contains a string with no NUL bytes, copies the string into the given buffer, and adds a null terminator.
 
-  **Call shape:**
+  **Call shape [`mpack_node_copy_cstr`](../../docs/core_catalog/bindings/document.lm2#L3566):**
 
   ```lm2
-  document\binary\mpack\mpack_node_copy_cstr(node := input_node; buffer := input_buffer; size := input_size)
+  document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1417,10 +1417,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   **Result:** The number of bytes in the node, or zero if an error occurs.
 
-  **Call shape:**
+  **Call shape [`mpack_node_copy_data`](../../docs/core_catalog/bindings/document.lm2#L3542):**
 
   ```lm2
-  document\binary\mpack\mpack_node_copy_data(node := input_node; buffer := input_buffer; bufsize := input_bufsize)
+  document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1435,10 +1435,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   **Result:** The number of bytes in the node, or zero if an error occurs.
 
-  **Call shape:**
+  **Call shape [`mpack_node_copy_utf8`](../../docs/core_catalog/bindings/document.lm2#L3552):**
 
   ```lm2
-  document\binary\mpack\mpack_node_copy_utf8(node := input_node; buffer := input_buffer; bufsize := input_bufsize)
+  document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1451,10 +1451,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Checks that the given node contains a valid UTF-8 string with no NUL bytes, copies the string into the given buffer, and adds a null terminator.
 
-  **Call shape:**
+  **Call shape [`mpack_node_copy_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3575):**
 
   ```lm2
-  document\binary\mpack\mpack_node_copy_utf8_cstr(node := input_node; buffer := input_buffer; size := input_size)
+  document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1469,10 +1469,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   **Result:** The allocated string, or NULL if any error occurs.
 
-  **Call shape:**
+  **Call shape [`mpack_node_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3628):**
 
   ```lm2
-  document\binary\mpack\mpack_node_cstr_alloc(node := input_node; maxsize := input_maxsize)
+  document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1485,10 +1485,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns a pointer to the data contained by this node.
 
-  **Call shape:**
+  **Call shape [`mpack_node_data`](../../docs/core_catalog/bindings/document.lm2#L2778):**
 
   ```lm2
-  document\binary\mpack\mpack_node_data(node := input_node)
+  document\binary\mpack\mpack_node_data(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1503,10 +1503,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   **Result:** The allocated data, or NULL if any error occurs.
 
-  **Call shape:**
+  **Call shape [`mpack_node_data_alloc`](../../docs/core_catalog/bindings/document.lm2#L3636):**
 
   ```lm2
-  document\binary\mpack\mpack_node_data_alloc(node := input_node; maxsize := input_maxsize)
+  document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1519,10 +1519,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the length of the given str, bin or ext node.
 
-  **Call shape:**
+  **Call shape [`mpack_node_data_len`](../../docs/core_catalog/bindings/document.lm2#L2845):**
 
   ```lm2
-  document\binary\mpack\mpack_node_data_len(node := input_node)
+  document\binary\mpack\mpack_node_data_len(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1548,6 +1548,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`mpack_node_enum`](../../docs/core_catalog/bindings/document.lm2#L3427):**
+
+  ```lm2
+  document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mpack-node.h:1167](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1167) · [mpack-node.h:1195](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1195)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_16ca5f6cda78d682).
@@ -1569,6 +1577,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Example included in the pinned source documentation; not executed here.
 
+  **Call shape [`mpack_node_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3437):**
+
+  ```lm2
+  document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mpack-node.h:1197](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1197) · [mpack-node.h:1224](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1224)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6f94fe316114a355).
@@ -1577,10 +1593,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the error state of the node's tree.
 
-  **Call shape:**
+  **Call shape [`mpack_node_error`](../../docs/core_catalog/bindings/document.lm2#L2794):**
 
   ```lm2
-  document\binary\mpack\mpack_node_error(node := input_node)
+  document\binary\mpack\mpack_node_error(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1593,10 +1609,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the extension type of the given ext node.
 
-  **Call shape:**
+  **Call shape [`mpack_node_exttype`](../../docs/core_catalog/bindings/document.lm2#L2755):**
 
   ```lm2
-  document\binary\mpack\mpack_node_exttype(node := input_node)
+  document\binary\mpack\mpack_node_exttype(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1609,10 +1625,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Checks if the given node is of bool type with value false, raising mpack_error_type otherwise.
 
-  **Call shape:**
+  **Call shape [`mpack_node_false`](../../docs/core_catalog/bindings/document.lm2#L3002):**
 
   ```lm2
-  document\binary\mpack\mpack_node_false(node := input_node)
+  document\binary\mpack\mpack_node_false(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1625,10 +1641,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Places the node's tree in the given error state, calling the error callback if one is set.
 
-  **Call shape:**
+  **Call shape [`mpack_node_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3449):**
 
   ```lm2
-  document\binary\mpack\mpack_node_flag_error(node := input_node; error := input_error)
+  document\binary\mpack\mpack_node_flag_error(input_node input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1641,10 +1657,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns true if the given node handle indicates a missing node; false otherwise.
 
-  **Call shape:**
+  **Call shape [`mpack_node_is_missing`](../../docs/core_catalog/bindings/document.lm2#L2700):**
 
   ```lm2
-  document\binary\mpack\mpack_node_is_missing(node := input_node)
+  document\binary\mpack\mpack_node_is_missing(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1657,10 +1673,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns true if the given node is a nil node; false otherwise.
 
-  **Call shape:**
+  **Call shape [`mpack_node_is_nil`](../../docs/core_catalog/bindings/document.lm2#L2706):**
 
   ```lm2
-  document\binary\mpack\mpack_node_is_nil(node := input_node)
+  document\binary\mpack\mpack_node_is_nil(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1673,10 +1689,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns true if the given node map contains exactly one entry with the given null-terminated string key.
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_contains_cstr`](../../docs/core_catalog/bindings/document.lm2#L3370):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_contains_cstr(node := input_node; cstr := input_cstr)
+  document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1689,10 +1705,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns true if the given node map contains exactly one entry with the given string key.
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_contains_str`](../../docs/core_catalog/bindings/document.lm2#L3411):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_contains_str(node := input_node; str := input_str; length := input_length)
+  document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1705,10 +1721,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the number of key/value pairs in the given map node. Raises mpack_error_type and returns 0 if the given node is not a map.
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_count`](../../docs/core_catalog/bindings/document.lm2#L2965):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_count(node := input_node)
+  document\binary\mpack\mpack_node_map_count(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1723,10 +1739,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   **Result:** The value node for the given key, or a nil node in case of error
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_cstr`](../../docs/core_catalog/bindings/document.lm2#L3348):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_cstr(node := input_node; cstr := input_cstr)
+  document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1742,10 +1758,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Result:** The value node for the given key, or a missing node if the key does
   not exist, or a nil node in case of error
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L3358):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_cstr_optional(node := input_node; cstr := input_cstr)
+  document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1758,10 +1774,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the key node in the given map at the given index.
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_key_at`](../../docs/core_catalog/bindings/document.lm2#L3608):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_key_at(node := input_node; index := input_index)
+  document\binary\mpack\mpack_node_map_key_at(input_node input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1776,10 +1792,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   **Result:** The value node for the given key, or a nil node in case of error
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_str`](../../docs/core_catalog/bindings/document.lm2#L3386):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_str(node := input_node; str := input_str; length := input_length)
+  document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1795,10 +1811,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
   **Result:** The value node for the given key, or a missing node if the key does
   not exist, or a nil node in case of error
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_str_optional`](../../docs/core_catalog/bindings/document.lm2#L3397):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_str_optional(node := input_node; str := input_str; length := input_length)
+  document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1811,10 +1827,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the value node in the given map at the given index.
 
-  **Call shape:**
+  **Call shape [`mpack_node_map_value_at`](../../docs/core_catalog/bindings/document.lm2#L3615):**
 
   ```lm2
-  document\binary\mpack\mpack_node_map_value_at(node := input_node; index := input_index)
+  document\binary\mpack\mpack_node_map_value_at(input_node input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1827,10 +1843,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Checks that the given node indicates a missing node, raising @ref mpack_error_type otherwise.
 
-  **Call shape:**
+  **Call shape [`mpack_node_missing`](../../docs/core_catalog/bindings/document.lm2#L3008):**
 
   ```lm2
-  document\binary\mpack\mpack_node_missing(node := input_node)
+  document\binary\mpack\mpack_node_missing(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1843,10 +1859,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Checks that the given node is of nil type, raising `mpack_error_type` otherwise.
 
-  **Call shape:**
+  **Call shape [`mpack_node_nil`](../../docs/core_catalog/bindings/document.lm2#L3014):**
 
   ```lm2
-  document\binary\mpack\mpack_node_nil(node := input_node)
+  document\binary\mpack\mpack_node_nil(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1859,10 +1875,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns a pointer to the data contained by this node, ensuring the node is a string.
 
-  **Call shape:**
+  **Call shape [`mpack_node_str`](../../docs/core_catalog/bindings/document.lm2#L2784):**
 
   ```lm2
-  document\binary\mpack\mpack_node_str(node := input_node)
+  document\binary\mpack\mpack_node_str(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1875,10 +1891,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the length in bytes of the given string node. This does not include any null-terminator.
 
-  **Call shape:**
+  **Call shape [`mpack_node_strlen`](../../docs/core_catalog/bindings/document.lm2#L2971):**
 
   ```lm2
-  document\binary\mpack\mpack_node_strlen(node := input_node)
+  document\binary\mpack\mpack_node_strlen(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1891,10 +1907,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns a tag describing the given node, or a nil tag if the tree is in an error state.
 
-  **Call shape:**
+  **Call shape [`mpack_node_tag`](../../docs/core_catalog/bindings/document.lm2#L2804):**
 
   ```lm2
-  document\binary\mpack\mpack_node_tag(node := input_node)
+  document\binary\mpack\mpack_node_tag(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1907,10 +1923,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns a timestamp.
 
-  **Call shape:**
+  **Call shape [`mpack_node_timestamp`](../../docs/core_catalog/bindings/document.lm2#L2814):**
 
   ```lm2
-  document\binary\mpack\mpack_node_timestamp(node := input_node)
+  document\binary\mpack\mpack_node_timestamp(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1925,10 +1941,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   **Result:** A nanosecond count between 0 and 999,999,999 inclusive.
 
-  **Call shape:**
+  **Call shape [`mpack_node_timestamp_nanoseconds`](../../docs/core_catalog/bindings/document.lm2#L2859):**
 
   ```lm2
-  document\binary\mpack\mpack_node_timestamp_nanoseconds(node := input_node)
+  document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1941,10 +1957,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns a timestamp's (signed) seconds since 1970-01-01T00:00:00Z.
 
-  **Call shape:**
+  **Call shape [`mpack_node_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L2745):**
 
   ```lm2
-  document\binary\mpack\mpack_node_timestamp_seconds(node := input_node)
+  document\binary\mpack\mpack_node_timestamp_seconds(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1957,10 +1973,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Checks if the given node is of bool type with value true, raising mpack_error_type otherwise.
 
-  **Call shape:**
+  **Call shape [`mpack_node_true`](../../docs/core_catalog/bindings/document.lm2#L3032):**
 
   ```lm2
-  document\binary\mpack\mpack_node_true(node := input_node)
+  document\binary\mpack\mpack_node_true(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1973,10 +1989,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Returns the type of the node.
 
-  **Call shape:**
+  **Call shape [`mpack_node_type`](../../docs/core_catalog/bindings/document.lm2#L2824):**
 
   ```lm2
-  document\binary\mpack\mpack_node_type(node := input_node)
+  document\binary\mpack\mpack_node_type(input_node)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1991,10 +2007,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   **Result:** The allocated string, or NULL if any error occurs.
 
-  **Call shape:**
+  **Call shape [`mpack_node_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L3644):**
 
   ```lm2
-  document\binary\mpack\mpack_node_utf8_cstr_alloc(node := input_node; maxsize := input_maxsize)
+  document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2005,10 +2021,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2490)
 
-  **Call shape:**
+  **Call shape [`mpack_tag_array`](../../docs/core_catalog/bindings/document.lm2#L2490):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_array(count := input_count)
+  document\binary\mpack\mpack_tag_array(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2021,10 +2037,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Gets the number of elements in an array tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_array_count`](../../docs/core_catalog/bindings/document.lm2#L6314):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_array_count(tag := input_tag)
+  document\binary\mpack\mpack_tag_array_count(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2037,10 +2053,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Generates an array tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_make_array`](../../docs/core_catalog/bindings/document.lm2#L3081):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_array(count := input_count)
+  document\binary\mpack\mpack_tag_make_array(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2053,10 +2069,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Generates a map tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_make_map`](../../docs/core_catalog/bindings/document.lm2#L3087):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_map(count := input_count)
+  document\binary\mpack\mpack_tag_make_map(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2067,10 +2083,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
 - [`document\binary\mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2495)
 
-  **Call shape:**
+  **Call shape [`mpack_tag_map`](../../docs/core_catalog/bindings/document.lm2#L2495):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_map(count := input_count)
+  document\binary\mpack\mpack_tag_map(input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2083,10 +2099,10 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   Gets the number of key-value pairs in a map tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_map_count`](../../docs/core_catalog/bindings/document.lm2#L6338):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_map_count(tag := input_tag)
+  document\binary\mpack\mpack_tag_map_count(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2108,7 +2124,7 @@ Examples:
         @c.mpack_tag_t: tag
         return: c.uint32_t
         run:
-            return: document\binary\mpack_tag_array_count(tag := tag)
+            return: document\binary\mpack_tag_array_count(tag)
 ```
 
 Native inputs of this example:
@@ -2138,10 +2154,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L15399)
 
-  **Call shape:**
+  **Call shape [`cbor_value_begin_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L15399):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_begin_string_iteration(value := input_value)
+  document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2154,10 +2170,10 @@ Test execution status: `NOT_RUN`.
 
   Calculates the length of the byte or text string that `value` points to and stores it in `len.` If the iterator `value` does not point to a text string or a byte string, the behaviour is undefined, so checking with \ref cbor_value_get_type, with `cbor_value_is_text_string` or \ref cbor_value_is_byte_string is recommended.
 
-  **Call shape:**
+  **Call shape [`cbor_value_calculate_string_length`](../../docs/core_catalog/bindings/document.lm2#L14947):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_calculate_string_length(value := input_value; length := input_length)
+  document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2168,10 +2184,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14878)
 
-  **Call shape:**
+  **Call shape [`cbor_value_copy_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14878):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_copy_byte_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+  document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2182,10 +2198,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L14744)
 
-  **Call shape:**
+  **Call shape [`cbor_value_copy_text_string`](../../docs/core_catalog/bindings/document.lm2#L14744):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_copy_text_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+  document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2196,10 +2212,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14728)
 
-  **Call shape:**
+  **Call shape [`cbor_value_dup_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14728):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_dup_byte_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+  document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2210,10 +2226,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L14760)
 
-  **Call shape:**
+  **Call shape [`cbor_value_dup_text_string`](../../docs/core_catalog/bindings/document.lm2#L14760):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_dup_text_string(value := input_value; buffer := input_buffer; buflen := input_buflen; next := input_next)
+  document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2226,10 +2242,10 @@ Test execution status: `NOT_RUN`.
 
   Strings
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_byte_string`](../../docs/core_catalog/bindings/document.lm2#L14510):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_byte_string(value := input_value)
+  document\binary\tinycbor\cbor_value_is_byte_string(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2240,10 +2256,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L14570)
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_text_string`](../../docs/core_catalog/bindings/document.lm2#L14570):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_text_string(value := input_value)
+  document\binary\tinycbor\cbor_value_is_text_string(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2254,10 +2270,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L14590)
 
-  **Call shape:**
+  **Call shape [`cbor_value_string_iteration_at_end`](../../docs/core_catalog/bindings/document.lm2#L14590):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_string_iteration_at_end(value := input_value)
+  document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2270,10 +2286,10 @@ Test execution status: `NOT_RUN`.
 
   Compares the entry `value` with the string `string` and stores the result in `result.` If the value is different from `string` `result` will contain `false.`
 
-  **Call shape:**
+  **Call shape [`cbor_value_text_string_equals`](../../docs/core_catalog/bindings/document.lm2#L14652):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_text_string_equals(value := input_value; string := input_string; result := input_result)
+  document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2286,10 +2302,10 @@ Test execution status: `NOT_RUN`.
 
   Converts the current CBOR type pointed by `value` to its textual representation and writes it to the stream by calling the `streamFunction.` If an error occurs, this function returns an error code similar to CborParsing.
 
-  **Call shape:**
+  **Call shape [`cbor_value_to_pretty_stream`](../../docs/core_catalog/bindings/document.lm2#L14608):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_to_pretty_stream(streamFunction := input_streamFunction; token := input_token; value := input_value; flags := input_flags)
+  document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2300,10 +2316,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L829)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_bin`](../../docs/core_catalog/bindings/document.lm2#L829):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_bin(obj := input_obj; size := input_size)
+  document\binary\cmp\cmp_object_as_bin(input_obj input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2314,10 +2330,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L788)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_ext`](../../docs/core_catalog/bindings/document.lm2#L788):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_ext(obj := input_obj; type := input_type; size := input_size)
+  document\binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2328,10 +2344,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L841)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_str`](../../docs/core_catalog/bindings/document.lm2#L841):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_str(obj := input_obj; size := input_size)
+  document\binary\cmp\cmp_object_as_str(input_obj input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2342,10 +2358,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L617)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_bin`](../../docs/core_catalog/bindings/document.lm2#L617):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_bin(obj := input_obj)
+  document\binary\cmp\cmp_object_is_bin(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2356,10 +2372,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L637)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_ext`](../../docs/core_catalog/bindings/document.lm2#L637):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_ext(obj := input_obj)
+  document\binary\cmp\cmp_object_is_ext(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2370,10 +2386,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L683)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_str`](../../docs/core_catalog/bindings/document.lm2#L683):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_str(obj := input_obj)
+  document\binary\cmp\cmp_object_is_str(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2384,10 +2400,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1270)
 
-  **Call shape:**
+  **Call shape [`cmp_object_to_bin`](../../docs/core_catalog/bindings/document.lm2#L1270):**
 
   ```lm2
-  document\binary\cmp\cmp_object_to_bin(ctx := input_ctx; obj := input_obj; data := input_data; buf_size := input_buf_size)
+  document\binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2398,10 +2414,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1286)
 
-  **Call shape:**
+  **Call shape [`cmp_object_to_str`](../../docs/core_catalog/bindings/document.lm2#L1286):**
 
   ```lm2
-  document\binary\cmp\cmp_object_to_str(ctx := input_ctx; obj := input_obj; data := input_data; buf_size := input_buf_size)
+  document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2412,10 +2428,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2504)
 
-  **Call shape:**
+  **Call shape [`mpack_tag_bin`](../../docs/core_catalog/bindings/document.lm2#L2504):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bin(length := input_length)
+  document\binary\mpack\mpack_tag_bin(input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2428,10 +2444,10 @@ Test execution status: `NOT_RUN`.
 
   Gets the length in bytes of a bin-type tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_bin_length`](../../docs/core_catalog/bindings/document.lm2#L6320):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bin_length(tag := input_tag)
+  document\binary\mpack\mpack_tag_bin_length(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2444,10 +2460,10 @@ Test execution status: `NOT_RUN`.
 
   Gets the length in bytes of a str-, bin- or ext-type tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_bytes`](../../docs/core_catalog/bindings/document.lm2#L6326):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_bytes(tag := input_tag)
+  document\binary\mpack\mpack_tag_bytes(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2458,10 +2474,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L3162)
 
-  **Call shape:**
+  **Call shape [`mpack_tag_ext`](../../docs/core_catalog/bindings/document.lm2#L3162):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_ext(exttype := input_exttype; length := input_length)
+  document\binary\mpack\mpack_tag_ext(input_exttype input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2474,10 +2490,10 @@ Test execution status: `NOT_RUN`.
 
   Gets the extension type (exttype) of an ext-type tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_ext_exttype`](../../docs/core_catalog/bindings/document.lm2#L6294):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_ext_exttype(tag := input_tag)
+  document\binary\mpack\mpack_tag_ext_exttype(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2490,10 +2506,10 @@ Test execution status: `NOT_RUN`.
 
   Gets the length in bytes of an ext-type tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_ext_length`](../../docs/core_catalog/bindings/document.lm2#L6332):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_ext_length(tag := input_tag)
+  document\binary\mpack\mpack_tag_ext_length(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2506,10 +2522,10 @@ Test execution status: `NOT_RUN`.
 
   Generates a bin tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_make_bin`](../../docs/core_catalog/bindings/document.lm2#L3097):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_bin(length := input_length)
+  document\binary\mpack\mpack_tag_make_bin(input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2522,10 +2538,10 @@ Test execution status: `NOT_RUN`.
 
   Generates an ext tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_make_ext`](../../docs/core_catalog/bindings/document.lm2#L3175):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_ext(exttype := input_exttype; length := input_length)
+  document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2538,10 +2554,10 @@ Test execution status: `NOT_RUN`.
 
   Generates a str tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_make_str`](../../docs/core_catalog/bindings/document.lm2#L3103):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_make_str(length := input_length)
+  document\binary\mpack\mpack_tag_make_str(input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2552,10 +2568,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2509)
 
-  **Call shape:**
+  **Call shape [`mpack_tag_str`](../../docs/core_catalog/bindings/document.lm2#L2509):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_str(length := input_length)
+  document\binary\mpack\mpack_tag_str(input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2568,10 +2584,10 @@ Test execution status: `NOT_RUN`.
 
   Gets the length in bytes of a str-type tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_str_length`](../../docs/core_catalog/bindings/document.lm2#L6344):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_str_length(tag := input_tag)
+  document\binary\mpack\mpack_tag_str_length(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2584,10 +2600,10 @@ Test execution status: `NOT_RUN`.
 
   Converts an MPack type to a string. This function returns an empty string when MPACK_DEBUG is not set.
 
-  **Call shape:**
+  **Call shape [`mpack_type_to_string`](../../docs/core_catalog/bindings/document.lm2#L3070):**
 
   ```lm2
-  document\binary\mpack\mpack_type_to_string(type := input_type)
+  document\binary\mpack\mpack_type_to_string(input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2618,10 +2634,10 @@ Test execution status: `NOT_RUN`.
   Many uses will not need to clearly distinguish a `NULL` @ref
   UsefulBuf from an empty one and can have the `ptr` `NULL` and the
 
-  **Call shape:**
+  **Call shape [`UsefulBuf_IsEmpty`](../../docs/core_catalog/bindings/document.lm2#L7868):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsEmpty(UB := input_UB)
+  document\binary\qcbor\UsefulBuf_IsEmpty(input_UB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2636,10 +2652,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** 1 if it is empty, 0 if not.
 
-  **Call shape:**
+  **Call shape [`UsefulBuf_IsEmptyC`](../../docs/core_catalog/bindings/document.lm2#L7907):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsEmptyC(UB := input_UB)
+  document\binary\qcbor\UsefulBuf_IsEmptyC(input_UB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2654,10 +2670,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** 1 if it is `NULLUsefulBuf`, 0 if not.
 
-  **Call shape:**
+  **Call shape [`UsefulBuf_IsNULL`](../../docs/core_catalog/bindings/document.lm2#L7875):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsNULL(UB := input_UB)
+  document\binary\qcbor\UsefulBuf_IsNULL(input_UB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2672,10 +2688,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** 1 if it is `NULLUsefulBufC`, 0 if not.
 
-  **Call shape:**
+  **Call shape [`UsefulBuf_IsNULLC`](../../docs/core_catalog/bindings/document.lm2#L7914):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsNULLC(UB := input_UB)
+  document\binary\qcbor\UsefulBuf_IsNULLC(input_UB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2690,10 +2706,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** 1 if it is either `NULLUsefulBuf` or empty, 0 if not.
 
-  **Call shape:**
+  **Call shape [`UsefulBuf_IsNULLOrEmpty`](../../docs/core_catalog/bindings/document.lm2#L7882):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsNULLOrEmpty(UB := input_UB)
+  document\binary\qcbor\UsefulBuf_IsNULLOrEmpty(input_UB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2708,10 +2724,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** 1 if it is either `NULLUsefulBufC` or empty, 0 if not.
 
-  **Call shape:**
+  **Call shape [`UsefulBuf_IsNULLOrEmptyC`](../../docs/core_catalog/bindings/document.lm2#L7921):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsNULLOrEmptyC(UB := input_UB)
+  document\binary\qcbor\UsefulBuf_IsNULLOrEmptyC(input_UB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2726,10 +2742,10 @@ Test execution status: `NOT_RUN`.
 
   **Result:** Offset of first byte that isn't `uValue` or
 
-  **Call shape:**
+  **Call shape [`UsefulBuf_IsValue`](../../docs/core_catalog/bindings/document.lm2#L8295):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_IsValue(UB := input_UB; uValue := input_uValue)
+  document\binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2747,10 +2763,10 @@ Test execution status: `NOT_RUN`.
   Giving a `NULL` output buffer to UsefulOutBuf_Init() is used when
   just calculating the length of the encoded data.
 
-  **Call shape:**
+  **Call shape [`UsefulOutBuf_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L13587):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_IsBufferNULL(pUOutBuf := input_pUOutBuf)
+  document\binary\qcbor\UsefulOutBuf_IsBufferNULL(input_pUOutBuf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2761,10 +2777,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L14465)
 
-  **Call shape:**
+  **Call shape [`cbor_value_at_end`](../../docs/core_catalog/bindings/document.lm2#L14465):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_at_end(it := input_it)
+  document\binary\tinycbor\cbor_value_at_end(input_it)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2775,10 +2791,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L14537)
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_length_known`](../../docs/core_catalog/bindings/document.lm2#L14537):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_length_known(value := input_value)
+  document\binary\tinycbor\cbor_value_is_length_known(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2791,10 +2807,10 @@ Test execution status: `NOT_RUN`.
 
   Null & undefined type
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_null`](../../docs/core_catalog/bindings/document.lm2#L14553):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_null(value := input_value)
+  document\binary\tinycbor\cbor_value_is_null(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2807,10 +2823,10 @@ Test execution status: `NOT_RUN`.
 
   Simple types
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_simple_type`](../../docs/core_catalog/bindings/document.lm2#L14559):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_simple_type(value := input_value)
+  document\binary\tinycbor\cbor_value_is_simple_type(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2823,10 +2839,10 @@ Test execution status: `NOT_RUN`.
 
   Tags
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_tag`](../../docs/core_catalog/bindings/document.lm2#L14565):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_tag(value := input_value)
+  document\binary\tinycbor\cbor_value_is_tag(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2837,10 +2853,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L14575)
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_undefined`](../../docs/core_catalog/bindings/document.lm2#L14575):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_undefined(value := input_value)
+  document\binary\tinycbor\cbor_value_is_undefined(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2851,10 +2867,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L14585)
 
-  **Call shape:**
+  **Call shape [`cbor_value_is_valid`](../../docs/core_catalog/bindings/document.lm2#L14585):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_is_valid(value := input_value)
+  document\binary\tinycbor\cbor_value_is_valid(input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2867,10 +2883,10 @@ Test execution status: `NOT_RUN`.
 
   const uint8_t *cbor_value_get_next_byte(const CborValue *it)
 
-  **Call shape:**
+  **Call shape [`cbor_value_reparse`](../../docs/core_catalog/bindings/document.lm2#L15383):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_reparse(it := input_it)
+  document\binary\tinycbor\cbor_value_reparse(input_it)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2883,10 +2899,10 @@ Test execution status: `NOT_RUN`.
 
   Advances the CBOR value `it` until it no longer points to a tag. If `it` is already not pointing to a tag, then this function returns it unchanged.
 
-  **Call shape:**
+  **Call shape [`cbor_value_skip_tag`](../../docs/core_catalog/bindings/document.lm2#L15390):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_skip_tag(it := input_it)
+  document\binary\tinycbor\cbor_value_skip_tag(input_it)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2897,10 +2913,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15312)
 
-  **Call shape:**
+  **Call shape [`cbor_value_to_pretty`](../../docs/core_catalog/bindings/document.lm2#L15312):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_to_pretty(out := input_out; value := input_value)
+  document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2913,10 +2929,10 @@ Test execution status: `NOT_RUN`.
 
   Performs a full validation, controlled by the `flags` options, of the CBOR stream pointed by `it` and returns the error it found. If no error was found, it returns CborNoError and the application can iterate over the items with certainty that no errors will appear during parsing.
 
-  **Call shape:**
+  **Call shape [`cbor_value_validate`](../../docs/core_catalog/bindings/document.lm2#L14700):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_validate(it := input_it; flags := input_flags)
+  document\binary\tinycbor\cbor_value_validate(input_it input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2929,10 +2945,10 @@ Test execution status: `NOT_RUN`.
 
   Performs a basic validation of the CBOR stream pointed by `it` and returns the error it found. If no error was found, it returns CborNoError and the application can iterate over the items with certainty that no other errors will appear during parsing.
 
-  **Call shape:**
+  **Call shape [`cbor_value_validate_basic`](../../docs/core_catalog/bindings/document.lm2#L14456):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_validate_basic(it := input_it)
+  document\binary\tinycbor\cbor_value_validate_basic(input_it)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2943,10 +2959,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L774)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_char`](../../docs/core_catalog/bindings/document.lm2#L774):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_char(obj := input_obj; c := input_c)
+  document\binary\cmp\cmp_object_as_char(input_obj input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2957,10 +2973,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L756)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_long`](../../docs/core_catalog/bindings/document.lm2#L756):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_long(obj := input_obj; d := input_d)
+  document\binary\cmp\cmp_object_as_long(input_obj input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2971,10 +2987,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L732)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_short`](../../docs/core_catalog/bindings/document.lm2#L732):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_short(obj := input_obj; s := input_s)
+  document\binary\cmp\cmp_object_as_short(input_obj input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2985,10 +3001,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L871)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_uchar`](../../docs/core_catalog/bindings/document.lm2#L871):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_uchar(obj := input_obj; c := input_c)
+  document\binary\cmp\cmp_object_as_uchar(input_obj input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2999,10 +3015,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L859)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_ulong`](../../docs/core_catalog/bindings/document.lm2#L859):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_ulong(obj := input_obj; u := input_u)
+  document\binary\cmp\cmp_object_as_ulong(input_obj input_u)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3013,10 +3029,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L800)
 
-  **Call shape:**
+  **Call shape [`cmp_object_as_ushort`](../../docs/core_catalog/bindings/document.lm2#L800):**
 
   ```lm2
-  document\binary\cmp\cmp_object_as_ushort(obj := input_obj; s := input_s)
+  document\binary\cmp\cmp_object_as_ushort(input_obj input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3027,10 +3043,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L627)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_char`](../../docs/core_catalog/bindings/document.lm2#L627):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_char(obj := input_obj)
+  document\binary\cmp\cmp_object_is_char(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3056,16 +3072,24 @@ Test execution status: `NOT_RUN`.
 
   Written usage example based on the pinned implementation and public object layout. All read fields are initialized. It has not been executed as part of the LMX adapter checks.
 
+  **Call shape [`cmp_object_is_long`](../../docs/core_catalog/bindings/document.lm2#L658):**
+
+  ```lm2
+  document\binary\cmp\cmp_object_is_long(input_obj)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [cmp.c:3066](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.c#L3066) · [cmp.h:514](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L514)
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_46221a274e9be8e1).
 
 - [`document\binary\cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L668)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_nil`](../../docs/core_catalog/bindings/document.lm2#L668):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_nil(obj := input_obj)
+  document\binary\cmp\cmp_object_is_nil(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3076,10 +3100,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L673)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_short`](../../docs/core_catalog/bindings/document.lm2#L673):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_short(obj := input_obj)
+  document\binary\cmp\cmp_object_is_short(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3090,10 +3114,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L688)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_uchar`](../../docs/core_catalog/bindings/document.lm2#L688):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_uchar(obj := input_obj)
+  document\binary\cmp\cmp_object_is_uchar(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3104,10 +3128,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L703)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_ulong`](../../docs/core_catalog/bindings/document.lm2#L703):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_ulong(obj := input_obj)
+  document\binary\cmp\cmp_object_is_ulong(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3118,10 +3142,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L708)
 
-  **Call shape:**
+  **Call shape [`cmp_object_is_ushort`](../../docs/core_catalog/bindings/document.lm2#L708):**
 
   ```lm2
-  document\binary\cmp\cmp_object_is_ushort(obj := input_obj)
+  document\binary\cmp\cmp_object_is_ushort(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3134,10 +3158,10 @@ Test execution status: `NOT_RUN`.
 
   Skips the next object from the backend. If that object is an array or map, this function will: - If `obj` is not `NULL`, fill in `obj` with that object - Set `ctx->error` to `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Return `false` Otherwise: - (Don't touch `obj`) - Return `true`
 
-  **Call shape:**
+  **Call shape [`cmp_skip_object`](../../docs/core_catalog/bindings/document.lm2#L1652):**
 
   ```lm2
-  document\binary\cmp\cmp_skip_object(ctx := input_ctx; obj := input_obj)
+  document\binary\cmp\cmp_skip_object(input_ctx input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3150,10 +3174,10 @@ Test execution status: `NOT_RUN`.
 
   This is similar to `cmp_skip_object`, except it tolerates flat arrays and maps. If when skipping such an array or map this function encounters another array/map, it will: - If `obj` is not `NULL`, fill in `obj` with that (nested) object - Set `ctx->error` to `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Return `false` Otherwise: - (Don't touch `obj`) - Return `true`
 
-  **Call shape:**
+  **Call shape [`cmp_skip_object_flat`](../../docs/core_catalog/bindings/document.lm2#L1662):**
 
   ```lm2
-  document\binary\cmp\cmp_skip_object_flat(ctx := input_ctx; obj := input_obj)
+  document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3166,10 +3190,10 @@ Test execution status: `NOT_RUN`.
 
   WARNING: THIS FUNCTION IS DEPRECATED AND WILL BE REMOVED IN A FUTURE RELEASE
 
-  **Call shape:**
+  **Call shape [`cmp_skip_object_limit`](../../docs/core_catalog/bindings/document.lm2#L1677):**
 
   ```lm2
-  document\binary\cmp\cmp_skip_object_limit(ctx := input_ctx; obj := input_obj; limit := input_limit)
+  document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3182,10 +3206,10 @@ Test execution status: `NOT_RUN`.
 
   This is similar to `cmp_skip_object`, except it will continually skip nested data structures.
 
-  **Call shape:**
+  **Call shape [`cmp_skip_object_no_limit`](../../docs/core_catalog/bindings/document.lm2#L2186):**
 
   ```lm2
-  document\binary\cmp\cmp_skip_object_no_limit(ctx := input_ctx)
+  document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3198,10 +3222,10 @@ Test execution status: `NOT_RUN`.
 
   internal functions
 
-  **Call shape:**
+  **Call shape [`mpack_node`](../../docs/core_catalog/bindings/document.lm2#L5181):**
 
   ```lm2
-  document\binary\mpack\mpack_node(tree := input_tree; data := input_data)
+  document\binary\mpack\mpack_node(input_tree input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3214,10 +3238,10 @@ Test execution status: `NOT_RUN`.
 
   Compares two tags with an arbitrary fixed ordering. Returns 0 if the tags are equal, a negative integer if left comes before right, or a positive integer otherwise.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_cmp`](../../docs/core_catalog/bindings/document.lm2#L3059):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_cmp(left := input_left; right := input_right)
+  document\binary\mpack\mpack_tag_cmp(input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3230,10 +3254,10 @@ Test execution status: `NOT_RUN`.
 
   Generates a debug string description of the given tag into the given buffer.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_debug_describe`](../../docs/core_catalog/bindings/document.lm2#L3658):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_debug_describe(tag := input_tag; buffer := input_buffer; buffer_size := input_buffer_size)
+  document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3246,10 +3270,10 @@ Test execution status: `NOT_RUN`.
 
   Generates a json-like debug description of the given tag into the given buffer.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_debug_pseudo_json`](../../docs/core_catalog/bindings/document.lm2#L3676):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_debug_pseudo_json(tag := input_tag; buffer := input_buffer; buffer_size := input_buffer_size; prefix := input_prefix; prefix_size := input_prefix_size)
+  document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3262,10 +3286,10 @@ Test execution status: `NOT_RUN`.
 
   Compares two tags for equality. Tags are considered equal if the types are compatible and the values (for non-compound types) are equal.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_equal`](../../docs/core_catalog/bindings/document.lm2#L3046):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_equal(left := input_left; right := input_right)
+  document\binary\mpack\mpack_tag_equal(input_left input_right)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3276,7 +3300,7 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L5916)
 
-  **Call shape:**
+  **Call shape [`mpack_tag_false`](../../docs/core_catalog/bindings/document.lm2#L5916):**
 
   ```lm2
   document\binary\mpack\mpack_tag_false()
@@ -3292,7 +3316,7 @@ Test execution status: `NOT_RUN`.
 
   Generates a bool tag with value false.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_make_false`](../../docs/core_catalog/bindings/document.lm2#L5922):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_false()
@@ -3308,7 +3332,7 @@ Test execution status: `NOT_RUN`.
 
   Generates a nil tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_make_nil`](../../docs/core_catalog/bindings/document.lm2#L5928):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_nil()
@@ -3324,7 +3348,7 @@ Test execution status: `NOT_RUN`.
 
   Generates a bool tag with value true.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_make_true`](../../docs/core_catalog/bindings/document.lm2#L5934):**
 
   ```lm2
   document\binary\mpack\mpack_tag_make_true()
@@ -3338,7 +3362,7 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L5939)
 
-  **Call shape:**
+  **Call shape [`mpack_tag_nil`](../../docs/core_catalog/bindings/document.lm2#L5939):**
 
   ```lm2
   document\binary\mpack\mpack_tag_nil()
@@ -3352,7 +3376,7 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L5944)
 
-  **Call shape:**
+  **Call shape [`mpack_tag_true`](../../docs/core_catalog/bindings/document.lm2#L5944):**
 
   ```lm2
   document\binary\mpack\mpack_tag_true()
@@ -3368,10 +3392,10 @@ Test execution status: `NOT_RUN`.
 
   Gets the type of a tag.
 
-  **Call shape:**
+  **Call shape [`mpack_tag_type`](../../docs/core_catalog/bindings/document.lm2#L6304):**
 
   ```lm2
-  document\binary\mpack\mpack_tag_type(tag := input_tag)
+  document\binary\mpack\mpack_tag_type(input_tag)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3382,10 +3406,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6412)
 
-  **Call shape:**
+  **Call shape [`mpack_tree_missing_node`](../../docs/core_catalog/bindings/document.lm2#L6412):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_missing_node(tree := input_tree)
+  document\binary\mpack\mpack_tree_missing_node(input_tree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3396,10 +3420,10 @@ Test execution status: `NOT_RUN`.
 
 - [`document\binary\mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6417)
 
-  **Call shape:**
+  **Call shape [`mpack_tree_nil_node`](../../docs/core_catalog/bindings/document.lm2#L6417):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_nil_node(tree := input_tree)
+  document\binary\mpack\mpack_tree_nil_node(input_tree)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

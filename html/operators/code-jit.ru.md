@@ -41,10 +41,10 @@ Emit-методы добавляют инструкции в текущий ко
 
   Создает метку, адрес которой соответствует степени значения 2. Когда для выравнивания метки необходимо добавить дополнительное пространство, оно заполняется инструкциями SLJIT_NOP. Эти метки обычно обозначают конец блока компиляции, а за ним следуют новая function или некоторые данные, доступные read-only (например, таблица переходов). В этих типичных случаях SLJIT_NOPs никогда не выполняется.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L1263):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_aligned_label(compiler := input_compiler; alignment := input_alignment; buffers := input_buffers)
+  code\jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buffers)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -55,10 +55,10 @@ Emit-методы добавляют инструкции в текущий ко
 
 - [`code\jit\sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L781)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L781):**
 
   ```lm2
-  code\jit\sljit\sljit_jump_is_mov_addr(jump := input_jump)
+  code\jit\sljit\sljit_jump_is_mov_addr(input_jump)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -83,10 +83,10 @@ SIMD обрабатывает несколько элементов регист
 
   Пара операций sljit_emit_atomic_load и sljit_emit_atomic_store может выполнять atomic операцию чтения-изменения-записи. Сначала необходимо загрузить unsigned значение из memory с помощью sljit_emit_atomic_load. Затем обновленное значение должно быть записано обратно в ту же ячейку memory с помощью sljit_emit_atomic_store. thread может выполнять только одну atomic операцию за раз.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L1167):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_atomic_load(compiler := input_compiler; op := input_op; dst_reg := input_dst_reg; mem_reg := input_mem_reg)
+  code\jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg input_mem_reg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -99,10 +99,10 @@ SIMD обрабатывает несколько элементов регист
 
   Операции sljit_emit_atomic_load и sljit_emit_atomic_store позволяют выполнять atomic операции чтения-изменения-записи. См. описание sljit_emit_atomic_load.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L1715):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_atomic_store(compiler := input_compiler; op := input_op; src_reg := input_src_reg; mem_reg := input_mem_reg; temp_reg := input_temp_reg)
+  code\jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg input_mem_reg input_temp_reg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -115,10 +115,10 @@ SIMD обрабатывает несколько элементов регист
 
   Расширяет элементы и сохраняет их в векторном регистре. Операция расширения увеличивает размер элементов (например, с bit 16 до bit 64). Для integer значений расширение может быть подписанным или unsigned.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L1667):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_extend(compiler := input_compiler; type := input_type; vreg := input_vreg; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input_src input_srcw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -131,10 +131,10 @@ SIMD обрабатывает несколько элементов регист
 
   Перемещает данные между дорожкой векторного регистра и регистром или memory. Если argument srcdst является регистром, он должен быть регистром с плавающей запятой, если указан SLJIT_SIMD_FLOAT, или регистром общего назначения в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L986):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_lane_mov(compiler := input_compiler; type := input_type; vreg := input_vreg; lane_index := input_lane_index; srcdst := input_srcdst; srcdstw := input_srcdstw)
+  code\jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg input_lane_index input_srcdst input_srcdstw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -147,10 +147,10 @@ SIMD обрабатывает несколько элементов регист
 
   Реплицирует скалярное значение из дорожки во все дорожки векторного регистра.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L1733):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_lane_replicate(compiler := input_compiler; type := input_type; vreg := input_vreg; src := input_src; src_lane_index := input_src_lane_index)
+  code\jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vreg input_src input_src_lane_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -163,10 +163,10 @@ SIMD обрабатывает несколько элементов регист
 
   Перемещает данные между векторным регистром и memory.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L1695):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_mov(compiler := input_compiler; type := input_type; vreg := input_vreg; srcdst := input_srcdst; srcdstw := input_srcdstw)
+  code\jit\sljit\sljit_emit_simd_mov(input_compiler input_type input_vreg input_srcdst input_srcdstw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,10 +179,10 @@ SIMD обрабатывает несколько элементов регист
 
   Выполняйте операции SIMD с использованием векторных регистров.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L965):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_op2(compiler := input_compiler; type := input_type; dst_vreg := input_dst_vreg; src1_vreg := input_src1_vreg; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg input_src1_vreg input_src2 input_src2w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -195,10 +195,10 @@ SIMD обрабатывает несколько элементов регист
 
   Реплицирует скалярное значение на все дорожки векторного регистра.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L1677):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_replicate(compiler := input_compiler; type := input_type; vreg := input_vreg; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg input_src input_srcw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,10 +211,10 @@ SIMD обрабатывает несколько элементов регист
 
   Извлеките старший bit (обычно знаковый bit) из каждого элемента вектора.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L1648):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_simd_sign(compiler := input_compiler; type := input_type; vreg := input_vreg; dst := input_dst; dstw := input_dstw)
+  code\jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_dst input_dstw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -240,10 +240,10 @@ SIMD обрабатывает несколько элементов регист
 
   Операция integer сравнения. В большинстве архитектур это реализовано как операция сравнения (sljit_emit_op2u с SLJIT_SUB), за которой следует sljit_emit_jump. Однако некоторые архитектуры (например, ARM64 или RISCV) могут дополнительно оптимизировать сгенерированный код. При необходимости рекомендуется использовать эту форму сравнения. type должен быть между SLJIT_EQUAL и SLJIT_SIG_LESS_EQUAL. type можно комбинировать (или редактировать) с SLJIT_32 или SLJIT_REWRITABLE_JUMP.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L1406):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_cmp(compiler := input_compiler; type := input_type; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_cmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -256,10 +256,10 @@ SIMD обрабатывает несколько элементов регист
 
   sljit_emit_mem выдает инструкции для различных операций с memory:
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L1618):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_mem(compiler := input_compiler; type := input_type; reg := input_reg; mem := input_mem; memw := input_memw)
+  code\jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem input_memw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -272,10 +272,10 @@ SIMD обрабатывает несколько элементов регист
 
   Выполните одну загрузку или сохранение memory с помощью инструкции обновления. Если запрошенная форма инструкции не поддерживается CPU, она возвращает SLJIT_ERR_UNSUPPORTED вместо эмуляции инструкции. Это позволяет специализировать жесткие циклы на основе поддерживаемых форм инструкций (см. flag SLJIT_MEM_SUPP). Формы абсолютного адреса (SLJIT_MEM0) никогда не поддерживаются, а базовый (первый) регистр, указанный argument mem, не должен быть SLJIT_SP, а также должен отличаться от регистра, указанного argument reg.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L1630):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_mem_update(compiler := input_compiler; type := input_type; reg := input_reg; mem := input_mem; memw := input_memw)
+  code\jit\sljit\sljit_emit_mem_update(input_compiler input_type input_reg input_mem input_memw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,10 +288,10 @@ SIMD обрабатывает несколько элементов регист
 
   flag: - (может уничтожить flag) Пропускать stack frame перед возвратом, если включена технология Intel Control-flow Enforcement (CET). Для других архитектур инструкции не выдаются.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L916):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op0(compiler := input_compiler; op := input_op)
+  code\jit\sljit\sljit_emit_op0(input_compiler input_op)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -304,10 +304,10 @@ SIMD обрабатывает несколько элементов регист
 
   Следующие унарные операции поддерживаются с помощью sljit_emit_op2: - двоичное not: SLJIT_XOR с немедленным -1 в качестве src1 или src2 - отрицание: SLJIT_SUB с немедленным 0 в качестве src1 Примечание: эти операции оптимизируются compiler, если цель CPU имеет для них специальные формы инструкций.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L1363):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op1(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_op1(input_compiler input_op input_dst input_dstw input_src input_srcw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -320,10 +320,10 @@ SIMD обрабатывает несколько элементов регист
 
   flag: - (может уничтожить flag) Пусть bit_length будет длиной операции поворота: 32 или 64. Второй операнд всегда маскируется (bit_length - 1).
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L1550):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op2(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -336,10 +336,10 @@ SIMD обрабатывает несколько элементов регист
 
   Выполняет операцию сложения, при которой второй argument сдвигается на значение.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L1245):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op2_shift(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w; shift_arg := input_shift_arg)
+  code\jit\sljit\sljit_emit_op2_shift(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w input_shift_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -352,10 +352,10 @@ SIMD обрабатывает несколько элементов регист
 
   Выполните integer арифметическую операцию, затем ее результат сравнивается с нулем. В большинстве архитектур он реализуется как sljit_emit_op2, за которым следует sljit_emit_jump. Однако некоторые архитектуры (например: RISCV) могут дополнительно оптимизировать сгенерированный код. Рекомендуется использовать эту форму операции, когда это необходимо (например, для циклов со счетчиками).
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L1512):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op2cmpz(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -368,10 +368,10 @@ SIMD обрабатывает несколько элементов регист
 
   Аналогично sljit_emit_fop2, за исключением того, что местом назначения всегда является регистр.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L1070):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op2r(compiler := input_compiler; op := input_op; dst_reg := input_dst_reg; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -384,10 +384,10 @@ SIMD обрабатывает несколько элементов регист
 
   function sljit_emit_op2u аналогична sljit_emit_op2, за исключением того, что результат отбрасывается.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L1383):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op2u(compiler := input_compiler; op := input_op; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -400,10 +400,10 @@ SIMD обрабатывает несколько элементов регист
 
   Сохраните значение метки (см.: sljit_set_label / sljit_set_target) Flags: - (не изменяет flag)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L1104):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op_addr(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw)
+  code\jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -416,10 +416,10 @@ SIMD обрабатывает несколько элементов регист
 
   Любая инструкция может быть вставлена в stream команд с помощью sljit_emit_op_custom. Он имеет ту же цель, что и встроенная сборка. parameter size должен соответствовать размеру инструкции целевой архитектуры:
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L1818):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op_custom(compiler := input_compiler; instruction := input_instruction; size := input_size)
+  code\jit\sljit\sljit_emit_op_custom(input_compiler input_instruction input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -432,10 +432,10 @@ SIMD обрабатывает несколько элементов регист
 
   Копирует обратный адрес в dst. Адрес возврата — это адрес, по которому выполнение продолжается после возврата вызванной function (см.: sljit_emit_return / sljit_emit_return_void). Flags: — (не изменяет flag)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L1088):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op_dst(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw)
+  code\jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -448,10 +448,10 @@ SIMD обрабатывает несколько элементов регист
 
   Выполните операцию, используя условные flag в качестве второго argument. type всегда должен находиться в диапазоне от SLJIT_EQUAL до SLJIT_ORDERED_LESS_EQUAL. Значение, представленное type, равно 1, если условие, представленное type, выполнено, и 0 в противном случае.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L1329):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op_flags(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; type := input_type)
+  code\jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -464,10 +464,10 @@ SIMD обрабатывает несколько элементов регист
 
   Предварительная выборка значения, которое используется только один раз (и может быть впоследствии удалено). Примечание: то же, что и SLJIT_PREFETCH_L1, если целевой CPU не поддерживает эту форму инструкции. Примечание: эта инструкция никогда не дает сбоя, даже если адрес memory недействителен. flag: - (не изменяет flag)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L1122):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_op_src(compiler := input_compiler; op := input_op; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -480,10 +480,10 @@ SIMD обрабатывает несколько элементов регист
 
   Выдайте команду условного выбора, которая перемещает src1 в dst_reg, если установлен условный flag, или src2_reg в dst_reg в противном случае. Условный flag должен быть установлен перед выполнением инструкции выбора, если не указан SLJIT_COMPARE_SELECT.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L1308):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_select(compiler := input_compiler; type := input_type; dst_reg := input_dst_reg; src1 := input_src1; src1w := input_src1w; src2_reg := input_src2_reg)
+  code\jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_src1 input_src1w input_src2_reg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -496,10 +496,10 @@ SIMD обрабатывает несколько элементов регист
 
   Операнд src3 содержит ненулевое значение. Улучшает сгенерированный код на определенных архитектурах, что обеспечивает небольшое повышение производительности.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L1757):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_shift_into(compiler := input_compiler; op := input_op; dst_reg := input_dst_reg; src1_reg := input_src1_reg; src2_reg := input_src2_reg; src3 := input_src3; src3w := input_src3w)
+  code\jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input_src1_reg input_src2_reg input_src3 input_src3w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -523,10 +523,10 @@ SIMD обрабатывает несколько элементов регист
 
   Операция сравнения с плавающей запятой. В большинстве архитектур это реализовано как операция SLJIT_CMP_F32/64  (установка соответствующих flag), за которой следует sljit_emit_jump. Однако некоторые архитектуры (например: MIPS) могут дополнительно оптимизировать сгенерированный код. При необходимости рекомендуется использовать эту форму сравнения. type должен быть между SLJIT_F_EQUAL и SLJIT_ORDERED_LESS_EQUAL. type можно комбинировать (или редактировать) с SLJIT_32 или SLJIT_REWRITABLE_JUMP.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L1420):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fcmp(compiler := input_compiler; type := input_type; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_fcmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -539,10 +539,10 @@ SIMD обрабатывает несколько элементов регист
 
   Специальное копирование данных, включающее регистры с плавающей запятой.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L1183):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fcopy(compiler := input_compiler; op := input_op; freg := input_freg; reg := input_reg)
+  code\jit\sljit\sljit_emit_fcopy(input_compiler input_op input_freg input_reg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -555,10 +555,10 @@ SIMD обрабатывает несколько элементов регист
 
   То же, что sljit_emit_mem, за исключением следующего:
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L1590):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fmem(compiler := input_compiler; type := input_type; freg := input_freg; mem := input_mem; memw := input_memw)
+  code\jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem input_memw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -571,10 +571,10 @@ SIMD обрабатывает несколько элементов регист
 
   То же, что sljit_emit_mem_update, за исключением следующего:
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L1600):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fmem_update(compiler := input_compiler; type := input_type; freg := input_freg; mem := input_mem; memw := input_memw)
+  code\jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input_mem input_memw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -587,10 +587,10 @@ SIMD обрабатывает несколько элементов регист
 
   flag: - (может уничтожить flag)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L1350):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fop1(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw input_src input_srcw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -603,10 +603,10 @@ SIMD обрабатывает несколько элементов регист
 
   flag: - (может уничтожить flag)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L1536):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fop2(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -619,10 +619,10 @@ SIMD обрабатывает несколько элементов регист
 
   Аналогично sljit_emit_fop2, за исключением того, что местом назначения всегда является регистр.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L1048):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fop2r(compiler := input_compiler; op := input_op; dst_freg := input_dst_freg; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+  code\jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src1 input_src1w input_src2 input_src2w)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -635,10 +635,10 @@ SIMD обрабатывает несколько элементов регист
 
   Выдайте команду условного выбора с плавающей запятой, которая перемещает src1 в dst_reg, если установлен условный flag, или src2_reg в dst_reg в противном случае. Условный flag должен быть установлен перед выполнением инструкции выбора.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L1286):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fselect(compiler := input_compiler; type := input_type; dst_freg := input_dst_freg; src1 := input_src1; src1w := input_src1w; src2_freg := input_src2_freg)
+  code\jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input_src1 input_src1w input_src2_freg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -665,10 +665,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L676)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L676):**
 
   ```lm2
-  code\jit\sljit\sljit_get_first_jump(compiler := input_compiler)
+  code\jit\sljit\sljit_get_first_jump(input_compiler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -681,10 +681,10 @@ SIMD обрабатывает несколько элементов регист
 
   function перечисления меток/переходов/констант. Элементы в каждой группе нумеруются в порядке создания. Сериализация/десериализация сохраняет этот порядок для каждой группы. Например, пятая метка после десериализации относится к тому же местоположению машинного кода, что и пятая метка до сериализации.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L688):**
 
   ```lm2
-  code\jit\sljit\sljit_get_first_label(compiler := input_compiler)
+  code\jit\sljit\sljit_get_first_label(input_compiler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -697,10 +697,10 @@ SIMD обрабатывает несколько элементов регист
 
   Возвращает address инструкций перехода и константы после вызова sljit_generate_code и до освобождения compiler с помощью sljit_free_compiler. Рекомендуется сохранить эти address в другом месте до вызова sljit_free_compiler.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L811):**
 
   ```lm2
-  code\jit\sljit\sljit_get_jump_addr(jump := input_jump)
+  code\jit\sljit\sljit_get_jump_addr(input_jump)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -711,10 +711,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L847)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L847):**
 
   ```lm2
-  code\jit\sljit\sljit_get_label_abs_addr(label := input_label)
+  code\jit\sljit\sljit_get_label_abs_addr(input_label)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -727,10 +727,10 @@ SIMD обрабатывает несколько элементов регист
 
   Возвращает address метки после вызова sljit_generate_code и до освобождения compiler с помощью sljit_free_compiler. Рекомендуется сохранить эти address в другом месте до вызова sljit_free_compiler.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L854):**
 
   ```lm2
-  code\jit\sljit\sljit_get_label_addr(label := input_label)
+  code\jit\sljit\sljit_get_label_addr(input_label)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -743,10 +743,10 @@ SIMD обрабатывает несколько элементов регист
 
   Каждой метке присваивается номер, начинающийся с 0, который представляет index ее создания. Первая метка, созданная compiler, имеет index 0, вторая — index 1, третья — index 2 и так далее. Возвращаемое значение не указано после вызова sljit_generate_code().
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L829):**
 
   ```lm2
-  code\jit\sljit\sljit_get_label_index(label := input_label)
+  code\jit\sljit\sljit_get_label_index(input_label)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -757,10 +757,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L790)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L790):**
 
   ```lm2
-  code\jit\sljit\sljit_get_next_jump(jump := input_jump)
+  code\jit\sljit\sljit_get_next_jump(input_jump)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -771,10 +771,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L838)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L838):**
 
   ```lm2
-  code\jit\sljit\sljit_get_next_label(label := input_label)
+  code\jit\sljit\sljit_get_next_label(input_label)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -785,10 +785,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L799)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L799):**
 
   ```lm2
-  code\jit\sljit\sljit_jump_get_label(jump := input_jump)
+  code\jit\sljit\sljit_jump_get_label(input_jump)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -799,10 +799,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L816)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L816):**
 
   ```lm2
-  code\jit\sljit\sljit_jump_get_target(jump := input_jump)
+  code\jit\sljit\sljit_jump_get_target(input_jump)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -815,10 +815,10 @@ SIMD обрабатывает несколько элементов регист
 
   function sljit_jump_has_label() и sljit_jump_has_target() возвращают ненулевое значение, если для перехода установлена метка или цель соответственно. Оба могут вернуться с нулевым значением. Две другие function возвращают значение, присвоенное переходу.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L771):**
 
   ```lm2
-  code\jit\sljit\sljit_jump_has_label(jump := input_jump)
+  code\jit\sljit\sljit_jump_has_label(input_jump)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -829,10 +829,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L776)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L776):**
 
   ```lm2
-  code\jit\sljit\sljit_jump_has_target(jump := input_jump)
+  code\jit\sljit\sljit_jump_has_target(input_jump)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -845,10 +845,10 @@ SIMD обрабатывает несколько элементов регист
 
   Для выполнения динамических модификаций кода требуются только адрес и исполняемое offset. См. function sljit_get_executable_offset.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L1920):**
 
   ```lm2
-  code\jit\sljit\sljit_set_jump_addr(addr := input_addr; new_target := input_new_target; executable_offset := input_executable_offset)
+  code\jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -861,10 +861,10 @@ SIMD обрабатывает несколько элементов регист
 
   Установите пункт назначения перехода на эту метку.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L1844):**
 
   ```lm2
-  code\jit\sljit\sljit_set_label(jump := input_jump; label := input_label)
+  code\jit\sljit\sljit_set_label(input_jump input_label)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -877,10 +877,10 @@ SIMD обрабатывает несколько элементов регист
 
   Вызов function, совместимой с compiler C (ABI). type должен быть SLJIT_CALL или SLJIT_CALL_REG_ARG. type можно комбинировать (или редактировать) с SLJIT_REWRITABLE_JUMP и/или SLJIT_CALL_RETURN arg_types , можно указать с помощью макроса SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) .
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L1466):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_call(compiler := input_compiler; type := input_type; arg_types := input_arg_types)
+  code\jit\sljit\sljit_emit_call(input_compiler input_type input_arg_types)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -893,10 +893,10 @@ SIMD обрабатывает несколько элементов регист
 
   Вызов function, совместимой с compiler C (ABI). Прямая форма: установите src в SLJIT_IMM() и srcw в адрес Косвенная форма: любой другой допустимый type режима адресации должен быть SLJIT_CALL или SLJIT_CALL_REG_ARG. type можно комбинировать (или редактировать) с SLJIT_CALL_RETURN arg_types может быть указан с помощью макроса SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) .
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L1572):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_icall(compiler := input_compiler; type := input_type; arg_types := input_arg_types; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_icall(input_compiler input_type input_arg_types input_src input_srcw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -909,10 +909,10 @@ SIMD обрабатывает несколько элементов регист
 
   Выполните непрямой прыжок или быстрый вызов. Прямая форма: установите для src значение SLJIT_IMM() и для srcw адрес. Косвенная форма: любой другой допустимый type режима адресации должен находиться между SLJIT_JUMP и SLJIT_FAST_CALL.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L1147):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_ijump(compiler := input_compiler; type := input_type; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_ijump(input_compiler input_type input_src input_srcw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -925,10 +925,10 @@ SIMD обрабатывает несколько элементов регист
 
   Выдать команду перехода. Пункт назначения не задан, только type прыжка. type должен быть между SLJIT_JUMP и SLJIT_FAST_CALL. type можно комбинировать (или редактировать) с SLJIT_REWRITABLE_JUMP.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L944):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_jump(compiler := input_compiler; type := input_type)
+  code\jit\sljit\sljit_emit_jump(input_compiler input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -941,10 +941,10 @@ SIMD обрабатывает несколько элементов регист
 
   Создает метку, которая может быть целью инструкций перехода / mov_addr.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L640):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_label(compiler := input_compiler)
+  code\jit\sljit\sljit_emit_label(input_compiler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -955,10 +955,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1130)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L1130):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_return(compiler := input_compiler; op := input_op; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -971,10 +971,10 @@ SIMD обрабатывает несколько элементов регист
 
   Восстанавливает сохраненные регистры и освобождает область stack, затем выполнение продолжается с адреса, указанного исходным операндом. Эта операция аналогична sljit_emit_return, но игнорирует обратный адрес. Код, в котором продолжается выполнение, должен использовать тот же context, что и вызывающая function (см. sljit_set_context). Значение слова (pointer) можно передать в регистр SLJIT_RETURN_REG. Эту function можно использовать для перехода к обработчикам исключений.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L1484):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_return_to(compiler := input_compiler; src := input_src; srcw := input_srcw)
+  code\jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,10 +987,10 @@ SIMD обрабатывает несколько элементов регист
 
   Вернитесь к вызывающей function. function sljit_emit_return_void не возвращает никакого значения. function sljit_emit_return возвращает одно значение, загруженное из исходного операнда. Операция загрузки может быть между SLJIT_MOV и SLJIT_MOV_P (см. sljit_emit_op1) и SLJIT_MOV_F32/SLJIT_MOV_F64 ( (см. sljit_emit_fop1) в зависимости от return value, указанного sljit_emit_enter/sljit_set_context..
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L630):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_return_void(compiler := input_compiler)
+  code\jit\sljit\sljit_emit_return_void(input_compiler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1018,10 +1018,10 @@ SIMD обрабатывает несколько элементов регист
 
   Выделяет новый stack. Возвращает NULL в случае неудачи. Примечание: см. sljit_create_compiler для объяснения allocator_data.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L1964):**
 
   ```lm2
-  code\jit\sljit\sljit_allocate_stack(start_size := input_start_size; max_size := input_max_size; allocator_data := input_allocator_data)
+  code\jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_allocator_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1032,10 +1032,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1869)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L1869):**
 
   ```lm2
-  code\jit\sljit\sljit_free_stack(stack := input_stack; allocator_data := input_allocator_data)
+  code\jit\sljit\sljit_free_stack(input_stack input_allocator_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1046,10 +1046,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L758)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L758):**
 
   ```lm2
-  code\jit\sljit\sljit_get_const_addr(const_ := input_const_)
+  code\jit\sljit\sljit_get_const_addr(input_const_)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1060,10 +1060,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L667)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L667):**
 
   ```lm2
-  code\jit\sljit\sljit_get_first_const(compiler := input_compiler)
+  code\jit\sljit\sljit_get_first_const(input_compiler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1076,10 +1076,10 @@ SIMD обрабатывает несколько элементов регист
 
   Копирует базовый адрес SLJIT_SP + offset в dst. offset может представлять начальный адрес значения в локальных данных (stack). offset не ограничено пределами локальных данных и может иметь любое значение. Например, если в stack хранится array byte со offset 0x40, а R0 содержит offset элемента array плюс 0x120, этот элемент можно изменить двумя инструкциями SLJIT:
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L1025):**
 
   ```lm2
-  code\jit\sljit\sljit_get_local_base(compiler := input_compiler; dst := input_dst; dstw := input_dstw; offset := input_offset)
+  code\jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1090,10 +1090,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L749)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L749):**
 
   ```lm2
-  code\jit\sljit\sljit_get_next_const(const_ := input_const_)
+  code\jit\sljit\sljit_get_next_const(input_const_)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1106,10 +1106,10 @@ SIMD обрабатывает несколько элементов регист
 
   Следующая function является вспомогательной для sljit_emit_op_custom. Он возвращает реальный index регистра машины ( >=0 ) всех регистров.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L877):**
 
   ```lm2
-  code\jit\sljit\sljit_get_register_index(type := input_type; reg := input_reg)
+  code\jit\sljit\sljit_get_register_index(input_type input_reg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1122,10 +1122,10 @@ SIMD обрабатывает несколько элементов регист
 
   Для кода операции должно быть установлено то же значение, которое было передано в sljit_emit_const.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L1904):**
 
   ```lm2
-  code\jit\sljit\sljit_set_const(addr := input_addr; op := input_op; new_constant := input_new_constant; executable_offset := input_executable_offset)
+  code\jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_executable_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1138,10 +1138,10 @@ SIMD обрабатывает несколько элементов регист
 
   compiler SLJIT имеет текущий context (который содержит размер локального стекового пространства, количество используемых регистров и т. д.), который инициализируется sljit_emit_enter. Некоторым function (например, sljit_emit_return) требуется этот context, чтобы иметь возможность генерировать соответствующий код. Однако некоторые фрагменты кода (скомпилированные отдельно) могут не иметь нормальной точки входа, поэтому их context неизвестен compiler.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L1218):**
 
   ```lm2
-  code\jit\sljit\sljit_set_context(compiler := input_compiler; options := input_options; arg_types := input_arg_types; scratches := input_scratches; saveds := input_saveds; local_size := input_local_size)
+  code\jit\sljit\sljit_set_context(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1154,10 +1154,10 @@ SIMD обрабатывает несколько элементов регист
 
   Заполните argument context, используя адрес и function. Если func_ptr равен NULL, он не будет установлен в адрес context. Если addr равен NULL, адрес function также берется из pointer function.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L2000):**
 
   ```lm2
-  code\jit\sljit\sljit_set_function_context(func_ptr := input_func_ptr; context := input_context; addr := input_addr; func := input_func)
+  code\jit\sljit\sljit_set_function_context(input_func_ptr input_context input_addr input_func)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1170,10 +1170,10 @@ SIMD обрабатывает несколько элементов регист
 
   Установите адрес назначения перехода на эту метку.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L1857):**
 
   ```lm2
-  code\jit\sljit\sljit_set_target(jump := input_jump; target := input_target)
+  code\jit\sljit\sljit_set_target(input_jump input_target)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1186,10 +1186,10 @@ SIMD обрабатывает несколько элементов регист
 
   Может использоваться для увеличения (расширения) или уменьшения (сжатия) области стековой memory. Новое начальное местоположение внутри области memory stack передается в argument new_start. Если операция прошла успешно, возвращаемое значение содержит начальное местоположение. Это значение также устанавливается в стартовом field object stack. В случае ошибки object stack не изменяется, и возвращается значение NULL. function всегда завершается с ошибкой, если new_start меньше min_start или больше конечных field object stack.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L1887):**
 
   ```lm2
-  code\jit\sljit\sljit_stack_resize(stack := input_stack; new_start := input_new_start; extra_allocation := input_extra_allocation)
+  code\jit\sljit\sljit_stack_resize(input_stack input_new_start input_extra_allocation)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1202,10 +1202,10 @@ SIMD обрабатывает несколько элементов регист
 
   Сохраните значение, которое можно изменить во время выполнения. Константой можно управлять с помощью sljit_get_const_addr и sljit_set_const.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L1006):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_const(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; init_value := input_init_value)
+  code\jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw input_init_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1218,10 +1218,10 @@ SIMD обрабатывает несколько элементов регист
 
   local_size должен быть >= 0 и <= SLJIT_MAX_LOCAL_SIZE.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L1204):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_enter(compiler := input_compiler; options := input_options; arg_types := input_arg_types; scratches := input_scratches; saveds := input_saveds; local_size := input_local_size)
+  code\jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1234,10 +1234,10 @@ SIMD обрабатывает несколько элементов регист
 
   Устанавливает в регистр с плавающей запятой немедленное значение.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L1435):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fset32(compiler := input_compiler; freg := input_freg; value := input_value)
+  code\jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1248,10 +1248,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1449)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L1449):**
 
   ```lm2
-  code\jit\sljit\sljit_emit_fset64(compiler := input_compiler; freg := input_freg; value := input_value)
+  code\jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1277,10 +1277,10 @@ SIMD обрабатывает несколько элементов регист
 
   Выделите небольшой объем memory. Размер должен быть <= 64 byte для битовой архитектуры 32 и <= 128 byte для битовой архитектуры 64. Область memory принадлежит compiler и освобождается sljit_free_compiler. Возвращаемый pointer выравнивается по sizeof(sljit_sw). Отлично подходит для выделения небольших блоков во время компиляции и не нужно беспокоиться об их освобождении. Размера достаточно, чтобы вместить не более pointer 16. Если размер находится за пределами диапазона, function вернет значение NULL. Однако это return value не указывает на то, что memory больше нет (не устанавливает текущий error code compiler в состояние нехватки memory).
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L931):**
 
   ```lm2
-  code\jit\sljit\sljit_alloc_memory(compiler := input_compiler; size := input_size)
+  code\jit\sljit\sljit_alloc_memory(input_compiler input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1293,10 +1293,10 @@ SIMD обрабатывает несколько элементов регист
 
   Возвращает данные allocator, переданные в sljit_create_compiler.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L734):**
 
   ```lm2
-  code\jit\sljit\sljit_compiler_get_allocator_data(compiler := input_compiler)
+  code\jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1307,10 +1307,10 @@ SIMD обрабатывает несколько элементов регист
 
 - [`code\jit\sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L739)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L739):**
 
   ```lm2
-  code\jit\sljit\sljit_compiler_get_user_data(compiler := input_compiler)
+  code\jit\sljit\sljit_compiler_get_user_data(input_compiler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1323,10 +1323,10 @@ SIMD обрабатывает несколько элементов регист
 
   Устанавливает/получает пользовательские данные для compiler.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L1802):**
 
   ```lm2
-  code\jit\sljit\sljit_compiler_set_user_data(compiler := input_compiler; user_data := input_user_data)
+  code\jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1339,10 +1339,10 @@ SIMD обрабатывает несколько элементов регист
 
   Передача NULL отключает подробную информацию.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L1831):**
 
   ```lm2
-  code\jit\sljit\sljit_compiler_verbose(compiler := input_compiler; verbose := input_verbose)
+  code\jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1355,10 +1355,10 @@ SIMD обрабатывает несколько элементов регист
 
   Создает compiler SLJIT. allocator_data требуется некоторым специальным менеджерам memory. Этот pointer передается макросам SLJIT_MALLOC и SLJIT_FREE. Большинство allocator (в том числе и по умолчанию) игнорируют это значение, и рекомендуется передавать NULL в качестве фиктивного значения для allocator_data.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L2035):**
 
   ```lm2
-  code\jit\sljit\sljit_create_compiler(allocator_data := input_allocator_data)
+  code\jit\sljit\sljit_create_compiler(input_allocator_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1371,10 +1371,10 @@ SIMD обрабатывает несколько элементов регист
 
   Создайте новый instance compiler из buffer, созданного sljit_serialize_compiler(). Если операция прошла успешно, возвращается новый instance compiler. В противном случае возвращаемое значение — NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L1982):**
 
   ```lm2
-  code\jit\sljit\sljit_deserialize_compiler(buffer := input_buffer; size := input_size; options := input_options; allocator_data := input_allocator_data)
+  code\jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options input_allocator_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1387,10 +1387,10 @@ SIMD обрабатывает несколько элементов регист
 
   Бесплатный исполняемый код.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L2047):**
 
   ```lm2
-  code\jit\sljit\sljit_free_code(code := input_code; exec_allocator_data := input_exec_allocator_data)
+  code\jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1403,10 +1403,10 @@ SIMD обрабатывает несколько элементов регист
 
   Освобождает все, кроме скомпилированного машинного кода.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L650):**
 
   ```lm2
-  code\jit\sljit\sljit_free_compiler(compiler := input_compiler)
+  code\jit\sljit\sljit_free_compiler(input_compiler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1419,7 +1419,7 @@ SIMD обрабатывает несколько элементов регист
 
   Свободная неиспользуемая исполняемая memory. allocator сохраняет некоторую свободную memory, чтобы уменьшить количество выделений memory для исполняемых файлов OS. Это повышает производительность, поскольку такие вызовы являются дорогостоящими. Однако иногда желательно освободить все неиспользуемые области memory, например. до завершения работы приложения.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L2022):**
 
   ```lm2
   code\jit\sljit\sljit_free_unused_memory_exec()
@@ -1435,10 +1435,10 @@ SIMD обрабатывает несколько элементов регист
 
   Создайте исполняемый код из stream инструкций. Это последний шаг генерации кода, и после этого вызова больше никаких инструкций выдаваться не может.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L1773):**
 
   ```lm2
-  code\jit\sljit\sljit_generate_code(compiler := input_compiler; options := input_options; exec_allocator_data := input_exec_allocator_data)
+  code\jit\sljit\sljit_generate_code(input_compiler input_options input_exec_allocator_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1451,10 +1451,10 @@ SIMD обрабатывает несколько элементов регист
 
   Возвращает текущий error code. Если возникает ошибка, будущие вызовы, использующие тот же argument compiler, возвращаются раньше с тем же error code. Таким образом, нет необходимости проверять ошибку после каждого вызова, достаточно сделать это после компиляции кода. Удаление этих проверок повышает производительность процесса компиляции.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L700):**
 
   ```lm2
-  code\jit\sljit\sljit_get_compiler_error(compiler := input_compiler)
+  code\jit\sljit\sljit_get_compiler_error(input_compiler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1467,10 +1467,10 @@ SIMD обрабатывает несколько элементов регист
 
   Когда используется защищенный allocator исполняемых файлов, код JIT сопоставляется дважды. Первое сопоставление имеет разрешения на чтение/запись, а второе сопоставление имеет разрешения на чтение/исполнение. Эта function возвращает относительное offset исполняемого сопоставления, используя записываемое сопоставление в качестве основы после успешной генерации машинного кода. Возвращаемое значение всегда равно 0 для обычного allocator исполняемых файлов, поскольку он использует только одно сопоставление с разрешениями на чтение/запись/исполнение. Для динамических модификаций кода требуется это значение.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L713):**
 
   ```lm2
-  code\jit\sljit\sljit_get_executable_offset(compiler := input_compiler)
+  code\jit\sljit\sljit_get_executable_offset(input_compiler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1483,10 +1483,10 @@ SIMD обрабатывает несколько элементов регист
 
   С помощью этой function можно получить информацию о потреблении исполняемой memory сгенерированного кода. Возвращаемое значение можно использовать в статистических целях.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L724):**
 
   ```lm2
-  code\jit\sljit\sljit_get_generated_code_size(compiler := input_compiler)
+  code\jit\sljit\sljit_get_generated_code_size(input_compiler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1499,10 +1499,10 @@ SIMD обрабатывает несколько элементов регист
 
   Сериализуйте внутреннюю structure compiler в buffer. Если сериализация прошла успешно, возвращаемое значение представляет собой вновь выделенный buffer, который выделяется memory allocator, назначенным compiler. В противном случае возвращаемое значение — NULL. В отличие от sljit_generate_code(), сериализация не изменяет внутреннее состояние compiler, поэтому генерацию кода можно продолжить.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L1790):**
 
   ```lm2
-  code\jit\sljit\sljit_serialize_compiler(compiler := input_compiler; options := input_options; size := input_size)
+  code\jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1515,10 +1515,10 @@ SIMD обрабатывает несколько элементов регист
 
   Устанавливает error code compiler SLJIT_ERR_ALLOC_FAILED, за исключением случаев, когда ошибка была обнаружена ранее. После установки error code compiler ведет себя так, как если бы ошибка выделения произошла во время вызова function SLJIT. Это может значительно упростить проверку ошибок, поскольку достаточно проверить состояние compiler после компиляции кода.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L658):**
 
   ```lm2
-  code\jit\sljit\sljit_set_compiler_memory_error(compiler := input_compiler)
+  code\jit\sljit\sljit_set_compiler_memory_error(input_compiler)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1540,7 +1540,7 @@ Examples:
         c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8: compiler
         return: c.sljit_s32
         run:
-            return: code\jit\sljit_get_compiler_error(compiler := compiler)
+            return: code\jit\sljit_get_compiler_error(compiler)
 ```
 
 Нативные входы этого примера:
@@ -1575,10 +1575,10 @@ Examples:
 
   Если type находится между SLJIT_ORDERED_EQUAL и SLJIT_ORDERED_LESS_EQUAL, sljit_cmp_info , возвращается: ноль — если процессор поддерживает type сравнения с плавающей запятой один — если для сравнения требуется две машинные инструкции два — если для сравнения требуется более двух машинных инструкций
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L889):**
 
   ```lm2
-  code\jit\sljit\sljit_cmp_info(type := input_type)
+  code\jit\sljit\sljit_cmp_info(input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1591,7 +1591,7 @@ Examples:
 
   Получите удобочитаемое имя платформы. Может быть полезно на таких платформах, как ARM, где function ARM и Thumb2 могут быть смешаны, и полезно знать type генератора кода.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L2011):**
 
   ```lm2
   code\jit\sljit\sljit_get_platform_name()
@@ -1605,10 +1605,10 @@ Examples:
 
 - [`code\jit\sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L864)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L864):**
 
   ```lm2
-  code\jit\sljit\sljit_has_cpu_feature(feature_type := input_feature_type)
+  code\jit\sljit\sljit_has_cpu_feature(input_feature_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1619,10 +1619,10 @@ Examples:
 
 - [`code\jit\sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1948)
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L1948):**
 
   ```lm2
-  code\jit\sljit\sljit_read_only_buffer_end_writing(addr := input_addr; size := input_size; executable_offset := input_executable_offset)
+  code\jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_executable_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1635,10 +1635,10 @@ Examples:
 
   Одновременно доступен для записи только один buffer, поэтому sljit_read_only_buffer_end_writing() необходимо вызвать перед повторным вызовом sljit_read_only_buffer_start_writing().
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L1935):**
 
   ```lm2
-  code\jit\sljit\sljit_read_only_buffer_start_writing(addr := input_addr; size := input_size; executable_offset := input_executable_offset)
+  code\jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_executable_offset)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1651,10 +1651,10 @@ Examples:
 
   Определите доступные на данный момент flag состояния CPU. Обычно он используется после операций sljit_emit_label или sljit_emit_op_custom, чтобы определить, какие flag состояния CPU доступны.
 
-  **Форма вызова:**
+  **Форма вызова [`sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L903):**
 
   ```lm2
-  code\jit\sljit\sljit_set_current_flags(compiler := input_compiler; current_flags := input_current_flags)
+  code\jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

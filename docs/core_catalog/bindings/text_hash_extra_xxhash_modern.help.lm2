@@ -54,7 +54,7 @@ C99Help_text_hash_extra_xxhash_modern:
             c.XXH32_hash_t: seed
             return: c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766
             run:
-                return: hash\XXH32(input := input; length := length; seed := seed)
+                return: hash\XXH32(input length seed)
     ---
     Tests:
         []char: file "text_hash_extra_xxhash_modern.help.lm2"
@@ -72,7 +72,7 @@ C99Help_text_hash_extra_xxhash_modern:
                 c.lmx_text_hash_extra_xxhash_modern_readonly_void_bd66b0370e: input00_00 input
                 size_t: input00_01 length
                 c.XXH32_hash_t: input00_02 seed
-                c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766: actual00 C99Help_text_hash_extra_xxhash_modern\Examples\usage\run(input := input00_00; length := input00_01; seed := input00_02)
+                c.lmx_text_hash_extra_xxhash_modern_XXH_PUREF_XXH32_hash_t_578fed0766: actual00 C99Help_text_hash_extra_xxhash_modern\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (852579327)
                     return: 0
                 return: 1

@@ -9,7 +9,7 @@ C99CallbackAdapters_storage_extra_qcbor:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_storage_extra_qcbor\Callbacks\QCBORItemCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_qcbor\capi_00638e2746327124; sourceId := "capi_00638e2746327124"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_storage_extra_qcbor\Callbacks\QCBORItemCallback, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_storage_extra_qcbor\capi_00638e2746327124, sourceId := "capi_00638e2746327124", context := context, owner := owner, lifetime := lifetime)
         ---
         QCBORStringAllocate:
             @C99Signatures_storage_extra_qcbor\Callbacks\QCBORStringAllocate: target
@@ -20,7 +20,7 @@ C99CallbackAdapters_storage_extra_qcbor:
             return: @BridgeSignatureAdapters\Callback
             make:
                 throws: BridgeLowerError
-                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_storage_extra_qcbor\Callbacks\QCBORStringAllocate; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_qcbor\capi_3403708a3e2b3fb8; sourceId := "capi_3403708a3e2b3fb8"; context := context; owner := owner; lifetime := lifetime)
+                return: BridgeSignatureCallbackBuild\make(target := target, targetSignature := C99Signatures_storage_extra_qcbor\Callbacks\QCBORStringAllocate, nativeSignature := nativeSignature, sourceContract := C99SignatureEvidence_storage_extra_qcbor\capi_3403708a3e2b3fb8, sourceId := "capi_3403708a3e2b3fb8", context := context, owner := owner, lifetime := lifetime)
 
 C99CallbackBuilderSignatures_storage_extra_qcbor:
     Callbacks:

@@ -4,14 +4,16 @@ Pinned source version: `1.2.6`. License: BSD-2-Clause.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_2585a83e8ccbd515"></a>
 ## `tinydir_close`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `tinydir_dir *` | Parameter of the source C declaration. |
+| `dir` | `@c.tinydir_dir` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static void tinydir_close ( tinydir_dir * dir )
@@ -34,10 +36,10 @@ bail:
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape:**
+**Call shape [`tinydir_close`](../os.lm2#L5345):**
 
 ```lm2
-os\path\tinydir\tinydir_close(dir := input_dir)
+os\path\tinydir\tinydir_close(input_dir)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -52,10 +54,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `tinydir_file *` | Parameter of the source C declaration. |
-| `path` | `const char *` | Parameter of the source C declaration. |
+| `file` | `@c.tinydir_file` | — |
+| `path` | `c.lmx_systems_tinydir_readonly_char_aecdf12d32` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_file_open ( tinydir_file * file , const char * path )
@@ -83,10 +85,10 @@ printf("Path: %s\nName: %s\nExtension: %s\nIs dir? %s\nIs regular file? %s\n",
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape:**
+**Call shape [`tinydir_file_open`](../os.lm2#L5327):**
 
 ```lm2
-os\path\tinydir\tinydir_file_open(file := input_file; path := input_path)
+os\path\tinydir\tinydir_file_open(input_file input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,9 +103,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `tinydir_dir *` | Parameter of the source C declaration. |
+| `dir` | `@c.tinydir_dir` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_next ( tinydir_dir * dir )
@@ -131,10 +133,10 @@ bail:
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape:**
+**Call shape [`tinydir_next`](../os.lm2#L5337):**
 
 ```lm2
-os\path\tinydir\tinydir_next(dir := input_dir)
+os\path\tinydir\tinydir_next(input_dir)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,10 +151,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `tinydir_dir *` | Parameter of the source C declaration. |
-| `path` | `const char *` | Parameter of the source C declaration. |
+| `dir` | `@c.tinydir_dir` | — |
+| `path` | `c.lmx_systems_tinydir_readonly_char_aecdf12d32` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open ( tinydir_dir * dir , const char * path )
@@ -182,10 +184,10 @@ int main(void)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape:**
+**Call shape [`tinydir_open`](../os.lm2#L5297):**
 
 ```lm2
-os\path\tinydir\tinydir_open(dir := input_dir; path := input_path)
+os\path\tinydir\tinydir_open(input_dir input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -198,10 +200,10 @@ Source: [tinydir.h:235](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea0153
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `tinydir_dir *` | Parameter of the source C declaration. |
-| `path` | `const char *` | Parameter of the source C declaration. |
+| `dir` | `@c.tinydir_dir` | — |
+| `path` | `c.lmx_systems_tinydir_readonly_char_aecdf12d32` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open_sorted ( tinydir_dir * dir , const char * path )
@@ -229,10 +231,10 @@ int main(int argc, char *argv[])
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape:**
+**Call shape [`tinydir_open_sorted`](../os.lm2#L5303):**
 
 ```lm2
-os\path\tinydir\tinydir_open_sorted(dir := input_dir; path := input_path)
+os\path\tinydir\tinydir_open_sorted(input_dir input_path)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -247,10 +249,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `tinydir_dir *` | Parameter of the source C declaration. |
-| `i` | `size_t` | Parameter of the source C declaration. |
+| `dir` | `@c.tinydir_dir` | — |
+| `i` | `size_t` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open_subdir_n ( tinydir_dir * dir , size_t i )
@@ -258,10 +260,10 @@ __attribute__ ( ( unused ) ) static int tinydir_open_subdir_n ( tinydir_dir * di
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`tinydir_open_subdir_n`](../os.lm2#L5315):**
 
 ```lm2
-os\path\tinydir\tinydir_open_subdir_n(dir := input_dir; i := input_i)
+os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -276,10 +278,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `const tinydir_dir *` | Parameter of the source C declaration. |
-| `file` | `tinydir_file *` | Parameter of the source C declaration. |
+| `dir` | `c.lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed` | — |
+| `file` | `@c.tinydir_file` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_readfile ( const tinydir_dir * dir , tinydir_file * file )
@@ -307,10 +309,10 @@ while (dir.has_next)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape:**
+**Call shape [`tinydir_readfile`](../os.lm2#L5270):**
 
 ```lm2
-os\path\tinydir\tinydir_readfile(dir := input_dir; file := input_file)
+os\path\tinydir\tinydir_readfile(input_dir input_file)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -325,11 +327,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `const tinydir_dir *` | Parameter of the source C declaration. |
-| `file` | `tinydir_file *` | Parameter of the source C declaration. |
-| `i` | `size_t` | Parameter of the source C declaration. |
+| `dir` | `c.lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed` | — |
+| `file` | `@c.tinydir_file` | — |
+| `i` | `size_t` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_readfile_n ( const tinydir_dir * dir , tinydir_file * file , size_t i )
@@ -357,10 +359,10 @@ for (i = 0; i < dir.n_files; i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: Доступный локальный путь/каталог; программа только читает сведения о файлах.
 
-**Call shape:**
+**Call shape [`tinydir_readfile_n`](../os.lm2#L5284):**
 
 ```lm2
-os\path\tinydir\tinydir_readfile_n(dir := input_dir; file := input_file; i := input_i)
+os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

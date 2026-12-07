@@ -14,4 +14,4 @@ LmxServerExampleNativeRequest:
     return: []char
     inspect:
         throws: copy(@LmxServerPortThrows)
-        return: LmxServerNativeCommand\exchange(service := service; document := LmxServerExampleRemoteDocuments\inspect)
+        return: LmxServerNativeCommand\exchange(service := service, document := LmxServerExampleRemoteDocuments\inspect)

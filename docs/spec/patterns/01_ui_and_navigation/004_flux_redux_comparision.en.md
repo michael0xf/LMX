@@ -24,7 +24,7 @@ Store:
     int: state 0
     int: delta
     dispatch:
-        node\state := Reducer\reduce(node\state; delta)
+        node\state := Reducer\reduce(node\state delta)
 
 Demo:
     return: int
@@ -102,7 +102,7 @@ Positional arguments can be written as named arguments, and a Boolean return can
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 273 | 19 |
+| LMX | 272 | 19 |
 | TypeScript | 402 | 14 |
 | C# | 366 | 14 |
 

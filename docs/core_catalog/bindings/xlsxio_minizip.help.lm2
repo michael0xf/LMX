@@ -53,7 +53,7 @@ C99Help_xlsxio_minizip:
             int: iCaseSensitivity
             return: int
             run:
-                return: archive\unzStringFileNameCompare(fileName1 := fileName1; fileName2 := fileName2; iCaseSensitivity := iCaseSensitivity)
+                return: archive\unzStringFileNameCompare(fileName1 fileName2 iCaseSensitivity)
     ---
     Tests:
         []char: file "xlsxio_minizip.help.lm2"
@@ -71,7 +71,7 @@ C99Help_xlsxio_minizip:
                 c.lmx_xlsxio_minizip_readonly_char_89fe709c25: input00_00 fileName1
                 c.lmx_xlsxio_minizip_readonly_char_89fe709c25: input00_01 fileName2
                 int: input00_02 iCaseSensitivity
-                int: actual00 C99Help_xlsxio_minizip\Examples\usage\run(fileName1 := input00_00; fileName2 := input00_01; iCaseSensitivity := input00_02)
+                int: actual00 C99Help_xlsxio_minizip\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)
                     return: 0
                 return: 1

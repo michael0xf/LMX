@@ -29,7 +29,7 @@ Mapper:
         result\cents := row[1]
         return: result
     save:
-        rowStore\write(account\id; account\cents)
+        rowStore\write(account\id account\cents)
         return: account
 ```
 
@@ -95,7 +95,7 @@ rowStore.read(id) возвращает массив из двух int; write(id,
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 245 | 17 |
+| LMX | 244 | 17 |
 | Python | 260 | 13 |
 | C# | 302 | 15 |
 

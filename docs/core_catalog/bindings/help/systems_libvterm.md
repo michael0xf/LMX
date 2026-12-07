@@ -4,14 +4,16 @@ Pinned source version: `v0.3.3`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_f1bdb717b32b3dfe"></a>
 ## `vterm_build`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `builder` | `const struct VTermBuilder *` | Parameter of the source C declaration. |
+| `builder` | `c.lmx_systems_libvterm_readonly_struct_VTermBuilder_a300f84264` | — |
 
 ```c
 VTerm * vterm_build ( const struct VTermBuilder * builder )
@@ -21,10 +23,10 @@ A handy macro for defaulting values out of builder fields
 
 **Native result:** `VTerm *`.
 
-**Call shape:**
+**Call shape [`vterm_build`](../ui.lm2#L10775):**
 
 ```lm2
-ui\terminal\libvterm\vterm_build(builder := input_builder)
+ui\terminal\libvterm\vterm_build(input_builder)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -37,10 +39,10 @@ Source: [vterm.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `major` | `int` | Parameter of the source C declaration. |
-| `minor` | `int` | Parameter of the source C declaration. |
+| `major` | `int` | — |
+| `minor` | `int` | — |
 
 ```c
 void vterm_check_version ( int major , int minor )
@@ -48,10 +50,10 @@ void vterm_check_version ( int major , int minor )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_check_version`](../ui.lm2#L10786):**
 
 ```lm2
-ui\terminal\libvterm\vterm_check_version(major := input_major; minor := input_minor)
+ui\terminal\libvterm\vterm_check_version(input_major input_minor)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,10 +68,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `VTermColor *` | Parameter of the source C declaration. |
-| `idx` | `uint8_t` | Parameter of the source C declaration. |
+| `col` | `@c.VTermColor` | — |
+| `idx` | `c.uint8_t` | — |
 
 ```c
 static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )
@@ -79,10 +81,10 @@ Construct a new VTermColor instance representing an indexed color with the given
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_color_indexed`](../ui.lm2#L11051):**
 
 ```lm2
-ui\terminal\libvterm\vterm_color_indexed(col := input_col; idx := input_idx)
+ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,10 +97,10 @@ Source: [vterm.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const VTermColor *` | Parameter of the source C declaration. |
-| `b` | `const VTermColor *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `b` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
 
 ```c
 int vterm_color_is_equal ( const VTermColor * a , const VTermColor * b )
@@ -108,10 +110,10 @@ Compares two colours. Returns true if the colors are equal, false otherwise.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`vterm_color_is_equal`](../ui.lm2#L10733):**
 
 ```lm2
-ui\terminal\libvterm\vterm_color_is_equal(a := input_a; b := input_b)
+ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -124,12 +126,12 @@ Source: [vterm.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `col` | `VTermColor *` | Parameter of the source C declaration. |
-| `red` | `uint8_t` | Parameter of the source C declaration. |
-| `green` | `uint8_t` | Parameter of the source C declaration. |
-| `blue` | `uint8_t` | Parameter of the source C declaration. |
+| `col` | `@c.VTermColor` | — |
+| `red` | `c.uint8_t` | — |
+| `green` | `c.uint8_t` | — |
+| `blue` | `c.uint8_t` | — |
 
 ```c
 static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t green , uint8_t blue )
@@ -139,10 +141,10 @@ Constructs a new VTermColor instance representing the given RGB values.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_color_rgb`](../ui.lm2#L11067):**
 
 ```lm2
-ui\terminal\libvterm\vterm_color_rgb(col := input_col; red := input_red; green := input_green; blue := input_blue)
+ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,12 +157,12 @@ Source: [vterm.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `VTermRect` | Parameter of the source C declaration. |
-| `src` | `VTermRect` | Parameter of the source C declaration. |
-| `copycell` | `void ( * ) ( VTermPos dest , VTermPos src , void * user )` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `dest` | `c.VTermRect` | — |
+| `src` | `c.VTermRect` | — |
+| `copycell` | `c.lmx_systems_libvterm_void_VTermPos_dest_VTermPos_src_void_user_7ad30b8e87` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_copy_cells ( VTermRect dest , VTermRect src , void ( * copycell ) ( VTermPos dest , VTermPos src , void * user ) , void * user )
@@ -168,10 +170,10 @@ void vterm_copy_cells ( VTermRect dest , VTermRect src , void ( * copycell ) ( V
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_copy_cells`](../ui.lm2#L10826):**
 
 ```lm2
-ui\terminal\libvterm\vterm_copy_cells(dest := input_dest; src := input_src; copycell := input_copycell; user := input_user)
+ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -186,9 +188,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
 
 ```c
 void vterm_free ( VTerm * vt )
@@ -212,10 +214,10 @@ void vterm_free ( VTerm * vt )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
-**Call shape:**
+**Call shape [`vterm_free`](../ui.lm2#L11466):**
 
 ```lm2
-ui\terminal\libvterm\vterm_free(vt := input_vt)
+ui\terminal\libvterm\vterm_free(input_vt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -230,9 +232,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `VTermAttr` | Parameter of the source C declaration. |
+| `attr` | `c.VTermAttr` | — |
 
 ```c
 VTermValueType vterm_get_attr_type ( VTermAttr attr )
@@ -240,10 +242,10 @@ VTermValueType vterm_get_attr_type ( VTermAttr attr )
 
 **Native result:** `VTermValueType`.
 
-**Call shape:**
+**Call shape [`vterm_get_attr_type`](../ui.lm2#L10697):**
 
 ```lm2
-ui\terminal\libvterm\vterm_get_attr_type(attr := input_attr)
+ui\terminal\libvterm\vterm_get_attr_type(input_attr)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -258,9 +260,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `prop` | `VTermProp` | Parameter of the source C declaration. |
+| `prop` | `c.VTermProp` | — |
 
 ```c
 VTermValueType vterm_get_prop_type ( VTermProp prop )
@@ -268,10 +270,10 @@ VTermValueType vterm_get_prop_type ( VTermProp prop )
 
 **Native result:** `VTermValueType`.
 
-**Call shape:**
+**Call shape [`vterm_get_prop_type`](../ui.lm2#L10720):**
 
 ```lm2
-ui\terminal\libvterm\vterm_get_prop_type(prop := input_prop)
+ui\terminal\libvterm\vterm_get_prop_type(input_prop)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -286,11 +288,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `const VTerm *` | Parameter of the source C declaration. |
-| `rowsp` | `int *` | Parameter of the source C declaration. |
-| `colsp` | `int *` | Parameter of the source C declaration. |
+| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
+| `rowsp` | `@int` | — |
+| `colsp` | `@int` | — |
 
 ```c
 void vterm_get_size ( const VTerm * vt , int * rowsp , int * colsp )
@@ -298,10 +300,10 @@ void vterm_get_size ( const VTerm * vt , int * rowsp , int * colsp )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_get_size`](../ui.lm2#L11022):**
 
 ```lm2
-ui\terminal\libvterm\vterm_get_size(vt := input_vt; rowsp := input_rowsp; colsp := input_colsp)
+ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -316,9 +318,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `const VTerm *` | Parameter of the source C declaration. |
+| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
 
 ```c
 int vterm_get_utf8 ( const VTerm * vt )
@@ -326,10 +328,10 @@ int vterm_get_utf8 ( const VTerm * vt )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`vterm_get_utf8`](../ui.lm2#L10743):**
 
 ```lm2
-ui\terminal\libvterm\vterm_get_utf8(vt := input_vt)
+ui\terminal\libvterm\vterm_get_utf8(input_vt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,11 +346,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
-| `bytes` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
+| `bytes` | `c.lmx_systems_libvterm_readonly_char_397309c12c` | — |
+| `len` | `size_t` | — |
 
 ```c
 size_t vterm_input_write ( VTerm * vt , const char * bytes , size_t len )
@@ -376,10 +378,10 @@ vterm_free(vt);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
-**Call shape:**
+**Call shape [`vterm_input_write`](../ui.lm2#L11335):**
 
 ```lm2
-ui\terminal\libvterm\vterm_input_write(vt := input_vt; bytes := input_bytes; len := input_len)
+ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,9 +396,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
 
 ```c
 void vterm_keyboard_end_paste ( VTerm * vt )
@@ -404,10 +406,10 @@ void vterm_keyboard_end_paste ( VTerm * vt )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_keyboard_end_paste`](../ui.lm2#L11471):**
 
 ```lm2
-ui\terminal\libvterm\vterm_keyboard_end_paste(vt := input_vt)
+ui\terminal\libvterm\vterm_keyboard_end_paste(input_vt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -422,11 +424,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
-| `key` | `VTermKey` | Parameter of the source C declaration. |
-| `mod` | `VTermModifier` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
+| `key` | `c.VTermKey` | — |
+| `mod` | `c.VTermModifier` | — |
 
 ```c
 void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )
@@ -434,10 +436,10 @@ void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_keyboard_key`](../ui.lm2#L11295):**
 
 ```lm2
-ui\terminal\libvterm\vterm_keyboard_key(vt := input_vt; key := input_key; mod := input_mod)
+ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -452,9 +454,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
 
 ```c
 void vterm_keyboard_start_paste ( VTerm * vt )
@@ -462,10 +464,10 @@ void vterm_keyboard_start_paste ( VTerm * vt )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_keyboard_start_paste`](../ui.lm2#L11476):**
 
 ```lm2
-ui\terminal\libvterm\vterm_keyboard_start_paste(vt := input_vt)
+ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -480,11 +482,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
-| `c` | `uint32_t` | Parameter of the source C declaration. |
-| `mod` | `VTermModifier` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
+| `c` | `c.uint32_t` | — |
+| `mod` | `c.VTermModifier` | — |
 
 ```c
 void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )
@@ -492,10 +494,10 @@ void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_keyboard_unichar`](../ui.lm2#L11348):**
 
 ```lm2
-ui\terminal\libvterm\vterm_keyboard_unichar(vt := input_vt; c := input_c; mod := input_mod)
+ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -510,12 +512,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
-| `button` | `int` | Parameter of the source C declaration. |
-| `pressed` | `bool` | Parameter of the source C declaration. |
-| `mod` | `VTermModifier` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
+| `button` | `int` | — |
+| `pressed` | `c.bool` | — |
+| `mod` | `c.VTermModifier` | — |
 
 ```c
 void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier mod )
@@ -523,10 +525,10 @@ void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_mouse_button`](../ui.lm2#L11374):**
 
 ```lm2
-ui\terminal\libvterm\vterm_mouse_button(vt := input_vt; button := input_button; pressed := input_pressed; mod := input_mod)
+ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -541,12 +543,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
-| `row` | `int` | Parameter of the source C declaration. |
-| `col` | `int` | Parameter of the source C declaration. |
-| `mod` | `VTermModifier` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
+| `row` | `int` | — |
+| `col` | `int` | — |
+| `mod` | `c.VTermModifier` | — |
 
 ```c
 void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )
@@ -554,10 +556,10 @@ void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_mouse_move`](../ui.lm2#L11402):**
 
 ```lm2
-ui\terminal\libvterm\vterm_mouse_move(vt := input_vt; row := input_row; col := input_col; mod := input_mod)
+ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -572,10 +574,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rows` | `int` | Parameter of the source C declaration. |
-| `cols` | `int` | Parameter of the source C declaration. |
+| `rows` | `int` | — |
+| `cols` | `int` | — |
 
 ```c
 VTerm * vterm_new ( int rows , int cols )
@@ -605,10 +607,10 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
-**Call shape:**
+**Call shape [`vterm_new`](../ui.lm2#L10798):**
 
 ```lm2
-ui\terminal\libvterm\vterm_new(rows := input_rows; cols := input_cols)
+ui\terminal\libvterm\vterm_new(input_rows input_cols)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -621,12 +623,12 @@ Source: [vterm.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rows` | `int` | Parameter of the source C declaration. |
-| `cols` | `int` | Parameter of the source C declaration. |
-| `funcs` | `VTermAllocatorFunctions *` | Parameter of the source C declaration. |
-| `allocdata` | `void *` | Parameter of the source C declaration. |
+| `rows` | `int` | — |
+| `cols` | `int` | — |
+| `funcs` | `@c.VTermAllocatorFunctions` | — |
+| `allocdata` | `@` | — |
 
 ```c
 VTerm * vterm_new_with_allocator ( int rows , int cols , VTermAllocatorFunctions * funcs , void * allocdata )
@@ -636,10 +638,10 @@ This shortcuts are generally discouraged in favour of just using vterm_build()
 
 **Native result:** `VTerm *`.
 
-**Call shape:**
+**Call shape [`vterm_new_with_allocator`](../ui.lm2#L11039):**
 
 ```lm2
-ui\terminal\libvterm\vterm_new_with_allocator(rows := input_rows; cols := input_cols; funcs := input_funcs; allocdata := input_allocdata)
+ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -652,9 +654,9 @@ Source: [vterm.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
 
 ```c
 VTermScreen * vterm_obtain_screen ( VTerm * vt )
@@ -662,10 +664,10 @@ VTermScreen * vterm_obtain_screen ( VTerm * vt )
 
 **Native result:** `VTermScreen *`.
 
-**Call shape:**
+**Call shape [`vterm_obtain_screen`](../ui.lm2#L11449):**
 
 ```lm2
-ui\terminal\libvterm\vterm_obtain_screen(vt := input_vt)
+ui\terminal\libvterm\vterm_obtain_screen(input_vt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -680,9 +682,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
 
 ```c
 VTermState * vterm_obtain_state ( VTerm * vt )
@@ -690,10 +692,10 @@ VTermState * vterm_obtain_state ( VTerm * vt )
 
 **Native result:** `VTermState *`.
 
-**Call shape:**
+**Call shape [`vterm_obtain_state`](../ui.lm2#L11458):**
 
 ```lm2
-ui\terminal\libvterm\vterm_obtain_state(vt := input_vt)
+ui\terminal\libvterm\vterm_obtain_state(input_vt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -708,9 +710,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `const VTerm *` | Parameter of the source C declaration. |
+| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
 
 ```c
 size_t vterm_output_get_buffer_current ( const VTerm * vt )
@@ -718,10 +720,10 @@ size_t vterm_output_get_buffer_current ( const VTerm * vt )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`vterm_output_get_buffer_current`](../ui.lm2#L10752):**
 
 ```lm2
-ui\terminal\libvterm\vterm_output_get_buffer_current(vt := input_vt)
+ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -736,9 +738,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `const VTerm *` | Parameter of the source C declaration. |
+| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
 
 ```c
 size_t vterm_output_get_buffer_remaining ( const VTerm * vt )
@@ -746,10 +748,10 @@ size_t vterm_output_get_buffer_remaining ( const VTerm * vt )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`vterm_output_get_buffer_remaining`](../ui.lm2#L10757):**
 
 ```lm2
-ui\terminal\libvterm\vterm_output_get_buffer_remaining(vt := input_vt)
+ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -764,9 +766,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `const VTerm *` | Parameter of the source C declaration. |
+| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
 
 ```c
 size_t vterm_output_get_buffer_size ( const VTerm * vt )
@@ -776,10 +778,10 @@ These buffer functions only work if output callback is NOT set These are depreca
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`vterm_output_get_buffer_size`](../ui.lm2#L10764):**
 
 ```lm2
-ui\terminal\libvterm\vterm_output_get_buffer_size(vt := input_vt)
+ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -792,11 +794,11 @@ Source: [vterm.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
-| `buffer` | `char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
+| `buffer` | `@char` | — |
+| `len` | `size_t` | — |
 
 ```c
 size_t vterm_output_read ( VTerm * vt , char * buffer , size_t len )
@@ -806,10 +808,10 @@ This too
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`vterm_output_read`](../ui.lm2#L11430):**
 
 ```lm2
-ui\terminal\libvterm\vterm_output_read(vt := input_vt; buffer := input_buffer; len := input_len)
+ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -822,11 +824,11 @@ Source: [vterm.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
-| `func` | `VTermOutputCallback *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
+| `func` | `@c.VTermOutputCallback` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_output_set_callback ( VTerm * vt , VTermOutputCallback * func , void * user )
@@ -834,10 +836,10 @@ void vterm_output_set_callback ( VTerm * vt , VTermOutputCallback * func , void 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_output_set_callback`](../ui.lm2#L11415):**
 
 ```lm2
-ui\terminal\libvterm\vterm_output_set_callback(vt := input_vt; func := input_func; user := input_user)
+ui\terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -852,9 +854,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
 
 ```c
 void * vterm_parser_get_cbdata ( VTerm * vt )
@@ -862,10 +864,10 @@ void * vterm_parser_get_cbdata ( VTerm * vt )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`vterm_parser_get_cbdata`](../ui.lm2#L11440):**
 
 ```lm2
-ui\terminal\libvterm\vterm_parser_get_cbdata(vt := input_vt)
+ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -880,11 +882,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
-| `callbacks` | `const VTermParserCallbacks *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
+| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermParserCallbacks_2bd0a4d1b5` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_parser_set_callbacks ( VTerm * vt , const VTermParserCallbacks * callbacks , void * user )
@@ -912,10 +914,10 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
-**Call shape:**
+**Call shape [`vterm_parser_set_callbacks`](../ui.lm2#L11321):**
 
 ```lm2
-ui\terminal\libvterm\vterm_parser_set_callbacks(vt := input_vt; callbacks := input_callbacks; user := input_user)
+ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -930,10 +932,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
-| `emit` | `bool` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
+| `emit` | `c.bool` | — |
 
 ```c
 void vterm_parser_set_emit_nul ( VTerm * vt , bool emit )
@@ -963,10 +965,10 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
-**Call shape:**
+**Call shape [`vterm_parser_set_emit_nul`](../ui.lm2#L11308):**
 
 ```lm2
-ui\terminal\libvterm\vterm_parser_set_emit_nul(vt := input_vt; emit := input_emit)
+ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -979,10 +981,10 @@ Source: [vterm.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `VTermPos` | Parameter of the source C declaration. |
-| `b` | `VTermPos` | Parameter of the source C declaration. |
+| `a` | `c.VTermPos` | — |
+| `b` | `c.VTermPos` | — |
 
 ```c
 static inline int vterm_pos_cmp ( VTermPos a , VTermPos b )
@@ -992,10 +994,10 @@ order points by on-screen flow order
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`vterm_pos_cmp`](../ui.lm2#L10710):**
 
 ```lm2
-ui\terminal\libvterm\vterm_pos_cmp(a := input_a; b := input_b)
+ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1008,10 +1010,10 @@ Source: [vterm.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `VTermRect` | Parameter of the source C declaration. |
-| `p` | `VTermPos` | Parameter of the source C declaration. |
+| `r` | `c.VTermRect` | — |
+| `p` | `c.VTermPos` | — |
 
 ```c
 static inline int vterm_rect_contains ( VTermRect r , VTermPos p )
@@ -1021,10 +1023,10 @@ true if the rect contains the point
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`vterm_rect_contains`](../ui.lm2#L10811):**
 
 ```lm2
-ui\terminal\libvterm\vterm_rect_contains(r := input_r; p := input_p)
+ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1037,11 +1039,11 @@ Source: [vterm.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rect` | `VTermRect *` | Parameter of the source C declaration. |
-| `row_delta` | `int` | Parameter of the source C declaration. |
-| `col_delta` | `int` | Parameter of the source C declaration. |
+| `rect` | `@c.VTermRect` | — |
+| `row_delta` | `int` | — |
+| `col_delta` | `int` | — |
 
 ```c
 static inline void vterm_rect_move ( VTermRect * rect , int row_delta , int col_delta )
@@ -1051,10 +1053,10 @@ move a rect
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_rect_move`](../ui.lm2#L11081):**
 
 ```lm2
-ui\terminal\libvterm\vterm_rect_move(rect := input_rect; row_delta := input_row_delta; col_delta := input_col_delta)
+ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1067,10 +1069,10 @@ Source: [vterm.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `const VTermScreen *` | Parameter of the source C declaration. |
-| `col` | `VTermColor *` | Parameter of the source C declaration. |
+| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `col` | `@c.VTermColor` | — |
 
 ```c
 void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor * col )
@@ -1080,10 +1082,10 @@ Same as vterm_state_convert_color_to_rgb(), but takes a `screen` instead of a `s
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_screen_convert_color_to_rgb`](../ui.lm2#L10884):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(screen := input_screen; col := input_col)
+ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1096,10 +1098,10 @@ Source: [vterm.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `VTermScreen *` | Parameter of the source C declaration. |
-| `altscreen` | `int` | Parameter of the source C declaration. |
+| `screen` | `@c.VTermScreen` | — |
+| `altscreen` | `int` | — |
 
 ```c
 void vterm_screen_enable_altscreen ( VTermScreen * screen , int altscreen )
@@ -1109,10 +1111,10 @@ Back-compat alias for the brief time it was in 0.3-RC1
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_screen_enable_altscreen`](../ui.lm2#L11155):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_enable_altscreen(screen := input_screen; altscreen := input_altscreen)
+ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1125,10 +1127,10 @@ Source: [vterm.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `VTermScreen *` | Parameter of the source C declaration. |
-| `reflow` | `bool` | Parameter of the source C declaration. |
+| `screen` | `@c.VTermScreen` | — |
+| `reflow` | `c.bool` | — |
 
 ```c
 void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )
@@ -1136,10 +1138,10 @@ void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_screen_enable_reflow`](../ui.lm2#L11103):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_enable_reflow(screen := input_screen; reflow := input_reflow)
+ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1154,9 +1156,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `VTermScreen *` | Parameter of the source C declaration. |
+| `screen` | `@c.VTermScreen` | — |
 
 ```c
 void vterm_screen_flush_damage ( VTermScreen * screen )
@@ -1164,10 +1166,10 @@ void vterm_screen_flush_damage ( VTermScreen * screen )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_screen_flush_damage`](../ui.lm2#L11499):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_flush_damage(screen := input_screen)
+ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1182,12 +1184,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `const VTermScreen *` | Parameter of the source C declaration. |
-| `extent` | `VTermRect *` | Parameter of the source C declaration. |
-| `pos` | `VTermPos` | Parameter of the source C declaration. |
-| `attrs` | `VTermAttrMask` | Parameter of the source C declaration. |
+| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `extent` | `@c.VTermRect` | — |
+| `pos` | `c.VTermPos` | — |
+| `attrs` | `c.VTermAttrMask` | — |
 
 ```c
 int vterm_screen_get_attrs_extent ( const VTermScreen * screen , VTermRect * extent , VTermPos pos , VTermAttrMask attrs )
@@ -1195,10 +1197,10 @@ int vterm_screen_get_attrs_extent ( const VTermScreen * screen , VTermRect * ext
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`vterm_screen_get_attrs_extent`](../ui.lm2#L10900):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_get_attrs_extent(screen := input_screen; extent := input_extent; pos := input_pos; attrs := input_attrs)
+ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1213,9 +1215,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `VTermScreen *` | Parameter of the source C declaration. |
+| `screen` | `@c.VTermScreen` | — |
 
 ```c
 void * vterm_screen_get_cbdata ( VTermScreen * screen )
@@ -1223,10 +1225,10 @@ void * vterm_screen_get_cbdata ( VTermScreen * screen )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`vterm_screen_get_cbdata`](../ui.lm2#L11486):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_get_cbdata(screen := input_screen)
+ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1241,11 +1243,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `const VTermScreen *` | Parameter of the source C declaration. |
-| `pos` | `VTermPos` | Parameter of the source C declaration. |
-| `cell` | `VTermScreenCell *` | Parameter of the source C declaration. |
+| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `pos` | `c.VTermPos` | — |
+| `cell` | `@c.VTermScreenCell` | — |
 
 ```c
 int vterm_screen_get_cell ( const VTermScreen * screen , VTermPos pos , VTermScreenCell * cell )
@@ -1255,10 +1257,10 @@ Copy internal to external representation of a screen cell
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`vterm_screen_get_cell`](../ui.lm2#L10872):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_get_cell(screen := input_screen; pos := input_pos; cell := input_cell)
+ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1271,12 +1273,12 @@ Source: [screen.c:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `const VTermScreen *` | Parameter of the source C declaration. |
-| `chars` | `uint32_t *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `rect` | `const VTermRect` | Parameter of the source C declaration. |
+| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `chars` | `@c.uint32_t` | — |
+| `len` | `size_t` | — |
+| `rect` | `c.lmx_systems_libvterm_readonly_VTermRect_8b72588425` | — |
 
 ```c
 size_t vterm_screen_get_chars ( const VTermScreen * screen , uint32_t * chars , size_t len , const VTermRect rect )
@@ -1286,10 +1288,10 @@ Neither of these functions NUL-terminate the buffer
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`vterm_screen_get_chars`](../ui.lm2#L10917):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_get_chars(screen := input_screen; chars := input_chars; len := input_len; rect := input_rect)
+ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1302,12 +1304,12 @@ Source: [vterm.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `const VTermScreen *` | Parameter of the source C declaration. |
-| `str` | `char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
-| `rect` | `const VTermRect` | Parameter of the source C declaration. |
+| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `str` | `@char` | — |
+| `len` | `size_t` | — |
+| `rect` | `c.lmx_systems_libvterm_readonly_VTermRect_8b72588425` | — |
 
 ```c
 size_t vterm_screen_get_text ( const VTermScreen * screen , char * str , size_t len , const VTermRect rect )
@@ -1315,10 +1317,10 @@ size_t vterm_screen_get_text ( const VTermScreen * screen , char * str , size_t 
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`vterm_screen_get_text`](../ui.lm2#L10933):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_get_text(screen := input_screen; str := input_str; len := input_len; rect := input_rect)
+ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1333,9 +1335,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `VTermScreen *` | Parameter of the source C declaration. |
+| `screen` | `@c.VTermScreen` | — |
 
 ```c
 void * vterm_screen_get_unrecognised_fbdata ( VTermScreen * screen )
@@ -1343,10 +1345,10 @@ void * vterm_screen_get_unrecognised_fbdata ( VTermScreen * screen )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`vterm_screen_get_unrecognised_fbdata`](../ui.lm2#L11491):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(screen := input_screen)
+ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1361,10 +1363,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `const VTermScreen *` | Parameter of the source C declaration. |
-| `pos` | `VTermPos` | Parameter of the source C declaration. |
+| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `pos` | `c.VTermPos` | — |
 
 ```c
 int vterm_screen_is_eol ( const VTermScreen * screen , VTermPos pos )
@@ -1372,10 +1374,10 @@ int vterm_screen_is_eol ( const VTermScreen * screen , VTermPos pos )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`vterm_screen_is_eol`](../ui.lm2#L10857):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_is_eol(screen := input_screen; pos := input_pos)
+ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1390,10 +1392,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `VTermScreen *` | Parameter of the source C declaration. |
-| `hard` | `int` | Parameter of the source C declaration. |
+| `screen` | `@c.VTermScreen` | — |
+| `hard` | `int` | — |
 
 ```c
 void vterm_screen_reset ( VTermScreen * screen , int hard )
@@ -1401,10 +1403,10 @@ void vterm_screen_reset ( VTermScreen * screen , int hard )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_screen_reset`](../ui.lm2#L11165):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_reset(screen := input_screen; hard := input_hard)
+ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1419,11 +1421,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `VTermScreen *` | Parameter of the source C declaration. |
-| `callbacks` | `const VTermScreenCallbacks *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `screen` | `@c.VTermScreen` | — |
+| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermScreenCallbacks_3ac22c13c6` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_screen_set_callbacks ( VTermScreen * screen , const VTermScreenCallbacks * callbacks , void * user )
@@ -1431,10 +1433,10 @@ void vterm_screen_set_callbacks ( VTermScreen * screen , const VTermScreenCallba
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_screen_set_callbacks`](../ui.lm2#L11130):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_set_callbacks(screen := input_screen; callbacks := input_callbacks; user := input_user)
+ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1449,10 +1451,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `VTermScreen *` | Parameter of the source C declaration. |
-| `size` | `VTermDamageSize` | Parameter of the source C declaration. |
+| `screen` | `@c.VTermScreen` | — |
+| `size` | `c.VTermDamageSize` | — |
 
 ```c
 void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size )
@@ -1460,10 +1462,10 @@ void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_screen_set_damage_merge`](../ui.lm2#L11092):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_set_damage_merge(screen := input_screen; size := input_size)
+ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1478,11 +1480,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `VTermScreen *` | Parameter of the source C declaration. |
-| `default_fg` | `const VTermColor *` | Parameter of the source C declaration. |
-| `default_bg` | `const VTermColor *` | Parameter of the source C declaration. |
+| `screen` | `@c.VTermScreen` | — |
+| `default_fg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `default_bg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
 
 ```c
 void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor * default_fg , const VTermColor * default_bg )
@@ -1492,10 +1494,10 @@ Similar to vterm_state_set_default_colors(), but also resets colours in the scre
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_screen_set_default_colors`](../ui.lm2#L11117):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_set_default_colors(screen := input_screen; default_fg := input_default_fg; default_bg := input_default_bg)
+ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1508,11 +1510,11 @@ Source: [vterm.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `screen` | `VTermScreen *` | Parameter of the source C declaration. |
-| `fallbacks` | `const VTermStateFallbacks *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `screen` | `@c.VTermScreen` | — |
+| `fallbacks` | `c.lmx_systems_libvterm_readonly_VTermStateFallbacks_cd2049faaa` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_screen_set_unrecognised_fallbacks ( VTermScreen * screen , const VTermStateFallbacks * fallbacks , void * user )
@@ -1520,10 +1522,10 @@ void vterm_screen_set_unrecognised_fallbacks ( VTermScreen * screen , const VTer
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_screen_set_unrecognised_fallbacks`](../ui.lm2#L11143):**
 
 ```lm2
-ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(screen := input_screen; fallbacks := input_fallbacks; user := input_user)
+ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1538,14 +1540,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `rect` | `VTermRect` | Parameter of the source C declaration. |
-| `downward` | `int` | Parameter of the source C declaration. |
-| `rightward` | `int` | Parameter of the source C declaration. |
-| `moverect` | `int ( * ) ( VTermRect src , VTermRect dest , void * user )` | Parameter of the source C declaration. |
-| `eraserect` | `int ( * ) ( VTermRect rect , int selective , void * user )` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `rect` | `c.VTermRect` | — |
+| `downward` | `int` | — |
+| `rightward` | `int` | — |
+| `moverect` | `c.lmx_systems_libvterm_int_VTermRect_src_VTermRect_dest_void_user_c0d333cc58` | — |
+| `eraserect` | `c.lmx_systems_libvterm_int_VTermRect_rect_int_selective_void_user_fa025860b8` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_scroll_rect ( VTermRect rect , int downward , int rightward , int ( * moverect ) ( VTermRect src , VTermRect dest , void * user ) , int ( * eraserect ) ( VTermRect rect , int selective , void * user ) , void * user )
@@ -1553,10 +1555,10 @@ void vterm_scroll_rect ( VTermRect rect , int downward , int rightward , int ( *
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_scroll_rect`](../ui.lm2#L10845):**
 
 ```lm2
-ui\terminal\libvterm\vterm_scroll_rect(rect := input_rect; downward := input_downward; rightward := input_rightward; moverect := input_moverect; eraserect := input_eraserect; user := input_user)
+ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1571,11 +1573,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
-| `rows` | `int` | Parameter of the source C declaration. |
-| `cols` | `int` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
+| `rows` | `int` | — |
+| `cols` | `int` | — |
 
 ```c
 void vterm_set_size ( VTerm * vt , int rows , int cols )
@@ -1583,10 +1585,10 @@ void vterm_set_size ( VTerm * vt , int rows , int cols )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_set_size`](../ui.lm2#L11387):**
 
 ```lm2
-ui\terminal\libvterm\vterm_set_size(vt := input_vt; rows := input_rows; cols := input_cols)
+ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1601,10 +1603,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `vt` | `VTerm *` | Parameter of the source C declaration. |
-| `is_utf8` | `int` | Parameter of the source C declaration. |
+| `vt` | `@c.VTerm` | — |
+| `is_utf8` | `int` | — |
 
 ```c
 void vterm_set_utf8 ( VTerm * vt , int is_utf8 )
@@ -1632,10 +1634,10 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Файл с текстом/escape sequences либо stdin; binary/media fixtures не требуются.
 
-**Call shape:**
+**Call shape [`vterm_set_utf8`](../ui.lm2#L11359):**
 
 ```lm2
-ui\terminal\libvterm\vterm_set_utf8(vt := input_vt; is_utf8 := input_is_utf8)
+ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1650,10 +1652,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const VTermState *` | is the VTermState instance from which the colour palette should be extracted. |
-| `col` | `VTermColor *` | is a pointer at the VTermColor instance that should be converted to an RGB colour. |
+| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | is the VTermState instance from which the colour palette should be extracted. |
+| `col` | `@c.VTermColor` | is a pointer at the VTermColor instance that should be converted to an RGB colour. |
 
 ```c
 void vterm_state_convert_color_to_rgb ( const VTermState * state , VTermColor * col )
@@ -1663,10 +1665,10 @@ Makes sure that the given color `col` is indeed an RGB colour. After this functi
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_convert_color_to_rgb`](../ui.lm2#L10998):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_convert_color_to_rgb(state := input_state; col := input_col)
+ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1679,9 +1681,9 @@ Source: [vterm.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `VTermState *` | Parameter of the source C declaration. |
+| `state` | `@c.VTermState` | — |
 
 ```c
 void vterm_state_focus_in ( VTermState * state )
@@ -1689,10 +1691,10 @@ void vterm_state_focus_in ( VTermState * state )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_focus_in`](../ui.lm2#L11522):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_focus_in(state := input_state)
+ui\terminal\libvterm\vterm_state_focus_in(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1707,9 +1709,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `VTermState *` | Parameter of the source C declaration. |
+| `state` | `@c.VTermState` | — |
 
 ```c
 void vterm_state_focus_out ( VTermState * state )
@@ -1717,10 +1719,10 @@ void vterm_state_focus_out ( VTermState * state )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_focus_out`](../ui.lm2#L11527):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_focus_out(state := input_state)
+ui\terminal\libvterm\vterm_state_focus_out(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1735,9 +1737,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `VTermState *` | Parameter of the source C declaration. |
+| `state` | `@c.VTermState` | — |
 
 ```c
 void * vterm_state_get_cbdata ( VTermState * state )
@@ -1745,10 +1747,10 @@ void * vterm_state_get_cbdata ( VTermState * state )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`vterm_state_get_cbdata`](../ui.lm2#L11509):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_cbdata(state := input_state)
+ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1763,10 +1765,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const VTermState *` | Parameter of the source C declaration. |
-| `cursorpos` | `VTermPos *` | Parameter of the source C declaration. |
+| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `cursorpos` | `@c.VTermPos` | — |
 
 ```c
 void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos )
@@ -1774,10 +1776,10 @@ void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_get_cursorpos`](../ui.lm2#L11009):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_cursorpos(state := input_state; cursorpos := input_cursorpos)
+ui\terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1792,11 +1794,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const VTermState *` | Parameter of the source C declaration. |
-| `default_fg` | `VTermColor *` | Parameter of the source C declaration. |
-| `default_bg` | `VTermColor *` | Parameter of the source C declaration. |
+| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `default_fg` | `@c.VTermColor` | — |
+| `default_bg` | `@c.VTermColor` | — |
 
 ```c
 void vterm_state_get_default_colors ( const VTermState * state , VTermColor * default_fg , VTermColor * default_bg )
@@ -1804,10 +1806,10 @@ void vterm_state_get_default_colors ( const VTermState * state , VTermColor * de
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_get_default_colors`](../ui.lm2#L10985):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_default_colors(state := input_state; default_fg := input_default_fg; default_bg := input_default_bg)
+ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1822,10 +1824,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const VTermState *` | Parameter of the source C declaration. |
-| `row` | `int` | Parameter of the source C declaration. |
+| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `row` | `int` | — |
 
 ```c
 const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int row )
@@ -1833,10 +1835,10 @@ const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int 
 
 **Native result:** `const VTermLineInfo *`.
 
-**Call shape:**
+**Call shape [`vterm_state_get_lineinfo`](../ui.lm2#L10959):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_lineinfo(state := input_state; row := input_row)
+ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1851,11 +1853,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const VTermState *` | Parameter of the source C declaration. |
-| `index` | `int` | Parameter of the source C declaration. |
-| `col` | `VTermColor *` | Parameter of the source C declaration. |
+| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `index` | `int` | — |
+| `col` | `@c.VTermColor` | — |
 
 ```c
 void vterm_state_get_palette_color ( const VTermState * state , int index , VTermColor * col )
@@ -1863,10 +1865,10 @@ void vterm_state_get_palette_color ( const VTermState * state , int index , VTer
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_get_palette_color`](../ui.lm2#L10972):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_palette_color(state := input_state; index := input_index; col := input_col)
+ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1881,11 +1883,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `const VTermState *` | Parameter of the source C declaration. |
-| `attr` | `VTermAttr` | Parameter of the source C declaration. |
-| `val` | `VTermValue *` | Parameter of the source C declaration. |
+| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `attr` | `c.VTermAttr` | — |
+| `val` | `@c.VTermValue` | — |
 
 ```c
 int vterm_state_get_penattr ( const VTermState * state , VTermAttr attr , VTermValue * val )
@@ -1893,10 +1895,10 @@ int vterm_state_get_penattr ( const VTermState * state , VTermAttr attr , VTermV
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`vterm_state_get_penattr`](../ui.lm2#L10947):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_penattr(state := input_state; attr := input_attr; val := input_val)
+ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1911,9 +1913,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `VTermState *` | Parameter of the source C declaration. |
+| `state` | `@c.VTermState` | — |
 
 ```c
 void * vterm_state_get_unrecognised_fbdata ( VTermState * state )
@@ -1921,10 +1923,10 @@ void * vterm_state_get_unrecognised_fbdata ( VTermState * state )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`vterm_state_get_unrecognised_fbdata`](../ui.lm2#L11514):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(state := input_state)
+ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1939,10 +1941,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `VTermState *` | Parameter of the source C declaration. |
-| `hard` | `int` | Parameter of the source C declaration. |
+| `state` | `@c.VTermState` | — |
+| `hard` | `int` | — |
 
 ```c
 void vterm_state_reset ( VTermState * state , int hard )
@@ -1950,10 +1952,10 @@ void vterm_state_reset ( VTermState * state , int hard )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_reset`](../ui.lm2#L11269):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_reset(state := input_state; hard := input_hard)
+ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1968,11 +1970,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `VTermState *` | Parameter of the source C declaration. |
-| `mask` | `VTermSelectionMask` | Parameter of the source C declaration. |
-| `frag` | `VTermStringFragment` | Parameter of the source C declaration. |
+| `state` | `@c.VTermState` | — |
+| `mask` | `c.VTermSelectionMask` | — |
+| `frag` | `c.VTermStringFragment` | — |
 
 ```c
 void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask , VTermStringFragment frag )
@@ -1980,10 +1982,10 @@ void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask ,
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_send_selection`](../ui.lm2#L11192):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_send_selection(state := input_state; mask := input_mask; frag := input_frag)
+ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1998,10 +2000,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `VTermState *` | Parameter of the source C declaration. |
-| `bold_is_highbright` | `int` | Parameter of the source C declaration. |
+| `state` | `@c.VTermState` | — |
+| `bold_is_highbright` | `int` | — |
 
 ```c
 void vterm_state_set_bold_highbright ( VTermState * state , int bold_is_highbright )
@@ -2009,10 +2011,10 @@ void vterm_state_set_bold_highbright ( VTermState * state , int bold_is_highbrig
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_set_bold_highbright`](../ui.lm2#L11259):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_bold_highbright(state := input_state; bold_is_highbright := input_bold_is_highbright)
+ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2027,11 +2029,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `VTermState *` | Parameter of the source C declaration. |
-| `callbacks` | `const VTermStateCallbacks *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `state` | `@c.VTermState` | — |
+| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermStateCallbacks_e8732e562f` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_state_set_callbacks ( VTermState * state , const VTermStateCallbacks * callbacks , void * user )
@@ -2039,10 +2041,10 @@ void vterm_state_set_callbacks ( VTermState * state , const VTermStateCallbacks 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_set_callbacks`](../ui.lm2#L11235):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_callbacks(state := input_state; callbacks := input_callbacks; user := input_user)
+ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2057,11 +2059,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `VTermState *` | Parameter of the source C declaration. |
-| `default_fg` | `const VTermColor *` | Parameter of the source C declaration. |
-| `default_bg` | `const VTermColor *` | Parameter of the source C declaration. |
+| `state` | `@c.VTermState` | — |
+| `default_fg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `default_bg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
 
 ```c
 void vterm_state_set_default_colors ( VTermState * state , const VTermColor * default_fg , const VTermColor * default_bg )
@@ -2069,10 +2071,10 @@ void vterm_state_set_default_colors ( VTermState * state , const VTermColor * de
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_set_default_colors`](../ui.lm2#L11205):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_default_colors(state := input_state; default_fg := input_default_fg; default_bg := input_default_bg)
+ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2087,11 +2089,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `VTermState *` | Parameter of the source C declaration. |
-| `index` | `int` | Parameter of the source C declaration. |
-| `col` | `const VTermColor *` | Parameter of the source C declaration. |
+| `state` | `@c.VTermState` | — |
+| `index` | `int` | — |
+| `col` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
 
 ```c
 void vterm_state_set_palette_color ( VTermState * state , int index , const VTermColor * col )
@@ -2099,10 +2101,10 @@ void vterm_state_set_palette_color ( VTermState * state , int index , const VTer
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_set_palette_color`](../ui.lm2#L11282):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_palette_color(state := input_state; index := input_index; col := input_col)
+ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2117,13 +2119,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `VTermState *` | Parameter of the source C declaration. |
-| `callbacks` | `const VTermSelectionCallbacks *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
-| `buffer` | `char *` | Parameter of the source C declaration. |
-| `buflen` | `size_t` | Parameter of the source C declaration. |
+| `state` | `@c.VTermState` | — |
+| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermSelectionCallbacks_210dcf155b` | — |
+| `user` | `@` | — |
+| `buffer` | `@char` | — |
+| `buflen` | `size_t` | — |
 
 ```c
 void vterm_state_set_selection_callbacks ( VTermState * state , const VTermSelectionCallbacks * callbacks , void * user , char * buffer , size_t buflen )
@@ -2131,10 +2133,10 @@ void vterm_state_set_selection_callbacks ( VTermState * state , const VTermSelec
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_set_selection_callbacks`](../ui.lm2#L11222):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_selection_callbacks(state := input_state; callbacks := input_callbacks; user := input_user; buffer := input_buffer; buflen := input_buflen)
+ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2149,11 +2151,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `VTermState *` | Parameter of the source C declaration. |
-| `prop` | `VTermProp` | Parameter of the source C declaration. |
-| `val` | `VTermValue *` | Parameter of the source C declaration. |
+| `state` | `@c.VTermState` | — |
+| `prop` | `c.VTermProp` | — |
+| `val` | `@c.VTermValue` | — |
 
 ```c
 int vterm_state_set_termprop ( VTermState * state , VTermProp prop , VTermValue * val )
@@ -2161,10 +2163,10 @@ int vterm_state_set_termprop ( VTermState * state , VTermProp prop , VTermValue 
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`vterm_state_set_termprop`](../ui.lm2#L11179):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_termprop(state := input_state; prop := input_prop; val := input_val)
+ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2179,11 +2181,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `VTermState *` | Parameter of the source C declaration. |
-| `fallbacks` | `const VTermStateFallbacks *` | Parameter of the source C declaration. |
-| `user` | `void *` | Parameter of the source C declaration. |
+| `state` | `@c.VTermState` | — |
+| `fallbacks` | `c.lmx_systems_libvterm_readonly_VTermStateFallbacks_cd2049faaa` | — |
+| `user` | `@` | — |
 
 ```c
 void vterm_state_set_unrecognised_fallbacks ( VTermState * state , const VTermStateFallbacks * fallbacks , void * user )
@@ -2191,10 +2193,10 @@ void vterm_state_set_unrecognised_fallbacks ( VTermState * state , const VTermSt
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`vterm_state_set_unrecognised_fallbacks`](../ui.lm2#L11248):**
 
 ```lm2
-ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(state := input_state; fallbacks := input_fallbacks; user := input_user)
+ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -17,5 +17,5 @@ probe:
         int: by_body 0
         int: by_name 0
     run:
-        Seen\by_body := calc\a_b\add(2; 3)
-        Seen\by_name := calc\plus(4; 5)
+        Seen\by_body := calc\a_b\add(2 3)
+        Seen\by_name := calc\plus(4 5)

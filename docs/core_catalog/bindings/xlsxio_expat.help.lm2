@@ -45,7 +45,7 @@ C99Help_xlsxio_expat:
             c.XML_Parser: parser
             return: c.uint64_t
             run:
-                return: document\markup\XML_GetCurrentLineNumber64(parser := parser)
+                return: document\markup\XML_GetCurrentLineNumber64(parser)
     ---
     Tests:
         []char: file "xlsxio_expat.help.lm2"
@@ -59,7 +59,7 @@ C99Help_xlsxio_expat:
             return: int
             check:
                 c.XML_Parser: input00_00 parser
-                c.uint64_t: actual00 C99Help_xlsxio_expat\Examples\usage\run(parser := input00_00)
+                c.uint64_t: actual00 C99Help_xlsxio_expat\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

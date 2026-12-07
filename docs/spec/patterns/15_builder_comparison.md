@@ -12,7 +12,7 @@
 
 ## Архитектура LMX
 
-Python отделяет Rectangle от Builder, который хранит заготовку и выдаёт её копию. В LMX заготовка — Rectangle, а операции builder вложены рядом с area и demo. builder имеет собственное DATA для value и результата Rectangle; node\width и node\height выбирают лексические поля заготовки. finish получает поток копии уже записанного графа через `merge(@Rectangle; ())` и возвращает одну Structure, явно сгруппированную как `(merge(@Rectangle; ()))`. [Потоки полей и группировка][S]
+Python отделяет Rectangle от Builder, который хранит заготовку и выдаёт её копию. В LMX заготовка — Rectangle, а операции builder вложены рядом с area и demo. builder имеет собственное DATA для value и результата Rectangle; node\width и node\height выбирают лексические поля заготовки. finish получает поток копии уже записанного графа через `merge(@Rectangle, ())` и возвращает одну Structure, явно сгруппированную как `(merge(@Rectangle, ()))`. [Потоки полей и группировка][S]
 
 Применены согласованные правила: DATA метода — его фактический parent; обычные ссылки хранят выбранные Structure; немаркированные объявления используют собственный или лексический контекст; только принимающий `dynamic` разрешает одноимённый источник caller. Обычные зависимости переданы явными аргументами. `node\` выбирает лексическую связь. Пустая строка завершает корневой блок. [Связывание](../LMX_semantics.en.md#binding-places) · [Импорт](../LMX_semantics.en.md#import-receiver) · [Границы блоков](../LMX_grammar.en.md#levels)
 
@@ -52,7 +52,7 @@ Rectangle:
         set_height:
             node\height := value
         finish:
-            return: (merge(@Rectangle; ()))
+            return: (merge(@Rectangle, ()))
     ---
     demo:
         builder\set_width(3)

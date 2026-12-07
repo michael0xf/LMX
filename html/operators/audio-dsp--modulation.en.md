@@ -33,10 +33,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create ampmodem object _m : modulation index
 
-  **Call shape:**
+  **Call shape [`ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L22716):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_create(_mod_index := input__mod_index; _type := input__type; _suppressed_carrier := input__suppressed_carrier)
+  audio\dsp\liquid_dsp\ampmodem_create(input__mod_index input__type input__suppressed_carrier)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -49,10 +49,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   demodulate a single sample
 
-  **Call shape:**
+  **Call shape [`ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L12290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_demodulate(_q := input__q; _y := input__y; _x := input__x)
+  audio\dsp\liquid_dsp\ampmodem_demodulate(input__q input__y input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,10 +65,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   demodulate a block of samples
 
-  **Call shape:**
+  **Call shape [`ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L12322):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_demodulate_block(_q := input__q; _r := input__r; _n := input__n; _m := input__m)
+  audio\dsp\liquid_dsp\ampmodem_demodulate_block(input__q input__r input__n input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -81,10 +81,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   destroy ampmodem object
 
-  **Call shape:**
+  **Call shape [`ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4106):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\ampmodem_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -97,10 +97,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   get delay from demodulation operation
 
-  **Call shape:**
+  **Call shape [`ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L4128):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_get_delay_demod(_q := input__q)
+  audio\dsp\liquid_dsp\ampmodem_get_delay_demod(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -113,10 +113,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   get delay from modulation operation
 
-  **Call shape:**
+  **Call shape [`ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L4134):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_get_delay_mod(_q := input__q)
+  audio\dsp\liquid_dsp\ampmodem_get_delay_mod(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -129,10 +129,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   modulate a single sample
 
-  **Call shape:**
+  **Call shape [`ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L12305):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_modulate(_q := input__q; _x := input__x; _y := input__y)
+  audio\dsp\liquid_dsp\ampmodem_modulate(input__q input__x input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -145,10 +145,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   modulate block of samples
 
-  **Call shape:**
+  **Call shape [`ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L12339):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_modulate_block(_q := input__q; _m := input__m; _n := input__n; _s := input__s)
+  audio\dsp\liquid_dsp\ampmodem_modulate_block(input__q input__m input__n input__s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -161,10 +161,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   print ampmodem object internals
 
-  **Call shape:**
+  **Call shape [`ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L4112):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_print(_q := input__q)
+  audio\dsp\liquid_dsp\ampmodem_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -177,10 +177,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   reset ampmodem object state
 
-  **Call shape:**
+  **Call shape [`ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4118):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\ampmodem_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -202,10 +202,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L4755):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_copy(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,10 +218,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create demodulator object
 
-  **Call shape:**
+  **Call shape [`cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L27900):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_create(_bps := input__bps; _h := input__h; _k := input__k; _m := input__m; _beta := input__beta; _type := input__type)
+  audio\dsp\liquid_dsp\cpfskdem_create(input__bps input__h input__k input__m input__beta input__type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -234,10 +234,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create demodulator object for Gauss minimum-shift keying
 
-  **Call shape:**
+  **Call shape [`cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L28691):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_create_gmsk(_k := input__k; _m := input__m; _BT := input__BT)
+  audio\dsp\liquid_dsp\cpfskdem_create_gmsk(input__k input__m input__BT)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -250,10 +250,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create demodulator object for minimum-shift keying
 
-  **Call shape:**
+  **Call shape [`cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30180):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_create_msk(_k := input__k)
+  audio\dsp\liquid_dsp\cpfskdem_create_msk(input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -266,10 +266,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   demodulate array of samples, assuming perfect timing
 
-  **Call shape:**
+  **Call shape [`cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L13144):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_demodulate(_q := input__q; _y := input__y)
+  audio\dsp\liquid_dsp\cpfskdem_demodulate(input__q input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -282,10 +282,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Destroy demodulator object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4781):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -298,10 +298,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator's bandwidth parameter
 
-  **Call shape:**
+  **Call shape [`cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L4765):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_beta(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_get_beta(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -314,10 +314,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator's number of bits per symbol
 
-  **Call shape:**
+  **Call shape [`cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4809):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_bits_per_symbol(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_get_bits_per_symbol(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -330,10 +330,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator's transmit delay [symbols]
 
-  **Call shape:**
+  **Call shape [`cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L4815):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_get_delay(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -346,10 +346,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator's modulation index
 
-  **Call shape:**
+  **Call shape [`cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L4771):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_modulation_index(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_get_modulation_index(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -362,10 +362,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator's number of samples per symbol
 
-  **Call shape:**
+  **Call shape [`cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_samples_per_symbol(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_get_samples_per_symbol(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -378,10 +378,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator's filter type
 
-  **Call shape:**
+  **Call shape [`cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L4787):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_type(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_get_type(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -394,10 +394,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Print demodulator object internals
 
-  **Call shape:**
+  **Call shape [`cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L4793):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_print(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -410,10 +410,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Reset object's internal state
 
-  **Call shape:**
+  **Call shape [`cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L4799):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskdem_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -426,10 +426,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L4832):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_copy(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,10 +442,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create cpfskmod object (frequency modulator)
 
-  **Call shape:**
+  **Call shape [`cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L27920):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_create(_bps := input__bps; _h := input__h; _k := input__k; _m := input__m; _beta := input__beta; _type := input__type)
+  audio\dsp\liquid_dsp\cpfskmod_create(input__bps input__h input__k input__m input__beta input__type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -458,10 +458,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create modulator object for Gauss minimum-shift keying
 
-  **Call shape:**
+  **Call shape [`cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L28705):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_create_gmsk(_k := input__k; _m := input__m; _BT := input__BT)
+  audio\dsp\liquid_dsp\cpfskmod_create_gmsk(input__k input__m input__BT)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -474,10 +474,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create modulator object for minimum-shift keying
 
-  **Call shape:**
+  **Call shape [`cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30190):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_create_msk(_k := input__k)
+  audio\dsp\liquid_dsp\cpfskmod_create_msk(input__k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -490,10 +490,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Destroy modulator object, freeing all allocate memory
 
-  **Call shape:**
+  **Call shape [`cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4858):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -506,10 +506,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get modulator's bandwidth parameter
 
-  **Call shape:**
+  **Call shape [`cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L4842):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_beta(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_get_beta(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -522,10 +522,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get modulator's number of bits per symbol
 
-  **Call shape:**
+  **Call shape [`cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4886):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_bits_per_symbol(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_get_bits_per_symbol(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -538,10 +538,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get modulator's filter delay [symbols]
 
-  **Call shape:**
+  **Call shape [`cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L4892):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_delay(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_get_delay(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -554,10 +554,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get modulator's modulation index
 
-  **Call shape:**
+  **Call shape [`cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L4848):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_modulation_index(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_get_modulation_index(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -570,10 +570,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get modulator's number of samples per symbol
 
-  **Call shape:**
+  **Call shape [`cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L4898):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_samples_per_symbol(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_get_samples_per_symbol(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -586,10 +586,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get modulator's filter type
 
-  **Call shape:**
+  **Call shape [`cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L4864):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_type(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_get_type(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -602,10 +602,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Modulate an input symbol into a series of output samples, taking into account the current state of the modulator's internal filter
 
-  **Call shape:**
+  **Call shape [`cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L13160):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_modulate(_q := input__q; _s := input__s; _y := input__y)
+  audio\dsp\liquid_dsp\cpfskmod_modulate(input__q input__s input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -618,10 +618,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Print modulator status to stdout
 
-  **Call shape:**
+  **Call shape [`cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L4870):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_print(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -634,10 +634,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Reset internal state of modulator object
 
-  **Call shape:**
+  **Call shape [`cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L4876):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_reset(_q := input__q)
+  audio\dsp\liquid_dsp\cpfskmod_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -659,10 +659,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Create freqdem object (frequency demodulator)
 
-  **Call shape:**
+  **Call shape [`freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L11546):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_create(_kf := input__kf)
+  audio\dsp\liquid_dsp\freqdem_create(input__kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -675,10 +675,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Demodulate complex input sample and resulting real-valued
 
-  **Call shape:**
+  **Call shape [`freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16595):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_demodulate(_q := input__q; _r := input__r; _m := input__m)
+  audio\dsp\liquid_dsp\freqdem_demodulate(input__q input__r input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -691,10 +691,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Demodulate block of samples
 
-  **Call shape:**
+  **Call shape [`freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L16612):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_demodulate_block(_q := input__q; _r := input__r; _n := input__n; _m := input__m)
+  audio\dsp\liquid_dsp\freqdem_demodulate_block(input__q input__r input__n input__m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -707,10 +707,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Destroy freqdem object
 
-  **Call shape:**
+  **Call shape [`freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6859):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\freqdem_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -723,10 +723,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Print freqdem object internals
 
-  **Call shape:**
+  **Call shape [`freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L6865):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_print(_q := input__q)
+  audio\dsp\liquid_dsp\freqdem_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -739,10 +739,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Reset object's internal state
 
-  **Call shape:**
+  **Call shape [`freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L6871):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\freqdem_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -755,10 +755,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Create freqmod object with a particular modulation factor
 
-  **Call shape:**
+  **Call shape [`freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L11556):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_create(_kf := input__kf)
+  audio\dsp\liquid_dsp\freqmod_create(input__kf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -771,10 +771,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Destroy freqmod object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6882):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\freqmod_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -787,10 +787,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Modulate single sample, producing single output sample at complex baseband.
 
-  **Call shape:**
+  **Call shape [`freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16627):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_modulate(_q := input__q; _m := input__m; _s := input__s)
+  audio\dsp\liquid_dsp\freqmod_modulate(input__q input__m input__s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -803,10 +803,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Modulate block of samples
 
-  **Call shape:**
+  **Call shape [`freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L16644):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_modulate_block(_q := input__q; _m := input__m; _n := input__n; _s := input__s)
+  audio\dsp\liquid_dsp\freqmod_modulate_block(input__q input__m input__n input__s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -819,10 +819,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Print freqmod object internals to stdout
 
-  **Call shape:**
+  **Call shape [`freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L6888):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_print(_q := input__q)
+  audio\dsp\liquid_dsp\freqmod_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -835,10 +835,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Reset object's internal state
 
-  **Call shape:**
+  **Call shape [`freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6894):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_reset(_q := input__q)
+  audio\dsp\liquid_dsp\freqmod_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -862,10 +862,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Copy object recursively including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L6905):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_copy(_q := input__q)
+  audio\dsp\liquid_dsp\fskdem_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -878,10 +878,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create fskdem object (frequency demodulator)
 
-  **Call shape:**
+  **Call shape [`fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L28761):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_create(_m := input__m; _k := input__k; _bandwidth := input__bandwidth)
+  audio\dsp\liquid_dsp\fskdem_create(input__m input__k input__bandwidth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -894,10 +894,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   demodulate symbol, assuming perfect symbol timing
 
-  **Call shape:**
+  **Call shape [`fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16657):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_demodulate(_q := input__q; _buf := input__buf)
+  audio\dsp\liquid_dsp\fskdem_demodulate(input__q input__buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -910,10 +910,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   destroy fskdem object
 
-  **Call shape:**
+  **Call shape [`fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6925):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fskdem_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -926,10 +926,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   get demodulator frequency error
 
-  **Call shape:**
+  **Call shape [`fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L6915):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_get_frequency_error(_q := input__q)
+  audio\dsp\liquid_dsp\fskdem_get_frequency_error(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -942,10 +942,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   get energy for a particular symbol within a certain range
 
-  **Call shape:**
+  **Call shape [`fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L16672):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_get_symbol_energy(_q := input__q; _s := input__s; _range := input__range)
+  audio\dsp\liquid_dsp\fskdem_get_symbol_energy(input__q input__s input__range)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -958,10 +958,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   print fskdem object internals
 
-  **Call shape:**
+  **Call shape [`fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L6931):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_print(_q := input__q)
+  audio\dsp\liquid_dsp\fskdem_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -974,10 +974,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Reset object's internal state
 
-  **Call shape:**
+  **Call shape [`fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L6937):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fskdem_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -990,10 +990,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Assemble payload for FSK frame
 
-  **Call shape:**
+  **Call shape [`fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16689):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_assemble(_q := input__q; _header := input__header; _payload := input__payload; _payload_len := input__payload_len)
+  audio\dsp\liquid_dsp\fskframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1006,7 +1006,7 @@ Convert symbols to signals and recover symbols from received signals.
 
   Create M-FSK frame generator
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `fskframegen_create`:** C99 f() does not establish the argument contract
 
   Source: [liquid.h:6414](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6414) · [liquid.h:6415](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6415)
 
@@ -1016,10 +1016,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Destroy FSK frame generator, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6948):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fskframegen_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1032,10 +1032,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get length of assembled frame (number of samples)
 
-  **Call shape:**
+  **Call shape [`fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6970):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_getframelen(_q := input__q)
+  audio\dsp\liquid_dsp\fskframegen_getframelen(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1048,10 +1048,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Print FSK frame generator internals to stdout
 
-  **Call shape:**
+  **Call shape [`fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L6954):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_print(_q := input__q)
+  audio\dsp\liquid_dsp\fskframegen_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1064,10 +1064,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Reset FSK frame generator
 
-  **Call shape:**
+  **Call shape [`fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6960):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fskframegen_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1080,10 +1080,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Write a block of samples to an output buffer
 
-  **Call shape:**
+  **Call shape [`fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16704):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_write_samples(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\fskframegen_write_samples(input__q input__buf input__buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1096,10 +1096,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Create M-FSK frame synchronizer
 
-  **Call shape:**
+  **Call shape [`fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16568):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_create(_callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\fskframesync_create(input__callback input__userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1112,10 +1112,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Disable debugging for frame synchronizer object
 
-  **Call shape:**
+  **Call shape [`fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6981):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_debug_disable(_q := input__q)
+  audio\dsp\liquid_dsp\fskframesync_debug_disable(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1128,10 +1128,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Enable debugging for frame synchronizer object
 
-  **Call shape:**
+  **Call shape [`fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_debug_enable(_q := input__q)
+  audio\dsp\liquid_dsp\fskframesync_debug_enable(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1144,10 +1144,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Export debugging info for frame synchronizer object to file
 
-  **Call shape:**
+  **Call shape [`fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L16730):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_debug_export(_q := input__q; _filename := input__filename)
+  audio\dsp\liquid_dsp\fskframesync_debug_export(input__q input__filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1160,10 +1160,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Destroy frame synchronizer object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6993):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fskframesync_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1176,10 +1176,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Run frame synchronizer on single input sample
 
-  **Call shape:**
+  **Call shape [`fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16717):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_execute(_q := input__q; _x := input__x)
+  audio\dsp\liquid_dsp\fskframesync_execute(input__q input__x)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1192,10 +1192,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Run frame synchronizer on a block of samples
 
-  **Call shape:**
+  **Call shape [`fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16745):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_execute_block(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\fskframesync_execute_block(input__q input__buf input__buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1208,10 +1208,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Print frame synchronizer to stdout
 
-  **Call shape:**
+  **Call shape [`fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6999):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_print(_q := input__q)
+  audio\dsp\liquid_dsp\fskframesync_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1224,10 +1224,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Reset FSK frame synchronizer
 
-  **Call shape:**
+  **Call shape [`fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7005):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fskframesync_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1240,10 +1240,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Copy object recursively including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L7016):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_copy(_q := input__q)
+  audio\dsp\liquid_dsp\fskmod_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1256,10 +1256,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Create fskmod object (frequency modulator)
 
-  **Call shape:**
+  **Call shape [`fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L28775):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_create(_m := input__m; _k := input__k; _bandwidth := input__bandwidth)
+  audio\dsp\liquid_dsp\fskmod_create(input__m input__k input__bandwidth)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1272,10 +1272,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Destroy fskmod object
 
-  **Call shape:**
+  **Call shape [`fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7026):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\fskmod_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1288,10 +1288,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Modulate a single input sample to an output buffer
 
-  **Call shape:**
+  **Call shape [`fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16760):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_modulate(_q := input__q; _s := input__s; _buf := input__buf)
+  audio\dsp\liquid_dsp\fskmod_modulate(input__q input__s input__buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1304,10 +1304,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Print fskmod object internals to stdout
 
-  **Call shape:**
+  **Call shape [`fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L7032):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_print(_q := input__q)
+  audio\dsp\liquid_dsp\fskmod_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,10 +1320,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Reset object's internal state
 
-  **Call shape:**
+  **Call shape [`fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L7038):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_reset(_q := input__q)
+  audio\dsp\liquid_dsp\fskmod_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1347,10 +1347,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Copy object recursively including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L7072):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_copy(_q := input__q)
+  audio\dsp\liquid_dsp\gmskdem_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1363,10 +1363,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create gmskdem object
 
-  **Call shape:**
+  **Call shape [`gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L28719):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_create(_k := input__k; _m := input__m; _BT := input__BT)
+  audio\dsp\liquid_dsp\gmskdem_create(input__k input__m input__BT)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1379,10 +1379,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   demodulate symbol, assuming perfect symbol timing _buf : input sample buffer, [size: _k x 1]
 
-  **Call shape:**
+  **Call shape [`gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16885):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_demodulate(_q := input__q; _y := input__y; _sym := input__sym)
+  audio\dsp\liquid_dsp\gmskdem_demodulate(input__q input__y input__sym)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1395,10 +1395,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Destroy demodulator, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7082):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\gmskdem_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1411,10 +1411,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Print demodulator object to stdout
 
-  **Call shape:**
+  **Call shape [`gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L7088):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_print(_q := input__q)
+  audio\dsp\liquid_dsp\gmskdem_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1427,10 +1427,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Reset demodulator object's internal state
 
-  **Call shape:**
+  **Call shape [`gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L7094):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\gmskdem_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1443,10 +1443,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Set demodulator equalization bandwidth
 
-  **Call shape:**
+  **Call shape [`gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L16870):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_set_eq_bw(_q := input__q; _bw := input__bw)
+  audio\dsp\liquid_dsp\gmskdem_set_eq_bw(input__q input__bw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1459,10 +1459,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   assemble frame
 
-  **Call shape:**
+  **Call shape [`gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16908):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_assemble(_q := input__q; _header := input__header; _payload := input__payload; _payload_len := input__payload_len; _check := input__check; _fec0 := input__fec0; _fec1 := input__fec1)
+  audio\dsp\liquid_dsp\gmskframegen_assemble(input__q input__header input__payload input__payload_len input__check input__fec0 input__fec1)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1475,10 +1475,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   assemble default frame with a particular size payload
 
-  **Call shape:**
+  **Call shape [`gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L16960):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_assemble_default(_q := input__q; _payload_len := input__payload_len)
+  audio\dsp\liquid_dsp\gmskframegen_assemble_default(input__q input__payload_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1491,7 +1491,7 @@ Convert symbols to signals and recover symbols from received signals.
 
   create default GMSK frame generator (k=2, m=3, BT=0.5)
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `gmskframegen_create`:** C99 f() does not establish the argument contract
 
   Source: [liquid.h:6501](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6501) · [liquid.h:6502](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6502)
 
@@ -1501,10 +1501,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create GMSK frame generator with specific parameters
 
-  **Call shape:**
+  **Call shape [`gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L28733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_create_set(_k := input__k; _m := input__m; _BT := input__BT)
+  audio\dsp\liquid_dsp\gmskframegen_create_set(input__k input__m input__BT)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1517,10 +1517,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   destroy gmskframegen object
 
-  **Call shape:**
+  **Call shape [`gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7105):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframegen_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1533,10 +1533,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   get frame length (number of samples)
 
-  **Call shape:**
+  **Call shape [`gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L7133):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_getframelen(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframegen_getframelen(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1549,10 +1549,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   is frame assembled?
 
-  **Call shape:**
+  **Call shape [`gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L7111):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_is_assembled(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframegen_is_assembled(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1565,10 +1565,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   print gmskframegen object internals
 
-  **Call shape:**
+  **Call shape [`gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L7117):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_print(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframegen_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1581,10 +1581,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   reset frame generator object
 
-  **Call shape:**
+  **Call shape [`gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L7123):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_reset(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframegen_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1595,10 +1595,10 @@ Convert symbols to signals and recover symbols from received signals.
 
 - [`audio\dsp\gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16948)
 
-  **Call shape:**
+  **Call shape [`gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16948):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_set_header_len(_q := input__q; _len := input__len)
+  audio\dsp\liquid_dsp\gmskframegen_set_header_len(input__q input__len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1611,10 +1611,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   write samples of assembled frame
 
-  **Call shape:**
+  **Call shape [`gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L16936):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_write(_q := input__q; _buf := input__buf; _buf_len := input__buf_len)
+  audio\dsp\liquid_dsp\gmskframegen_write(input__q input__buf input__buf_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1627,10 +1627,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   write samples of assembled frame
 
-  **Call shape:**
+  **Call shape [`gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16921):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_write_samples(_q := input__q; _buf := input__buf)
+  audio\dsp\liquid_dsp\gmskframegen_write_samples(input__q input__buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1643,10 +1643,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create GMSK frame synchronizer with default parameters (k=2, m=3, BT=0.5)
 
-  **Call shape:**
+  **Call shape [`gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16580):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_create(_callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\gmskframesync_create(input__callback input__userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1659,10 +1659,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create GMSK frame synchronizer
 
-  **Call shape:**
+  **Call shape [`gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L28794):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_create_set(_k := input__k; _m := input__m; _BT := input__BT; _callback := input__callback; _userdata := input__userdata)
+  audio\dsp\liquid_dsp\gmskframesync_create_set(input__k input__m input__BT input__callback input__userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1675,10 +1675,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   DEPRECATED
 
-  **Call shape:**
+  **Call shape [`gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L7154):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_debug_disable(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_debug_disable(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1691,10 +1691,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   debug methods
 
-  **Call shape:**
+  **Call shape [`gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L7160):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_debug_enable(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_debug_enable(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1707,10 +1707,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   DEPRECATED
 
-  **Call shape:**
+  **Call shape [`gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16973):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_debug_print(_q := input__q; _filename := input__filename)
+  audio\dsp\liquid_dsp\gmskframesync_debug_print(input__q input__filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1723,10 +1723,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   destroy frame synchronizer object, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7166):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1737,10 +1737,10 @@ Convert symbols to signals and recover symbols from received signals.
 
 - [`audio\dsp\gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16987)
 
-  **Call shape:**
+  **Call shape [`gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_execute(_q := input__q; _x := input__x; _n := input__n)
+  audio\dsp\liquid_dsp\gmskframesync_execute(input__q input__x input__n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1753,10 +1753,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   retrieve frame data statistics
 
-  **Call shape:**
+  **Call shape [`gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7144):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_get_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_get_framedatastats(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1767,10 +1767,10 @@ Convert symbols to signals and recover symbols from received signals.
 
 - [`audio\dsp\gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7171)
 
-  **Call shape:**
+  **Call shape [`gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7171):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_is_frame_open(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_is_frame_open(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1783,10 +1783,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   print frame synchronizer object internals
 
-  **Call shape:**
+  **Call shape [`gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L7177):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_print(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1799,10 +1799,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   reset frame synchronizer object
 
-  **Call shape:**
+  **Call shape [`gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7183):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_reset(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1815,10 +1815,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   frame data statistics
 
-  **Call shape:**
+  **Call shape [`gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7189):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_reset_framedatastats(_q := input__q)
+  audio\dsp\liquid_dsp\gmskframesync_reset_framedatastats(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1829,10 +1829,10 @@ Convert symbols to signals and recover symbols from received signals.
 
 - [`audio\dsp\gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16999)
 
-  **Call shape:**
+  **Call shape [`gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16999):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_set_header_len(_q := input__q; _len := input__len)
+  audio\dsp\liquid_dsp\gmskframesync_set_header_len(input__q input__len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1845,10 +1845,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Copy object recursively including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L7200):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_copy(_q := input__q)
+  audio\dsp\liquid_dsp\gmskmod_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1861,10 +1861,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Create gmskmod object
 
-  **Call shape:**
+  **Call shape [`gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L28747):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_create(_k := input__k; _m := input__m; _BT := input__BT)
+  audio\dsp\liquid_dsp\gmskmod_create(input__k input__m input__BT)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1877,10 +1877,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Destroy modulator, freeing all internal memory
 
-  **Call shape:**
+  **Call shape [`gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7210):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\gmskmod_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1893,10 +1893,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Modulate a single sample to an output buffer
 
-  **Call shape:**
+  **Call shape [`gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L17014):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_modulate(_q := input__q; _sym := input__sym; _buf := input__buf)
+  audio\dsp\liquid_dsp\gmskmod_modulate(input__q input__sym input__buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1909,10 +1909,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Print modulator object to stdout
 
-  **Call shape:**
+  **Call shape [`gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L7216):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_print(_q := input__q)
+  audio\dsp\liquid_dsp\gmskmod_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1925,10 +1925,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Reset modulator object's internal state
 
-  **Call shape:**
+  **Call shape [`gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L7222):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_reset(_q := input__q)
+  audio\dsp\liquid_dsp\gmskmod_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1949,10 +1949,10 @@ Convert symbols to signals and recover symbols from received signals.
 
 - [`audio\dsp\liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L8159)
 
-  **Call shape:**
+  **Call shape [`liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L8159):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_apsk(_ms := input__ms)
+  audio\dsp\liquid_dsp\liquid_modem_is_apsk(input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1963,10 +1963,10 @@ Convert symbols to signals and recover symbols from received signals.
 
 - [`audio\dsp\liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L8164)
 
-  **Call shape:**
+  **Call shape [`liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L8164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_ask(_ms := input__ms)
+  audio\dsp\liquid_dsp\liquid_modem_is_ask(input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1977,10 +1977,10 @@ Convert symbols to signals and recover symbols from received signals.
 
 - [`audio\dsp\liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L8169)
 
-  **Call shape:**
+  **Call shape [`liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L8169):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_dpsk(_ms := input__ms)
+  audio\dsp\liquid_dsp\liquid_modem_is_dpsk(input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1993,10 +1993,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   query basic modulation types
 
-  **Call shape:**
+  **Call shape [`liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L8175):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_psk(_ms := input__ms)
+  audio\dsp\liquid_dsp\liquid_modem_is_psk(input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2007,10 +2007,10 @@ Convert symbols to signals and recover symbols from received signals.
 
 - [`audio\dsp\liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L8180)
 
-  **Call shape:**
+  **Call shape [`liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L8180):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_qam(_ms := input__ms)
+  audio\dsp\liquid_dsp\liquid_modem_is_qam(input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2023,7 +2023,7 @@ Convert symbols to signals and recover symbols from received signals.
 
   Copy object including all internal objects and state
 
-  **Call form:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
+  **Call form `modem_copy`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
   Source: [liquid.h:8891](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8891) · [liquid.h:8966](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8966)
 
@@ -2033,10 +2033,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Linear modulator/demodulator (modem) object FIXME: need to point both modem and modemcf pointers to same struct typedef struct MODEM(_s) * MODEM(); Create digital modem object with a particular scheme
 
-  **Call shape:**
+  **Call shape [`modem_create`](../../docs/core_catalog/bindings/audio.lm2#L8191):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_create(_scheme := input__scheme)
+  audio\dsp\liquid_dsp\modem_create(input__scheme)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2049,10 +2049,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Create linear digital modem object with arbitrary constellation points defined by an external table of symbols. Sample points are provided as complex float pairs and converted internally if needed.
 
-  **Call shape:**
+  **Call shape [`modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L24594):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_create_arbitrary(_table := input__table; _M := input__M)
+  audio\dsp\liquid_dsp\modem_create_arbitrary(input__table input__M)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2065,10 +2065,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it. The output is a hard decision value on the input sample. This is performed efficiently by taking advantage of symmetry on most modulation types. For example, square and rectangular quadrature amplitude modulation with gray coding can use a bisection search independently on its in-phase and quadrature channels. Arbitrary modulation schemes are relatively slow, however, for large modulation types as the demodulator must compute the distance between the received sample and all possible symbols to derive the optimal symbol.
 
-  **Call shape:**
+  **Call shape [`modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L18711):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_demodulate(_q := input__q; _x := input__x; _s := input__s)
+  audio\dsp\liquid_dsp\modem_demodulate(input__q input__x input__s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2081,10 +2081,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Demodulate input sample and provide (approximate) log-likelihood ratio (LLR, soft bits) as an output. Similarly to the hard-decision demodulation method, this is computed efficiently for most modulation types.
 
-  **Call shape:**
+  **Call shape [`modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L18693):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_demodulate_soft(_q := input__q; _x := input__x; _s := input__s; _soft_bits := input__soft_bits)
+  audio\dsp\liquid_dsp\modem_demodulate_soft(input__q input__x input__s input__soft_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2097,10 +2097,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Destroy modem object, freeing all allocated memory
 
-  **Call shape:**
+  **Call shape [`modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8044):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\modem_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2113,10 +2113,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get number of bits per symbol (bps) of modem object
 
-  **Call shape:**
+  **Call shape [`modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L8073):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_bps(_q := input__q)
+  audio\dsp\liquid_dsp\modem_get_bps(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2129,10 +2129,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator error vector magnitude
 
-  **Call shape:**
+  **Call shape [`modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L8028):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_demodulator_evm(_q := input__q)
+  audio\dsp\liquid_dsp\modem_get_demodulator_evm(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2145,10 +2145,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator phase error
 
-  **Call shape:**
+  **Call shape [`modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L8034):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_demodulator_phase_error(_q := input__q)
+  audio\dsp\liquid_dsp\modem_get_demodulator_phase_error(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2161,10 +2161,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator's estimated transmit sample
 
-  **Call shape:**
+  **Call shape [`modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L18737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_demodulator_sample(_q := input__q; _x_hat := input__x_hat)
+  audio\dsp\liquid_dsp\modem_get_demodulator_sample(input__q input__x_hat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2177,10 +2177,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get modulation scheme of modem object
 
-  **Call shape:**
+  **Call shape [`modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L8018):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_scheme(_q := input__q)
+  audio\dsp\liquid_dsp\modem_get_scheme(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2193,10 +2193,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Modulate input symbol (bits) and generate output complex sample
 
-  **Call shape:**
+  **Call shape [`modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L18752):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_modulate(_q := input__q; _s := input__s; _y := input__y)
+  audio\dsp\liquid_dsp\modem_modulate(input__q input__s input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2209,10 +2209,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Print modem status to stdout
 
-  **Call shape:**
+  **Call shape [`modem_print`](../../docs/core_catalog/bindings/audio.lm2#L8050):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_print(_q := input__q)
+  audio\dsp\liquid_dsp\modem_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2225,10 +2225,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Recreate modulation scheme, re-allocating memory as necessary
 
-  **Call shape:**
+  **Call shape [`modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18724):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_recreate(_q := input__q; _scheme := input__scheme)
+  audio\dsp\liquid_dsp\modem_recreate(input__q input__scheme)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2241,10 +2241,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Reset internal state of modem object; note that this is only relevant for modulation types that retain an internal state such as LIQUID_MODEM_DPSK4 as most linear modulation types are stateless
 
-  **Call shape:**
+  **Call shape [`modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8057):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\modem_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2257,10 +2257,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8084):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_copy(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2273,10 +2273,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Linear modulator/demodulator (modem) object FIXME: need to point both modem and modemcf pointers to same struct typedef struct MODEM(_s) * MODEM(); Create digital modem object with a particular scheme
 
-  **Call shape:**
+  **Call shape [`modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L8202):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_create(_scheme := input__scheme)
+  audio\dsp\liquid_dsp\modemcf_create(input__scheme)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2289,10 +2289,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Create linear digital modem object with arbitrary constellation points defined by an external table of symbols. Sample points are provided as complex float pairs and converted internally if needed.
 
-  **Call shape:**
+  **Call shape [`modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L24607):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_create_arbitrary(_table := input__table; _M := input__M)
+  audio\dsp\liquid_dsp\modemcf_create_arbitrary(input__table input__M)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2305,10 +2305,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it. The output is a hard decision value on the input sample. This is performed efficiently by taking advantage of symmetry on most modulation types. For example, square and rectangular quadrature amplitude modulation with gray coding can use a bisection search independently on its in-phase and quadrature channels. Arbitrary modulation schemes are relatively slow, however, for large modulation types as the demodulator must compute the distance between the received sample and all possible symbols to derive the optimal symbol.
 
-  **Call shape:**
+  **Call shape [`modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L18788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_demodulate(_q := input__q; _x := input__x; _s := input__s)
+  audio\dsp\liquid_dsp\modemcf_demodulate(input__q input__x input__s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2321,10 +2321,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Demodulate input sample and provide (approximate) log-likelihood ratio (LLR, soft bits) as an output. Similarly to the hard-decision demodulation method, this is computed efficiently for most modulation types.
 
-  **Call shape:**
+  **Call shape [`modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L18770):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_demodulate_soft(_q := input__q; _x := input__x; _s := input__s; _soft_bits := input__soft_bits)
+  audio\dsp\liquid_dsp\modemcf_demodulate_soft(input__q input__x input__s input__soft_bits)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2337,10 +2337,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Destroy modem object, freeing all allocated memory
 
-  **Call shape:**
+  **Call shape [`modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8120):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2353,10 +2353,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get number of bits per symbol (bps) of modem object
 
-  **Call shape:**
+  **Call shape [`modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L8149):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_bps(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_get_bps(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2369,10 +2369,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator error vector magnitude
 
-  **Call shape:**
+  **Call shape [`modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L8104):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_demodulator_evm(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_get_demodulator_evm(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2385,10 +2385,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator phase error
 
-  **Call shape:**
+  **Call shape [`modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L8110):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_demodulator_phase_error(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_get_demodulator_phase_error(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2401,10 +2401,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator's estimated transmit sample
 
-  **Call shape:**
+  **Call shape [`modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L18814):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_demodulator_sample(_q := input__q; _x_hat := input__x_hat)
+  audio\dsp\liquid_dsp\modemcf_get_demodulator_sample(input__q input__x_hat)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2417,10 +2417,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get modulation scheme of modem object
 
-  **Call shape:**
+  **Call shape [`modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L8094):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_scheme(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_get_scheme(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2433,10 +2433,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Modulate input symbol (bits) and generate output complex sample
 
-  **Call shape:**
+  **Call shape [`modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L18829):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_modulate(_q := input__q; _s := input__s; _y := input__y)
+  audio\dsp\liquid_dsp\modemcf_modulate(input__q input__s input__y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2449,10 +2449,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Print modem status to stdout
 
-  **Call shape:**
+  **Call shape [`modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L8126):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_print(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2465,10 +2465,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Recreate modulation scheme, re-allocating memory as necessary
 
-  **Call shape:**
+  **Call shape [`modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18801):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_recreate(_q := input__q; _scheme := input__scheme)
+  audio\dsp\liquid_dsp\modemcf_recreate(input__q input__scheme)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2481,10 +2481,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Reset internal state of modem object; note that this is only relevant for modulation types that retain an internal state such as LIQUID_MODEM_DPSK4 as most linear modulation types are stateless
 
-  **Call shape:**
+  **Call shape [`modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8133):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_reset(_q := input__q)
+  audio\dsp\liquid_dsp\modemcf_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2506,10 +2506,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create detector from sequence of CP-FSK symbols (assuming one bit/symbol)
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L18577):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_create_cpfsk(_sequence := input__sequence; _sequence_len := input__sequence_len; _bps := input__bps; _h := input__h; _k := input__k; _m := input__m; _beta := input__beta; _type := input__type)
+  audio\dsp\liquid_dsp\qdetector_cccf_create_cpfsk(input__sequence input__sequence_len input__bps input__h input__k input__m input__beta input__type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2522,10 +2522,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create detector from sequence of GMSK symbols
 
-  **Call shape:**
+  **Call shape [`qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L18510):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_create_gmsk(_sequence := input__sequence; _sequence_len := input__sequence_len; _k := input__k; _m := input__m; _beta := input__beta)
+  audio\dsp\liquid_dsp\qdetector_cccf_create_gmsk(input__sequence input__sequence_len input__k input__m input__beta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2538,10 +2538,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   create detector with sequence of CP-FSK symbols
 
-  **Call shape:**
+  **Call shape [`qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L18472):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_create_cpfsk(_seq := input__seq; _seq_len := input__seq_len; _ftype := input__ftype; _bps := input__bps; _h := input__h; _k := input__k; _m := input__m; _beta := input__beta; _cpfsk_type := input__cpfsk_type; _callback := input__callback; _context := input__context)
+  audio\dsp\liquid_dsp\qdsync_cccf_create_cpfsk(input__seq input__seq_len input__ftype input__bps input__h input__k input__m input__beta input__cpfsk_type input__callback input__context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2564,10 +2564,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Configure object with particular parameters LIQUID_FEC_GOLAY2412
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L20149):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_configure(_q := input__q; _payload_len := input__payload_len; _check := input__check; _fec0 := input__fec0; _fec1 := input__fec1; _ms := input__ms)
+  audio\dsp\liquid_dsp\qpacketmodem_configure(input__q input__payload_len input__check input__fec0 input__fec1 input__ms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2580,10 +2580,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Copy object including all internal objects and state
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L9304):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_copy(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_copy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2594,7 +2594,7 @@ Convert symbols to signals and recover symbols from received signals.
 
 - [`audio\dsp\qpacketmodem_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e419a2780e328a3)
 
-  **Call form:** C99 f() does not establish the argument contract
+  **Call form `qpacketmodem_create`:** C99 f() does not establish the argument contract
 
   Source: [liquid.h:5953](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5953)
 
@@ -2604,10 +2604,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   decode packet from modulated frame samples, returning flag if CRC passed using hard-decision decoding _return : flag indicating if data integrity check passed
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L20119):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode(_q := input__q; _frame := input__frame; _payload := input__payload)
+  audio\dsp\liquid_dsp\qpacketmodem_decode(input__q input__frame input__payload)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2620,10 +2620,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   decode packet from demodulated frame bits (soft-decision decoding)
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L20074):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_bits(_q := input__q; _bits := input__bits; _payload := input__payload)
+  audio\dsp\liquid_dsp\qpacketmodem_decode_bits(input__q input__bits input__payload)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2636,10 +2636,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   decode packet from modulated frame samples, returning flag if CRC passed using soft-decision decoding _return : flag indicating if data integrity check passed
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L20128):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_soft(_q := input__q; _frame := input__frame; _payload := input__payload)
+  audio\dsp\liquid_dsp\qpacketmodem_decode_soft(input__q input__frame input__payload)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2652,10 +2652,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Decode entire packet, assuming that entire frame has been received. _return : flag indicating if data integrity check passed
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L20103):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_soft_payload(_q := input__q; _payload := input__payload)
+  audio\dsp\liquid_dsp\qpacketmodem_decode_soft_payload(input__q input__payload)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2668,10 +2668,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   decode symbol from modulated frame samples, returning flag if all symbols received _return : flag indicating if all symbols were received
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L20029):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_soft_sym(_q := input__q; _symbol := input__symbol)
+  audio\dsp\liquid_dsp\qpacketmodem_decode_soft_sym(input__q input__symbol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2684,10 +2684,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   decode packet from demodulated frame symbol indices (hard-decision decoding) [size: frame_len x 1] _return : flag indicating if data integrity check passed
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L20089):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_syms(_q := input__q; _syms := input__syms; _payload := input__payload)
+  audio\dsp\liquid_dsp\qpacketmodem_decode_syms(input__q input__syms input__payload)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2700,10 +2700,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Destroy object, freeing all allocated memory
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9330):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_destroy(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_destroy(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2716,10 +2716,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   encode and modulate packet into modulated frame samples
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L20059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_encode(_q := input__q; _payload := input__payload; _frame := input__frame)
+  audio\dsp\liquid_dsp\qpacketmodem_encode(input__q input__payload input__frame)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2732,10 +2732,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   encode packet into un-modulated frame symbol indices
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L20044):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_encode_syms(_q := input__q; _payload := input__payload; _syms := input__syms)
+  audio\dsp\liquid_dsp\qpacketmodem_encode_syms(input__q input__payload input__syms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2748,10 +2748,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get data integrity check, e.g. LIQUID_CRC_32
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L9352):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_crc(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_crc(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2764,10 +2764,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator error-vector magnitude after frame was received
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L9314):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_evm(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_evm(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2780,10 +2780,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get demodulator phase error (instantaneous) [radians]
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L9320):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_phase_error(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_phase_error(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2796,10 +2796,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get inner forward error-correction scheme, e.g. LIQUID_GOLAY_2412
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L9358):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_fec0(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_fec0(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2812,10 +2812,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get outer forward error-correction scheme, e.g. LIQUID_GOLAY_2412
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L9364):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_fec1(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_fec1(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2828,10 +2828,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get length of encoded frame in symbols
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9370):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2844,10 +2844,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get modulation scheme, e.g. LIQUID_MODEM_QPSK
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L9376):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_modscheme(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_modscheme(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2860,10 +2860,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Get unencoded/decoded payload length (bytes)
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L9382):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_payload_len(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_get_payload_len(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2876,10 +2876,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Print modem status to stdout
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L9336):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_print(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_print(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2892,10 +2892,10 @@ Convert symbols to signals and recover symbols from received signals.
 
   Reset internal state of modem object
 
-  **Call shape:**
+  **Call shape [`qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L9342):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_reset(_q := input__q)
+  audio\dsp\liquid_dsp\qpacketmodem_reset(input__q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

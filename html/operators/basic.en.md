@@ -31,6 +31,8 @@ Start with data types and place selection, then move to computation, assignment 
 
 ## 4. Types, signatures and calls
 
+[Types and implementations](types.en.md) — exact native types, library-backed numbers and their implementation code.
+
 | Form | Action |
 | --- | --- |
 | `T: name value` | Describe a place requiring T and its initializer; in CODE, execute the declaration. |

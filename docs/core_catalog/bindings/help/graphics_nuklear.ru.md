@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_4751e2be561dd940"></a>
 ## `nk__begin`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API const struct nk_command * nk__begin ( struct nk_context * )
@@ -25,10 +27,10 @@ const struct nk_command* nk__begin(struct nk_context*);
 
 **Результат:** pointer команды рисования, указывающий на первую команду в списке команд рисования
 
-**Форма вызова:**
+**Форма вызова [`nk__begin`](../ui.lm2#L1394):**
 
 ```lm2
-ui\nuklear\nk__begin(arg1 := input_arg1)
+ui\nuklear\nk__begin(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -41,10 +43,10 @@ ui\nuklear\nk__begin(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_buffer *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_buffer_aaefcaaa02` | — |
 
 ```c
 NK_API const struct nk_draw_command * nk__draw_begin ( const struct nk_context * , const struct nk_buffer * )
@@ -58,10 +60,10 @@ const struct nk_draw_command* nk__draw_begin(const struct nk_context*, const str
 
 **Результат:** pointer команды рисования vertex, указывающий на первую команду внутри command buffer рисования vertex
 
-**Форма вызова:**
+**Форма вызова [`nk__draw_begin`](../ui.lm2#L2314):**
 
 ```lm2
-ui\nuklear\nk__draw_begin(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk__draw_begin(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -74,10 +76,10 @@ ui\nuklear\nk__draw_begin(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_buffer *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] Pointer на инициализированный nk_context в конце frame. |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_buffer_aaefcaaa02` | [in] Pointer на vertex draw command buffer, ранее заполненный nk_convert. |
 
 ```c
 NK_API const struct nk_draw_command * nk__draw_end ( const struct nk_context * , const struct nk_buffer * )
@@ -97,15 +99,15 @@ const struct nk_draw_command* nk__draw_end(const struct nk_context *ctx, const s
 parameter | Описание
 ------------|----------------------------------------------------------- pointer команды отрисовки vertex, указывающий на конец последней команды отрисовки vertex внутри command buffer отрисовки vertex
 
-**Форма вызова:**
+**Форма вызова [`nk__draw_end`](../ui.lm2#L2325):**
 
 ```lm2
-ui\nuklear\nk__draw_end(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk__draw_end(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:1316](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1316) · [nuklear.h:1333](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1333)
+Источник: [nuklear.h:1316](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1316) · [nuklear.h:1333](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1333) · [nuklear.h:1327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L1327) · [nuklear.h:1328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L1328)
 
 
 <a id="method-capi_c66e3e7d0f41a2f9"></a>
@@ -113,10 +115,10 @@ ui\nuklear\nk__draw_end(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_buffer *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_draw_list_2065909271` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_buffer_aaefcaaa02` | — |
 
 ```c
 NK_API const struct nk_draw_command * nk__draw_list_begin ( const struct nk_draw_list * , const struct nk_buffer * )
@@ -126,10 +128,10 @@ NK_API const struct nk_draw_command * nk__draw_list_begin ( const struct nk_draw
 
 **Native result:** `const struct nk_draw_command *`.
 
-**Форма вызова:**
+**Форма вызова [`nk__draw_list_begin`](../ui.lm2#L2446):**
 
 ```lm2
-ui\nuklear\nk__draw_list_begin(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk__draw_list_begin(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -142,10 +144,10 @@ ui\nuklear\nk__draw_list_begin(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_buffer *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_draw_list_2065909271` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_buffer_aaefcaaa02` | — |
 
 ```c
 NK_API const struct nk_draw_command * nk__draw_list_end ( const struct nk_draw_list * , const struct nk_buffer * )
@@ -153,10 +155,10 @@ NK_API const struct nk_draw_command * nk__draw_list_end ( const struct nk_draw_l
 
 **Native result:** `const struct nk_draw_command *`.
 
-**Форма вызова:**
+**Форма вызова [`nk__draw_list_end`](../ui.lm2#L2452):**
 
 ```lm2
-ui\nuklear\nk__draw_list_end(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk__draw_list_end(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -171,11 +173,11 @@ ui\nuklear\nk__draw_list_end(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_draw_command *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_buffer *` | Параметр исходного C-объявления. |
-| `arg3` | `const struct nk_draw_list *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_draw_command_e0dfcf9ac2` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_buffer_aaefcaaa02` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_struct_nk_draw_list_2065909271` | — |
 
 ```c
 NK_API const struct nk_draw_command * nk__draw_list_next ( const struct nk_draw_command * , const struct nk_buffer * , const struct nk_draw_list * )
@@ -183,10 +185,10 @@ NK_API const struct nk_draw_command * nk__draw_list_next ( const struct nk_draw_
 
 **Native result:** `const struct nk_draw_command *`.
 
-**Форма вызова:**
+**Форма вызова [`nk__draw_list_next`](../ui.lm2#L2416):**
 
 ```lm2
-ui\nuklear\nk__draw_list_next(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk__draw_list_next(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -201,11 +203,11 @@ ui\nuklear\nk__draw_list_next(arg1 := input_arg1; arg2 := input_arg2; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_draw_command *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_buffer *` | Параметр исходного C-объявления. |
-| `arg3` | `const struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_draw_command_e0dfcf9ac2` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_buffer_aaefcaaa02` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | — |
 
 ```c
 NK_API const struct nk_draw_command * nk__draw_next ( const struct nk_draw_command * , const struct nk_buffer * , const struct nk_context * )
@@ -224,10 +226,10 @@ parameter | Описание
 
 **Результат:** pointer команды рисования vertex, указывающий на конец последней команды рисования vertex внутри command buffer рисования vertex
 
-**Форма вызова:**
+**Форма вызова [`nk__draw_next`](../ui.lm2#L2433):**
 
 ```lm2
-ui\nuklear\nk__draw_next(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -240,10 +242,10 @@ ui\nuklear\nk__draw_next(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_command *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_command_3b4dc25d77` | — |
 
 ```c
 NK_API const struct nk_command * nk__next ( struct nk_context * , const struct nk_command * )
@@ -257,10 +259,10 @@ const struct nk_command* nk__next(struct nk_context*, const struct nk_command*);
 
 **Результат:** pointer команды рисования, указывающий на следующую команду в списке команд рисования
 
-**Форма вызова:**
+**Форма вызова [`nk__next`](../ui.lm2#L4488):**
 
 ```lm2
-ui\nuklear\nk__next(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk__next(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -273,12 +275,12 @@ ui\nuklear\nk__next(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `title` | `const char *` | [in] \| Заголовок и идентификатор окна. Должен быть постоянным во всех frame, чтобы идентифицировать окно. |
-| `bounds` | `struct nk_rect` | [in] \| Исходное положение и размер окна. Однако, если вы не определили `NK_WINDOW_SCALABLE` или `NK_WINDOW_MOVABLE`, вы можете установить положение и размер окна для каждого frame. |
-| `flags` | `nk_flags` | [in] \| flag окон, определенные в разделе nk_panel_flags, с рядом различных вариантов поведения окон. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Заголовок и идентификатор окна. Должен быть постоянным во всех frame, чтобы идентифицировать окно. |
+| `bounds` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | [in] \| Исходное положение и размер окна. Однако, если вы не определили `NK_WINDOW_SCALABLE` или `NK_WINDOW_MOVABLE`, вы можете установить положение и размер окна для каждого frame. |
+| `flags` | `c.nk_flags` | [in] \| flag окон, определенные в разделе nk_panel_flags, с рядом различных вариантов поведения окон. |
 
 ```c
 NK_API nk_bool nk_begin ( struct nk_context * ctx , const char * title , struct nk_rect bounds , nk_flags flags )
@@ -316,10 +318,10 @@ calculator(struct nk_context *ctx)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_begin`](../ui.lm2#L5488):**
 
 ```lm2
-ui\nuklear\nk_begin(ctx := input_ctx; title := input_title; bounds := input_bounds; flags := input_flags)
+ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -332,13 +334,13 @@ ui\nuklear\nk_begin(ctx := input_ctx; title := input_title; bounds := input_boun
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна. Должен быть постоянным во всех frame, чтобы идентифицировать окно. |
-| `title` | `const char *` | [in] \| Заголовок окна отображается внутри заголовка, если установлен flag `NK_WINDOW_TITLE` или `NK_WINDOW_CLOSABLE` или `NK_WINDOW_MINIMIZED`. |
-| `bounds` | `struct nk_rect` | [in] \| Исходное положение и размер окна. Однако, если вы не определили `NK_WINDOW_SCALABLE` или `NK_WINDOW_MOVABLE`, вы можете установить положение и размер окна для каждого frame. |
-| `flags` | `nk_flags` | [in] \| flag окон, определенные в разделе nk_panel_flags, с рядом различных вариантов поведения окон. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна. Должен быть постоянным во всех frame, чтобы идентифицировать окно. |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Заголовок окна отображается внутри заголовка, если установлен flag `NK_WINDOW_TITLE` или `NK_WINDOW_CLOSABLE` или `NK_WINDOW_MINIMIZED`. |
+| `bounds` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | [in] \| Исходное положение и размер окна. Однако, если вы не определили `NK_WINDOW_SCALABLE` или `NK_WINDOW_MOVABLE`, вы можете установить положение и размер окна для каждого frame. |
+| `flags` | `c.nk_flags` | [in] \| flag окон, определенные в разделе nk_panel_flags, с рядом различных вариантов поведения окон. |
 
 ```c
 NK_API nk_bool nk_begin_titled ( struct nk_context * ctx , const char * name , const char * title , struct nk_rect bounds , nk_flags flags )
@@ -357,10 +359,10 @@ parameter | Описание
 
 **Результат:** `true(1)`, если окно может быть заполнено виджетами с этого момента до `nk_end` или `false(0)` в противном случае, например, если оно свернуто.
 
-**Форма вызова:**
+**Форма вызова [`nk_begin_titled`](../ui.lm2#L4213):**
 
 ```lm2
-ui\nuklear\nk_begin_titled(ctx := input_ctx; name := input_name; title := input_title; bounds := input_bounds; flags := input_flags)
+ui\nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -373,9 +375,9 @@ ui\nuklear\nk_begin_titled(ctx := input_ctx; name := input_name; title := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_buffer *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | — |
 
 ```c
 NK_API void nk_buffer_clear ( struct nk_buffer * )
@@ -383,10 +385,10 @@ NK_API void nk_buffer_clear ( struct nk_buffer * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_buffer_clear`](../ui.lm2#L1329):**
 
 ```lm2
-ui\nuklear\nk_buffer_clear(arg1 := input_arg1)
+ui\nuklear\nk_buffer_clear(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -401,9 +403,9 @@ ui\nuklear\nk_buffer_clear(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_buffer *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | — |
 
 ```c
 NK_API void nk_buffer_free ( struct nk_buffer * )
@@ -411,10 +413,10 @@ NK_API void nk_buffer_free ( struct nk_buffer * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_buffer_free`](../ui.lm2#L1334):**
 
 ```lm2
-ui\nuklear\nk_buffer_free(arg1 := input_arg1)
+ui\nuklear\nk_buffer_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -429,10 +431,10 @@ ui\nuklear\nk_buffer_free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_memory_status *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_buffer *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_memory_status_7497048c18` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_buffer_aaefcaaa02` | — |
 
 ```c
 NK_API void nk_buffer_info ( struct nk_memory_status * , const struct nk_buffer * )
@@ -440,10 +442,10 @@ NK_API void nk_buffer_info ( struct nk_memory_status * , const struct nk_buffer 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_buffer_info`](../ui.lm2#L7213):**
 
 ```lm2
-ui\nuklear\nk_buffer_info(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_buffer_info(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -458,11 +460,11 @@ ui\nuklear\nk_buffer_info(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_buffer *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_allocator *` | Параметр исходного C-объявления. |
-| `size` | `nk_size` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_allocator_9391326308` | — |
+| `size` | `c.nk_size` | — |
 
 ```c
 NK_API void nk_buffer_init ( struct nk_buffer * , const struct nk_allocator * , nk_size size )
@@ -470,10 +472,10 @@ NK_API void nk_buffer_init ( struct nk_buffer * , const struct nk_allocator * , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_buffer_init`](../ui.lm2#L2729):**
 
 ```lm2
-ui\nuklear\nk_buffer_init(arg1 := input_arg1; arg2 := input_arg2; size := input_size)
+ui\nuklear\nk_buffer_init(input_arg1 input_arg2 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -488,9 +490,9 @@ ui\nuklear\nk_buffer_init(arg1 := input_arg1; arg2 := input_arg2; size := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_buffer *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | — |
 
 ```c
 NK_API void nk_buffer_init_default ( struct nk_buffer * )
@@ -498,10 +500,10 @@ NK_API void nk_buffer_init_default ( struct nk_buffer * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_buffer_init_default`](../ui.lm2#L1339):**
 
 ```lm2
-ui\nuklear\nk_buffer_init_default(arg1 := input_arg1)
+ui\nuklear\nk_buffer_init_default(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -516,11 +518,11 @@ ui\nuklear\nk_buffer_init_default(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_buffer *` | Параметр исходного C-объявления. |
-| `memory` | `void *` | Параметр исходного C-объявления. |
-| `size` | `nk_size` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | — |
+| `memory` | `@` | — |
+| `size` | `c.nk_size` | — |
 
 ```c
 NK_API void nk_buffer_init_fixed ( struct nk_buffer * , void * memory , nk_size size )
@@ -528,10 +530,10 @@ NK_API void nk_buffer_init_fixed ( struct nk_buffer * , void * memory , nk_size 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_buffer_init_fixed`](../ui.lm2#L2776):**
 
 ```lm2
-ui\nuklear\nk_buffer_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size)
+ui\nuklear\nk_buffer_init_fixed(input_arg1 input_memory input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -546,10 +548,10 @@ ui\nuklear\nk_buffer_init_fixed(arg1 := input_arg1; memory := input_memory; size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_buffer *` | Параметр исходного C-объявления. |
-| `type` | `enum nk_buffer_allocation_type` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | — |
+| `type` | `c.lmx_graphics_nuklear_enum_nk_buffer_allocation_type_65e8a45e01` | — |
 
 ```c
 NK_API void nk_buffer_mark ( struct nk_buffer * , enum nk_buffer_allocation_type type )
@@ -557,10 +559,10 @@ NK_API void nk_buffer_mark ( struct nk_buffer * , enum nk_buffer_allocation_type
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_buffer_mark`](../ui.lm2#L2757):**
 
 ```lm2
-ui\nuklear\nk_buffer_mark(arg1 := input_arg1; type := input_type)
+ui\nuklear\nk_buffer_mark(input_arg1 input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -575,9 +577,9 @@ ui\nuklear\nk_buffer_mark(arg1 := input_arg1; type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_buffer *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | — |
 
 ```c
 NK_API void * nk_buffer_memory ( struct nk_buffer * )
@@ -585,10 +587,10 @@ NK_API void * nk_buffer_memory ( struct nk_buffer * )
 
 **Native result:** `void *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_buffer_memory`](../ui.lm2#L1321):**
 
 ```lm2
-ui\nuklear\nk_buffer_memory(arg1 := input_arg1)
+ui\nuklear\nk_buffer_memory(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -603,9 +605,9 @@ ui\nuklear\nk_buffer_memory(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_buffer *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_buffer_aaefcaaa02` | — |
 
 ```c
 NK_API const void * nk_buffer_memory_const ( const struct nk_buffer * )
@@ -613,10 +615,10 @@ NK_API const void * nk_buffer_memory_const ( const struct nk_buffer * )
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_buffer_memory_const`](../ui.lm2#L1036):**
 
 ```lm2
-ui\nuklear\nk_buffer_memory_const(arg1 := input_arg1)
+ui\nuklear\nk_buffer_memory_const(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -631,13 +633,13 @@ ui\nuklear\nk_buffer_memory_const(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_buffer *` | Параметр исходного C-объявления. |
-| `type` | `enum nk_buffer_allocation_type` | Параметр исходного C-объявления. |
-| `memory` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `nk_size` | Параметр исходного C-объявления. |
-| `align` | `nk_size` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | — |
+| `type` | `c.lmx_graphics_nuklear_enum_nk_buffer_allocation_type_65e8a45e01` | — |
+| `memory` | `c.lmx_graphics_nuklear_readonly_void_356a713573` | — |
+| `size` | `c.nk_size` | — |
+| `align` | `c.nk_size` | — |
 
 ```c
 NK_API void nk_buffer_push ( struct nk_buffer * , enum nk_buffer_allocation_type type , const void * memory , nk_size size , nk_size align )
@@ -645,10 +647,10 @@ NK_API void nk_buffer_push ( struct nk_buffer * , enum nk_buffer_allocation_type
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_buffer_push`](../ui.lm2#L2746):**
 
 ```lm2
-ui\nuklear\nk_buffer_push(arg1 := input_arg1; type := input_type; memory := input_memory; size := input_size; align := input_align)
+ui\nuklear\nk_buffer_push(input_arg1 input_type input_memory input_size input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -663,10 +665,10 @@ ui\nuklear\nk_buffer_push(arg1 := input_arg1; type := input_type; memory := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_buffer *` | Параметр исходного C-объявления. |
-| `type` | `enum nk_buffer_allocation_type` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | — |
+| `type` | `c.lmx_graphics_nuklear_enum_nk_buffer_allocation_type_65e8a45e01` | — |
 
 ```c
 NK_API void nk_buffer_reset ( struct nk_buffer * , enum nk_buffer_allocation_type type )
@@ -674,10 +676,10 @@ NK_API void nk_buffer_reset ( struct nk_buffer * , enum nk_buffer_allocation_typ
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_buffer_reset`](../ui.lm2#L2763):**
 
 ```lm2
-ui\nuklear\nk_buffer_reset(arg1 := input_arg1; type := input_type)
+ui\nuklear\nk_buffer_reset(input_arg1 input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -692,9 +694,9 @@ ui\nuklear\nk_buffer_reset(arg1 := input_arg1; type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_buffer *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_buffer_aaefcaaa02` | — |
 
 ```c
 NK_API nk_size nk_buffer_total ( const struct nk_buffer * )
@@ -702,10 +704,10 @@ NK_API nk_size nk_buffer_total ( const struct nk_buffer * )
 
 **Native result:** `nk_size`.
 
-**Форма вызова:**
+**Форма вызова [`nk_buffer_total`](../ui.lm2#L1045):**
 
 ```lm2
-ui\nuklear\nk_buffer_total(arg1 := input_arg1)
+ui\nuklear\nk_buffer_total(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -720,10 +722,10 @@ ui\nuklear\nk_buffer_total(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API nk_bool nk_button_color ( struct nk_context * , struct nk_color )
@@ -751,10 +753,10 @@ NK_API nk_bool nk_button_color ( struct nk_context * , struct nk_color )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_color`](../ui.lm2#L5665):**
 
 ```lm2
-ui\nuklear\nk_button_color(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_button_color(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -769,10 +771,10 @@ ui\nuklear\nk_button_color(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `img` | `struct nk_image` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `img` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
 
 ```c
 NK_API nk_bool nk_button_image ( struct nk_context * , struct nk_image img )
@@ -780,10 +782,10 @@ NK_API nk_bool nk_button_image ( struct nk_context * , struct nk_image img )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_image`](../ui.lm2#L4970):**
 
 ```lm2
-ui\nuklear\nk_button_image(arg1 := input_arg1; img := input_img)
+ui\nuklear\nk_button_image(input_arg1 input_img)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -798,12 +800,12 @@ ui\nuklear\nk_button_image(arg1 := input_arg1; img := input_img)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `img` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `text_alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `img` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `text_alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_button_image_label ( struct nk_context * , struct nk_image img , const char * , nk_flags text_alignment )
@@ -811,10 +813,10 @@ NK_API nk_bool nk_button_image_label ( struct nk_context * , struct nk_image img
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_image_label`](../ui.lm2#L5465):**
 
 ```lm2
-ui\nuklear\nk_button_image_label(arg1 := input_arg1; img := input_img; arg3 := input_arg3; text_alignment := input_text_alignment)
+ui\nuklear\nk_button_image_label(input_arg1 input_img input_arg3 input_text_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -829,13 +831,13 @@ ui\nuklear\nk_button_image_label(arg1 := input_arg1; img := input_img; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_style_button *` | Параметр исходного C-объявления. |
-| `img` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg4` | `const char *` | Параметр исходного C-объявления. |
-| `text_alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_style_button_b60e51d0fa` | — |
+| `img` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg4` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `text_alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_button_image_label_styled ( struct nk_context * , const struct nk_style_button * , struct nk_image img , const char * , nk_flags text_alignment )
@@ -843,10 +845,10 @@ NK_API nk_bool nk_button_image_label_styled ( struct nk_context * , const struct
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_image_label_styled`](../ui.lm2#L5587):**
 
 ```lm2
-ui\nuklear\nk_button_image_label_styled(arg1 := input_arg1; arg2 := input_arg2; img := input_img; arg4 := input_arg4; text_alignment := input_text_alignment)
+ui\nuklear\nk_button_image_label_styled(input_arg1 input_arg2 input_img input_arg4 input_text_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -861,11 +863,11 @@ ui\nuklear\nk_button_image_label_styled(arg1 := input_arg1; arg2 := input_arg2; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_style_button *` | Параметр исходного C-объявления. |
-| `img` | `struct nk_image` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_style_button_b60e51d0fa` | — |
+| `img` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
 
 ```c
 NK_API nk_bool nk_button_image_styled ( struct nk_context * , const struct nk_style_button * , struct nk_image img )
@@ -873,10 +875,10 @@ NK_API nk_bool nk_button_image_styled ( struct nk_context * , const struct nk_st
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_image_styled`](../ui.lm2#L4814):**
 
 ```lm2
-ui\nuklear\nk_button_image_styled(arg1 := input_arg1; arg2 := input_arg2; img := input_img)
+ui\nuklear\nk_button_image_styled(input_arg1 input_arg2 input_img)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -891,13 +893,13 @@ ui\nuklear\nk_button_image_styled(arg1 := input_arg1; arg2 := input_arg2; img :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `img` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `img` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_button_image_text ( struct nk_context * , struct nk_image img , const char * , int , nk_flags alignment )
@@ -905,10 +907,10 @@ NK_API nk_bool nk_button_image_text ( struct nk_context * , struct nk_image img 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_image_text`](../ui.lm2#L5890):**
 
 ```lm2
-ui\nuklear\nk_button_image_text(arg1 := input_arg1; img := input_img; arg3 := input_arg3; arg4 := input_arg4; alignment := input_alignment)
+ui\nuklear\nk_button_image_text(input_arg1 input_img input_arg3 input_arg4 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -923,14 +925,14 @@ ui\nuklear\nk_button_image_text(arg1 := input_arg1; img := input_img; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_style_button *` | Параметр исходного C-объявления. |
-| `img` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg4` | `const char *` | Параметр исходного C-объявления. |
-| `arg5` | `int` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_style_button_b60e51d0fa` | — |
+| `img` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg4` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg5` | `int` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_button_image_text_styled ( struct nk_context * , const struct nk_style_button * , struct nk_image img , const char * , int , nk_flags alignment )
@@ -938,10 +940,10 @@ NK_API nk_bool nk_button_image_text_styled ( struct nk_context * , const struct 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_image_text_styled`](../ui.lm2#L5721):**
 
 ```lm2
-ui\nuklear\nk_button_image_text_styled(arg1 := input_arg1; arg2 := input_arg2; img := input_img; arg4 := input_arg4; arg5 := input_arg5; alignment := input_alignment)
+ui\nuklear\nk_button_image_text_styled(input_arg1 input_arg2 input_img input_arg4 input_arg5 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -956,10 +958,10 @@ ui\nuklear\nk_button_image_text_styled(arg1 := input_arg1; arg2 := input_arg2; i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
 
 ```c
 NK_API nk_bool nk_button_label ( struct nk_context * , const char * title )
@@ -987,10 +989,10 @@ for (i = 0; i < 16; ++i) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_label`](../ui.lm2#L5976):**
 
 ```lm2
-ui\nuklear\nk_button_label(arg1 := input_arg1; title := input_title)
+ui\nuklear\nk_button_label(input_arg1 input_title)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1005,11 +1007,11 @@ ui\nuklear\nk_button_label(arg1 := input_arg1; title := input_title)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_style_button *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_style_button_b60e51d0fa` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
 
 ```c
 NK_API nk_bool nk_button_label_styled ( struct nk_context * , const struct nk_style_button * , const char * title )
@@ -1017,10 +1019,10 @@ NK_API nk_bool nk_button_label_styled ( struct nk_context * , const struct nk_st
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_label_styled`](../ui.lm2#L3375):**
 
 ```lm2
-ui\nuklear\nk_button_label_styled(arg1 := input_arg1; arg2 := input_arg2; title := input_title)
+ui\nuklear\nk_button_label_styled(input_arg1 input_arg2 input_title)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1035,9 +1037,9 @@ ui\nuklear\nk_button_label_styled(arg1 := input_arg1; arg2 := input_arg2; title 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API nk_bool nk_button_pop_behavior ( struct nk_context * )
@@ -1045,10 +1047,10 @@ NK_API nk_bool nk_button_pop_behavior ( struct nk_context * )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_pop_behavior`](../ui.lm2#L1403):**
 
 ```lm2
-ui\nuklear\nk_button_pop_behavior(arg1 := input_arg1)
+ui\nuklear\nk_button_pop_behavior(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1063,10 +1065,10 @@ ui\nuklear\nk_button_pop_behavior(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_button_behavior` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_button_behavior_3aa5f9e828` | — |
 
 ```c
 NK_API nk_bool nk_button_push_behavior ( struct nk_context * , enum nk_button_behavior )
@@ -1074,10 +1076,10 @@ NK_API nk_bool nk_button_push_behavior ( struct nk_context * , enum nk_button_be
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_push_behavior`](../ui.lm2#L5222):**
 
 ```lm2
-ui\nuklear\nk_button_push_behavior(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_button_push_behavior(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1092,10 +1094,10 @@ ui\nuklear\nk_button_push_behavior(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_button_behavior` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_button_behavior_3aa5f9e828` | — |
 
 ```c
 NK_API void nk_button_set_behavior ( struct nk_context * , enum nk_button_behavior )
@@ -1123,10 +1125,10 @@ NK_API void nk_button_set_behavior ( struct nk_context * , enum nk_button_behavi
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_set_behavior`](../ui.lm2#L5232):**
 
 ```lm2
-ui\nuklear\nk_button_set_behavior(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_button_set_behavior(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1141,10 +1143,10 @@ ui\nuklear\nk_button_set_behavior(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
 
 ```c
 NK_API nk_bool nk_button_symbol ( struct nk_context * , enum nk_symbol_type )
@@ -1172,10 +1174,10 @@ nk_button_symbol(ctx, NK_SYMBOL_TRIANGLE_LEFT);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_symbol`](../ui.lm2#L5104):**
 
 ```lm2
-ui\nuklear\nk_button_symbol(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_button_symbol(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1190,12 +1192,12 @@ ui\nuklear\nk_button_symbol(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `text_alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `text_alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_button_symbol_label ( struct nk_context * , enum nk_symbol_type , const char * , nk_flags text_alignment )
@@ -1223,10 +1225,10 @@ if (nk_tree_push(ctx, NK_TREE_NODE, "Basic", NK_MINIMIZED))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_symbol_label`](../ui.lm2#L3422):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; text_alignment := input_text_alignment)
+ui\nuklear\nk_button_symbol_label(input_arg1 input_arg2 input_arg3 input_text_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1241,13 +1243,13 @@ ui\nuklear\nk_button_symbol_label(arg1 := input_arg1; arg2 := input_arg2; arg3 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `style` | `const struct nk_style_button *` | Параметр исходного C-объявления. |
-| `symbol` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `style` | `c.lmx_graphics_nuklear_readonly_struct_nk_style_button_b60e51d0fa` | — |
+| `symbol` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_button_symbol_label_styled ( struct nk_context * ctx , const struct nk_style_button * style , enum nk_symbol_type symbol , const char * title , nk_flags align )
@@ -1255,10 +1257,10 @@ NK_API nk_bool nk_button_symbol_label_styled ( struct nk_context * ctx , const s
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_symbol_label_styled`](../ui.lm2#L3587):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_label_styled(ctx := input_ctx; style := input_style; symbol := input_symbol; title := input_title; align := input_align)
+ui\nuklear\nk_button_symbol_label_styled(input_ctx input_style input_symbol input_title input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1273,11 +1275,11 @@ ui\nuklear\nk_button_symbol_label_styled(ctx := input_ctx; style := input_style;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_style_button *` | Параметр исходного C-объявления. |
-| `arg3` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_style_button_b60e51d0fa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
 
 ```c
 NK_API nk_bool nk_button_symbol_styled ( struct nk_context * , const struct nk_style_button * , enum nk_symbol_type )
@@ -1285,10 +1287,10 @@ NK_API nk_bool nk_button_symbol_styled ( struct nk_context * , const struct nk_s
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_symbol_styled`](../ui.lm2#L5569):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_styled(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_button_symbol_styled(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1303,13 +1305,13 @@ ui\nuklear\nk_button_symbol_styled(arg1 := input_arg1; arg2 := input_arg2; arg3 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_button_symbol_text ( struct nk_context * , enum nk_symbol_type , const char * , int , nk_flags alignment )
@@ -1317,10 +1319,10 @@ NK_API nk_bool nk_button_symbol_text ( struct nk_context * , enum nk_symbol_type
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_symbol_text`](../ui.lm2#L4272):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; alignment := input_alignment)
+ui\nuklear\nk_button_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1335,14 +1337,14 @@ ui\nuklear\nk_button_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_style_button *` | Параметр исходного C-объявления. |
-| `arg3` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `arg4` | `const char *` | Параметр исходного C-объявления. |
-| `arg5` | `int` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_style_button_b60e51d0fa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `arg4` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg5` | `int` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_button_symbol_text_styled ( struct nk_context * , const struct nk_style_button * , enum nk_symbol_type , const char * , int , nk_flags alignment )
@@ -1350,10 +1352,10 @@ NK_API nk_bool nk_button_symbol_text_styled ( struct nk_context * , const struct
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_symbol_text_styled`](../ui.lm2#L5607):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_text_styled(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; alignment := input_alignment)
+ui\nuklear\nk_button_symbol_text_styled(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1368,11 +1370,11 @@ ui\nuklear\nk_button_symbol_text_styled(arg1 := input_arg1; arg2 := input_arg2; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
 
 ```c
 NK_API nk_bool nk_button_text ( struct nk_context * , const char * title , int len )
@@ -1400,10 +1402,10 @@ NK_API nk_bool nk_button_text ( struct nk_context * , const char * title , int l
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_text`](../ui.lm2#L5311):**
 
 ```lm2
-ui\nuklear\nk_button_text(arg1 := input_arg1; title := input_title; len := input_len)
+ui\nuklear\nk_button_text(input_arg1 input_title input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1418,12 +1420,12 @@ ui\nuklear\nk_button_text(arg1 := input_arg1; title := input_title; len := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_style_button *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_style_button_b60e51d0fa` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
 
 ```c
 NK_API nk_bool nk_button_text_styled ( struct nk_context * , const struct nk_style_button * , const char * title , int len )
@@ -1431,10 +1433,10 @@ NK_API nk_bool nk_button_text_styled ( struct nk_context * , const struct nk_sty
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_button_text_styled`](../ui.lm2#L5092):**
 
 ```lm2
-ui\nuklear\nk_button_text_styled(arg1 := input_arg1; arg2 := input_arg2; title := input_title; len := input_len)
+ui\nuklear\nk_button_text_styled(input_arg1 input_arg2 input_title input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1449,13 +1451,13 @@ ui\nuklear\nk_button_text_styled(arg1 := input_arg1; arg2 := input_arg2; title :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const enum nk_chart_type` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `min_value` | `float` | Параметр исходного C-объявления. |
-| `max_value` | `float` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_enum_nk_chart_type_d69d148ddd` | — |
+| `count` | `int` | — |
+| `min_value` | `float` | — |
+| `max_value` | `float` | — |
 
 ```c
 NK_API void nk_chart_add_slot ( struct nk_context * ctx , const enum nk_chart_type , int count , float min_value , float max_value )
@@ -1483,10 +1485,10 @@ if (nk_chart_begin(ctx, NK_CHART_COLUMN, 32, 0.0f, 1.0f)) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_chart_add_slot`](../ui.lm2#L4230):**
 
 ```lm2
-ui\nuklear\nk_chart_add_slot(ctx := input_ctx; arg2 := input_arg2; count := input_count; min_value := input_min_value; max_value := input_max_value)
+ui\nuklear\nk_chart_add_slot(input_ctx input_arg2 input_count input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1501,15 +1503,15 @@ ui\nuklear\nk_chart_add_slot(ctx := input_ctx; arg2 := input_arg2; count := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const enum nk_chart_type` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_color` | Параметр исходного C-объявления. |
-| `active` | `struct nk_color` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `min_value` | `float` | Параметр исходного C-объявления. |
-| `max_value` | `float` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_enum_nk_chart_type_d69d148ddd` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `active` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `count` | `int` | — |
+| `min_value` | `float` | — |
+| `max_value` | `float` | — |
 
 ```c
 NK_API void nk_chart_add_slot_colored ( struct nk_context * ctx , const enum nk_chart_type , struct nk_color , struct nk_color active , int count , float min_value , float max_value )
@@ -1537,10 +1539,10 @@ if (nk_chart_begin_colored(ctx, NK_CHART_LINES, nk_rgb(255,0,0), nk_rgb(150,0,0)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_chart_add_slot_colored`](../ui.lm2#L3221):**
 
 ```lm2
-ui\nuklear\nk_chart_add_slot_colored(ctx := input_ctx; arg2 := input_arg2; arg3 := input_arg3; active := input_active; count := input_count; min_value := input_min_value; max_value := input_max_value)
+ui\nuklear\nk_chart_add_slot_colored(input_ctx input_arg2 input_arg3 input_active input_count input_min_value input_max_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1555,13 +1557,13 @@ ui\nuklear\nk_chart_add_slot_colored(ctx := input_ctx; arg2 := input_arg2; arg3 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_chart_type` | Параметр исходного C-объявления. |
-| `num` | `int` | Параметр исходного C-объявления. |
-| `min` | `float` | Параметр исходного C-объявления. |
-| `max` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_chart_type_bec7e23821` | — |
+| `num` | `int` | — |
+| `min` | `float` | — |
+| `max` | `float` | — |
 
 ```c
 NK_API nk_bool nk_chart_begin ( struct nk_context * , enum nk_chart_type , int num , float min , float max )
@@ -1589,10 +1591,10 @@ NK_API nk_bool nk_chart_begin ( struct nk_context * , enum nk_chart_type , int n
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_chart_begin`](../ui.lm2#L4403):**
 
 ```lm2
-ui\nuklear\nk_chart_begin(arg1 := input_arg1; arg2 := input_arg2; num := input_num; min := input_min; max := input_max)
+ui\nuklear\nk_chart_begin(input_arg1 input_arg2 input_num input_min input_max)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1607,15 +1609,15 @@ ui\nuklear\nk_chart_begin(arg1 := input_arg1; arg2 := input_arg2; num := input_n
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_chart_type` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_color` | Параметр исходного C-объявления. |
-| `active` | `struct nk_color` | Параметр исходного C-объявления. |
-| `num` | `int` | Параметр исходного C-объявления. |
-| `min` | `float` | Параметр исходного C-объявления. |
-| `max` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_chart_type_bec7e23821` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `active` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `num` | `int` | — |
+| `min` | `float` | — |
+| `max` | `float` | — |
 
 ```c
 NK_API nk_bool nk_chart_begin_colored ( struct nk_context * , enum nk_chart_type , struct nk_color , struct nk_color active , int num , float min , float max )
@@ -1643,10 +1645,10 @@ if (nk_chart_begin_colored(ctx, NK_CHART_LINES, nk_rgb(255,0,0), nk_rgb(150,0,0)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_chart_begin_colored`](../ui.lm2#L3243):**
 
 ```lm2
-ui\nuklear\nk_chart_begin_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active; num := input_num; min := input_min; max := input_max)
+ui\nuklear\nk_chart_begin_colored(input_arg1 input_arg2 input_arg3 input_active input_num input_min input_max)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1661,9 +1663,9 @@ ui\nuklear\nk_chart_begin_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_chart_end ( struct nk_context * )
@@ -1691,10 +1693,10 @@ nk_progress(ctx, &mprog, 100, NK_MODIFIABLE);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_chart_end`](../ui.lm2#L1441):**
 
 ```lm2
-ui\nuklear\nk_chart_end(arg1 := input_arg1)
+ui\nuklear\nk_chart_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1709,10 +1711,10 @@ ui\nuklear\nk_chart_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `float` | — |
 
 ```c
 NK_API nk_flags nk_chart_push ( struct nk_context * , float )
@@ -1740,10 +1742,10 @@ nk_layout_row_push(ctx, 70);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_chart_push`](../ui.lm2#L6319):**
 
 ```lm2
-ui\nuklear\nk_chart_push(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_chart_push(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1758,11 +1760,11 @@ ui\nuklear\nk_chart_push(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `float` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `float` | — |
+| `arg3` | `int` | — |
 
 ```c
 NK_API nk_flags nk_chart_push_slot ( struct nk_context * , float , int )
@@ -1790,10 +1792,10 @@ nk_chart_end(ctx);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_chart_push_slot`](../ui.lm2#L6437):**
 
 ```lm2
-ui\nuklear\nk_chart_push_slot(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_chart_push_slot(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1808,12 +1810,12 @@ ui\nuklear\nk_chart_push_slot(arg1 := input_arg1; arg2 := input_arg2; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `flags` | `unsigned int` | Параметр исходного C-объявления. |
-| `value` | `unsigned int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `flags` | `unsigned` | — |
+| `value` | `unsigned` | — |
 
 ```c
 NK_API unsigned nk_check_flags_label ( struct nk_context * , const char * , unsigned int flags , unsigned int value )
@@ -1821,10 +1823,10 @@ NK_API unsigned nk_check_flags_label ( struct nk_context * , const char * , unsi
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`nk_check_flags_label`](../ui.lm2#L3834):**
 
 ```lm2
-ui\nuklear\nk_check_flags_label(arg1 := input_arg1; arg2 := input_arg2; flags := input_flags; value := input_value)
+ui\nuklear\nk_check_flags_label(input_arg1 input_arg2 input_flags input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1839,13 +1841,13 @@ ui\nuklear\nk_check_flags_label(arg1 := input_arg1; arg2 := input_arg2; flags :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `flags` | `unsigned int` | Параметр исходного C-объявления. |
-| `value` | `unsigned int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `flags` | `unsigned` | — |
+| `value` | `unsigned` | — |
 
 ```c
 NK_API unsigned nk_check_flags_text ( struct nk_context * , const char * , int , unsigned int flags , unsigned int value )
@@ -1853,10 +1855,10 @@ NK_API unsigned nk_check_flags_text ( struct nk_context * , const char * , int ,
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`nk_check_flags_text`](../ui.lm2#L4988):**
 
 ```lm2
-ui\nuklear\nk_check_flags_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; flags := input_flags; value := input_value)
+ui\nuklear\nk_check_flags_text(input_arg1 input_arg2 input_arg3 input_flags input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1871,11 +1873,11 @@ ui\nuklear\nk_check_flags_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `active` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `active` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_check_label ( struct nk_context * , const char * , nk_bool active )
@@ -1883,10 +1885,10 @@ NK_API nk_bool nk_check_label ( struct nk_context * , const char * , nk_bool act
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_check_label`](../ui.lm2#L4775):**
 
 ```lm2
-ui\nuklear\nk_check_label(arg1 := input_arg1; arg2 := input_arg2; active := input_active)
+ui\nuklear\nk_check_label(input_arg1 input_arg2 input_active)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1901,12 +1903,12 @@ ui\nuklear\nk_check_label(arg1 := input_arg1; arg2 := input_arg2; active := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `active` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `active` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_check_text ( struct nk_context * , const char * , int , nk_bool active )
@@ -1914,10 +1916,10 @@ NK_API nk_bool nk_check_text ( struct nk_context * , const char * , int , nk_boo
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_check_text`](../ui.lm2#L4753):**
 
 ```lm2
-ui\nuklear\nk_check_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active)
+ui\nuklear\nk_check_text(input_arg1 input_arg2 input_arg3 input_active)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1932,14 +1934,14 @@ ui\nuklear\nk_check_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `active` | `nk_bool` | Параметр исходного C-объявления. |
-| `widget_alignment` | `nk_flags` | Параметр исходного C-объявления. |
-| `text_alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `active` | `c.nk_bool` | — |
+| `widget_alignment` | `c.nk_flags` | — |
+| `text_alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_check_text_align ( struct nk_context * , const char * , int , nk_bool active , nk_flags widget_alignment , nk_flags text_alignment )
@@ -1947,10 +1949,10 @@ NK_API nk_bool nk_check_text_align ( struct nk_context * , const char * , int , 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_check_text_align`](../ui.lm2#L3154):**
 
 ```lm2
-ui\nuklear\nk_check_text_align(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
+ui\nuklear\nk_check_text_align(input_arg1 input_arg2 input_arg3 input_active input_widget_alignment input_text_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1965,12 +1967,12 @@ ui\nuklear\nk_check_text_align(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `flags` | `unsigned int *` | Параметр исходного C-объявления. |
-| `value` | `unsigned int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `flags` | `c.lmx_graphics_nuklear_unsigned_int_9ec23ef5fd` | — |
+| `value` | `unsigned` | — |
 
 ```c
 NK_API nk_bool nk_checkbox_flags_label ( struct nk_context * , const char * , unsigned int * flags , unsigned int value )
@@ -1998,10 +2000,10 @@ if (nk_tree_push(ctx, NK_TREE_TAB, "Window", NK_MINIMIZED)) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_checkbox_flags_label`](../ui.lm2#L3259):**
 
 ```lm2
-ui\nuklear\nk_checkbox_flags_label(arg1 := input_arg1; arg2 := input_arg2; flags := input_flags; value := input_value)
+ui\nuklear\nk_checkbox_flags_label(input_arg1 input_arg2 input_flags input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2016,13 +2018,13 @@ ui\nuklear\nk_checkbox_flags_label(arg1 := input_arg1; arg2 := input_arg2; flags
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `flags` | `unsigned int *` | Параметр исходного C-объявления. |
-| `value` | `unsigned int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `flags` | `c.lmx_graphics_nuklear_unsigned_int_9ec23ef5fd` | — |
+| `value` | `unsigned` | — |
 
 ```c
 NK_API nk_bool nk_checkbox_flags_text ( struct nk_context * , const char * , int , unsigned int * flags , unsigned int value )
@@ -2030,10 +2032,10 @@ NK_API nk_bool nk_checkbox_flags_text ( struct nk_context * , const char * , int
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_checkbox_flags_text`](../ui.lm2#L3733):**
 
 ```lm2
-ui\nuklear\nk_checkbox_flags_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; flags := input_flags; value := input_value)
+ui\nuklear\nk_checkbox_flags_text(input_arg1 input_arg2 input_arg3 input_flags input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2048,11 +2050,11 @@ ui\nuklear\nk_checkbox_flags_text(arg1 := input_arg1; arg2 := input_arg2; arg3 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `active` | `nk_bool *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `active` | `@c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_checkbox_label ( struct nk_context * , const char * , nk_bool * active )
@@ -2080,10 +2082,10 @@ if (nk_menu_begin_label(ctx, "ADVANCED", NK_TEXT_LEFT, nk_vec2(200, 600)))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_checkbox_label`](../ui.lm2#L4054):**
 
 ```lm2
-ui\nuklear\nk_checkbox_label(arg1 := input_arg1; arg2 := input_arg2; active := input_active)
+ui\nuklear\nk_checkbox_label(input_arg1 input_arg2 input_active)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2098,13 +2100,13 @@ ui\nuklear\nk_checkbox_label(arg1 := input_arg1; arg2 := input_arg2; active := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `label` | `const char *` | Параметр исходного C-объявления. |
-| `active` | `nk_bool *` | Параметр исходного C-объявления. |
-| `widget_alignment` | `nk_flags` | Параметр исходного C-объявления. |
-| `text_alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `label` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `active` | `@c.nk_bool` | — |
+| `widget_alignment` | `c.nk_flags` | — |
+| `text_alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_checkbox_label_align ( struct nk_context * ctx , const char * label , nk_bool * active , nk_flags widget_alignment , nk_flags text_alignment )
@@ -2132,10 +2134,10 @@ option_left = nk_option_label(ctx, "optionC", option_left == C) ? C : option_lef
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_checkbox_label_align`](../ui.lm2#L3191):**
 
 ```lm2
-ui\nuklear\nk_checkbox_label_align(ctx := input_ctx; label := input_label; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
+ui\nuklear\nk_checkbox_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2150,12 +2152,12 @@ ui\nuklear\nk_checkbox_label_align(ctx := input_ctx; label := input_label; activ
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `active` | `nk_bool *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `active` | `@c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_checkbox_text ( struct nk_context * , const char * , int , nk_bool * active )
@@ -2163,10 +2165,10 @@ NK_API nk_bool nk_checkbox_text ( struct nk_context * , const char * , int , nk_
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_checkbox_text`](../ui.lm2#L4246):**
 
 ```lm2
-ui\nuklear\nk_checkbox_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active)
+ui\nuklear\nk_checkbox_text(input_arg1 input_arg2 input_arg3 input_active)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2181,14 +2183,14 @@ ui\nuklear\nk_checkbox_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `text` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `active` | `nk_bool *` | Параметр исходного C-объявления. |
-| `widget_alignment` | `nk_flags` | Параметр исходного C-объявления. |
-| `text_alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `text` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `active` | `@c.nk_bool` | — |
+| `widget_alignment` | `c.nk_flags` | — |
+| `text_alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_checkbox_text_align ( struct nk_context * ctx , const char * text , int len , nk_bool * active , nk_flags widget_alignment , nk_flags text_alignment )
@@ -2196,10 +2198,10 @@ NK_API nk_bool nk_checkbox_text_align ( struct nk_context * ctx , const char * t
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_checkbox_text_align`](../ui.lm2#L4606):**
 
 ```lm2
-ui\nuklear\nk_checkbox_text_align(ctx := input_ctx; text := input_text; len := input_len; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
+ui\nuklear\nk_checkbox_text_align(input_ctx input_text input_len input_active input_widget_alignment input_text_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2214,9 +2216,9 @@ ui\nuklear\nk_checkbox_text_align(ctx := input_ctx; text := input_text; len := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на ранее инициализированный nk_context. |
 
 ```c
 NK_API void nk_clear ( struct nk_context * )
@@ -2234,15 +2236,15 @@ void nk_clear(struct nk_context *ctx);
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_clear`](../ui.lm2#L1447):**
 
 ```lm2
-ui\nuklear\nk_clear(arg1 := input_arg1)
+ui\nuklear\nk_clear(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:667](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L667) · [nuklear.h:680](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L680)
+Источник: [nuklear.h:667](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L667) · [nuklear.h:680](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L680) · [nuklear.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L678)
 
 
 <a id="method-capi_a15376dbc751539b"></a>
@@ -2250,9 +2252,9 @@ ui\nuklear\nk_clear(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API struct nk_colorf nk_color_cf ( struct nk_color )
@@ -2260,10 +2262,10 @@ NK_API struct nk_colorf nk_color_cf ( struct nk_color )
 
 **Native result:** `struct nk_colorf`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_cf`](../ui.lm2#L1349):**
 
 ```lm2
-ui\nuklear\nk_color_cf(arg1 := input_arg1)
+ui\nuklear\nk_color_cf(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2278,13 +2280,13 @@ ui\nuklear\nk_color_cf(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `double *` | Параметр исходного C-объявления. |
-| `g` | `double *` | Параметр исходного C-объявления. |
-| `b` | `double *` | Параметр исходного C-объявления. |
-| `a` | `double *` | Параметр исходного C-объявления. |
-| `arg5` | `struct nk_color` | Параметр исходного C-объявления. |
+| `r` | `@double` | — |
+| `g` | `@double` | — |
+| `b` | `@double` | — |
+| `a` | `@double` | — |
+| `arg5` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_d ( double * r , double * g , double * b , double * a , struct nk_color )
@@ -2292,10 +2294,10 @@ NK_API void nk_color_d ( double * r , double * g , double * b , double * a , str
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_d`](../ui.lm2#L7844):**
 
 ```lm2
-ui\nuklear\nk_color_d(r := input_r; g := input_g; b := input_b; a := input_a; arg5 := input_arg5)
+ui\nuklear\nk_color_d(input_r input_g input_b input_a input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2310,10 +2312,10 @@ ui\nuklear\nk_color_d(r := input_r; g := input_g; b := input_b; a := input_a; ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba_out` | `double *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
+| `rgba_out` | `@double` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_dv ( double * rgba_out , struct nk_color )
@@ -2321,10 +2323,10 @@ NK_API void nk_color_dv ( double * rgba_out , struct nk_color )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_dv`](../ui.lm2#L7827):**
 
 ```lm2
-ui\nuklear\nk_color_dv(rgba_out := input_rgba_out; arg2 := input_arg2)
+ui\nuklear\nk_color_dv(input_rgba_out input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2339,13 +2341,13 @@ ui\nuklear\nk_color_dv(rgba_out := input_rgba_out; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `float *` | Параметр исходного C-объявления. |
-| `g` | `float *` | Параметр исходного C-объявления. |
-| `b` | `float *` | Параметр исходного C-объявления. |
-| `a` | `float *` | Параметр исходного C-объявления. |
-| `arg5` | `struct nk_color` | Параметр исходного C-объявления. |
+| `r` | `@float` | — |
+| `g` | `@float` | — |
+| `b` | `@float` | — |
+| `a` | `@float` | — |
+| `arg5` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_f ( float * r , float * g , float * b , float * a , struct nk_color )
@@ -2355,10 +2357,10 @@ NK_API void nk_color_f ( float * r , float * g , float * b , float * a , struct 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_f`](../ui.lm2#L7935):**
 
 ```lm2
-ui\nuklear\nk_color_f(r := input_r; g := input_g; b := input_b; a := input_a; arg5 := input_arg5)
+ui\nuklear\nk_color_f(input_r input_g input_b input_a input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2371,10 +2373,10 @@ ui\nuklear\nk_color_f(r := input_r; g := input_g; b := input_b; a := input_a; ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba_out` | `float *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
+| `rgba_out` | `@float` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_fv ( float * rgba_out , struct nk_color )
@@ -2382,10 +2384,10 @@ NK_API void nk_color_fv ( float * rgba_out , struct nk_color )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_fv`](../ui.lm2#L7875):**
 
 ```lm2
-ui\nuklear\nk_color_fv(rgba_out := input_rgba_out; arg2 := input_arg2)
+ui\nuklear\nk_color_fv(input_rgba_out input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2400,10 +2402,10 @@ ui\nuklear\nk_color_fv(rgba_out := input_rgba_out; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output` | `char *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
+| `output` | `@char` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hex_rgb ( char * output , struct nk_color )
@@ -2411,10 +2413,10 @@ NK_API void nk_color_hex_rgb ( char * output , struct nk_color )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hex_rgb`](../ui.lm2#L7810):**
 
 ```lm2
-ui\nuklear\nk_color_hex_rgb(output := input_output; arg2 := input_arg2)
+ui\nuklear\nk_color_hex_rgb(input_output input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2429,10 +2431,10 @@ ui\nuklear\nk_color_hex_rgb(output := input_output; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output` | `char *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
+| `output` | `@char` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hex_rgba ( char * output , struct nk_color )
@@ -2440,10 +2442,10 @@ NK_API void nk_color_hex_rgba ( char * output , struct nk_color )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hex_rgba`](../ui.lm2#L7816):**
 
 ```lm2
-ui\nuklear\nk_color_hex_rgba(output := input_output; arg2 := input_arg2)
+ui\nuklear\nk_color_hex_rgba(input_output input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2458,12 +2460,12 @@ ui\nuklear\nk_color_hex_rgba(output := input_output; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_h` | `nk_byte *` | Параметр исходного C-объявления. |
-| `out_s` | `nk_byte *` | Параметр исходного C-объявления. |
-| `out_v` | `nk_byte *` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
+| `out_h` | `@c.nk_byte` | — |
+| `out_s` | `@c.nk_byte` | — |
+| `out_v` | `@c.nk_byte` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hsv_b ( nk_byte * out_h , nk_byte * out_s , nk_byte * out_v , struct nk_color )
@@ -2471,10 +2473,10 @@ NK_API void nk_color_hsv_b ( nk_byte * out_h , nk_byte * out_s , nk_byte * out_v
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hsv_b`](../ui.lm2#L7782):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_b(out_h := input_out_h; out_s := input_out_s; out_v := input_out_v; arg4 := input_arg4)
+ui\nuklear\nk_color_hsv_b(input_out_h input_out_s input_out_v input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2489,10 +2491,10 @@ ui\nuklear\nk_color_hsv_b(out_h := input_out_h; out_s := input_out_s; out_v := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsv_out` | `nk_byte *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
+| `hsv_out` | `@c.nk_byte` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hsv_bv ( nk_byte * hsv_out , struct nk_color )
@@ -2500,10 +2502,10 @@ NK_API void nk_color_hsv_bv ( nk_byte * hsv_out , struct nk_color )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hsv_bv`](../ui.lm2#L7757):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_bv(hsv_out := input_hsv_out; arg2 := input_arg2)
+ui\nuklear\nk_color_hsv_bv(input_hsv_out input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2518,12 +2520,12 @@ ui\nuklear\nk_color_hsv_bv(hsv_out := input_hsv_out; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_h` | `float *` | Параметр исходного C-объявления. |
-| `out_s` | `float *` | Параметр исходного C-объявления. |
-| `out_v` | `float *` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
+| `out_h` | `@float` | — |
+| `out_s` | `@float` | — |
+| `out_v` | `@float` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hsv_f ( float * out_h , float * out_s , float * out_v , struct nk_color )
@@ -2531,10 +2533,10 @@ NK_API void nk_color_hsv_f ( float * out_h , float * out_s , float * out_v , str
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hsv_f`](../ui.lm2#L7901):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_f(out_h := input_out_h; out_s := input_out_s; out_v := input_out_v; arg4 := input_arg4)
+ui\nuklear\nk_color_hsv_f(input_out_h input_out_s input_out_v input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2549,10 +2551,10 @@ ui\nuklear\nk_color_hsv_f(out_h := input_out_h; out_s := input_out_s; out_v := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsv_out` | `float *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
+| `hsv_out` | `@float` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hsv_fv ( float * hsv_out , struct nk_color )
@@ -2560,10 +2562,10 @@ NK_API void nk_color_hsv_fv ( float * hsv_out , struct nk_color )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hsv_fv`](../ui.lm2#L7855):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_fv(hsv_out := input_hsv_out; arg2 := input_arg2)
+ui\nuklear\nk_color_hsv_fv(input_hsv_out input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2578,12 +2580,12 @@ ui\nuklear\nk_color_hsv_fv(hsv_out := input_hsv_out; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_h` | `int *` | Параметр исходного C-объявления. |
-| `out_s` | `int *` | Параметр исходного C-объявления. |
-| `out_v` | `int *` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
+| `out_h` | `@int` | — |
+| `out_s` | `@int` | — |
+| `out_v` | `@int` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hsv_i ( int * out_h , int * out_s , int * out_v , struct nk_color )
@@ -2591,10 +2593,10 @@ NK_API void nk_color_hsv_i ( int * out_h , int * out_s , int * out_v , struct nk
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hsv_i`](../ui.lm2#L7988):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_i(out_h := input_out_h; out_s := input_out_s; out_v := input_out_v; arg4 := input_arg4)
+ui\nuklear\nk_color_hsv_i(input_out_h input_out_s input_out_v input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2609,10 +2611,10 @@ ui\nuklear\nk_color_hsv_i(out_h := input_out_h; out_s := input_out_s; out_v := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsv_out` | `int *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
+| `hsv_out` | `@int` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hsv_iv ( int * hsv_out , struct nk_color )
@@ -2620,10 +2622,10 @@ NK_API void nk_color_hsv_iv ( int * hsv_out , struct nk_color )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hsv_iv`](../ui.lm2#L7963):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_iv(hsv_out := input_hsv_out; arg2 := input_arg2)
+ui\nuklear\nk_color_hsv_iv(input_hsv_out input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2638,13 +2640,13 @@ ui\nuklear\nk_color_hsv_iv(hsv_out := input_hsv_out; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `nk_byte *` | Параметр исходного C-объявления. |
-| `s` | `nk_byte *` | Параметр исходного C-объявления. |
-| `v` | `nk_byte *` | Параметр исходного C-объявления. |
-| `a` | `nk_byte *` | Параметр исходного C-объявления. |
-| `arg5` | `struct nk_color` | Параметр исходного C-объявления. |
+| `h` | `@c.nk_byte` | — |
+| `s` | `@c.nk_byte` | — |
+| `v` | `@c.nk_byte` | — |
+| `a` | `@c.nk_byte` | — |
+| `arg5` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hsva_b ( nk_byte * h , nk_byte * s , nk_byte * v , nk_byte * a , struct nk_color )
@@ -2652,10 +2654,10 @@ NK_API void nk_color_hsva_b ( nk_byte * h , nk_byte * s , nk_byte * v , nk_byte 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hsva_b`](../ui.lm2#L7799):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_b(h := input_h; s := input_s; v := input_v; a := input_a; arg5 := input_arg5)
+ui\nuklear\nk_color_hsva_b(input_h input_s input_v input_a input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2670,10 +2672,10 @@ ui\nuklear\nk_color_hsva_b(h := input_h; s := input_s; v := input_v; a := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsva_out` | `nk_byte *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
+| `hsva_out` | `@c.nk_byte` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hsva_bv ( nk_byte * hsva_out , struct nk_color )
@@ -2681,10 +2683,10 @@ NK_API void nk_color_hsva_bv ( nk_byte * hsva_out , struct nk_color )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hsva_bv`](../ui.lm2#L7767):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_bv(hsva_out := input_hsva_out; arg2 := input_arg2)
+ui\nuklear\nk_color_hsva_bv(input_hsva_out input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2699,13 +2701,13 @@ ui\nuklear\nk_color_hsva_bv(hsva_out := input_hsva_out; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_h` | `float *` | Параметр исходного C-объявления. |
-| `out_s` | `float *` | Параметр исходного C-объявления. |
-| `out_v` | `float *` | Параметр исходного C-объявления. |
-| `out_a` | `float *` | Параметр исходного C-объявления. |
-| `arg5` | `struct nk_color` | Параметр исходного C-объявления. |
+| `out_h` | `@float` | — |
+| `out_s` | `@float` | — |
+| `out_v` | `@float` | — |
+| `out_a` | `@float` | — |
+| `arg5` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hsva_f ( float * out_h , float * out_s , float * out_v , float * out_a , struct nk_color )
@@ -2713,10 +2715,10 @@ NK_API void nk_color_hsva_f ( float * out_h , float * out_s , float * out_v , fl
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hsva_f`](../ui.lm2#L7918):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_f(out_h := input_out_h; out_s := input_out_s; out_v := input_out_v; out_a := input_out_a; arg5 := input_arg5)
+ui\nuklear\nk_color_hsva_f(input_out_h input_out_s input_out_v input_out_a input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2731,10 +2733,10 @@ ui\nuklear\nk_color_hsva_f(out_h := input_out_h; out_s := input_out_s; out_v := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsva_out` | `float *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
+| `hsva_out` | `@float` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hsva_fv ( float * hsva_out , struct nk_color )
@@ -2742,10 +2744,10 @@ NK_API void nk_color_hsva_fv ( float * hsva_out , struct nk_color )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hsva_fv`](../ui.lm2#L7865):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_fv(hsva_out := input_hsva_out; arg2 := input_arg2)
+ui\nuklear\nk_color_hsva_fv(input_hsva_out input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2760,13 +2762,13 @@ ui\nuklear\nk_color_hsva_fv(hsva_out := input_hsva_out; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `int *` | Параметр исходного C-объявления. |
-| `s` | `int *` | Параметр исходного C-объявления. |
-| `v` | `int *` | Параметр исходного C-объявления. |
-| `a` | `int *` | Параметр исходного C-объявления. |
-| `arg5` | `struct nk_color` | Параметр исходного C-объявления. |
+| `h` | `@int` | — |
+| `s` | `@int` | — |
+| `v` | `@int` | — |
+| `a` | `@int` | — |
+| `arg5` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hsva_i ( int * h , int * s , int * v , int * a , struct nk_color )
@@ -2774,10 +2776,10 @@ NK_API void nk_color_hsva_i ( int * h , int * s , int * v , int * a , struct nk_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hsva_i`](../ui.lm2#L8005):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_i(h := input_h; s := input_s; v := input_v; a := input_a; arg5 := input_arg5)
+ui\nuklear\nk_color_hsva_i(input_h input_s input_v input_a input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2792,10 +2794,10 @@ ui\nuklear\nk_color_hsva_i(h := input_h; s := input_s; v := input_v; a := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsva_out` | `int *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
+| `hsva_out` | `@int` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_color_hsva_iv ( int * hsva_out , struct nk_color )
@@ -2803,10 +2805,10 @@ NK_API void nk_color_hsva_iv ( int * hsva_out , struct nk_color )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_hsva_iv`](../ui.lm2#L7973):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_iv(hsva_out := input_hsva_out; arg2 := input_arg2)
+ui\nuklear\nk_color_hsva_iv(input_hsva_out input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2821,11 +2823,11 @@ ui\nuklear\nk_color_hsva_iv(hsva_out := input_hsva_out; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_colorf *` | Параметр исходного C-объявления. |
-| `arg3` | `enum nk_color_format` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_colorf_8a7c484bb3` | — |
+| `arg3` | `c.lmx_graphics_nuklear_enum_nk_color_format_788635efec` | — |
 
 ```c
 NK_API nk_bool nk_color_pick ( struct nk_context * , struct nk_colorf * , enum nk_color_format )
@@ -2833,10 +2835,10 @@ NK_API nk_bool nk_color_pick ( struct nk_context * , struct nk_colorf * , enum n
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_pick`](../ui.lm2#L4346):**
 
 ```lm2
-ui\nuklear\nk_color_pick(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_color_pick(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2851,11 +2853,11 @@ ui\nuklear\nk_color_pick(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_colorf` | Параметр исходного C-объявления. |
-| `arg3` | `enum nk_color_format` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_colorf_9840d6fbaf` | — |
+| `arg3` | `c.lmx_graphics_nuklear_enum_nk_color_format_788635efec` | — |
 
 ```c
 NK_API struct nk_colorf nk_color_picker ( struct nk_context * , struct nk_colorf , enum nk_color_format )
@@ -2883,10 +2885,10 @@ if (nk_combo_begin_color(ctx, nk_rgb_cf(combo_color2), nk_vec2(200,400))) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_picker`](../ui.lm2#L5904):**
 
 ```lm2
-ui\nuklear\nk_color_picker(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_color_picker(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2901,9 +2903,9 @@ ui\nuklear\nk_color_picker(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API nk_uint nk_color_u32 ( struct nk_color )
@@ -2911,10 +2913,10 @@ NK_API nk_uint nk_color_u32 ( struct nk_color )
 
 **Native result:** `nk_uint`.
 
-**Форма вызова:**
+**Форма вызова [`nk_color_u32`](../ui.lm2#L1367):**
 
 ```lm2
-ui\nuklear\nk_color_u32(arg1 := input_arg1)
+ui\nuklear\nk_color_u32(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2929,13 +2931,13 @@ ui\nuklear\nk_color_u32(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out_h` | `float *` | Параметр исходного C-объявления. |
-| `out_s` | `float *` | Параметр исходного C-объявления. |
-| `out_v` | `float *` | Параметр исходного C-объявления. |
-| `out_a` | `float *` | Параметр исходного C-объявления. |
-| `in` | `struct nk_colorf` | Параметр исходного C-объявления. |
+| `out_h` | `@float` | — |
+| `out_s` | `@float` | — |
+| `out_v` | `@float` | — |
+| `out_a` | `@float` | — |
+| `in` | `c.lmx_graphics_nuklear_struct_nk_colorf_9840d6fbaf` | — |
 
 ```c
 NK_API void nk_colorf_hsva_f ( float * out_h , float * out_s , float * out_v , float * out_a , struct nk_colorf in )
@@ -2943,10 +2945,10 @@ NK_API void nk_colorf_hsva_f ( float * out_h , float * out_s , float * out_v , f
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_colorf_hsva_f`](../ui.lm2#L7952):**
 
 ```lm2
-ui\nuklear\nk_colorf_hsva_f(out_h := input_out_h; out_s := input_out_s; out_v := input_out_v; out_a := input_out_a; in := input_in)
+ui\nuklear\nk_colorf_hsva_f(input_out_h input_out_s input_out_v input_out_a input_in)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2961,10 +2963,10 @@ ui\nuklear\nk_colorf_hsva_f(out_h := input_out_h; out_s := input_out_s; out_v :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsva` | `float *` | Параметр исходного C-объявления. |
-| `in` | `struct nk_colorf` | Параметр исходного C-объявления. |
+| `hsva` | `@float` | — |
+| `in` | `c.lmx_graphics_nuklear_struct_nk_colorf_9840d6fbaf` | — |
 
 ```c
 NK_API void nk_colorf_hsva_fv ( float * hsva , struct nk_colorf in )
@@ -2992,10 +2994,10 @@ nk_combo_end(ctx);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_colorf_hsva_fv`](../ui.lm2#L7886):**
 
 ```lm2
-ui\nuklear\nk_colorf_hsva_fv(hsva := input_hsva; in := input_in)
+ui\nuklear\nk_colorf_hsva_fv(input_hsva input_in)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3010,14 +3012,14 @@ ui\nuklear\nk_colorf_hsva_fv(hsva := input_hsva; in := input_in)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `items` | `const char * const *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `selected` | `int` | Параметр исходного C-объявления. |
-| `item_height` | `int` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `items` | `c.lmx_graphics_nuklear_readonly_char_const_cab3fd3f91` | — |
+| `count` | `int` | — |
+| `selected` | `int` | — |
+| `item_height` | `int` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API int nk_combo ( struct nk_context * , const char * const * items , int count , int selected , int item_height , struct nk_vec2 size )
@@ -3045,10 +3047,10 @@ NK_API int nk_combo ( struct nk_context * , const char * const * items , int cou
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo`](../ui.lm2#L4571):**
 
 ```lm2
-ui\nuklear\nk_combo(arg1 := input_arg1; items := input_items; count := input_count; selected := input_selected; item_height := input_item_height; size := input_size)
+ui\nuklear\nk_combo(input_arg1 input_items input_count input_selected input_item_height input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3063,11 +3065,11 @@ ui\nuklear\nk_combo(arg1 := input_arg1; items := input_items; count := input_cou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `color` | `struct nk_color` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `color` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_combo_begin_color ( struct nk_context * , struct nk_color color , struct nk_vec2 size )
@@ -3095,10 +3097,10 @@ if (nk_combo_begin_color(ctx, combo_color, nk_vec2(200,200))) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_begin_color`](../ui.lm2#L4902):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_color(arg1 := input_arg1; color := input_color; size := input_size)
+ui\nuklear\nk_combo_begin_color(input_arg1 input_color input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3113,11 +3115,11 @@ ui\nuklear\nk_combo_begin_color(arg1 := input_arg1; color := input_color; size :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `img` | `struct nk_image` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `img` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_combo_begin_image ( struct nk_context * , struct nk_image img , struct nk_vec2 size )
@@ -3125,10 +3127,10 @@ NK_API nk_bool nk_combo_begin_image ( struct nk_context * , struct nk_image img 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_begin_image`](../ui.lm2#L5402):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_image(arg1 := input_arg1; img := input_img; size := input_size)
+ui\nuklear\nk_combo_begin_image(input_arg1 input_img input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3143,12 +3145,12 @@ ui\nuklear\nk_combo_begin_image(arg1 := input_arg1; img := input_img; size := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `selected` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_image` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `selected` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_combo_begin_image_label ( struct nk_context * , const char * selected , struct nk_image , struct nk_vec2 size )
@@ -3156,10 +3158,10 @@ NK_API nk_bool nk_combo_begin_image_label ( struct nk_context * , const char * s
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_begin_image_label`](../ui.lm2#L5353):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_image_label(arg1 := input_arg1; selected := input_selected; arg3 := input_arg3; size := input_size)
+ui\nuklear\nk_combo_begin_image_label(input_arg1 input_selected input_arg3 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3174,13 +3176,13 @@ ui\nuklear\nk_combo_begin_image_label(arg1 := input_arg1; selected := input_sele
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `selected` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_image` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `selected` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_combo_begin_image_text ( struct nk_context * , const char * selected , int , struct nk_image , struct nk_vec2 size )
@@ -3188,10 +3190,10 @@ NK_API nk_bool nk_combo_begin_image_text ( struct nk_context * , const char * se
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_begin_image_text`](../ui.lm2#L4094):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_image_text(arg1 := input_arg1; selected := input_selected; arg3 := input_arg3; arg4 := input_arg4; size := input_size)
+ui\nuklear\nk_combo_begin_image_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3206,11 +3208,11 @@ ui\nuklear\nk_combo_begin_image_text(arg1 := input_arg1; selected := input_selec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `selected` | `const char *` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `selected` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_combo_begin_label ( struct nk_context * , const char * selected , struct nk_vec2 size )
@@ -3238,10 +3240,10 @@ if (nk_combo_begin_label(ctx, buffer, nk_vec2(200,200))) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_begin_label`](../ui.lm2#L3619):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_label(arg1 := input_arg1; selected := input_selected; size := input_size)
+ui\nuklear\nk_combo_begin_label(input_arg1 input_selected input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3256,11 +3258,11 @@ ui\nuklear\nk_combo_begin_label(arg1 := input_arg1; selected := input_selected; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_combo_begin_symbol ( struct nk_context * , enum nk_symbol_type , struct nk_vec2 size )
@@ -3268,10 +3270,10 @@ NK_API nk_bool nk_combo_begin_symbol ( struct nk_context * , enum nk_symbol_type
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_begin_symbol`](../ui.lm2#L6036):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_symbol(arg1 := input_arg1; arg2 := input_arg2; size := input_size)
+ui\nuklear\nk_combo_begin_symbol(input_arg1 input_arg2 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3286,12 +3288,12 @@ ui\nuklear\nk_combo_begin_symbol(arg1 := input_arg1; arg2 := input_arg2; size :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `selected` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `selected` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_combo_begin_symbol_label ( struct nk_context * , const char * selected , enum nk_symbol_type , struct nk_vec2 size )
@@ -3299,10 +3301,10 @@ NK_API nk_bool nk_combo_begin_symbol_label ( struct nk_context * , const char * 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_begin_symbol_label`](../ui.lm2#L4040):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_symbol_label(arg1 := input_arg1; selected := input_selected; arg3 := input_arg3; size := input_size)
+ui\nuklear\nk_combo_begin_symbol_label(input_arg1 input_selected input_arg3 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3317,13 +3319,13 @@ ui\nuklear\nk_combo_begin_symbol_label(arg1 := input_arg1; selected := input_sel
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `selected` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `selected` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `arg4` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_combo_begin_symbol_text ( struct nk_context * , const char * selected , int , enum nk_symbol_type , struct nk_vec2 size )
@@ -3331,10 +3333,10 @@ NK_API nk_bool nk_combo_begin_symbol_text ( struct nk_context * , const char * s
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_begin_symbol_text`](../ui.lm2#L4421):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_symbol_text(arg1 := input_arg1; selected := input_selected; arg3 := input_arg3; arg4 := input_arg4; size := input_size)
+ui\nuklear\nk_combo_begin_symbol_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3349,12 +3351,12 @@ ui\nuklear\nk_combo_begin_symbol_text(arg1 := input_arg1; selected := input_sele
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `selected` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `selected` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_combo_begin_text ( struct nk_context * , const char * selected , int , struct nk_vec2 size )
@@ -3362,10 +3364,10 @@ NK_API nk_bool nk_combo_begin_text ( struct nk_context * , const char * selected
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_begin_text`](../ui.lm2#L5248):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_text(arg1 := input_arg1; selected := input_selected; arg3 := input_arg3; size := input_size)
+ui\nuklear\nk_combo_begin_text(input_arg1 input_selected input_arg3 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3380,15 +3382,15 @@ ui\nuklear\nk_combo_begin_text(arg1 := input_arg1; selected := input_selected; a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `item_getter` | `void ( * ) ( void * , int , const char * * )` | Параметр исходного C-объявления. |
-| `userdata` | `void *` | Параметр исходного C-объявления. |
-| `selected` | `int` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `item_height` | `int` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `item_getter` | `c.lmx_graphics_nuklear_void_void_int_readonly_char_b3e6deb13e` | — |
+| `userdata` | `@` | — |
+| `selected` | `int` | — |
+| `count` | `int` | — |
+| `item_height` | `int` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API int nk_combo_callback ( struct nk_context * , void ( * item_getter ) ( void * , int , const char * * ) , void * userdata , int selected , int count , int item_height , struct nk_vec2 size )
@@ -3396,10 +3398,10 @@ NK_API int nk_combo_callback ( struct nk_context * , void ( * item_getter ) ( vo
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_callback`](../ui.lm2#L5530):**
 
 ```lm2
-ui\nuklear\nk_combo_callback(arg1 := input_arg1; item_getter := input_item_getter; userdata := input_userdata; selected := input_selected; count := input_count; item_height := input_item_height; size := input_size)
+ui\nuklear\nk_combo_callback(input_arg1 input_item_getter input_userdata input_selected input_count input_item_height input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3414,9 +3416,9 @@ ui\nuklear\nk_combo_callback(arg1 := input_arg1; item_getter := input_item_gette
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_combo_close ( struct nk_context * )
@@ -3444,10 +3446,10 @@ NK_API void nk_combo_close ( struct nk_context * )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_close`](../ui.lm2#L1452):**
 
 ```lm2
-ui\nuklear\nk_combo_close(arg1 := input_arg1)
+ui\nuklear\nk_combo_close(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3462,9 +3464,9 @@ ui\nuklear\nk_combo_close(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_combo_end ( struct nk_context * )
@@ -3492,10 +3494,10 @@ if (nk_combo_begin_color(ctx, nk_rgb_cf(combo_color2), nk_vec2(200,400))) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_end`](../ui.lm2#L1457):**
 
 ```lm2
-ui\nuklear\nk_combo_end(arg1 := input_arg1)
+ui\nuklear\nk_combo_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3510,12 +3512,12 @@ ui\nuklear\nk_combo_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_combo_item_image_label ( struct nk_context * , struct nk_image , const char * , nk_flags alignment )
@@ -3523,10 +3525,10 @@ NK_API nk_bool nk_combo_item_image_label ( struct nk_context * , struct nk_image
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_item_image_label`](../ui.lm2#L5434):**
 
 ```lm2
-ui\nuklear\nk_combo_item_image_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+ui\nuklear\nk_combo_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3541,13 +3543,13 @@ ui\nuklear\nk_combo_item_image_label(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_combo_item_image_text ( struct nk_context * , struct nk_image , const char * , int , nk_flags alignment )
@@ -3555,10 +3557,10 @@ NK_API nk_bool nk_combo_item_image_text ( struct nk_context * , struct nk_image 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_item_image_text`](../ui.lm2#L5847):**
 
 ```lm2
-ui\nuklear\nk_combo_item_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; alignment := input_alignment)
+ui\nuklear\nk_combo_item_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3573,11 +3575,11 @@ ui\nuklear\nk_combo_item_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_combo_item_label ( struct nk_context * , const char * , nk_flags alignment )
@@ -3585,10 +3587,10 @@ NK_API nk_bool nk_combo_item_label ( struct nk_context * , const char * , nk_fla
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_item_label`](../ui.lm2#L5159):**
 
 ```lm2
-ui\nuklear\nk_combo_item_label(arg1 := input_arg1; arg2 := input_arg2; alignment := input_alignment)
+ui\nuklear\nk_combo_item_label(input_arg1 input_arg2 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3603,12 +3605,12 @@ ui\nuklear\nk_combo_item_label(arg1 := input_arg1; arg2 := input_arg2; alignment
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_combo_item_symbol_label ( struct nk_context * , enum nk_symbol_type , const char * , nk_flags alignment )
@@ -3616,10 +3618,10 @@ NK_API nk_bool nk_combo_item_symbol_label ( struct nk_context * , enum nk_symbol
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_item_symbol_label`](../ui.lm2#L3391):**
 
 ```lm2
-ui\nuklear\nk_combo_item_symbol_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+ui\nuklear\nk_combo_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3634,13 +3636,13 @@ ui\nuklear\nk_combo_item_symbol_label(arg1 := input_arg1; arg2 := input_arg2; ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_combo_item_symbol_text ( struct nk_context * , enum nk_symbol_type , const char * , int , nk_flags alignment )
@@ -3648,10 +3650,10 @@ NK_API nk_bool nk_combo_item_symbol_text ( struct nk_context * , enum nk_symbol_
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_item_symbol_text`](../ui.lm2#L4281):**
 
 ```lm2
-ui\nuklear\nk_combo_item_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; alignment := input_alignment)
+ui\nuklear\nk_combo_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3666,12 +3668,12 @@ ui\nuklear\nk_combo_item_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_combo_item_text ( struct nk_context * , const char * , int , nk_flags alignment )
@@ -3679,10 +3681,10 @@ NK_API nk_bool nk_combo_item_text ( struct nk_context * , const char * , int , n
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_item_text`](../ui.lm2#L4655):**
 
 ```lm2
-ui\nuklear\nk_combo_item_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+ui\nuklear\nk_combo_item_text(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3697,15 +3699,15 @@ ui\nuklear\nk_combo_item_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `items_separated_by_separator` | `const char *` | Параметр исходного C-объявления. |
-| `separator` | `int` | Параметр исходного C-объявления. |
-| `selected` | `int` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `item_height` | `int` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `items_separated_by_separator` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `separator` | `int` | — |
+| `selected` | `int` | — |
+| `count` | `int` | — |
+| `item_height` | `int` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API int nk_combo_separator ( struct nk_context * , const char * items_separated_by_separator , int separator , int selected , int count , int item_height , struct nk_vec2 size )
@@ -3713,10 +3715,10 @@ NK_API int nk_combo_separator ( struct nk_context * , const char * items_separat
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_separator`](../ui.lm2#L4538):**
 
 ```lm2
-ui\nuklear\nk_combo_separator(arg1 := input_arg1; items_separated_by_separator := input_items_separated_by_separator; separator := input_separator; selected := input_selected; count := input_count; item_height := input_item_height; size := input_size)
+ui\nuklear\nk_combo_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3731,14 +3733,14 @@ ui\nuklear\nk_combo_separator(arg1 := input_arg1; items_separated_by_separator :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `items_separated_by_zeros` | `const char *` | Параметр исходного C-объявления. |
-| `selected` | `int` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `item_height` | `int` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `items_separated_by_zeros` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `selected` | `int` | — |
+| `count` | `int` | — |
+| `item_height` | `int` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API int nk_combo_string ( struct nk_context * , const char * items_separated_by_zeros , int selected , int count , int item_height , struct nk_vec2 size )
@@ -3746,10 +3748,10 @@ NK_API int nk_combo_string ( struct nk_context * , const char * items_separated_
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combo_string`](../ui.lm2#L4737):**
 
 ```lm2
-ui\nuklear\nk_combo_string(arg1 := input_arg1; items_separated_by_zeros := input_items_separated_by_zeros; selected := input_selected; count := input_count; item_height := input_item_height; size := input_size)
+ui\nuklear\nk_combo_string(input_arg1 input_items_separated_by_zeros input_selected input_count input_item_height input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3764,14 +3766,14 @@ ui\nuklear\nk_combo_string(arg1 := input_arg1; items_separated_by_zeros := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `items` | `const char * const *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `selected` | `int *` | Параметр исходного C-объявления. |
-| `item_height` | `int` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `items` | `c.lmx_graphics_nuklear_readonly_char_const_cab3fd3f91` | — |
+| `count` | `int` | — |
+| `selected` | `@int` | — |
+| `item_height` | `int` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_combobox ( struct nk_context * , const char * const * items , int count , int * selected , int item_height , struct nk_vec2 size )
@@ -3779,10 +3781,10 @@ NK_API nk_bool nk_combobox ( struct nk_context * , const char * const * items , 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combobox`](../ui.lm2#L5771):**
 
 ```lm2
-ui\nuklear\nk_combobox(arg1 := input_arg1; items := input_items; count := input_count; selected := input_selected; item_height := input_item_height; size := input_size)
+ui\nuklear\nk_combobox(input_arg1 input_items input_count input_selected input_item_height input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3797,15 +3799,15 @@ ui\nuklear\nk_combobox(arg1 := input_arg1; items := input_items; count := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `item_getter` | `void ( * ) ( void * , int , const char * * )` | Параметр исходного C-объявления. |
-| `arg3` | `void *` | Параметр исходного C-объявления. |
-| `selected` | `int *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `item_height` | `int` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `item_getter` | `c.lmx_graphics_nuklear_void_void_int_readonly_char_b3e6deb13e` | — |
+| `arg3` | `@` | — |
+| `selected` | `@int` | — |
+| `count` | `int` | — |
+| `item_height` | `int` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_combobox_callback ( struct nk_context * , void ( * item_getter ) ( void * , int , const char * * ) , void * , int * selected , int count , int item_height , struct nk_vec2 size )
@@ -3813,10 +3815,10 @@ NK_API nk_bool nk_combobox_callback ( struct nk_context * , void ( * item_getter
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combobox_callback`](../ui.lm2#L3715):**
 
 ```lm2
-ui\nuklear\nk_combobox_callback(arg1 := input_arg1; item_getter := input_item_getter; arg3 := input_arg3; selected := input_selected; count := input_count; item_height := input_item_height; size := input_size)
+ui\nuklear\nk_combobox_callback(input_arg1 input_item_getter input_arg3 input_selected input_count input_item_height input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3831,15 +3833,15 @@ ui\nuklear\nk_combobox_callback(arg1 := input_arg1; item_getter := input_item_ge
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `items_separated_by_separator` | `const char *` | Параметр исходного C-объявления. |
-| `separator` | `int` | Параметр исходного C-объявления. |
-| `selected` | `int *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `item_height` | `int` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `items_separated_by_separator` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `separator` | `int` | — |
+| `selected` | `@int` | — |
+| `count` | `int` | — |
+| `item_height` | `int` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_combobox_separator ( struct nk_context * , const char * items_separated_by_separator , int separator , int * selected , int count , int item_height , struct nk_vec2 size )
@@ -3847,10 +3849,10 @@ NK_API nk_bool nk_combobox_separator ( struct nk_context * , const char * items_
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combobox_separator`](../ui.lm2#L5653):**
 
 ```lm2
-ui\nuklear\nk_combobox_separator(arg1 := input_arg1; items_separated_by_separator := input_items_separated_by_separator; separator := input_separator; selected := input_selected; count := input_count; item_height := input_item_height; size := input_size)
+ui\nuklear\nk_combobox_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3865,14 +3867,14 @@ ui\nuklear\nk_combobox_separator(arg1 := input_arg1; items_separated_by_separato
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `items_separated_by_zeros` | `const char *` | Параметр исходного C-объявления. |
-| `selected` | `int *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `item_height` | `int` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `items_separated_by_zeros` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `selected` | `@int` | — |
+| `count` | `int` | — |
+| `item_height` | `int` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_combobox_string ( struct nk_context * , const char * items_separated_by_zeros , int * selected , int count , int item_height , struct nk_vec2 size )
@@ -3880,10 +3882,10 @@ NK_API nk_bool nk_combobox_string ( struct nk_context * , const char * items_sep
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_combobox_string`](../ui.lm2#L5948):**
 
 ```lm2
-ui\nuklear\nk_combobox_string(arg1 := input_arg1; items_separated_by_zeros := input_items_separated_by_zeros; selected := input_selected; count := input_count; item_height := input_item_height; size := input_size)
+ui\nuklear\nk_combobox_string(input_arg1 input_items_separated_by_zeros input_selected input_count input_item_height input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3898,12 +3900,12 @@ ui\nuklear\nk_combobox_string(arg1 := input_arg1; items_separated_by_zeros := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `trigger_bounds` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.nk_flags` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `trigger_bounds` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API nk_bool nk_contextual_begin ( struct nk_context * , nk_flags , struct nk_vec2 , struct nk_rect trigger_bounds )
@@ -3931,10 +3933,10 @@ if (nk_contextual_begin(ctx, 0, nk_vec2(100, 220), nk_window_get_bounds(ctx))) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_contextual_begin`](../ui.lm2#L6229):**
 
 ```lm2
-ui\nuklear\nk_contextual_begin(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; trigger_bounds := input_trigger_bounds)
+ui\nuklear\nk_contextual_begin(input_arg1 input_arg2 input_arg3 input_trigger_bounds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3949,9 +3951,9 @@ ui\nuklear\nk_contextual_begin(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_contextual_close ( struct nk_context * )
@@ -3959,10 +3961,10 @@ NK_API void nk_contextual_close ( struct nk_context * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_contextual_close`](../ui.lm2#L1462):**
 
 ```lm2
-ui\nuklear\nk_contextual_close(arg1 := input_arg1)
+ui\nuklear\nk_contextual_close(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3977,9 +3979,9 @@ ui\nuklear\nk_contextual_close(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_contextual_end ( struct nk_context * )
@@ -4007,10 +4009,10 @@ if (nk_input_is_mouse_hovering_rect(in, nk_window_get_bounds(ctx)) &&
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_contextual_end`](../ui.lm2#L1467):**
 
 ```lm2
-ui\nuklear\nk_contextual_end(arg1 := input_arg1)
+ui\nuklear\nk_contextual_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4025,12 +4027,12 @@ ui\nuklear\nk_contextual_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_contextual_item_image_label ( struct nk_context * , struct nk_image , const char * , nk_flags alignment )
@@ -4038,10 +4040,10 @@ NK_API nk_bool nk_contextual_item_image_label ( struct nk_context * , struct nk_
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_contextual_item_image_label`](../ui.lm2#L5442):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_image_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+ui\nuklear\nk_contextual_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4056,13 +4058,13 @@ ui\nuklear\nk_contextual_item_image_label(arg1 := input_arg1; arg2 := input_arg2
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_contextual_item_image_text ( struct nk_context * , struct nk_image , const char * , int len , nk_flags alignment )
@@ -4070,10 +4072,10 @@ NK_API nk_bool nk_contextual_item_image_text ( struct nk_context * , struct nk_i
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_contextual_item_image_text`](../ui.lm2#L5864):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; len := input_len; alignment := input_alignment)
+ui\nuklear\nk_contextual_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4088,11 +4090,11 @@ ui\nuklear\nk_contextual_item_image_text(arg1 := input_arg1; arg2 := input_arg2;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_contextual_item_label ( struct nk_context * , const char * , nk_flags align )
@@ -4120,10 +4122,10 @@ NK_API nk_bool nk_contextual_item_label ( struct nk_context * , const char * , n
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_contextual_item_label`](../ui.lm2#L5134):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_label(arg1 := input_arg1; arg2 := input_arg2; align := input_align)
+ui\nuklear\nk_contextual_item_label(input_arg1 input_arg2 input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4138,12 +4140,12 @@ ui\nuklear\nk_contextual_item_label(arg1 := input_arg1; arg2 := input_arg2; alig
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_contextual_item_symbol_label ( struct nk_context * , enum nk_symbol_type , const char * , nk_flags alignment )
@@ -4151,10 +4153,10 @@ NK_API nk_bool nk_contextual_item_symbol_label ( struct nk_context * , enum nk_s
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_contextual_item_symbol_label`](../ui.lm2#L3399):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_symbol_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+ui\nuklear\nk_contextual_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4169,13 +4171,13 @@ ui\nuklear\nk_contextual_item_symbol_label(arg1 := input_arg1; arg2 := input_arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_contextual_item_symbol_text ( struct nk_context * , enum nk_symbol_type , const char * , int , nk_flags alignment )
@@ -4183,10 +4185,10 @@ NK_API nk_bool nk_contextual_item_symbol_text ( struct nk_context * , enum nk_sy
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_contextual_item_symbol_text`](../ui.lm2#L4290):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; alignment := input_alignment)
+ui\nuklear\nk_contextual_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4201,12 +4203,12 @@ ui\nuklear\nk_contextual_item_symbol_text(arg1 := input_arg1; arg2 := input_arg2
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `align` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_contextual_item_text ( struct nk_context * , const char * , int , nk_flags align )
@@ -4214,10 +4216,10 @@ NK_API nk_bool nk_contextual_item_text ( struct nk_context * , const char * , in
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_contextual_item_text`](../ui.lm2#L4632):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align)
+ui\nuklear\nk_contextual_item_text(input_arg1 input_arg2 input_arg3 input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4232,13 +4234,13 @@ ui\nuklear\nk_contextual_item_text(arg1 := input_arg1; arg2 := input_arg2; arg3 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `cmds` | `struct nk_buffer *` | [out] Должен указывать на ранее инициализированный buffer для хранения преобразованных команд рисования vertex. |
-| `vertices` | `struct nk_buffer *` | [out] Должен указывать на ранее инициализированный buffer для хранения всех созданных vertex. |
-| `elements` | `struct nk_buffer *` | [out] Должен указывать на ранее инициализированный buffer для хранения всех созданных index vertex. |
-| `arg5` | `const struct nk_convert_config *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `cmds` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | [out] Должен указывать на ранее инициализированный buffer для хранения преобразованных команд рисования vertex. |
+| `vertices` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | [out] Должен указывать на ранее инициализированный buffer для хранения всех созданных vertex. |
+| `elements` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | [out] Должен указывать на ранее инициализированный buffer для хранения всех созданных index vertex. |
+| `arg5` | `c.lmx_graphics_nuklear_readonly_struct_nk_convert_config_9d410b50fa` | — |
 
 ```c
 NK_API nk_flags nk_convert ( struct nk_context * , struct nk_buffer * cmds , struct nk_buffer * vertices , struct nk_buffer * elements , const struct nk_convert_config * )
@@ -4260,10 +4262,10 @@ struct nk_buffer *vertices, struct nk_buffer *elements, const struct nk_convert_
 parameter | Описание
 --------------------------------|----------------------------------------------------------- NK_CONVERT_SUCCESS | Сигнализирует об успешной команде рисования для преобразования vertex buffer NK_CONVERT_INVALID_PARAM | При вызове function NK_CONVERT_COMMAND_BUFFER_FULL был передан недопустимый argument | Предоставленный buffer для хранения команд рисования заполнен или не удалось выделить дополнительную memory NK_CONVERT_VERTEX_BUFFER_FULL | Предоставленный buffer для хранения vertex заполнен или не удалось выделить дополнительную memory NK_CONVERT_ELEMENT_BUFFER_FULL | Предоставленный buffer для хранения index заполнен или не удалось выделить дополнительную memory.
 
-**Форма вызова:**
+**Форма вызова [`nk_convert`](../ui.lm2#L5751):**
 
 ```lm2
-ui\nuklear\nk_convert(arg1 := input_arg1; cmds := input_cmds; vertices := input_vertices; elements := input_elements; arg5 := input_arg5)
+ui\nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4276,11 +4278,11 @@ ui\nuklear\nk_convert(arg1 := input_arg1; cmds := input_cmds; vertices := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API void nk_do_tooltip ( struct nk_context * , const char * , struct nk_rect )
@@ -4288,10 +4290,10 @@ NK_API void nk_do_tooltip ( struct nk_context * , const char * , struct nk_rect 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_do_tooltip`](../ui.lm2#L5798):**
 
 ```lm2
-ui\nuklear\nk_do_tooltip(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_do_tooltip(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4306,12 +4308,12 @@ ui\nuklear\nk_do_tooltip(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `arg4` | `float *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `arg4` | `@float` | — |
 
 ```c
 NK_API void nk_do_tooltip_delay ( struct nk_context * , const char * , struct nk_rect , float * )
@@ -4339,10 +4341,10 @@ if (nk_input_is_mouse_hovering_still_delay_rect(ctx, bounds, &delay_timer, 1.5))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_do_tooltip_delay`](../ui.lm2#L4076):**
 
 ```lm2
-ui\nuklear\nk_do_tooltip_delay(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_do_tooltip_delay(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4357,13 +4359,13 @@ ui\nuklear\nk_do_tooltip_delay(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `timer` | `float *` | Параметр исходного C-объявления. |
-| `arg5` | `nk_bool *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `timer` | `@float` | — |
+| `arg5` | `@c.nk_bool` | — |
 
 ```c
 NK_API void nk_do_tooltip_delay_clicked ( struct nk_context * , const char * , struct nk_rect , float * timer , nk_bool * )
@@ -4391,10 +4393,10 @@ if (nk_input_is_mouse_hovering_rect(in, bounds)) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_do_tooltip_delay_clicked`](../ui.lm2#L5829):**
 
 ```lm2
-ui\nuklear\nk_do_tooltip_delay_clicked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; timer := input_timer; arg5 := input_arg5)
+ui\nuklear\nk_do_tooltip_delay_clicked(input_arg1 input_arg2 input_arg3 input_timer input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4409,12 +4411,12 @@ ui\nuklear\nk_do_tooltip_delay_clicked(arg1 := input_arg1; arg2 := input_arg2; a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `arg3` | `const struct nk_image *` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_struct_nk_image_6d25f63f36` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_draw_image ( struct nk_command_buffer * , struct nk_rect , const struct nk_image * , struct nk_color )
@@ -4424,10 +4426,10 @@ NK_API void nk_draw_image ( struct nk_command_buffer * , struct nk_rect , const 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_image`](../ui.lm2#L2840):**
 
 ```lm2
-ui\nuklear\nk_draw_image(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_draw_image(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4440,12 +4442,12 @@ ui\nuklear\nk_draw_image(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `texture` | `struct nk_image` | Параметр исходного C-объявления. |
-| `rect` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `texture` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `rect` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_draw_list_add_image ( struct nk_draw_list * , struct nk_image texture , struct nk_rect rect , struct nk_color )
@@ -4455,10 +4457,10 @@ NK_API void nk_draw_list_add_image ( struct nk_draw_list * , struct nk_image tex
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_add_image`](../ui.lm2#L6808):**
 
 ```lm2
-ui\nuklear\nk_draw_list_add_image(arg1 := input_arg1; texture := input_texture; rect := input_rect; arg4 := input_arg4)
+ui\nuklear\nk_draw_list_add_image(input_arg1 input_texture input_rect input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4471,15 +4473,15 @@ ui\nuklear\nk_draw_list_add_image(arg1 := input_arg1; texture := input_texture; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_user_font *` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `text` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `font_height` | `float` | Параметр исходного C-объявления. |
-| `arg7` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_user_font_90c2df0e97` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `text` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `font_height` | `float` | — |
+| `arg7` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_draw_list_add_text ( struct nk_draw_list * , const struct nk_user_font * , struct nk_rect , const char * text , int len , float font_height , struct nk_color )
@@ -4487,10 +4489,10 @@ NK_API void nk_draw_list_add_text ( struct nk_draw_list * , const struct nk_user
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_add_text`](../ui.lm2#L6869):**
 
 ```lm2
-ui\nuklear\nk_draw_list_add_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; text := input_text; len := input_len; font_height := input_font_height; arg7 := input_arg7)
+ui\nuklear\nk_draw_list_add_text(input_arg1 input_arg2 input_arg3 input_text input_len input_font_height input_arg7)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4505,13 +4507,13 @@ ui\nuklear\nk_draw_list_add_text(arg1 := input_arg1; arg2 := input_arg2; arg3 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `center` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `radius` | `float` | Параметр исходного C-объявления. |
-| `col` | `struct nk_color` | Параметр исходного C-объявления. |
-| `segs` | `unsigned int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `center` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `radius` | `float` | — |
+| `col` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `segs` | `unsigned` | — |
 
 ```c
 NK_API void nk_draw_list_fill_circle ( struct nk_draw_list * , struct nk_vec2 center , float radius , struct nk_color col , unsigned int segs )
@@ -4519,10 +4521,10 @@ NK_API void nk_draw_list_fill_circle ( struct nk_draw_list * , struct nk_vec2 ce
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_fill_circle`](../ui.lm2#L6697):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_circle(arg1 := input_arg1; center := input_center; radius := input_radius; col := input_col; segs := input_segs)
+ui\nuklear\nk_draw_list_fill_circle(input_arg1 input_center input_radius input_col input_segs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4537,13 +4539,13 @@ ui\nuklear\nk_draw_list_fill_circle(arg1 := input_arg1; center := input_center; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `points` | `const struct nk_vec2 *` | Параметр исходного C-объявления. |
-| `count` | `const unsigned int` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
-| `arg5` | `enum nk_anti_aliasing` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `points` | `c.lmx_graphics_nuklear_readonly_struct_nk_vec2_884db7ca65` | — |
+| `count` | `c.lmx_graphics_nuklear_readonly_unsigned_int_cc6680f895` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `arg5` | `c.lmx_graphics_nuklear_enum_nk_anti_aliasing_541b7c7a02` | — |
 
 ```c
 NK_API void nk_draw_list_fill_poly_convex ( struct nk_draw_list * , const struct nk_vec2 * points , const unsigned int count , struct nk_color , enum nk_anti_aliasing )
@@ -4551,10 +4553,10 @@ NK_API void nk_draw_list_fill_poly_convex ( struct nk_draw_list * , const struct
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_fill_poly_convex`](../ui.lm2#L6775):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_poly_convex(arg1 := input_arg1; points := input_points; count := input_count; arg4 := input_arg4; arg5 := input_arg5)
+ui\nuklear\nk_draw_list_fill_poly_convex(input_arg1 input_points input_count input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4569,12 +4571,12 @@ ui\nuklear\nk_draw_list_fill_poly_convex(arg1 := input_arg1; points := input_poi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `rect` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_color` | Параметр исходного C-объявления. |
-| `rounding` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `rect` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `rounding` | `float` | — |
 
 ```c
 NK_API void nk_draw_list_fill_rect ( struct nk_draw_list * , struct nk_rect rect , struct nk_color , float rounding )
@@ -4584,10 +4586,10 @@ NK_API void nk_draw_list_fill_rect ( struct nk_draw_list * , struct nk_rect rect
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_fill_rect`](../ui.lm2#L6724):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_rect(arg1 := input_arg1; rect := input_rect; arg3 := input_arg3; rounding := input_rounding)
+ui\nuklear\nk_draw_list_fill_rect(input_arg1 input_rect input_arg3 input_rounding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4600,14 +4602,14 @@ ui\nuklear\nk_draw_list_fill_rect(arg1 := input_arg1; rect := input_rect; arg3 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `rect` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `left` | `struct nk_color` | Параметр исходного C-объявления. |
-| `top` | `struct nk_color` | Параметр исходного C-объявления. |
-| `right` | `struct nk_color` | Параметр исходного C-объявления. |
-| `bottom` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `rect` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `left` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `top` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `right` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `bottom` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_draw_list_fill_rect_multi_color ( struct nk_draw_list * , struct nk_rect rect , struct nk_color left , struct nk_color top , struct nk_color right , struct nk_color bottom )
@@ -4615,10 +4617,10 @@ NK_API void nk_draw_list_fill_rect_multi_color ( struct nk_draw_list * , struct 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_fill_rect_multi_color`](../ui.lm2#L7018):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_rect_multi_color(arg1 := input_arg1; rect := input_rect; left := input_left; top := input_top; right := input_right; bottom := input_bottom)
+ui\nuklear\nk_draw_list_fill_rect_multi_color(input_arg1 input_rect input_left input_top input_right input_bottom)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4633,13 +4635,13 @@ ui\nuklear\nk_draw_list_fill_rect_multi_color(arg1 := input_arg1; rect := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `a` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `b` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `c` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `arg5` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `a` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `b` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `c` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `arg5` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_draw_list_fill_triangle ( struct nk_draw_list * , struct nk_vec2 a , struct nk_vec2 b , struct nk_vec2 c , struct nk_color )
@@ -4647,10 +4649,10 @@ NK_API void nk_draw_list_fill_triangle ( struct nk_draw_list * , struct nk_vec2 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_fill_triangle`](../ui.lm2#L7046):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_triangle(arg1 := input_arg1; a := input_a; b := input_b; c := input_c; arg5 := input_arg5)
+ui\nuklear\nk_draw_list_fill_triangle(input_arg1 input_a input_b input_c input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4665,9 +4667,9 @@ ui\nuklear\nk_draw_list_fill_triangle(arg1 := input_arg1; a := input_a; b := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
 
 ```c
 NK_API void nk_draw_list_init ( struct nk_draw_list * )
@@ -4677,10 +4679,10 @@ NK_API void nk_draw_list_init ( struct nk_draw_list * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_init`](../ui.lm2#L1643):**
 
 ```lm2
-ui\nuklear\nk_draw_list_init(arg1 := input_arg1)
+ui\nuklear\nk_draw_list_init(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4693,14 +4695,14 @@ ui\nuklear\nk_draw_list_init(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `center` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `radius` | `float` | Параметр исходного C-объявления. |
-| `a_min` | `float` | Параметр исходного C-объявления. |
-| `a_max` | `float` | Параметр исходного C-объявления. |
-| `segments` | `unsigned int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `center` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `radius` | `float` | — |
+| `a_min` | `float` | — |
+| `a_max` | `float` | — |
+| `segments` | `unsigned` | — |
 
 ```c
 NK_API void nk_draw_list_path_arc_to ( struct nk_draw_list * , struct nk_vec2 center , float radius , float a_min , float a_max , unsigned int segments )
@@ -4708,10 +4710,10 @@ NK_API void nk_draw_list_path_arc_to ( struct nk_draw_list * , struct nk_vec2 ce
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_path_arc_to`](../ui.lm2#L6758):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_arc_to(arg1 := input_arg1; center := input_center; radius := input_radius; a_min := input_a_min; a_max := input_a_max; segments := input_segments)
+ui\nuklear\nk_draw_list_path_arc_to(input_arg1 input_center input_radius input_a_min input_a_max input_segments)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4726,13 +4728,13 @@ ui\nuklear\nk_draw_list_path_arc_to(arg1 := input_arg1; center := input_center; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `center` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `radius` | `float` | Параметр исходного C-объявления. |
-| `a_min` | `int` | Параметр исходного C-объявления. |
-| `a_max` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `center` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `radius` | `float` | — |
+| `a_min` | `int` | — |
+| `a_max` | `int` | — |
 
 ```c
 NK_API void nk_draw_list_path_arc_to_fast ( struct nk_draw_list * , struct nk_vec2 center , float radius , int a_min , int a_max )
@@ -4740,10 +4742,10 @@ NK_API void nk_draw_list_path_arc_to_fast ( struct nk_draw_list * , struct nk_ve
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_path_arc_to_fast`](../ui.lm2#L6848):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_arc_to_fast(arg1 := input_arg1; center := input_center; radius := input_radius; a_min := input_a_min; a_max := input_a_max)
+ui\nuklear\nk_draw_list_path_arc_to_fast(input_arg1 input_center input_radius input_a_min input_a_max)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4758,9 +4760,9 @@ ui\nuklear\nk_draw_list_path_arc_to_fast(arg1 := input_arg1; center := input_cen
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
 
 ```c
 NK_API void nk_draw_list_path_clear ( struct nk_draw_list * )
@@ -4770,10 +4772,10 @@ NK_API void nk_draw_list_path_clear ( struct nk_draw_list * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_path_clear`](../ui.lm2#L1649):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_clear(arg1 := input_arg1)
+ui\nuklear\nk_draw_list_path_clear(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4786,13 +4788,13 @@ ui\nuklear\nk_draw_list_path_clear(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `p2` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `p3` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `p4` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `num_segments` | `unsigned int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `p2` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `p3` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `p4` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `num_segments` | `unsigned` | — |
 
 ```c
 NK_API void nk_draw_list_path_curve_to ( struct nk_draw_list * , struct nk_vec2 p2 , struct nk_vec2 p3 , struct nk_vec2 p4 , unsigned int num_segments )
@@ -4800,10 +4802,10 @@ NK_API void nk_draw_list_path_curve_to ( struct nk_draw_list * , struct nk_vec2 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_path_curve_to`](../ui.lm2#L6792):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_curve_to(arg1 := input_arg1; p2 := input_p2; p3 := input_p3; p4 := input_p4; num_segments := input_num_segments)
+ui\nuklear\nk_draw_list_path_curve_to(input_arg1 input_p2 input_p3 input_p4 input_num_segments)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4818,10 +4820,10 @@ ui\nuklear\nk_draw_list_path_curve_to(arg1 := input_arg1; p2 := input_p2; p3 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_draw_list_path_fill ( struct nk_draw_list * , struct nk_color )
@@ -4829,10 +4831,10 @@ NK_API void nk_draw_list_path_fill ( struct nk_draw_list * , struct nk_color )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_path_fill`](../ui.lm2#L6708):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_fill(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_draw_list_path_fill(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4847,10 +4849,10 @@ ui\nuklear\nk_draw_list_path_fill(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `pos` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `pos` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API void nk_draw_list_path_line_to ( struct nk_draw_list * , struct nk_vec2 pos )
@@ -4858,10 +4860,10 @@ NK_API void nk_draw_list_path_line_to ( struct nk_draw_list * , struct nk_vec2 p
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_path_line_to`](../ui.lm2#L7029):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_line_to(arg1 := input_arg1; pos := input_pos)
+ui\nuklear\nk_draw_list_path_line_to(input_arg1 input_pos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4876,12 +4878,12 @@ ui\nuklear\nk_draw_list_path_line_to(arg1 := input_arg1; pos := input_pos)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `a` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `b` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `rounding` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `a` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `b` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `rounding` | `float` | — |
 
 ```c
 NK_API void nk_draw_list_path_rect_to ( struct nk_draw_list * , struct nk_vec2 a , struct nk_vec2 b , float rounding )
@@ -4889,10 +4891,10 @@ NK_API void nk_draw_list_path_rect_to ( struct nk_draw_list * , struct nk_vec2 a
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_path_rect_to`](../ui.lm2#L6739):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_rect_to(arg1 := input_arg1; a := input_a; b := input_b; rounding := input_rounding)
+ui\nuklear\nk_draw_list_path_rect_to(input_arg1 input_a input_b input_rounding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4907,12 +4909,12 @@ ui\nuklear\nk_draw_list_path_rect_to(arg1 := input_arg1; a := input_a; b := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
-| `closed` | `enum nk_draw_list_stroke` | Параметр исходного C-объявления. |
-| `thickness` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `closed` | `c.lmx_graphics_nuklear_enum_nk_draw_list_stroke_56283e8606` | — |
+| `thickness` | `float` | — |
 
 ```c
 NK_API void nk_draw_list_path_stroke ( struct nk_draw_list * , struct nk_color , enum nk_draw_list_stroke closed , float thickness )
@@ -4920,10 +4922,10 @@ NK_API void nk_draw_list_path_stroke ( struct nk_draw_list * , struct nk_color ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_path_stroke`](../ui.lm2#L6924):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_stroke(arg1 := input_arg1; arg2 := input_arg2; closed := input_closed; thickness := input_thickness)
+ui\nuklear\nk_draw_list_path_stroke(input_arg1 input_arg2 input_closed input_thickness)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4938,10 +4940,10 @@ ui\nuklear\nk_draw_list_path_stroke(arg1 := input_arg1; arg2 := input_arg2; clos
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `userdata` | `nk_handle` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `userdata` | `c.nk_handle` | — |
 
 ```c
 NK_API void nk_draw_list_push_userdata ( struct nk_draw_list * , nk_handle userdata )
@@ -4949,10 +4951,10 @@ NK_API void nk_draw_list_push_userdata ( struct nk_draw_list * , nk_handle userd
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_push_userdata`](../ui.lm2#L7057):**
 
 ```lm2
-ui\nuklear\nk_draw_list_push_userdata(arg1 := input_arg1; userdata := input_userdata)
+ui\nuklear\nk_draw_list_push_userdata(input_arg1 input_userdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -4967,15 +4969,15 @@ ui\nuklear\nk_draw_list_push_userdata(arg1 := input_arg1; userdata := input_user
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_convert_config *` | Параметр исходного C-объявления. |
-| `cmds` | `struct nk_buffer *` | Параметр исходного C-объявления. |
-| `vertices` | `struct nk_buffer *` | Параметр исходного C-объявления. |
-| `elements` | `struct nk_buffer *` | Параметр исходного C-объявления. |
-| `line_aa` | `enum nk_anti_aliasing` | Параметр исходного C-объявления. |
-| `shape_aa` | `enum nk_anti_aliasing` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_convert_config_9d410b50fa` | — |
+| `cmds` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | — |
+| `vertices` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | — |
+| `elements` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | — |
+| `line_aa` | `c.lmx_graphics_nuklear_enum_nk_anti_aliasing_541b7c7a02` | — |
+| `shape_aa` | `c.lmx_graphics_nuklear_enum_nk_anti_aliasing_541b7c7a02` | — |
 
 ```c
 NK_API void nk_draw_list_setup ( struct nk_draw_list * , const struct nk_convert_config * , struct nk_buffer * cmds , struct nk_buffer * vertices , struct nk_buffer * elements , enum nk_anti_aliasing line_aa , enum nk_anti_aliasing shape_aa )
@@ -4983,10 +4985,10 @@ NK_API void nk_draw_list_setup ( struct nk_draw_list * , const struct nk_convert
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_setup`](../ui.lm2#L6909):**
 
 ```lm2
-ui\nuklear\nk_draw_list_setup(arg1 := input_arg1; arg2 := input_arg2; cmds := input_cmds; vertices := input_vertices; elements := input_elements; line_aa := input_line_aa; shape_aa := input_shape_aa)
+ui\nuklear\nk_draw_list_setup(input_arg1 input_arg2 input_cmds input_vertices input_elements input_line_aa input_shape_aa)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5001,14 +5003,14 @@ ui\nuklear\nk_draw_list_setup(arg1 := input_arg1; arg2 := input_arg2; cmds := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `center` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `radius` | `float` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
-| `segs` | `unsigned int` | Параметр исходного C-объявления. |
-| `thickness` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `center` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `radius` | `float` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `segs` | `unsigned` | — |
+| `thickness` | `float` | — |
 
 ```c
 NK_API void nk_draw_list_stroke_circle ( struct nk_draw_list * , struct nk_vec2 center , float radius , struct nk_color , unsigned int segs , float thickness )
@@ -5016,10 +5018,10 @@ NK_API void nk_draw_list_stroke_circle ( struct nk_draw_list * , struct nk_vec2 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_stroke_circle`](../ui.lm2#L6999):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_circle(arg1 := input_arg1; center := input_center; radius := input_radius; arg4 := input_arg4; segs := input_segs; thickness := input_thickness)
+ui\nuklear\nk_draw_list_stroke_circle(input_arg1 input_center input_radius input_arg4 input_segs input_thickness)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5034,16 +5036,16 @@ ui\nuklear\nk_draw_list_stroke_circle(arg1 := input_arg1; center := input_center
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `p0` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `cp0` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `cp1` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `p1` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `arg6` | `struct nk_color` | Параметр исходного C-объявления. |
-| `segments` | `unsigned int` | Параметр исходного C-объявления. |
-| `thickness` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `p0` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `cp0` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `cp1` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `p1` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `arg6` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `segments` | `unsigned` | — |
+| `thickness` | `float` | — |
 
 ```c
 NK_API void nk_draw_list_stroke_curve ( struct nk_draw_list * , struct nk_vec2 p0 , struct nk_vec2 cp0 , struct nk_vec2 cp1 , struct nk_vec2 p1 , struct nk_color , unsigned int segments , float thickness )
@@ -5051,10 +5053,10 @@ NK_API void nk_draw_list_stroke_curve ( struct nk_draw_list * , struct nk_vec2 p
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_stroke_curve`](../ui.lm2#L6831):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_curve(arg1 := input_arg1; p0 := input_p0; cp0 := input_cp0; cp1 := input_cp1; p1 := input_p1; arg6 := input_arg6; segments := input_segments; thickness := input_thickness)
+ui\nuklear\nk_draw_list_stroke_curve(input_arg1 input_p0 input_cp0 input_cp1 input_p1 input_arg6 input_segments input_thickness)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5069,13 +5071,13 @@ ui\nuklear\nk_draw_list_stroke_curve(arg1 := input_arg1; p0 := input_p0; cp0 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `a` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `b` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
-| `thickness` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `a` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `b` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `thickness` | `float` | — |
 
 ```c
 NK_API void nk_draw_list_stroke_line ( struct nk_draw_list * , struct nk_vec2 a , struct nk_vec2 b , struct nk_color , float thickness )
@@ -5085,10 +5087,10 @@ NK_API void nk_draw_list_stroke_line ( struct nk_draw_list * , struct nk_vec2 a 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_stroke_line`](../ui.lm2#L6980):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_line(arg1 := input_arg1; a := input_a; b := input_b; arg4 := input_arg4; thickness := input_thickness)
+ui\nuklear\nk_draw_list_stroke_line(input_arg1 input_a input_b input_arg4 input_thickness)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5101,15 +5103,15 @@ ui\nuklear\nk_draw_list_stroke_line(arg1 := input_arg1; a := input_a; b := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `pnts` | `const struct nk_vec2 *` | Параметр исходного C-объявления. |
-| `cnt` | `const unsigned int` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
-| `arg5` | `enum nk_draw_list_stroke` | Параметр исходного C-объявления. |
-| `thickness` | `float` | Параметр исходного C-объявления. |
-| `arg7` | `enum nk_anti_aliasing` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `pnts` | `c.lmx_graphics_nuklear_readonly_struct_nk_vec2_884db7ca65` | — |
+| `cnt` | `c.lmx_graphics_nuklear_readonly_unsigned_int_cc6680f895` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `arg5` | `c.lmx_graphics_nuklear_enum_nk_draw_list_stroke_56283e8606` | — |
+| `thickness` | `float` | — |
+| `arg7` | `c.lmx_graphics_nuklear_enum_nk_anti_aliasing_541b7c7a02` | — |
 
 ```c
 NK_API void nk_draw_list_stroke_poly_line ( struct nk_draw_list * , const struct nk_vec2 * pnts , const unsigned int cnt , struct nk_color , enum nk_draw_list_stroke , float thickness , enum nk_anti_aliasing )
@@ -5117,10 +5119,10 @@ NK_API void nk_draw_list_stroke_poly_line ( struct nk_draw_list * , const struct
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_stroke_poly_line`](../ui.lm2#L6945):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_poly_line(arg1 := input_arg1; pnts := input_pnts; cnt := input_cnt; arg4 := input_arg4; arg5 := input_arg5; thickness := input_thickness; arg7 := input_arg7)
+ui\nuklear\nk_draw_list_stroke_poly_line(input_arg1 input_pnts input_cnt input_arg4 input_arg5 input_thickness input_arg7)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5135,13 +5137,13 @@ ui\nuklear\nk_draw_list_stroke_poly_line(arg1 := input_arg1; pnts := input_pnts;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `rect` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_color` | Параметр исходного C-объявления. |
-| `rounding` | `float` | Параметр исходного C-объявления. |
-| `thickness` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `rect` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `rounding` | `float` | — |
+| `thickness` | `float` | — |
 
 ```c
 NK_API void nk_draw_list_stroke_rect ( struct nk_draw_list * , struct nk_rect rect , struct nk_color , float rounding , float thickness )
@@ -5149,10 +5151,10 @@ NK_API void nk_draw_list_stroke_rect ( struct nk_draw_list * , struct nk_rect re
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_stroke_rect`](../ui.lm2#L6962):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_rect(arg1 := input_arg1; rect := input_rect; arg3 := input_arg3; rounding := input_rounding; thickness := input_thickness)
+ui\nuklear\nk_draw_list_stroke_rect(input_arg1 input_rect input_arg3 input_rounding input_thickness)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5167,14 +5169,14 @@ ui\nuklear\nk_draw_list_stroke_rect(arg1 := input_arg1; rect := input_rect; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_draw_list *` | Параметр исходного C-объявления. |
-| `a` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `b` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `c` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `arg5` | `struct nk_color` | Параметр исходного C-объявления. |
-| `thickness` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_draw_list_bec8fc5702` | — |
+| `a` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `b` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `c` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `arg5` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `thickness` | `float` | — |
 
 ```c
 NK_API void nk_draw_list_stroke_triangle ( struct nk_draw_list * , struct nk_vec2 a , struct nk_vec2 b , struct nk_vec2 c , struct nk_color , float thickness )
@@ -5182,10 +5184,10 @@ NK_API void nk_draw_list_stroke_triangle ( struct nk_draw_list * , struct nk_vec
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_list_stroke_triangle`](../ui.lm2#L6888):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_triangle(arg1 := input_arg1; a := input_a; b := input_b; c := input_c; arg5 := input_arg5; thickness := input_thickness)
+ui\nuklear\nk_draw_list_stroke_triangle(input_arg1 input_a input_b input_c input_arg5 input_thickness)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5200,12 +5202,12 @@ ui\nuklear\nk_draw_list_stroke_triangle(arg1 := input_arg1; a := input_a; b := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `arg3` | `const struct nk_nine_slice *` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_struct_nk_nine_slice_46b1573a9e` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_draw_nine_slice ( struct nk_command_buffer * , struct nk_rect , const struct nk_nine_slice * , struct nk_color )
@@ -5213,10 +5215,10 @@ NK_API void nk_draw_nine_slice ( struct nk_command_buffer * , struct nk_rect , c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_nine_slice`](../ui.lm2#L2978):**
 
 ```lm2
-ui\nuklear\nk_draw_nine_slice(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_draw_nine_slice(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5231,15 +5233,15 @@ ui\nuklear\nk_draw_nine_slice(arg1 := input_arg1; arg2 := input_arg2; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `text` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `arg5` | `const struct nk_user_font *` | Параметр исходного C-объявления. |
-| `arg6` | `struct nk_color` | Параметр исходного C-объявления. |
-| `arg7` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `text` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `arg5` | `c.lmx_graphics_nuklear_readonly_struct_nk_user_font_90c2df0e97` | — |
+| `arg6` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `arg7` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_draw_text ( struct nk_command_buffer * , struct nk_rect , const char * text , int len , const struct nk_user_font * , struct nk_color , struct nk_color )
@@ -5247,10 +5249,10 @@ NK_API void nk_draw_text ( struct nk_command_buffer * , struct nk_rect , const c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_draw_text`](../ui.lm2#L2809):**
 
 ```lm2
-ui\nuklear\nk_draw_text(arg1 := input_arg1; arg2 := input_arg2; text := input_text; len := input_len; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7)
+ui\nuklear\nk_draw_text(input_arg1 input_arg2 input_text input_len input_arg5 input_arg6 input_arg7)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5265,12 +5267,12 @@ ui\nuklear\nk_draw_text(arg1 := input_arg1; arg2 := input_arg2; text := input_te
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_text_edit *` | Параметр исходного C-объявления. |
-| `arg4` | `nk_plugin_filter` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.nk_flags` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_text_edit_26c8e0974e` | — |
+| `arg4` | `c.nk_plugin_filter` | — |
 
 ```c
 NK_API nk_flags nk_edit_buffer ( struct nk_context * , nk_flags , struct nk_text_edit * , nk_plugin_filter )
@@ -5278,10 +5280,10 @@ NK_API nk_flags nk_edit_buffer ( struct nk_context * , nk_flags , struct nk_text
 
 **Native result:** `nk_flags`.
 
-**Форма вызова:**
+**Форма вызова [`nk_edit_buffer`](../ui.lm2#L6213):**
 
 ```lm2
-ui\nuklear\nk_edit_buffer(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_edit_buffer(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5296,10 +5298,10 @@ ui\nuklear\nk_edit_buffer(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `flags` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `flags` | `c.nk_flags` | — |
 
 ```c
 NK_API void nk_edit_focus ( struct nk_context * , nk_flags flags )
@@ -5307,10 +5309,10 @@ NK_API void nk_edit_focus ( struct nk_context * , nk_flags flags )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_edit_focus`](../ui.lm2#L6127):**
 
 ```lm2
-ui\nuklear\nk_edit_focus(arg1 := input_arg1; flags := input_flags)
+ui\nuklear\nk_edit_focus(input_arg1 input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5325,14 +5327,14 @@ ui\nuklear\nk_edit_focus(arg1 := input_arg1; flags := input_flags)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `nk_flags` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `len` | `int *` | Параметр исходного C-объявления. |
-| `max` | `int` | Параметр исходного C-объявления. |
-| `arg6` | `nk_plugin_filter` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.nk_flags` | — |
+| `buffer` | `@char` | — |
+| `len` | `@int` | — |
+| `max` | `int` | — |
+| `arg6` | `c.nk_plugin_filter` | — |
 
 ```c
 NK_API nk_flags nk_edit_string ( struct nk_context * , nk_flags , char * buffer , int * len , int max , nk_plugin_filter )
@@ -5360,10 +5362,10 @@ for (i = 0; i < 16; ++i) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_edit_string`](../ui.lm2#L6197):**
 
 ```lm2
-ui\nuklear\nk_edit_string(arg1 := input_arg1; arg2 := input_arg2; buffer := input_buffer; len := input_len; max := input_max; arg6 := input_arg6)
+ui\nuklear\nk_edit_string(input_arg1 input_arg2 input_buffer input_len input_max input_arg6)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5378,13 +5380,13 @@ ui\nuklear\nk_edit_string(arg1 := input_arg1; arg2 := input_arg2; buffer := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `nk_flags` | Параметр исходного C-объявления. |
-| `buffer` | `char *` | Параметр исходного C-объявления. |
-| `max` | `int` | Параметр исходного C-объявления. |
-| `arg5` | `nk_plugin_filter` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.nk_flags` | — |
+| `buffer` | `@char` | — |
+| `max` | `int` | — |
+| `arg5` | `c.nk_plugin_filter` | — |
 
 ```c
 NK_API nk_flags nk_edit_string_zero_terminated ( struct nk_context * , nk_flags , char * buffer , int max , nk_plugin_filter )
@@ -5412,10 +5414,10 @@ nk_property_float(ctx, "#x", -100.0f, &offset.x, 100.0f, 5.0f, 0.5f);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_edit_string_zero_terminated`](../ui.lm2#L6177):**
 
 ```lm2
-ui\nuklear\nk_edit_string_zero_terminated(arg1 := input_arg1; arg2 := input_arg2; buffer := input_buffer; max := input_max; arg5 := input_arg5)
+ui\nuklear\nk_edit_string_zero_terminated(input_arg1 input_arg2 input_buffer input_max input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5430,9 +5432,9 @@ ui\nuklear\nk_edit_string_zero_terminated(arg1 := input_arg1; arg2 := input_arg2
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_edit_unfocus ( struct nk_context * )
@@ -5440,10 +5442,10 @@ NK_API void nk_edit_unfocus ( struct nk_context * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_edit_unfocus`](../ui.lm2#L1472):**
 
 ```lm2
-ui\nuklear\nk_edit_unfocus(arg1 := input_arg1)
+ui\nuklear\nk_edit_unfocus(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5458,9 +5460,9 @@ ui\nuklear\nk_edit_unfocus(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API void nk_end ( struct nk_context * ctx )
@@ -5494,10 +5496,10 @@ parameter | Описание
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_end`](../ui.lm2#L1615):**
 
 ```lm2
-ui\nuklear\nk_end(ctx := input_ctx)
+ui\nuklear\nk_end(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5510,15 +5512,15 @@ ui\nuklear\nk_end(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `cx` | `float` | Параметр исходного C-объявления. |
-| `cy` | `float` | Параметр исходного C-объявления. |
-| `radius` | `float` | Параметр исходного C-объявления. |
-| `a_min` | `float` | Параметр исходного C-объявления. |
-| `a_max` | `float` | Параметр исходного C-объявления. |
-| `arg7` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `cx` | `float` | — |
+| `cy` | `float` | — |
+| `radius` | `float` | — |
+| `a_min` | `float` | — |
+| `a_max` | `float` | — |
+| `arg7` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_fill_arc ( struct nk_command_buffer * , float cx , float cy , float radius , float a_min , float a_max , struct nk_color )
@@ -5546,10 +5548,10 @@ nk_fill_arc(canvas.painter, x + 300, y + 420, 50, 0, 3.141592654f * 3.0f / 4.0f,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_fill_arc`](../ui.lm2#L3059):**
 
 ```lm2
-ui\nuklear\nk_fill_arc(arg1 := input_arg1; cx := input_cx; cy := input_cy; radius := input_radius; a_min := input_a_min; a_max := input_a_max; arg7 := input_arg7)
+ui\nuklear\nk_fill_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_arg7)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5564,11 +5566,11 @@ ui\nuklear\nk_fill_arc(arg1 := input_arg1; cx := input_cx; cy := input_cy; radiu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_fill_circle ( struct nk_command_buffer * , struct nk_rect , struct nk_color )
@@ -5596,10 +5598,10 @@ nk_fill_arc(canvas.painter, x + 300, y + 420, 50, 0, 3.141592654f * 3.0f / 4.0f,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_fill_circle`](../ui.lm2#L2952):**
 
 ```lm2
-ui\nuklear\nk_fill_circle(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_fill_circle(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5614,12 +5616,12 @@ ui\nuklear\nk_fill_circle(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `points` | `const float *` | Параметр исходного C-объявления. |
-| `point_count` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `points` | `c.lmx_graphics_nuklear_readonly_float_7bdea4d9cd` | — |
+| `point_count` | `int` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_fill_polygon ( struct nk_command_buffer * , const float * points , int point_count , struct nk_color )
@@ -5647,10 +5649,10 @@ NK_API void nk_fill_polygon ( struct nk_command_buffer * , const float * points 
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_fill_polygon`](../ui.lm2#L2824):**
 
 ```lm2
-ui\nuklear\nk_fill_polygon(arg1 := input_arg1; points := input_points; point_count := input_point_count; arg4 := input_arg4)
+ui\nuklear\nk_fill_polygon(input_arg1 input_points input_point_count input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5665,12 +5667,12 @@ ui\nuklear\nk_fill_polygon(arg1 := input_arg1; points := input_points; point_cou
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `rounding` | `float` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `rounding` | `float` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_fill_rect ( struct nk_command_buffer * , struct nk_rect , float rounding , struct nk_color )
@@ -5700,10 +5702,10 @@ if (canvas_begin(ctx, &canvas, NK_WINDOW_BORDER|NK_WINDOW_MOVABLE|NK_WINDOW_SCAL
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_fill_rect`](../ui.lm2#L2939):**
 
 ```lm2
-ui\nuklear\nk_fill_rect(arg1 := input_arg1; arg2 := input_arg2; rounding := input_rounding; arg4 := input_arg4)
+ui\nuklear\nk_fill_rect(input_arg1 input_arg2 input_rounding input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5716,14 +5718,14 @@ ui\nuklear\nk_fill_rect(arg1 := input_arg1; arg2 := input_arg2; rounding := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `left` | `struct nk_color` | Параметр исходного C-объявления. |
-| `top` | `struct nk_color` | Параметр исходного C-объявления. |
-| `right` | `struct nk_color` | Параметр исходного C-объявления. |
-| `bottom` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `left` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `top` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `right` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `bottom` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_fill_rect_multi_color ( struct nk_command_buffer * , struct nk_rect , struct nk_color left , struct nk_color top , struct nk_color right , struct nk_color bottom )
@@ -5731,10 +5733,10 @@ NK_API void nk_fill_rect_multi_color ( struct nk_command_buffer * , struct nk_re
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_fill_rect_multi_color`](../ui.lm2#L2909):**
 
 ```lm2
-ui\nuklear\nk_fill_rect_multi_color(arg1 := input_arg1; arg2 := input_arg2; left := input_left; top := input_top; right := input_right; bottom := input_bottom)
+ui\nuklear\nk_fill_rect_multi_color(input_arg1 input_arg2 input_left input_top input_right input_bottom)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5749,16 +5751,16 @@ ui\nuklear\nk_fill_rect_multi_color(arg1 := input_arg1; arg2 := input_arg2; left
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `x0` | `float` | Параметр исходного C-объявления. |
-| `y0` | `float` | Параметр исходного C-объявления. |
-| `x1` | `float` | Параметр исходного C-объявления. |
-| `y1` | `float` | Параметр исходного C-объявления. |
-| `x2` | `float` | Параметр исходного C-объявления. |
-| `y2` | `float` | Параметр исходного C-объявления. |
-| `arg8` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `x0` | `float` | — |
+| `y0` | `float` | — |
+| `x1` | `float` | — |
+| `y1` | `float` | — |
+| `x2` | `float` | — |
+| `y2` | `float` | — |
+| `arg8` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_fill_triangle ( struct nk_command_buffer * , float x0 , float y0 , float x1 , float y1 , float x2 , float y2 , struct nk_color )
@@ -5786,10 +5788,10 @@ nk_fill_arc(canvas.painter, x + 300, y + 420, 50, 0, 3.141592654f * 3.0f / 4.0f,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_fill_triangle`](../ui.lm2#L3038):**
 
 ```lm2
-ui\nuklear\nk_fill_triangle(arg1 := input_arg1; x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; arg8 := input_arg8)
+ui\nuklear\nk_fill_triangle(input_arg1 input_x0 input_y0 input_x1 input_y1 input_x2 input_y2 input_arg8)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5804,10 +5806,10 @@ ui\nuklear\nk_fill_triangle(arg1 := input_arg1; x0 := input_x0; y0 := input_y0; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_text_edit *` | Параметр исходного C-объявления. |
-| `unicode` | `nk_rune` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_text_edit_ba6fcb8115` | — |
+| `unicode` | `c.nk_rune` | — |
 
 ```c
 NK_API nk_bool nk_filter_ascii ( const struct nk_text_edit * , nk_rune unicode )
@@ -5815,10 +5817,10 @@ NK_API nk_bool nk_filter_ascii ( const struct nk_text_edit * , nk_rune unicode )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_filter_ascii`](../ui.lm2#L2665):**
 
 ```lm2
-ui\nuklear\nk_filter_ascii(arg1 := input_arg1; unicode := input_unicode)
+ui\nuklear\nk_filter_ascii(input_arg1 input_unicode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5833,10 +5835,10 @@ ui\nuklear\nk_filter_ascii(arg1 := input_arg1; unicode := input_unicode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_text_edit *` | Параметр исходного C-объявления. |
-| `unicode` | `nk_rune` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_text_edit_ba6fcb8115` | — |
+| `unicode` | `c.nk_rune` | — |
 
 ```c
 NK_API nk_bool nk_filter_binary ( const struct nk_text_edit * , nk_rune unicode )
@@ -5844,10 +5846,10 @@ NK_API nk_bool nk_filter_binary ( const struct nk_text_edit * , nk_rune unicode 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_filter_binary`](../ui.lm2#L2671):**
 
 ```lm2
-ui\nuklear\nk_filter_binary(arg1 := input_arg1; unicode := input_unicode)
+ui\nuklear\nk_filter_binary(input_arg1 input_unicode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5862,10 +5864,10 @@ ui\nuklear\nk_filter_binary(arg1 := input_arg1; unicode := input_unicode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_text_edit *` | Параметр исходного C-объявления. |
-| `unicode` | `nk_rune` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_text_edit_ba6fcb8115` | — |
+| `unicode` | `c.nk_rune` | — |
 
 ```c
 NK_API nk_bool nk_filter_decimal ( const struct nk_text_edit * , nk_rune unicode )
@@ -5873,10 +5875,10 @@ NK_API nk_bool nk_filter_decimal ( const struct nk_text_edit * , nk_rune unicode
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_filter_decimal`](../ui.lm2#L2677):**
 
 ```lm2
-ui\nuklear\nk_filter_decimal(arg1 := input_arg1; unicode := input_unicode)
+ui\nuklear\nk_filter_decimal(input_arg1 input_unicode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5891,10 +5893,10 @@ ui\nuklear\nk_filter_decimal(arg1 := input_arg1; unicode := input_unicode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_text_edit *` | Параметр исходного C-объявления. |
-| `unicode` | `nk_rune` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_text_edit_ba6fcb8115` | — |
+| `unicode` | `c.nk_rune` | — |
 
 ```c
 NK_API nk_bool nk_filter_default ( const struct nk_text_edit * , nk_rune unicode )
@@ -5904,10 +5906,10 @@ function фильтра
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_filter_default`](../ui.lm2#L2684):**
 
 ```lm2
-ui\nuklear\nk_filter_default(arg1 := input_arg1; unicode := input_unicode)
+ui\nuklear\nk_filter_default(input_arg1 input_unicode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5920,10 +5922,10 @@ ui\nuklear\nk_filter_default(arg1 := input_arg1; unicode := input_unicode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_text_edit *` | Параметр исходного C-объявления. |
-| `unicode` | `nk_rune` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_text_edit_ba6fcb8115` | — |
+| `unicode` | `c.nk_rune` | — |
 
 ```c
 NK_API nk_bool nk_filter_float ( const struct nk_text_edit * , nk_rune unicode )
@@ -5931,10 +5933,10 @@ NK_API nk_bool nk_filter_float ( const struct nk_text_edit * , nk_rune unicode )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_filter_float`](../ui.lm2#L2690):**
 
 ```lm2
-ui\nuklear\nk_filter_float(arg1 := input_arg1; unicode := input_unicode)
+ui\nuklear\nk_filter_float(input_arg1 input_unicode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5949,10 +5951,10 @@ ui\nuklear\nk_filter_float(arg1 := input_arg1; unicode := input_unicode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_text_edit *` | Параметр исходного C-объявления. |
-| `unicode` | `nk_rune` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_text_edit_ba6fcb8115` | — |
+| `unicode` | `c.nk_rune` | — |
 
 ```c
 NK_API nk_bool nk_filter_hex ( const struct nk_text_edit * , nk_rune unicode )
@@ -5960,10 +5962,10 @@ NK_API nk_bool nk_filter_hex ( const struct nk_text_edit * , nk_rune unicode )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_filter_hex`](../ui.lm2#L2696):**
 
 ```lm2
-ui\nuklear\nk_filter_hex(arg1 := input_arg1; unicode := input_unicode)
+ui\nuklear\nk_filter_hex(input_arg1 input_unicode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -5978,10 +5980,10 @@ ui\nuklear\nk_filter_hex(arg1 := input_arg1; unicode := input_unicode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_text_edit *` | Параметр исходного C-объявления. |
-| `unicode` | `nk_rune` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_text_edit_ba6fcb8115` | — |
+| `unicode` | `c.nk_rune` | — |
 
 ```c
 NK_API nk_bool nk_filter_oct ( const struct nk_text_edit * , nk_rune unicode )
@@ -5989,10 +5991,10 @@ NK_API nk_bool nk_filter_oct ( const struct nk_text_edit * , nk_rune unicode )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_filter_oct`](../ui.lm2#L2702):**
 
 ```lm2
-ui\nuklear\nk_filter_oct(arg1 := input_arg1; unicode := input_unicode)
+ui\nuklear\nk_filter_oct(input_arg1 input_unicode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6007,10 +6009,10 @@ ui\nuklear\nk_filter_oct(arg1 := input_arg1; unicode := input_unicode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_font_config *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_font_config_b08a7106b7` | — |
 
 ```c
 NK_API struct nk_font * nk_font_atlas_add ( struct nk_font_atlas * , const struct nk_font_config * )
@@ -6018,10 +6020,10 @@ NK_API struct nk_font * nk_font_atlas_add ( struct nk_font_atlas * , const struc
 
 **Native result:** `struct nk_font *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_add`](../ui.lm2#L7093):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_font_atlas_add(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6036,13 +6038,13 @@ ui\nuklear\nk_font_atlas_add(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
-| `memory` | `void *` | Параметр исходного C-объявления. |
-| `size` | `nk_size` | Параметр исходного C-объявления. |
-| `height` | `float` | Параметр исходного C-объявления. |
-| `arg5` | `const struct nk_font_config *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
+| `memory` | `@` | — |
+| `size` | `c.nk_size` | — |
+| `height` | `float` | — |
+| `arg5` | `c.lmx_graphics_nuklear_readonly_struct_nk_font_config_b08a7106b7` | — |
 
 ```c
 NK_API struct nk_font * nk_font_atlas_add_compressed ( struct nk_font_atlas * , void * memory , nk_size size , float height , const struct nk_font_config * )
@@ -6050,10 +6052,10 @@ NK_API struct nk_font * nk_font_atlas_add_compressed ( struct nk_font_atlas * , 
 
 **Native result:** `struct nk_font *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_add_compressed`](../ui.lm2#L7169):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_compressed(arg1 := input_arg1; memory := input_memory; size := input_size; height := input_height; arg5 := input_arg5)
+ui\nuklear\nk_font_atlas_add_compressed(input_arg1 input_memory input_size input_height input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6068,12 +6070,12 @@ ui\nuklear\nk_font_atlas_add_compressed(arg1 := input_arg1; memory := input_memo
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `height` | `float` | Параметр исходного C-объявления. |
-| `config` | `const struct nk_font_config *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
+| `data` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `height` | `float` | — |
+| `config` | `c.lmx_graphics_nuklear_readonly_struct_nk_font_config_b08a7106b7` | — |
 
 ```c
 NK_API struct nk_font * nk_font_atlas_add_compressed_base85 ( struct nk_font_atlas * , const char * data , float height , const struct nk_font_config * config )
@@ -6081,10 +6083,10 @@ NK_API struct nk_font * nk_font_atlas_add_compressed_base85 ( struct nk_font_atl
 
 **Native result:** `struct nk_font *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_add_compressed_base85`](../ui.lm2#L7109):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_compressed_base85(arg1 := input_arg1; data := input_data; height := input_height; config := input_config)
+ui\nuklear\nk_font_atlas_add_compressed_base85(input_arg1 input_data input_height input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6099,11 +6101,11 @@ ui\nuklear\nk_font_atlas_add_compressed_base85(arg1 := input_arg1; data := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
-| `height` | `float` | Параметр исходного C-объявления. |
-| `arg3` | `const struct nk_font_config *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
+| `height` | `float` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_struct_nk_font_config_b08a7106b7` | — |
 
 ```c
 NK_API struct nk_font * nk_font_atlas_add_default ( struct nk_font_atlas * , float height , const struct nk_font_config * )
@@ -6111,10 +6113,10 @@ NK_API struct nk_font * nk_font_atlas_add_default ( struct nk_font_atlas * , flo
 
 **Native result:** `struct nk_font *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_add_default`](../ui.lm2#L7151):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_default(arg1 := input_arg1; height := input_height; arg3 := input_arg3)
+ui\nuklear\nk_font_atlas_add_default(input_arg1 input_height input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6129,12 +6131,12 @@ ui\nuklear\nk_font_atlas_add_default(arg1 := input_arg1; height := input_height;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atlas` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
-| `file_path` | `const char *` | Параметр исходного C-объявления. |
-| `height` | `float` | Параметр исходного C-объявления. |
-| `arg4` | `const struct nk_font_config *` | Параметр исходного C-объявления. |
+| `atlas` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
+| `file_path` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `height` | `float` | — |
+| `arg4` | `c.lmx_graphics_nuklear_readonly_struct_nk_font_config_b08a7106b7` | — |
 
 ```c
 NK_API struct nk_font * nk_font_atlas_add_from_file ( struct nk_font_atlas * atlas , const char * file_path , float height , const struct nk_font_config * )
@@ -6142,10 +6144,10 @@ NK_API struct nk_font * nk_font_atlas_add_from_file ( struct nk_font_atlas * atl
 
 **Native result:** `struct nk_font *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_add_from_file`](../ui.lm2#L7124):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_from_file(atlas := input_atlas; file_path := input_file_path; height := input_height; arg4 := input_arg4)
+ui\nuklear\nk_font_atlas_add_from_file(input_atlas input_file_path input_height input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6160,13 +6162,13 @@ ui\nuklear\nk_font_atlas_add_from_file(atlas := input_atlas; file_path := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atlas` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
-| `memory` | `void *` | Параметр исходного C-объявления. |
-| `size` | `nk_size` | Параметр исходного C-объявления. |
-| `height` | `float` | Параметр исходного C-объявления. |
-| `config` | `const struct nk_font_config *` | Параметр исходного C-объявления. |
+| `atlas` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
+| `memory` | `@` | — |
+| `size` | `c.nk_size` | — |
+| `height` | `float` | — |
+| `config` | `c.lmx_graphics_nuklear_readonly_struct_nk_font_config_b08a7106b7` | — |
 
 ```c
 NK_API struct nk_font * nk_font_atlas_add_from_memory ( struct nk_font_atlas * atlas , void * memory , nk_size size , float height , const struct nk_font_config * config )
@@ -6174,10 +6176,10 @@ NK_API struct nk_font * nk_font_atlas_add_from_memory ( struct nk_font_atlas * a
 
 **Native result:** `struct nk_font *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_add_from_memory`](../ui.lm2#L7186):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_from_memory(atlas := input_atlas; memory := input_memory; size := input_size; height := input_height; config := input_config)
+ui\nuklear\nk_font_atlas_add_from_memory(input_atlas input_memory input_size input_height input_config)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6192,12 +6194,12 @@ ui\nuklear\nk_font_atlas_add_from_memory(atlas := input_atlas; memory := input_m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
-| `width` | `int *` | Параметр исходного C-объявления. |
-| `height` | `int *` | Параметр исходного C-объявления. |
-| `arg4` | `enum nk_font_atlas_format` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
+| `width` | `@int` | — |
+| `height` | `@int` | — |
+| `arg4` | `c.lmx_graphics_nuklear_enum_nk_font_atlas_format_ec3581ae73` | — |
 
 ```c
 NK_API const void * nk_font_atlas_bake ( struct nk_font_atlas * , int * width , int * height , enum nk_font_atlas_format )
@@ -6205,10 +6207,10 @@ NK_API const void * nk_font_atlas_bake ( struct nk_font_atlas * , int * width , 
 
 **Native result:** `const void *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_bake`](../ui.lm2#L7202):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_bake(arg1 := input_arg1; width := input_width; height := input_height; arg4 := input_arg4)
+ui\nuklear\nk_font_atlas_bake(input_arg1 input_width input_height input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6223,9 +6225,9 @@ ui\nuklear\nk_font_atlas_bake(arg1 := input_arg1; width := input_width; height :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
 
 ```c
 NK_API void nk_font_atlas_begin ( struct nk_font_atlas * )
@@ -6233,10 +6235,10 @@ NK_API void nk_font_atlas_begin ( struct nk_font_atlas * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_begin`](../ui.lm2#L1658):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_begin(arg1 := input_arg1)
+ui\nuklear\nk_font_atlas_begin(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6251,9 +6253,9 @@ ui\nuklear\nk_font_atlas_begin(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atlas` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
+| `atlas` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
 
 ```c
 NK_API void nk_font_atlas_cleanup ( struct nk_font_atlas * atlas )
@@ -6261,10 +6263,10 @@ NK_API void nk_font_atlas_cleanup ( struct nk_font_atlas * atlas )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_cleanup`](../ui.lm2#L1676):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_cleanup(atlas := input_atlas)
+ui\nuklear\nk_font_atlas_cleanup(input_atlas)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6279,9 +6281,9 @@ ui\nuklear\nk_font_atlas_cleanup(atlas := input_atlas)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
 
 ```c
 NK_API void nk_font_atlas_clear ( struct nk_font_atlas * )
@@ -6289,10 +6291,10 @@ NK_API void nk_font_atlas_clear ( struct nk_font_atlas * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_clear`](../ui.lm2#L1663):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_clear(arg1 := input_arg1)
+ui\nuklear\nk_font_atlas_clear(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6307,11 +6309,11 @@ ui\nuklear\nk_font_atlas_clear(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
-| `tex` | `nk_handle` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_draw_null_texture *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
+| `tex` | `c.nk_handle` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_draw_null_texture_0536e0ef70` | — |
 
 ```c
 NK_API void nk_font_atlas_end ( struct nk_font_atlas * , nk_handle tex , struct nk_draw_null_texture * )
@@ -6319,10 +6321,10 @@ NK_API void nk_font_atlas_end ( struct nk_font_atlas * , nk_handle tex , struct 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_end`](../ui.lm2#L7137):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_end(arg1 := input_arg1; tex := input_tex; arg3 := input_arg3)
+ui\nuklear\nk_font_atlas_end(input_arg1 input_tex input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6337,10 +6339,10 @@ ui\nuklear\nk_font_atlas_end(arg1 := input_arg1; tex := input_tex; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_allocator *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_allocator_9391326308` | — |
 
 ```c
 NK_API void nk_font_atlas_init ( struct nk_font_atlas * , const struct nk_allocator * )
@@ -6348,10 +6350,10 @@ NK_API void nk_font_atlas_init ( struct nk_font_atlas * , const struct nk_alloca
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_init`](../ui.lm2#L7081):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_init(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_font_atlas_init(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6366,11 +6368,11 @@ ui\nuklear\nk_font_atlas_init(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
-| `persistent` | `const struct nk_allocator *` | Параметр исходного C-объявления. |
-| `transient` | `const struct nk_allocator *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
+| `persistent` | `c.lmx_graphics_nuklear_readonly_struct_nk_allocator_9391326308` | — |
+| `transient` | `c.lmx_graphics_nuklear_readonly_struct_nk_allocator_9391326308` | — |
 
 ```c
 NK_API void nk_font_atlas_init_custom ( struct nk_font_atlas * , const struct nk_allocator * persistent , const struct nk_allocator * transient )
@@ -6378,10 +6380,10 @@ NK_API void nk_font_atlas_init_custom ( struct nk_font_atlas * , const struct nk
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_init_custom`](../ui.lm2#L7070):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_init_custom(arg1 := input_arg1; persistent := input_persistent; transient := input_transient)
+ui\nuklear\nk_font_atlas_init_custom(input_arg1 input_persistent input_transient)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6396,9 +6398,9 @@ ui\nuklear\nk_font_atlas_init_custom(arg1 := input_arg1; persistent := input_per
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_font_atlas *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_font_atlas_f6537ac0b9` | — |
 
 ```c
 NK_API void nk_font_atlas_init_default ( struct nk_font_atlas * )
@@ -6406,10 +6408,10 @@ NK_API void nk_font_atlas_init_default ( struct nk_font_atlas * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_atlas_init_default`](../ui.lm2#L1668):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_init_default(arg1 := input_arg1)
+ui\nuklear\nk_font_atlas_init_default(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6432,7 +6434,7 @@ NK_API const nk_rune * nk_font_chinese_glyph_ranges ( void )
 
 **Native result:** `const nk_rune *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_chinese_glyph_ranges`](../ui.lm2#L8014):**
 
 ```lm2
 ui\nuklear\nk_font_chinese_glyph_ranges()
@@ -6450,9 +6452,9 @@ ui\nuklear\nk_font_chinese_glyph_ranges()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pixel_height` | `float` | Параметр исходного C-объявления. |
+| `pixel_height` | `float` | — |
 
 ```c
 NK_API struct nk_font_config nk_font_config ( float pixel_height )
@@ -6460,10 +6462,10 @@ NK_API struct nk_font_config nk_font_config ( float pixel_height )
 
 **Native result:** `struct nk_font_config`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_config`](../ui.lm2#L1877):**
 
 ```lm2
-ui\nuklear\nk_font_config(pixel_height := input_pixel_height)
+ui\nuklear\nk_font_config(input_pixel_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6486,7 +6488,7 @@ NK_API const nk_rune * nk_font_cyrillic_glyph_ranges ( void )
 
 **Native result:** `const nk_rune *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_cyrillic_glyph_ranges`](../ui.lm2#L8019):**
 
 ```lm2
 ui\nuklear\nk_font_cyrillic_glyph_ranges()
@@ -6514,7 +6516,7 @@ NK_API const nk_rune * nk_font_default_glyph_ranges ( void )
 
 **Native result:** `const nk_rune *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_default_glyph_ranges`](../ui.lm2#L8025):**
 
 ```lm2
 ui\nuklear\nk_font_default_glyph_ranges()
@@ -6530,10 +6532,10 @@ ui\nuklear\nk_font_default_glyph_ranges()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_font *` | Параметр исходного C-объявления. |
-| `unicode` | `nk_rune` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_font_5ef148060a` | — |
+| `unicode` | `c.nk_rune` | — |
 
 ```c
 NK_API const struct nk_font_glyph * nk_font_find_glyph ( const struct nk_font * , nk_rune unicode )
@@ -6541,10 +6543,10 @@ NK_API const struct nk_font_glyph * nk_font_find_glyph ( const struct nk_font * 
 
 **Native result:** `const struct nk_font_glyph *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_find_glyph`](../ui.lm2#L2464):**
 
 ```lm2
-ui\nuklear\nk_font_find_glyph(arg1 := input_arg1; unicode := input_unicode)
+ui\nuklear\nk_font_find_glyph(input_arg1 input_unicode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6567,7 +6569,7 @@ NK_API const nk_rune * nk_font_korean_glyph_ranges ( void )
 
 **Native result:** `const nk_rune *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_font_korean_glyph_ranges`](../ui.lm2#L8030):**
 
 ```lm2
 ui\nuklear\nk_font_korean_glyph_ranges()
@@ -6585,9 +6587,9 @@ ui\nuklear\nk_font_korean_glyph_ranges()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на ранее инициализированный nk_context. |
 
 ```c
 NK_API void nk_free ( struct nk_context * )
@@ -6601,15 +6603,15 @@ void nk_free(struct nk_context *ctx);
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_free`](../ui.lm2#L1478):**
 
 ```lm2
-ui\nuklear\nk_free(arg1 := input_arg1)
+ui\nuklear\nk_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:682](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L682) · [nuklear.h:692](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L692)
+Источник: [nuklear.h:682](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L682) · [nuklear.h:692](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L692) · [nuklear.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L690)
 
 
 <a id="method-capi_d36094e3eb4d3fc2"></a>
@@ -6625,7 +6627,7 @@ NK_API struct nk_rect nk_get_null_rect ( void )
 
 **Native result:** `struct nk_rect`.
 
-**Форма вызова:**
+**Форма вызова [`nk_get_null_rect`](../ui.lm2#L8038):**
 
 ```lm2
 ui\nuklear\nk_get_null_rect()
@@ -6643,11 +6645,11 @@ ui\nuklear\nk_get_null_rect()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | [in] \| Должен быть уникальным идентификатором этой группы, который также используется в заголовке группы. |
-| `arg3` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Должен быть уникальным идентификатором этой группы, который также используется в заголовке группы. |
+| `arg3` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_group_begin ( struct nk_context * , const char * title , nk_flags )
@@ -6680,10 +6682,10 @@ if (nk_group_begin(ctx, it->name, NK_WINDOW_MOVABLE|NK_WINDOW_NO_SCROLLBAR|NK_WI
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_group_begin`](../ui.lm2#L5210):**
 
 ```lm2
-ui\nuklear\nk_group_begin(arg1 := input_arg1; title := input_title; arg3 := input_arg3)
+ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6696,12 +6698,12 @@ ui\nuklear\nk_group_begin(arg1 := input_arg1; title := input_title; arg3 := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | [in] \| Заголовок заголовка группы |
-| `arg4` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Заголовок заголовка группы |
+| `arg4` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_group_begin_titled ( struct nk_context * , const char * name , const char * title , nk_flags )
@@ -6711,10 +6713,10 @@ NK_API nk_bool nk_group_begin_titled ( struct nk_context * , const char * name ,
 
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`nk_group_begin_titled`](../ui.lm2#L3853):**
 
 ```lm2
-ui\nuklear\nk_group_begin_titled(arg1 := input_arg1; name := input_name; title := input_title; arg4 := input_arg4)
+ui\nuklear\nk_group_begin_titled(input_arg1 input_name input_title input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6727,9 +6729,9 @@ ui\nuklear\nk_group_begin_titled(arg1 := input_arg1; name := input_name; title :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_group_end ( struct nk_context * )
@@ -6762,10 +6764,10 @@ parameter | Описание
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_group_end`](../ui.lm2#L1484):**
 
 ```lm2
-ui\nuklear\nk_group_end(arg1 := input_arg1)
+ui\nuklear\nk_group_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6778,12 +6780,12 @@ ui\nuklear\nk_group_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `id` | `const char *` | [in] \| Идентификатор группы, для которой нужно получить позицию прокрутки |
-| `x_offset` | `nk_uint *` | [in] \| pointer на вывод offset по оси X (или NULL для игнорирования). |
-| `y_offset` | `nk_uint *` | [in] \| pointer на вывод offset по оси y (или NULL для игнорирования). |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `id` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор группы, для которой нужно получить позицию прокрутки |
+| `x_offset` | `@c.nk_uint` | [in] \| pointer на вывод offset по оси X (или NULL для игнорирования). |
+| `y_offset` | `@c.nk_uint` | [in] \| pointer на вывод offset по оси y (или NULL для игнорирования). |
 
 ```c
 NK_API void nk_group_get_scroll ( struct nk_context * , const char * id , nk_uint * x_offset , nk_uint * y_offset )
@@ -6796,10 +6798,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_group_get_scroll`](../ui.lm2#L4717):**
 
 ```lm2
-ui\nuklear\nk_group_get_scroll(arg1 := input_arg1; id := input_id; x_offset := input_x_offset; y_offset := input_y_offset)
+ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6812,12 +6814,12 @@ ui\nuklear\nk_group_get_scroll(arg1 := input_arg1; id := input_id; x_offset := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `off` | `struct nk_scroll *` | [in] \| offset прокрутки по оси X и Y. Позволяет вручную управлять полосой прокрутки. |
-| `title` | `const char *` | [in] \| Уникальный заголовок группы окна, используемый как для идентификации, так и для отображения в заголовке группы. |
-| `arg4` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `off` | `c.lmx_graphics_nuklear_struct_nk_scroll_7835eb0f68` | [in] \| offset прокрутки по оси X и Y. Позволяет вручную управлять полосой прокрутки. |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Уникальный заголовок группы окна, используемый как для идентификации, так и для отображения в заголовке группы. |
+| `arg4` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_group_scrolled_begin ( struct nk_context * , struct nk_scroll * off , const char * title , nk_flags )
@@ -6830,10 +6832,10 @@ parameter | Описание
 
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`nk_group_scrolled_begin`](../ui.lm2#L3818):**
 
 ```lm2
-ui\nuklear\nk_group_scrolled_begin(arg1 := input_arg1; off := input_off; title := input_title; arg4 := input_arg4)
+ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6846,9 +6848,9 @@ ui\nuklear\nk_group_scrolled_begin(arg1 := input_arg1; off := input_off; title :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_group_scrolled_end ( struct nk_context * )
@@ -6861,10 +6863,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_group_scrolled_end`](../ui.lm2#L1491):**
 
 ```lm2
-ui\nuklear\nk_group_scrolled_end(arg1 := input_arg1)
+ui\nuklear\nk_group_scrolled_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6877,13 +6879,13 @@ ui\nuklear\nk_group_scrolled_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `x_offset` | `nk_uint *` | [in] \| offset полосы прокрутки по оси X для offset всех виджетов внутри группы по горизонтали. |
-| `y_offset` | `nk_uint *` | [in] \| offset полосы прокрутки по оси Y для offset всех виджетов внутри группы по вертикали. |
-| `title` | `const char *` | [in] \| Уникальный заголовок группы окна, используемый как для идентификации, так и для отображения в заголовке группы. |
-| `flags` | `nk_flags` | [in] \| flag окон из раздела nk_panel_flags |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `x_offset` | `@c.nk_uint` | [in] \| offset полосы прокрутки по оси X для offset всех виджетов внутри группы по горизонтали. |
+| `y_offset` | `@c.nk_uint` | [in] \| offset полосы прокрутки по оси Y для offset всех виджетов внутри группы по вертикали. |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Уникальный заголовок группы окна, используемый как для идентификации, так и для отображения в заголовке группы. |
+| `flags` | `c.nk_flags` | [in] \| flag окон из раздела nk_panel_flags |
 
 ```c
 NK_API nk_bool nk_group_scrolled_offset_begin ( struct nk_context * , nk_uint * x_offset , nk_uint * y_offset , const char * title , nk_flags flags )
@@ -6896,10 +6898,10 @@ parameter | Описание
 
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`nk_group_scrolled_offset_begin`](../ui.lm2#L6666):**
 
 ```lm2
-ui\nuklear\nk_group_scrolled_offset_begin(arg1 := input_arg1; x_offset := input_x_offset; y_offset := input_y_offset; title := input_title; flags := input_flags)
+ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6912,12 +6914,12 @@ ui\nuklear\nk_group_scrolled_offset_begin(arg1 := input_arg1; x_offset := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `id` | `const char *` | [in] \| Идентификатор группы для прокрутки |
-| `x_offset` | `nk_uint` | [in] \| offset по оси X для прокрутки |
-| `y_offset` | `nk_uint` | [in] \| offset y для прокрутки |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `id` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор группы для прокрутки |
+| `x_offset` | `c.nk_uint` | [in] \| offset по оси X для прокрутки |
+| `y_offset` | `c.nk_uint` | [in] \| offset y для прокрутки |
 
 ```c
 NK_API void nk_group_set_scroll ( struct nk_context * , const char * id , nk_uint x_offset , nk_uint y_offset )
@@ -6930,10 +6932,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_group_set_scroll`](../ui.lm2#L3293):**
 
 ```lm2
-ui\nuklear\nk_group_set_scroll(arg1 := input_arg1; id := input_id; x_offset := input_x_offset; y_offset := input_y_offset)
+ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6946,9 +6948,9 @@ ui\nuklear\nk_group_set_scroll(arg1 := input_arg1; id := input_id; x_offset := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 NK_API nk_handle nk_handle_id ( int )
@@ -6956,10 +6958,10 @@ NK_API nk_handle nk_handle_id ( int )
 
 **Native result:** `nk_handle`.
 
-**Форма вызова:**
+**Форма вызова [`nk_handle_id`](../ui.lm2#L1950):**
 
 ```lm2
-ui\nuklear\nk_handle_id(arg1 := input_arg1)
+ui\nuklear\nk_handle_id(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -6974,9 +6976,9 @@ ui\nuklear\nk_handle_id(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
 
 ```c
 NK_API nk_handle nk_handle_ptr ( void * )
@@ -6984,10 +6986,10 @@ NK_API nk_handle nk_handle_ptr ( void * )
 
 **Native result:** `nk_handle`.
 
-**Форма вызова:**
+**Форма вызова [`nk_handle_ptr`](../ui.lm2#L8065):**
 
 ```lm2
-ui\nuklear\nk_handle_ptr(arg1 := input_arg1)
+ui\nuklear\nk_handle_ptr(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7002,11 +7004,11 @@ ui\nuklear\nk_handle_ptr(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `int` | Параметр исходного C-объявления. |
-| `s` | `int` | Параметр исходного C-объявления. |
-| `v` | `int` | Параметр исходного C-объявления. |
+| `h` | `int` | — |
+| `s` | `int` | — |
+| `v` | `int` | — |
 
 ```c
 NK_API struct nk_color nk_hsv ( int h , int s , int v )
@@ -7014,10 +7016,10 @@ NK_API struct nk_color nk_hsv ( int h , int s , int v )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_hsv`](../ui.lm2#L1963):**
 
 ```lm2
-ui\nuklear\nk_hsv(h := input_h; s := input_s; v := input_v)
+ui\nuklear\nk_hsv(input_h input_s input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7032,9 +7034,9 @@ ui\nuklear\nk_hsv(h := input_h; s := input_s; v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsv` | `const nk_byte *` | Параметр исходного C-объявления. |
+| `hsv` | `c.lmx_graphics_nuklear_readonly_nk_byte_ef78157a6e` | — |
 
 ```c
 NK_API struct nk_color nk_hsv_bv ( const nk_byte * hsv )
@@ -7042,10 +7044,10 @@ NK_API struct nk_color nk_hsv_bv ( const nk_byte * hsv )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_hsv_bv`](../ui.lm2#L999):**
 
 ```lm2
-ui\nuklear\nk_hsv_bv(hsv := input_hsv)
+ui\nuklear\nk_hsv_bv(input_hsv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7060,11 +7062,11 @@ ui\nuklear\nk_hsv_bv(hsv := input_hsv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `float` | Параметр исходного C-объявления. |
-| `s` | `float` | Параметр исходного C-объявления. |
-| `v` | `float` | Параметр исходного C-объявления. |
+| `h` | `float` | — |
+| `s` | `float` | — |
+| `v` | `float` | — |
 
 ```c
 NK_API struct nk_color nk_hsv_f ( float h , float s , float v )
@@ -7072,10 +7074,10 @@ NK_API struct nk_color nk_hsv_f ( float h , float s , float v )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_hsv_f`](../ui.lm2#L1838):**
 
 ```lm2
-ui\nuklear\nk_hsv_f(h := input_h; s := input_s; v := input_v)
+ui\nuklear\nk_hsv_f(input_h input_s input_v)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7090,9 +7092,9 @@ ui\nuklear\nk_hsv_f(h := input_h; s := input_s; v := input_v)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsv` | `const float *` | Параметр исходного C-объявления. |
+| `hsv` | `c.lmx_graphics_nuklear_readonly_float_7bdea4d9cd` | — |
 
 ```c
 NK_API struct nk_color nk_hsv_fv ( const float * hsv )
@@ -7100,10 +7102,10 @@ NK_API struct nk_color nk_hsv_fv ( const float * hsv )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_hsv_fv`](../ui.lm2#L889):**
 
 ```lm2
-ui\nuklear\nk_hsv_fv(hsv := input_hsv)
+ui\nuklear\nk_hsv_fv(input_hsv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7118,9 +7120,9 @@ ui\nuklear\nk_hsv_fv(hsv := input_hsv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsv` | `const int *` | Параметр исходного C-объявления. |
+| `hsv` | `c.lmx_graphics_nuklear_readonly_int_1ad4c48c44` | — |
 
 ```c
 NK_API struct nk_color nk_hsv_iv ( const int * hsv )
@@ -7128,10 +7130,10 @@ NK_API struct nk_color nk_hsv_iv ( const int * hsv )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_hsv_iv`](../ui.lm2#L944):**
 
 ```lm2
-ui\nuklear\nk_hsv_iv(hsv := input_hsv)
+ui\nuklear\nk_hsv_iv(input_hsv)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7146,12 +7148,12 @@ ui\nuklear\nk_hsv_iv(hsv := input_hsv)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `int` | Параметр исходного C-объявления. |
-| `s` | `int` | Параметр исходного C-объявления. |
-| `v` | `int` | Параметр исходного C-объявления. |
-| `a` | `int` | Параметр исходного C-объявления. |
+| `h` | `int` | — |
+| `s` | `int` | — |
+| `v` | `int` | — |
+| `a` | `int` | — |
 
 ```c
 NK_API struct nk_color nk_hsva ( int h , int s , int v , int a )
@@ -7159,10 +7161,10 @@ NK_API struct nk_color nk_hsva ( int h , int s , int v , int a )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_hsva`](../ui.lm2#L1978):**
 
 ```lm2
-ui\nuklear\nk_hsva(h := input_h; s := input_s; v := input_v; a := input_a)
+ui\nuklear\nk_hsva(input_h input_s input_v input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7177,9 +7179,9 @@ ui\nuklear\nk_hsva(h := input_h; s := input_s; v := input_v; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsva` | `const nk_byte *` | Параметр исходного C-объявления. |
+| `hsva` | `c.lmx_graphics_nuklear_readonly_nk_byte_ef78157a6e` | — |
 
 ```c
 NK_API struct nk_color nk_hsva_bv ( const nk_byte * hsva )
@@ -7187,10 +7189,10 @@ NK_API struct nk_color nk_hsva_bv ( const nk_byte * hsva )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_hsva_bv`](../ui.lm2#L1008):**
 
 ```lm2
-ui\nuklear\nk_hsva_bv(hsva := input_hsva)
+ui\nuklear\nk_hsva_bv(input_hsva)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7205,12 +7207,12 @@ ui\nuklear\nk_hsva_bv(hsva := input_hsva)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `float` | Параметр исходного C-объявления. |
-| `s` | `float` | Параметр исходного C-объявления. |
-| `v` | `float` | Параметр исходного C-объявления. |
-| `a` | `float` | Параметр исходного C-объявления. |
+| `h` | `float` | — |
+| `s` | `float` | — |
+| `v` | `float` | — |
+| `a` | `float` | — |
 
 ```c
 NK_API struct nk_colorf nk_hsva_colorf ( float h , float s , float v , float a )
@@ -7218,10 +7220,10 @@ NK_API struct nk_colorf nk_hsva_colorf ( float h , float s , float v , float a )
 
 **Native result:** `struct nk_colorf`.
 
-**Форма вызова:**
+**Форма вызова [`nk_hsva_colorf`](../ui.lm2#L1868):**
 
 ```lm2
-ui\nuklear\nk_hsva_colorf(h := input_h; s := input_s; v := input_v; a := input_a)
+ui\nuklear\nk_hsva_colorf(input_h input_s input_v input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7236,9 +7238,9 @@ ui\nuklear\nk_hsva_colorf(h := input_h; s := input_s; v := input_v; a := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `const float *` | Параметр исходного C-объявления. |
+| `c` | `c.lmx_graphics_nuklear_readonly_float_7bdea4d9cd` | — |
 
 ```c
 NK_API struct nk_colorf nk_hsva_colorfv ( const float * c )
@@ -7266,10 +7268,10 @@ if (nk_combo_begin_label(ctx, buffer, nk_vec2(200,200))) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_hsva_colorfv`](../ui.lm2#L880):**
 
 ```lm2
-ui\nuklear\nk_hsva_colorfv(c := input_c)
+ui\nuklear\nk_hsva_colorfv(input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7284,12 +7286,12 @@ ui\nuklear\nk_hsva_colorfv(c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `float` | Параметр исходного C-объявления. |
-| `s` | `float` | Параметр исходного C-объявления. |
-| `v` | `float` | Параметр исходного C-объявления. |
-| `a` | `float` | Параметр исходного C-объявления. |
+| `h` | `float` | — |
+| `s` | `float` | — |
+| `v` | `float` | — |
+| `a` | `float` | — |
 
 ```c
 NK_API struct nk_color nk_hsva_f ( float h , float s , float v , float a )
@@ -7297,10 +7299,10 @@ NK_API struct nk_color nk_hsva_f ( float h , float s , float v , float a )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_hsva_f`](../ui.lm2#L1853):**
 
 ```lm2
-ui\nuklear\nk_hsva_f(h := input_h; s := input_s; v := input_v; a := input_a)
+ui\nuklear\nk_hsva_f(input_h input_s input_v input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7315,9 +7317,9 @@ ui\nuklear\nk_hsva_f(h := input_h; s := input_s; v := input_v; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsva` | `const float *` | Параметр исходного C-объявления. |
+| `hsva` | `c.lmx_graphics_nuklear_readonly_float_7bdea4d9cd` | — |
 
 ```c
 NK_API struct nk_color nk_hsva_fv ( const float * hsva )
@@ -7325,10 +7327,10 @@ NK_API struct nk_color nk_hsva_fv ( const float * hsva )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_hsva_fv`](../ui.lm2#L898):**
 
 ```lm2
-ui\nuklear\nk_hsva_fv(hsva := input_hsva)
+ui\nuklear\nk_hsva_fv(input_hsva)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7343,9 +7345,9 @@ ui\nuklear\nk_hsva_fv(hsva := input_hsva)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hsva` | `const int *` | Параметр исходного C-объявления. |
+| `hsva` | `c.lmx_graphics_nuklear_readonly_int_1ad4c48c44` | — |
 
 ```c
 NK_API struct nk_color nk_hsva_iv ( const int * hsva )
@@ -7353,10 +7355,10 @@ NK_API struct nk_color nk_hsva_iv ( const int * hsva )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_hsva_iv`](../ui.lm2#L953):**
 
 ```lm2
-ui\nuklear\nk_hsva_iv(hsva := input_hsva)
+ui\nuklear\nk_hsva_iv(input_hsva)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7371,10 +7373,10 @@ ui\nuklear\nk_hsva_iv(hsva := input_hsva)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_image` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
 
 ```c
 NK_API void nk_image ( struct nk_context * , struct nk_image )
@@ -7382,10 +7384,10 @@ NK_API void nk_image ( struct nk_context * , struct nk_image )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_image`](../ui.lm2#L4959):**
 
 ```lm2
-ui\nuklear\nk_image(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_image(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7400,11 +7402,11 @@ ui\nuklear\nk_image(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_image_color ( struct nk_context * , struct nk_image , struct nk_color )
@@ -7412,10 +7414,10 @@ NK_API void nk_image_color ( struct nk_context * , struct nk_image , struct nk_c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_image_color`](../ui.lm2#L4501):**
 
 ```lm2
-ui\nuklear\nk_image_color(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_image_color(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7430,9 +7432,9 @@ ui\nuklear\nk_image_color(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `nk_handle` | Параметр исходного C-объявления. |
+| `arg1` | `c.nk_handle` | — |
 
 ```c
 NK_API struct nk_image nk_image_handle ( nk_handle )
@@ -7440,10 +7442,10 @@ NK_API struct nk_image nk_image_handle ( nk_handle )
 
 **Native result:** `struct nk_image`.
 
-**Форма вызова:**
+**Форма вызова [`nk_image_handle`](../ui.lm2#L1814):**
 
 ```lm2
-ui\nuklear\nk_image_handle(arg1 := input_arg1)
+ui\nuklear\nk_image_handle(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7458,9 +7460,9 @@ ui\nuklear\nk_image_handle(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
 
 ```c
 NK_API struct nk_image nk_image_id ( int )
@@ -7468,10 +7470,10 @@ NK_API struct nk_image nk_image_id ( int )
 
 **Native result:** `struct nk_image`.
 
-**Форма вызова:**
+**Форма вызова [`nk_image_id`](../ui.lm2#L1941):**
 
 ```lm2
-ui\nuklear\nk_image_id(arg1 := input_arg1)
+ui\nuklear\nk_image_id(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7486,9 +7488,9 @@ ui\nuklear\nk_image_id(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `const struct nk_image *` | Параметр исходного C-объявления. |
+| `img` | `c.lmx_graphics_nuklear_readonly_struct_nk_image_6d25f63f36` | — |
 
 ```c
 NK_API nk_bool nk_image_is_subimage ( const struct nk_image * img )
@@ -7496,10 +7498,10 @@ NK_API nk_bool nk_image_is_subimage ( const struct nk_image * img )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_image_is_subimage`](../ui.lm2#L1267):**
 
 ```lm2
-ui\nuklear\nk_image_is_subimage(img := input_img)
+ui\nuklear\nk_image_is_subimage(input_img)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7514,9 +7516,9 @@ ui\nuklear\nk_image_is_subimage(img := input_img)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
 
 ```c
 NK_API struct nk_image nk_image_ptr ( void * )
@@ -7524,10 +7526,10 @@ NK_API struct nk_image nk_image_ptr ( void * )
 
 **Native result:** `struct nk_image`.
 
-**Форма вызова:**
+**Форма вызова [`nk_image_ptr`](../ui.lm2#L8056):**
 
 ```lm2
-ui\nuklear\nk_image_ptr(arg1 := input_arg1)
+ui\nuklear\nk_image_ptr(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7542,11 +7544,11 @@ ui\nuklear\nk_image_ptr(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_allocator *` | Параметр исходного C-объявления. |
-| `arg3` | `const struct nk_user_font *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на nk_context, размещённый в stack или heap. |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_allocator_9391326308` | [in] Pointer на ранее выделенный memory allocator. |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_struct_nk_user_font_90c2df0e97` | [in] Pointer на ранее инициализированный font handle; детали задаёт font documentation. |
 
 ```c
 NK_API nk_bool nk_init ( struct nk_context * , const struct nk_allocator * , const struct nk_user_font * )
@@ -7565,15 +7567,15 @@ parameter | Описание
 
 **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`nk_init`](../ui.lm2#L5041):**
 
 ```lm2
-ui\nuklear\nk_init(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:627](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L627) · [nuklear.h:645](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L645)
+Источник: [nuklear.h:627](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L627) · [nuklear.h:645](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L645) · [nuklear.h:639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L639) · [nuklear.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L640) · [nuklear.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L641)
 
 
 <a id="method-capi_0d577a8be5aa08e0"></a>
@@ -7581,12 +7583,12 @@ ui\nuklear\nk_init(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `cmds` | `struct nk_buffer *` | [in] Должен указывать на ранее инициализированный buffer memory, фиксированный или динамический, для хранения команд рисования. |
-| `pool` | `struct nk_buffer *` | [in] Должен указывать на ранее инициализированный buffer memory, фиксированный или динамический, для хранения окон, панелей и таблиц. |
-| `arg4` | `const struct nk_user_font *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на nk_context, размещённый в stack или heap. |
+| `cmds` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | [in] Должен указывать на ранее инициализированный buffer memory, фиксированный или динамический, для хранения команд рисования. |
+| `pool` | `c.lmx_graphics_nuklear_struct_nk_buffer_259e962900` | [in] Должен указывать на ранее инициализированный buffer memory, фиксированный или динамический, для хранения окон, панелей и таблиц. |
+| `arg4` | `c.lmx_graphics_nuklear_readonly_struct_nk_user_font_90c2df0e97` | [in] Pointer на ранее инициализированный font handle; детали задаёт font documentation. |
 
 ```c
 NK_API nk_bool nk_init_custom ( struct nk_context * , struct nk_buffer * cmds , struct nk_buffer * pool , const struct nk_user_font * )
@@ -7604,15 +7606,15 @@ nk_bool nk_init_custom(struct nk_context *ctx, struct nk_buffer *cmds, struct nk
 
 **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`nk_init_custom`](../ui.lm2#L3693):**
 
 ```lm2
-ui\nuklear\nk_init_custom(arg1 := input_arg1; cmds := input_cmds; pool := input_pool; arg4 := input_arg4)
+ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:647](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L647) · [nuklear.h:665](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L665)
+Источник: [nuklear.h:647](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L647) · [nuklear.h:665](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L665) · [nuklear.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L658) · [nuklear.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L661)
 
 
 <a id="method-capi_24bfb7f80e50d418"></a>
@@ -7620,10 +7622,10 @@ ui\nuklear\nk_init_custom(arg1 := input_arg1; cmds := input_cmds; pool := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_user_font *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на nk_context, размещённый в stack или heap. |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_user_font_90c2df0e97` | [in] Pointer на ранее инициализированный font handle; детали задаёт font documentation. |
 
 ```c
 NK_API nk_bool nk_init_default ( struct nk_context * , const struct nk_user_font * )
@@ -7642,15 +7644,15 @@ parameter | Описание
 
 **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
-**Форма вызова:**
+**Форма вызова [`nk_init_default`](../ui.lm2#L4917):**
 
 ```lm2
-ui\nuklear\nk_init_default(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_init_default(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:584](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L584) · [nuklear.h:600](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L600)
+Источник: [nuklear.h:584](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L584) · [nuklear.h:600](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L600) · [nuklear.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L595) · [nuklear.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L596)
 
 
 <a id="method-capi_08f70698b1f2d195"></a>
@@ -7658,12 +7660,12 @@ ui\nuklear\nk_init_default(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `memory` | `void *` | [in] \| Должен указывать на ранее выделенный блок memory |
-| `size` | `nk_size` | [in] \| Должен содержать общий размер memory |
-| `arg4` | `const struct nk_user_font *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на nk_context, размещённый в stack или heap. |
+| `memory` | `@` | [in] \| Должен указывать на ранее выделенный блок memory |
+| `size` | `c.nk_size` | [in] \| Должен содержать общий размер memory |
+| `arg4` | `c.lmx_graphics_nuklear_readonly_struct_nk_user_font_90c2df0e97` | [in] Pointer на ранее инициализированный font handle; детали задаёт font documentation. |
 
 ```c
 NK_API nk_bool nk_init_fixed ( struct nk_context * , void * memory , nk_size size , const struct nk_user_font * )
@@ -7682,15 +7684,15 @@ nk_bool nk_init_fixed(struct nk_context *ctx, void *memory, nk_size size, const 
 parameter | Описание
 ------------|--------------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`nk_init_fixed`](../ui.lm2#L6614):**
 
 ```lm2
-ui\nuklear\nk_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size; arg4 := input_arg4)
+ui\nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:602](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L602) · [nuklear.h:625](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L625)
+Источник: [nuklear.h:602](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L602) · [nuklear.h:625](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L625) · [nuklear.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L618) · [nuklear.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L621)
 
 
 <a id="method-capi_4d56cd26de1674ab"></a>
@@ -7698,10 +7700,10 @@ ui\nuklear\nk_init_fixed(arg1 := input_arg1; memory := input_memory; size := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API nk_bool nk_input_any_mouse_click_in_rect ( const struct nk_input * , struct nk_rect )
@@ -7709,10 +7711,10 @@ NK_API nk_bool nk_input_any_mouse_click_in_rect ( const struct nk_input * , stru
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_any_mouse_click_in_rect`](../ui.lm2#L2596):**
 
 ```lm2
-ui\nuklear\nk_input_any_mouse_click_in_rect(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_any_mouse_click_in_rect(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7727,9 +7729,9 @@ ui\nuklear\nk_input_any_mouse_click_in_rect(arg1 := input_arg1; arg2 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_input_begin ( struct nk_context * )
@@ -7743,10 +7745,10 @@ void nk_input_begin(struct nk_context*);
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_begin`](../ui.lm2#L1498):**
 
 ```lm2
-ui\nuklear\nk_input_begin(arg1 := input_arg1)
+ui\nuklear\nk_input_begin(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7759,13 +7761,13 @@ ui\nuklear\nk_input_begin(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_buttons` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на ранее инициализированный nk_context. |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_buttons_17fc69ec8a` | [in] Значение enum nk_buttons, state которого требуется отразить. |
 | `x` | `int` | [in] Должно содержать integer, описывающее положение курсора мыши по оси X при щелчке вверх/вниз. |
 | `y` | `int` | [in] Должно содержать integer, описывающее положение курсора мыши по оси Y при щелчке вверх/вниз. |
-| `down` | `nk_bool` | [in] Должно быть 0, если ключ поднят, и 1, если ключ нажат. |
+| `down` | `c.nk_bool` | [in] Должно быть 0, если ключ поднят, и 1, если ключ нажат. |
 
 ```c
 NK_API void nk_input_button ( struct nk_context * , enum nk_buttons , int x , int y , nk_bool down )
@@ -7779,15 +7781,15 @@ void nk_input_button(struct nk_context *ctx, enum nk_buttons btn, int x, int y, 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_button`](../ui.lm2#L3361):**
 
 ```lm2
-ui\nuklear\nk_input_button(arg1 := input_arg1; arg2 := input_arg2; x := input_x; y := input_y; down := input_down)
+ui\nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:876](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L876) · [nuklear.h:890](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L890)
+Источник: [nuklear.h:876](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L876) · [nuklear.h:890](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L890) · [nuklear.h:884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L884) · [nuklear.h:885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L885)
 
 
 <a id="method-capi_97c6f2dfbb6c9b56"></a>
@@ -7795,10 +7797,10 @@ ui\nuklear\nk_input_button(arg1 := input_arg1; arg2 := input_arg2; x := input_x;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `char` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на ранее инициализированный nk_context. |
+| `arg2` | `char` | [in] Один ASCII character, предпочтительно печатный. |
 
 ```c
 NK_API void nk_input_char ( struct nk_context * , char )
@@ -7818,15 +7820,15 @@ NK_API void nk_input_char ( struct nk_context * , char )
 void nk_input_char(struct nk_context *ctx, char c);
 ```
 
-**Форма вызова:**
+**Форма вызова [`nk_input_char`](../ui.lm2#L6307):**
 
 ```lm2
-ui\nuklear\nk_input_char(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_char(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:908](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L908) · [nuklear.h:924](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L924)
+Источник: [nuklear.h:908](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L908) · [nuklear.h:924](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L924) · [nuklear.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L921) · [nuklear.h:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L922)
 
 
 <a id="method-capi_21e730ebd98c38d0"></a>
@@ -7834,9 +7836,9 @@ ui\nuklear\nk_input_char(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на ранее инициализированный nk_context. |
 
 ```c
 NK_API void nk_input_end ( struct nk_context * )
@@ -7850,15 +7852,15 @@ void nk_input_end(struct nk_context *ctx);
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_end`](../ui.lm2#L1505):**
 
 ```lm2
-ui\nuklear\nk_input_end(arg1 := input_arg1)
+ui\nuklear\nk_input_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:957](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L957) · [nuklear.h:968](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L968)
+Источник: [nuklear.h:957](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L957) · [nuklear.h:968](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L968) · [nuklear.h:966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L966)
 
 
 <a id="method-capi_7a7545ccb702493b"></a>
@@ -7866,10 +7868,10 @@ ui\nuklear\nk_input_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const nk_glyph` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на ранее инициализированный nk_context. |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_nk_glyph_ab172ab54c` | [in] Unicode codepoint в UTF-32. |
 
 ```c
 NK_API void nk_input_glyph ( struct nk_context * , const nk_glyph )
@@ -7887,15 +7889,15 @@ NK_API void nk_input_glyph ( struct nk_context * , const nk_glyph )
 void nk_input_glyph(struct nk_context *ctx, const nk_glyph g);
 ```
 
-**Форма вызова:**
+**Форма вызова [`nk_input_glyph`](../ui.lm2#L5631):**
 
 ```lm2
-ui\nuklear\nk_input_glyph(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_glyph(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:926](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L926) · [nuklear.h:939](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L939)
+Источник: [nuklear.h:926](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L926) · [nuklear.h:939](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L939) · [nuklear.h:936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L936) · [nuklear.h:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L937)
 
 
 <a id="method-capi_f583d75d667aab78"></a>
@@ -7903,10 +7905,10 @@ ui\nuklear\nk_input_glyph(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_buttons` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_buttons_17fc69ec8a` | — |
 
 ```c
 NK_API nk_bool nk_input_has_mouse_click ( const struct nk_input * , enum nk_buttons )
@@ -7914,10 +7916,10 @@ NK_API nk_bool nk_input_has_mouse_click ( const struct nk_input * , enum nk_butt
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_has_mouse_click`](../ui.lm2#L2476):**
 
 ```lm2
-ui\nuklear\nk_input_has_mouse_click(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7932,12 +7934,12 @@ ui\nuklear\nk_input_has_mouse_click(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_buttons` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `down` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_buttons_17fc69ec8a` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `down` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_input_has_mouse_click_down_in_rect ( const struct nk_input * , enum nk_buttons , struct nk_rect , nk_bool down )
@@ -7965,10 +7967,10 @@ if (nk_input_has_mouse_click_down_in_rect(in, NK_BUTTON_LEFT, circle, nk_true)) 
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_has_mouse_click_down_in_rect`](../ui.lm2#L2534):**
 
 ```lm2
-ui\nuklear\nk_input_has_mouse_click_down_in_rect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; down := input_down)
+ui\nuklear\nk_input_has_mouse_click_down_in_rect(input_arg1 input_arg2 input_arg3 input_down)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -7983,11 +7985,11 @@ ui\nuklear\nk_input_has_mouse_click_down_in_rect(arg1 := input_arg1; arg2 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_buttons` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_buttons_17fc69ec8a` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API nk_bool nk_input_has_mouse_click_in_button_rect ( const struct nk_input * , enum nk_buttons , struct nk_rect )
@@ -7995,10 +7997,10 @@ NK_API nk_bool nk_input_has_mouse_click_in_button_rect ( const struct nk_input *
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_has_mouse_click_in_button_rect`](../ui.lm2#L2563):**
 
 ```lm2
-ui\nuklear\nk_input_has_mouse_click_in_button_rect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_input_has_mouse_click_in_button_rect(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8013,11 +8015,11 @@ ui\nuklear\nk_input_has_mouse_click_in_button_rect(arg1 := input_arg1; arg2 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_buttons` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_buttons_17fc69ec8a` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API nk_bool nk_input_has_mouse_click_in_rect ( const struct nk_input * , enum nk_buttons , struct nk_rect )
@@ -8025,10 +8027,10 @@ NK_API nk_bool nk_input_has_mouse_click_in_rect ( const struct nk_input * , enum
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_has_mouse_click_in_rect`](../ui.lm2#L2570):**
 
 ```lm2
-ui\nuklear\nk_input_has_mouse_click_in_rect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_input_has_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8043,10 +8045,10 @@ ui\nuklear\nk_input_has_mouse_click_in_rect(arg1 := input_arg1; arg2 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_keys` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_keys_89602dbd05` | — |
 
 ```c
 NK_API nk_bool nk_input_is_key_down ( const struct nk_input * , enum nk_keys )
@@ -8054,10 +8056,10 @@ NK_API nk_bool nk_input_is_key_down ( const struct nk_input * , enum nk_keys )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_key_down`](../ui.lm2#L2506):**
 
 ```lm2
-ui\nuklear\nk_input_is_key_down(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_is_key_down(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8072,10 +8074,10 @@ ui\nuklear\nk_input_is_key_down(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_keys` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_keys_89602dbd05` | — |
 
 ```c
 NK_API nk_bool nk_input_is_key_pressed ( const struct nk_input * , enum nk_keys )
@@ -8083,10 +8085,10 @@ NK_API nk_bool nk_input_is_key_pressed ( const struct nk_input * , enum nk_keys 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_key_pressed`](../ui.lm2#L2512):**
 
 ```lm2
-ui\nuklear\nk_input_is_key_pressed(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_is_key_pressed(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8101,10 +8103,10 @@ ui\nuklear\nk_input_is_key_pressed(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_keys` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_keys_89602dbd05` | — |
 
 ```c
 NK_API nk_bool nk_input_is_key_released ( const struct nk_input * , enum nk_keys )
@@ -8112,10 +8114,10 @@ NK_API nk_bool nk_input_is_key_released ( const struct nk_input * , enum nk_keys
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_key_released`](../ui.lm2#L2518):**
 
 ```lm2
-ui\nuklear\nk_input_is_key_released(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_is_key_released(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8130,12 +8132,12 @@ ui\nuklear\nk_input_is_key_released(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `i` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `id` | `enum nk_buttons` | Параметр исходного C-объявления. |
-| `b` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `down` | `nk_bool` | Параметр исходного C-объявления. |
+| `i` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `id` | `c.lmx_graphics_nuklear_enum_nk_buttons_17fc69ec8a` | — |
+| `b` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `down` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_input_is_mouse_click_down_in_rect ( const struct nk_input * i , enum nk_buttons id , struct nk_rect b , nk_bool down )
@@ -8143,10 +8145,10 @@ NK_API nk_bool nk_input_is_mouse_click_down_in_rect ( const struct nk_input * i 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_mouse_click_down_in_rect`](../ui.lm2#L2549):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_click_down_in_rect(i := input_i; id := input_id; b := input_b; down := input_down)
+ui\nuklear\nk_input_is_mouse_click_down_in_rect(input_i input_id input_b input_down)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8161,11 +8163,11 @@ ui\nuklear\nk_input_is_mouse_click_down_in_rect(i := input_i; id := input_id; b 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_buttons` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_buttons_17fc69ec8a` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API nk_bool nk_input_is_mouse_click_in_rect ( const struct nk_input * , enum nk_buttons , struct nk_rect )
@@ -8173,10 +8175,10 @@ NK_API nk_bool nk_input_is_mouse_click_in_rect ( const struct nk_input * , enum 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_mouse_click_in_rect`](../ui.lm2#L2577):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_click_in_rect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_input_is_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8191,10 +8193,10 @@ ui\nuklear\nk_input_is_mouse_click_in_rect(arg1 := input_arg1; arg2 := input_arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_buttons` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_buttons_17fc69ec8a` | — |
 
 ```c
 NK_API nk_bool nk_input_is_mouse_down ( const struct nk_input * , enum nk_buttons )
@@ -8222,10 +8224,10 @@ NK_API nk_bool nk_input_is_mouse_down ( const struct nk_input * , enum nk_button
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_mouse_down`](../ui.lm2#L2482):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_down(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_is_mouse_down(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8240,12 +8242,12 @@ ui\nuklear\nk_input_is_mouse_down(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `arg3` | `float *` | Параметр исходного C-объявления. |
-| `arg4` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] Pointer на nk_context, размещённый в stack или heap. |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | [in] Rectangular area, относительно которой выполняется проверка. |
+| `arg3` | `@float` | [in\|out] Pointer на float, накапливающий hover time между frames, в секундах. |
+| `arg4` | `float` | [in] Время ожидания, в секундах. |
 
 ```c
 NK_API nk_bool nk_input_is_mouse_hovering_delay_rect ( const struct nk_context * , struct nk_rect , float * , float )
@@ -8253,17 +8255,15 @@ NK_API nk_bool nk_input_is_mouse_hovering_delay_rect ( const struct nk_context *
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_mouse_hovering_delay_rect`](../ui.lm2#L2341):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_delay_rect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_input_is_mouse_hovering_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:4970](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4970)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nuklear.h:4970](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4970) · [nuklear.h:18520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18520) · [nuklear.h:18521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18521) · [nuklear.h:18522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18522) · [nuklear.h:18523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18523)
 
 
 <a id="method-capi_1039e1176058c92e"></a>
@@ -8271,10 +8271,10 @@ ui\nuklear\nk_input_is_mouse_hovering_delay_rect(arg1 := input_arg1; arg2 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API nk_bool nk_input_is_mouse_hovering_rect ( const struct nk_input * , struct nk_rect )
@@ -8302,10 +8302,10 @@ NK_API nk_bool nk_input_is_mouse_hovering_rect ( const struct nk_input * , struc
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_mouse_hovering_rect`](../ui.lm2#L2602):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_rect(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_is_mouse_hovering_rect(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8320,13 +8320,13 @@ ui\nuklear\nk_input_is_mouse_hovering_rect(arg1 := input_arg1; arg2 := input_arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `arg3` | `float *` | Параметр исходного C-объявления. |
-| `arg4` | `float` | Параметр исходного C-объявления. |
-| `arg5` | `nk_bool *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] Pointer на nk_context, размещённый в stack или heap. |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | [in] Rectangular area, относительно которой выполняется проверка. |
+| `arg3` | `@float` | [in\|out] Pointer на float, накапливающий hover time между frames, в секундах. |
+| `arg4` | `float` | [in] Время ожидания, в секундах. |
+| `arg5` | `@c.nk_bool` | [in\|out] Pointer на nk_bool, обозначающий click по item; при mouse motion внутри функции сбрасывается в false. |
 
 ```c
 NK_API nk_bool nk_input_is_mouse_hovering_still_delay_clicked_rect ( const struct nk_context * , struct nk_rect , float * , float , nk_bool * )
@@ -8334,17 +8334,15 @@ NK_API nk_bool nk_input_is_mouse_hovering_still_delay_clicked_rect ( const struc
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_mouse_hovering_still_delay_clicked_rect`](../ui.lm2#L2212):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_still_delay_clicked_rect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+ui\nuklear\nk_input_is_mouse_hovering_still_delay_clicked_rect(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:4972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4972)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nuklear.h:4972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4972) · [nuklear.h:18593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18593) · [nuklear.h:18594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18594) · [nuklear.h:18595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18595) · [nuklear.h:18596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18596) · [nuklear.h:18597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18597)
 
 
 <a id="method-capi_efec70ec48a28bac"></a>
@@ -8352,12 +8350,12 @@ ui\nuklear\nk_input_is_mouse_hovering_still_delay_clicked_rect(arg1 := input_arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `arg3` | `float *` | Параметр исходного C-объявления. |
-| `arg4` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] Pointer на nk_context, размещённый в stack или heap. |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | [in] Rectangular area, относительно которой выполняется проверка. |
+| `arg3` | `@float` | [in\|out] Pointer на float, накапливающий hover time между frames, в секундах. |
+| `arg4` | `float` | [in] Время ожидания, в секундах. |
 
 ```c
 NK_API nk_bool nk_input_is_mouse_hovering_still_delay_rect ( const struct nk_context * , struct nk_rect , float * , float )
@@ -8385,17 +8383,15 @@ if (nk_button_label(ctx, "Delayed tooltip with click sensitivity")) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_mouse_hovering_still_delay_rect`](../ui.lm2#L2349):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_still_delay_rect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_input_is_mouse_hovering_still_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:4971](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4971) · [overview.c:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L891)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [nuklear.h:4971](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4971) · [overview.c:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L891) · [nuklear.h:18553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18553) · [nuklear.h:18554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18554) · [nuklear.h:18555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18555) · [nuklear.h:18556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L18556)
 
 
 <a id="method-capi_6f3b94e022234f63"></a>
@@ -8403,10 +8399,10 @@ ui\nuklear\nk_input_is_mouse_hovering_still_delay_rect(arg1 := input_arg1; arg2 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API nk_bool nk_input_is_mouse_hovering_still_rect ( const struct nk_input * , struct nk_rect )
@@ -8414,10 +8410,10 @@ NK_API nk_bool nk_input_is_mouse_hovering_still_rect ( const struct nk_input * ,
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_mouse_hovering_still_rect`](../ui.lm2#L2608):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_still_rect(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_is_mouse_hovering_still_rect(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8432,9 +8428,9 @@ ui\nuklear\nk_input_is_mouse_hovering_still_rect(arg1 := input_arg1; arg2 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
 
 ```c
 NK_API nk_bool nk_input_is_mouse_moved ( const struct nk_input * )
@@ -8442,10 +8438,10 @@ NK_API nk_bool nk_input_is_mouse_moved ( const struct nk_input * )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_mouse_moved`](../ui.lm2#L1277):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_moved(arg1 := input_arg1)
+ui\nuklear\nk_input_is_mouse_moved(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8460,10 +8456,10 @@ ui\nuklear\nk_input_is_mouse_moved(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_buttons` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_buttons_17fc69ec8a` | — |
 
 ```c
 NK_API nk_bool nk_input_is_mouse_pressed ( const struct nk_input * , enum nk_buttons )
@@ -8491,10 +8487,10 @@ for (i = 0; i < NK_BUTTON_MAX; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_mouse_pressed`](../ui.lm2#L2488):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_pressed(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_is_mouse_pressed(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8509,10 +8505,10 @@ ui\nuklear\nk_input_is_mouse_pressed(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API nk_bool nk_input_is_mouse_prev_hovering_rect ( const struct nk_input * , struct nk_rect )
@@ -8540,10 +8536,10 @@ if ((nk_input_is_mouse_hovering_rect(in, bounds) ||
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_mouse_prev_hovering_rect`](../ui.lm2#L2614):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_prev_hovering_rect(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_is_mouse_prev_hovering_rect(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8558,10 +8554,10 @@ ui\nuklear\nk_input_is_mouse_prev_hovering_rect(arg1 := input_arg1; arg2 := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_buttons` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_buttons_17fc69ec8a` | — |
 
 ```c
 NK_API nk_bool nk_input_is_mouse_released ( const struct nk_input * , enum nk_buttons )
@@ -8589,10 +8585,10 @@ NK_API nk_bool nk_input_is_mouse_released ( const struct nk_input * , enum nk_bu
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_is_mouse_released`](../ui.lm2#L2494):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_released(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_is_mouse_released(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8607,11 +8603,11 @@ ui\nuklear\nk_input_is_mouse_released(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_keys` | Параметр исходного C-объявления. |
-| `down` | `nk_bool` | [in] Должно быть 0, если ключ поднят, и 1, если ключ нажат. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_keys_89602dbd05` | — |
+| `down` | `c.nk_bool` | [in] Должно быть 0, если ключ поднят, и 1, если ключ нажат. |
 
 ```c
 NK_API void nk_input_key ( struct nk_context * , enum nk_keys , nk_bool down )
@@ -8625,10 +8621,10 @@ void nk_input_key(struct nk_context*, enum nk_keys key, nk_bool down);
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_key`](../ui.lm2#L4009):**
 
 ```lm2
-ui\nuklear\nk_input_key(arg1 := input_arg1; arg2 := input_arg2; down := input_down)
+ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8641,9 +8637,9 @@ ui\nuklear\nk_input_key(arg1 := input_arg1; arg2 := input_arg2; down := input_do
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на ранее инициализированный nk_context. |
 | `x` | `int` | [in] Должно содержать integer, описывающее текущую х-позицию курсора мыши. |
 | `y` | `int` | [in] Должно содержать integer, описывающее текущую позицию курсора мыши по оси Y. |
 
@@ -8659,15 +8655,15 @@ void nk_input_motion(struct nk_context *ctx, int x, int y);
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_motion`](../ui.lm2#L6535):**
 
 ```lm2
-ui\nuklear\nk_input_motion(arg1 := input_arg1; x := input_x; y := input_y)
+ui\nuklear\nk_input_motion(input_arg1 input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:848](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L848) · [nuklear.h:860](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L860)
+Источник: [nuklear.h:848](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L848) · [nuklear.h:860](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L860) · [nuklear.h:856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L856)
 
 
 <a id="method-capi_c75069b08a92e28c"></a>
@@ -8675,11 +8671,11 @@ ui\nuklear\nk_input_motion(arg1 := input_arg1; x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_input *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_buttons` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_input_6bc535a643` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_buttons_17fc69ec8a` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API nk_bool nk_input_mouse_clicked ( const struct nk_input * , enum nk_buttons , struct nk_rect )
@@ -8707,10 +8703,10 @@ if (nk_group_begin(ctx, it->name, NK_WINDOW_MOVABLE|NK_WINDOW_NO_SCROLLBAR|NK_WI
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_mouse_clicked`](../ui.lm2#L2584):**
 
 ```lm2
-ui\nuklear\nk_input_mouse_clicked(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_input_mouse_clicked(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8725,10 +8721,10 @@ ui\nuklear\nk_input_mouse_clicked(arg1 := input_arg1; arg2 := input_arg2; arg3 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `val` | `struct nk_vec2` | [in] \| вектор со значением X- и Y-прокрутки |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на ранее инициализированный nk_context. |
+| `val` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | [in] \| вектор со значением X- и Y-прокрутки |
 
 ```c
 NK_API void nk_input_scroll ( struct nk_context * , struct nk_vec2 val )
@@ -8746,15 +8742,15 @@ void nk_input_scroll(struct nk_context *ctx, struct nk_vec2 val);
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_input_scroll`](../ui.lm2#L4106):**
 
 ```lm2
-ui\nuklear\nk_input_scroll(arg1 := input_arg1; val := input_val)
+ui\nuklear\nk_input_scroll(input_arg1 input_val)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:892](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L892) · [nuklear.h:906](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L906)
+Источник: [nuklear.h:892](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L892) · [nuklear.h:906](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L906) · [nuklear.h:903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L903)
 
 
 <a id="method-capi_588a399f23546598"></a>
@@ -8762,10 +8758,10 @@ ui\nuklear\nk_input_scroll(arg1 := input_arg1; val := input_val)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `nk_rune` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.nk_rune` | — |
 
 ```c
 NK_API void nk_input_unicode ( struct nk_context * , nk_rune )
@@ -8783,10 +8779,10 @@ NK_API void nk_input_unicode ( struct nk_context * , nk_rune )
 void nk_input_unicode(struct nk_context*, nk_rune rune);
 ```
 
-**Форма вызова:**
+**Форма вызова [`nk_input_unicode`](../ui.lm2#L6253):**
 
 ```lm2
-ui\nuklear\nk_input_unicode(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8799,9 +8795,9 @@ ui\nuklear\nk_input_unicode(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API nk_bool nk_item_is_any_active ( const struct nk_context * ctx )
@@ -8823,10 +8819,10 @@ nk_bool nk_item_is_any_active(struct nk_context*);
 parameter | Описание
 ------------|----------------------------------------------------------- `true(1)`, если какое-либо окно наведено или какой-либо элемент активен, или `false(0)` в противном случае
 
-**Форма вызова:**
+**Форма вызова [`nk_item_is_any_active`](../ui.lm2#L1215):**
 
 ```lm2
-ui\nuklear\nk_item_is_any_active(ctx := input_ctx)
+ui\nuklear\nk_item_is_any_active(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8839,15 +8835,15 @@ ui\nuklear\nk_item_is_any_active(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `min` | `float` | Параметр исходного C-объявления. |
-| `val` | `float *` | Параметр исходного C-объявления. |
-| `max` | `float` | Параметр исходного C-объявления. |
-| `step` | `float` | Параметр исходного C-объявления. |
-| `zero_direction` | `enum nk_heading` | Параметр исходного C-объявления. |
-| `dead_zone_degrees` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `min` | `float` | — |
+| `val` | `@float` | — |
+| `max` | `float` | — |
+| `step` | `float` | — |
+| `zero_direction` | `c.lmx_graphics_nuklear_enum_nk_heading_65b24fa1c8` | — |
+| `dead_zone_degrees` | `float` | — |
 
 ```c
 NK_API nk_bool nk_knob_float ( struct nk_context * , float min , float * val , float max , float step , enum nk_heading zero_direction , float dead_zone_degrees )
@@ -8875,10 +8871,10 @@ nk_label(ctx, "Property neg:", NK_TEXT_LEFT);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_knob_float`](../ui.lm2#L6492):**
 
 ```lm2
-ui\nuklear\nk_knob_float(arg1 := input_arg1; min := input_min; val := input_val; max := input_max; step := input_step; zero_direction := input_zero_direction; dead_zone_degrees := input_dead_zone_degrees)
+ui\nuklear\nk_knob_float(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8893,15 +8889,15 @@ ui\nuklear\nk_knob_float(arg1 := input_arg1; min := input_min; val := input_val;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `min` | `int` | Параметр исходного C-объявления. |
-| `val` | `int *` | Параметр исходного C-объявления. |
-| `max` | `int` | Параметр исходного C-объявления. |
-| `step` | `int` | Параметр исходного C-объявления. |
-| `zero_direction` | `enum nk_heading` | Параметр исходного C-объявления. |
-| `dead_zone_degrees` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `min` | `int` | — |
+| `val` | `@int` | — |
+| `max` | `int` | — |
+| `step` | `int` | — |
+| `zero_direction` | `c.lmx_graphics_nuklear_enum_nk_heading_65b24fa1c8` | — |
+| `dead_zone_degrees` | `float` | — |
 
 ```c
 NK_API nk_bool nk_knob_int ( struct nk_context * , int min , int * val , int max , int step , enum nk_heading zero_direction , float dead_zone_degrees )
@@ -8929,10 +8925,10 @@ nk_label(ctx, "Property int:", NK_TEXT_LEFT);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_knob_int`](../ui.lm2#L6575):**
 
 ```lm2
-ui\nuklear\nk_knob_int(arg1 := input_arg1; min := input_min; val := input_val; max := input_max; step := input_step; zero_direction := input_zero_direction; dead_zone_degrees := input_dead_zone_degrees)
+ui\nuklear\nk_knob_int(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8947,11 +8943,11 @@ ui\nuklear\nk_knob_int(arg1 := input_arg1; min := input_min; val := input_val; m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
 
 ```c
 NK_API void nk_label ( struct nk_context * , const char * , nk_flags align )
@@ -8979,10 +8975,10 @@ NK_API void nk_label ( struct nk_context * , const char * , nk_flags align )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_label`](../ui.lm2#L5146):**
 
 ```lm2
-ui\nuklear\nk_label(arg1 := input_arg1; arg2 := input_arg2; align := input_align)
+ui\nuklear\nk_label(input_arg1 input_arg2 input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -8997,12 +8993,12 @@ ui\nuklear\nk_label(arg1 := input_arg1; arg2 := input_arg2; align := input_align
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_label_colored ( struct nk_context * , const char * , nk_flags align , struct nk_color )
@@ -9030,10 +9026,10 @@ nk_label_wrap(ctx, "This is another long text to show dynamic window changes on 
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_label_colored`](../ui.lm2#L4873):**
 
 ```lm2
-ui\nuklear\nk_label_colored(arg1 := input_arg1; arg2 := input_arg2; align := input_align; arg4 := input_arg4)
+ui\nuklear\nk_label_colored(input_arg1 input_arg2 input_align input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9048,11 +9044,11 @@ ui\nuklear\nk_label_colored(arg1 := input_arg1; arg2 := input_arg2; align := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_label_colored_wrap ( struct nk_context * , const char * , struct nk_color )
@@ -9060,10 +9056,10 @@ NK_API void nk_label_colored_wrap ( struct nk_context * , const char * , struct 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_label_colored_wrap`](../ui.lm2#L4359):**
 
 ```lm2
-ui\nuklear\nk_label_colored_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_label_colored_wrap(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9078,10 +9074,10 @@ ui\nuklear\nk_label_colored_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
 
 ```c
 NK_API void nk_label_wrap ( struct nk_context * , const char * )
@@ -9109,10 +9105,10 @@ if (nk_tree_push(ctx, NK_TREE_NODE, "Link", NK_MINIMIZED))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_label_wrap`](../ui.lm2#L5959):**
 
 ```lm2
-ui\nuklear\nk_label_wrap(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_label_wrap(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9127,14 +9123,14 @@ ui\nuklear\nk_label_wrap(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg3` | `NK_PRINTF_FORMAT_STRING const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.nk_flags` | — |
+| `arg3` | `c.lmx_graphics_nuklear_NK_PRINTF_FORMAT_STRING_readonly_char_875c2b9b3a` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 NK_API void nk_labelf ( struct nk_context * , nk_flags , NK_PRINTF_FORMAT_STRING const char * , ... ) NK_PRINTF_VARARG_FUNC ( 3 )
@@ -9142,7 +9138,7 @@ NK_API void nk_labelf ( struct nk_context * , nk_flags , NK_PRINTF_FORMAT_STRING
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `nk_labelf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 **Фрагмент исходного примера:**
 
@@ -9174,15 +9170,15 @@ nk_progress(ctx, &prog_value, 100, NK_MODIFIABLE);
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_color` | Параметр исходного C-объявления. |
-| `arg4` | `NK_PRINTF_FORMAT_STRING const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.nk_flags` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `arg4` | `c.lmx_graphics_nuklear_NK_PRINTF_FORMAT_STRING_readonly_char_875c2b9b3a` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 NK_API void nk_labelf_colored ( struct nk_context * , nk_flags , struct nk_color , NK_PRINTF_FORMAT_STRING const char * , ... ) NK_PRINTF_VARARG_FUNC ( 4 )
@@ -9190,7 +9186,7 @@ NK_API void nk_labelf_colored ( struct nk_context * , nk_flags , struct nk_color
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `nk_labelf_colored`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [nuklear.h:3368](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3368)
 
@@ -9202,14 +9198,14 @@ NK_API void nk_labelf_colored ( struct nk_context * , nk_flags , struct nk_color
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
-| `arg3` | `NK_PRINTF_FORMAT_STRING const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `arg3` | `c.lmx_graphics_nuklear_NK_PRINTF_FORMAT_STRING_readonly_char_875c2b9b3a` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 NK_API void nk_labelf_colored_wrap ( struct nk_context * , struct nk_color , NK_PRINTF_FORMAT_STRING const char * , ... ) NK_PRINTF_VARARG_FUNC ( 3 )
@@ -9217,7 +9213,7 @@ NK_API void nk_labelf_colored_wrap ( struct nk_context * , struct nk_color , NK_
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `nk_labelf_colored_wrap`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [nuklear.h:3370](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3370)
 
@@ -9229,13 +9225,13 @@ NK_API void nk_labelf_colored_wrap ( struct nk_context * , struct nk_color , NK_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `NK_PRINTF_FORMAT_STRING const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_NK_PRINTF_FORMAT_STRING_readonly_char_875c2b9b3a` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 NK_API void nk_labelf_wrap ( struct nk_context * , NK_PRINTF_FORMAT_STRING const char * , ... ) NK_PRINTF_VARARG_FUNC ( 2 )
@@ -9243,7 +9239,7 @@ NK_API void nk_labelf_wrap ( struct nk_context * , NK_PRINTF_FORMAT_STRING const
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `nk_labelf_wrap`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [nuklear.h:3369](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3369)
 
@@ -9255,12 +9251,12 @@ NK_API void nk_labelf_wrap ( struct nk_context * , NK_PRINTF_FORMAT_STRING const
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg3` | `NK_PRINTF_FORMAT_STRING const char *` | Параметр исходного C-объявления. |
-| `arg4` | `va_list` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.nk_flags` | — |
+| `arg3` | `c.lmx_graphics_nuklear_NK_PRINTF_FORMAT_STRING_readonly_char_875c2b9b3a` | — |
+| `arg4` | `c.va_list` | — |
 
 ```c
 NK_API void nk_labelfv ( struct nk_context * , nk_flags , NK_PRINTF_FORMAT_STRING const char * , va_list ) NK_PRINTF_VALIST_FUNC ( 3 )
@@ -9268,10 +9264,10 @@ NK_API void nk_labelfv ( struct nk_context * , nk_flags , NK_PRINTF_FORMAT_STRIN
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_labelfv`](../ui.lm2#L6142):**
 
 ```lm2
-ui\nuklear\nk_labelfv(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_labelfv(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9286,13 +9282,13 @@ ui\nuklear\nk_labelfv(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_color` | Параметр исходного C-объявления. |
-| `arg4` | `NK_PRINTF_FORMAT_STRING const char *` | Параметр исходного C-объявления. |
-| `arg5` | `va_list` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.nk_flags` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `arg4` | `c.lmx_graphics_nuklear_NK_PRINTF_FORMAT_STRING_readonly_char_875c2b9b3a` | — |
+| `arg5` | `c.va_list` | — |
 
 ```c
 NK_API void nk_labelfv_colored ( struct nk_context * , nk_flags , struct nk_color , NK_PRINTF_FORMAT_STRING const char * , va_list ) NK_PRINTF_VALIST_FUNC ( 4 )
@@ -9300,10 +9296,10 @@ NK_API void nk_labelfv_colored ( struct nk_context * , nk_flags , struct nk_colo
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_labelfv_colored`](../ui.lm2#L6159):**
 
 ```lm2
-ui\nuklear\nk_labelfv_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+ui\nuklear\nk_labelfv_colored(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9318,12 +9314,12 @@ ui\nuklear\nk_labelfv_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color` | Параметр исходного C-объявления. |
-| `arg3` | `NK_PRINTF_FORMAT_STRING const char *` | Параметр исходного C-объявления. |
-| `arg4` | `va_list` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `arg3` | `c.lmx_graphics_nuklear_NK_PRINTF_FORMAT_STRING_readonly_char_875c2b9b3a` | — |
+| `arg4` | `c.va_list` | — |
 
 ```c
 NK_API void nk_labelfv_colored_wrap ( struct nk_context * , struct nk_color , NK_PRINTF_FORMAT_STRING const char * , va_list ) NK_PRINTF_VALIST_FUNC ( 3 )
@@ -9331,10 +9327,10 @@ NK_API void nk_labelfv_colored_wrap ( struct nk_context * , struct nk_color , NK
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_labelfv_colored_wrap`](../ui.lm2#L5076):**
 
 ```lm2
-ui\nuklear\nk_labelfv_colored_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_labelfv_colored_wrap(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9349,11 +9345,11 @@ ui\nuklear\nk_labelfv_colored_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `NK_PRINTF_FORMAT_STRING const char *` | Параметр исходного C-объявления. |
-| `arg3` | `va_list` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_NK_PRINTF_FORMAT_STRING_readonly_char_875c2b9b3a` | — |
+| `arg3` | `c.va_list` | — |
 
 ```c
 NK_API void nk_labelfv_wrap ( struct nk_context * , NK_PRINTF_FORMAT_STRING const char * , va_list ) NK_PRINTF_VALIST_FUNC ( 2 )
@@ -9361,10 +9357,10 @@ NK_API void nk_labelfv_wrap ( struct nk_context * , NK_PRINTF_FORMAT_STRING cons
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_labelfv_wrap`](../ui.lm2#L5501):**
 
 ```lm2
-ui\nuklear\nk_labelfv_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_labelfv_wrap(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9379,10 +9375,10 @@ ui\nuklear\nk_labelfv_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_begin_xxx`. |
-| `pixel_width` | `float` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_begin_xxx`. |
+| `pixel_width` | `float` | — |
 
 ```c
 NK_API float nk_layout_ratio_from_pixel ( const struct nk_context * ctx , float pixel_width )
@@ -9396,10 +9392,10 @@ float nk_layout_ratio_from_pixel(struct nk_context*, float pixel_width);
 
 **Результат:** `nk_rect` с позицией и размером следующей строки
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_ratio_from_pixel`](../ui.lm2#L2376):**
 
 ```lm2
-ui\nuklear\nk_layout_ratio_from_pixel(ctx := input_ctx; pixel_width := input_pixel_width)
+ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9412,9 +9408,9 @@ ui\nuklear\nk_layout_ratio_from_pixel(ctx := input_ctx; pixel_width := input_pix
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_layout_reset_min_row_height ( struct nk_context * )
@@ -9424,10 +9420,10 @@ NK_API void nk_layout_reset_min_row_height ( struct nk_context * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_reset_min_row_height`](../ui.lm2#L1512):**
 
 ```lm2
-ui\nuklear\nk_layout_reset_min_row_height(arg1 := input_arg1)
+ui\nuklear\nk_layout_reset_min_row_height(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9440,13 +9436,13 @@ ui\nuklear\nk_layout_reset_min_row_height(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_layout_format` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_layout_format_145d021ed6` | — |
 | `height` | `float` | [in] \| Сохраняет высоту каждого виджета в строке или нулевую для автоматического макета. |
-| `cols` | `int` | Параметр исходного C-объявления. |
-| `ratio` | `const float *` | Параметр исходного C-объявления. |
+| `cols` | `int` | — |
+| `ratio` | `c.lmx_graphics_nuklear_readonly_float_7bdea4d9cd` | — |
 
 ```c
 NK_API void nk_layout_row ( struct nk_context * , enum nk_layout_format , float height , int cols , const float * ratio )
@@ -9480,10 +9476,10 @@ nk_progress(ctx, &prog_value, 100, NK_MODIFIABLE);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_row`](../ui.lm2#L5266):**
 
 ```lm2
-ui\nuklear\nk_layout_row(arg1 := input_arg1; arg2 := input_arg2; height := input_height; cols := input_cols; ratio := input_ratio)
+ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9496,12 +9492,12 @@ ui\nuklear\nk_layout_row(arg1 := input_arg1; arg2 := input_arg2; height := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_begin_xxx`. |
-| `fmt` | `enum nk_layout_format` | [in] \| либо `NK_DYNAMIC` для соотношения окон, либо `NK_STATIC` для столбцов фиксированного размера. |
-| `row_height` | `float` | Параметр исходного C-объявления. |
-| `cols` | `int` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_begin_xxx`. |
+| `fmt` | `c.lmx_graphics_nuklear_enum_nk_layout_format_145d021ed6` | [in] \| либо `NK_DYNAMIC` для соотношения окон, либо `NK_STATIC` для столбцов фиксированного размера. |
+| `row_height` | `float` | — |
+| `cols` | `int` | — |
 
 ```c
 NK_API void nk_layout_row_begin ( struct nk_context * ctx , enum nk_layout_format fmt , float row_height , int cols )
@@ -9535,10 +9531,10 @@ if (nk_menu_begin_label(ctx, "MENU", NK_TEXT_LEFT, nk_vec2(120, 200)))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_row_begin`](../ui.lm2#L4188):**
 
 ```lm2
-ui\nuklear\nk_layout_row_begin(ctx := input_ctx; fmt := input_fmt; row_height := input_row_height; cols := input_cols)
+ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9551,11 +9547,11 @@ ui\nuklear\nk_layout_row_begin(ctx := input_ctx; fmt := input_fmt; row_height :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_begin_xxx`. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_begin_xxx`. |
 | `height` | `float` | [in] \| Сохраняет высоту каждого виджета в строке или нулевую для автоматического макета. |
-| `cols` | `int` | Параметр исходного C-объявления. |
+| `cols` | `int` | — |
 
 ```c
 NK_API void nk_layout_row_dynamic ( struct nk_context * ctx , float height , int cols )
@@ -9589,10 +9585,10 @@ for (i = 0; i < 16; ++i) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_row_dynamic`](../ui.lm2#L6452):**
 
 ```lm2
-ui\nuklear\nk_layout_row_dynamic(ctx := input_ctx; height := input_height; cols := input_cols)
+ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9605,9 +9601,9 @@ ui\nuklear\nk_layout_row_dynamic(ctx := input_ctx; height := input_height; cols 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_layout_row_end ( struct nk_context * )
@@ -9641,10 +9637,10 @@ int c4 = (int)((float)c / 4);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_row_end`](../ui.lm2#L1518):**
 
 ```lm2
-ui\nuklear\nk_layout_row_end(arg1 := input_arg1)
+ui\nuklear\nk_layout_row_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9657,9 +9653,9 @@ ui\nuklear\nk_layout_row_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 | `value` | `float` | [in] \| либо соотношение сторон окна, либо фиксированная ширина в зависимости от @fmt в предыдущем вызове `nk_layout_row_begin` |
 
 ```c
@@ -9694,10 +9690,10 @@ if (nk_menu_begin_label(ctx, "MENU", NK_TEXT_LEFT, nk_vec2(120, 200)))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_row_push`](../ui.lm2#L6366):**
 
 ```lm2
-ui\nuklear\nk_layout_row_push(arg1 := input_arg1; value := input_value)
+ui\nuklear\nk_layout_row_push(input_arg1 input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9710,12 +9706,12 @@ ui\nuklear\nk_layout_row_push(arg1 := input_arg1; value := input_value)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_begin_xxx`. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_begin_xxx`. |
 | `height` | `float` | [in] \| Сохраняет высоту каждого виджета в строке или нулевую для автоматического макета. |
-| `item_width` | `int` | Параметр исходного C-объявления. |
-| `cols` | `int` | Параметр исходного C-объявления. |
+| `item_width` | `int` | — |
+| `cols` | `int` | — |
 
 ```c
 NK_API void nk_layout_row_static ( struct nk_context * ctx , float height , int item_width , int cols )
@@ -9749,10 +9745,10 @@ if (nk_tree_push(ctx, NK_TREE_NODE, "Link", NK_MINIMIZED))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_row_static`](../ui.lm2#L6470):**
 
 ```lm2
-ui\nuklear\nk_layout_row_static(ctx := input_ctx; height := input_height; item_width := input_item_width; cols := input_cols)
+ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9765,10 +9761,10 @@ ui\nuklear\nk_layout_row_static(ctx := input_ctx; height := input_height; item_w
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `row_height` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `row_height` | `float` | — |
 
 ```c
 NK_API void nk_layout_row_template_begin ( struct nk_context * , float row_height )
@@ -9801,10 +9797,10 @@ nk_button_label(ctx, "button");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_row_template_begin`](../ui.lm2#L6354):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_begin(arg1 := input_arg1; row_height := input_row_height)
+ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9817,9 +9813,9 @@ ui\nuklear\nk_layout_row_template_begin(arg1 := input_arg1; row_height := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_layout_row_template_end ( struct nk_context * )
@@ -9852,10 +9848,10 @@ parameter | Описание
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_row_template_end`](../ui.lm2#L1525):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_end(arg1 := input_arg1)
+ui\nuklear\nk_layout_row_template_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9868,9 +9864,9 @@ ui\nuklear\nk_layout_row_template_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_layout_row_template_push_dynamic ( struct nk_context * )
@@ -9903,10 +9899,10 @@ nk_button_label(ctx, "button");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_row_template_push_dynamic`](../ui.lm2#L1532):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_push_dynamic(arg1 := input_arg1)
+ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9919,9 +9915,9 @@ ui\nuklear\nk_layout_row_template_push_dynamic(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 | `width` | `float` | [in] \| Содержит абсолютное значение ширины в пикселях, которым должен быть следующий столбец. |
 
 ```c
@@ -9955,10 +9951,10 @@ parameter | Описание
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_row_template_push_static`](../ui.lm2#L6389):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_push_static(arg1 := input_arg1; width := input_width)
+ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -9971,10 +9967,10 @@ ui\nuklear\nk_layout_row_template_push_static(arg1 := input_arg1; width := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `min_width` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `min_width` | `float` | — |
 
 ```c
 NK_API void nk_layout_row_template_push_variable ( struct nk_context * , float min_width )
@@ -10007,10 +10003,10 @@ nk_tree_pop(ctx);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_row_template_push_variable`](../ui.lm2#L6342):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_push_variable(arg1 := input_arg1; min_width := input_min_width)
+ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10023,9 +10019,9 @@ ui\nuklear\nk_layout_row_template_push_variable(arg1 := input_arg1; min_width :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 | `height` | `float` | [in] \| Новая минимальная высота строки, которая будет использоваться для автоматического создания высоты строки. |
 
 ```c
@@ -10044,10 +10040,10 @@ NK_API void nk_layout_set_min_row_height ( struct nk_context * , float height )
 void nk_layout_set_min_row_height(struct nk_context*, float height);
 ```
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_set_min_row_height`](../ui.lm2#L6330):**
 
 ```lm2
-ui\nuklear\nk_layout_set_min_row_height(arg1 := input_arg1; height := input_height)
+ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10060,12 +10056,12 @@ ui\nuklear\nk_layout_set_min_row_height(arg1 := input_arg1; height := input_heig
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_layout_format` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_layout_format_145d021ed6` | — |
 | `height` | `float` | [in] \| Сохраняет высоту каждого виджета в строке или нулевую для автоматического макета. |
-| `widget_count` | `int` | Параметр исходного C-объявления. |
+| `widget_count` | `int` | — |
 
 ```c
 NK_API void nk_layout_space_begin ( struct nk_context * , enum nk_layout_format , float height , int widget_count )
@@ -10098,10 +10094,10 @@ parameter | Описание
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_space_begin`](../ui.lm2#L4172):**
 
 ```lm2
-ui\nuklear\nk_layout_space_begin(arg1 := input_arg1; arg2 := input_arg2; height := input_height; widget_count := input_widget_count)
+ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10114,9 +10110,9 @@ ui\nuklear\nk_layout_space_begin(arg1 := input_arg1; arg2 := input_arg2; height 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_layout_space_begin`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_layout_space_begin`. |
 
 ```c
 NK_API struct nk_rect nk_layout_space_bounds ( const struct nk_context * ctx )
@@ -10149,10 +10145,10 @@ nk_layout_space_begin(ctx, NK_STATIC, total_space.h, nodedit->node_count);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_space_bounds`](../ui.lm2#L1129):**
 
 ```lm2
-ui\nuklear\nk_layout_space_bounds(ctx := input_ctx)
+ui\nuklear\nk_layout_space_bounds(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10165,9 +10161,9 @@ ui\nuklear\nk_layout_space_bounds(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_layout_space_end ( struct nk_context * )
@@ -10200,10 +10196,10 @@ if (nk_input_is_mouse_hovering_rect(in, nk_window_get_bounds(ctx)) &&
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_space_end`](../ui.lm2#L1538):**
 
 ```lm2
-ui\nuklear\nk_layout_space_end(arg1 := input_arg1)
+ui\nuklear\nk_layout_space_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10216,10 +10212,10 @@ ui\nuklear\nk_layout_space_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `bounds` | `struct nk_rect` | [in] \| Положение и размер в локальных координатах пространства макета |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на инициализированный nk_context после nk_layout_space_begin. |
+| `bounds` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | [in] \| Положение и размер в локальных координатах пространства макета |
 
 ```c
 NK_API void nk_layout_space_push ( struct nk_context * , struct nk_rect bounds )
@@ -10252,15 +10248,15 @@ while (it) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_space_push`](../ui.lm2#L3798):**
 
 ```lm2
-ui\nuklear\nk_layout_space_push(arg1 := input_arg1; bounds := input_bounds)
+ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:2678](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2678) · [nuklear.h:2690](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2690) · [node_editor.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L188)
+Источник: [nuklear.h:2678](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2678) · [nuklear.h:2690](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2690) · [node_editor.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L188) · [nuklear.h:2687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2687)
 
 
 <a id="method-capi_6f57cc3f1aa15671"></a>
@@ -10268,10 +10264,10 @@ ui\nuklear\nk_layout_space_push(arg1 := input_arg1; bounds := input_bounds)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_layout_space_begin`. |
-| `bounds` | `struct nk_rect` | [in] \| Прямоугольник для преобразования пространства макета в пространство экрана. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_layout_space_begin`. |
+| `bounds` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | [in] \| Прямоугольник для преобразования пространства макета в пространство экрана. |
 
 ```c
 NK_API struct nk_rect nk_layout_space_rect_to_local ( const struct nk_context * ctx , struct nk_rect bounds )
@@ -10304,10 +10300,10 @@ parameter | Описание
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_space_rect_to_local`](../ui.lm2#L2184):**
 
 ```lm2
-ui\nuklear\nk_layout_space_rect_to_local(ctx := input_ctx; bounds := input_bounds)
+ui\nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10320,10 +10316,10 @@ ui\nuklear\nk_layout_space_rect_to_local(ctx := input_ctx; bounds := input_bound
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_layout_space_begin`. |
-| `bounds` | `struct nk_rect` | [in] \| Прямоугольник для преобразования пространства макета в пространство экрана. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_layout_space_begin`. |
+| `bounds` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | [in] \| Прямоугольник для преобразования пространства макета в пространство экрана. |
 
 ```c
 NK_API struct nk_rect nk_layout_space_rect_to_screen ( const struct nk_context * ctx , struct nk_rect bounds )
@@ -10356,10 +10352,10 @@ nk_layout_row_dynamic(ctx, 25, 1);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_space_rect_to_screen`](../ui.lm2#L2194):**
 
 ```lm2
-ui\nuklear\nk_layout_space_rect_to_screen(ctx := input_ctx; bounds := input_bounds)
+ui\nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10372,10 +10368,10 @@ ui\nuklear\nk_layout_space_rect_to_screen(ctx := input_ctx; bounds := input_boun
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_layout_space_begin`. |
-| `vec` | `struct nk_vec2` | [in] \| Позиция для преобразования из пространства экрана в пространство координат макета |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_layout_space_begin`. |
+| `vec` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | [in] \| Позиция для преобразования из пространства экрана в пространство координат макета |
 
 ```c
 NK_API struct nk_vec2 nk_layout_space_to_local ( const struct nk_context * ctx , struct nk_vec2 vec )
@@ -10388,10 +10384,10 @@ parameter | Описание
 
 **Результат:** преобразован `nk_vec2` в координаты пространства макета
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_space_to_local`](../ui.lm2#L2228):**
 
 ```lm2
-ui\nuklear\nk_layout_space_to_local(ctx := input_ctx; vec := input_vec)
+ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10404,10 +10400,10 @@ ui\nuklear\nk_layout_space_to_local(ctx := input_ctx; vec := input_vec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_layout_space_begin`. |
-| `vec` | `struct nk_vec2` | [in] \| Позиция для преобразования из пространства макета в пространство координат экрана |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_layout_space_begin`. |
+| `vec` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | [in] \| Позиция для преобразования из пространства макета в пространство координат экрана |
 
 ```c
 NK_API struct nk_vec2 nk_layout_space_to_screen ( const struct nk_context * ctx , struct nk_vec2 vec )
@@ -10440,10 +10436,10 @@ l1.x -= nodedit->scrolling.x;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_space_to_screen`](../ui.lm2#L2238):**
 
 ```lm2
-ui\nuklear\nk_layout_space_to_screen(ctx := input_ctx; vec := input_vec)
+ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10456,9 +10452,9 @@ ui\nuklear\nk_layout_space_to_screen(ctx := input_ctx; vec := input_vec)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_begin_xxx`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_begin_xxx`. |
 
 ```c
 NK_API struct nk_rect nk_layout_widget_bounds ( const struct nk_context * ctx )
@@ -10472,10 +10468,10 @@ struct nk_rect nk_layout_widget_bounds(struct nk_context*);
 
 **Результат:** `nk_rect` с позицией и размером следующей строки
 
-**Форма вызова:**
+**Форма вызова [`nk_layout_widget_bounds`](../ui.lm2#L1137):**
 
 ```lm2
-ui\nuklear\nk_layout_widget_bounds(ctx := input_ctx)
+ui\nuklear\nk_layout_widget_bounds(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10488,11 +10484,11 @@ ui\nuklear\nk_layout_widget_bounds(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_link_label ( struct nk_context * , const char * title , nk_flags align )
@@ -10520,10 +10516,10 @@ if (nk_tree_push(ctx, NK_TREE_NODE, "Link", NK_MINIMIZED))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_link_label`](../ui.lm2#L5179):**
 
 ```lm2
-ui\nuklear\nk_link_label(arg1 := input_arg1; title := input_title; align := input_align)
+ui\nuklear\nk_link_label(input_arg1 input_title input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10538,12 +10534,12 @@ ui\nuklear\nk_link_label(arg1 := input_arg1; title := input_title; align := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API nk_bool nk_link_label_colored ( struct nk_context * , const char * title , nk_flags align , struct nk_color )
@@ -10571,10 +10567,10 @@ nk_widget_disable_begin(ctx);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_link_label_colored`](../ui.lm2#L4888):**
 
 ```lm2
-ui\nuklear\nk_link_label_colored(arg1 := input_arg1; title := input_title; align := input_align; arg4 := input_arg4)
+ui\nuklear\nk_link_label_colored(input_arg1 input_title input_align input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10589,11 +10585,11 @@ ui\nuklear\nk_link_label_colored(arg1 := input_arg1; title := input_title; align
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_link_label_hover_underline ( struct nk_context * , const char * title , nk_flags align )
@@ -10621,10 +10617,10 @@ if (nk_tree_push(ctx, NK_TREE_NODE, "Link", NK_MINIMIZED))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_link_label_hover_underline`](../ui.lm2#L5186):**
 
 ```lm2
-ui\nuklear\nk_link_label_hover_underline(arg1 := input_arg1; title := input_title; align := input_align)
+ui\nuklear\nk_link_label_hover_underline(input_arg1 input_title input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10639,11 +10635,11 @@ ui\nuklear\nk_link_label_hover_underline(arg1 := input_arg1; title := input_titl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_link_label_no_underline ( struct nk_context * , const char * title , nk_flags align )
@@ -10671,10 +10667,10 @@ nk_link_label(ctx, "Right aligned link", NK_TEXT_RIGHT);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_link_label_no_underline`](../ui.lm2#L5193):**
 
 ```lm2
-ui\nuklear\nk_link_label_no_underline(arg1 := input_arg1; title := input_title; align := input_align)
+ui\nuklear\nk_link_label_no_underline(input_arg1 input_title input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10689,12 +10685,12 @@ ui\nuklear\nk_link_label_no_underline(arg1 := input_arg1; title := input_title; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_style_link *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_style_link_2da69a597d` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_link_label_styled ( struct nk_context * , const struct nk_style_link * , const char * title , nk_flags align )
@@ -10702,10 +10698,10 @@ NK_API nk_bool nk_link_label_styled ( struct nk_context * , const struct nk_styl
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_link_label_styled`](../ui.lm2#L3785):**
 
 ```lm2
-ui\nuklear\nk_link_label_styled(arg1 := input_arg1; arg2 := input_arg2; title := input_title; align := input_align)
+ui\nuklear\nk_link_label_styled(input_arg1 input_arg2 input_title input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10720,12 +10716,12 @@ ui\nuklear\nk_link_label_styled(arg1 := input_arg1; arg2 := input_arg2; title :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg4` | `enum nk_link_underline` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
+| `arg4` | `c.lmx_graphics_nuklear_enum_nk_link_underline_916a711712` | — |
 
 ```c
 NK_API nk_bool nk_link_label_underline ( struct nk_context * , const char * title , nk_flags align , enum nk_link_underline )
@@ -10733,10 +10729,10 @@ NK_API nk_bool nk_link_label_underline ( struct nk_context * , const char * titl
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_link_label_underline`](../ui.lm2#L3769):**
 
 ```lm2
-ui\nuklear\nk_link_label_underline(arg1 := input_arg1; title := input_title; align := input_align; arg4 := input_arg4)
+ui\nuklear\nk_link_label_underline(input_arg1 input_title input_align input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10751,12 +10747,12 @@ ui\nuklear\nk_link_label_underline(arg1 := input_arg1; title := input_title; ali
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `align` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_link_text ( struct nk_context * , const char * title , int len , nk_flags align )
@@ -10764,10 +10760,10 @@ NK_API nk_bool nk_link_text ( struct nk_context * , const char * title , int len
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_link_text`](../ui.lm2#L4684):**
 
 ```lm2
-ui\nuklear\nk_link_text(arg1 := input_arg1; title := input_title; len := input_len; align := input_align)
+ui\nuklear\nk_link_text(input_arg1 input_title input_len input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10782,13 +10778,13 @@ ui\nuklear\nk_link_text(arg1 := input_arg1; title := input_title; len := input_l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg5` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `align` | `c.nk_flags` | — |
+| `arg5` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API nk_bool nk_link_text_colored ( struct nk_context * , const char * title , int len , nk_flags align , struct nk_color )
@@ -10796,10 +10792,10 @@ NK_API nk_bool nk_link_text_colored ( struct nk_context * , const char * title ,
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_link_text_colored`](../ui.lm2#L3327):**
 
 ```lm2
-ui\nuklear\nk_link_text_colored(arg1 := input_arg1; title := input_title; len := input_len; align := input_align; arg5 := input_arg5)
+ui\nuklear\nk_link_text_colored(input_arg1 input_title input_len input_align input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10814,12 +10810,12 @@ ui\nuklear\nk_link_text_colored(arg1 := input_arg1; title := input_title; len :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `align` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_link_text_hover_underline ( struct nk_context * , const char * title , int len , nk_flags align )
@@ -10827,10 +10823,10 @@ NK_API nk_bool nk_link_text_hover_underline ( struct nk_context * , const char *
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_link_text_hover_underline`](../ui.lm2#L4692):**
 
 ```lm2
-ui\nuklear\nk_link_text_hover_underline(arg1 := input_arg1; title := input_title; len := input_len; align := input_align)
+ui\nuklear\nk_link_text_hover_underline(input_arg1 input_title input_len input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10845,12 +10841,12 @@ ui\nuklear\nk_link_text_hover_underline(arg1 := input_arg1; title := input_title
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `align` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_link_text_no_underline ( struct nk_context * , const char * title , int len , nk_flags align )
@@ -10858,10 +10854,10 @@ NK_API nk_bool nk_link_text_no_underline ( struct nk_context * , const char * ti
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_link_text_no_underline`](../ui.lm2#L4700):**
 
 ```lm2
-ui\nuklear\nk_link_text_no_underline(arg1 := input_arg1; title := input_title; len := input_len; align := input_align)
+ui\nuklear\nk_link_text_no_underline(input_arg1 input_title input_len input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10876,13 +10872,13 @@ ui\nuklear\nk_link_text_no_underline(arg1 := input_arg1; title := input_title; l
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_style_link *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_style_link_2da69a597d` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `align` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_link_text_styled ( struct nk_context * , const struct nk_style_link * , const char * title , int len , nk_flags align )
@@ -10890,10 +10886,10 @@ NK_API nk_bool nk_link_text_styled ( struct nk_context * , const struct nk_style
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_link_text_styled`](../ui.lm2#L5683):**
 
 ```lm2
-ui\nuklear\nk_link_text_styled(arg1 := input_arg1; arg2 := input_arg2; title := input_title; len := input_len; align := input_align)
+ui\nuklear\nk_link_text_styled(input_arg1 input_arg2 input_title input_len input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10908,13 +10904,13 @@ ui\nuklear\nk_link_text_styled(arg1 := input_arg1; arg2 := input_arg2; title := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg5` | `enum nk_link_underline` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `align` | `c.nk_flags` | — |
+| `arg5` | `c.lmx_graphics_nuklear_enum_nk_link_underline_916a711712` | — |
 
 ```c
 NK_API nk_bool nk_link_text_underline ( struct nk_context * , const char * title , int len , nk_flags align , enum nk_link_underline )
@@ -10922,10 +10918,10 @@ NK_API nk_bool nk_link_text_underline ( struct nk_context * , const char * title
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_link_text_underline`](../ui.lm2#L3911):**
 
 ```lm2
-ui\nuklear\nk_link_text_underline(arg1 := input_arg1; title := input_title; len := input_len; align := input_align; arg5 := input_arg5)
+ui\nuklear\nk_link_text_underline(input_arg1 input_title input_len input_align input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10940,14 +10936,14 @@ ui\nuklear\nk_link_text_underline(arg1 := input_arg1; title := input_title; len 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `out` | `struct nk_list_view *` | Параметр исходного C-объявления. |
-| `id` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `nk_flags` | Параметр исходного C-объявления. |
-| `row_height` | `int` | Параметр исходного C-объявления. |
-| `row_count` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `out` | `c.lmx_graphics_nuklear_struct_nk_list_view_139cb96245` | — |
+| `id` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `c.nk_flags` | — |
+| `row_height` | `int` | — |
+| `row_count` | `int` | — |
 
 ```c
 NK_API nk_bool nk_list_view_begin ( struct nk_context * , struct nk_list_view * out , const char * id , nk_flags , int row_height , int row_count )
@@ -10955,10 +10951,10 @@ NK_API nk_bool nk_list_view_begin ( struct nk_context * , struct nk_list_view * 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_list_view_begin`](../ui.lm2#L3753):**
 
 ```lm2
-ui\nuklear\nk_list_view_begin(arg1 := input_arg1; out := input_out; id := input_id; arg4 := input_arg4; row_height := input_row_height; row_count := input_row_count)
+ui\nuklear\nk_list_view_begin(input_arg1 input_out input_id input_arg4 input_row_height input_row_count)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -10973,9 +10969,9 @@ ui\nuklear\nk_list_view_begin(arg1 := input_arg1; out := input_out; id := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_list_view *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_list_view_139cb96245` | — |
 
 ```c
 NK_API void nk_list_view_end ( struct nk_list_view * )
@@ -10983,10 +10979,10 @@ NK_API void nk_list_view_end ( struct nk_list_view * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_list_view_end`](../ui.lm2#L1695):**
 
 ```lm2
-ui\nuklear\nk_list_view_end(arg1 := input_arg1)
+ui\nuklear\nk_list_view_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11001,12 +10997,12 @@ ui\nuklear\nk_list_view_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_image` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_menu_begin_image ( struct nk_context * , const char * , struct nk_image , struct nk_vec2 size )
@@ -11014,10 +11010,10 @@ NK_API nk_bool nk_menu_begin_image ( struct nk_context * , const char * , struct
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_begin_image`](../ui.lm2#L5338):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_image(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; size := input_size)
+ui\nuklear\nk_menu_begin_image(input_arg1 input_arg2 input_arg3 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11032,13 +11028,13 @@ ui\nuklear\nk_menu_begin_image(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_image` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_menu_begin_image_label ( struct nk_context * , const char * , nk_flags align , struct nk_image , struct nk_vec2 size )
@@ -11046,10 +11042,10 @@ NK_API nk_bool nk_menu_begin_image_label ( struct nk_context * , const char * , 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_begin_image_label`](../ui.lm2#L5388):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_image_label(arg1 := input_arg1; arg2 := input_arg2; align := input_align; arg4 := input_arg4; size := input_size)
+ui\nuklear\nk_menu_begin_image_label(input_arg1 input_arg2 input_align input_arg4 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11064,14 +11060,14 @@ ui\nuklear\nk_menu_begin_image_label(arg1 := input_arg1; arg2 := input_arg2; ali
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg5` | `struct nk_image` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `align` | `c.nk_flags` | — |
+| `arg5` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_menu_begin_image_text ( struct nk_context * , const char * , int , nk_flags align , struct nk_image , struct nk_vec2 size )
@@ -11079,10 +11075,10 @@ NK_API nk_bool nk_menu_begin_image_text ( struct nk_context * , const char * , i
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_begin_image_text`](../ui.lm2#L4834):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; arg5 := input_arg5; size := input_size)
+ui\nuklear\nk_menu_begin_image_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11097,12 +11093,12 @@ ui\nuklear\nk_menu_begin_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_menu_begin_label ( struct nk_context * , const char * , nk_flags align , struct nk_vec2 size )
@@ -11130,10 +11126,10 @@ if (nk_menu_begin_label(ctx, "MENU", NK_TEXT_LEFT, nk_vec2(120, 200)))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_begin_label`](../ui.lm2#L5418):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_label(arg1 := input_arg1; arg2 := input_arg2; align := input_align; size := input_size)
+ui\nuklear\nk_menu_begin_label(input_arg1 input_arg2 input_align input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11148,12 +11144,12 @@ ui\nuklear\nk_menu_begin_label(arg1 := input_arg1; arg2 := input_arg2; align := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_menu_begin_symbol ( struct nk_context * , const char * , enum nk_symbol_type , struct nk_vec2 size )
@@ -11161,10 +11157,10 @@ NK_API nk_bool nk_menu_begin_symbol ( struct nk_context * , const char * , enum 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_begin_symbol`](../ui.lm2#L4025):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_symbol(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; size := input_size)
+ui\nuklear\nk_menu_begin_symbol(input_arg1 input_arg2 input_arg3 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11179,13 +11175,13 @@ ui\nuklear\nk_menu_begin_symbol(arg1 := input_arg1; arg2 := input_arg2; arg3 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg4` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
+| `arg4` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_menu_begin_symbol_label ( struct nk_context * , const char * , nk_flags align , enum nk_symbol_type , struct nk_vec2 size )
@@ -11193,10 +11189,10 @@ NK_API nk_bool nk_menu_begin_symbol_label ( struct nk_context * , const char * ,
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_begin_symbol_label`](../ui.lm2#L3549):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_symbol_label(arg1 := input_arg1; arg2 := input_arg2; align := input_align; arg4 := input_arg4; size := input_size)
+ui\nuklear\nk_menu_begin_symbol_label(input_arg1 input_arg2 input_align input_arg4 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11211,14 +11207,14 @@ ui\nuklear\nk_menu_begin_symbol_label(arg1 := input_arg1; arg2 := input_arg2; al
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg5` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `align` | `c.nk_flags` | — |
+| `arg5` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_menu_begin_symbol_text ( struct nk_context * , const char * , int , nk_flags align , enum nk_symbol_type , struct nk_vec2 size )
@@ -11226,10 +11222,10 @@ NK_API nk_bool nk_menu_begin_symbol_text ( struct nk_context * , const char * , 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_begin_symbol_text`](../ui.lm2#L3513):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; arg5 := input_arg5; size := input_size)
+ui\nuklear\nk_menu_begin_symbol_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11244,13 +11240,13 @@ ui\nuklear\nk_menu_begin_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `title_len` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `title_len` | `int` | — |
+| `align` | `c.nk_flags` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_menu_begin_text ( struct nk_context * , const char * title , int title_len , nk_flags align , struct nk_vec2 size )
@@ -11258,10 +11254,10 @@ NK_API nk_bool nk_menu_begin_text ( struct nk_context * , const char * title , i
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_begin_text`](../ui.lm2#L5701):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_text(arg1 := input_arg1; title := input_title; title_len := input_title_len; align := input_align; size := input_size)
+ui\nuklear\nk_menu_begin_text(input_arg1 input_title input_title_len input_align input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11276,9 +11272,9 @@ ui\nuklear\nk_menu_begin_text(arg1 := input_arg1; title := input_title; title_le
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_menu_close ( struct nk_context * )
@@ -11286,10 +11282,10 @@ NK_API void nk_menu_close ( struct nk_context * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_close`](../ui.lm2#L1543):**
 
 ```lm2
-ui\nuklear\nk_menu_close(arg1 := input_arg1)
+ui\nuklear\nk_menu_close(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11304,9 +11300,9 @@ ui\nuklear\nk_menu_close(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_menu_end ( struct nk_context * )
@@ -11334,10 +11330,10 @@ if (nk_menu_begin_label(ctx, "ADVANCED", NK_TEXT_LEFT, nk_vec2(200, 600)))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_end`](../ui.lm2#L1548):**
 
 ```lm2
-ui\nuklear\nk_menu_end(arg1 := input_arg1)
+ui\nuklear\nk_menu_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11352,12 +11348,12 @@ ui\nuklear\nk_menu_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_menu_item_image_label ( struct nk_context * , struct nk_image , const char * , nk_flags alignment )
@@ -11365,10 +11361,10 @@ NK_API nk_bool nk_menu_item_image_label ( struct nk_context * , struct nk_image 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_item_image_label`](../ui.lm2#L5450):**
 
 ```lm2
-ui\nuklear\nk_menu_item_image_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+ui\nuklear\nk_menu_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11383,13 +11379,13 @@ ui\nuklear\nk_menu_item_image_label(arg1 := input_arg1; arg2 := input_arg2; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_menu_item_image_text ( struct nk_context * , struct nk_image , const char * , int len , nk_flags alignment )
@@ -11397,10 +11393,10 @@ NK_API nk_bool nk_menu_item_image_text ( struct nk_context * , struct nk_image ,
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_item_image_text`](../ui.lm2#L5873):**
 
 ```lm2
-ui\nuklear\nk_menu_item_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; len := input_len; alignment := input_alignment)
+ui\nuklear\nk_menu_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11415,11 +11411,11 @@ ui\nuklear\nk_menu_item_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_menu_item_label ( struct nk_context * , const char * , nk_flags alignment )
@@ -11447,10 +11443,10 @@ NK_API nk_bool nk_menu_item_label ( struct nk_context * , const char * , nk_flag
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_item_label`](../ui.lm2#L5166):**
 
 ```lm2
-ui\nuklear\nk_menu_item_label(arg1 := input_arg1; arg2 := input_arg2; alignment := input_alignment)
+ui\nuklear\nk_menu_item_label(input_arg1 input_arg2 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11465,12 +11461,12 @@ ui\nuklear\nk_menu_item_label(arg1 := input_arg1; arg2 := input_arg2; alignment 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_menu_item_symbol_label ( struct nk_context * , enum nk_symbol_type , const char * , nk_flags alignment )
@@ -11478,10 +11474,10 @@ NK_API nk_bool nk_menu_item_symbol_label ( struct nk_context * , enum nk_symbol_
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_item_symbol_label`](../ui.lm2#L3407):**
 
 ```lm2
-ui\nuklear\nk_menu_item_symbol_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; alignment := input_alignment)
+ui\nuklear\nk_menu_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11496,13 +11492,13 @@ ui\nuklear\nk_menu_item_symbol_label(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
-| `alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
+| `alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_menu_item_symbol_text ( struct nk_context * , enum nk_symbol_type , const char * , int , nk_flags alignment )
@@ -11510,10 +11506,10 @@ NK_API nk_bool nk_menu_item_symbol_text ( struct nk_context * , enum nk_symbol_t
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_item_symbol_text`](../ui.lm2#L4299):**
 
 ```lm2
-ui\nuklear\nk_menu_item_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; alignment := input_alignment)
+ui\nuklear\nk_menu_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11528,12 +11524,12 @@ ui\nuklear\nk_menu_item_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `align` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_menu_item_text ( struct nk_context * , const char * , int , nk_flags align )
@@ -11541,10 +11537,10 @@ NK_API nk_bool nk_menu_item_text ( struct nk_context * , const char * , int , nk
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_menu_item_text`](../ui.lm2#L4640):**
 
 ```lm2
-ui\nuklear\nk_menu_item_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align)
+ui\nuklear\nk_menu_item_text(input_arg1 input_arg2 input_arg3 input_align)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11559,9 +11555,9 @@ ui\nuklear\nk_menu_item_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_menubar_begin ( struct nk_context * )
@@ -11589,10 +11585,10 @@ if (nk_menu_begin_label(ctx, "MENU", NK_TEXT_LEFT, nk_vec2(120, 200)))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_menubar_begin`](../ui.lm2#L1553):**
 
 ```lm2
-ui\nuklear\nk_menubar_begin(arg1 := input_arg1)
+ui\nuklear\nk_menubar_begin(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11607,9 +11603,9 @@ ui\nuklear\nk_menubar_begin(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_menubar_end ( struct nk_context * )
@@ -11637,10 +11633,10 @@ if (show_app_about)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_menubar_end`](../ui.lm2#L1558):**
 
 ```lm2
-ui\nuklear\nk_menubar_end(arg1 := input_arg1)
+ui\nuklear\nk_menubar_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11655,11 +11651,11 @@ ui\nuklear\nk_menubar_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `const void *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `seed` | `nk_hash` | Параметр исходного C-объявления. |
+| `key` | `c.lmx_graphics_nuklear_readonly_void_356a713573` | — |
+| `len` | `int` | — |
+| `seed` | `c.nk_hash` | — |
 
 ```c
 NK_API nk_hash nk_murmur_hash ( const void * key , int len , nk_hash seed )
@@ -11667,10 +11663,10 @@ NK_API nk_hash nk_murmur_hash ( const void * key , int len , nk_hash seed )
 
 **Native result:** `nk_hash`.
 
-**Форма вызова:**
+**Форма вызова [`nk_murmur_hash`](../ui.lm2#L2716):**
 
 ```lm2
-ui\nuklear\nk_murmur_hash(key := input_key; len := input_len; seed := input_seed)
+ui\nuklear\nk_murmur_hash(input_key input_len input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11685,13 +11681,13 @@ ui\nuklear\nk_murmur_hash(key := input_key; len := input_len; seed := input_seed
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `nk_handle` | Параметр исходного C-объявления. |
-| `l` | `nk_ushort` | Параметр исходного C-объявления. |
-| `t` | `nk_ushort` | Параметр исходного C-объявления. |
-| `r` | `nk_ushort` | Параметр исходного C-объявления. |
-| `b` | `nk_ushort` | Параметр исходного C-объявления. |
+| `arg1` | `c.nk_handle` | — |
+| `l` | `c.nk_ushort` | — |
+| `t` | `c.nk_ushort` | — |
+| `r` | `c.nk_ushort` | — |
+| `b` | `c.nk_ushort` | — |
 
 ```c
 NK_API struct nk_nine_slice nk_nine_slice_handle ( nk_handle , nk_ushort l , nk_ushort t , nk_ushort r , nk_ushort b )
@@ -11699,10 +11695,10 @@ NK_API struct nk_nine_slice nk_nine_slice_handle ( nk_handle , nk_ushort l , nk_
 
 **Native result:** `struct nk_nine_slice`.
 
-**Форма вызова:**
+**Форма вызова [`nk_nine_slice_handle`](../ui.lm2#L7616):**
 
 ```lm2
-ui\nuklear\nk_nine_slice_handle(arg1 := input_arg1; l := input_l; t := input_t; r := input_r; b := input_b)
+ui\nuklear\nk_nine_slice_handle(input_arg1 input_l input_t input_r input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11717,13 +11713,13 @@ ui\nuklear\nk_nine_slice_handle(arg1 := input_arg1; l := input_l; t := input_t; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
-| `l` | `nk_ushort` | Параметр исходного C-объявления. |
-| `t` | `nk_ushort` | Параметр исходного C-объявления. |
-| `r` | `nk_ushort` | Параметр исходного C-объявления. |
-| `b` | `nk_ushort` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
+| `l` | `c.nk_ushort` | — |
+| `t` | `c.nk_ushort` | — |
+| `r` | `c.nk_ushort` | — |
+| `b` | `c.nk_ushort` | — |
 
 ```c
 NK_API struct nk_nine_slice nk_nine_slice_id ( int , nk_ushort l , nk_ushort t , nk_ushort r , nk_ushort b )
@@ -11731,10 +11727,10 @@ NK_API struct nk_nine_slice nk_nine_slice_id ( int , nk_ushort l , nk_ushort t ,
 
 **Native result:** `struct nk_nine_slice`.
 
-**Форма вызова:**
+**Форма вызова [`nk_nine_slice_id`](../ui.lm2#L7688):**
 
 ```lm2
-ui\nuklear\nk_nine_slice_id(arg1 := input_arg1; l := input_l; t := input_t; r := input_r; b := input_b)
+ui\nuklear\nk_nine_slice_id(input_arg1 input_l input_t input_r input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11749,9 +11745,9 @@ ui\nuklear\nk_nine_slice_id(arg1 := input_arg1; l := input_l; t := input_t; r :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `const struct nk_nine_slice *` | Параметр исходного C-объявления. |
+| `img` | `c.lmx_graphics_nuklear_readonly_struct_nk_nine_slice_46b1573a9e` | — |
 
 ```c
 NK_API int nk_nine_slice_is_sub9slice ( const struct nk_nine_slice * img )
@@ -11759,10 +11755,10 @@ NK_API int nk_nine_slice_is_sub9slice ( const struct nk_nine_slice * img )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_nine_slice_is_sub9slice`](../ui.lm2#L1287):**
 
 ```lm2
-ui\nuklear\nk_nine_slice_is_sub9slice(img := input_img)
+ui\nuklear\nk_nine_slice_is_sub9slice(input_img)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11777,13 +11773,13 @@ ui\nuklear\nk_nine_slice_is_sub9slice(img := input_img)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
-| `l` | `nk_ushort` | Параметр исходного C-объявления. |
-| `t` | `nk_ushort` | Параметр исходного C-объявления. |
-| `r` | `nk_ushort` | Параметр исходного C-объявления. |
-| `b` | `nk_ushort` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
+| `l` | `c.nk_ushort` | — |
+| `t` | `c.nk_ushort` | — |
+| `r` | `c.nk_ushort` | — |
+| `b` | `c.nk_ushort` | — |
 
 ```c
 NK_API struct nk_nine_slice nk_nine_slice_ptr ( void * , nk_ushort l , nk_ushort t , nk_ushort r , nk_ushort b )
@@ -11791,10 +11787,10 @@ NK_API struct nk_nine_slice nk_nine_slice_ptr ( void * , nk_ushort l , nk_ushort
 
 **Native result:** `struct nk_nine_slice`.
 
-**Форма вызова:**
+**Форма вызова [`nk_nine_slice_ptr`](../ui.lm2#L7746):**
 
 ```lm2
-ui\nuklear\nk_nine_slice_ptr(arg1 := input_arg1; l := input_l; t := input_t; r := input_r; b := input_b)
+ui\nuklear\nk_nine_slice_ptr(input_arg1 input_l input_t input_r input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11809,11 +11805,11 @@ ui\nuklear\nk_nine_slice_ptr(arg1 := input_arg1; l := input_l; t := input_t; r :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `active` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `active` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_option_label ( struct nk_context * , const char * , nk_bool active )
@@ -11841,10 +11837,10 @@ option_right = nk_option_label_align(ctx, "optionC", option_right == C, NK_WIDGE
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_option_label`](../ui.lm2#L4782):**
 
 ```lm2
-ui\nuklear\nk_option_label(arg1 := input_arg1; arg2 := input_arg2; active := input_active)
+ui\nuklear\nk_option_label(input_arg1 input_arg2 input_active)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11859,13 +11855,13 @@ ui\nuklear\nk_option_label(arg1 := input_arg1; arg2 := input_arg2; active := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `label` | `const char *` | Параметр исходного C-объявления. |
-| `active` | `nk_bool` | Параметр исходного C-объявления. |
-| `widget_alignment` | `nk_flags` | Параметр исходного C-объявления. |
-| `text_alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `label` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `active` | `c.nk_bool` | — |
+| `widget_alignment` | `c.nk_flags` | — |
+| `text_alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_option_label_align ( struct nk_context * ctx , const char * label , nk_bool active , nk_flags widget_alignment , nk_flags text_alignment )
@@ -11893,10 +11889,10 @@ nk_slider_int(ctx, 0, &int_slider, 10, 1);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_option_label_align`](../ui.lm2#L3605):**
 
 ```lm2
-ui\nuklear\nk_option_label_align(ctx := input_ctx; label := input_label; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
+ui\nuklear\nk_option_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11911,12 +11907,12 @@ ui\nuklear\nk_option_label_align(ctx := input_ctx; label := input_label; active 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `active` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `active` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_option_text ( struct nk_context * , const char * , int , nk_bool active )
@@ -11924,10 +11920,10 @@ NK_API nk_bool nk_option_text ( struct nk_context * , const char * , int , nk_bo
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_option_text`](../ui.lm2#L4761):**
 
 ```lm2
-ui\nuklear\nk_option_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active)
+ui\nuklear\nk_option_text(input_arg1 input_arg2 input_arg3 input_active)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11942,14 +11938,14 @@ ui\nuklear\nk_option_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `text` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `is_active` | `nk_bool` | Параметр исходного C-объявления. |
-| `widget_alignment` | `nk_flags` | Параметр исходного C-объявления. |
-| `text_alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `text` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `is_active` | `c.nk_bool` | — |
+| `widget_alignment` | `c.nk_flags` | — |
+| `text_alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_option_text_align ( struct nk_context * ctx , const char * text , int len , nk_bool is_active , nk_flags widget_alignment , nk_flags text_alignment )
@@ -11957,10 +11953,10 @@ NK_API nk_bool nk_option_text_align ( struct nk_context * ctx , const char * tex
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_option_text_align`](../ui.lm2#L3173):**
 
 ```lm2
-ui\nuklear\nk_option_text_align(ctx := input_ctx; text := input_text; len := input_len; is_active := input_is_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
+ui\nuklear\nk_option_text_align(input_ctx input_text input_len input_is_active input_widget_alignment input_text_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -11975,13 +11971,13 @@ ui\nuklear\nk_option_text_align(ctx := input_ctx; text := input_text; len := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_chart_type` | Параметр исходного C-объявления. |
-| `values` | `const float *` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `offset` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_chart_type_bec7e23821` | — |
+| `values` | `c.lmx_graphics_nuklear_readonly_float_7bdea4d9cd` | — |
+| `count` | `int` | — |
+| `offset` | `int` | — |
 
 ```c
 NK_API void nk_plot ( struct nk_context * , enum nk_chart_type , const float * values , int count , int offset )
@@ -11989,10 +11985,10 @@ NK_API void nk_plot ( struct nk_context * , enum nk_chart_type , const float * v
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_plot`](../ui.lm2#L5370):**
 
 ```lm2
-ui\nuklear\nk_plot(arg1 := input_arg1; arg2 := input_arg2; values := input_values; count := input_count; offset := input_offset)
+ui\nuklear\nk_plot(input_arg1 input_arg2 input_values input_count input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12007,14 +12003,14 @@ ui\nuklear\nk_plot(arg1 := input_arg1; arg2 := input_arg2; values := input_value
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_chart_type` | Параметр исходного C-объявления. |
-| `userdata` | `void *` | Параметр исходного C-объявления. |
-| `value_getter` | `float ( * ) ( void * user , int index )` | Параметр исходного C-объявления. |
-| `count` | `int` | Параметр исходного C-объявления. |
-| `offset` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_chart_type_bec7e23821` | — |
+| `userdata` | `@` | — |
+| `value_getter` | `c.lmx_graphics_nuklear_float_void_user_int_index_8b75dd314b` | — |
+| `count` | `int` | — |
+| `offset` | `int` | — |
 
 ```c
 NK_API void nk_plot_function ( struct nk_context * , enum nk_chart_type , void * userdata , float ( * value_getter ) ( void * user , int index ) , int count , int offset )
@@ -12022,10 +12018,10 @@ NK_API void nk_plot_function ( struct nk_context * , enum nk_chart_type , void *
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_plot_function`](../ui.lm2#L3954):**
 
 ```lm2
-ui\nuklear\nk_plot_function(arg1 := input_arg1; arg2 := input_arg2; userdata := input_userdata; value_getter := input_value_getter; count := input_count; offset := input_offset)
+ui\nuklear\nk_plot_function(input_arg1 input_arg2 input_userdata input_value_getter input_count input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12040,13 +12036,13 @@ ui\nuklear\nk_plot_function(arg1 := input_arg1; arg2 := input_arg2; userdata := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_popup_type` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `nk_flags` | Параметр исходного C-объявления. |
-| `bounds` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_popup_type_a9f1bffdc3` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `c.nk_flags` | — |
+| `bounds` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API nk_bool nk_popup_begin ( struct nk_context * , enum nk_popup_type , const char * , nk_flags , struct nk_rect bounds )
@@ -12074,10 +12070,10 @@ if (show_app_about)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_popup_begin`](../ui.lm2#L3531):**
 
 ```lm2
-ui\nuklear\nk_popup_begin(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; bounds := input_bounds)
+ui\nuklear\nk_popup_begin(input_arg1 input_arg2 input_arg3 input_arg4 input_bounds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12092,9 +12088,9 @@ ui\nuklear\nk_popup_begin(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_popup_close ( struct nk_context * )
@@ -12122,10 +12118,10 @@ NK_API void nk_popup_close ( struct nk_context * )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_popup_close`](../ui.lm2#L1563):**
 
 ```lm2
-ui\nuklear\nk_popup_close(arg1 := input_arg1)
+ui\nuklear\nk_popup_close(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12140,9 +12136,9 @@ ui\nuklear\nk_popup_close(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_popup_end ( struct nk_context * )
@@ -12170,10 +12166,10 @@ NK_API void nk_popup_end ( struct nk_context * )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_popup_end`](../ui.lm2#L1568):**
 
 ```lm2
-ui\nuklear\nk_popup_end(arg1 := input_arg1)
+ui\nuklear\nk_popup_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12188,11 +12184,11 @@ ui\nuklear\nk_popup_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
-| `offset_x` | `nk_uint *` | Параметр исходного C-объявления. |
-| `offset_y` | `nk_uint *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | — |
+| `offset_x` | `@c.nk_uint` | — |
+| `offset_y` | `@c.nk_uint` | — |
 
 ```c
 NK_API void nk_popup_get_scroll ( const struct nk_context * , nk_uint * offset_x , nk_uint * offset_y )
@@ -12200,10 +12196,10 @@ NK_API void nk_popup_get_scroll ( const struct nk_context * , nk_uint * offset_x
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_popup_get_scroll`](../ui.lm2#L2389):**
 
 ```lm2
-ui\nuklear\nk_popup_get_scroll(arg1 := input_arg1; offset_x := input_offset_x; offset_y := input_offset_y)
+ui\nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12218,11 +12214,11 @@ ui\nuklear\nk_popup_get_scroll(arg1 := input_arg1; offset_x := input_offset_x; o
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `offset_x` | `nk_uint` | Параметр исходного C-объявления. |
-| `offset_y` | `nk_uint` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `offset_x` | `c.nk_uint` | — |
+| `offset_y` | `c.nk_uint` | — |
 
 ```c
 NK_API void nk_popup_set_scroll ( struct nk_context * , nk_uint offset_x , nk_uint offset_y )
@@ -12230,10 +12226,10 @@ NK_API void nk_popup_set_scroll ( struct nk_context * , nk_uint offset_x , nk_ui
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_popup_set_scroll`](../ui.lm2#L6282):**
 
 ```lm2
-ui\nuklear\nk_popup_set_scroll(arg1 := input_arg1; offset_x := input_offset_x; offset_y := input_offset_y)
+ui\nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12248,12 +12244,12 @@ ui\nuklear\nk_popup_set_scroll(arg1 := input_arg1; offset_x := input_offset_x; o
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `cur` | `nk_size` | Параметр исходного C-объявления. |
-| `max` | `nk_size` | Параметр исходного C-объявления. |
-| `modifyable` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `cur` | `c.nk_size` | — |
+| `max` | `c.nk_size` | — |
+| `modifyable` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_size nk_prog ( struct nk_context * , nk_size cur , nk_size max , nk_bool modifyable )
@@ -12261,10 +12257,10 @@ NK_API nk_size nk_prog ( struct nk_context * , nk_size cur , nk_size max , nk_bo
 
 **Native result:** `nk_size`.
 
-**Форма вызова:**
+**Форма вызова [`nk_prog`](../ui.lm2#L6269):**
 
 ```lm2
-ui\nuklear\nk_prog(arg1 := input_arg1; cur := input_cur; max := input_max; modifyable := input_modifyable)
+ui\nuklear\nk_prog(input_arg1 input_cur input_max input_modifyable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12279,12 +12275,12 @@ ui\nuklear\nk_prog(arg1 := input_arg1; cur := input_cur; max := input_max; modif
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `cur` | `nk_size *` | Параметр исходного C-объявления. |
-| `max` | `nk_size` | Параметр исходного C-объявления. |
-| `modifyable` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `cur` | `@c.nk_size` | — |
+| `max` | `c.nk_size` | — |
+| `modifyable` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_progress ( struct nk_context * , nk_size * cur , nk_size max , nk_bool modifyable )
@@ -12312,10 +12308,10 @@ if (nk_menu_begin_label(ctx, "ADVANCED", NK_TEXT_LEFT, nk_vec2(200, 600)))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_progress`](../ui.lm2#L6644):**
 
 ```lm2
-ui\nuklear\nk_progress(arg1 := input_arg1; cur := input_cur; max := input_max; modifyable := input_modifyable)
+ui\nuklear\nk_progress(input_arg1 input_cur input_max input_modifyable)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12330,12 +12326,12 @@ ui\nuklear\nk_progress(arg1 := input_arg1; cur := input_cur; max := input_max; m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | [in] \| string, используемая как метка, так и уникальный идентификатор. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| string, используемая как метка, так и уникальный идентификатор. |
 | `min` | `double` | [in] \| Минимальное значение, которое не может быть ниже |
-| `val` | `double *` | [in] \| Двойной pointer, который нужно изменить |
+| `val` | `@double` | [in] \| Двойной pointer, который нужно изменить |
 | `max` | `double` | [in] \| Максимальное значение, которое не может быть превышено |
 | `step` | `double` | [in] \| Приращение добавляется и вычитается при нажатии кнопки увеличения и уменьшения. |
 | `inc_per_pixel` | `float` | [in] \| Значение на пиксель, добавленное или вычтенное при перетаскивании |
@@ -12361,10 +12357,10 @@ nk_bool nk_property_double(struct nk_context *ctx, const char *name, double min,
 parameter | Описание
 --------------------|-----------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`nk_property_double`](../ui.lm2#L5928):**
 
 ```lm2
-ui\nuklear\nk_property_double(arg1 := input_arg1; name := input_name; min := input_min; val := input_val; max := input_max; step := input_step; inc_per_pixel := input_inc_per_pixel)
+ui\nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12377,12 +12373,12 @@ ui\nuklear\nk_property_double(arg1 := input_arg1; name := input_name; min := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | [in] \| string, используемая как метка, так и уникальный идентификатор. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на инициализированный nk_context после layout function. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| string, используемая как метка, так и уникальный идентификатор. |
 | `min` | `float` | [in] \| Минимальное значение, которое не может быть ниже |
-| `val` | `float *` | [in] \| Плавающий pointer, который нужно изменить |
+| `val` | `@float` | [in] \| Плавающий pointer, который нужно изменить |
 | `max` | `float` | [in] \| Максимальное значение, которое не может быть превышено |
 | `step` | `float` | [in] \| Приращение добавляется и вычитается при нажатии кнопки увеличения и уменьшения. |
 | `inc_per_pixel` | `float` | [in] \| Значение на пиксель, добавленное или вычтенное при перетаскивании |
@@ -12428,15 +12424,15 @@ nk_label(ctx, "Range:", NK_TEXT_LEFT);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_property_float`](../ui.lm2#L4858):**
 
 ```lm2
-ui\nuklear\nk_property_float(arg1 := input_arg1; name := input_name; min := input_min; val := input_val; max := input_max; step := input_step; inc_per_pixel := input_inc_per_pixel)
+ui\nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:3606](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3606) · [nuklear.h:3628](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3628) · [overview.c:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L312)
+Источник: [nuklear.h:3606](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3606) · [nuklear.h:3628](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3628) · [overview.c:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L312) · [nuklear.h:3618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L3618)
 
 
 <a id="method-capi_ab3d76a2782a8fc3"></a>
@@ -12444,12 +12440,12 @@ ui\nuklear\nk_property_float(arg1 := input_arg1; name := input_name; min := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | [in] \| string, используемая как метка, так и уникальный идентификатор. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на инициализированный nk_context после layout function. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| string, используемая как метка, так и уникальный идентификатор. |
 | `min` | `int` | [in] \| Минимальное значение, которое не может быть ниже |
-| `val` | `int *` | [in] \| integer pointer, который нужно изменить |
+| `val` | `@int` | [in] \| integer pointer, который нужно изменить |
 | `max` | `int` | [in] \| Максимальное значение, которое не может быть превышено |
 | `step` | `int` | [in] \| Приращение добавляется и вычитается при нажатии кнопки увеличения и уменьшения. |
 | `inc_per_pixel` | `float` | [in] \| Значение на пиксель, добавленное или вычтенное при перетаскивании |
@@ -12549,15 +12545,15 @@ nk_property_float(ctx, "#min:", 0, &range_float_min, range_float_max, 1.0f, 0.2f
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_property_int`](../ui.lm2#L5555):**
 
 ```lm2
-ui\nuklear\nk_property_int(arg1 := input_arg1; name := input_name; min := input_min; val := input_val; max := input_max; step := input_step; inc_per_pixel := input_inc_per_pixel)
+ui\nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:3511](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3511) · [nuklear.h:3604](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3604) · [overview.c:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L314)
+Источник: [nuklear.h:3511](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3511) · [nuklear.h:3604](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3604) · [overview.c:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L314) · [nuklear.h:3594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L3594)
 
 
 <a id="method-capi_55bed1b9610e37be"></a>
@@ -12565,10 +12561,10 @@ ui\nuklear\nk_property_int(arg1 := input_arg1; name := input_name; min := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | [in] string, используемая как метка, так и уникальный идентификатор. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] string, используемая как метка, так и уникальный идентификатор. |
 | `min` | `double` | [in] Минимальное значение, которое не может быть меньше |
 | `val` | `double` | [in] Текущее значение double, которое нужно изменить и вернуть |
 | `max` | `double` | [in] Максимальное значение, которое не может быть превышено |
@@ -12591,10 +12587,10 @@ NK_API double nk_propertyd ( struct nk_context * , const char * name , double mi
 float nk_propertyd(struct nk_context *ctx, const char *name, double min, double val, double max, double step, double inc_per_pixel);
 ```
 
-**Форма вызова:**
+**Форма вызова [`nk_propertyd`](../ui.lm2#L3935):**
 
 ```lm2
-ui\nuklear\nk_propertyd(arg1 := input_arg1; name := input_name; min := input_min; val := input_val; max := input_max; step := input_step; inc_per_pixel := input_inc_per_pixel)
+ui\nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12607,10 +12603,10 @@ ui\nuklear\nk_propertyd(arg1 := input_arg1; name := input_name; min := input_min
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | [in] string, используемая как метка, так и уникальный идентификатор. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на инициализированный nk_context после layout function. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] string, используемая как метка, так и уникальный идентификатор. |
 | `min` | `float` | [in] Минимальное значение, которое не может быть меньше |
 | `val` | `float` | [in] Текущее значение float, которое нужно изменить и вернуть |
 | `max` | `float` | [in] Максимальное значение, которое не может быть превышено |
@@ -12653,15 +12649,15 @@ if (col_mode == COL_RGB) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_propertyf`](../ui.lm2#L3978):**
 
 ```lm2
-ui\nuklear\nk_propertyf(arg1 := input_arg1; name := input_name; min := input_min; val := input_val; max := input_max; step := input_step; inc_per_pixel := input_inc_per_pixel)
+ui\nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:3676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3676) · [nuklear.h:3696](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3696) · [overview.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L461)
+Источник: [nuklear.h:3676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3676) · [nuklear.h:3696](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3696) · [overview.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L461) · [nuklear.h:3686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L3686)
 
 
 <a id="method-capi_82aec9f2ce36c76b"></a>
@@ -12669,10 +12665,10 @@ ui\nuklear\nk_propertyf(arg1 := input_arg1; name := input_name; min := input_min
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `name` | `const char *` | [in] string, используемая как метка, так и уникальный идентификатор. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на инициализированный nk_context после layout function. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] string, используемая как метка, так и уникальный идентификатор. |
 | `min` | `int` | [in] Минимальное значение, которое не может быть меньше |
 | `val` | `int` | [in] Текущее integer значение, которое нужно изменить и вернуть |
 | `max` | `int` | [in] Максимальное значение, которое не может быть превышено |
@@ -12715,15 +12711,15 @@ int nk_propertyi(struct nk_context *ctx, const char *name, int min, int val, int
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_propertyi`](../ui.lm2#L3493):**
 
 ```lm2
-ui\nuklear\nk_propertyi(arg1 := input_arg1; name := input_name; min := input_min; val := input_val; max := input_max; step := input_step; inc_per_pixel := input_inc_per_pixel)
+ui\nuklear\nk_propertyi(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:3654](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3654) · [nuklear.h:3674](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3674) · [node_editor.c:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L208)
+Источник: [nuklear.h:3654](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3654) · [nuklear.h:3674](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3674) · [node_editor.c:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L208) · [nuklear.h:3664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L3664)
 
 
 <a id="method-capi_0c98889bf49eb63f"></a>
@@ -12731,12 +12727,12 @@ ui\nuklear\nk_propertyi(arg1 := input_arg1; name := input_name; min := input_min
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `arg3` | `nk_command_custom_callback` | Параметр исходного C-объявления. |
-| `usr` | `nk_handle` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `arg3` | `c.nk_command_custom_callback` | — |
+| `usr` | `c.nk_handle` | — |
 
 ```c
 NK_API void nk_push_custom ( struct nk_command_buffer * , struct nk_rect , nk_command_custom_callback , nk_handle usr )
@@ -12744,10 +12740,10 @@ NK_API void nk_push_custom ( struct nk_command_buffer * , struct nk_rect , nk_co
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_push_custom`](../ui.lm2#L2993):**
 
 ```lm2
-ui\nuklear\nk_push_custom(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; usr := input_usr)
+ui\nuklear\nk_push_custom(input_arg1 input_arg2 input_arg3 input_usr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12762,10 +12758,10 @@ ui\nuklear\nk_push_custom(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API void nk_push_scissor ( struct nk_command_buffer * , struct nk_rect )
@@ -12773,10 +12769,10 @@ NK_API void nk_push_scissor ( struct nk_command_buffer * , struct nk_rect )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_push_scissor`](../ui.lm2#L2963):**
 
 ```lm2
-ui\nuklear\nk_push_scissor(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_push_scissor(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12791,11 +12787,11 @@ ui\nuklear\nk_push_scissor(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `active` | `nk_bool *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `active` | `@c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_radio_label ( struct nk_context * , const char * , nk_bool * active )
@@ -12803,10 +12799,10 @@ NK_API nk_bool nk_radio_label ( struct nk_context * , const char * , nk_bool * a
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_radio_label`](../ui.lm2#L4061):**
 
 ```lm2
-ui\nuklear\nk_radio_label(arg1 := input_arg1; arg2 := input_arg2; active := input_active)
+ui\nuklear\nk_radio_label(input_arg1 input_arg2 input_active)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12821,13 +12817,13 @@ ui\nuklear\nk_radio_label(arg1 := input_arg1; arg2 := input_arg2; active := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `label` | `const char *` | Параметр исходного C-объявления. |
-| `active` | `nk_bool *` | Параметр исходного C-объявления. |
-| `widget_alignment` | `nk_flags` | Параметр исходного C-объявления. |
-| `text_alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `label` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `active` | `@c.nk_bool` | — |
+| `widget_alignment` | `c.nk_flags` | — |
+| `text_alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_radio_label_align ( struct nk_context * ctx , const char * label , nk_bool * active , nk_flags widget_alignment , nk_flags text_alignment )
@@ -12835,10 +12831,10 @@ NK_API nk_bool nk_radio_label_align ( struct nk_context * ctx , const char * lab
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_radio_label_align`](../ui.lm2#L3200):**
 
 ```lm2
-ui\nuklear\nk_radio_label_align(ctx := input_ctx; label := input_label; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
+ui\nuklear\nk_radio_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12853,12 +12849,12 @@ ui\nuklear\nk_radio_label_align(ctx := input_ctx; label := input_label; active :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `active` | `nk_bool *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `active` | `@c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_radio_text ( struct nk_context * , const char * , int , nk_bool * active )
@@ -12866,10 +12862,10 @@ NK_API nk_bool nk_radio_text ( struct nk_context * , const char * , int , nk_boo
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_radio_text`](../ui.lm2#L4254):**
 
 ```lm2
-ui\nuklear\nk_radio_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; active := input_active)
+ui\nuklear\nk_radio_text(input_arg1 input_arg2 input_arg3 input_active)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12884,14 +12880,14 @@ ui\nuklear\nk_radio_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `text` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `active` | `nk_bool *` | Параметр исходного C-объявления. |
-| `widget_alignment` | `nk_flags` | Параметр исходного C-объявления. |
-| `text_alignment` | `nk_flags` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `text` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `active` | `@c.nk_bool` | — |
+| `widget_alignment` | `c.nk_flags` | — |
+| `text_alignment` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_radio_text_align ( struct nk_context * ctx , const char * text , int len , nk_bool * active , nk_flags widget_alignment , nk_flags text_alignment )
@@ -12899,10 +12895,10 @@ NK_API nk_bool nk_radio_text_align ( struct nk_context * ctx , const char * text
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_radio_text_align`](../ui.lm2#L4616):**
 
 ```lm2
-ui\nuklear\nk_radio_text_align(ctx := input_ctx; text := input_text; len := input_len; active := input_active; widget_alignment := input_widget_alignment; text_alignment := input_text_alignment)
+ui\nuklear\nk_radio_text_align(input_ctx input_text input_len input_active input_widget_alignment input_text_alignment)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12917,12 +12913,12 @@ ui\nuklear\nk_radio_text_align(ctx := input_ctx; text := input_text; len := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | Параметр исходного C-объявления. |
-| `y` | `float` | Параметр исходного C-объявления. |
-| `w` | `float` | Параметр исходного C-объявления. |
-| `h` | `float` | Параметр исходного C-объявления. |
+| `x` | `float` | — |
+| `y` | `float` | — |
+| `w` | `float` | — |
+| `h` | `float` | — |
 
 ```c
 NK_API struct nk_rect nk_rect ( float x , float y , float w , float h )
@@ -12949,10 +12945,10 @@ calculator(struct nk_context *ctx)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_rect`](../ui.lm2#L1931):**
 
 ```lm2
-ui\nuklear\nk_rect(x := input_x; y := input_y; w := input_w; h := input_h)
+ui\nuklear\nk_rect(input_x input_y input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12967,9 +12963,9 @@ ui\nuklear\nk_rect(x := input_x; y := input_y; w := input_w; h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API struct nk_vec2 nk_rect_pos ( struct nk_rect )
@@ -12977,10 +12973,10 @@ NK_API struct nk_vec2 nk_rect_pos ( struct nk_rect )
 
 **Native result:** `struct nk_vec2`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rect_pos`](../ui.lm2#L1715):**
 
 ```lm2
-ui\nuklear\nk_rect_pos(arg1 := input_arg1)
+ui\nuklear\nk_rect_pos(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -12995,9 +12991,9 @@ ui\nuklear\nk_rect_pos(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API struct nk_vec2 nk_rect_size ( struct nk_rect )
@@ -13005,10 +13001,10 @@ NK_API struct nk_vec2 nk_rect_size ( struct nk_rect )
 
 **Native result:** `struct nk_vec2`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rect_size`](../ui.lm2#L1720):**
 
 ```lm2
-ui\nuklear\nk_rect_size(arg1 := input_arg1)
+ui\nuklear\nk_rect_size(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13023,10 +13019,10 @@ ui\nuklear\nk_rect_size(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pos` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `size` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `pos` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API struct nk_rect nk_recta ( struct nk_vec2 pos , struct nk_vec2 size )
@@ -13034,10 +13030,10 @@ NK_API struct nk_rect nk_recta ( struct nk_vec2 pos , struct nk_vec2 size )
 
 **Native result:** `struct nk_rect`.
 
-**Форма вызова:**
+**Форма вызова [`nk_recta`](../ui.lm2#L1804):**
 
 ```lm2
-ui\nuklear\nk_recta(pos := input_pos; size := input_size)
+ui\nuklear\nk_recta(input_pos input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13052,12 +13048,12 @@ ui\nuklear\nk_recta(pos := input_pos; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
-| `w` | `int` | Параметр исходного C-объявления. |
-| `h` | `int` | Параметр исходного C-объявления. |
+| `x` | `int` | — |
+| `y` | `int` | — |
+| `w` | `int` | — |
+| `h` | `int` | — |
 
 ```c
 NK_API struct nk_rect nk_recti ( int x , int y , int w , int h )
@@ -13065,10 +13061,10 @@ NK_API struct nk_rect nk_recti ( int x , int y , int w , int h )
 
 **Native result:** `struct nk_rect`.
 
-**Форма вызова:**
+**Форма вызова [`nk_recti`](../ui.lm2#L2032):**
 
 ```lm2
-ui\nuklear\nk_recti(x := input_x; y := input_y; w := input_w; h := input_h)
+ui\nuklear\nk_recti(input_x input_y input_w input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13083,9 +13079,9 @@ ui\nuklear\nk_recti(x := input_x; y := input_y; w := input_w; h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xywh` | `const int *` | Параметр исходного C-объявления. |
+| `xywh` | `c.lmx_graphics_nuklear_readonly_int_1ad4c48c44` | — |
 
 ```c
 NK_API struct nk_rect nk_rectiv ( const int * xywh )
@@ -13093,10 +13089,10 @@ NK_API struct nk_rect nk_rectiv ( const int * xywh )
 
 **Native result:** `struct nk_rect`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rectiv`](../ui.lm2#L989):**
 
 ```lm2
-ui\nuklear\nk_rectiv(xywh := input_xywh)
+ui\nuklear\nk_rectiv(input_xywh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13111,9 +13107,9 @@ ui\nuklear\nk_rectiv(xywh := input_xywh)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xywh` | `const float *` | Параметр исходного C-объявления. |
+| `xywh` | `c.lmx_graphics_nuklear_readonly_float_7bdea4d9cd` | — |
 
 ```c
 NK_API struct nk_rect nk_rectv ( const float * xywh )
@@ -13121,10 +13117,10 @@ NK_API struct nk_rect nk_rectv ( const float * xywh )
 
 **Native result:** `struct nk_rect`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rectv`](../ui.lm2#L934):**
 
 ```lm2
-ui\nuklear\nk_rectv(xywh := input_xywh)
+ui\nuklear\nk_rectv(input_xywh)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13139,11 +13135,11 @@ ui\nuklear\nk_rectv(xywh := input_xywh)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `int` | Параметр исходного C-объявления. |
-| `g` | `int` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
+| `r` | `int` | — |
+| `g` | `int` | — |
+| `b` | `int` | — |
 
 ```c
 NK_API struct nk_color nk_rgb ( int r , int g , int b )
@@ -13171,10 +13167,10 @@ canvas(struct nk_context *ctx)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgb`](../ui.lm2#L1991):**
 
 ```lm2
-ui\nuklear\nk_rgb(r := input_r; g := input_g; b := input_b)
+ui\nuklear\nk_rgb(input_r input_g input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13189,9 +13185,9 @@ ui\nuklear\nk_rgb(r := input_r; g := input_g; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgb` | `const nk_byte *` | Параметр исходного C-объявления. |
+| `rgb` | `c.lmx_graphics_nuklear_readonly_nk_byte_ef78157a6e` | — |
 
 ```c
 NK_API struct nk_color nk_rgb_bv ( const nk_byte * rgb )
@@ -13199,10 +13195,10 @@ NK_API struct nk_color nk_rgb_bv ( const nk_byte * rgb )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgb_bv`](../ui.lm2#L1017):**
 
 ```lm2
-ui\nuklear\nk_rgb_bv(rgb := input_rgb)
+ui\nuklear\nk_rgb_bv(input_rgb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13217,9 +13213,9 @@ ui\nuklear\nk_rgb_bv(rgb := input_rgb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `struct nk_colorf` | Параметр исходного C-объявления. |
+| `c` | `c.lmx_graphics_nuklear_struct_nk_colorf_9840d6fbaf` | — |
 
 ```c
 NK_API struct nk_color nk_rgb_cf ( struct nk_colorf c )
@@ -13247,10 +13243,10 @@ if (nk_combo_begin_color(ctx, nk_rgb_cf(combo_color2), nk_vec2(200,400))) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgb_cf`](../ui.lm2#L1377):**
 
 ```lm2
-ui\nuklear\nk_rgb_cf(c := input_c)
+ui\nuklear\nk_rgb_cf(input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13265,11 +13261,11 @@ ui\nuklear\nk_rgb_cf(c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `float` | Параметр исходного C-объявления. |
-| `g` | `float` | Параметр исходного C-объявления. |
-| `b` | `float` | Параметр исходного C-объявления. |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
 
 ```c
 NK_API struct nk_color nk_rgb_f ( float r , float g , float b )
@@ -13277,10 +13273,10 @@ NK_API struct nk_color nk_rgb_f ( float r , float g , float b )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgb_f`](../ui.lm2#L1890):**
 
 ```lm2
-ui\nuklear\nk_rgb_f(r := input_r; g := input_g; b := input_b)
+ui\nuklear\nk_rgb_f(input_r input_g input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13295,10 +13291,10 @@ ui\nuklear\nk_rgb_f(r := input_r; g := input_g; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `struct nk_color` | Параметр исходного C-объявления. |
-| `factor` | `float` | Параметр исходного C-объявления. |
+| `col` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
+| `factor` | `float` | — |
 
 ```c
 NK_API struct nk_color nk_rgb_factor ( struct nk_color col , float factor )
@@ -13306,10 +13302,10 @@ NK_API struct nk_color nk_rgb_factor ( struct nk_color col , float factor )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgb_factor`](../ui.lm2#L2788):**
 
 ```lm2
-ui\nuklear\nk_rgb_factor(col := input_col; factor := input_factor)
+ui\nuklear\nk_rgb_factor(input_col input_factor)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13324,9 +13320,9 @@ ui\nuklear\nk_rgb_factor(col := input_col; factor := input_factor)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgb` | `const float *` | Параметр исходного C-объявления. |
+| `rgb` | `c.lmx_graphics_nuklear_readonly_float_7bdea4d9cd` | — |
 
 ```c
 NK_API struct nk_color nk_rgb_fv ( const float * rgb )
@@ -13334,10 +13330,10 @@ NK_API struct nk_color nk_rgb_fv ( const float * rgb )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgb_fv`](../ui.lm2#L907):**
 
 ```lm2
-ui\nuklear\nk_rgb_fv(rgb := input_rgb)
+ui\nuklear\nk_rgb_fv(input_rgb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13352,9 +13348,9 @@ ui\nuklear\nk_rgb_fv(rgb := input_rgb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgb` | `const char *` | Параметр исходного C-объявления. |
+| `rgb` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
 
 ```c
 NK_API struct nk_color nk_rgb_hex ( const char * rgb )
@@ -13362,10 +13358,10 @@ NK_API struct nk_color nk_rgb_hex ( const char * rgb )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgb_hex`](../ui.lm2#L834):**
 
 ```lm2
-ui\nuklear\nk_rgb_hex(rgb := input_rgb)
+ui\nuklear\nk_rgb_hex(input_rgb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13380,9 +13376,9 @@ ui\nuklear\nk_rgb_hex(rgb := input_rgb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgb` | `const int *` | Параметр исходного C-объявления. |
+| `rgb` | `c.lmx_graphics_nuklear_readonly_int_1ad4c48c44` | — |
 
 ```c
 NK_API struct nk_color nk_rgb_iv ( const int * rgb )
@@ -13390,10 +13386,10 @@ NK_API struct nk_color nk_rgb_iv ( const int * rgb )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgb_iv`](../ui.lm2#L962):**
 
 ```lm2
-ui\nuklear\nk_rgb_iv(rgb := input_rgb)
+ui\nuklear\nk_rgb_iv(input_rgb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13408,12 +13404,12 @@ ui\nuklear\nk_rgb_iv(rgb := input_rgb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `int` | Параметр исходного C-объявления. |
-| `g` | `int` | Параметр исходного C-объявления. |
-| `b` | `int` | Параметр исходного C-объявления. |
-| `a` | `int` | Параметр исходного C-объявления. |
+| `r` | `int` | — |
+| `g` | `int` | — |
+| `b` | `int` | — |
+| `a` | `int` | — |
 
 ```c
 NK_API struct nk_color nk_rgba ( int r , int g , int b , int a )
@@ -13421,10 +13417,10 @@ NK_API struct nk_color nk_rgba ( int r , int g , int b , int a )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgba`](../ui.lm2#L2006):**
 
 ```lm2
-ui\nuklear\nk_rgba(r := input_r; g := input_g; b := input_b; a := input_a)
+ui\nuklear\nk_rgba(input_r input_g input_b input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13439,9 +13435,9 @@ ui\nuklear\nk_rgba(r := input_r; g := input_g; b := input_b; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba` | `const nk_byte *` | Параметр исходного C-объявления. |
+| `rgba` | `c.lmx_graphics_nuklear_readonly_nk_byte_ef78157a6e` | — |
 
 ```c
 NK_API struct nk_color nk_rgba_bv ( const nk_byte * rgba )
@@ -13449,10 +13445,10 @@ NK_API struct nk_color nk_rgba_bv ( const nk_byte * rgba )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgba_bv`](../ui.lm2#L1026):**
 
 ```lm2
-ui\nuklear\nk_rgba_bv(rgba := input_rgba)
+ui\nuklear\nk_rgba_bv(input_rgba)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13467,9 +13463,9 @@ ui\nuklear\nk_rgba_bv(rgba := input_rgba)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `struct nk_colorf` | Параметр исходного C-объявления. |
+| `c` | `c.lmx_graphics_nuklear_struct_nk_colorf_9840d6fbaf` | — |
 
 ```c
 NK_API struct nk_color nk_rgba_cf ( struct nk_colorf c )
@@ -13477,10 +13473,10 @@ NK_API struct nk_color nk_rgba_cf ( struct nk_colorf c )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgba_cf`](../ui.lm2#L1382):**
 
 ```lm2
-ui\nuklear\nk_rgba_cf(c := input_c)
+ui\nuklear\nk_rgba_cf(input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13495,12 +13491,12 @@ ui\nuklear\nk_rgba_cf(c := input_c)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `float` | Параметр исходного C-объявления. |
-| `g` | `float` | Параметр исходного C-объявления. |
-| `b` | `float` | Параметр исходного C-объявления. |
-| `a` | `float` | Параметр исходного C-объявления. |
+| `r` | `float` | — |
+| `g` | `float` | — |
+| `b` | `float` | — |
+| `a` | `float` | — |
 
 ```c
 NK_API struct nk_color nk_rgba_f ( float r , float g , float b , float a )
@@ -13508,10 +13504,10 @@ NK_API struct nk_color nk_rgba_f ( float r , float g , float b , float a )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgba_f`](../ui.lm2#L1905):**
 
 ```lm2
-ui\nuklear\nk_rgba_f(r := input_r; g := input_g; b := input_b; a := input_a)
+ui\nuklear\nk_rgba_f(input_r input_g input_b input_a)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13526,9 +13522,9 @@ ui\nuklear\nk_rgba_f(r := input_r; g := input_g; b := input_b; a := input_a)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba` | `const float *` | Параметр исходного C-объявления. |
+| `rgba` | `c.lmx_graphics_nuklear_readonly_float_7bdea4d9cd` | — |
 
 ```c
 NK_API struct nk_color nk_rgba_fv ( const float * rgba )
@@ -13536,10 +13532,10 @@ NK_API struct nk_color nk_rgba_fv ( const float * rgba )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgba_fv`](../ui.lm2#L916):**
 
 ```lm2
-ui\nuklear\nk_rgba_fv(rgba := input_rgba)
+ui\nuklear\nk_rgba_fv(input_rgba)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13554,9 +13550,9 @@ ui\nuklear\nk_rgba_fv(rgba := input_rgba)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgb` | `const char *` | Параметр исходного C-объявления. |
+| `rgb` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
 
 ```c
 NK_API struct nk_color nk_rgba_hex ( const char * rgb )
@@ -13564,10 +13560,10 @@ NK_API struct nk_color nk_rgba_hex ( const char * rgb )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgba_hex`](../ui.lm2#L839):**
 
 ```lm2
-ui\nuklear\nk_rgba_hex(rgb := input_rgb)
+ui\nuklear\nk_rgba_hex(input_rgb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13582,9 +13578,9 @@ ui\nuklear\nk_rgba_hex(rgb := input_rgb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba` | `const int *` | Параметр исходного C-объявления. |
+| `rgba` | `c.lmx_graphics_nuklear_readonly_int_1ad4c48c44` | — |
 
 ```c
 NK_API struct nk_color nk_rgba_iv ( const int * rgba )
@@ -13592,10 +13588,10 @@ NK_API struct nk_color nk_rgba_iv ( const int * rgba )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgba_iv`](../ui.lm2#L971):**
 
 ```lm2
-ui\nuklear\nk_rgba_iv(rgba := input_rgba)
+ui\nuklear\nk_rgba_iv(input_rgba)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13610,9 +13606,9 @@ ui\nuklear\nk_rgba_iv(rgba := input_rgba)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `nk_uint` | Параметр исходного C-объявления. |
+| `arg1` | `c.nk_uint` | — |
 
 ```c
 NK_API struct nk_color nk_rgba_u32 ( nk_uint )
@@ -13620,10 +13616,10 @@ NK_API struct nk_color nk_rgba_u32 ( nk_uint )
 
 **Native result:** `struct nk_color`.
 
-**Форма вызова:**
+**Форма вызова [`nk_rgba_u32`](../ui.lm2#L1824):**
 
 ```lm2
-ui\nuklear\nk_rgba_u32(arg1 := input_arg1)
+ui\nuklear\nk_rgba_u32(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13638,11 +13634,11 @@ ui\nuklear\nk_rgba_u32(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `color` | `struct nk_color` | [in] \| Цвет горизонтальной линии |
-| `rounding` | `nk_bool` | [in] \| Делать линию круглой или нет |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `color` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | [in] \| Цвет горизонтальной линии |
+| `rounding` | `c.nk_bool` | [in] \| Делать линию круглой или нет |
 
 ```c
 NK_API void nk_rule_horizontal ( struct nk_context * ctx , struct nk_color color , nk_bool rounding )
@@ -13675,10 +13671,10 @@ parameter | Описание
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_rule_horizontal`](../ui.lm2#L4332):**
 
 ```lm2
-ui\nuklear\nk_rule_horizontal(ctx := input_ctx; color := input_color; rounding := input_rounding)
+ui\nuklear\nk_rule_horizontal(input_ctx input_color input_rounding)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13691,13 +13687,13 @@ ui\nuklear\nk_rule_horizontal(ctx := input_ctx; color := input_color; rounding :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `value` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
+| `value` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_select_image_label ( struct nk_context * , struct nk_image , const char * , nk_flags align , nk_bool value )
@@ -13705,10 +13701,10 @@ NK_API nk_bool nk_select_image_label ( struct nk_context * , struct nk_image , c
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_select_image_label`](../ui.lm2#L4800):**
 
 ```lm2
-ui\nuklear\nk_select_image_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; value := input_value)
+ui\nuklear\nk_select_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13723,14 +13719,14 @@ ui\nuklear\nk_select_image_label(arg1 := input_arg1; arg2 := input_arg2; arg3 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `value` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
+| `align` | `c.nk_flags` | — |
+| `value` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_select_image_text ( struct nk_context * , struct nk_image , const char * , int , nk_flags align , nk_bool value )
@@ -13738,10 +13734,10 @@ NK_API nk_bool nk_select_image_text ( struct nk_context * , struct nk_image , co
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_select_image_text`](../ui.lm2#L6085):**
 
 ```lm2
-ui\nuklear\nk_select_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; align := input_align; value := input_value)
+ui\nuklear\nk_select_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13756,12 +13752,12 @@ ui\nuklear\nk_select_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `value` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
+| `value` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_select_label ( struct nk_context * , const char * , nk_flags align , nk_bool value )
@@ -13769,10 +13765,10 @@ NK_API nk_bool nk_select_label ( struct nk_context * , const char * , nk_flags a
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_select_label`](../ui.lm2#L3343):**
 
 ```lm2
-ui\nuklear\nk_select_label(arg1 := input_arg1; arg2 := input_arg2; align := input_align; value := input_value)
+ui\nuklear\nk_select_label(input_arg1 input_arg2 input_align input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13787,13 +13783,13 @@ ui\nuklear\nk_select_label(arg1 := input_arg1; arg2 := input_arg2; align := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `value` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
+| `value` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_select_symbol_label ( struct nk_context * , enum nk_symbol_type , const char * , nk_flags align , nk_bool value )
@@ -13801,10 +13797,10 @@ NK_API nk_bool nk_select_symbol_label ( struct nk_context * , enum nk_symbol_typ
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_select_symbol_label`](../ui.lm2#L4155):**
 
 ```lm2
-ui\nuklear\nk_select_symbol_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; value := input_value)
+ui\nuklear\nk_select_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13819,14 +13815,14 @@ ui\nuklear\nk_select_symbol_label(arg1 := input_arg1; arg2 := input_arg2; arg3 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `value` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
+| `align` | `c.nk_flags` | — |
+| `value` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_select_symbol_text ( struct nk_context * , enum nk_symbol_type , const char * , int , nk_flags align , nk_bool value )
@@ -13834,10 +13830,10 @@ NK_API nk_bool nk_select_symbol_text ( struct nk_context * , enum nk_symbol_type
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_select_symbol_text`](../ui.lm2#L3873):**
 
 ```lm2
-ui\nuklear\nk_select_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; align := input_align; value := input_value)
+ui\nuklear\nk_select_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13852,13 +13848,13 @@ ui\nuklear\nk_select_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `value` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `align` | `c.nk_flags` | — |
+| `value` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_select_text ( struct nk_context * , const char * , int , nk_flags align , nk_bool value )
@@ -13866,10 +13862,10 @@ NK_API nk_bool nk_select_text ( struct nk_context * , const char * , int , nk_fl
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_select_text`](../ui.lm2#L4439):**
 
 ```lm2
-ui\nuklear\nk_select_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; value := input_value)
+ui\nuklear\nk_select_text(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13884,13 +13880,13 @@ ui\nuklear\nk_select_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `value` | `nk_bool *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
+| `value` | `@c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_selectable_image_label ( struct nk_context * , struct nk_image , const char * , nk_flags align , nk_bool * value )
@@ -13898,10 +13894,10 @@ NK_API nk_bool nk_selectable_image_label ( struct nk_context * , struct nk_image
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_selectable_image_label`](../ui.lm2#L4137):**
 
 ```lm2
-ui\nuklear\nk_selectable_image_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; value := input_value)
+ui\nuklear\nk_selectable_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13916,14 +13912,14 @@ ui\nuklear\nk_selectable_image_label(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_image` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `value` | `nk_bool *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
+| `align` | `c.nk_flags` | — |
+| `value` | `@c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_selectable_image_text ( struct nk_context * , struct nk_image , const char * , int , nk_flags align , nk_bool * value )
@@ -13931,10 +13927,10 @@ NK_API nk_bool nk_selectable_image_text ( struct nk_context * , struct nk_image 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_selectable_image_text`](../ui.lm2#L3569):**
 
 ```lm2
-ui\nuklear\nk_selectable_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; align := input_align; value := input_value)
+ui\nuklear\nk_selectable_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -13949,12 +13945,12 @@ ui\nuklear\nk_selectable_image_text(arg1 := input_arg1; arg2 := input_arg2; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `value` | `nk_bool *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
+| `value` | `@c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_selectable_label ( struct nk_context * , const char * , nk_flags align , nk_bool * value )
@@ -13982,10 +13978,10 @@ NK_API nk_bool nk_selectable_label ( struct nk_context * , const char * , nk_fla
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_selectable_label`](../ui.lm2#L5120):**
 
 ```lm2
-ui\nuklear\nk_selectable_label(arg1 := input_arg1; arg2 := input_arg2; align := input_align; value := input_value)
+ui\nuklear\nk_selectable_label(input_arg1 input_arg2 input_align input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14000,13 +13996,13 @@ ui\nuklear\nk_selectable_label(arg1 := input_arg1; arg2 := input_arg2; align := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `value` | `nk_bool *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `align` | `c.nk_flags` | — |
+| `value` | `@c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_selectable_symbol_label ( struct nk_context * , enum nk_symbol_type , const char * , nk_flags align , nk_bool * value )
@@ -14034,10 +14030,10 @@ NK_API nk_bool nk_selectable_symbol_label ( struct nk_context * , enum nk_symbol
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_selectable_symbol_label`](../ui.lm2#L4317):**
 
 ```lm2
-ui\nuklear\nk_selectable_symbol_label(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; value := input_value)
+ui\nuklear\nk_selectable_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14052,14 +14048,14 @@ ui\nuklear\nk_selectable_symbol_label(arg1 := input_arg1; arg2 := input_arg2; ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_symbol_type` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `value` | `nk_bool *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_symbol_type_24e5c4b2aa` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
+| `align` | `c.nk_flags` | — |
+| `value` | `@c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_selectable_symbol_text ( struct nk_context * , enum nk_symbol_type , const char * , int , nk_flags align , nk_bool * value )
@@ -14067,10 +14063,10 @@ NK_API nk_bool nk_selectable_symbol_text ( struct nk_context * , enum nk_symbol_
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_selectable_symbol_text`](../ui.lm2#L3893):**
 
 ```lm2
-ui\nuklear\nk_selectable_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; align := input_align; value := input_value)
+ui\nuklear\nk_selectable_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14085,13 +14081,13 @@ ui\nuklear\nk_selectable_symbol_text(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `align` | `nk_flags` | Параметр исходного C-объявления. |
-| `value` | `nk_bool *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `align` | `c.nk_flags` | — |
+| `value` | `@c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_selectable_text ( struct nk_context * , const char * , int , nk_flags align , nk_bool * value )
@@ -14099,10 +14095,10 @@ NK_API nk_bool nk_selectable_text ( struct nk_context * , const char * , int , n
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_selectable_text`](../ui.lm2#L3440):**
 
 ```lm2
-ui\nuklear\nk_selectable_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; align := input_align; value := input_value)
+ui\nuklear\nk_selectable_text(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14117,10 +14113,10 @@ ui\nuklear\nk_selectable_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `handle` | `nk_handle` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] Pointer на ранее инициализированный nk_context. |
+| `handle` | `c.nk_handle` | [in] Handle с pointer или index, передаваемый каждому draw command. |
 
 ```c
 NK_API void nk_set_user_data ( struct nk_context * , nk_handle handle )
@@ -14134,15 +14130,15 @@ void nk_set_user_data(struct nk_context *ctx, nk_handle data);
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_set_user_data`](../ui.lm2#L6241):**
 
 ```lm2
-ui\nuklear\nk_set_user_data(arg1 := input_arg1; handle := input_handle)
+ui\nuklear\nk_set_user_data(input_arg1 input_handle)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-Источник: [nuklear.h:695](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L695) · [nuklear.h:706](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L706)
+Источник: [nuklear.h:695](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L695) · [nuklear.h:706](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L706) · [nuklear.h:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L703) · [nuklear.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L704)
 
 
 <a id="method-capi_5327ff951976f18c"></a>
@@ -14150,13 +14146,13 @@ ui\nuklear\nk_set_user_data(arg1 := input_arg1; handle := input_handle)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `min` | `float` | Параметр исходного C-объявления. |
-| `val` | `float` | Параметр исходного C-объявления. |
-| `max` | `float` | Параметр исходного C-объявления. |
-| `step` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `min` | `float` | — |
+| `val` | `float` | — |
+| `max` | `float` | — |
+| `step` | `float` | — |
 
 ```c
 NK_API float nk_slide_float ( struct nk_context * , float min , float val , float max , float step )
@@ -14164,10 +14160,10 @@ NK_API float nk_slide_float ( struct nk_context * , float min , float val , floa
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`nk_slide_float`](../ui.lm2#L6423):**
 
 ```lm2
-ui\nuklear\nk_slide_float(arg1 := input_arg1; min := input_min; val := input_val; max := input_max; step := input_step)
+ui\nuklear\nk_slide_float(input_arg1 input_min input_val input_max input_step)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14182,13 +14178,13 @@ ui\nuklear\nk_slide_float(arg1 := input_arg1; min := input_min; val := input_val
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `min` | `int` | Параметр исходного C-объявления. |
-| `val` | `int` | Параметр исходного C-объявления. |
-| `max` | `int` | Параметр исходного C-объявления. |
-| `step` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `min` | `int` | — |
+| `val` | `int` | — |
+| `max` | `int` | — |
+| `step` | `int` | — |
 
 ```c
 NK_API int nk_slide_int ( struct nk_context * , int min , int val , int max , int step )
@@ -14216,10 +14212,10 @@ if (nk_combo_begin_color(ctx, combo_color, nk_vec2(200,200))) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_slide_int`](../ui.lm2#L6553):**
 
 ```lm2
-ui\nuklear\nk_slide_int(arg1 := input_arg1; min := input_min; val := input_val; max := input_max; step := input_step)
+ui\nuklear\nk_slide_int(input_arg1 input_min input_val input_max input_step)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14234,13 +14230,13 @@ ui\nuklear\nk_slide_int(arg1 := input_arg1; min := input_min; val := input_val; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `min` | `float` | Параметр исходного C-объявления. |
-| `val` | `float *` | Параметр исходного C-объявления. |
-| `max` | `float` | Параметр исходного C-объявления. |
-| `step` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `min` | `float` | — |
+| `val` | `@float` | — |
+| `max` | `float` | — |
+| `step` | `float` | — |
 
 ```c
 NK_API nk_bool nk_slider_float ( struct nk_context * , float min , float * val , float max , float step )
@@ -14268,10 +14264,10 @@ nk_labelf(ctx, NK_TEXT_LEFT, "Knob float: %.2f", float_knob);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_slider_float`](../ui.lm2#L6510):**
 
 ```lm2
-ui\nuklear\nk_slider_float(arg1 := input_arg1; min := input_min; val := input_val; max := input_max; step := input_step)
+ui\nuklear\nk_slider_float(input_arg1 input_min input_val input_max input_step)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14286,13 +14282,13 @@ ui\nuklear\nk_slider_float(arg1 := input_arg1; min := input_min; val := input_va
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `min` | `int` | Параметр исходного C-объявления. |
-| `val` | `int *` | Параметр исходного C-объявления. |
-| `max` | `int` | Параметр исходного C-объявления. |
-| `step` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `min` | `int` | — |
+| `val` | `@int` | — |
+| `max` | `int` | — |
+| `step` | `int` | — |
 
 ```c
 NK_API nk_bool nk_slider_int ( struct nk_context * , int min , int * val , int max , int step )
@@ -14320,10 +14316,10 @@ if (nk_menu_begin_label(ctx, "ADVANCED", NK_TEXT_LEFT, nk_vec2(200, 600)))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_slider_int`](../ui.lm2#L6593):**
 
 ```lm2
-ui\nuklear\nk_slider_int(arg1 := input_arg1; min := input_min; val := input_val; max := input_max; step := input_step)
+ui\nuklear\nk_slider_int(input_arg1 input_min input_val input_max input_step)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14338,9 +14334,9 @@ ui\nuklear\nk_slider_int(arg1 := input_arg1; min := input_min; val := input_val;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_layout_space_begin`. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context` после вызова `nk_layout_space_begin`. |
 
 ```c
 NK_API void nk_spacer ( struct nk_context * ctx )
@@ -14353,10 +14349,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_spacer`](../ui.lm2#L1623):**
 
 ```lm2
-ui\nuklear\nk_spacer(ctx := input_ctx)
+ui\nuklear\nk_spacer(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14369,10 +14365,10 @@ ui\nuklear\nk_spacer(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `cols` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `cols` | `int` | — |
 
 ```c
 NK_API void nk_spacing ( struct nk_context * , int cols )
@@ -14400,10 +14396,10 @@ for (i = 1; i <= days; ++i) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_spacing`](../ui.lm2#L6521):**
 
 ```lm2
-ui\nuklear\nk_spacing(arg1 := input_arg1; cols := input_cols)
+ui\nuklear\nk_spacing(input_arg1 input_cols)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14418,10 +14414,10 @@ ui\nuklear\nk_spacing(arg1 := input_arg1; cols := input_cols)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
 
 ```c
 NK_API int nk_str_append_str_char ( struct nk_str * , const char * )
@@ -14429,10 +14425,10 @@ NK_API int nk_str_append_str_char ( struct nk_str * , const char * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_append_str_char`](../ui.lm2#L7262):**
 
 ```lm2
-ui\nuklear\nk_str_append_str_char(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_str_append_str_char(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14447,10 +14443,10 @@ ui\nuklear\nk_str_append_str_char(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `arg2` | `const nk_rune *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_nk_rune_487ea064b1` | — |
 
 ```c
 NK_API int nk_str_append_str_runes ( struct nk_str * , const nk_rune * )
@@ -14458,10 +14454,10 @@ NK_API int nk_str_append_str_runes ( struct nk_str * , const nk_rune * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_append_str_runes`](../ui.lm2#L7250):**
 
 ```lm2
-ui\nuklear\nk_str_append_str_runes(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_str_append_str_runes(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14476,10 +14472,10 @@ ui\nuklear\nk_str_append_str_runes(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
 
 ```c
 NK_API int nk_str_append_str_utf8 ( struct nk_str * , const char * )
@@ -14487,10 +14483,10 @@ NK_API int nk_str_append_str_utf8 ( struct nk_str * , const char * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_append_str_utf8`](../ui.lm2#L7268):**
 
 ```lm2
-ui\nuklear\nk_str_append_str_utf8(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_str_append_str_utf8(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14505,11 +14501,11 @@ ui\nuklear\nk_str_append_str_utf8(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
 
 ```c
 NK_API int nk_str_append_text_char ( struct nk_str * , const char * , int )
@@ -14517,10 +14513,10 @@ NK_API int nk_str_append_text_char ( struct nk_str * , const char * , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_append_text_char`](../ui.lm2#L7296):**
 
 ```lm2
-ui\nuklear\nk_str_append_text_char(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_str_append_text_char(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14535,11 +14531,11 @@ ui\nuklear\nk_str_append_text_char(arg1 := input_arg1; arg2 := input_arg2; arg3 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `arg2` | `const nk_rune *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_nk_rune_487ea064b1` | — |
+| `arg3` | `int` | — |
 
 ```c
 NK_API int nk_str_append_text_runes ( struct nk_str * , const nk_rune * , int )
@@ -14547,10 +14543,10 @@ NK_API int nk_str_append_text_runes ( struct nk_str * , const nk_rune * , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_append_text_runes`](../ui.lm2#L7282):**
 
 ```lm2
-ui\nuklear\nk_str_append_text_runes(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_str_append_text_runes(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14565,11 +14561,11 @@ ui\nuklear\nk_str_append_text_runes(arg1 := input_arg1; arg2 := input_arg2; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
 
 ```c
 NK_API int nk_str_append_text_utf8 ( struct nk_str * , const char * , int )
@@ -14577,10 +14573,10 @@ NK_API int nk_str_append_text_utf8 ( struct nk_str * , const char * , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_append_text_utf8`](../ui.lm2#L7303):**
 
 ```lm2
-ui\nuklear\nk_str_append_text_utf8(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_str_append_text_utf8(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14595,10 +14591,10 @@ ui\nuklear\nk_str_append_text_utf8(arg1 := input_arg1; arg2 := input_arg2; arg3 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `pos` | `int` | — |
 
 ```c
 NK_API char * nk_str_at_char ( struct nk_str * , int pos )
@@ -14606,10 +14602,10 @@ NK_API char * nk_str_at_char ( struct nk_str * , int pos )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_at_char`](../ui.lm2#L7325):**
 
 ```lm2
-ui\nuklear\nk_str_at_char(arg1 := input_arg1; pos := input_pos)
+ui\nuklear\nk_str_at_char(input_arg1 input_pos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14624,10 +14620,10 @@ ui\nuklear\nk_str_at_char(arg1 := input_arg1; pos := input_pos)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_str_020bd3aef6` | — |
+| `pos` | `int` | — |
 
 ```c
 NK_API const char * nk_str_at_char_const ( const struct nk_str * , int pos )
@@ -14635,10 +14631,10 @@ NK_API const char * nk_str_at_char_const ( const struct nk_str * , int pos )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_at_char_const`](../ui.lm2#L2626):**
 
 ```lm2
-ui\nuklear\nk_str_at_char_const(arg1 := input_arg1; pos := input_pos)
+ui\nuklear\nk_str_at_char_const(input_arg1 input_pos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14653,12 +14649,12 @@ ui\nuklear\nk_str_at_char_const(arg1 := input_arg1; pos := input_pos)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
-| `unicode` | `nk_rune *` | Параметр исходного C-объявления. |
-| `len` | `int *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_str_020bd3aef6` | — |
+| `pos` | `int` | — |
+| `unicode` | `@c.nk_rune` | — |
+| `len` | `@int` | — |
 
 ```c
 NK_API const char * nk_str_at_const ( const struct nk_str * , int pos , nk_rune * unicode , int * len )
@@ -14666,10 +14662,10 @@ NK_API const char * nk_str_at_const ( const struct nk_str * , int pos , nk_rune 
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_at_const`](../ui.lm2#L2653):**
 
 ```lm2
-ui\nuklear\nk_str_at_const(arg1 := input_arg1; pos := input_pos; unicode := input_unicode; len := input_len)
+ui\nuklear\nk_str_at_const(input_arg1 input_pos input_unicode input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14684,12 +14680,12 @@ ui\nuklear\nk_str_at_const(arg1 := input_arg1; pos := input_pos; unicode := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
-| `unicode` | `nk_rune *` | Параметр исходного C-объявления. |
-| `len` | `int *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `pos` | `int` | — |
+| `unicode` | `@c.nk_rune` | — |
+| `len` | `@int` | — |
 
 ```c
 NK_API char * nk_str_at_rune ( struct nk_str * , int pos , nk_rune * unicode , int * len )
@@ -14697,10 +14693,10 @@ NK_API char * nk_str_at_rune ( struct nk_str * , int pos , nk_rune * unicode , i
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_at_rune`](../ui.lm2#L7462):**
 
 ```lm2
-ui\nuklear\nk_str_at_rune(arg1 := input_arg1; pos := input_pos; unicode := input_unicode; len := input_len)
+ui\nuklear\nk_str_at_rune(input_arg1 input_pos input_unicode input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14715,9 +14711,9 @@ ui\nuklear\nk_str_at_rune(arg1 := input_arg1; pos := input_pos; unicode := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
 
 ```c
 NK_API void nk_str_clear ( struct nk_str * )
@@ -14725,10 +14721,10 @@ NK_API void nk_str_clear ( struct nk_str * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_clear`](../ui.lm2#L1738):**
 
 ```lm2
-ui\nuklear\nk_str_clear(arg1 := input_arg1)
+ui\nuklear\nk_str_clear(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14743,11 +14739,11 @@ ui\nuklear\nk_str_clear(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `pos` | `int` | — |
+| `len` | `int` | — |
 
 ```c
 NK_API void nk_str_delete_chars ( struct nk_str * , int pos , int len )
@@ -14755,10 +14751,10 @@ NK_API void nk_str_delete_chars ( struct nk_str * , int pos , int len )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_delete_chars`](../ui.lm2#L7439):**
 
 ```lm2
-ui\nuklear\nk_str_delete_chars(arg1 := input_arg1; pos := input_pos; len := input_len)
+ui\nuklear\nk_str_delete_chars(input_arg1 input_pos input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14773,11 +14769,11 @@ ui\nuklear\nk_str_delete_chars(arg1 := input_arg1; pos := input_pos; len := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `pos` | `int` | — |
+| `len` | `int` | — |
 
 ```c
 NK_API void nk_str_delete_runes ( struct nk_str * , int pos , int len )
@@ -14785,10 +14781,10 @@ NK_API void nk_str_delete_runes ( struct nk_str * , int pos , int len )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_delete_runes`](../ui.lm2#L7446):**
 
 ```lm2
-ui\nuklear\nk_str_delete_runes(arg1 := input_arg1; pos := input_pos; len := input_len)
+ui\nuklear\nk_str_delete_runes(input_arg1 input_pos input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14803,9 +14799,9 @@ ui\nuklear\nk_str_delete_runes(arg1 := input_arg1; pos := input_pos; len := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
 
 ```c
 NK_API void nk_str_free ( struct nk_str * )
@@ -14813,10 +14809,10 @@ NK_API void nk_str_free ( struct nk_str * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_free`](../ui.lm2#L1743):**
 
 ```lm2
-ui\nuklear\nk_str_free(arg1 := input_arg1)
+ui\nuklear\nk_str_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14831,9 +14827,9 @@ ui\nuklear\nk_str_free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
 
 ```c
 NK_API char * nk_str_get ( struct nk_str * )
@@ -14841,10 +14837,10 @@ NK_API char * nk_str_get ( struct nk_str * )
 
 **Native result:** `char *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_get`](../ui.lm2#L1730):**
 
 ```lm2
-ui\nuklear\nk_str_get(arg1 := input_arg1)
+ui\nuklear\nk_str_get(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14859,9 +14855,9 @@ ui\nuklear\nk_str_get(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_str *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_str_020bd3aef6` | — |
 
 ```c
 NK_API const char * nk_str_get_const ( const struct nk_str * )
@@ -14869,10 +14865,10 @@ NK_API const char * nk_str_get_const ( const struct nk_str * )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_get_const`](../ui.lm2#L1297):**
 
 ```lm2
-ui\nuklear\nk_str_get_const(arg1 := input_arg1)
+ui\nuklear\nk_str_get_const(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14887,11 +14883,11 @@ ui\nuklear\nk_str_get_const(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_allocator *` | Параметр исходного C-объявления. |
-| `size` | `nk_size` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_allocator_9391326308` | — |
+| `size` | `c.nk_size` | — |
 
 ```c
 NK_API void nk_str_init ( struct nk_str * , const struct nk_allocator * , nk_size size )
@@ -14899,10 +14895,10 @@ NK_API void nk_str_init ( struct nk_str * , const struct nk_allocator * , nk_siz
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_init`](../ui.lm2#L7238):**
 
 ```lm2
-ui\nuklear\nk_str_init(arg1 := input_arg1; arg2 := input_arg2; size := input_size)
+ui\nuklear\nk_str_init(input_arg1 input_arg2 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14917,9 +14913,9 @@ ui\nuklear\nk_str_init(arg1 := input_arg1; arg2 := input_arg2; size := input_siz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
 
 ```c
 NK_API void nk_str_init_default ( struct nk_str * )
@@ -14927,10 +14923,10 @@ NK_API void nk_str_init_default ( struct nk_str * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_init_default`](../ui.lm2#L1748):**
 
 ```lm2
-ui\nuklear\nk_str_init_default(arg1 := input_arg1)
+ui\nuklear\nk_str_init_default(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14945,11 +14941,11 @@ ui\nuklear\nk_str_init_default(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `memory` | `void *` | Параметр исходного C-объявления. |
-| `size` | `nk_size` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `memory` | `@` | — |
+| `size` | `c.nk_size` | — |
 
 ```c
 NK_API void nk_str_init_fixed ( struct nk_str * , void * memory , nk_size size )
@@ -14957,10 +14953,10 @@ NK_API void nk_str_init_fixed ( struct nk_str * , void * memory , nk_size size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_init_fixed`](../ui.lm2#L7475):**
 
 ```lm2
-ui\nuklear\nk_str_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size)
+ui\nuklear\nk_str_init_fixed(input_arg1 input_memory input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -14975,12 +14971,12 @@ ui\nuklear\nk_str_init_fixed(arg1 := input_arg1; memory := input_memory; size :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `pos` | `int` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
 
 ```c
 NK_API int nk_str_insert_at_char ( struct nk_str * , int pos , const char * , int )
@@ -14988,10 +14984,10 @@ NK_API int nk_str_insert_at_char ( struct nk_str * , int pos , const char * , in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_insert_at_char`](../ui.lm2#L7365):**
 
 ```lm2
-ui\nuklear\nk_str_insert_at_char(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_str_insert_at_char(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15006,12 +15002,12 @@ ui\nuklear\nk_str_insert_at_char(arg1 := input_arg1; pos := input_pos; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `pos` | `int` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
 
 ```c
 NK_API int nk_str_insert_at_rune ( struct nk_str * , int pos , const char * , int )
@@ -15019,10 +15015,10 @@ NK_API int nk_str_insert_at_rune ( struct nk_str * , int pos , const char * , in
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_insert_at_rune`](../ui.lm2#L7373):**
 
 ```lm2
-ui\nuklear\nk_str_insert_at_rune(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_str_insert_at_rune(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15037,11 +15033,11 @@ ui\nuklear\nk_str_insert_at_rune(arg1 := input_arg1; pos := input_pos; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `pos` | `int` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
 
 ```c
 NK_API int nk_str_insert_str_char ( struct nk_str * , int pos , const char * )
@@ -15049,10 +15045,10 @@ NK_API int nk_str_insert_str_char ( struct nk_str * , int pos , const char * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_insert_str_char`](../ui.lm2#L7403):**
 
 ```lm2
-ui\nuklear\nk_str_insert_str_char(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3)
+ui\nuklear\nk_str_insert_str_char(input_arg1 input_pos input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15067,11 +15063,11 @@ ui\nuklear\nk_str_insert_str_char(arg1 := input_arg1; pos := input_pos; arg3 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const nk_rune *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `pos` | `int` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_nk_rune_487ea064b1` | — |
 
 ```c
 NK_API int nk_str_insert_str_runes ( struct nk_str * , int pos , const nk_rune * )
@@ -15079,10 +15075,10 @@ NK_API int nk_str_insert_str_runes ( struct nk_str * , int pos , const nk_rune *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_insert_str_runes`](../ui.lm2#L7349):**
 
 ```lm2
-ui\nuklear\nk_str_insert_str_runes(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3)
+ui\nuklear\nk_str_insert_str_runes(input_arg1 input_pos input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15097,11 +15093,11 @@ ui\nuklear\nk_str_insert_str_runes(arg1 := input_arg1; pos := input_pos; arg3 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `pos` | `int` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
 
 ```c
 NK_API int nk_str_insert_str_utf8 ( struct nk_str * , int pos , const char * )
@@ -15109,10 +15105,10 @@ NK_API int nk_str_insert_str_utf8 ( struct nk_str * , int pos , const char * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_insert_str_utf8`](../ui.lm2#L7410):**
 
 ```lm2
-ui\nuklear\nk_str_insert_str_utf8(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3)
+ui\nuklear\nk_str_insert_str_utf8(input_arg1 input_pos input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15127,12 +15123,12 @@ ui\nuklear\nk_str_insert_str_utf8(arg1 := input_arg1; pos := input_pos; arg3 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `pos` | `int` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
 
 ```c
 NK_API int nk_str_insert_text_char ( struct nk_str * , int pos , const char * , int )
@@ -15140,10 +15136,10 @@ NK_API int nk_str_insert_text_char ( struct nk_str * , int pos , const char * , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_insert_text_char`](../ui.lm2#L7381):**
 
 ```lm2
-ui\nuklear\nk_str_insert_text_char(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_str_insert_text_char(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15158,12 +15154,12 @@ ui\nuklear\nk_str_insert_text_char(arg1 := input_arg1; pos := input_pos; arg3 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const nk_rune *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `pos` | `int` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_nk_rune_487ea064b1` | — |
+| `arg4` | `int` | — |
 
 ```c
 NK_API int nk_str_insert_text_runes ( struct nk_str * , int pos , const nk_rune * , int )
@@ -15171,10 +15167,10 @@ NK_API int nk_str_insert_text_runes ( struct nk_str * , int pos , const nk_rune 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_insert_text_runes`](../ui.lm2#L7426):**
 
 ```lm2
-ui\nuklear\nk_str_insert_text_runes(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_str_insert_text_runes(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15189,12 +15185,12 @@ ui\nuklear\nk_str_insert_text_runes(arg1 := input_arg1; pos := input_pos; arg3 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
-| `arg3` | `const char *` | Параметр исходного C-объявления. |
-| `arg4` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `pos` | `int` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg4` | `int` | — |
 
 ```c
 NK_API int nk_str_insert_text_utf8 ( struct nk_str * , int pos , const char * , int )
@@ -15202,10 +15198,10 @@ NK_API int nk_str_insert_text_utf8 ( struct nk_str * , int pos , const char * , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_insert_text_utf8`](../ui.lm2#L7389):**
 
 ```lm2
-ui\nuklear\nk_str_insert_text_utf8(arg1 := input_arg1; pos := input_pos; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_str_insert_text_utf8(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15220,9 +15216,9 @@ ui\nuklear\nk_str_insert_text_utf8(arg1 := input_arg1; pos := input_pos; arg3 :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_str *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_str_020bd3aef6` | — |
 
 ```c
 NK_API int nk_str_len ( const struct nk_str * )
@@ -15230,10 +15226,10 @@ NK_API int nk_str_len ( const struct nk_str * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_len`](../ui.lm2#L1306):**
 
 ```lm2
-ui\nuklear\nk_str_len(arg1 := input_arg1)
+ui\nuklear\nk_str_len(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15248,9 +15244,9 @@ ui\nuklear\nk_str_len(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_str *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_str_020bd3aef6` | — |
 
 ```c
 NK_API int nk_str_len_char ( const struct nk_str * )
@@ -15258,10 +15254,10 @@ NK_API int nk_str_len_char ( const struct nk_str * )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_len_char`](../ui.lm2#L1311):**
 
 ```lm2
-ui\nuklear\nk_str_len_char(arg1 := input_arg1)
+ui\nuklear\nk_str_len_char(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15276,10 +15272,10 @@ ui\nuklear\nk_str_len_char(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `len` | `int` | — |
 
 ```c
 NK_API void nk_str_remove_chars ( struct nk_str * , int len )
@@ -15287,10 +15283,10 @@ NK_API void nk_str_remove_chars ( struct nk_str * , int len )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_remove_chars`](../ui.lm2#L7314):**
 
 ```lm2
-ui\nuklear\nk_str_remove_chars(arg1 := input_arg1; len := input_len)
+ui\nuklear\nk_str_remove_chars(input_arg1 input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15305,10 +15301,10 @@ ui\nuklear\nk_str_remove_chars(arg1 := input_arg1; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `struct nk_str *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_graphics_nuklear_struct_nk_str_ca1b40c270` | — |
+| `len` | `int` | — |
 
 ```c
 NK_API void nk_str_remove_runes ( struct nk_str * str , int len )
@@ -15316,10 +15312,10 @@ NK_API void nk_str_remove_runes ( struct nk_str * str , int len )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_remove_runes`](../ui.lm2#L7335):**
 
 ```lm2
-ui\nuklear\nk_str_remove_runes(str := input_str; len := input_len)
+ui\nuklear\nk_str_remove_runes(input_str input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15334,10 +15330,10 @@ ui\nuklear\nk_str_remove_runes(str := input_str; len := input_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_str *` | Параметр исходного C-объявления. |
-| `pos` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_str_020bd3aef6` | — |
+| `pos` | `int` | — |
 
 ```c
 NK_API nk_rune nk_str_rune_at ( const struct nk_str * , int pos )
@@ -15345,10 +15341,10 @@ NK_API nk_rune nk_str_rune_at ( const struct nk_str * , int pos )
 
 **Native result:** `nk_rune`.
 
-**Форма вызова:**
+**Форма вызова [`nk_str_rune_at`](../ui.lm2#L2637):**
 
 ```lm2
-ui\nuklear\nk_str_rune_at(arg1 := input_arg1; pos := input_pos)
+ui\nuklear\nk_str_rune_at(input_arg1 input_pos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15363,10 +15359,10 @@ ui\nuklear\nk_str_rune_at(arg1 := input_arg1; pos := input_pos)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `const char *` | Параметр исходного C-объявления. |
-| `regexp` | `const char *` | Параметр исходного C-объявления. |
+| `text` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `regexp` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
 
 ```c
 NK_API int nk_strfilter ( const char * text , const char * regexp )
@@ -15374,10 +15370,10 @@ NK_API int nk_strfilter ( const char * text , const char * regexp )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_strfilter`](../ui.lm2#L870):**
 
 ```lm2
-ui\nuklear\nk_strfilter(text := input_text; regexp := input_regexp)
+ui\nuklear\nk_strfilter(input_text input_regexp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15392,10 +15388,10 @@ ui\nuklear\nk_strfilter(text := input_text; regexp := input_regexp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const char *` | Параметр исходного C-объявления. |
-| `s2` | `const char *` | Параметр исходного C-объявления. |
+| `s1` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `s2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
 
 ```c
 NK_API int nk_stricmp ( const char * s1 , const char * s2 )
@@ -15403,10 +15399,10 @@ NK_API int nk_stricmp ( const char * s1 , const char * s2 )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_stricmp`](../ui.lm2#L850):**
 
 ```lm2
-ui\nuklear\nk_stricmp(s1 := input_s1; s2 := input_s2)
+ui\nuklear\nk_stricmp(input_s1 input_s2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15421,11 +15417,11 @@ ui\nuklear\nk_stricmp(s1 := input_s1; s2 := input_s2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `const char *` | Параметр исходного C-объявления. |
-| `s2` | `const char *` | Параметр исходного C-объявления. |
-| `n` | `int` | Параметр исходного C-объявления. |
+| `s1` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `s2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `n` | `int` | — |
 
 ```c
 NK_API int nk_stricmpn ( const char * s1 , const char * s2 , int n )
@@ -15433,10 +15429,10 @@ NK_API int nk_stricmpn ( const char * s1 , const char * s2 , int n )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_stricmpn`](../ui.lm2#L2060):**
 
 ```lm2
-ui\nuklear\nk_stricmpn(s1 := input_s1; s2 := input_s2; n := input_n)
+ui\nuklear\nk_stricmpn(input_s1 input_s2 input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15451,9 +15447,9 @@ ui\nuklear\nk_stricmpn(s1 := input_s1; s2 := input_s2; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
 
 ```c
 NK_API int nk_strlen ( const char * str )
@@ -15481,10 +15477,10 @@ for (i = 0; i < 3; ++i) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_strlen`](../ui.lm2#L859):**
 
 ```lm2
-ui\nuklear\nk_strlen(str := input_str)
+ui\nuklear\nk_strlen(input_str)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15499,11 +15495,11 @@ ui\nuklear\nk_strlen(str := input_str)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `char const *` | Параметр исходного C-объявления. |
-| `pattern` | `char const *` | Параметр исходного C-объявления. |
-| `out_score` | `int *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_graphics_nuklear_char_const_75cf0d9cb9` | — |
+| `pattern` | `c.lmx_graphics_nuklear_char_const_75cf0d9cb9` | — |
+| `out_score` | `@int` | — |
 
 ```c
 NK_API int nk_strmatch_fuzzy_string ( char const * str , char const * pattern , int * out_score )
@@ -15511,10 +15507,10 @@ NK_API int nk_strmatch_fuzzy_string ( char const * str , char const * pattern , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_strmatch_fuzzy_string`](../ui.lm2#L2046):**
 
 ```lm2
-ui\nuklear\nk_strmatch_fuzzy_string(str := input_str; pattern := input_pattern; out_score := input_out_score)
+ui\nuklear\nk_strmatch_fuzzy_string(input_str input_pattern input_out_score)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15529,12 +15525,12 @@ ui\nuklear\nk_strmatch_fuzzy_string(str := input_str; pattern := input_pattern; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `txt` | `const char *` | Параметр исходного C-объявления. |
-| `txt_len` | `int` | Параметр исходного C-объявления. |
-| `pattern` | `const char *` | Параметр исходного C-объявления. |
-| `out_score` | `int *` | Параметр исходного C-объявления. |
+| `txt` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `txt_len` | `int` | — |
+| `pattern` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `out_score` | `@int` | — |
 
 ```c
 NK_API int nk_strmatch_fuzzy_text ( const char * txt , int txt_len , const char * pattern , int * out_score )
@@ -15542,10 +15538,10 @@ NK_API int nk_strmatch_fuzzy_text ( const char * txt , int txt_len , const char 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_strmatch_fuzzy_text`](../ui.lm2#L2088):**
 
 ```lm2
-ui\nuklear\nk_strmatch_fuzzy_text(txt := input_txt; txt_len := input_txt_len; pattern := input_pattern; out_score := input_out_score)
+ui\nuklear\nk_strmatch_fuzzy_text(input_txt input_txt_len input_pattern input_out_score)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15560,16 +15556,16 @@ ui\nuklear\nk_strmatch_fuzzy_text(txt := input_txt; txt_len := input_txt_len; pa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `cx` | `float` | Параметр исходного C-объявления. |
-| `cy` | `float` | Параметр исходного C-объявления. |
-| `radius` | `float` | Параметр исходного C-объявления. |
-| `a_min` | `float` | Параметр исходного C-объявления. |
-| `a_max` | `float` | Параметр исходного C-объявления. |
-| `line_thickness` | `float` | Параметр исходного C-объявления. |
-| `arg8` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `cx` | `float` | — |
+| `cy` | `float` | — |
+| `radius` | `float` | — |
+| `a_min` | `float` | — |
+| `a_max` | `float` | — |
+| `line_thickness` | `float` | — |
+| `arg8` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_stroke_arc ( struct nk_command_buffer * , float cx , float cy , float radius , float a_min , float a_max , float line_thickness , struct nk_color )
@@ -15594,10 +15590,10 @@ NK_API void nk_stroke_arc ( struct nk_command_buffer * , float cx , float cy , f
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_stroke_arc`](../ui.lm2#L3016):**
 
 ```lm2
-ui\nuklear\nk_stroke_arc(arg1 := input_arg1; cx := input_cx; cy := input_cy; radius := input_radius; a_min := input_a_min; a_max := input_a_max; line_thickness := input_line_thickness; arg8 := input_arg8)
+ui\nuklear\nk_stroke_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_line_thickness input_arg8)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15612,12 +15608,12 @@ ui\nuklear\nk_stroke_arc(arg1 := input_arg1; cx := input_cx; cy := input_cy; rad
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `line_thickness` | `float` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `line_thickness` | `float` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_stroke_circle ( struct nk_command_buffer * , struct nk_rect , float line_thickness , struct nk_color )
@@ -15644,10 +15640,10 @@ NK_API void nk_stroke_circle ( struct nk_command_buffer * , struct nk_rect , flo
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_stroke_circle`](../ui.lm2#L2924):**
 
 ```lm2
-ui\nuklear\nk_stroke_circle(arg1 := input_arg1; arg2 := input_arg2; line_thickness := input_line_thickness; arg4 := input_arg4)
+ui\nuklear\nk_stroke_circle(input_arg1 input_arg2 input_line_thickness input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15662,19 +15658,19 @@ ui\nuklear\nk_stroke_circle(arg1 := input_arg1; arg2 := input_arg2; line_thickne
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `arg2` | `float` | Параметр исходного C-объявления. |
-| `arg3` | `float` | Параметр исходного C-объявления. |
-| `arg4` | `float` | Параметр исходного C-объявления. |
-| `arg5` | `float` | Параметр исходного C-объявления. |
-| `arg6` | `float` | Параметр исходного C-объявления. |
-| `arg7` | `float` | Параметр исходного C-объявления. |
-| `arg8` | `float` | Параметр исходного C-объявления. |
-| `arg9` | `float` | Параметр исходного C-объявления. |
-| `line_thickness` | `float` | Параметр исходного C-объявления. |
-| `arg11` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `arg2` | `float` | — |
+| `arg3` | `float` | — |
+| `arg4` | `float` | — |
+| `arg5` | `float` | — |
+| `arg6` | `float` | — |
+| `arg7` | `float` | — |
+| `arg8` | `float` | — |
+| `arg9` | `float` | — |
+| `line_thickness` | `float` | — |
+| `arg11` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_stroke_curve ( struct nk_command_buffer * , float , float , float , float , float , float , float , float , float line_thickness , struct nk_color )
@@ -15702,10 +15698,10 @@ NK_API void nk_stroke_curve ( struct nk_command_buffer * , float , float , float
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_stroke_curve`](../ui.lm2#L3109):**
 
 ```lm2
-ui\nuklear\nk_stroke_curve(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; arg8 := input_arg8; arg9 := input_arg9; line_thickness := input_line_thickness; arg11 := input_arg11)
+ui\nuklear\nk_stroke_curve(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_line_thickness input_arg11)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15720,15 +15716,15 @@ ui\nuklear\nk_stroke_curve(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `x0` | `float` | Параметр исходного C-объявления. |
-| `y0` | `float` | Параметр исходного C-объявления. |
-| `x1` | `float` | Параметр исходного C-объявления. |
-| `y1` | `float` | Параметр исходного C-объявления. |
-| `line_thickness` | `float` | Параметр исходного C-объявления. |
-| `arg7` | `struct nk_color` | Параметр исходного C-объявления. |
+| `b` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `x0` | `float` | — |
+| `y0` | `float` | — |
+| `x1` | `float` | — |
+| `y1` | `float` | — |
+| `line_thickness` | `float` | — |
+| `arg7` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_stroke_line ( struct nk_command_buffer * b , float x0 , float y0 , float x1 , float y1 , float line_thickness , struct nk_color )
@@ -15758,10 +15754,10 @@ canvas_end(ctx, &canvas);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_stroke_line`](../ui.lm2#L3080):**
 
 ```lm2
-ui\nuklear\nk_stroke_line(b := input_b; x0 := input_x0; y0 := input_y0; x1 := input_x1; y1 := input_y1; line_thickness := input_line_thickness; arg7 := input_arg7)
+ui\nuklear\nk_stroke_line(input_b input_x0 input_y0 input_x1 input_y1 input_line_thickness input_arg7)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15774,13 +15770,13 @@ ui\nuklear\nk_stroke_line(b := input_b; x0 := input_x0; y0 := input_y0; x1 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `points` | `const float *` | Параметр исходного C-объявления. |
-| `point_count` | `int` | Параметр исходного C-объявления. |
-| `line_thickness` | `float` | Параметр исходного C-объявления. |
-| `arg5` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `points` | `c.lmx_graphics_nuklear_readonly_float_7bdea4d9cd` | — |
+| `point_count` | `int` | — |
+| `line_thickness` | `float` | — |
+| `arg5` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_stroke_polygon ( struct nk_command_buffer * , const float * points , int point_count , float line_thickness , struct nk_color )
@@ -15808,10 +15804,10 @@ NK_API void nk_stroke_polygon ( struct nk_command_buffer * , const float * point
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_stroke_polygon`](../ui.lm2#L2857):**
 
 ```lm2
-ui\nuklear\nk_stroke_polygon(arg1 := input_arg1; points := input_points; point_count := input_point_count; line_thickness := input_line_thickness; arg5 := input_arg5)
+ui\nuklear\nk_stroke_polygon(input_arg1 input_points input_point_count input_line_thickness input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15826,13 +15822,13 @@ ui\nuklear\nk_stroke_polygon(arg1 := input_arg1; points := input_points; point_c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `points` | `const float *` | Параметр исходного C-объявления. |
-| `point_count` | `int` | Параметр исходного C-объявления. |
-| `line_thickness` | `float` | Параметр исходного C-объявления. |
-| `col` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `points` | `c.lmx_graphics_nuklear_readonly_float_7bdea4d9cd` | — |
+| `point_count` | `int` | — |
+| `line_thickness` | `float` | — |
+| `col` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_stroke_polyline ( struct nk_command_buffer * , const float * points , int point_count , float line_thickness , struct nk_color col )
@@ -15860,10 +15856,10 @@ nk_stroke_triangle(canvas.painter, x + 370, y + 250, x + 470, y + 250, x + 420, 
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_stroke_polyline`](../ui.lm2#L2873):**
 
 ```lm2
-ui\nuklear\nk_stroke_polyline(arg1 := input_arg1; points := input_points; point_count := input_point_count; line_thickness := input_line_thickness; col := input_col)
+ui\nuklear\nk_stroke_polyline(input_arg1 input_points input_point_count input_line_thickness input_col)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15878,13 +15874,13 @@ ui\nuklear\nk_stroke_polyline(arg1 := input_arg1; points := input_points; point_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `rounding` | `float` | Параметр исходного C-объявления. |
-| `line_thickness` | `float` | Параметр исходного C-объявления. |
-| `arg5` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `rounding` | `float` | — |
+| `line_thickness` | `float` | — |
+| `arg5` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_stroke_rect ( struct nk_command_buffer * , struct nk_rect , float rounding , float line_thickness , struct nk_color )
@@ -15912,10 +15908,10 @@ NK_API void nk_stroke_rect ( struct nk_command_buffer * , struct nk_rect , float
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_stroke_rect`](../ui.lm2#L2890):**
 
 ```lm2
-ui\nuklear\nk_stroke_rect(arg1 := input_arg1; arg2 := input_arg2; rounding := input_rounding; line_thickness := input_line_thickness; arg5 := input_arg5)
+ui\nuklear\nk_stroke_rect(input_arg1 input_arg2 input_rounding input_line_thickness input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15930,17 +15926,17 @@ ui\nuklear\nk_stroke_rect(arg1 := input_arg1; arg2 := input_arg2; rounding := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_command_buffer *` | Параметр исходного C-объявления. |
-| `arg2` | `float` | Параметр исходного C-объявления. |
-| `arg3` | `float` | Параметр исходного C-объявления. |
-| `arg4` | `float` | Параметр исходного C-объявления. |
-| `arg5` | `float` | Параметр исходного C-объявления. |
-| `arg6` | `float` | Параметр исходного C-объявления. |
-| `arg7` | `float` | Параметр исходного C-объявления. |
-| `line_thichness` | `float` | Параметр исходного C-объявления. |
-| `arg9` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_command_buffer_0ae17987c4` | — |
+| `arg2` | `float` | — |
+| `arg3` | `float` | — |
+| `arg4` | `float` | — |
+| `arg5` | `float` | — |
+| `arg6` | `float` | — |
+| `arg7` | `float` | — |
+| `line_thichness` | `float` | — |
+| `arg9` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_stroke_triangle ( struct nk_command_buffer * , float , float , float , float , float , float , float line_thichness , struct nk_color )
@@ -15966,10 +15962,10 @@ NK_API void nk_stroke_triangle ( struct nk_command_buffer * , float , float , fl
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_stroke_triangle`](../ui.lm2#L3134):**
 
 ```lm2
-ui\nuklear\nk_stroke_triangle(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6; arg7 := input_arg7; line_thichness := input_line_thichness; arg9 := input_arg9)
+ui\nuklear\nk_stroke_triangle(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_line_thichness input_arg9)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -15984,10 +15980,10 @@ ui\nuklear\nk_stroke_triangle(arg1 := input_arg1; arg2 := input_arg2; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `endptr` | `char * *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `endptr` | `@@char` | — |
 
 ```c
 NK_API double nk_strtod ( const char * str , char * * endptr )
@@ -15995,10 +15991,10 @@ NK_API double nk_strtod ( const char * str , char * * endptr )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`nk_strtod`](../ui.lm2#L2132):**
 
 ```lm2
-ui\nuklear\nk_strtod(str := input_str; endptr := input_endptr)
+ui\nuklear\nk_strtod(input_str input_endptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16013,10 +16009,10 @@ ui\nuklear\nk_strtod(str := input_str; endptr := input_endptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `endptr` | `char * *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `endptr` | `@@char` | — |
 
 ```c
 NK_API float nk_strtof ( const char * str , char * * endptr )
@@ -16024,10 +16020,10 @@ NK_API float nk_strtof ( const char * str , char * * endptr )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`nk_strtof`](../ui.lm2#L2143):**
 
 ```lm2
-ui\nuklear\nk_strtof(str := input_str; endptr := input_endptr)
+ui\nuklear\nk_strtof(input_str input_endptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16042,10 +16038,10 @@ ui\nuklear\nk_strtof(str := input_str; endptr := input_endptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `endptr` | `char * *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `endptr` | `@@char` | — |
 
 ```c
 NK_API int nk_strtoi ( const char * str , char * * endptr )
@@ -16053,10 +16049,10 @@ NK_API int nk_strtoi ( const char * str , char * * endptr )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_strtoi`](../ui.lm2#L2154):**
 
 ```lm2
-ui\nuklear\nk_strtoi(str := input_str; endptr := input_endptr)
+ui\nuklear\nk_strtoi(input_str input_endptr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16071,9 +16067,9 @@ ui\nuklear\nk_strtoi(str := input_str; endptr := input_endptr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_style_default ( struct nk_context * )
@@ -16081,10 +16077,10 @@ NK_API void nk_style_default ( struct nk_context * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_default`](../ui.lm2#L1573):**
 
 ```lm2
-ui\nuklear\nk_style_default(arg1 := input_arg1)
+ui\nuklear\nk_style_default(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16099,10 +16095,10 @@ ui\nuklear\nk_style_default(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_color *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_color_1995a18553` | — |
 
 ```c
 NK_API void nk_style_from_table ( struct nk_context * , const struct nk_color * )
@@ -16110,10 +16106,10 @@ NK_API void nk_style_from_table ( struct nk_context * , const struct nk_color * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_from_table`](../ui.lm2#L4474):**
 
 ```lm2
-ui\nuklear\nk_style_from_table(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_style_from_table(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16128,9 +16124,9 @@ ui\nuklear\nk_style_from_table(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `enum nk_style_colors` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_enum_nk_style_colors_ff164c7b74` | — |
 
 ```c
 NK_API const char * nk_style_get_color_by_name ( enum nk_style_colors )
@@ -16138,10 +16134,10 @@ NK_API const char * nk_style_get_color_by_name ( enum nk_style_colors )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_get_color_by_name`](../ui.lm2#L824):**
 
 ```lm2
-ui\nuklear\nk_style_get_color_by_name(arg1 := input_arg1)
+ui\nuklear\nk_style_get_color_by_name(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16156,9 +16152,9 @@ ui\nuklear\nk_style_get_color_by_name(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_style_hide_cursor ( struct nk_context * )
@@ -16166,10 +16162,10 @@ NK_API void nk_style_hide_cursor ( struct nk_context * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_hide_cursor`](../ui.lm2#L1578):**
 
 ```lm2
-ui\nuklear\nk_style_hide_cursor(arg1 := input_arg1)
+ui\nuklear\nk_style_hide_cursor(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16184,9 +16180,9 @@ ui\nuklear\nk_style_hide_cursor(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API struct nk_style_item nk_style_item_color ( struct nk_color )
@@ -16214,10 +16210,10 @@ if (!nk_begin(ctx, "Canvas", nk_rect(x, y, width, height), NK_WINDOW_NO_SCROLLBA
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_item_color`](../ui.lm2#L1358):**
 
 ```lm2
-ui\nuklear\nk_style_item_color(arg1 := input_arg1)
+ui\nuklear\nk_style_item_color(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16240,7 +16236,7 @@ NK_API struct nk_style_item nk_style_item_hide ( void )
 
 **Native result:** `struct nk_style_item`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_item_hide`](../ui.lm2#L8046):**
 
 ```lm2
 ui\nuklear\nk_style_item_hide()
@@ -16258,9 +16254,9 @@ ui\nuklear\nk_style_item_hide()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `img` | `struct nk_image` | Параметр исходного C-объявления. |
+| `img` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
 
 ```c
 NK_API struct nk_style_item nk_style_item_image ( struct nk_image img )
@@ -16268,10 +16264,10 @@ NK_API struct nk_style_item nk_style_item_image ( struct nk_image img )
 
 **Native result:** `struct nk_style_item`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_item_image`](../ui.lm2#L1686):**
 
 ```lm2
-ui\nuklear\nk_style_item_image(img := input_img)
+ui\nuklear\nk_style_item_image(input_img)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16286,9 +16282,9 @@ ui\nuklear\nk_style_item_image(img := input_img)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `slice` | `struct nk_nine_slice` | Параметр исходного C-объявления. |
+| `slice` | `c.lmx_graphics_nuklear_struct_nk_nine_slice_1a33e7f4c3` | — |
 
 ```c
 NK_API struct nk_style_item nk_style_item_nine_slice ( struct nk_nine_slice slice )
@@ -16296,10 +16292,10 @@ NK_API struct nk_style_item nk_style_item_nine_slice ( struct nk_nine_slice slic
 
 **Native result:** `struct nk_style_item`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_item_nine_slice`](../ui.lm2#L1705):**
 
 ```lm2
-ui\nuklear\nk_style_item_nine_slice(slice := input_slice)
+ui\nuklear\nk_style_item_nine_slice(input_slice)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16314,10 +16310,10 @@ ui\nuklear\nk_style_item_nine_slice(slice := input_slice)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_cursor *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_cursor_08f76e6dde` | — |
 
 ```c
 NK_API void nk_style_load_all_cursors ( struct nk_context * , const struct nk_cursor * )
@@ -16325,10 +16321,10 @@ NK_API void nk_style_load_all_cursors ( struct nk_context * , const struct nk_cu
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_load_all_cursors`](../ui.lm2#L5322):**
 
 ```lm2
-ui\nuklear\nk_style_load_all_cursors(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_style_load_all_cursors(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16343,11 +16339,11 @@ ui\nuklear\nk_style_load_all_cursors(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_style_cursor` | Параметр исходного C-объявления. |
-| `arg3` | `const struct nk_cursor *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_style_cursor_08af18c2a0` | — |
+| `arg3` | `c.lmx_graphics_nuklear_readonly_struct_nk_cursor_08f76e6dde` | — |
 
 ```c
 NK_API void nk_style_load_cursor ( struct nk_context * , enum nk_style_cursor , const struct nk_cursor * )
@@ -16355,10 +16351,10 @@ NK_API void nk_style_load_cursor ( struct nk_context * , enum nk_style_cursor , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_load_cursor`](../ui.lm2#L4119):**
 
 ```lm2
-ui\nuklear\nk_style_load_cursor(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_style_load_cursor(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16373,9 +16369,9 @@ ui\nuklear\nk_style_load_cursor(arg1 := input_arg1; arg2 := input_arg2; arg3 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API nk_bool nk_style_pop_color ( struct nk_context * )
@@ -16383,10 +16379,10 @@ NK_API nk_bool nk_style_pop_color ( struct nk_context * )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_pop_color`](../ui.lm2#L1408):**
 
 ```lm2
-ui\nuklear\nk_style_pop_color(arg1 := input_arg1)
+ui\nuklear\nk_style_pop_color(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16401,9 +16397,9 @@ ui\nuklear\nk_style_pop_color(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API nk_bool nk_style_pop_flags ( struct nk_context * )
@@ -16411,10 +16407,10 @@ NK_API nk_bool nk_style_pop_flags ( struct nk_context * )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_pop_flags`](../ui.lm2#L1413):**
 
 ```lm2
-ui\nuklear\nk_style_pop_flags(arg1 := input_arg1)
+ui\nuklear\nk_style_pop_flags(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16429,9 +16425,9 @@ ui\nuklear\nk_style_pop_flags(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API nk_bool nk_style_pop_float ( struct nk_context * )
@@ -16459,10 +16455,10 @@ if (nk_group_begin(ctx, "Notebook", NK_WINDOW_BORDER))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_pop_float`](../ui.lm2#L1418):**
 
 ```lm2
-ui\nuklear\nk_style_pop_float(arg1 := input_arg1)
+ui\nuklear\nk_style_pop_float(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16477,9 +16473,9 @@ ui\nuklear\nk_style_pop_float(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API nk_bool nk_style_pop_font ( struct nk_context * )
@@ -16487,10 +16483,10 @@ NK_API nk_bool nk_style_pop_font ( struct nk_context * )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_pop_font`](../ui.lm2#L1423):**
 
 ```lm2
-ui\nuklear\nk_style_pop_font(arg1 := input_arg1)
+ui\nuklear\nk_style_pop_font(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16505,9 +16501,9 @@ ui\nuklear\nk_style_pop_font(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API nk_bool nk_style_pop_style_item ( struct nk_context * )
@@ -16515,10 +16511,10 @@ NK_API nk_bool nk_style_pop_style_item ( struct nk_context * )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_pop_style_item`](../ui.lm2#L1428):**
 
 ```lm2
-ui\nuklear\nk_style_pop_style_item(arg1 := input_arg1)
+ui\nuklear\nk_style_pop_style_item(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16533,9 +16529,9 @@ ui\nuklear\nk_style_pop_style_item(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API nk_bool nk_style_pop_vec2 ( struct nk_context * )
@@ -16563,10 +16559,10 @@ if (nk_group_begin(ctx, "Notebook", NK_WINDOW_BORDER))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_pop_vec2`](../ui.lm2#L1433):**
 
 ```lm2
-ui\nuklear\nk_style_pop_vec2(arg1 := input_arg1)
+ui\nuklear\nk_style_pop_vec2(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16581,11 +16577,11 @@ ui\nuklear\nk_style_pop_vec2(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_color *` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_color_71df85e649` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API nk_bool nk_style_push_color ( struct nk_context * , struct nk_color * , struct nk_color )
@@ -16593,10 +16589,10 @@ NK_API nk_bool nk_style_push_color ( struct nk_context * , struct nk_color * , s
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_push_color`](../ui.lm2#L6099):**
 
 ```lm2
-ui\nuklear\nk_style_push_color(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_style_push_color(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16611,11 +16607,11 @@ ui\nuklear\nk_style_push_color(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `nk_flags *` | Параметр исходного C-объявления. |
-| `arg3` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `@c.nk_flags` | — |
+| `arg3` | `c.nk_flags` | — |
 
 ```c
 NK_API nk_bool nk_style_push_flags ( struct nk_context * , nk_flags * , nk_flags )
@@ -16623,10 +16619,10 @@ NK_API nk_bool nk_style_push_flags ( struct nk_context * , nk_flags * , nk_flags
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_push_flags`](../ui.lm2#L6628):**
 
 ```lm2
-ui\nuklear\nk_style_push_flags(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_style_push_flags(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16641,11 +16637,11 @@ ui\nuklear\nk_style_push_flags(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `float *` | Параметр исходного C-объявления. |
-| `arg3` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `@float` | — |
+| `arg3` | `float` | — |
 
 ```c
 NK_API nk_bool nk_style_push_float ( struct nk_context * , float * , float )
@@ -16673,10 +16669,10 @@ for (i = 0; i < 3; ++i) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_push_float`](../ui.lm2#L6680):**
 
 ```lm2
-ui\nuklear\nk_style_push_float(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_style_push_float(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16691,10 +16687,10 @@ ui\nuklear\nk_style_push_float(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_user_font *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_user_font_90c2df0e97` | — |
 
 ```c
 NK_API nk_bool nk_style_push_font ( struct nk_context * , const struct nk_user_font * )
@@ -16702,10 +16698,10 @@ NK_API nk_bool nk_style_push_font ( struct nk_context * , const struct nk_user_f
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_push_font`](../ui.lm2#L4923):**
 
 ```lm2
-ui\nuklear\nk_style_push_font(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_style_push_font(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16720,11 +16716,11 @@ ui\nuklear\nk_style_push_font(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_style_item *` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_style_item` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_style_item_3d7e97bddf` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_style_item_77dc7cf0a9` | — |
 
 ```c
 NK_API nk_bool nk_style_push_style_item ( struct nk_context * , struct nk_style_item * , struct nk_style_item )
@@ -16732,10 +16728,10 @@ NK_API nk_bool nk_style_push_style_item ( struct nk_context * , struct nk_style_
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_push_style_item`](../ui.lm2#L5785):**
 
 ```lm2
-ui\nuklear\nk_style_push_style_item(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_style_push_style_item(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16750,11 +16746,11 @@ ui\nuklear\nk_style_push_style_item(arg1 := input_arg1; arg2 := input_arg2; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `struct nk_vec2 *` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_struct_nk_vec2_a13b29af90` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_style_push_vec2 ( struct nk_context * , struct nk_vec2 * , struct nk_vec2 )
@@ -16782,10 +16778,10 @@ for (i = 0; i < 3; ++i) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_push_vec2`](../ui.lm2#L6050):**
 
 ```lm2
-ui\nuklear\nk_style_push_vec2(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_style_push_vec2(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16800,10 +16796,10 @@ ui\nuklear\nk_style_push_vec2(arg1 := input_arg1; arg2 := input_arg2; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_style_cursor` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_style_cursor_08af18c2a0` | — |
 
 ```c
 NK_API nk_bool nk_style_set_cursor ( struct nk_context * , enum nk_style_cursor )
@@ -16811,10 +16807,10 @@ NK_API nk_bool nk_style_set_cursor ( struct nk_context * , enum nk_style_cursor 
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_set_cursor`](../ui.lm2#L5619):**
 
 ```lm2
-ui\nuklear\nk_style_set_cursor(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_style_set_cursor(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16829,10 +16825,10 @@ ui\nuklear\nk_style_set_cursor(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_user_font *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_user_font_90c2df0e97` | — |
 
 ```c
 NK_API void nk_style_set_font ( struct nk_context * , const struct nk_user_font * )
@@ -16840,10 +16836,10 @@ NK_API void nk_style_set_font ( struct nk_context * , const struct nk_user_font 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_set_font`](../ui.lm2#L4933):**
 
 ```lm2
-ui\nuklear\nk_style_set_font(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_style_set_font(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16858,9 +16854,9 @@ ui\nuklear\nk_style_set_font(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_style_show_cursor ( struct nk_context * )
@@ -16868,10 +16864,10 @@ NK_API void nk_style_show_cursor ( struct nk_context * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_style_show_cursor`](../ui.lm2#L1583):**
 
 ```lm2
-ui\nuklear\nk_style_show_cursor(arg1 := input_arg1)
+ui\nuklear\nk_style_show_cursor(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16886,16 +16882,16 @@ ui\nuklear\nk_style_show_cursor(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `nk_handle` | Параметр исходного C-объявления. |
-| `w` | `nk_ushort` | Параметр исходного C-объявления. |
-| `h` | `nk_ushort` | Параметр исходного C-объявления. |
-| `sub_region` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `l` | `nk_ushort` | Параметр исходного C-объявления. |
-| `t` | `nk_ushort` | Параметр исходного C-объявления. |
-| `r` | `nk_ushort` | Параметр исходного C-объявления. |
-| `b` | `nk_ushort` | Параметр исходного C-объявления. |
+| `arg1` | `c.nk_handle` | — |
+| `w` | `c.nk_ushort` | — |
+| `h` | `c.nk_ushort` | — |
+| `sub_region` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `l` | `c.nk_ushort` | — |
+| `t` | `c.nk_ushort` | — |
+| `r` | `c.nk_ushort` | — |
+| `b` | `c.nk_ushort` | — |
 
 ```c
 NK_API struct nk_nine_slice nk_sub9slice_handle ( nk_handle , nk_ushort w , nk_ushort h , struct nk_rect sub_region , nk_ushort l , nk_ushort t , nk_ushort r , nk_ushort b )
@@ -16903,10 +16899,10 @@ NK_API struct nk_nine_slice nk_sub9slice_handle ( nk_handle , nk_ushort w , nk_u
 
 **Native result:** `struct nk_nine_slice`.
 
-**Форма вызова:**
+**Форма вызова [`nk_sub9slice_handle`](../ui.lm2#L7598):**
 
 ```lm2
-ui\nuklear\nk_sub9slice_handle(arg1 := input_arg1; w := input_w; h := input_h; sub_region := input_sub_region; l := input_l; t := input_t; r := input_r; b := input_b)
+ui\nuklear\nk_sub9slice_handle(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16921,16 +16917,16 @@ ui\nuklear\nk_sub9slice_handle(arg1 := input_arg1; w := input_w; h := input_h; s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
-| `w` | `nk_ushort` | Параметр исходного C-объявления. |
-| `h` | `nk_ushort` | Параметр исходного C-объявления. |
-| `sub_region` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `l` | `nk_ushort` | Параметр исходного C-объявления. |
-| `t` | `nk_ushort` | Параметр исходного C-объявления. |
-| `r` | `nk_ushort` | Параметр исходного C-объявления. |
-| `b` | `nk_ushort` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
+| `w` | `c.nk_ushort` | — |
+| `h` | `c.nk_ushort` | — |
+| `sub_region` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `l` | `c.nk_ushort` | — |
+| `t` | `c.nk_ushort` | — |
+| `r` | `c.nk_ushort` | — |
+| `b` | `c.nk_ushort` | — |
 
 ```c
 NK_API struct nk_nine_slice nk_sub9slice_id ( int , nk_ushort w , nk_ushort h , struct nk_rect sub_region , nk_ushort l , nk_ushort t , nk_ushort r , nk_ushort b )
@@ -16938,10 +16934,10 @@ NK_API struct nk_nine_slice nk_sub9slice_id ( int , nk_ushort w , nk_ushort h , 
 
 **Native result:** `struct nk_nine_slice`.
 
-**Форма вызова:**
+**Форма вызова [`nk_sub9slice_id`](../ui.lm2#L7654):**
 
 ```lm2
-ui\nuklear\nk_sub9slice_id(arg1 := input_arg1; w := input_w; h := input_h; sub_region := input_sub_region; l := input_l; t := input_t; r := input_r; b := input_b)
+ui\nuklear\nk_sub9slice_id(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16956,16 +16952,16 @@ ui\nuklear\nk_sub9slice_id(arg1 := input_arg1; w := input_w; h := input_h; sub_r
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
-| `w` | `nk_ushort` | Параметр исходного C-объявления. |
-| `h` | `nk_ushort` | Параметр исходного C-объявления. |
-| `sub_region` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `l` | `nk_ushort` | Параметр исходного C-объявления. |
-| `t` | `nk_ushort` | Параметр исходного C-объявления. |
-| `r` | `nk_ushort` | Параметр исходного C-объявления. |
-| `b` | `nk_ushort` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
+| `w` | `c.nk_ushort` | — |
+| `h` | `c.nk_ushort` | — |
+| `sub_region` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `l` | `c.nk_ushort` | — |
+| `t` | `c.nk_ushort` | — |
+| `r` | `c.nk_ushort` | — |
+| `b` | `c.nk_ushort` | — |
 
 ```c
 NK_API struct nk_nine_slice nk_sub9slice_ptr ( void * , nk_ushort w , nk_ushort h , struct nk_rect sub_region , nk_ushort l , nk_ushort t , nk_ushort r , nk_ushort b )
@@ -16973,10 +16969,10 @@ NK_API struct nk_nine_slice nk_sub9slice_ptr ( void * , nk_ushort w , nk_ushort 
 
 **Native result:** `struct nk_nine_slice`.
 
-**Форма вызова:**
+**Форма вызова [`nk_sub9slice_ptr`](../ui.lm2#L7712):**
 
 ```lm2
-ui\nuklear\nk_sub9slice_ptr(arg1 := input_arg1; w := input_w; h := input_h; sub_region := input_sub_region; l := input_l; t := input_t; r := input_r; b := input_b)
+ui\nuklear\nk_sub9slice_ptr(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -16991,12 +16987,12 @@ ui\nuklear\nk_sub9slice_ptr(arg1 := input_arg1; w := input_w; h := input_h; sub_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `nk_handle` | Параметр исходного C-объявления. |
-| `w` | `nk_ushort` | Параметр исходного C-объявления. |
-| `h` | `nk_ushort` | Параметр исходного C-объявления. |
-| `sub_region` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `c.nk_handle` | — |
+| `w` | `c.nk_ushort` | — |
+| `h` | `c.nk_ushort` | — |
+| `sub_region` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API struct nk_image nk_subimage_handle ( nk_handle , nk_ushort w , nk_ushort h , struct nk_rect sub_region )
@@ -17004,10 +17000,10 @@ NK_API struct nk_image nk_subimage_handle ( nk_handle , nk_ushort w , nk_ushort 
 
 **Native result:** `struct nk_image`.
 
-**Форма вызова:**
+**Форма вызова [`nk_subimage_handle`](../ui.lm2#L7574):**
 
 ```lm2
-ui\nuklear\nk_subimage_handle(arg1 := input_arg1; w := input_w; h := input_h; sub_region := input_sub_region)
+ui\nuklear\nk_subimage_handle(input_arg1 input_w input_h input_sub_region)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17022,12 +17018,12 @@ ui\nuklear\nk_subimage_handle(arg1 := input_arg1; w := input_w; h := input_h; su
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `int` | Параметр исходного C-объявления. |
-| `w` | `nk_ushort` | Параметр исходного C-объявления. |
-| `h` | `nk_ushort` | Параметр исходного C-объявления. |
-| `sub_region` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `int` | — |
+| `w` | `c.nk_ushort` | — |
+| `h` | `c.nk_ushort` | — |
+| `sub_region` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API struct nk_image nk_subimage_id ( int , nk_ushort w , nk_ushort h , struct nk_rect sub_region )
@@ -17035,10 +17031,10 @@ NK_API struct nk_image nk_subimage_id ( int , nk_ushort w , nk_ushort h , struct
 
 **Native result:** `struct nk_image`.
 
-**Форма вызова:**
+**Форма вызова [`nk_subimage_id`](../ui.lm2#L7670):**
 
 ```lm2
-ui\nuklear\nk_subimage_id(arg1 := input_arg1; w := input_w; h := input_h; sub_region := input_sub_region)
+ui\nuklear\nk_subimage_id(input_arg1 input_w input_h input_sub_region)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17053,12 +17049,12 @@ ui\nuklear\nk_subimage_id(arg1 := input_arg1; w := input_w; h := input_h; sub_re
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `void *` | Параметр исходного C-объявления. |
-| `w` | `nk_ushort` | Параметр исходного C-объявления. |
-| `h` | `nk_ushort` | Параметр исходного C-объявления. |
-| `sub_region` | `struct nk_rect` | Параметр исходного C-объявления. |
+| `arg1` | `@` | — |
+| `w` | `c.nk_ushort` | — |
+| `h` | `c.nk_ushort` | — |
+| `sub_region` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
 
 ```c
 NK_API struct nk_image nk_subimage_ptr ( void * , nk_ushort w , nk_ushort h , struct nk_rect sub_region )
@@ -17066,10 +17062,10 @@ NK_API struct nk_image nk_subimage_ptr ( void * , nk_ushort w , nk_ushort h , st
 
 **Native result:** `struct nk_image`.
 
-**Форма вызова:**
+**Форма вызова [`nk_subimage_ptr`](../ui.lm2#L7728):**
 
 ```lm2
-ui\nuklear\nk_subimage_ptr(arg1 := input_arg1; w := input_w; h := input_h; sub_region := input_sub_region)
+ui\nuklear\nk_subimage_ptr(input_arg1 input_w input_h input_sub_region)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17084,12 +17080,12 @@ ui\nuklear\nk_subimage_ptr(arg1 := input_arg1; w := input_w; h := input_h; sub_r
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `nk_flags` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `arg4` | `c.nk_flags` | — |
 
 ```c
 NK_API void nk_text ( struct nk_context * , const char * , int , nk_flags )
@@ -17117,10 +17113,10 @@ NK_API void nk_text ( struct nk_context * , const char * , int , nk_flags )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_text`](../ui.lm2#L4669):**
 
 ```lm2
-ui\nuklear\nk_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_text(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17135,13 +17131,13 @@ ui\nuklear\nk_text(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `nk_flags` | Параметр исходного C-объявления. |
-| `arg5` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `arg4` | `c.nk_flags` | — |
+| `arg5` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_text_colored ( struct nk_context * , const char * , int , nk_flags , struct nk_color )
@@ -17149,10 +17145,10 @@ NK_API void nk_text_colored ( struct nk_context * , const char * , int , nk_flag
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_text_colored`](../ui.lm2#L3310):**
 
 ```lm2
-ui\nuklear\nk_text_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+ui\nuklear\nk_text_colored(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17167,11 +17163,11 @@ ui\nuklear\nk_text_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
 
 ```c
 NK_API void nk_text_wrap ( struct nk_context * , const char * , int )
@@ -17179,10 +17175,10 @@ NK_API void nk_text_wrap ( struct nk_context * , const char * , int )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_text_wrap`](../ui.lm2#L5279):**
 
 ```lm2
-ui\nuklear\nk_text_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_text_wrap(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17197,12 +17193,12 @@ ui\nuklear\nk_text_wrap(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_text_wrap_colored ( struct nk_context * , const char * , int , struct nk_color )
@@ -17210,10 +17206,10 @@ NK_API void nk_text_wrap_colored ( struct nk_context * , const char * , int , st
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_text_wrap_colored`](../ui.lm2#L4586):**
 
 ```lm2
-ui\nuklear\nk_text_wrap_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_text_wrap_colored(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17228,9 +17224,9 @@ ui\nuklear\nk_text_wrap_colored(arg1 := input_arg1; arg2 := input_arg2; arg3 := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_text_edit *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_text_edit_26c8e0974e` | — |
 
 ```c
 NK_API nk_bool nk_textedit_cut ( struct nk_text_edit * )
@@ -17238,10 +17234,10 @@ NK_API nk_bool nk_textedit_cut ( struct nk_text_edit * )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_textedit_cut`](../ui.lm2#L1758):**
 
 ```lm2
-ui\nuklear\nk_textedit_cut(arg1 := input_arg1)
+ui\nuklear\nk_textedit_cut(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17256,11 +17252,11 @@ ui\nuklear\nk_textedit_cut(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_text_edit *` | Параметр исходного C-объявления. |
-| `where` | `int` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_text_edit_26c8e0974e` | — |
+| `where` | `int` | — |
+| `len` | `int` | — |
 
 ```c
 NK_API void nk_textedit_delete ( struct nk_text_edit * , int where , int len )
@@ -17268,10 +17264,10 @@ NK_API void nk_textedit_delete ( struct nk_text_edit * , int where , int len )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_textedit_delete`](../ui.lm2#L7528):**
 
 ```lm2
-ui\nuklear\nk_textedit_delete(arg1 := input_arg1; where := input_where; len := input_len)
+ui\nuklear\nk_textedit_delete(input_arg1 input_where input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17286,9 +17282,9 @@ ui\nuklear\nk_textedit_delete(arg1 := input_arg1; where := input_where; len := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_text_edit *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_text_edit_26c8e0974e` | — |
 
 ```c
 NK_API void nk_textedit_delete_selection ( struct nk_text_edit * )
@@ -17296,10 +17292,10 @@ NK_API void nk_textedit_delete_selection ( struct nk_text_edit * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_textedit_delete_selection`](../ui.lm2#L1766):**
 
 ```lm2
-ui\nuklear\nk_textedit_delete_selection(arg1 := input_arg1)
+ui\nuklear\nk_textedit_delete_selection(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17314,9 +17310,9 @@ ui\nuklear\nk_textedit_delete_selection(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_text_edit *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_text_edit_26c8e0974e` | — |
 
 ```c
 NK_API void nk_textedit_free ( struct nk_text_edit * )
@@ -17324,10 +17320,10 @@ NK_API void nk_textedit_free ( struct nk_text_edit * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_textedit_free`](../ui.lm2#L1771):**
 
 ```lm2
-ui\nuklear\nk_textedit_free(arg1 := input_arg1)
+ui\nuklear\nk_textedit_free(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17342,11 +17338,11 @@ ui\nuklear\nk_textedit_free(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_text_edit *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_allocator *` | Параметр исходного C-объявления. |
-| `size` | `nk_size` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_text_edit_26c8e0974e` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_allocator_9391326308` | — |
+| `size` | `c.nk_size` | — |
 
 ```c
 NK_API void nk_textedit_init ( struct nk_text_edit * , const struct nk_allocator * , nk_size size )
@@ -17354,10 +17350,10 @@ NK_API void nk_textedit_init ( struct nk_text_edit * , const struct nk_allocator
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_textedit_init`](../ui.lm2#L7502):**
 
 ```lm2
-ui\nuklear\nk_textedit_init(arg1 := input_arg1; arg2 := input_arg2; size := input_size)
+ui\nuklear\nk_textedit_init(input_arg1 input_arg2 input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17372,9 +17368,9 @@ ui\nuklear\nk_textedit_init(arg1 := input_arg1; arg2 := input_arg2; size := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_text_edit *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_text_edit_26c8e0974e` | — |
 
 ```c
 NK_API void nk_textedit_init_default ( struct nk_text_edit * )
@@ -17384,10 +17380,10 @@ NK_API void nk_textedit_init_default ( struct nk_text_edit * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_textedit_init_default`](../ui.lm2#L1777):**
 
 ```lm2
-ui\nuklear\nk_textedit_init_default(arg1 := input_arg1)
+ui\nuklear\nk_textedit_init_default(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17400,11 +17396,11 @@ ui\nuklear\nk_textedit_init_default(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_text_edit *` | Параметр исходного C-объявления. |
-| `memory` | `void *` | Параметр исходного C-объявления. |
-| `size` | `nk_size` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_text_edit_26c8e0974e` | — |
+| `memory` | `@` | — |
+| `size` | `c.nk_size` | — |
 
 ```c
 NK_API void nk_textedit_init_fixed ( struct nk_text_edit * , void * memory , nk_size size )
@@ -17412,10 +17408,10 @@ NK_API void nk_textedit_init_fixed ( struct nk_text_edit * , void * memory , nk_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_textedit_init_fixed`](../ui.lm2#L7541):**
 
 ```lm2
-ui\nuklear\nk_textedit_init_fixed(arg1 := input_arg1; memory := input_memory; size := input_size)
+ui\nuklear\nk_textedit_init_fixed(input_arg1 input_memory input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17430,11 +17426,11 @@ ui\nuklear\nk_textedit_init_fixed(arg1 := input_arg1; memory := input_memory; si
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_text_edit *` | Параметр исходного C-объявления. |
-| `arg2` | `char const *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_text_edit_26c8e0974e` | — |
+| `arg2` | `c.lmx_graphics_nuklear_char_const_75cf0d9cb9` | — |
+| `len` | `int` | — |
 
 ```c
 NK_API nk_bool nk_textedit_paste ( struct nk_text_edit * , char const * , int len )
@@ -17442,10 +17438,10 @@ NK_API nk_bool nk_textedit_paste ( struct nk_text_edit * , char const * , int le
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_textedit_paste`](../ui.lm2#L7489):**
 
 ```lm2
-ui\nuklear\nk_textedit_paste(arg1 := input_arg1; arg2 := input_arg2; len := input_len)
+ui\nuklear\nk_textedit_paste(input_arg1 input_arg2 input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17460,9 +17456,9 @@ ui\nuklear\nk_textedit_paste(arg1 := input_arg1; arg2 := input_arg2; len := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_text_edit *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_text_edit_26c8e0974e` | — |
 
 ```c
 NK_API void nk_textedit_redo ( struct nk_text_edit * )
@@ -17470,10 +17466,10 @@ NK_API void nk_textedit_redo ( struct nk_text_edit * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_textedit_redo`](../ui.lm2#L1782):**
 
 ```lm2
-ui\nuklear\nk_textedit_redo(arg1 := input_arg1)
+ui\nuklear\nk_textedit_redo(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17488,9 +17484,9 @@ ui\nuklear\nk_textedit_redo(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_text_edit *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_text_edit_26c8e0974e` | — |
 
 ```c
 NK_API void nk_textedit_select_all ( struct nk_text_edit * )
@@ -17498,10 +17494,10 @@ NK_API void nk_textedit_select_all ( struct nk_text_edit * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_textedit_select_all`](../ui.lm2#L1787):**
 
 ```lm2
-ui\nuklear\nk_textedit_select_all(arg1 := input_arg1)
+ui\nuklear\nk_textedit_select_all(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17516,11 +17512,11 @@ ui\nuklear\nk_textedit_select_all(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_text_edit *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
-| `total_len` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_text_edit_26c8e0974e` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `total_len` | `int` | — |
 
 ```c
 NK_API void nk_textedit_text ( struct nk_text_edit * , const char * , int total_len )
@@ -17528,10 +17524,10 @@ NK_API void nk_textedit_text ( struct nk_text_edit * , const char * , int total_
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_textedit_text`](../ui.lm2#L7515):**
 
 ```lm2
-ui\nuklear\nk_textedit_text(arg1 := input_arg1; arg2 := input_arg2; total_len := input_total_len)
+ui\nuklear\nk_textedit_text(input_arg1 input_arg2 input_total_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17546,9 +17542,9 @@ ui\nuklear\nk_textedit_text(arg1 := input_arg1; arg2 := input_arg2; total_len :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_text_edit *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_text_edit_26c8e0974e` | — |
 
 ```c
 NK_API void nk_textedit_undo ( struct nk_text_edit * )
@@ -17556,10 +17552,10 @@ NK_API void nk_textedit_undo ( struct nk_text_edit * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_textedit_undo`](../ui.lm2#L1792):**
 
 ```lm2
-ui\nuklear\nk_textedit_undo(arg1 := input_arg1)
+ui\nuklear\nk_textedit_undo(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17574,10 +17570,10 @@ ui\nuklear\nk_textedit_undo(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `const char *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
 
 ```c
 NK_API void nk_tooltip ( struct nk_context * , const char * )
@@ -17605,10 +17601,10 @@ bounds = nk_widget_bounds(ctx);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_tooltip`](../ui.lm2#L5965):**
 
 ```lm2
-ui\nuklear\nk_tooltip(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_tooltip(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17623,10 +17619,10 @@ ui\nuklear\nk_tooltip(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `width` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `width` | `float` | — |
 
 ```c
 NK_API nk_bool nk_tooltip_begin ( struct nk_context * , float width )
@@ -17634,10 +17630,10 @@ NK_API nk_bool nk_tooltip_begin ( struct nk_context * , float width )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_tooltip_begin`](../ui.lm2#L6377):**
 
 ```lm2
-ui\nuklear\nk_tooltip_begin(arg1 := input_arg1; width := input_width)
+ui\nuklear\nk_tooltip_begin(input_arg1 input_width)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17652,12 +17648,12 @@ ui\nuklear\nk_tooltip_begin(arg1 := input_arg1; width := input_width)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `float` | Параметр исходного C-объявления. |
-| `arg3` | `enum nk_tooltip_pos` | Параметр исходного C-объявления. |
-| `arg4` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `float` | — |
+| `arg3` | `c.lmx_graphics_nuklear_enum_nk_tooltip_pos_824dba957d` | — |
+| `arg4` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API nk_bool nk_tooltip_begin_offset ( struct nk_context * , float , enum nk_tooltip_pos , struct nk_vec2 )
@@ -17665,10 +17661,10 @@ NK_API nk_bool nk_tooltip_begin_offset ( struct nk_context * , float , enum nk_t
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_tooltip_begin_offset`](../ui.lm2#L6405):**
 
 ```lm2
-ui\nuklear\nk_tooltip_begin_offset(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+ui\nuklear\nk_tooltip_begin_offset(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17683,9 +17679,9 @@ ui\nuklear\nk_tooltip_begin_offset(arg1 := input_arg1; arg2 := input_arg2; arg3 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_tooltip_end ( struct nk_context * )
@@ -17693,10 +17689,10 @@ NK_API void nk_tooltip_end ( struct nk_context * )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_tooltip_end`](../ui.lm2#L1588):**
 
 ```lm2
-ui\nuklear\nk_tooltip_end(arg1 := input_arg1)
+ui\nuklear\nk_tooltip_end(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17711,12 +17707,12 @@ ui\nuklear\nk_tooltip_end(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `text` | `const char *` | Параметр исходного C-объявления. |
-| `position` | `enum nk_tooltip_pos` | Параметр исходного C-объявления. |
-| `offset` | `struct nk_vec2` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `text` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `position` | `c.lmx_graphics_nuklear_enum_nk_tooltip_pos_824dba957d` | — |
+| `offset` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
 
 ```c
 NK_API void nk_tooltip_offset ( struct nk_context * ctx , const char * text , enum nk_tooltip_pos position , struct nk_vec2 offset )
@@ -17744,10 +17740,10 @@ if (nk_input_is_mouse_hovering_rect(in, bounds)) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_tooltip_offset`](../ui.lm2#L6065):**
 
 ```lm2
-ui\nuklear\nk_tooltip_offset(ctx := input_ctx; text := input_text; position := input_position; offset := input_offset)
+ui\nuklear\nk_tooltip_offset(input_ctx input_text input_position input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17762,13 +17758,13 @@ ui\nuklear\nk_tooltip_offset(ctx := input_ctx; text := input_text; position := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `NK_PRINTF_FORMAT_STRING const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_NK_PRINTF_FORMAT_STRING_readonly_char_875c2b9b3a` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 NK_API void nk_tooltipf ( struct nk_context * , NK_PRINTF_FORMAT_STRING const char * , ... ) NK_PRINTF_VARARG_FUNC ( 2 )
@@ -17776,7 +17772,7 @@ NK_API void nk_tooltipf ( struct nk_context * , NK_PRINTF_FORMAT_STRING const ch
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `nk_tooltipf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 **Фрагмент исходного примера:**
 
@@ -17808,15 +17804,15 @@ nk_layout_row_dynamic(ctx, 100, 1);
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_tooltip_pos` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `arg4` | `NK_PRINTF_FORMAT_STRING const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_tooltip_pos_824dba957d` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `arg4` | `c.lmx_graphics_nuklear_NK_PRINTF_FORMAT_STRING_readonly_char_875c2b9b3a` | — |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 NK_API void nk_tooltipf_offset ( struct nk_context * , enum nk_tooltip_pos , struct nk_vec2 , NK_PRINTF_FORMAT_STRING const char * , ... ) NK_PRINTF_VARARG_FUNC ( 4 )
@@ -17824,7 +17820,7 @@ NK_API void nk_tooltipf_offset ( struct nk_context * , enum nk_tooltip_pos , str
 
 **Native result:** `void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `nk_tooltipf_offset`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
 Источник: [nuklear.h:3847](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3847)
 
@@ -17836,11 +17832,11 @@ NK_API void nk_tooltipf_offset ( struct nk_context * , enum nk_tooltip_pos , str
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `NK_PRINTF_FORMAT_STRING const char *` | Параметр исходного C-объявления. |
-| `arg3` | `va_list` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_NK_PRINTF_FORMAT_STRING_readonly_char_875c2b9b3a` | — |
+| `arg3` | `c.va_list` | — |
 
 ```c
 NK_API void nk_tooltipfv ( struct nk_context * , NK_PRINTF_FORMAT_STRING const char * , va_list ) NK_PRINTF_VALIST_FUNC ( 2 )
@@ -17848,10 +17844,10 @@ NK_API void nk_tooltipfv ( struct nk_context * , NK_PRINTF_FORMAT_STRING const c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_tooltipfv`](../ui.lm2#L5508):**
 
 ```lm2
-ui\nuklear\nk_tooltipfv(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_tooltipfv(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17866,13 +17862,13 @@ ui\nuklear\nk_tooltipfv(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_ar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_tooltip_pos` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_vec2` | Параметр исходного C-объявления. |
-| `arg4` | `NK_PRINTF_FORMAT_STRING const char *` | Параметр исходного C-объявления. |
-| `arg5` | `va_list` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_tooltip_pos_824dba957d` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | — |
+| `arg4` | `c.lmx_graphics_nuklear_NK_PRINTF_FORMAT_STRING_readonly_char_875c2b9b3a` | — |
+| `arg5` | `c.va_list` | — |
 
 ```c
 NK_API void nk_tooltipfv_offset ( struct nk_context * , enum nk_tooltip_pos , struct nk_vec2 , NK_PRINTF_FORMAT_STRING const char * , va_list ) NK_PRINTF_VALIST_FUNC ( 4 )
@@ -17880,10 +17876,10 @@ NK_API void nk_tooltipfv_offset ( struct nk_context * , enum nk_tooltip_pos , st
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_tooltipfv_offset`](../ui.lm2#L6116):**
 
 ```lm2
-ui\nuklear\nk_tooltipfv_offset(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+ui\nuklear\nk_tooltipfv_offset(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17898,17 +17894,17 @@ ui\nuklear\nk_tooltipfv_offset(arg1 := input_arg1; arg2 := input_arg2; arg3 := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_tree_type` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_image` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `initial_state` | `enum nk_collapse_states` | Параметр исходного C-объявления. |
-| `selected` | `nk_bool *` | Параметр исходного C-объявления. |
-| `hash` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `seed` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_tree_type_ba2daf8224` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `initial_state` | `c.lmx_graphics_nuklear_enum_nk_collapse_states_07921afd11` | — |
+| `selected` | `@c.nk_bool` | — |
+| `hash` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `seed` | `int` | — |
 
 ```c
 NK_API nk_bool nk_tree_element_image_push_hashed ( struct nk_context * , enum nk_tree_type , struct nk_image , const char * title , enum nk_collapse_states initial_state , nk_bool * selected , const char * hash , int len , int seed )
@@ -17916,10 +17912,10 @@ NK_API nk_bool nk_tree_element_image_push_hashed ( struct nk_context * , enum nk
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_tree_element_image_push_hashed`](../ui.lm2#L3673):**
 
 ```lm2
-ui\nuklear\nk_tree_element_image_push_hashed(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; title := input_title; initial_state := input_initial_state; selected := input_selected; hash := input_hash; len := input_len; seed := input_seed)
+ui\nuklear\nk_tree_element_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_selected input_hash input_len input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17934,9 +17930,9 @@ ui\nuklear\nk_tree_element_image_push_hashed(arg1 := input_arg1; arg2 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_tree_element_pop ( struct nk_context * )
@@ -17964,10 +17960,10 @@ nk_tree_pop(ctx);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_tree_element_pop`](../ui.lm2#L1593):**
 
 ```lm2
-ui\nuklear\nk_tree_element_pop(arg1 := input_arg1)
+ui\nuklear\nk_tree_element_pop(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -17982,16 +17978,16 @@ ui\nuklear\nk_tree_element_pop(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_tree_type` | Параметр исходного C-объявления. |
-| `title` | `const char *` | Параметр исходного C-объявления. |
-| `initial_state` | `enum nk_collapse_states` | Параметр исходного C-объявления. |
-| `selected` | `nk_bool *` | Параметр исходного C-объявления. |
-| `hash` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `int` | Параметр исходного C-объявления. |
-| `seed` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_tree_type_ba2daf8224` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `initial_state` | `c.lmx_graphics_nuklear_enum_nk_collapse_states_07921afd11` | — |
+| `selected` | `@c.nk_bool` | — |
+| `hash` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `len` | `int` | — |
+| `seed` | `int` | — |
 
 ```c
 NK_API nk_bool nk_tree_element_push_hashed ( struct nk_context * , enum nk_tree_type , const char * title , enum nk_collapse_states initial_state , nk_bool * selected , const char * hash , int len , int seed )
@@ -17999,10 +17995,10 @@ NK_API nk_bool nk_tree_element_push_hashed ( struct nk_context * , enum nk_tree_
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_tree_element_push_hashed`](../ui.lm2#L4463):**
 
 ```lm2
-ui\nuklear\nk_tree_element_push_hashed(arg1 := input_arg1; arg2 := input_arg2; title := input_title; initial_state := input_initial_state; selected := input_selected; hash := input_hash; len := input_len; seed := input_seed)
+ui\nuklear\nk_tree_element_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_selected input_hash input_len input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18017,14 +18013,14 @@ ui\nuklear\nk_tree_element_push_hashed(arg1 := input_arg1; arg2 := input_arg2; t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_tree_type` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_image` | Параметр исходного C-объявления. |
-| `title` | `const char *` | [in] \| Этикетка напечатана в заголовке дерева |
-| `initial_state` | `enum nk_collapse_states` | Параметр исходного C-объявления. |
-| `hash` | `const char *` | [in] \| Блок memory или string для генерации ID из |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_tree_type_ba2daf8224` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Этикетка напечатана в заголовке дерева |
+| `initial_state` | `c.lmx_graphics_nuklear_enum_nk_collapse_states_07921afd11` | — |
+| `hash` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Блок memory или string для генерации ID из |
 | `len` | `int` | [in] \| Размер переданного блока memory или string в __hash__ |
 | `seed` | `int` | [in] \| Начальное значение, если эта function вызывается в цикле или по умолчанию равна `0`. |
 
@@ -18039,10 +18035,10 @@ parameter | Описание
 
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`nk_tree_image_push_hashed`](../ui.lm2#L3469):**
 
 ```lm2
-ui\nuklear\nk_tree_image_push_hashed(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; title := input_title; initial_state := input_initial_state; hash := input_hash; len := input_len; seed := input_seed)
+ui\nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_hash input_len input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18055,9 +18051,9 @@ ui\nuklear\nk_tree_image_push_hashed(arg1 := input_arg1; arg2 := input_arg2; arg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_tree_pop ( struct nk_context * )
@@ -18090,10 +18086,10 @@ if (nk_tree_state_push(ctx, NK_TREE_TAB, "EDIT", &state)) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_tree_pop`](../ui.lm2#L1599):**
 
 ```lm2
-ui\nuklear\nk_tree_pop(arg1 := input_arg1)
+ui\nuklear\nk_tree_pop(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18106,13 +18102,13 @@ ui\nuklear\nk_tree_pop(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_tree_type` | Параметр исходного C-объявления. |
-| `title` | `const char *` | [in] \| Этикетка напечатана в заголовке дерева |
-| `initial_state` | `enum nk_collapse_states` | Параметр исходного C-объявления. |
-| `hash` | `const char *` | [in] \| Блок memory или string для генерации ID из |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_tree_type_ba2daf8224` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Этикетка напечатана в заголовке дерева |
+| `initial_state` | `c.lmx_graphics_nuklear_enum_nk_collapse_states_07921afd11` | — |
+| `hash` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Блок memory или string для генерации ID из |
 | `len` | `int` | [in] \| Размер переданного блока memory или string в __hash__ |
 | `seed` | `int` | [in] \| Начальное значение, если эта function вызывается в цикле или по умолчанию равна `0`. |
 
@@ -18127,10 +18123,10 @@ parameter | Описание
 
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`nk_tree_push_hashed`](../ui.lm2#L6022):**
 
 ```lm2
-ui\nuklear\nk_tree_push_hashed(arg1 := input_arg1; arg2 := input_arg2; title := input_title; initial_state := input_initial_state; hash := input_hash; len := input_len; seed := input_seed)
+ui\nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_hash input_len input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18143,13 +18139,13 @@ ui\nuklear\nk_tree_push_hashed(arg1 := input_arg1; arg2 := input_arg2; title := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_tree_type` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_image` | Параметр исходного C-объявления. |
-| `title` | `const char *` | [in] \| Этикетка напечатана в заголовке дерева |
-| `state` | `enum nk_collapse_states *` | [in] \| Постоянное состояние для обновления |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_tree_type_ba2daf8224` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_image_354a4121ab` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Этикетка напечатана в заголовке дерева |
+| `state` | `c.lmx_graphics_nuklear_enum_nk_collapse_states_35d9745952` | [in] \| Постоянное состояние для обновления |
 
 ```c
 NK_API nk_bool nk_tree_state_image_push ( struct nk_context * , enum nk_tree_type , struct nk_image , const char * title , enum nk_collapse_states * state )
@@ -18162,10 +18158,10 @@ parameter | Описание
 
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
-**Форма вызова:**
+**Форма вызова [`nk_tree_state_image_push`](../ui.lm2#L5023):**
 
 ```lm2
-ui\nuklear\nk_tree_state_image_push(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; title := input_title; state := input_state)
+ui\nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18178,9 +18174,9 @@ ui\nuklear\nk_tree_state_image_push(arg1 := input_arg1; arg2 := input_arg2; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_tree_state_pop ( struct nk_context * )
@@ -18193,10 +18189,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_tree_state_pop`](../ui.lm2#L1605):**
 
 ```lm2
-ui\nuklear\nk_tree_state_pop(arg1 := input_arg1)
+ui\nuklear\nk_tree_state_pop(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18209,12 +18205,12 @@ ui\nuklear\nk_tree_state_pop(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_tree_type` | Параметр исходного C-объявления. |
-| `title` | `const char *` | [in] \| Этикетка напечатана в заголовке дерева |
-| `state` | `enum nk_collapse_states *` | [in] \| Постоянное состояние для обновления |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_tree_type_ba2daf8224` | — |
+| `title` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Этикетка напечатана в заголовке дерева |
+| `state` | `c.lmx_graphics_nuklear_enum_nk_collapse_states_35d9745952` | [in] \| Постоянное состояние для обновления |
 
 ```c
 NK_API nk_bool nk_tree_state_push ( struct nk_context * , enum nk_tree_type , const char * title , enum nk_collapse_states * state )
@@ -18247,10 +18243,10 @@ if (nk_tree_state_push(ctx, NK_TREE_TAB, "FILE", &state)) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_tree_state_push`](../ui.lm2#L5061):**
 
 ```lm2
-ui\nuklear\nk_tree_state_push(arg1 := input_arg1; arg2 := input_arg2; title := input_title; state := input_state)
+ui\nuklear\nk_tree_state_push(input_arg1 input_arg2 input_title input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18263,13 +18259,13 @@ ui\nuklear\nk_tree_state_push(arg1 := input_arg1; arg2 := input_arg2; title := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `struct nk_vec2 *` | Параметр исходного C-объявления. |
-| `r` | `struct nk_rect` | Параметр исходного C-объявления. |
-| `pad_x` | `float` | Параметр исходного C-объявления. |
-| `pad_y` | `float` | Параметр исходного C-объявления. |
-| `arg5` | `enum nk_heading` | Параметр исходного C-объявления. |
+| `result` | `c.lmx_graphics_nuklear_struct_nk_vec2_a13b29af90` | — |
+| `r` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | — |
+| `pad_x` | `float` | — |
+| `pad_y` | `float` | — |
+| `arg5` | `c.lmx_graphics_nuklear_enum_nk_heading_65b24fa1c8` | — |
 
 ```c
 NK_API void nk_triangle_from_direction ( struct nk_vec2 * result , struct nk_rect r , float pad_x , float pad_y , enum nk_heading )
@@ -18277,10 +18273,10 @@ NK_API void nk_triangle_from_direction ( struct nk_vec2 * result , struct nk_rec
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_triangle_from_direction`](../ui.lm2#L7558):**
 
 ```lm2
-ui\nuklear\nk_triangle_from_direction(result := input_result; r := input_r; pad_x := input_pad_x; pad_y := input_pad_y; arg5 := input_arg5)
+ui\nuklear\nk_triangle_from_direction(input_result input_r input_pad_x input_pad_y input_arg5)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18295,13 +18291,13 @@ ui\nuklear\nk_triangle_from_direction(result := input_result; r := input_r; pad_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const char *` | Параметр исходного C-объявления. |
-| `length` | `int` | Параметр исходного C-объявления. |
-| `index` | `int` | Параметр исходного C-объявления. |
-| `unicode` | `nk_rune *` | Параметр исходного C-объявления. |
-| `len` | `int *` | Параметр исходного C-объявления. |
+| `buffer` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `length` | `int` | — |
+| `index` | `int` | — |
+| `unicode` | `@c.nk_rune` | — |
+| `len` | `@int` | — |
 
 ```c
 NK_API const char * nk_utf_at ( const char * buffer , int length , int index , nk_rune * unicode , int * len )
@@ -18309,10 +18305,10 @@ NK_API const char * nk_utf_at ( const char * buffer , int length , int index , n
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`nk_utf_at`](../ui.lm2#L2106):**
 
 ```lm2
-ui\nuklear\nk_utf_at(buffer := input_buffer; length := input_length; index := input_index; unicode := input_unicode; len := input_len)
+ui\nuklear\nk_utf_at(input_buffer input_length input_index input_unicode input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18327,11 +18323,11 @@ ui\nuklear\nk_utf_at(buffer := input_buffer; length := input_length; index := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `arg2` | `nk_rune *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg2` | `@c.nk_rune` | — |
+| `arg3` | `int` | — |
 
 ```c
 NK_API int nk_utf_decode ( const char * , nk_rune * , int )
@@ -18339,10 +18335,10 @@ NK_API int nk_utf_decode ( const char * , nk_rune * , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_utf_decode`](../ui.lm2#L2120):**
 
 ```lm2
-ui\nuklear\nk_utf_decode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_utf_decode(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18357,11 +18353,11 @@ ui\nuklear\nk_utf_decode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `nk_rune` | Параметр исходного C-объявления. |
-| `arg2` | `char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.nk_rune` | — |
+| `arg2` | `@char` | — |
+| `arg3` | `int` | — |
 
 ```c
 NK_API int nk_utf_encode ( nk_rune , char * , int )
@@ -18369,10 +18365,10 @@ NK_API int nk_utf_encode ( nk_rune , char * , int )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_utf_encode`](../ui.lm2#L7630):**
 
 ```lm2
-ui\nuklear\nk_utf_encode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+ui\nuklear\nk_utf_encode(input_arg1 input_arg2 input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18387,10 +18383,10 @@ ui\nuklear\nk_utf_encode(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const char *` | Параметр исходного C-объявления. |
-| `byte_len` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `byte_len` | `int` | — |
 
 ```c
 NK_API int nk_utf_len ( const char * , int byte_len )
@@ -18398,10 +18394,10 @@ NK_API int nk_utf_len ( const char * , int byte_len )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`nk_utf_len`](../ui.lm2#L2072):**
 
 ```lm2
-ui\nuklear\nk_utf_len(arg1 := input_arg1; byte_len := input_byte_len)
+ui\nuklear\nk_utf_len(input_arg1 input_byte_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18416,11 +18412,11 @@ ui\nuklear\nk_utf_len(arg1 := input_arg1; byte_len := input_byte_len)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `prefix` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
 
 ```c
 NK_API void nk_value_bool ( struct nk_context * , const char * prefix , int )
@@ -18428,10 +18424,10 @@ NK_API void nk_value_bool ( struct nk_context * , const char * prefix , int )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_value_bool`](../ui.lm2#L5291):**
 
 ```lm2
-ui\nuklear\nk_value_bool(arg1 := input_arg1; prefix := input_prefix; arg3 := input_arg3)
+ui\nuklear\nk_value_bool(input_arg1 input_prefix input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18446,11 +18442,11 @@ ui\nuklear\nk_value_bool(arg1 := input_arg1; prefix := input_prefix; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `prefix` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_value_color_byte ( struct nk_context * , const char * prefix , struct nk_color )
@@ -18458,10 +18454,10 @@ NK_API void nk_value_color_byte ( struct nk_context * , const char * prefix , st
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_value_color_byte`](../ui.lm2#L4371):**
 
 ```lm2
-ui\nuklear\nk_value_color_byte(arg1 := input_arg1; prefix := input_prefix; arg3 := input_arg3)
+ui\nuklear\nk_value_color_byte(input_arg1 input_prefix input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18476,11 +18472,11 @@ ui\nuklear\nk_value_color_byte(arg1 := input_arg1; prefix := input_prefix; arg3 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `prefix` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_value_color_float ( struct nk_context * , const char * prefix , struct nk_color )
@@ -18488,10 +18484,10 @@ NK_API void nk_value_color_float ( struct nk_context * , const char * prefix , s
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_value_color_float`](../ui.lm2#L4378):**
 
 ```lm2
-ui\nuklear\nk_value_color_float(arg1 := input_arg1; prefix := input_prefix; arg3 := input_arg3)
+ui\nuklear\nk_value_color_float(input_arg1 input_prefix input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18506,11 +18502,11 @@ ui\nuklear\nk_value_color_float(arg1 := input_arg1; prefix := input_prefix; arg3
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `struct nk_color` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `prefix` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `c.lmx_graphics_nuklear_struct_nk_color_33ab143f71` | — |
 
 ```c
 NK_API void nk_value_color_hex ( struct nk_context * , const char * prefix , struct nk_color )
@@ -18518,10 +18514,10 @@ NK_API void nk_value_color_hex ( struct nk_context * , const char * prefix , str
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_value_color_hex`](../ui.lm2#L4385):**
 
 ```lm2
-ui\nuklear\nk_value_color_hex(arg1 := input_arg1; prefix := input_prefix; arg3 := input_arg3)
+ui\nuklear\nk_value_color_hex(input_arg1 input_prefix input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18536,11 +18532,11 @@ ui\nuklear\nk_value_color_hex(arg1 := input_arg1; prefix := input_prefix; arg3 :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `float` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `prefix` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `float` | — |
 
 ```c
 NK_API void nk_value_float ( struct nk_context * , const char * prefix , float )
@@ -18548,10 +18544,10 @@ NK_API void nk_value_float ( struct nk_context * , const char * prefix , float )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_value_float`](../ui.lm2#L5001):**
 
 ```lm2
-ui\nuklear\nk_value_float(arg1 := input_arg1; prefix := input_prefix; arg3 := input_arg3)
+ui\nuklear\nk_value_float(input_arg1 input_prefix input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18566,11 +18562,11 @@ ui\nuklear\nk_value_float(arg1 := input_arg1; prefix := input_prefix; arg3 := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `prefix` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `int` | — |
 
 ```c
 NK_API void nk_value_int ( struct nk_context * , const char * prefix , int )
@@ -18578,10 +18574,10 @@ NK_API void nk_value_int ( struct nk_context * , const char * prefix , int )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_value_int`](../ui.lm2#L5298):**
 
 ```lm2
-ui\nuklear\nk_value_int(arg1 := input_arg1; prefix := input_prefix; arg3 := input_arg3)
+ui\nuklear\nk_value_int(input_arg1 input_prefix input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18596,11 +18592,11 @@ ui\nuklear\nk_value_int(arg1 := input_arg1; prefix := input_prefix; arg3 := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_context *` | Параметр исходного C-объявления. |
-| `prefix` | `const char *` | Параметр исходного C-объявления. |
-| `arg3` | `unsigned int` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
+| `prefix` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | — |
+| `arg3` | `unsigned` | — |
 
 ```c
 NK_API void nk_value_uint ( struct nk_context * , const char * prefix , unsigned int )
@@ -18608,10 +18604,10 @@ NK_API void nk_value_uint ( struct nk_context * , const char * prefix , unsigned
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_value_uint`](../ui.lm2#L4551):**
 
 ```lm2
-ui\nuklear\nk_value_uint(arg1 := input_arg1; prefix := input_prefix; arg3 := input_arg3)
+ui\nuklear\nk_value_uint(input_arg1 input_prefix input_arg3)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18626,10 +18622,10 @@ ui\nuklear\nk_value_uint(arg1 := input_arg1; prefix := input_prefix; arg3 := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `float` | Параметр исходного C-объявления. |
-| `y` | `float` | Параметр исходного C-объявления. |
+| `x` | `float` | — |
+| `y` | `float` | — |
 
 ```c
 NK_API struct nk_vec2 nk_vec2 ( float x , float y )
@@ -18657,10 +18653,10 @@ if (!nk_begin(ctx, "Canvas", nk_rect(x, y, width, height), NK_WINDOW_NO_SCROLLBA
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_vec2`](../ui.lm2#L1916):**
 
 ```lm2
-ui\nuklear\nk_vec2(x := input_x; y := input_y)
+ui\nuklear\nk_vec2(input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18675,10 +18671,10 @@ ui\nuklear\nk_vec2(x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `int` | Параметр исходного C-объявления. |
-| `y` | `int` | Параметр исходного C-объявления. |
+| `x` | `int` | — |
+| `y` | `int` | — |
 
 ```c
 NK_API struct nk_vec2 nk_vec2i ( int x , int y )
@@ -18686,10 +18682,10 @@ NK_API struct nk_vec2 nk_vec2i ( int x , int y )
 
 **Native result:** `struct nk_vec2`.
 
-**Форма вызова:**
+**Форма вызова [`nk_vec2i`](../ui.lm2#L2017):**
 
 ```lm2
-ui\nuklear\nk_vec2i(x := input_x; y := input_y)
+ui\nuklear\nk_vec2i(input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18704,9 +18700,9 @@ ui\nuklear\nk_vec2i(x := input_x; y := input_y)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xy` | `const int *` | Параметр исходного C-объявления. |
+| `xy` | `c.lmx_graphics_nuklear_readonly_int_1ad4c48c44` | — |
 
 ```c
 NK_API struct nk_vec2 nk_vec2iv ( const int * xy )
@@ -18714,10 +18710,10 @@ NK_API struct nk_vec2 nk_vec2iv ( const int * xy )
 
 **Native result:** `struct nk_vec2`.
 
-**Форма вызова:**
+**Форма вызова [`nk_vec2iv`](../ui.lm2#L980):**
 
 ```lm2
-ui\nuklear\nk_vec2iv(xy := input_xy)
+ui\nuklear\nk_vec2iv(input_xy)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18732,9 +18728,9 @@ ui\nuklear\nk_vec2iv(xy := input_xy)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xy` | `const float *` | Параметр исходного C-объявления. |
+| `xy` | `c.lmx_graphics_nuklear_readonly_float_7bdea4d9cd` | — |
 
 ```c
 NK_API struct nk_vec2 nk_vec2v ( const float * xy )
@@ -18742,10 +18738,10 @@ NK_API struct nk_vec2 nk_vec2v ( const float * xy )
 
 **Native result:** `struct nk_vec2`.
 
-**Форма вызова:**
+**Форма вызова [`nk_vec2v`](../ui.lm2#L925):**
 
 ```lm2
-ui\nuklear\nk_vec2v(xy := input_xy)
+ui\nuklear\nk_vec2v(input_xy)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18760,10 +18756,10 @@ ui\nuklear\nk_vec2v(xy := input_xy)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `struct nk_rect *` | Параметр исходного C-объявления. |
-| `arg2` | `const struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_struct_nk_rect_205783d739` | — |
+| `arg2` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | — |
 
 ```c
 NK_API enum nk_widget_layout_states nk_widget ( struct nk_rect * , const struct nk_context * )
@@ -18791,10 +18787,10 @@ static void
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_widget`](../ui.lm2#L7225):**
 
 ```lm2
-ui\nuklear\nk_widget(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_widget(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18809,9 +18805,9 @@ ui\nuklear\nk_widget(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | — |
 
 ```c
 NK_API struct nk_rect nk_widget_bounds ( const struct nk_context * )
@@ -18839,10 +18835,10 @@ if (nk_contextual_begin(ctx, 0, nk_vec2(100, 300), bounds)) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_widget_bounds`](../ui.lm2#L1055):**
 
 ```lm2
-ui\nuklear\nk_widget_bounds(arg1 := input_arg1)
+ui\nuklear\nk_widget_bounds(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18857,9 +18853,9 @@ ui\nuklear\nk_widget_bounds(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_widget_disable_begin ( struct nk_context * ctx )
@@ -18887,10 +18883,10 @@ if (nk_tree_push(ctx, NK_TREE_TAB, "Widgets", NK_MINIMIZED))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_widget_disable_begin`](../ui.lm2#L1628):**
 
 ```lm2
-ui\nuklear\nk_widget_disable_begin(ctx := input_ctx)
+ui\nuklear\nk_widget_disable_begin(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18905,9 +18901,9 @@ ui\nuklear\nk_widget_disable_begin(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | Параметр исходного C-объявления. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | — |
 
 ```c
 NK_API void nk_widget_disable_end ( struct nk_context * ctx )
@@ -18935,10 +18931,10 @@ if (nk_tree_push(ctx, NK_TREE_NODE, "Button", NK_MINIMIZED))
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_widget_disable_end`](../ui.lm2#L1633):**
 
 ```lm2
-ui\nuklear\nk_widget_disable_end(ctx := input_ctx)
+ui\nuklear\nk_widget_disable_end(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18953,11 +18949,11 @@ ui\nuklear\nk_widget_disable_end(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_buttons` | Параметр исходного C-объявления. |
-| `down` | `nk_bool` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_buttons_17fc69ec8a` | — |
+| `down` | `c.nk_bool` | — |
 
 ```c
 NK_API nk_bool nk_widget_has_mouse_click_down ( const struct nk_context * , enum nk_buttons , nk_bool down )
@@ -18965,10 +18961,10 @@ NK_API nk_bool nk_widget_has_mouse_click_down ( const struct nk_context * , enum
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_widget_has_mouse_click_down`](../ui.lm2#L2168):**
 
 ```lm2
-ui\nuklear\nk_widget_has_mouse_click_down(arg1 := input_arg1; arg2 := input_arg2; down := input_down)
+ui\nuklear\nk_widget_has_mouse_click_down(input_arg1 input_arg2 input_down)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -18983,9 +18979,9 @@ ui\nuklear\nk_widget_has_mouse_click_down(arg1 := input_arg1; arg2 := input_arg2
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | — |
 
 ```c
 NK_API float nk_widget_height ( const struct nk_context * )
@@ -18993,10 +18989,10 @@ NK_API float nk_widget_height ( const struct nk_context * )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`nk_widget_height`](../ui.lm2#L1087):**
 
 ```lm2
-ui\nuklear\nk_widget_height(arg1 := input_arg1)
+ui\nuklear\nk_widget_height(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19011,9 +19007,9 @@ ui\nuklear\nk_widget_height(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | — |
 
 ```c
 NK_API nk_bool nk_widget_is_hovered ( const struct nk_context * )
@@ -19021,10 +19017,10 @@ NK_API nk_bool nk_widget_is_hovered ( const struct nk_context * )
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_widget_is_hovered`](../ui.lm2#L1078):**
 
 ```lm2
-ui\nuklear\nk_widget_is_hovered(arg1 := input_arg1)
+ui\nuklear\nk_widget_is_hovered(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19039,10 +19035,10 @@ ui\nuklear\nk_widget_is_hovered(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
-| `arg2` | `enum nk_buttons` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | — |
+| `arg2` | `c.lmx_graphics_nuklear_enum_nk_buttons_17fc69ec8a` | — |
 
 ```c
 NK_API nk_bool nk_widget_is_mouse_clicked ( const struct nk_context * , enum nk_buttons )
@@ -19050,10 +19046,10 @@ NK_API nk_bool nk_widget_is_mouse_clicked ( const struct nk_context * , enum nk_
 
 **Native result:** `nk_bool`.
 
-**Форма вызова:**
+**Форма вызова [`nk_widget_is_mouse_clicked`](../ui.lm2#L2361):**
 
 ```lm2
-ui\nuklear\nk_widget_is_mouse_clicked(arg1 := input_arg1; arg2 := input_arg2)
+ui\nuklear\nk_widget_is_mouse_clicked(input_arg1 input_arg2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19068,9 +19064,9 @@ ui\nuklear\nk_widget_is_mouse_clicked(arg1 := input_arg1; arg2 := input_arg2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | — |
 
 ```c
 NK_API struct nk_vec2 nk_widget_position ( const struct nk_context * )
@@ -19078,10 +19074,10 @@ NK_API struct nk_vec2 nk_widget_position ( const struct nk_context * )
 
 **Native result:** `struct nk_vec2`.
 
-**Форма вызова:**
+**Форма вызова [`nk_widget_position`](../ui.lm2#L1064):**
 
 ```lm2
-ui\nuklear\nk_widget_position(arg1 := input_arg1)
+ui\nuklear\nk_widget_position(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19096,9 +19092,9 @@ ui\nuklear\nk_widget_position(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | — |
 
 ```c
 NK_API struct nk_vec2 nk_widget_size ( const struct nk_context * )
@@ -19106,10 +19102,10 @@ NK_API struct nk_vec2 nk_widget_size ( const struct nk_context * )
 
 **Native result:** `struct nk_vec2`.
 
-**Форма вызова:**
+**Форма вызова [`nk_widget_size`](../ui.lm2#L1069):**
 
 ```lm2
-ui\nuklear\nk_widget_size(arg1 := input_arg1)
+ui\nuklear\nk_widget_size(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19124,9 +19120,9 @@ ui\nuklear\nk_widget_size(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `const struct nk_context *` | Параметр исходного C-объявления. |
+| `arg1` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | — |
 
 ```c
 NK_API float nk_widget_width ( const struct nk_context * )
@@ -19134,10 +19130,10 @@ NK_API float nk_widget_width ( const struct nk_context * )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`nk_widget_width`](../ui.lm2#L1092):**
 
 ```lm2
-ui\nuklear\nk_widget_width(arg1 := input_arg1)
+ui\nuklear\nk_widget_width(input_arg1)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19152,10 +19148,10 @@ ui\nuklear\nk_widget_width(arg1 := input_arg1)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна, которое нужно закрыть |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна, которое нужно закрыть |
 
 ```c
 NK_API void nk_window_close ( struct nk_context * ctx , const char * name )
@@ -19168,10 +19164,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_close`](../ui.lm2#L5988):**
 
 ```lm2
-ui\nuklear\nk_window_close(ctx := input_ctx; name := input_name)
+ui\nuklear\nk_window_close(input_ctx input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19184,11 +19180,11 @@ ui\nuklear\nk_window_close(ctx := input_ctx; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна, которое нужно закрыть |
-| `state` | `enum nk_collapse_states` | [in] \| значение из раздела nk_collapse_states |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна, которое нужно закрыть |
+| `state` | `c.lmx_graphics_nuklear_enum_nk_collapse_states_07921afd11` | [in] \| значение из раздела nk_collapse_states |
 
 ```c
 NK_API void nk_window_collapse ( struct nk_context * ctx , const char * name , enum nk_collapse_states state )
@@ -19201,10 +19197,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_collapse`](../ui.lm2#L4948):**
 
 ```lm2
-ui\nuklear\nk_window_collapse(ctx := input_ctx; name := input_name; state := input_state)
+ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19217,11 +19213,11 @@ ui\nuklear\nk_window_collapse(ctx := input_ctx; name := input_name; state := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна, которое нужно свернуть или развернуть. |
-| `state` | `enum nk_collapse_states` | [in] \| значение из раздела nk_collapse_states, в которое должно быть помещено окно |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна, которое нужно свернуть или развернуть. |
+| `state` | `c.lmx_graphics_nuklear_enum_nk_collapse_states_07921afd11` | [in] \| значение из раздела nk_collapse_states, в которое должно быть помещено окно |
 | `cond` | `int` | [in] \| условие, которое должно быть выполнено, чтобы фактически зафиксировать изменение состояния коллапса |
 
 ```c
@@ -19235,10 +19231,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_collapse_if`](../ui.lm2#L3995):**
 
 ```lm2
-ui\nuklear\nk_window_collapse_if(ctx := input_ctx; name := input_name; state := input_state; cond := input_cond)
+ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19251,10 +19247,10 @@ ui\nuklear\nk_window_collapse_if(ctx := input_ctx; name := input_name; state := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна |
 
 ```c
 NK_API struct nk_window * nk_window_find ( const struct nk_context * ctx , const char * name )
@@ -19273,10 +19269,10 @@ parameter | Описание
 
 **Результат:** структура `nk_window`, указывающая на идентифицированное окно, или NULL, если окно с данным именем не найдено
 
-**Форма вызова:**
+**Форма вызова [`nk_window_find`](../ui.lm2#L2253):**
 
 ```lm2
-ui\nuklear\nk_window_find(ctx := input_ctx; name := input_name)
+ui\nuklear\nk_window_find(input_ctx input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19289,9 +19285,9 @@ ui\nuklear\nk_window_find(ctx := input_ctx; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API struct nk_rect nk_window_get_bounds ( const struct nk_context * ctx )
@@ -19336,10 +19332,10 @@ if (nk_contextual_begin(ctx, 0, nk_vec2(100, 220), nk_window_get_bounds(ctx))) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_get_bounds`](../ui.lm2#L1145):**
 
 ```lm2
-ui\nuklear\nk_window_get_bounds(ctx := input_ctx)
+ui\nuklear\nk_window_get_bounds(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19352,9 +19348,9 @@ ui\nuklear\nk_window_get_bounds(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API struct nk_command_buffer * nk_window_get_canvas ( const struct nk_context * ctx )
@@ -19398,10 +19394,10 @@ canvas_end(struct nk_context *ctx, struct nk_canvas *canvas)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_get_canvas`](../ui.lm2#L1104):**
 
 ```lm2
-ui\nuklear\nk_window_get_canvas(ctx := input_ctx)
+ui\nuklear\nk_window_get_canvas(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19414,9 +19410,9 @@ ui\nuklear\nk_window_get_canvas(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API struct nk_rect nk_window_get_content_region ( const struct nk_context * ctx )
@@ -19461,10 +19457,10 @@ Parameter | Описание
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_get_content_region`](../ui.lm2#L1154):**
 
 ```lm2
-ui\nuklear\nk_window_get_content_region(ctx := input_ctx)
+ui\nuklear\nk_window_get_content_region(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19477,9 +19473,9 @@ ui\nuklear\nk_window_get_content_region(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API struct nk_vec2 nk_window_get_content_region_max ( const struct nk_context * ctx )
@@ -19504,10 +19500,10 @@ struct nk_vec2 nk_window_get_content_region_max(struct nk_context *ctx);
 Parameter | Описание
 ------------|-----------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`nk_window_get_content_region_max`](../ui.lm2#L1167):**
 
 ```lm2
-ui\nuklear\nk_window_get_content_region_max(ctx := input_ctx)
+ui\nuklear\nk_window_get_content_region_max(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19520,9 +19516,9 @@ ui\nuklear\nk_window_get_content_region_max(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`.  возвращает структуру `nk_vec2` с верхним левым положением экрана (без offset полосы прокрутки) видимого пространства внутри текущего окна |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`.  возвращает структуру `nk_vec2` с верхним левым положением экрана (без offset полосы прокрутки) видимого пространства внутри текущего окна |
 
 ```c
 NK_API struct nk_vec2 nk_window_get_content_region_min ( const struct nk_context * ctx )
@@ -19545,10 +19541,10 @@ struct nk_vec2 nk_window_get_content_region_min(struct nk_context *ctx);
 Parameter | Описание
 ------------|-----------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`nk_window_get_content_region_min`](../ui.lm2#L1177):**
 
 ```lm2
-ui\nuklear\nk_window_get_content_region_min(ctx := input_ctx)
+ui\nuklear\nk_window_get_content_region_min(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19561,9 +19557,9 @@ ui\nuklear\nk_window_get_content_region_min(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API struct nk_vec2 nk_window_get_content_region_size ( const struct nk_context * ctx )
@@ -19588,10 +19584,10 @@ struct nk_vec2 nk_window_get_content_region_size(struct nk_context *ctx);
 Parameter | Описание
 ------------|-----------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`nk_window_get_content_region_size`](../ui.lm2#L1185):**
 
 ```lm2
-ui\nuklear\nk_window_get_content_region_size(ctx := input_ctx)
+ui\nuklear\nk_window_get_content_region_size(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19604,9 +19600,9 @@ ui\nuklear\nk_window_get_content_region_size(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API float nk_window_get_height ( const struct nk_context * ctx )
@@ -19631,10 +19627,10 @@ float nk_window_get_height(const struct nk_context *ctx);
 Parameter | Описание
 ------------|-----------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`nk_window_get_height`](../ui.lm2#L1250):**
 
 ```lm2
-ui\nuklear\nk_window_get_height(ctx := input_ctx)
+ui\nuklear\nk_window_get_height(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19647,9 +19643,9 @@ ui\nuklear\nk_window_get_height(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API struct nk_panel * nk_window_get_panel ( const struct nk_context * ctx )
@@ -19696,10 +19692,10 @@ if (nk_group_begin(ctx, it->name, NK_WINDOW_MOVABLE|NK_WINDOW_NO_SCROLLBAR|NK_WI
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_get_panel`](../ui.lm2#L1116):**
 
 ```lm2
-ui\nuklear\nk_window_get_panel(ctx := input_ctx)
+ui\nuklear\nk_window_get_panel(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19712,9 +19708,9 @@ ui\nuklear\nk_window_get_panel(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API struct nk_vec2 nk_window_get_position ( const struct nk_context * ctx )
@@ -19739,10 +19735,10 @@ struct nk_vec2 nk_window_get_position(const struct nk_context *ctx);
 Parameter | Описание
 ------------|-----------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`nk_window_get_position`](../ui.lm2#L1192):**
 
 ```lm2
-ui\nuklear\nk_window_get_position(ctx := input_ctx)
+ui\nuklear\nk_window_get_position(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19755,11 +19751,11 @@ ui\nuklear\nk_window_get_position(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `offset_x` | `nk_uint *` | [in] \| pointer на вывод offset по оси X (или NULL для игнорирования). |
-| `offset_y` | `nk_uint *` | [in] \| pointer на вывод offset по оси y (или NULL для игнорирования). |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `offset_x` | `@c.nk_uint` | [in] \| pointer на вывод offset по оси X (или NULL для игнорирования). |
+| `offset_y` | `@c.nk_uint` | [in] \| pointer на вывод offset по оси y (или NULL для игнорирования). |
 
 ```c
 NK_API void nk_window_get_scroll ( const struct nk_context * ctx , nk_uint * offset_x , nk_uint * offset_y )
@@ -19782,10 +19778,10 @@ void nk_window_get_scroll(struct nk_context *ctx, nk_uint *offset_x, nk_uint *of
 Parameter | Описание
 -------------|-----------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`nk_window_get_scroll`](../ui.lm2#L2402):**
 
 ```lm2
-ui\nuklear\nk_window_get_scroll(ctx := input_ctx; offset_x := input_offset_x; offset_y := input_offset_y)
+ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19798,9 +19794,9 @@ ui\nuklear\nk_window_get_scroll(ctx := input_ctx; offset_x := input_offset_x; of
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API struct nk_vec2 nk_window_get_size ( const struct nk_context * ctx )
@@ -19825,10 +19821,10 @@ struct nk_vec2 nk_window_get_size(const struct nk_context *ctx);
 Parameter | Описание
 ------------|-----------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`nk_window_get_size`](../ui.lm2#L1200):**
 
 ```lm2
-ui\nuklear\nk_window_get_size(ctx := input_ctx)
+ui\nuklear\nk_window_get_size(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19841,9 +19837,9 @@ ui\nuklear\nk_window_get_size(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API float nk_window_get_width ( const struct nk_context * ctx )
@@ -19868,10 +19864,10 @@ float nk_window_get_width(const struct nk_context *ctx);
 Parameter | Описание
 ------------|-----------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`nk_window_get_width`](../ui.lm2#L1257):**
 
 ```lm2
-ui\nuklear\nk_window_get_width(ctx := input_ctx)
+ui\nuklear\nk_window_get_width(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19884,9 +19880,9 @@ ui\nuklear\nk_window_get_width(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API nk_bool nk_window_has_focus ( const struct nk_context * ctx )
@@ -19909,10 +19905,10 @@ nk_bool nk_window_has_focus(const struct nk_context *ctx);
 Parameter | Описание
 ------------|-----------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`nk_window_has_focus`](../ui.lm2#L1223):**
 
 ```lm2
-ui\nuklear\nk_window_has_focus(ctx := input_ctx)
+ui\nuklear\nk_window_has_focus(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19925,10 +19921,10 @@ ui\nuklear\nk_window_has_focus(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна, которое вы хотите проверить, активно ли оно. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна, которое вы хотите проверить, активно ли оно. |
 
 ```c
 NK_API nk_bool nk_window_is_active ( const struct nk_context * ctx , const char * name )
@@ -19941,10 +19937,10 @@ parameter | Описание
 
 **Результат:** `true(1)`, если текущее окно активно, или `false(0)` окно не найдено или не активно.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_is_active`](../ui.lm2#L2267):**
 
 ```lm2
-ui\nuklear\nk_window_is_active(ctx := input_ctx; name := input_name)
+ui\nuklear\nk_window_is_active(input_ctx input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19957,9 +19953,9 @@ ui\nuklear\nk_window_is_active(ctx := input_ctx; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API nk_bool nk_window_is_any_hovered ( const struct nk_context * ctx )
@@ -19978,10 +19974,10 @@ nk_bool nk_window_is_any_hovered(struct nk_context*);
 parameter | Описание
 ------------|----------------------------------------------------------- `true(1)`, если наведено какое-либо окно, или `false(0)` в противном случае
 
-**Форма вызова:**
+**Форма вызова [`nk_window_is_any_hovered`](../ui.lm2#L1232):**
 
 ```lm2
-ui\nuklear\nk_window_is_any_hovered(ctx := input_ctx)
+ui\nuklear\nk_window_is_any_hovered(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -19994,10 +19990,10 @@ ui\nuklear\nk_window_is_any_hovered(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна, которое вы хотите проверить, закрыто ли оно. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна, которое вы хотите проверить, закрыто ли оно. |
 
 ```c
 NK_API nk_bool nk_window_is_closed ( const struct nk_context * ctx , const char * name )
@@ -20032,10 +20028,10 @@ Parameter | Описание
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_is_closed`](../ui.lm2#L2278):**
 
 ```lm2
-ui\nuklear\nk_window_is_closed(ctx := input_ctx; name := input_name)
+ui\nuklear\nk_window_is_closed(input_ctx input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -20048,10 +20044,10 @@ ui\nuklear\nk_window_is_closed(ctx := input_ctx; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна, которое вы хотите проверить, свернуто ли оно. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна, которое вы хотите проверить, свернуто ли оно. |
 
 ```c
 NK_API nk_bool nk_window_is_collapsed ( const struct nk_context * ctx , const char * name )
@@ -20070,10 +20066,10 @@ nk_bool nk_window_is_collapsed(struct nk_context *ctx, const char *name);
 parameter | Описание
 ------------|----------------------------------------------------------- `true(1)`, если текущее окно свернуто, и `false(0)`, если окно не найдено или не свернуто
 
-**Форма вызова:**
+**Форма вызова [`nk_window_is_collapsed`](../ui.lm2#L2289):**
 
 ```lm2
-ui\nuklear\nk_window_is_collapsed(ctx := input_ctx; name := input_name)
+ui\nuklear\nk_window_is_collapsed(input_ctx input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -20086,10 +20082,10 @@ ui\nuklear\nk_window_is_collapsed(ctx := input_ctx; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна, которое вы хотите проверить, скрыто ли оно. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна, которое вы хотите проверить, скрыто ли оно. |
 
 ```c
 NK_API nk_bool nk_window_is_hidden ( const struct nk_context * ctx , const char * name )
@@ -20108,10 +20104,10 @@ nk_bool nk_window_is_hidden(struct nk_context *ctx, const char *name);
 parameter | Описание
 ------------|----------------------------------------------------------- `true(1)`, если текущее окно скрыто или окно `false(0)` не найдено или не видно
 
-**Форма вызова:**
+**Форма вызова [`nk_window_is_hidden`](../ui.lm2#L2300):**
 
 ```lm2
-ui\nuklear\nk_window_is_hidden(ctx := input_ctx; name := input_name)
+ui\nuklear\nk_window_is_hidden(input_ctx input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -20124,9 +20120,9 @@ ui\nuklear\nk_window_is_hidden(ctx := input_ctx; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `const struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `ctx` | `c.lmx_graphics_nuklear_readonly_struct_nk_context_098c8c29ac` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
 
 ```c
 NK_API nk_bool nk_window_is_hovered ( const struct nk_context * ctx )
@@ -20149,10 +20145,10 @@ nk_bool nk_window_is_hovered(struct nk_context *ctx);
 Parameter | Описание
 ------------|-----------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`nk_window_is_hovered`](../ui.lm2#L1239):**
 
 ```lm2
-ui\nuklear\nk_window_is_hovered(ctx := input_ctx)
+ui\nuklear\nk_window_is_hovered(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -20165,11 +20161,11 @@ ui\nuklear\nk_window_is_hovered(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна для изменения положения и размера. |
-| `bounds` | `struct nk_rect` | [in] \| Должен указывать на структуру `nk_rect` с новой позицией и размером. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна для изменения положения и размера. |
+| `bounds` | `c.lmx_graphics_nuklear_struct_nk_rect_3955d26abc` | [in] \| Должен указывать на структуру `nk_rect` с новой позицией и размером. |
 
 ```c
 NK_API void nk_window_set_bounds ( struct nk_context * ctx , const char * name , struct nk_rect bounds )
@@ -20182,10 +20178,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_set_bounds`](../ui.lm2#L5812):**
 
 ```lm2
-ui\nuklear\nk_window_set_bounds(ctx := input_ctx; name := input_name; bounds := input_bounds)
+ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -20198,10 +20194,10 @@ ui\nuklear\nk_window_set_bounds(ctx := input_ctx; name := input_name; bounds := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна, на котором необходимо установить фокус. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна, на котором необходимо установить фокус. |
 
 ```c
 NK_API void nk_window_set_focus ( struct nk_context * ctx , const char * name )
@@ -20214,10 +20210,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_set_focus`](../ui.lm2#L5996):**
 
 ```lm2
-ui\nuklear\nk_window_set_focus(ctx := input_ctx; name := input_name)
+ui\nuklear\nk_window_set_focus(input_ctx input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -20230,11 +20226,11 @@ ui\nuklear\nk_window_set_focus(ctx := input_ctx; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна для изменения обеих позиций |
-| `pos` | `struct nk_vec2` | [in] \| Должен указывать на структуру `nk_vec2` с новой позицией. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна для изменения обеих позиций |
+| `pos` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | [in] \| Должен указывать на структуру `nk_vec2` с новой позицией. |
 
 ```c
 NK_API void nk_window_set_position ( struct nk_context * ctx , const char * name , struct nk_vec2 pos )
@@ -20247,10 +20243,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_set_position`](../ui.lm2#L3633):**
 
 ```lm2
-ui\nuklear\nk_window_set_position(ctx := input_ctx; name := input_name; pos := input_pos)
+ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -20263,11 +20259,11 @@ ui\nuklear\nk_window_set_position(ctx := input_ctx; name := input_name; pos := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `offset_x` | `nk_uint` | [in] \| offset по оси X для прокрутки |
-| `offset_y` | `nk_uint` | [in] \| offset y для прокрутки |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `offset_x` | `c.nk_uint` | [in] \| offset по оси X для прокрутки |
+| `offset_y` | `c.nk_uint` | [in] \| offset y для прокрутки |
 
 ```c
 NK_API void nk_window_set_scroll ( struct nk_context * ctx , nk_uint offset_x , nk_uint offset_y )
@@ -20290,10 +20286,10 @@ void nk_window_set_scroll(struct nk_context *ctx, nk_uint offset_x, nk_uint offs
 Parameter | Описание
 -------------|-----------------------------------------------------------
 
-**Форма вызова:**
+**Форма вызова [`nk_window_set_scroll`](../ui.lm2#L6295):**
 
 ```lm2
-ui\nuklear\nk_window_set_scroll(ctx := input_ctx; offset_x := input_offset_x; offset_y := input_offset_y)
+ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -20306,11 +20302,11 @@ ui\nuklear\nk_window_set_scroll(ctx := input_ctx; offset_x := input_offset_x; of
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна для изменения размера окна |
-| `size` | `struct nk_vec2` | [in] \| Должен указывать на структуру `nk_vec2` с новым размером окна. |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна для изменения размера окна |
+| `size` | `c.lmx_graphics_nuklear_struct_nk_vec2_a9115f8bb2` | [in] \| Должен указывать на структуру `nk_vec2` с новым размером окна. |
 
 ```c
 NK_API void nk_window_set_size ( struct nk_context * ctx , const char * name , struct nk_vec2 size )
@@ -20323,10 +20319,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_set_size`](../ui.lm2#L3647):**
 
 ```lm2
-ui\nuklear\nk_window_set_size(ctx := input_ctx; name := input_name; size := input_size)
+ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -20339,11 +20335,11 @@ ui\nuklear\nk_window_set_size(ctx := input_ctx; name := input_name; size := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна, которое нужно свернуть или развернуть. |
-| `state` | `enum nk_show_states` | [in] \| состояние с видимым или скрытым, чтобы изменить окно с помощью |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна, которое нужно свернуть или развернуть. |
+| `state` | `c.lmx_graphics_nuklear_enum_nk_show_states_c4ed1ff809` | [in] \| состояние с видимым или скрытым, чтобы изменить окно с помощью |
 
 ```c
 NK_API void nk_window_show ( struct nk_context * ctx , const char * name , enum nk_show_states state )
@@ -20356,10 +20352,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_show`](../ui.lm2#L4516):**
 
 ```lm2
-ui\nuklear\nk_window_show(ctx := input_ctx; name := input_name; state := input_state)
+ui\nuklear\nk_window_show(input_ctx input_name input_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -20372,11 +20368,11 @@ ui\nuklear\nk_window_show(ctx := input_ctx; name := input_name; state := input_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `struct nk_context *` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
-| `name` | `const char *` | [in] \| Идентификатор окна, которое нужно скрыть или показать |
-| `state` | `enum nk_show_states` | [in] \| состояние с видимым или скрытым, чтобы изменить окно с помощью |
+| `ctx` | `c.lmx_graphics_nuklear_struct_nk_context_9752d9137b` | [in] \| Должен указывать на ранее инициализированную структуру `nk_context`. |
+| `name` | `c.lmx_graphics_nuklear_readonly_char_a7fe26576f` | [in] \| Идентификатор окна, которое нужно скрыть или показать |
+| `state` | `c.lmx_graphics_nuklear_enum_nk_show_states_c4ed1ff809` | [in] \| состояние с видимым или скрытым, чтобы изменить окно с помощью |
 | `cond` | `int` | [in] \| условие, которое должно быть выполнено, чтобы фактически зафиксировать изменение состояния видимости |
 
 ```c
@@ -20390,10 +20386,10 @@ parameter | Описание
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`nk_window_show_if`](../ui.lm2#L3276):**
 
 ```lm2
-ui\nuklear\nk_window_show_if(ctx := input_ctx; name := input_name; state := input_state; cond := input_cond)
+ui\nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -44,7 +44,7 @@ C99Help_geospatial_h3:
             double: degrees
             return: double
             run:
-                return: geo\degsToRads(degrees := degrees)
+                return: geo\degsToRads(degrees)
     ---
     Tests:
         []char: file "geospatial_h3.help.lm2"
@@ -58,7 +58,7 @@ C99Help_geospatial_h3:
             return: int
             check:
                 double: input00_00 degrees
-                double: actual00 C99Help_geospatial_h3\Examples\usage\run(degrees := input00_00)
+                double: actual00 C99Help_geospatial_h3\Examples\usage\run(input00_00)
                 if: actual00 != (0.0)
                     return: 0
                 return: 1

@@ -27,8 +27,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 550 | 944 | 33 |
-| LMX функциональный | 460 | 579 | 11 |
+| LMX процедурный | 549 | 943 | 33 |
+| LMX функциональный | 458 | 577 | 11 |
 | Perl | <span style="color:#176233"><u>144</u></span> | 180 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -57,8 +57,8 @@ Example:
             return: (0; ""; "")
         []char: key []
         []char: value []
-        sys\resize(key; at)
-        sys\resize(value; length(text) - begin)
+        sys\resize(key at)
+        sys\resize(value, length(text) - begin)
         int: i 0
         while: i < at
             key[i] := text[i]
@@ -72,7 +72,7 @@ Example:
         return: (1; key; value)
 ```
 
-Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P16.lm3](source/lmx/procedural/P16.lm3). 550 непробельных символов; 33 непустых строк. Все объявления и Throws включены.
+Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P16.lm3](source/lmx/procedural/P16.lm3). 549 непробельных символов; 33 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -82,15 +82,15 @@ Example:
     return: @
     run:
         throws: copy(@byteText\throws) copy(@atLeast\throws) copy(@capture\throws) copy(@RxThenOperand\then\throws) copy(@wholeMatch\throws) copy(@captureValue\throws)
-        @: parsed wholeMatch(byteText(text); then(patterns := (capture("key"; (asciiLetter atLeast 1)) "=" capture("value"; (asciiDigit atLeast 1)))))
+        @: parsed wholeMatch(byteText(text), then(patterns := (capture("key", (asciiLetter atLeast 1)) "=" capture("value", (asciiDigit atLeast 1)))))
         if: parsed\present = 0
             return: (0; ""; "")
-        @: key captureValue(parsed\value; "key")
-        @: value captureValue(parsed\value; "value")
+        @: key captureValue(parsed\value "key")
+        @: value captureValue(parsed\value "value")
         return: (1; \key\value; \value\value)
 ```
 
-[Полный исходник](source/lmx/P16.lm3). 460 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P16.lm3). 458 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

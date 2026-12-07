@@ -27,10 +27,10 @@
 
 - [`net\cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L2834)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L2834):**
 
   ```lm2
-  net\cute_net\cn_error_failure(details := input_details)
+  net\cute_net\cn_error_failure(input_details)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -41,7 +41,7 @@
 
 - [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L3201)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L3201):**
 
   ```lm2
   net\cute_net\cn_error_success()
@@ -55,10 +55,10 @@
 
 - [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L2814)
 
-  **Форма вызова:**
+  **Форма вызова [`cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L2814):**
 
   ```lm2
-  net\cute_net\cn_is_error(result := input_result)
+  net\cute_net\cn_is_error(input_result)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -73,7 +73,7 @@
 
   **Результат:** номер версии
 
-  **Форма вызова:**
+  **Форма вызова [`enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L7135):**
 
   ```lm2
   net\enet\enet_linked_version()
@@ -87,10 +87,10 @@
 
 - [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L15257)
 
-  **Форма вызова:**
+  **Форма вызова [`err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L15257):**
 
   ```lm2
-  net\lwip\err_to_errno(err := input_err)
+  net\lwip\err_to_errno(input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,10 +101,10 @@
 
 - [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L15248)
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L15248):**
 
   ```lm2
-  net\lwip\lwip_strerr(err := input_err)
+  net\lwip\lwip_strerr(input_err)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -129,7 +129,7 @@
 
   Отключает ENet глобально. Должен вызываться при выходе из программы, инициализировавшей ENet.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L7175):**
 
   ```lm2
   net\enet\enet_deinitialize()
@@ -147,7 +147,7 @@
 
   **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L7159):**
 
   ```lm2
   net\enet\enet_initialize()
@@ -165,10 +165,10 @@
 
   **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L6679):**
 
   ```lm2
-  net\enet\enet_initialize_with_callbacks(version := input_version; inits := input_inits)
+  net\enet\enet_initialize_with_callbacks(input_version input_inits)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -181,7 +181,7 @@
 
   Использовать специальную воспроизводимую версию rand() для нечетких тестов?
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L20675):**
 
   ```lm2
   net\lwip\lwip_fuzz_rand()
@@ -195,10 +195,10 @@
 
 - [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L20612)
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L20612):**
 
   ```lm2
-  net\lwip\lwip_if_indextoname(ifindex := input_ifindex; ifname := input_ifname)
+  net\lwip\lwip_if_indextoname(input_ifindex input_ifname)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -209,10 +209,10 @@
 
 - [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L15289)
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L15289):**
 
   ```lm2
-  net\lwip\lwip_if_nametoindex(ifname := input_ifname)
+  net\lwip\lwip_if_nametoindex(input_ifname)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -225,7 +225,7 @@
 
   Инициализация модулей
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_init`](../../docs/core_catalog/bindings/net.lm2#L20793):**
 
   ```lm2
   net\lwip\lwip_init()
@@ -241,10 +241,10 @@
 
   Это может быть #определено для itoa() или snprintf(result, bufsize, "%d", Number) в зависимости от вашей платформы.
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L20582):**
 
   ```lm2
-  net\lwip\lwip_itoa(result := input_result; bufsize := input_bufsize; number := input_number)
+  net\lwip\lwip_itoa(input_result input_bufsize input_number)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -257,10 +257,10 @@
 
   Это может быть #определено для strnistr() в зависимости от вашей платформы.
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L16485):**
 
   ```lm2
-  net\lwip\lwip_strnistr(buffer := input_buffer; token := input_token; n := input_n)
+  net\lwip\lwip_strnistr(input_buffer input_token input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -273,10 +273,10 @@
 
   Это может быть #определено для strnstr() в зависимости от вашей платформы.
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L16493):**
 
   ```lm2
-  net\lwip\lwip_strnstr(buffer := input_buffer; token := input_token; n := input_n)
+  net\lwip\lwip_strnstr(input_buffer input_token input_n)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -287,10 +287,10 @@
 
 - [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15681)
 
-  **Форма вызова:**
+  **Форма вызова [`netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L15681):**
 
   ```lm2
-  net\lwip\netbuf_chain(head := input_head; tail := input_tail)
+  net\lwip\netbuf_chain(input_head input_tail)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -301,10 +301,10 @@
 
 - [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L17368)
 
-  **Форма вызова:**
+  **Форма вызова [`netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L17368):**
 
   ```lm2
-  net\lwip\netbuf_data(buf := input_buf; dataptr := input_dataptr; len := input_len)
+  net\lwip\netbuf_data(input_buf input_dataptr input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -315,10 +315,10 @@
 
 - [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L15661)
 
-  **Форма вызова:**
+  **Форма вызова [`netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L15661):**
 
   ```lm2
-  net\lwip\netbuf_delete(buf := input_buf)
+  net\lwip\netbuf_delete(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -329,10 +329,10 @@
 
 - [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L15666)
 
-  **Форма вызова:**
+  **Форма вызова [`netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L15666):**
 
   ```lm2
-  net\lwip\netbuf_first(buf := input_buf)
+  net\lwip\netbuf_first(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -345,7 +345,7 @@
 
   function сетевого buffer:
 
-  **Форма вызова:**
+  **Форма вызова [`netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L20622):**
 
   ```lm2
   net\lwip\netbuf_new()
@@ -359,10 +359,10 @@
 
 - [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L15653)
 
-  **Форма вызова:**
+  **Форма вызова [`netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L15653):**
 
   ```lm2
-  net\lwip\netbuf_next(buf := input_buf)
+  net\lwip\netbuf_next(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -373,10 +373,10 @@
 
 - [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L17342)
 
-  **Форма вызова:**
+  **Форма вызова [`netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L17342):**
 
   ```lm2
-  net\lwip\netbuf_ref(buf := input_buf; dataptr := input_dataptr; size := input_size)
+  net\lwip\netbuf_ref(input_buf input_dataptr input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,7 +389,7 @@
 
   Отображение статистики
 
-  **Форма вызова:**
+  **Форма вызова [`stats_display`](../../docs/core_catalog/bindings/net.lm2#L20868):**
 
   ```lm2
   net\lwip\stats_display()
@@ -403,10 +403,10 @@
 
 - [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L19265)
 
-  **Форма вызова:**
+  **Форма вызова [`stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L19265):**
 
   ```lm2
-  net\lwip\stats_display_proto(proto := input_proto; name := input_name)
+  net\lwip\stats_display_proto(input_proto input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -417,10 +417,10 @@
 
 - [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L16065)
 
-  **Форма вызова:**
+  **Форма вызова [`stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L16065):**
 
   ```lm2
-  net\lwip\stats_display_sys(sys := input_sys)
+  net\lwip\stats_display_sys(input_sys)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -433,7 +433,7 @@
 
   Статистика инициализации
 
-  **Форма вызова:**
+  **Форма вызова [`stats_init`](../../docs/core_catalog/bindings/net.lm2#L20874):**
 
   ```lm2
   net\lwip\stats_init()
@@ -449,7 +449,7 @@
 
   sys_prot_t sys_arch_protect(void)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L20666):**
 
   ```lm2
   net\lwip\sys_arch_protect()
@@ -467,10 +467,10 @@
 
   **Результат:** SYS_ARCH_TIMEOUT при timeout, любое другое значение при успехе
 
-  **Форма вызова:**
+  **Форма вызова [`sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L20555):**
 
   ```lm2
-  net\lwip\sys_arch_sem_wait(sem := input_sem; timeout := input_timeout)
+  net\lwip\sys_arch_sem_wait(input_sem input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -483,10 +483,10 @@
 
   void sys_arch_unprotect(sys_prot_t pval)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L16232):**
 
   ```lm2
-  net\lwip\sys_arch_unprotect(pval := input_pval)
+  net\lwip\sys_arch_unprotect(input_pval)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -497,7 +497,7 @@
 
 - [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L20879)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_init`](../../docs/core_catalog/bindings/net.lm2#L20879):**
 
   ```lm2
   net\lwip\sys_init()
@@ -513,7 +513,7 @@
 
   Тики/дрожания с момента включения питания.
 
-  **Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+  **Форма вызова `sys_jiffies`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
   Источник: [sys.h:442](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L442) · [sys.h:445](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L445)
 
@@ -523,10 +523,10 @@
 
   Поспать несколько мс. timeout не обрабатываются во время сна.
 
-  **Форма вызова:**
+  **Форма вызова [`sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L16254):**
 
   ```lm2
-  net\lwip\sys_msleep(ms := input_ms)
+  net\lwip\sys_msleep(input_ms)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -537,10 +537,10 @@
 
 - [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L21006)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L21006):**
 
   ```lm2
-  net\lwip\sys_mutex_lock(mutex := input_mutex)
+  net\lwip\sys_mutex_lock(input_mutex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -555,10 +555,10 @@
 
   **Результат:** ERR_OK в случае успеха, в противном случае еще один err_t.
 
-  **Форма вызова:**
+  **Форма вызова [`sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L20984):**
 
   ```lm2
-  net\lwip\sys_mutex_new(mutex := input_mutex)
+  net\lwip\sys_mutex_new(input_mutex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -569,10 +569,10 @@
 
 - [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21011)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21011):**
 
   ```lm2
-  net\lwip\sys_mutex_set_invalid(mutex := input_mutex)
+  net\lwip\sys_mutex_set_invalid(input_mutex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -583,10 +583,10 @@
 
 - [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L21016)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L21016):**
 
   ```lm2
-  net\lwip\sys_mutex_unlock(mutex := input_mutex)
+  net\lwip\sys_mutex_unlock(input_mutex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -597,10 +597,10 @@
 
 - [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L20993)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L20993):**
 
   ```lm2
-  net\lwip\sys_mutex_valid(mutex := input_mutex)
+  net\lwip\sys_mutex_valid(input_mutex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -613,7 +613,7 @@
 
   Время
 
-  **Форма вызова:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+  **Форма вызова `sys_now`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
   Источник: [sys_arch.c:734](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/contrib/ports/unix/port/sys_arch.c#L734) · [sys.h:453](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sys.h#L453)
 
@@ -623,10 +623,10 @@
 
   **Результат:** ERR_OK в случае успеха, в противном случае еще один err_t.
 
-  **Форма вызова:**
+  **Форма вызова [`sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L20568):**
 
   ```lm2
-  net\lwip\sys_sem_new(sem := input_sem; count := input_count)
+  net\lwip\sys_sem_new(input_sem input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -637,10 +637,10 @@
 
 - [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21039)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L21039):**
 
   ```lm2
-  net\lwip\sys_sem_set_invalid(sem := input_sem)
+  net\lwip\sys_sem_set_invalid(input_sem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -651,10 +651,10 @@
 
 - [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L21044)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L21044):**
 
   ```lm2
-  net\lwip\sys_sem_signal(sem := input_sem)
+  net\lwip\sys_sem_signal(input_sem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -665,10 +665,10 @@
 
 - [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L21026)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L21026):**
 
   ```lm2
-  net\lwip\sys_sem_valid(sem := input_sem)
+  net\lwip\sys_sem_valid(input_sem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -690,10 +690,10 @@
 
 - [`net\enet_free`](../../docs/core_catalog/bindings/net.lm2#L7184)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_free`](../../docs/core_catalog/bindings/net.lm2#L7184):**
 
   ```lm2
-  net\enet\enet_free(arg1 := input_arg1)
+  net\enet\enet_free(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -704,10 +704,10 @@
 
 - [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L7311)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L7311):**
 
   ```lm2
-  net\enet\enet_malloc(arg1 := input_arg1)
+  net\enet\enet_malloc(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -722,10 +722,10 @@
 
   **Результат:** pointer на выделенную memory/pointer NULL в случае ошибки
 
-  **Форма вызова:**
+  **Форма вызова [`mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L16183):**
 
   ```lm2
-  net\lwip\mem_calloc(count := input_count; size := input_size)
+  net\lwip\mem_calloc(input_count input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -736,24 +736,24 @@
 
 - [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L20925)
 
-  **Форма вызова:**
+  **Форма вызова [`mem_free`](../../docs/core_catalog/bindings/net.lm2#L20925):**
 
   ```lm2
-  net\lwip\mem_free(mem := input_mem)
+  net\lwip\mem_free(input_mem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mem.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L76)
+  Источник: [mem.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L76) · [mem.c:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/mem.c#L212)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_439a7381a42e9d3b).
 
 - [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L20917)
 
-  **Форма вызова:**
+  **Форма вызова [`mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L20917):**
 
   ```lm2
-  net\lwip\mem_free_callback(m := input_m)
+  net\lwip\mem_free_callback(input_m)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -764,7 +764,7 @@
 
 - [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L20810)
 
-  **Форма вызова:**
+  **Форма вызова [`mem_init`](../../docs/core_catalog/bindings/net.lm2#L20810):**
 
   ```lm2
   net\lwip\mem_init()
@@ -778,29 +778,29 @@
 
 - [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L16192)
 
-  **Форма вызова:**
+  **Форма вызова [`mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L16192):**
 
   ```lm2
-  net\lwip\mem_malloc(size := input_size)
+  net\lwip\mem_malloc(input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mem.h:74](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L74)
+  Источник: [mem.h:74](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L74) · [mem.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/mem.c#L188)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_cbe7736a80237456).
 
 - [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20409)
 
-  **Форма вызова:**
+  **Форма вызова [`mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20409):**
 
   ```lm2
-  net\lwip\mem_trim(mem := input_mem; size := input_size)
+  net\lwip\mem_trim(input_mem input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mem.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L73)
+  Источник: [mem.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/mem.h#L73) · [mem.c:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lwip/src/core/mem.c#L678)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_lwip.ru.md#method-capi_1643c0af6b43b612).
 
@@ -808,10 +808,10 @@
 
   Поместите элемент обратно в его пул.
 
-  **Форма вызова:**
+  **Форма вызова [`memp_free`](../../docs/core_catalog/bindings/net.lm2#L19741):**
 
   ```lm2
-  net\lwip\memp_free(type := input_type; mem := input_mem)
+  net\lwip\memp_free(input_type input_mem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -824,7 +824,7 @@
 
   Инициализирует встроенные пулы lwIP. Связанные function: memp_malloc, memp_free
 
-  **Форма вызова:**
+  **Форма вызова [`memp_init`](../../docs/core_catalog/bindings/net.lm2#L20816):**
 
   ```lm2
   net\lwip\memp_init()
@@ -838,10 +838,10 @@
 
 - [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L16202)
 
-  **Форма вызова:**
+  **Форма вызова [`memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L16202):**
 
   ```lm2
-  net\lwip\memp_malloc(type := input_type)
+  net\lwip\memp_malloc(input_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -852,10 +852,10 @@
 
 - [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L19729)
 
-  **Форма вызова:**
+  **Форма вызова [`memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L19729):**
 
   ```lm2
-  net\lwip\memp_malloc_fn(type := input_type; file := input_file; line := input_line)
+  net\lwip\memp_malloc_fn(input_type input_file input_line)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -866,10 +866,10 @@
 
 - [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L17354)
 
-  **Форма вызова:**
+  **Форма вызова [`netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L17354):**
 
   ```lm2
-  net\lwip\netbuf_alloc(buf := input_buf; size := input_size)
+  net\lwip\netbuf_alloc(input_buf input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -880,10 +880,10 @@
 
 - [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L15671)
 
-  **Форма вызова:**
+  **Форма вызова [`netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L15671):**
 
   ```lm2
-  net\lwip\netbuf_free(buf := input_buf)
+  net\lwip\netbuf_free(input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -894,10 +894,10 @@
 
 - [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L19243)
 
-  **Форма вызова:**
+  **Форма вызова [`stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L19243):**
 
   ```lm2
-  net\lwip\stats_display_mem(mem := input_mem; name := input_name)
+  net\lwip\stats_display_mem(input_mem input_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -908,10 +908,10 @@
 
 - [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L19254)
 
-  **Форма вызова:**
+  **Форма вызова [`stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L19254):**
 
   ```lm2
-  net\lwip\stats_display_memp(mem := input_mem; index := input_index)
+  net\lwip\stats_display_memp(input_mem input_index)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -922,10 +922,10 @@
 
 - [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L21001)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L21001):**
 
   ```lm2
-  net\lwip\sys_mutex_free(mutex := input_mutex)
+  net\lwip\sys_mutex_free(input_mutex)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -936,10 +936,10 @@
 
 - [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L21034)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L21034):**
 
   ```lm2
-  net\lwip\sys_sem_free(sem := input_sem)
+  net\lwip\sys_sem_free(input_sem)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -959,10 +959,10 @@
 
 - [`net\enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L7248)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L7248):**
 
   ```lm2
-  net\enet\enet_list_clear(arg1 := input_arg1)
+  net\enet\enet_list_clear(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -973,10 +973,10 @@
 
 - [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L6493)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L6493):**
 
   ```lm2
-  net\enet\enet_list_insert(arg1 := input_arg1; arg2 := input_arg2)
+  net\enet\enet_list_insert(input_arg1 input_arg2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -987,10 +987,10 @@
 
 - [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L6507)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L6507):**
 
   ```lm2
-  net\enet\enet_list_move(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  net\enet\enet_list_move(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1001,10 +1001,10 @@
 
 - [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L6442)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L6442):**
 
   ```lm2
-  net\enet\enet_list_remove(arg1 := input_arg1)
+  net\enet\enet_list_remove(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1015,10 +1015,10 @@
 
 - [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L7240)
 
-  **Форма вызова:**
+  **Форма вызова [`enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L7240):**
 
   ```lm2
-  net\enet\enet_list_size(arg1 := input_arg1)
+  net\enet\enet_list_size(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1031,10 +1031,10 @@
 
   **Результат:** SYS_ARCH_TIMEOUT по timeout, любое другое значение, если сообщение было получено
 
-  **Форма вызова:**
+  **Форма вызова [`sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L20541):**
 
   ```lm2
-  net\lwip\sys_arch_mbox_fetch(mbox := input_mbox; msg := input_msg; timeout := input_timeout)
+  net\lwip\sys_arch_mbox_fetch(input_mbox input_msg input_timeout)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1047,10 +1047,10 @@
 
   **Результат:** 0 (миллисекунды), если сообщение получено, или SYS_MBOX_EMPTY, если почтовый ящик пуст.
 
-  **Форма вызова:**
+  **Форма вызова [`sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L20526):**
 
   ```lm2
-  net\lwip\sys_arch_mbox_tryfetch(mbox := input_mbox; msg := input_msg)
+  net\lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1061,10 +1061,10 @@
 
 - [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L20967)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L20967):**
 
   ```lm2
-  net\lwip\sys_mbox_free(mbox := input_mbox)
+  net\lwip\sys_mbox_free(input_mbox)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1077,10 +1077,10 @@
 
   **Результат:** ERR_OK в случае успеха, в противном случае еще один err_t.
 
-  **Форма вызова:**
+  **Форма вызова [`sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L20485):**
 
   ```lm2
-  net\lwip\sys_mbox_new(mbox := input_mbox; size := input_size)
+  net\lwip\sys_mbox_new(input_mbox input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1091,10 +1091,10 @@
 
 - [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L20513)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L20513):**
 
   ```lm2
-  net\lwip\sys_mbox_post(mbox := input_mbox; msg := input_msg)
+  net\lwip\sys_mbox_post(input_mbox input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1105,10 +1105,10 @@
 
 - [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L20972)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L20972):**
 
   ```lm2
-  net\lwip\sys_mbox_set_invalid(mbox := input_mbox)
+  net\lwip\sys_mbox_set_invalid(input_mbox)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1119,10 +1119,10 @@
 
 - [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L20497)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L20497):**
 
   ```lm2
-  net\lwip\sys_mbox_trypost(mbox := input_mbox; msg := input_msg)
+  net\lwip\sys_mbox_trypost(input_mbox input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1133,10 +1133,10 @@
 
 - [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L20503)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L20503):**
 
   ```lm2
-  net\lwip\sys_mbox_trypost_fromisr(mbox := input_mbox; msg := input_msg)
+  net\lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1147,10 +1147,10 @@
 
 - [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L20959)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L20959):**
 
   ```lm2
-  net\lwip\sys_mbox_valid(mbox := input_mbox)
+  net\lwip\sys_mbox_valid(input_mbox)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1172,7 +1172,7 @@ Examples:
         @c.ENetList: arg1
         return: size_t
         run:
-            return: net\enet_list_size(arg1 := arg1)
+            return: net\enet_list_size(arg1)
 ```
 
 Нативные входы этого примера:
@@ -1205,7 +1205,7 @@ Examples:
 
   Возвращает время стены в миллисекундах. Его начальное значение не указано, если не установлено иное.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L7149):**
 
   ```lm2
   net\enet\enet_time_get()
@@ -1221,10 +1221,10 @@ Examples:
 
   Устанавливает текущее время стены в миллисекундах.
 
-  **Форма вызова:**
+  **Форма вызова [`enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L6471):**
 
   ```lm2
-  net\enet\enet_time_set(arg1 := input_arg1)
+  net\enet\enet_time_set(input_arg1)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1237,10 +1237,10 @@ Examples:
 
   callback таймера, которая вызывает cycl->handler() и перепланирует себя.
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L20908):**
 
   ```lm2
-  net\lwip\lwip_cyclic_timer(arg := input_arg)
+  net\lwip\lwip_cyclic_timer(input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1253,10 +1253,10 @@ Examples:
 
   Это может быть #определено для чего-то, существующего на вашей платформе. Цель этой function — сравнить memory с постоянным временем выполнения, чтобы предотвратить атаки по времени на различные части stack. Для этого, в отличие от memcmp(), она возвращает только: 0: равно!= 0: не равно.
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L17013):**
 
   ```lm2
-  net\lwip\lwip_memcmp_consttime(s1 := input_s1; s2 := input_s2; len := input_len)
+  net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1267,7 +1267,7 @@ Examples:
 
 - [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L20680)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L20680):**
 
   ```lm2
   net\lwip\sys_check_timeouts()
@@ -1283,7 +1283,7 @@ Examples:
 
   Перебазируйте время timeout на текущее время. Это необходимо, если sys_check_timeouts() не вызывалась в течение длительного времени (например, в целях экономии энергии), чтобы предотвратить вызов всех таймерных function этого периода.
 
-  **Форма вызова:**
+  **Форма вызова [`sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L20886):**
 
   ```lm2
   net\lwip\sys_restart_timeouts()
@@ -1297,10 +1297,10 @@ Examples:
 
 - [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L19956)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L19956):**
 
   ```lm2
-  net\lwip\sys_timeout(msecs := input_msecs; handler := input_handler; arg := input_arg)
+  net\lwip\sys_timeout(input_msecs input_handler input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1311,10 +1311,10 @@ Examples:
 
 - [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L19971)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L19971):**
 
   ```lm2
-  net\lwip\sys_timeout_debug(msecs := input_msecs; handler := input_handler; arg := input_arg; handler_name := input_handler_name)
+  net\lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1325,7 +1325,7 @@ Examples:
 
 - [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L20638)
 
-  **Форма вызова:**
+  **Форма вызова [`sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L20638):**
 
   ```lm2
   net\lwip\sys_timeouts_get_next_timeout()
@@ -1341,7 +1341,7 @@ Examples:
 
   Инициализируйте этот модуль
 
-  **Форма вызова:**
+  **Форма вызова [`sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L20892):**
 
   ```lm2
   net\lwip\sys_timeouts_init()
@@ -1357,7 +1357,7 @@ Examples:
 
   Возвращает время, оставшееся до наступления следующего timeout. Если timeout не поставлены в очередь, возвращается 0xffffffff.
 
-  **Форма вызова:**
+  **Форма вызова [`sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L20686):**
 
   ```lm2
   net\lwip\sys_timeouts_sleeptime()
@@ -1373,10 +1373,10 @@ Examples:
 
   Просмотрите список timeout (только для этой задачи) и удалите первую соответствующую запись (последующие записи остаются нетронутыми), даже если timeout еще не сработал.
 
-  **Форма вызова:**
+  **Форма вызова [`sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L19870):**
 
   ```lm2
-  net\lwip\sys_untimeout(handler := input_handler; arg := input_arg)
+  net\lwip\sys_untimeout(input_handler input_arg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1397,10 +1397,10 @@ Examples:
 
   **Результат:** n в сетевом byte order
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L16276):**
 
   ```lm2
-  net\lwip\lwip_htonl(x := input_x)
+  net\lwip\lwip_htonl(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1415,10 +1415,10 @@ Examples:
 
   **Результат:** n в сетевом byte order
 
-  **Форма вызова:**
+  **Форма вызова [`lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L16244):**
 
   ```lm2
-  net\lwip\lwip_htons(x := input_x)
+  net\lwip\lwip_htons(input_x)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

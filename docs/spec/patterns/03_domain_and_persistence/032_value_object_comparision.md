@@ -45,7 +45,7 @@ Demo:
         @: first (copy(money))
         @: second (copy(money))
         @: third (merge(money; immutable: (int: currency 978)))
-        return: equals(first; second; @MoneyFields\select) * 10 + equals(first; third; @MoneyFields\select)
+        return: equals(first, second, @MoneyFields\select) * 10 + equals(first, third, @MoneyFields\select)
 ```
 
 equals использует единственный общий выбор равенства и явно переданную проекцию MoneyFields. Проекция выбирает только cents/currency, вычисляется один раз для каждого достигнутого значения и возвращает целые поля. Общее equalFields не применяется ко всей Money-структуре вместо предметного отношения. run возвращает 10, как раньше; copy/merge копируют хранимые адреса; независимые изменяемые поля должны создаваться явно, а неизменяемые значения можно разделять. Профиль Money является частью клиента, алгоритм равенства — частью ядра.

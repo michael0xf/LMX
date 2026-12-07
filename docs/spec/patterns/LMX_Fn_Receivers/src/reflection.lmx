@@ -9,7 +9,7 @@ RxTypesInto:
     @[]@: output
     return: []@
     types:
-        sys\resize(output; length(source))
+        sys\resize(output, length(source))
         int: i 0
         while: i < length(source)
             output[i] := sys\typeof(source[i])
@@ -23,7 +23,7 @@ RxTypes:
     return: []@
     types:
         []@: output []
-        return: RxTypesInto\types(source; @output)
+        return: RxTypesInto\types(source, @output)
 
 # Internal physical-field fixture delegates to the same canonical algorithm.
 # It is not a separate public callable alias or a scalar-signature analyzer.

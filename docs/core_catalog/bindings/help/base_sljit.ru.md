@@ -4,15 +4,17 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_e89b0a52ecf8cbb8"></a>
 ## `sljit_alloc_memory`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `size` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `size` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void * sljit_alloc_memory ( struct sljit_compiler * compiler , sljit_s32 size )
@@ -22,10 +24,10 @@ SLJIT_API_FUNC_ATTRIBUTE void * sljit_alloc_memory ( struct sljit_compiler * com
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_alloc_memory`](../code.lm2#L931):**
 
 ```lm2
-code\jit\sljit\sljit_alloc_memory(compiler := input_compiler; size := input_size)
+code\jit\sljit\sljit_alloc_memory(input_compiler input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -38,11 +40,11 @@ code\jit\sljit\sljit_alloc_memory(compiler := input_compiler; size := input_size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start_size` | `sljit_uw` | Параметр исходного C-объявления. |
-| `max_size` | `sljit_uw` | Параметр исходного C-объявления. |
-| `allocator_data` | `void *` | Параметр исходного C-объявления. |
+| `start_size` | `c.sljit_uw` | — |
+| `max_size` | `c.sljit_uw` | — |
+| `allocator_data` | `@` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC sljit_allocate_stack ( sljit_uw start_size , sljit_uw max_size , void * allocator_data )
@@ -52,10 +54,10 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC sljit_allocate_stack ( 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_allocate_stack`](../code.lm2#L1964):**
 
 ```lm2
-code\jit\sljit\sljit_allocate_stack(start_size := input_start_size; max_size := input_max_size; allocator_data := input_allocator_data)
+code\jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_allocator_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,9 +70,9 @@ code\jit\sljit\sljit_allocate_stack(start_size := input_start_size; max_size := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
+| `type` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_cmp_info ( sljit_s32 type )
@@ -84,10 +86,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_cmp_info ( sljit_s32 type )
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_cmp_info`](../code.lm2#L889):**
 
 ```lm2
-code\jit\sljit\sljit_cmp_info(type := input_type)
+code\jit\sljit\sljit_cmp_info(input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -100,9 +102,9 @@ code\jit\sljit\sljit_cmp_info(type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE void * sljit_compiler_get_allocator_data ( struct sljit_compiler * compiler )
@@ -112,10 +114,10 @@ static SLJIT_INLINE void * sljit_compiler_get_allocator_data ( struct sljit_comp
 
 **Native result:** `SLJIT_INLINE void *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_compiler_get_allocator_data`](../code.lm2#L734):**
 
 ```lm2
-code\jit\sljit\sljit_compiler_get_allocator_data(compiler := input_compiler)
+code\jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,9 +130,9 @@ code\jit\sljit\sljit_compiler_get_allocator_data(compiler := input_compiler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE void * sljit_compiler_get_user_data ( struct sljit_compiler * compiler )
@@ -138,10 +140,10 @@ static SLJIT_INLINE void * sljit_compiler_get_user_data ( struct sljit_compiler 
 
 **Native result:** `SLJIT_INLINE void *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_compiler_get_user_data`](../code.lm2#L739):**
 
 ```lm2
-code\jit\sljit\sljit_compiler_get_user_data(compiler := input_compiler)
+code\jit\sljit\sljit_compiler_get_user_data(input_compiler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -156,10 +158,10 @@ code\jit\sljit\sljit_compiler_get_user_data(compiler := input_compiler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `user_data` | `void *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `user_data` | `@` | — |
 
 ```c
 static SLJIT_INLINE void sljit_compiler_set_user_data ( struct sljit_compiler * compiler , void * user_data )
@@ -169,10 +171,10 @@ static SLJIT_INLINE void sljit_compiler_set_user_data ( struct sljit_compiler * 
 
 **Native result:** `SLJIT_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_compiler_set_user_data`](../code.lm2#L1802):**
 
 ```lm2
-code\jit\sljit\sljit_compiler_set_user_data(compiler := input_compiler; user_data := input_user_data)
+code\jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -185,10 +187,10 @@ code\jit\sljit\sljit_compiler_set_user_data(compiler := input_compiler; user_dat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `verbose` | `FILE *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `verbose` | `@c.FILE` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_compiler_verbose ( struct sljit_compiler * compiler , FILE * verbose )
@@ -198,10 +200,10 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_compiler_verbose ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_compiler_verbose`](../code.lm2#L1831):**
 
 ```lm2
-code\jit\sljit\sljit_compiler_verbose(compiler := input_compiler; verbose := input_verbose)
+code\jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -214,9 +216,9 @@ code\jit\sljit\sljit_compiler_verbose(compiler := input_compiler; verbose := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `allocator_data` | `void *` | Параметр исходного C-объявления. |
+| `allocator_data` | `@` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_create_compiler ( void * allocator_data )
@@ -228,10 +230,10 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_create_compiler ( void * 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_create_compiler`](../code.lm2#L2035):**
 
 ```lm2
-code\jit\sljit\sljit_create_compiler(allocator_data := input_allocator_data)
+code\jit\sljit\sljit_create_compiler(input_allocator_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,12 +246,12 @@ code\jit\sljit\sljit_create_compiler(allocator_data := input_allocator_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `sljit_uw *` | Параметр исходного C-объявления. |
-| `size` | `sljit_uw` | Параметр исходного C-объявления. |
-| `options` | `sljit_s32` | Параметр исходного C-объявления. |
-| `allocator_data` | `void *` | Параметр исходного C-объявления. |
+| `buffer` | `@c.sljit_uw` | — |
+| `size` | `c.sljit_uw` | — |
+| `options` | `c.sljit_s32` | — |
+| `allocator_data` | `@` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_deserialize_compiler ( sljit_uw * buffer , sljit_uw size , sljit_s32 options , void * allocator_data )
@@ -269,10 +271,10 @@ allocator_data . укажите данные, специфичные для allo
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_deserialize_compiler`](../code.lm2#L1982):**
 
 ```lm2
-code\jit\sljit\sljit_deserialize_compiler(buffer := input_buffer; size := input_size; options := input_options; allocator_data := input_allocator_data)
+code\jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options input_allocator_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -285,11 +287,11 @@ code\jit\sljit\sljit_deserialize_compiler(buffer := input_buffer; size := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `alignment` | `sljit_s32` | Параметр исходного C-объявления. |
-| `buffers` | `struct sljit_read_only_buffer *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `alignment` | `c.sljit_s32` | — |
+| `buffers` | `c.lmx_base_sljit_struct_sljit_read_only_buffer_f59aae9795` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_aligned_label ( struct sljit_compiler * compiler , sljit_s32 alignment , struct sljit_read_only_buffer * buffers )
@@ -309,10 +311,10 @@ sljit_read_only_buffer_end_writing() .
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_aligned_label`](../code.lm2#L1263):**
 
 ```lm2
-code\jit\sljit\sljit_emit_aligned_label(compiler := input_compiler; alignment := input_alignment; buffers := input_buffers)
+code\jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buffers)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -325,12 +327,12 @@ code\jit\sljit\sljit_emit_aligned_label(compiler := input_compiler; alignment :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst_reg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `mem_reg` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst_reg` | `c.sljit_s32` | — |
+| `mem_reg` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_load ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 mem_reg )
@@ -351,10 +353,10 @@ flag: - (не изменяет flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_atomic_load`](../code.lm2#L1167):**
 
 ```lm2
-code\jit\sljit\sljit_emit_atomic_load(compiler := input_compiler; op := input_op; dst_reg := input_dst_reg; mem_reg := input_mem_reg)
+code\jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg input_mem_reg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -367,13 +369,13 @@ code\jit\sljit\sljit_emit_atomic_load(compiler := input_compiler; op := input_op
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src_reg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `mem_reg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `temp_reg` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `src_reg` | `c.sljit_s32` | — |
+| `mem_reg` | `c.sljit_s32` | — |
+| `temp_reg` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_store ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src_reg , sljit_s32 mem_reg , sljit_s32 temp_reg )
@@ -390,10 +392,10 @@ flag: ATOMIC_STORED, если установлен flag ATOMIC_STORED, это о
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_atomic_store`](../code.lm2#L1715):**
 
 ```lm2
-code\jit\sljit\sljit_emit_atomic_store(compiler := input_compiler; op := input_op; src_reg := input_src_reg; mem_reg := input_mem_reg; temp_reg := input_temp_reg)
+code\jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg input_mem_reg input_temp_reg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -406,11 +408,11 @@ code\jit\sljit\sljit_emit_atomic_store(compiler := input_compiler; op := input_o
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `arg_types` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `arg_types` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_call ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 arg_types )
@@ -422,10 +424,10 @@ flag: уничтожить все flag.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_call`](../code.lm2#L1466):**
 
 ```lm2
-code\jit\sljit\sljit_emit_call(compiler := input_compiler; type := input_type; arg_types := input_arg_types)
+code\jit\sljit\sljit_emit_call(input_compiler input_type input_arg_types)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -438,14 +440,14 @@ code\jit\sljit\sljit_emit_call(compiler := input_compiler; type := input_type; a
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1w` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src2` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src2w` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_cmp ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -457,10 +459,10 @@ flag: может уничтожать flag.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_cmp`](../code.lm2#L1406):**
 
 ```lm2
-code\jit\sljit\sljit_emit_cmp(compiler := input_compiler; type := input_type; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_cmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -473,13 +475,13 @@ code\jit\sljit\sljit_emit_cmp(compiler := input_compiler; type := input_type; sr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dstw` | `sljit_sw` | Параметр исходного C-объявления. |
-| `init_value` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `init_value` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_const * sljit_emit_const ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_sw init_value )
@@ -496,10 +498,10 @@ Flags: - (не изменяет flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_const *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_const`](../code.lm2#L1006):**
 
 ```lm2
-code\jit\sljit\sljit_emit_const(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; init_value := input_init_value)
+code\jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw input_init_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -512,14 +514,14 @@ code\jit\sljit\sljit_emit_const(compiler := input_compiler; op := input_op; dst 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `options` | `sljit_s32` | Параметр исходного C-объявления. |
-| `arg_types` | `sljit_s32` | Параметр исходного C-объявления. |
-| `scratches` | `sljit_s32` | Параметр исходного C-объявления. |
-| `saveds` | `sljit_s32` | Параметр исходного C-объявления. |
-| `local_size` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `options` | `c.sljit_s32` | — |
+| `arg_types` | `c.sljit_s32` | — |
+| `scratches` | `c.sljit_s32` | — |
+| `saveds` | `c.sljit_s32` | — |
+| `local_size` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_enter ( struct sljit_compiler * compiler , sljit_s32 options , sljit_s32 arg_types , sljit_s32 scratches , sljit_s32 saveds , sljit_s32 local_size )
@@ -529,10 +531,10 @@ local_size должен быть >= 0 и <= SLJIT_MAX_LOCAL_SIZE.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_enter`](../code.lm2#L1204):**
 
 ```lm2
-code\jit\sljit\sljit_emit_enter(compiler := input_compiler; options := input_options; arg_types := input_arg_types; scratches := input_scratches; saveds := input_saveds; local_size := input_local_size)
+code\jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -545,14 +547,14 @@ code\jit\sljit\sljit_emit_enter(compiler := input_compiler; options := input_opt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1w` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src2` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src2w` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_fcmp ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -565,10 +567,10 @@ flag: уничтожить flag.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_fcmp`](../code.lm2#L1420):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fcmp(compiler := input_compiler; type := input_type; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_fcmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -581,12 +583,12 @@ code\jit\sljit\sljit_emit_fcmp(compiler := input_compiler; type := input_type; s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `freg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `reg` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `freg` | `c.sljit_s32` | — |
+| `reg` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fcopy ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 freg , sljit_s32 reg )
@@ -598,10 +600,10 @@ op должен быть между SLJIT_COPY_TO_F64 и SLJIT_COPY32_FROM_F32 f
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_fcopy`](../code.lm2#L1183):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fcopy(compiler := input_compiler; op := input_op; freg := input_freg; reg := input_reg)
+code\jit\sljit\sljit_emit_fcopy(input_compiler input_op input_freg input_reg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -614,13 +616,13 @@ code\jit\sljit\sljit_emit_fcopy(compiler := input_compiler; op := input_op; freg
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `freg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `mem` | `sljit_s32` | Параметр исходного C-объявления. |
-| `memw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `freg` | `c.sljit_s32` | — |
+| `mem` | `c.sljit_s32` | — |
+| `memw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 freg , sljit_s32 mem , sljit_sw memw )
@@ -637,10 +639,10 @@ flag: - (не изменяет flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_fmem`](../code.lm2#L1590):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fmem(compiler := input_compiler; type := input_type; freg := input_freg; mem := input_mem; memw := input_memw)
+code\jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem input_memw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -653,13 +655,13 @@ code\jit\sljit\sljit_emit_fmem(compiler := input_compiler; type := input_type; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `freg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `mem` | `sljit_s32` | Параметр исходного C-объявления. |
-| `memw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `freg` | `c.sljit_s32` | — |
+| `mem` | `c.sljit_s32` | — |
+| `memw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem_update ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 freg , sljit_s32 mem , sljit_sw memw )
@@ -673,10 +675,10 @@ flag: - (не изменяет flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_fmem_update`](../code.lm2#L1600):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fmem_update(compiler := input_compiler; type := input_type; freg := input_freg; mem := input_mem; memw := input_memw)
+code\jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input_mem input_memw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -689,14 +691,14 @@ code\jit\sljit\sljit_emit_fmem_update(compiler := input_compiler; type := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dstw` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src` | `sljit_s32` | Параметр исходного C-объявления. |
-| `srcw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop1 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src , sljit_sw srcw )
@@ -706,10 +708,10 @@ flag: - (может уничтожить flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_fop1`](../code.lm2#L1350):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fop1(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw input_src input_srcw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -722,16 +724,16 @@ code\jit\sljit\sljit_emit_fop1(compiler := input_compiler; op := input_op; dst :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dstw` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src1` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1w` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src2` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src2w` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -741,10 +743,10 @@ flag: - (может уничтожить flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_fop2`](../code.lm2#L1536):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fop2(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -757,15 +759,15 @@ code\jit\sljit\sljit_emit_fop2(compiler := input_compiler; op := input_op; dst :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst_freg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1w` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src2` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src2w` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst_freg` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2r ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_freg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -775,10 +777,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2r ( struct sljit_compiler * co
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_fop2r`](../code.lm2#L1048):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fop2r(compiler := input_compiler; op := input_op; dst_freg := input_dst_freg; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -791,14 +793,14 @@ code\jit\sljit\sljit_emit_fop2r(compiler := input_compiler; op := input_op; dst_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst_freg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1w` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src2_freg` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `dst_freg` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2_freg` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fselect ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_freg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2_freg )
@@ -814,10 +816,10 @@ flag: - (не изменяет flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_fselect`](../code.lm2#L1286):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fselect(compiler := input_compiler; type := input_type; dst_freg := input_dst_freg; src1 := input_src1; src1w := input_src1w; src2_freg := input_src2_freg)
+code\jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input_src1 input_src1w input_src2_freg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -830,11 +832,11 @@ code\jit\sljit\sljit_emit_fselect(compiler := input_compiler; type := input_type
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `freg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `value` | `sljit_f32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `freg` | `c.sljit_s32` | — |
+| `value` | `c.sljit_f32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset32 ( struct sljit_compiler * compiler , sljit_s32 freg , sljit_f32 value )
@@ -844,10 +846,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset32 ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_fset32`](../code.lm2#L1435):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fset32(compiler := input_compiler; freg := input_freg; value := input_value)
+code\jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -860,11 +862,11 @@ code\jit\sljit\sljit_emit_fset32(compiler := input_compiler; freg := input_freg;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `freg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `value` | `sljit_f64` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `freg` | `c.sljit_s32` | — |
+| `value` | `c.sljit_f64` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset64 ( struct sljit_compiler * compiler , sljit_s32 freg , sljit_f64 value )
@@ -872,10 +874,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset64 ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_fset64`](../code.lm2#L1449):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fset64(compiler := input_compiler; freg := input_freg; value := input_value)
+code\jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -890,13 +892,13 @@ code\jit\sljit\sljit_emit_fset64(compiler := input_compiler; freg := input_freg;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `arg_types` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src` | `sljit_s32` | Параметр исходного C-объявления. |
-| `srcw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `arg_types` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_icall ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 arg_types , sljit_s32 src , sljit_sw srcw )
@@ -908,10 +910,10 @@ flag: уничтожить все flag.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_icall`](../code.lm2#L1572):**
 
 ```lm2
-code\jit\sljit\sljit_emit_icall(compiler := input_compiler; type := input_type; arg_types := input_arg_types; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_icall(input_compiler input_type input_arg_types input_src input_srcw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -924,12 +926,12 @@ code\jit\sljit\sljit_emit_icall(compiler := input_compiler; type := input_type; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src` | `sljit_s32` | Параметр исходного C-объявления. |
-| `srcw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_ijump ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src , sljit_sw srcw )
@@ -941,10 +943,10 @@ flag: не изменяет flag.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_ijump`](../code.lm2#L1147):**
 
 ```lm2
-code\jit\sljit\sljit_emit_ijump(compiler := input_compiler; type := input_type; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_ijump(input_compiler input_type input_src input_srcw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -957,10 +959,10 @@ code\jit\sljit\sljit_emit_ijump(compiler := input_compiler; type := input_type; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_jump ( struct sljit_compiler * compiler , sljit_s32 type )
@@ -972,10 +974,10 @@ flag: не изменяет flag.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_jump`](../code.lm2#L944):**
 
 ```lm2
-code\jit\sljit\sljit_emit_jump(compiler := input_compiler; type := input_type)
+code\jit\sljit\sljit_emit_jump(input_compiler input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -988,9 +990,9 @@ code\jit\sljit\sljit_emit_jump(compiler := input_compiler; type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_label ( struct sljit_compiler * compiler )
@@ -1000,10 +1002,10 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_label ( struct sljit_co
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_label`](../code.lm2#L640):**
 
 ```lm2
-code\jit\sljit\sljit_emit_label(compiler := input_compiler)
+code\jit\sljit\sljit_emit_label(input_compiler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1016,13 +1018,13 @@ code\jit\sljit\sljit_emit_label(compiler := input_compiler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `reg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `mem` | `sljit_s32` | Параметр исходного C-объявления. |
-| `memw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `reg` | `c.sljit_s32` | — |
+| `mem` | `c.sljit_s32` | — |
+| `memw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 reg , sljit_s32 mem , sljit_sw memw )
@@ -1046,10 +1048,10 @@ flag: - (не изменяет flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_mem`](../code.lm2#L1618):**
 
 ```lm2
-code\jit\sljit\sljit_emit_mem(compiler := input_compiler; type := input_type; reg := input_reg; mem := input_mem; memw := input_memw)
+code\jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem input_memw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1062,13 +1064,13 @@ code\jit\sljit\sljit_emit_mem(compiler := input_compiler; type := input_type; re
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `reg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `mem` | `sljit_s32` | Параметр исходного C-объявления. |
-| `memw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `reg` | `c.sljit_s32` | — |
+| `mem` | `c.sljit_s32` | — |
+| `memw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem_update ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 reg , sljit_s32 mem , sljit_sw memw )
@@ -1082,10 +1084,10 @@ flag: - (не изменяет flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_mem_update`](../code.lm2#L1630):**
 
 ```lm2
-code\jit\sljit\sljit_emit_mem_update(compiler := input_compiler; type := input_type; reg := input_reg; mem := input_mem; memw := input_memw)
+code\jit\sljit\sljit_emit_mem_update(input_compiler input_type input_reg input_mem input_memw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1098,10 +1100,10 @@ code\jit\sljit\sljit_emit_mem_update(compiler := input_compiler; type := input_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op0 ( struct sljit_compiler * compiler , sljit_s32 op )
@@ -1111,10 +1113,10 @@ flag: - (может уничтожить flag) Пропускать stack frame 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_op0`](../code.lm2#L916):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op0(compiler := input_compiler; op := input_op)
+code\jit\sljit\sljit_emit_op0(input_compiler input_op)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1127,14 +1129,14 @@ code\jit\sljit\sljit_emit_op0(compiler := input_compiler; op := input_op)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dstw` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src` | `sljit_s32` | Параметр исходного C-объявления. |
-| `srcw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op1 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src , sljit_sw srcw )
@@ -1146,10 +1148,10 @@ LEVAL будет определен позже с другими parameter по 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_op1`](../code.lm2#L1363):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op1(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_op1(input_compiler input_op input_dst input_dstw input_src input_srcw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1162,16 +1164,16 @@ code\jit\sljit\sljit_emit_op1(compiler := input_compiler; op := input_op; dst :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dstw` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src1` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1w` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src2` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src2w` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -1181,10 +1183,10 @@ flag: - (может уничтожить flag) Пусть bit_length будет 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_op2`](../code.lm2#L1550):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1197,17 +1199,17 @@ code\jit\sljit\sljit_emit_op2(compiler := input_compiler; op := input_op; dst :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dstw` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src1` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1w` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src2` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src2w` | `sljit_sw` | Параметр исходного C-объявления. |
-| `shift_arg` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
+| `shift_arg` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2_shift ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w , sljit_sw shift_arg )
@@ -1221,10 +1223,10 @@ flag: - (может уничтожить flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_op2_shift`](../code.lm2#L1245):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2_shift(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w; shift_arg := input_shift_arg)
+code\jit\sljit\sljit_emit_op2_shift(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w input_shift_arg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1237,16 +1239,16 @@ code\jit\sljit\sljit_emit_op2_shift(compiler := input_compiler; op := input_op; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dstw` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src1` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1w` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src2` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src2w` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op2cmpz ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -1261,10 +1263,10 @@ flag: устанавливает flag переменной в зависимос
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_op2cmpz`](../code.lm2#L1512):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2cmpz(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1277,15 +1279,15 @@ code\jit\sljit\sljit_emit_op2cmpz(compiler := input_compiler; op := input_op; ds
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst_reg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1w` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src2` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src2w` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst_reg` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2r ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -1295,10 +1297,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2r ( struct sljit_compiler * com
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_op2r`](../code.lm2#L1070):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2r(compiler := input_compiler; op := input_op; dst_reg := input_dst_reg; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1311,14 +1313,14 @@ code\jit\sljit\sljit_emit_op2r(compiler := input_compiler; op := input_op; dst_r
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1w` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src2` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src2w` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2u ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -1328,10 +1330,10 @@ function sljit_emit_op2u аналогична sljit_emit_op2, за исключ�
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_op2u`](../code.lm2#L1383):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2u(compiler := input_compiler; op := input_op; src1 := input_src1; src1w := input_src1w; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w input_src2 input_src2w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1344,12 +1346,12 @@ code\jit\sljit\sljit_emit_op2u(compiler := input_compiler; op := input_op; src1 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dstw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op_addr ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw )
@@ -1359,10 +1361,10 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op_addr ( struct sljit_c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_op_addr`](../code.lm2#L1104):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_addr(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw)
+code\jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1375,11 +1377,11 @@ code\jit\sljit\sljit_emit_op_addr(compiler := input_compiler; op := input_op; ds
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `instruction` | `void *` | Параметр исходного C-объявления. |
-| `size` | `sljit_u32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `instruction` | `@` | — |
+| `size` | `c.sljit_u32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_custom ( struct sljit_compiler * compiler , void * instruction , sljit_u32 size )
@@ -1395,10 +1397,10 @@ s390x: размер может быть 2, 4,  или 6, argument инструк
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_op_custom`](../code.lm2#L1818):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_custom(compiler := input_compiler; instruction := input_instruction; size := input_size)
+code\jit\sljit\sljit_emit_op_custom(input_compiler input_instruction input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1411,12 +1413,12 @@ code\jit\sljit\sljit_emit_op_custom(compiler := input_compiler; instruction := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dstw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_dst ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw )
@@ -1426,10 +1428,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_dst ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_op_dst`](../code.lm2#L1088):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_dst(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw)
+code\jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1442,13 +1444,13 @@ code\jit\sljit\sljit_emit_op_dst(compiler := input_compiler; op := input_op; dst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dstw` | `sljit_sw` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `type` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_flags ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 type )
@@ -1463,10 +1465,10 @@ flag: Z (может уничтожить flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_op_flags`](../code.lm2#L1329):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_flags(compiler := input_compiler; op := input_op; dst := input_dst; dstw := input_dstw; type := input_type)
+code\jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1479,12 +1481,12 @@ code\jit\sljit\sljit_emit_op_flags(compiler := input_compiler; op := input_op; d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src` | `sljit_s32` | Параметр исходного C-объявления. |
-| `srcw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_src ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src , sljit_sw srcw )
@@ -1494,10 +1496,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_src ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_op_src`](../code.lm2#L1122):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_src(compiler := input_compiler; op := input_op; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1510,12 +1512,12 @@ code\jit\sljit\sljit_emit_op_src(compiler := input_compiler; op := input_op; src
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src` | `sljit_s32` | Параметр исходного C-объявления. |
-| `srcw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src , sljit_sw srcw )
@@ -1523,10 +1525,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_return`](../code.lm2#L1130):**
 
 ```lm2
-code\jit\sljit\sljit_emit_return(compiler := input_compiler; op := input_op; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1541,11 +1543,11 @@ code\jit\sljit\sljit_emit_return(compiler := input_compiler; op := input_op; src
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `src` | `sljit_s32` | Параметр исходного C-объявления. |
-| `srcw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_to ( struct sljit_compiler * compiler , sljit_s32 src , sljit_sw srcw )
@@ -1555,10 +1557,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_to ( struct sljit_compiler 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_return_to`](../code.lm2#L1484):**
 
 ```lm2
-code\jit\sljit\sljit_emit_return_to(compiler := input_compiler; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1571,9 +1573,9 @@ code\jit\sljit\sljit_emit_return_to(compiler := input_compiler; src := input_src
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_void ( struct sljit_compiler * compiler )
@@ -1583,10 +1585,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_void ( struct sljit_compile
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_return_void`](../code.lm2#L630):**
 
 ```lm2
-code\jit\sljit\sljit_emit_return_void(compiler := input_compiler)
+code\jit\sljit\sljit_emit_return_void(input_compiler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1599,14 +1601,14 @@ code\jit\sljit\sljit_emit_return_void(compiler := input_compiler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst_reg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1w` | `sljit_sw` | Параметр исходного C-объявления. |
-| `src2_reg` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `dst_reg` | `c.sljit_s32` | — |
+| `src1` | `c.sljit_s32` | — |
+| `src1w` | `c.sljit_sw` | — |
+| `src2_reg` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_select ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_reg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2_reg )
@@ -1629,10 +1631,10 @@ flag:
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_select`](../code.lm2#L1308):**
 
 ```lm2
-code\jit\sljit\sljit_emit_select(compiler := input_compiler; type := input_type; dst_reg := input_dst_reg; src1 := input_src1; src1w := input_src1w; src2_reg := input_src2_reg)
+code\jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_src1 input_src1w input_src2_reg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1645,15 +1647,15 @@ code\jit\sljit\sljit_emit_select(compiler := input_compiler; type := input_type;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst_reg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1_reg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src2_reg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src3` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src3w` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `op` | `c.sljit_s32` | — |
+| `dst_reg` | `c.sljit_s32` | — |
+| `src1_reg` | `c.sljit_s32` | — |
+| `src2_reg` | `c.sljit_s32` | — |
+| `src3` | `c.sljit_s32` | — |
+| `src3w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_shift_into ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 src1_reg , sljit_s32 src2_reg , sljit_s32 src3 , sljit_sw src3w )
@@ -1663,10 +1665,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_shift_into ( struct sljit_compiler
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_shift_into`](../code.lm2#L1757):**
 
 ```lm2
-code\jit\sljit\sljit_emit_shift_into(compiler := input_compiler; op := input_op; dst_reg := input_dst_reg; src1_reg := input_src1_reg; src2_reg := input_src2_reg; src3 := input_src3; src3w := input_src3w)
+code\jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input_src1_reg input_src2_reg input_src3 input_src3w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1679,13 +1681,13 @@ code\jit\sljit\sljit_emit_shift_into(compiler := input_compiler; op := input_op;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `vreg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src` | `sljit_s32` | Параметр исходного C-объявления. |
-| `srcw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `vreg` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_extend ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_sw srcw )
@@ -1702,10 +1704,10 @@ flag: - (не изменяет flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_simd_extend`](../code.lm2#L1667):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_extend(compiler := input_compiler; type := input_type; vreg := input_vreg; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input_src input_srcw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1718,14 +1720,14 @@ code\jit\sljit\sljit_emit_simd_extend(compiler := input_compiler; type := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `vreg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `lane_index` | `sljit_s32` | Параметр исходного C-объявления. |
-| `srcdst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `srcdstw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `vreg` | `c.sljit_s32` | — |
+| `lane_index` | `c.sljit_s32` | — |
+| `srcdst` | `c.sljit_s32` | — |
+| `srcdstw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_mov ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 lane_index , sljit_s32 srcdst , sljit_sw srcdstw )
@@ -1745,10 +1747,10 @@ flag: - (не изменяет flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_simd_lane_mov`](../code.lm2#L986):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_lane_mov(compiler := input_compiler; type := input_type; vreg := input_vreg; lane_index := input_lane_index; srcdst := input_srcdst; srcdstw := input_srcdstw)
+code\jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg input_lane_index input_srcdst input_srcdstw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1761,13 +1763,13 @@ code\jit\sljit\sljit_emit_simd_lane_mov(compiler := input_compiler; type := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `vreg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src_lane_index` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `vreg` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `src_lane_index` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_replicate ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_s32 src_lane_index )
@@ -1784,10 +1786,10 @@ flag: - (не изменяет flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_simd_lane_replicate`](../code.lm2#L1733):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_lane_replicate(compiler := input_compiler; type := input_type; vreg := input_vreg; src := input_src; src_lane_index := input_src_lane_index)
+code\jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vreg input_src input_src_lane_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1800,13 +1802,13 @@ code\jit\sljit\sljit_emit_simd_lane_replicate(compiler := input_compiler; type :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `vreg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `srcdst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `srcdstw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `vreg` | `c.sljit_s32` | — |
+| `srcdst` | `c.sljit_s32` | — |
+| `srcdstw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_mov ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 srcdst , sljit_sw srcdstw )
@@ -1825,10 +1827,10 @@ flag: - (не изменяет flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_simd_mov`](../code.lm2#L1695):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_mov(compiler := input_compiler; type := input_type; vreg := input_vreg; srcdst := input_srcdst; srcdstw := input_srcdstw)
+code\jit\sljit\sljit_emit_simd_mov(input_compiler input_type input_vreg input_srcdst input_srcdstw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1841,14 +1843,14 @@ code\jit\sljit\sljit_emit_simd_mov(compiler := input_compiler; type := input_typ
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst_vreg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src1_vreg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src2` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src2w` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `dst_vreg` | `c.sljit_s32` | — |
+| `src1_vreg` | `c.sljit_s32` | — |
+| `src2` | `c.sljit_s32` | — |
+| `src2w` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_op2 ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_vreg , sljit_s32 src1_vreg , sljit_s32 src2 , sljit_sw src2w )
@@ -1866,10 +1868,10 @@ flag: - (не изменяет flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_simd_op2`](../code.lm2#L965):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_op2(compiler := input_compiler; type := input_type; dst_vreg := input_dst_vreg; src1_vreg := input_src1_vreg; src2 := input_src2; src2w := input_src2w)
+code\jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg input_src1_vreg input_src2 input_src2w)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1882,13 +1884,13 @@ code\jit\sljit\sljit_emit_simd_op2(compiler := input_compiler; type := input_typ
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `vreg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `src` | `sljit_s32` | Параметр исходного C-объявления. |
-| `srcw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `vreg` | `c.sljit_s32` | — |
+| `src` | `c.sljit_s32` | — |
+| `srcw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_replicate ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_sw srcw )
@@ -1909,10 +1911,10 @@ flag: - (не изменяются).
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_simd_replicate`](../code.lm2#L1677):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_replicate(compiler := input_compiler; type := input_type; vreg := input_vreg; src := input_src; srcw := input_srcw)
+code\jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg input_src input_srcw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1925,13 +1927,13 @@ code\jit\sljit\sljit_emit_simd_replicate(compiler := input_compiler; type := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `vreg` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dstw` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `type` | `c.sljit_s32` | — |
+| `vreg` | `c.sljit_s32` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_sign ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 dst , sljit_sw dstw )
@@ -1947,10 +1949,10 @@ flag: - (не изменяет flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_emit_simd_sign`](../code.lm2#L1648):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_sign(compiler := input_compiler; type := input_type; vreg := input_vreg; dst := input_dst; dstw := input_dstw)
+code\jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_dst input_dstw)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1963,10 +1965,10 @@ code\jit\sljit\sljit_emit_simd_sign(compiler := input_compiler; type := input_ty
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `void *` | Параметр исходного C-объявления. |
-| `exec_allocator_data` | `void *` | Параметр исходного C-объявления. |
+| `code` | `@` | — |
+| `exec_allocator_data` | `@` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_free_code ( void * code , void * exec_allocator_data )
@@ -1976,10 +1978,10 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_free_code ( void * code , void * exec_alloca
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_free_code`](../code.lm2#L2047):**
 
 ```lm2
-code\jit\sljit\sljit_free_code(code := input_code; exec_allocator_data := input_exec_allocator_data)
+code\jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1992,9 +1994,9 @@ code\jit\sljit\sljit_free_code(code := input_code; exec_allocator_data := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_free_compiler ( struct sljit_compiler * compiler )
@@ -2004,10 +2006,10 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_free_compiler ( struct sljit_compiler * comp
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_free_compiler`](../code.lm2#L650):**
 
 ```lm2
-code\jit\sljit\sljit_free_compiler(compiler := input_compiler)
+code\jit\sljit\sljit_free_compiler(input_compiler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2020,10 +2022,10 @@ code\jit\sljit\sljit_free_compiler(compiler := input_compiler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stack` | `struct sljit_stack *` | Параметр исходного C-объявления. |
-| `allocator_data` | `void *` | Параметр исходного C-объявления. |
+| `stack` | `c.lmx_base_sljit_struct_sljit_stack_3d5ac2aa22` | — |
+| `allocator_data` | `@` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC sljit_free_stack ( struct sljit_stack * stack , void * allocator_data )
@@ -2031,10 +2033,10 @@ SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC sljit_free_stack ( struct sljit_stack *
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_free_stack`](../code.lm2#L1869):**
 
 ```lm2
-code\jit\sljit\sljit_free_stack(stack := input_stack; allocator_data := input_allocator_data)
+code\jit\sljit\sljit_free_stack(input_stack input_allocator_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2059,7 +2061,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_free_unused_memory_exec ( void )
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_free_unused_memory_exec`](../code.lm2#L2022):**
 
 ```lm2
 code\jit\sljit\sljit_free_unused_memory_exec()
@@ -2075,11 +2077,11 @@ code\jit\sljit\sljit_free_unused_memory_exec()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `options` | `sljit_s32` | Параметр исходного C-объявления. |
-| `exec_allocator_data` | `void *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `options` | `c.sljit_s32` | — |
+| `exec_allocator_data` | `@` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void * sljit_generate_code ( struct sljit_compiler * compiler , sljit_s32 options , void * exec_allocator_data )
@@ -2091,10 +2093,10 @@ SLJIT_API_FUNC_ATTRIBUTE void * sljit_generate_code ( struct sljit_compiler * co
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_generate_code`](../code.lm2#L1773):**
 
 ```lm2
-code\jit\sljit\sljit_generate_code(compiler := input_compiler; options := input_options; exec_allocator_data := input_exec_allocator_data)
+code\jit\sljit\sljit_generate_code(input_compiler input_options input_exec_allocator_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2107,9 +2109,9 @@ code\jit\sljit\sljit_generate_code(compiler := input_compiler; options := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE sljit_s32 sljit_get_compiler_error ( struct sljit_compiler * compiler )
@@ -2119,10 +2121,10 @@ static SLJIT_INLINE sljit_s32 sljit_get_compiler_error ( struct sljit_compiler *
 
 **Native result:** `SLJIT_INLINE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_compiler_error`](../code.lm2#L700):**
 
 ```lm2
-code\jit\sljit\sljit_get_compiler_error(compiler := input_compiler)
+code\jit\sljit\sljit_get_compiler_error(input_compiler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2135,9 +2137,9 @@ code\jit\sljit\sljit_get_compiler_error(compiler := input_compiler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `const_` | `struct sljit_const *` | Параметр исходного C-объявления. |
+| `const_` | `c.lmx_base_sljit_struct_sljit_const_04ca580cf1` | — |
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_const_addr ( struct sljit_const * const_ )
@@ -2145,10 +2147,10 @@ static SLJIT_INLINE sljit_uw sljit_get_const_addr ( struct sljit_const * const_ 
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_const_addr`](../code.lm2#L758):**
 
 ```lm2
-code\jit\sljit\sljit_get_const_addr(const_ := input_const_)
+code\jit\sljit\sljit_get_const_addr(input_const_)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2163,9 +2165,9 @@ code\jit\sljit\sljit_get_const_addr(const_ := input_const_)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE sljit_sw sljit_get_executable_offset ( struct sljit_compiler * compiler )
@@ -2177,10 +2179,10 @@ static SLJIT_INLINE sljit_sw sljit_get_executable_offset ( struct sljit_compiler
 
 **Native result:** `SLJIT_INLINE sljit_sw`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_executable_offset`](../code.lm2#L713):**
 
 ```lm2
-code\jit\sljit\sljit_get_executable_offset(compiler := input_compiler)
+code\jit\sljit\sljit_get_executable_offset(input_compiler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2193,9 +2195,9 @@ code\jit\sljit\sljit_get_executable_offset(compiler := input_compiler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_const * sljit_get_first_const ( struct sljit_compiler * compiler )
@@ -2203,10 +2205,10 @@ static SLJIT_INLINE struct sljit_const * sljit_get_first_const ( struct sljit_co
 
 **Native result:** `SLJIT_INLINE struct sljit_const *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_first_const`](../code.lm2#L667):**
 
 ```lm2
-code\jit\sljit\sljit_get_first_const(compiler := input_compiler)
+code\jit\sljit\sljit_get_first_const(input_compiler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2221,9 +2223,9 @@ code\jit\sljit\sljit_get_first_const(compiler := input_compiler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_jump * sljit_get_first_jump ( struct sljit_compiler * compiler )
@@ -2231,10 +2233,10 @@ static SLJIT_INLINE struct sljit_jump * sljit_get_first_jump ( struct sljit_comp
 
 **Native result:** `SLJIT_INLINE struct sljit_jump *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_first_jump`](../code.lm2#L676):**
 
 ```lm2
-code\jit\sljit\sljit_get_first_jump(compiler := input_compiler)
+code\jit\sljit\sljit_get_first_jump(input_compiler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2249,9 +2251,9 @@ code\jit\sljit\sljit_get_first_jump(compiler := input_compiler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_label * sljit_get_first_label ( struct sljit_compiler * compiler )
@@ -2261,10 +2263,10 @@ function перечисления меток/переходов/констант
 
 **Native result:** `SLJIT_INLINE struct sljit_label *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_first_label`](../code.lm2#L688):**
 
 ```lm2
-code\jit\sljit\sljit_get_first_label(compiler := input_compiler)
+code\jit\sljit\sljit_get_first_label(input_compiler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2277,9 +2279,9 @@ code\jit\sljit\sljit_get_first_label(compiler := input_compiler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_generated_code_size ( struct sljit_compiler * compiler )
@@ -2291,10 +2293,10 @@ static SLJIT_INLINE sljit_uw sljit_get_generated_code_size ( struct sljit_compil
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_generated_code_size`](../code.lm2#L724):**
 
 ```lm2
-code\jit\sljit\sljit_get_generated_code_size(compiler := input_compiler)
+code\jit\sljit\sljit_get_generated_code_size(input_compiler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2307,9 +2309,9 @@ code\jit\sljit\sljit_get_generated_code_size(compiler := input_compiler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Параметр исходного C-объявления. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_jump_addr ( struct sljit_jump * jump )
@@ -2319,10 +2321,10 @@ static SLJIT_INLINE sljit_uw sljit_get_jump_addr ( struct sljit_jump * jump )
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_jump_addr`](../code.lm2#L811):**
 
 ```lm2
-code\jit\sljit\sljit_get_jump_addr(jump := input_jump)
+code\jit\sljit\sljit_get_jump_addr(input_jump)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2335,9 +2337,9 @@ code\jit\sljit\sljit_get_jump_addr(jump := input_jump)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `label` | `struct sljit_label *` | Параметр исходного C-объявления. |
+| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_label_abs_addr ( struct sljit_label * label )
@@ -2345,10 +2347,10 @@ static SLJIT_INLINE sljit_uw sljit_get_label_abs_addr ( struct sljit_label * lab
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_label_abs_addr`](../code.lm2#L847):**
 
 ```lm2
-code\jit\sljit\sljit_get_label_abs_addr(label := input_label)
+code\jit\sljit\sljit_get_label_abs_addr(input_label)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2363,9 +2365,9 @@ code\jit\sljit\sljit_get_label_abs_addr(label := input_label)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `label` | `struct sljit_label *` | Параметр исходного C-объявления. |
+| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_label_addr ( struct sljit_label * label )
@@ -2377,10 +2379,10 @@ static SLJIT_INLINE sljit_uw sljit_get_label_addr ( struct sljit_label * label )
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_label_addr`](../code.lm2#L854):**
 
 ```lm2
-code\jit\sljit\sljit_get_label_addr(label := input_label)
+code\jit\sljit\sljit_get_label_addr(input_label)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2393,9 +2395,9 @@ code\jit\sljit\sljit_get_label_addr(label := input_label)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `label` | `struct sljit_label *` | Параметр исходного C-объявления. |
+| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_uw sljit_get_label_index ( struct sljit_label * label )
@@ -2407,10 +2409,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_uw sljit_get_label_index ( struct sljit_label * l
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_uw`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_label_index`](../code.lm2#L829):**
 
 ```lm2
-code\jit\sljit\sljit_get_label_index(label := input_label)
+code\jit\sljit\sljit_get_label_index(input_label)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2423,12 +2425,12 @@ code\jit\sljit\sljit_get_label_index(label := input_label)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `dst` | `sljit_s32` | Параметр исходного C-объявления. |
-| `dstw` | `sljit_sw` | Параметр исходного C-объявления. |
-| `offset` | `sljit_sw` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `dst` | `c.sljit_s32` | — |
+| `dstw` | `c.sljit_sw` | — |
+| `offset` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_local_base ( struct sljit_compiler * compiler , sljit_s32 dst , sljit_sw dstw , sljit_sw offset )
@@ -2442,10 +2444,10 @@ flag: - (может уничтожить flag)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_local_base`](../code.lm2#L1025):**
 
 ```lm2
-code\jit\sljit\sljit_get_local_base(compiler := input_compiler; dst := input_dst; dstw := input_dstw; offset := input_offset)
+code\jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2458,9 +2460,9 @@ code\jit\sljit\sljit_get_local_base(compiler := input_compiler; dst := input_dst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `const_` | `struct sljit_const *` | Параметр исходного C-объявления. |
+| `const_` | `c.lmx_base_sljit_struct_sljit_const_04ca580cf1` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_const * sljit_get_next_const ( struct sljit_const * const_ )
@@ -2468,10 +2470,10 @@ static SLJIT_INLINE struct sljit_const * sljit_get_next_const ( struct sljit_con
 
 **Native result:** `SLJIT_INLINE struct sljit_const *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_next_const`](../code.lm2#L749):**
 
 ```lm2
-code\jit\sljit\sljit_get_next_const(const_ := input_const_)
+code\jit\sljit\sljit_get_next_const(input_const_)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2486,9 +2488,9 @@ code\jit\sljit\sljit_get_next_const(const_ := input_const_)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Параметр исходного C-объявления. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_jump * sljit_get_next_jump ( struct sljit_jump * jump )
@@ -2496,10 +2498,10 @@ static SLJIT_INLINE struct sljit_jump * sljit_get_next_jump ( struct sljit_jump 
 
 **Native result:** `SLJIT_INLINE struct sljit_jump *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_next_jump`](../code.lm2#L790):**
 
 ```lm2
-code\jit\sljit\sljit_get_next_jump(jump := input_jump)
+code\jit\sljit\sljit_get_next_jump(input_jump)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2514,9 +2516,9 @@ code\jit\sljit\sljit_get_next_jump(jump := input_jump)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `label` | `struct sljit_label *` | Параметр исходного C-объявления. |
+| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_label * sljit_get_next_label ( struct sljit_label * label )
@@ -2524,10 +2526,10 @@ static SLJIT_INLINE struct sljit_label * sljit_get_next_label ( struct sljit_lab
 
 **Native result:** `SLJIT_INLINE struct sljit_label *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_next_label`](../code.lm2#L838):**
 
 ```lm2
-code\jit\sljit\sljit_get_next_label(label := input_label)
+code\jit\sljit\sljit_get_next_label(input_label)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2552,7 +2554,7 @@ SLJIT_API_FUNC_ATTRIBUTE const char * sljit_get_platform_name ( void )
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE const char *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_platform_name`](../code.lm2#L2011):**
 
 ```lm2
 code\jit\sljit\sljit_get_platform_name()
@@ -2568,10 +2570,10 @@ code\jit\sljit\sljit_get_platform_name()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `sljit_s32` | Параметр исходного C-объявления. |
-| `reg` | `sljit_s32` | Параметр исходного C-объявления. |
+| `type` | `c.sljit_s32` | — |
+| `reg` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_register_index ( sljit_s32 type , sljit_s32 reg )
@@ -2592,10 +2594,10 @@ reg, это должен быть регистр SLJIT_FR(i) или SLJIT_FS(i).
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_get_register_index`](../code.lm2#L877):**
 
 ```lm2
-code\jit\sljit\sljit_get_register_index(type := input_type; reg := input_reg)
+code\jit\sljit\sljit_get_register_index(input_type input_reg)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2608,9 +2610,9 @@ code\jit\sljit\sljit_get_register_index(type := input_type; reg := input_reg)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `feature_type` | `sljit_s32` | Параметр исходного C-объявления. |
+| `feature_type` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_has_cpu_feature ( sljit_s32 feature_type )
@@ -2618,10 +2620,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_has_cpu_feature ( sljit_s32 feature_typ
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_has_cpu_feature`](../code.lm2#L864):**
 
 ```lm2
-code\jit\sljit\sljit_has_cpu_feature(feature_type := input_feature_type)
+code\jit\sljit\sljit_has_cpu_feature(input_feature_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2636,9 +2638,9 @@ code\jit\sljit\sljit_has_cpu_feature(feature_type := input_feature_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Параметр исходного C-объявления. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 static SLJIT_INLINE struct sljit_label * sljit_jump_get_label ( struct sljit_jump * jump )
@@ -2646,10 +2648,10 @@ static SLJIT_INLINE struct sljit_label * sljit_jump_get_label ( struct sljit_jum
 
 **Native result:** `SLJIT_INLINE struct sljit_label *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_jump_get_label`](../code.lm2#L799):**
 
 ```lm2
-code\jit\sljit\sljit_jump_get_label(jump := input_jump)
+code\jit\sljit\sljit_jump_get_label(input_jump)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2664,9 +2666,9 @@ code\jit\sljit\sljit_jump_get_label(jump := input_jump)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Параметр исходного C-объявления. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_jump_get_target ( struct sljit_jump * jump )
@@ -2674,10 +2676,10 @@ static SLJIT_INLINE sljit_uw sljit_jump_get_target ( struct sljit_jump * jump )
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_jump_get_target`](../code.lm2#L816):**
 
 ```lm2
-code\jit\sljit\sljit_jump_get_target(jump := input_jump)
+code\jit\sljit\sljit_jump_get_target(input_jump)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2692,9 +2694,9 @@ code\jit\sljit\sljit_jump_get_target(jump := input_jump)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Параметр исходного C-объявления. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_label ( struct sljit_jump * jump )
@@ -2704,10 +2706,10 @@ function sljit_jump_has_label() и sljit_jump_has_target() возвращают 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_jump_has_label`](../code.lm2#L771):**
 
 ```lm2
-code\jit\sljit\sljit_jump_has_label(jump := input_jump)
+code\jit\sljit\sljit_jump_has_label(input_jump)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2720,9 +2722,9 @@ code\jit\sljit\sljit_jump_has_label(jump := input_jump)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Параметр исходного C-объявления. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_target ( struct sljit_jump * jump )
@@ -2730,10 +2732,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_target ( struct sljit_jump * j
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_jump_has_target`](../code.lm2#L776):**
 
 ```lm2
-code\jit\sljit\sljit_jump_has_target(jump := input_jump)
+code\jit\sljit\sljit_jump_has_target(input_jump)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2748,9 +2750,9 @@ code\jit\sljit\sljit_jump_has_target(jump := input_jump)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Параметр исходного C-объявления. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_is_mov_addr ( struct sljit_jump * jump )
@@ -2758,10 +2760,10 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_is_mov_addr ( struct sljit_jump * 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_jump_is_mov_addr`](../code.lm2#L781):**
 
 ```lm2
-code\jit\sljit\sljit_jump_is_mov_addr(jump := input_jump)
+code\jit\sljit\sljit_jump_is_mov_addr(input_jump)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2776,11 +2778,11 @@ code\jit\sljit\sljit_jump_is_mov_addr(jump := input_jump)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `sljit_uw` | Параметр исходного C-объявления. |
-| `size` | `sljit_uw` | Параметр исходного C-объявления. |
-| `executable_offset` | `sljit_sw` | Параметр исходного C-объявления. |
+| `addr` | `c.sljit_uw` | — |
+| `size` | `c.sljit_uw` | — |
+| `executable_offset` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_read_only_buffer_end_writing ( sljit_uw addr , sljit_uw size , sljit_sw executable_offset )
@@ -2788,10 +2790,10 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_read_only_buffer_end_writing ( sljit_uw addr
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_read_only_buffer_end_writing`](../code.lm2#L1948):**
 
 ```lm2
-code\jit\sljit\sljit_read_only_buffer_end_writing(addr := input_addr; size := input_size; executable_offset := input_executable_offset)
+code\jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_executable_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2806,11 +2808,11 @@ code\jit\sljit\sljit_read_only_buffer_end_writing(addr := input_addr; size := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `sljit_uw` | Параметр исходного C-объявления. |
-| `size` | `sljit_uw` | Параметр исходного C-объявления. |
-| `executable_offset` | `sljit_sw` | Параметр исходного C-объявления. |
+| `addr` | `c.sljit_uw` | — |
+| `size` | `c.sljit_uw` | — |
+| `executable_offset` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void * sljit_read_only_buffer_start_writing ( sljit_uw addr , sljit_uw size , sljit_sw executable_offset )
@@ -2820,10 +2822,10 @@ SLJIT_API_FUNC_ATTRIBUTE void * sljit_read_only_buffer_start_writing ( sljit_uw 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_read_only_buffer_start_writing`](../code.lm2#L1935):**
 
 ```lm2
-code\jit\sljit\sljit_read_only_buffer_start_writing(addr := input_addr; size := input_size; executable_offset := input_executable_offset)
+code\jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_executable_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2836,11 +2838,11 @@ code\jit\sljit\sljit_read_only_buffer_start_writing(addr := input_addr; size := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `options` | `sljit_s32` | Параметр исходного C-объявления. |
-| `size` | `sljit_uw *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `options` | `c.sljit_s32` | — |
+| `size` | `@c.sljit_uw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_uw * sljit_serialize_compiler ( struct sljit_compiler * compiler , sljit_s32 options , sljit_uw * size )
@@ -2860,10 +2862,10 @@ SLJIT_FREE(returned_buffer, sljit_get_allocator_data(compiler))
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_uw *`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_serialize_compiler`](../code.lm2#L1790):**
 
 ```lm2
-code\jit\sljit\sljit_serialize_compiler(compiler := input_compiler; options := input_options; size := input_size)
+code\jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2876,9 +2878,9 @@ code\jit\sljit\sljit_serialize_compiler(compiler := input_compiler; options := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_compiler_memory_error ( struct sljit_compiler * compiler )
@@ -2888,10 +2890,10 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_compiler_memory_error ( struct sljit_com
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_set_compiler_memory_error`](../code.lm2#L658):**
 
 ```lm2
-code\jit\sljit\sljit_set_compiler_memory_error(compiler := input_compiler)
+code\jit\sljit\sljit_set_compiler_memory_error(input_compiler)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2904,12 +2906,12 @@ code\jit\sljit\sljit_set_compiler_memory_error(compiler := input_compiler)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `sljit_uw` | Параметр исходного C-объявления. |
-| `op` | `sljit_s32` | Параметр исходного C-объявления. |
-| `new_constant` | `sljit_sw` | Параметр исходного C-объявления. |
-| `executable_offset` | `sljit_sw` | Параметр исходного C-объявления. |
+| `addr` | `c.sljit_uw` | — |
+| `op` | `c.sljit_s32` | — |
+| `new_constant` | `c.sljit_sw` | — |
+| `executable_offset` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_const ( sljit_uw addr , sljit_s32 op , sljit_sw new_constant , sljit_sw executable_offset )
@@ -2919,10 +2921,10 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_const ( sljit_uw addr , sljit_s32 op , s
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_set_const`](../code.lm2#L1904):**
 
 ```lm2
-code\jit\sljit\sljit_set_const(addr := input_addr; op := input_op; new_constant := input_new_constant; executable_offset := input_executable_offset)
+code\jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_executable_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2935,14 +2937,14 @@ code\jit\sljit\sljit_set_const(addr := input_addr; op := input_op; new_constant 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `options` | `sljit_s32` | Параметр исходного C-объявления. |
-| `arg_types` | `sljit_s32` | Параметр исходного C-объявления. |
-| `scratches` | `sljit_s32` | Параметр исходного C-объявления. |
-| `saveds` | `sljit_s32` | Параметр исходного C-объявления. |
-| `local_size` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `options` | `c.sljit_s32` | — |
+| `arg_types` | `c.sljit_s32` | — |
+| `scratches` | `c.sljit_s32` | — |
+| `saveds` | `c.sljit_s32` | — |
+| `local_size` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_set_context ( struct sljit_compiler * compiler , sljit_s32 options , sljit_s32 arg_types , sljit_s32 scratches , sljit_s32 saveds , sljit_s32 local_size )
@@ -2956,10 +2958,10 @@ sljit_set_context и sljit_emit_enter имеют одинаковые argument, 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_set_context`](../code.lm2#L1218):**
 
 ```lm2
-code\jit\sljit\sljit_set_context(compiler := input_compiler; options := input_options; arg_types := input_arg_types; scratches := input_scratches; saveds := input_saveds; local_size := input_local_size)
+code\jit\sljit\sljit_set_context(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2972,10 +2974,10 @@ code\jit\sljit\sljit_set_context(compiler := input_compiler; options := input_op
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `struct sljit_compiler *` | Параметр исходного C-объявления. |
-| `current_flags` | `sljit_s32` | Параметр исходного C-объявления. |
+| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `current_flags` | `c.sljit_s32` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_current_flags ( struct sljit_compiler * compiler , sljit_s32 current_flags )
@@ -2987,10 +2989,10 @@ current_flags должен быть допустимой комбинацией 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_set_current_flags`](../code.lm2#L903):**
 
 ```lm2
-code\jit\sljit\sljit_set_current_flags(compiler := input_compiler; current_flags := input_current_flags)
+code\jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3003,12 +3005,12 @@ code\jit\sljit\sljit_set_current_flags(compiler := input_compiler; current_flags
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func_ptr` | `void * *` | Параметр исходного C-объявления. |
-| `context` | `struct sljit_function_context *` | Параметр исходного C-объявления. |
-| `addr` | `sljit_uw` | Параметр исходного C-объявления. |
-| `func` | `void ( * ) ( void )` | Параметр исходного C-объявления. |
+| `func_ptr` | `@@` | — |
+| `context` | `c.lmx_base_sljit_struct_sljit_function_context_b731d47ab0` | — |
+| `addr` | `c.sljit_uw` | — |
+| `func` | `c.lmx_base_sljit_void_void_30956c1c07` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_function_context ( void * * func_ptr , struct sljit_function_context * context , sljit_uw addr , void ( * func ) ( void ) )
@@ -3020,10 +3022,10 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_function_context ( void * * func_ptr , s
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_set_function_context`](../code.lm2#L2000):**
 
 ```lm2
-code\jit\sljit\sljit_set_function_context(func_ptr := input_func_ptr; context := input_context; addr := input_addr; func := input_func)
+code\jit\sljit\sljit_set_function_context(input_func_ptr input_context input_addr input_func)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3036,11 +3038,11 @@ code\jit\sljit\sljit_set_function_context(func_ptr := input_func_ptr; context :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `sljit_uw` | Параметр исходного C-объявления. |
-| `new_target` | `sljit_uw` | Параметр исходного C-объявления. |
-| `executable_offset` | `sljit_sw` | Параметр исходного C-объявления. |
+| `addr` | `c.sljit_uw` | — |
+| `new_target` | `c.sljit_uw` | — |
+| `executable_offset` | `c.sljit_sw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_jump_addr ( sljit_uw addr , sljit_uw new_target , sljit_sw executable_offset )
@@ -3050,10 +3052,10 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_jump_addr ( sljit_uw addr , sljit_uw new
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_set_jump_addr`](../code.lm2#L1920):**
 
 ```lm2
-code\jit\sljit\sljit_set_jump_addr(addr := input_addr; new_target := input_new_target; executable_offset := input_executable_offset)
+code\jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_offset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3066,10 +3068,10 @@ code\jit\sljit\sljit_set_jump_addr(addr := input_addr; new_target := input_new_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Параметр исходного C-объявления. |
-| `label` | `struct sljit_label *` | Параметр исходного C-объявления. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
+| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_label ( struct sljit_jump * jump , struct sljit_label * label )
@@ -3079,10 +3081,10 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_label ( struct sljit_jump * jump , struc
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_set_label`](../code.lm2#L1844):**
 
 ```lm2
-code\jit\sljit\sljit_set_label(jump := input_jump; label := input_label)
+code\jit\sljit\sljit_set_label(input_jump input_label)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3095,10 +3097,10 @@ code\jit\sljit\sljit_set_label(jump := input_jump; label := input_label)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `struct sljit_jump *` | Параметр исходного C-объявления. |
-| `target` | `sljit_uw` | Параметр исходного C-объявления. |
+| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
+| `target` | `c.sljit_uw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_target ( struct sljit_jump * jump , sljit_uw target )
@@ -3108,10 +3110,10 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_target ( struct sljit_jump * jump , slji
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_set_target`](../code.lm2#L1857):**
 
 ```lm2
-code\jit\sljit\sljit_set_target(jump := input_jump; target := input_target)
+code\jit\sljit\sljit_set_target(input_jump input_target)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3124,11 +3126,11 @@ code\jit\sljit\sljit_set_target(jump := input_jump; target := input_target)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stack` | `struct sljit_stack *` | Параметр исходного C-объявления. |
-| `new_start` | `sljit_u8 *` | Параметр исходного C-объявления. |
-| `extra_allocation` | `sljit_uw` | Параметр исходного C-объявления. |
+| `stack` | `c.lmx_base_sljit_struct_sljit_stack_3d5ac2aa22` | — |
+| `new_start` | `@c.sljit_u8` | — |
+| `extra_allocation` | `c.sljit_uw` | — |
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC sljit_stack_resize ( struct sljit_stack * stack , sljit_u8 * new_start , sljit_uw extra_allocation )
@@ -3150,10 +3152,10 @@ start_location: max(alignDown(alignUp(new_start) - extra_allocation), min_start)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC`.
 
-**Форма вызова:**
+**Форма вызова [`sljit_stack_resize`](../code.lm2#L1887):**
 
 ```lm2
-code\jit\sljit\sljit_stack_resize(stack := input_stack; new_start := input_new_start; extra_allocation := input_extra_allocation)
+code\jit\sljit\sljit_stack_resize(input_stack input_new_start input_extra_allocation)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

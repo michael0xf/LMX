@@ -12,7 +12,7 @@ A minimal chain of exactly two configurable handlers. The first handler that acc
 
 ## LMX architecture
 
-Like a Python function with two default parameters, LMX DATA defines first = negative and second = even. dispatch calls first and, if the result is zero, calls second. value is passed to the handlers as an explicit argument. Prepared defaults are not replaced by same-named locals: the order is explicitly reversed through dispatch(-2; @even; @negative). Java and C# provide an ordinary overload for the defaults; Go and Rust use a short wrapper function.
+Like a Python function with two default parameters, LMX DATA defines first = negative and second = even. dispatch calls first and, if the result is zero, calls second. value is passed to the handlers as an explicit argument. Prepared defaults are not replaced by same-named locals: the order is explicitly reversed through dispatch(-2, @even, @negative). Java and C# provide an ordinary overload for the defaults; Go and Rust use a short wrapper function.
 
 The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
 
@@ -60,7 +60,7 @@ chain:
         int: result dispatch(-2)
         result += dispatch(4)
         result += dispatch(3)
-        result += dispatch(-2; @even; @negative)
+        result += dispatch(-2, @even, @negative)
         return: result
 ```
 External invocation: `chain\demo()`. It is excluded from the measurement.

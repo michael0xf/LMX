@@ -30,10 +30,10 @@ APR brigade связывает последовательность buckets. Buc
 
   опустошить целую бригаду ведер. Это включает в себя уничтожение всех сегментов в списке задач бригады. Это похоже на apr_brigade_destroy(), за исключением того, что он не отменяет регистрацию function очистки пула бригады. Обычно вам следует использовать apr_brigade_destroy(). Эта function может быть полезна в ситуациях, когда у вас есть одна бригада, которую вы хотите использовать повторно много раз, уничтожая все сегменты в бригаде и добавляя в нее новые сегменты позже.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_cleanup`](../../docs/core_catalog/bindings/seq.lm2#L1615):**
 
   ```lm2
-  seq\apr_util\brigade_cleanup(data := input_data)
+  seq\apr_util\brigade_cleanup(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -48,10 +48,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Бригада пустых ведер
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_create`](../../docs/core_catalog/bindings/seq.lm2#L1421):**
 
   ```lm2
-  seq\apr_util\brigade_create(p := input_p; list := input_list)
+  seq\apr_util\brigade_create(input_p input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -64,10 +64,10 @@ APR brigade связывает последовательность buckets. Buc
 
   уничтожить целую бригаду ведер. Это включает в себя уничтожение всех сегментов в списке задач бригады.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1716):**
 
   ```lm2
-  seq\apr_util\brigade_destroy(b := input_b)
+  seq\apr_util\brigade_destroy(input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -80,10 +80,10 @@ APR brigade связывает последовательность buckets. Buc
 
   Возьмите бригаду ведра и сохраните данные в плоском char*.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_flatten`](../../docs/core_catalog/bindings/seq.lm2#L1055):**
 
   ```lm2
-  seq\apr_util\brigade_flatten(bb := input_bb; c := input_c; len := input_len)
+  seq\apr_util\brigade_flatten(input_bb input_c input_len)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -98,10 +98,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** последнее ведро вставлено
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_insert_file`](../../docs/core_catalog/bindings/seq.lm2#L1039):**
 
   ```lm2
-  seq\apr_util\brigade_insert_file(bb := input_bb; f := input_f; start := input_start; len := input_len; p := input_p)
+  seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -114,10 +114,10 @@ APR brigade связывает последовательность buckets. Buc
 
   Возвращает общую длину бригады.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_length`](../../docs/core_catalog/bindings/seq.lm2#L966):**
 
   ```lm2
-  seq\apr_util\brigade_length(bb := input_bb; read_all := input_read_all; length := input_length)
+  seq\apr_util\brigade_length(input_bb input_read_all input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -132,10 +132,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_SUCCESS при успехе, APR_INCOMPLETE, если содержимое бригады было короче `point`, или error code.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_partition`](../../docs/core_catalog/bindings/seq.lm2#L933):**
 
   ```lm2
-  seq\apr_util\brigade_partition(b := input_b; point := input_point; after_point := input_after_point)
+  seq\apr_util\brigade_partition(input_b input_point input_after_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -148,10 +148,10 @@ APR brigade связывает последовательность buckets. Buc
 
   Создает выделенную пулом string, представляющую бригаду с плоским сегментом.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_pflatten`](../../docs/core_catalog/bindings/seq.lm2#L1072):**
 
   ```lm2
-  seq\apr_util\brigade_pflatten(bb := input_bb; c := input_c; len := input_len; pool := input_pool)
+  seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -166,7 +166,7 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_SUCCESS или error code
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `apr_brigade_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [apr_buckets.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L883) · [apr_buckets.h:893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L893)
 
@@ -178,10 +178,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_SUCCESS или error code
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_putc`](../../docs/core_catalog/bindings/seq.lm2#L896):**
 
   ```lm2
-  seq\apr_util\brigade_putc(b := input_b; flush := input_flush; ctx := input_ctx; c := input_c)
+  seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -196,10 +196,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_SUCCESS или error code
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_puts`](../../docs/core_catalog/bindings/seq.lm2#L818):**
 
   ```lm2
-  seq\apr_util\brigade_puts(bb := input_bb; flush := input_flush; ctx := input_ctx; str := input_str)
+  seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -214,7 +214,7 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_SUCCESS или error code
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `apr_brigade_putstrs`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [apr_buckets.h:871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L871) · [apr_buckets.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L879)
 
@@ -226,10 +226,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новая бригада
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_split`](../../docs/core_catalog/bindings/seq.lm2#L981):**
 
   ```lm2
-  seq\apr_util\brigade_split(b := input_b; e := input_e)
+  seq\apr_util\brigade_split(input_b input_e)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -244,10 +244,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Бригада поставлена в `a` или новая, если `a` был NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_split_ex`](../../docs/core_catalog/bindings/seq.lm2#L1018):**
 
   ```lm2
-  seq\apr_util\brigade_split_ex(b := input_b; e := input_e; a := input_a)
+  seq\apr_util\brigade_split_ex(input_b input_e input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -260,10 +260,10 @@ APR brigade связывает последовательность buckets. Buc
 
   Разделите бригаду, чтобы она представляла одну линию LF.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_split_line`](../../docs/core_catalog/bindings/seq.lm2#L999):**
 
   ```lm2
-  seq\apr_util\brigade_split_line(bbOut := input_bbOut; bbIn := input_bbIn; block := input_block; maxbytes := input_maxbytes)
+  seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -276,10 +276,10 @@ APR brigade связывает последовательность buckets. Buc
 
   Создайте iovec элементов в bucket_brigade... и верните количество использованных элементов. Это полезно для эффективной записи в файл или в сеть.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_to_iovec`](../../docs/core_catalog/bindings/seq.lm2#L950):**
 
   ```lm2
-  seq\apr_util\brigade_to_iovec(b := input_b; vec := input_vec; nvec := input_nvec)
+  seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -294,10 +294,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_SUCCESS или error code
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_vprintf`](../../docs/core_catalog/bindings/seq.lm2#L838):**
 
   ```lm2
-  seq\apr_util\brigade_vprintf(b := input_b; flush := input_flush; ctx := input_ctx; fmt := input_fmt; va := input_va)
+  seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -312,10 +312,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_SUCCESS или error code.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_vputstrs`](../../docs/core_catalog/bindings/seq.lm2#L914):**
 
   ```lm2
-  seq\apr_util\brigade_vputstrs(b := input_b; flush := input_flush; ctx := input_ctx; va := input_va)
+  seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +330,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_SUCCESS или error code
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_write`](../../docs/core_catalog/bindings/seq.lm2#L878):**
 
   ```lm2
-  seq\apr_util\brigade_write(b := input_b; flush := input_flush; ctx := input_ctx; str := input_str; nbyte := input_nbyte)
+  seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -348,10 +348,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_SUCCESS или error code
 
-  **Форма вызова:**
+  **Форма вызова [`apr_brigade_writev`](../../docs/core_catalog/bindings/seq.lm2#L858):**
 
   ```lm2
-  seq\apr_util\brigade_writev(b := input_b; flush := input_flush; ctx := input_ctx; vec := input_vec; nvec := input_nvec)
+  seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -371,10 +371,10 @@ APR brigade связывает последовательность buckets. Buc
 
   Выделите memory для использования сегментами.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_alloc`](../../docs/core_catalog/bindings/seq.lm2#L721):**
 
   ```lm2
-  seq\apr_util\bucket_alloc(size := input_size; list := input_list)
+  seq\apr_util\bucket_alloc(input_size input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -389,10 +389,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Соответствующий размер с выравниванием/настилом.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_alloc_aligned_floor`](../../docs/core_catalog/bindings/seq.lm2#L800):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_aligned_floor(list := input_list; size := input_size)
+  seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -405,10 +405,10 @@ APR brigade связывает последовательность buckets. Buc
 
   Создайте allocator сегментов. Причина, по которой allocator получает свою memory из пула apr_allocator_t, а не из самого пула, заключается в том, что allocator сегментов освобождает большие блоки memory обратно allocator, когда он закончит с ними, тем самым предотвращая рост объема memory, который произошел бы, если бы мы выделили memory из пула.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_alloc_create`](../../docs/core_catalog/bindings/seq.lm2#L1731):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_create(p := input_p)
+  seq\apr_util\bucket_alloc_create(input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -421,10 +421,10 @@ APR brigade связывает последовательность buckets. Buc
 
   Создайте allocator сегментов.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_alloc_create_ex`](../../docs/core_catalog/bindings/seq.lm2#L1653):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_create_ex(allocator := input_allocator)
+  seq\apr_util\bucket_alloc_create_ex(input_allocator)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -437,10 +437,10 @@ APR brigade связывает последовательность buckets. Buc
 
   Уничтожить allocator сегментов.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_alloc_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1704):**
 
   ```lm2
-  seq\apr_util\bucket_alloc_destroy(list := input_list)
+  seq\apr_util\bucket_alloc_destroy(input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -455,10 +455,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_ENOTIMPL
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_copy_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1350):**
 
   ```lm2
-  seq\apr_util\bucket_copy_notimpl(e := input_e; c := input_c)
+  seq\apr_util\bucket_copy_notimpl(input_e input_c)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -471,10 +471,10 @@ APR brigade связывает последовательность buckets. Buc
 
   function-заполнитель, которая означает, что для уничтожения этого контейнера не нужно делать ничего особенного. Это касается только сегментов, которые либо не имеют данных (корзины метаданных), либо сегментов, pointer данных которых указывает на что-то, что не является structure, зависящей от type сегмента, как в случае с простыми сегментами, где данные указывают на string, и сегментами канала, где данные указывают непосредственно на apr_file_t.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_destroy_noop`](../../docs/core_catalog/bindings/seq.lm2#L1640):**
 
   ```lm2
-  seq\apr_util\bucket_destroy_noop(data := input_data)
+  seq\apr_util\bucket_destroy_noop(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -489,10 +489,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_eos_create`](../../docs/core_catalog/bindings/seq.lm2#L1687):**
 
   ```lm2
-  seq\apr_util\bucket_eos_create(list := input_list)
+  seq\apr_util\bucket_eos_create(input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -507,10 +507,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_eos_make`](../../docs/core_catalog/bindings/seq.lm2#L1666):**
 
   ```lm2
-  seq\apr_util\bucket_eos_make(b := input_b)
+  seq\apr_util\bucket_eos_make(input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -525,10 +525,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_file_create`](../../docs/core_catalog/bindings/seq.lm2#L1374):**
 
   ```lm2
-  seq\apr_util\bucket_file_create(fd := input_fd; offset := input_offset; len := input_len; p := input_p; list := input_list)
+  seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -543,10 +543,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_SUCCESS в обычном режиме или error code, если операция не удалась.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_file_enable_mmap`](../../docs/core_catalog/bindings/seq.lm2#L1201):**
 
   ```lm2
-  seq\apr_util\bucket_file_enable_mmap(b := input_b; enabled := input_enabled)
+  seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -561,10 +561,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_file_make`](../../docs/core_catalog/bindings/seq.lm2#L1256):**
 
   ```lm2
-  seq\apr_util\bucket_file_make(b := input_b; fd := input_fd; offset := input_offset; len := input_len; p := input_p)
+  seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -579,10 +579,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_flush_create`](../../docs/core_catalog/bindings/seq.lm2#L1695):**
 
   ```lm2
-  seq\apr_util\bucket_flush_create(list := input_list)
+  seq\apr_util\bucket_flush_create(input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -597,10 +597,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_flush_make`](../../docs/core_catalog/bindings/seq.lm2#L1674):**
 
   ```lm2
-  seq\apr_util\bucket_flush_make(b := input_b)
+  seq\apr_util\bucket_flush_make(input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -613,10 +613,10 @@ APR brigade связывает последовательность buckets. Buc
 
   Свободная memory, ранее выделенная с помощью apr_bucket_alloc().
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_free`](../../docs/core_catalog/bindings/seq.lm2#L1602):**
 
   ```lm2
-  seq\apr_util\bucket_free(block := input_block)
+  seq\apr_util\bucket_free(input_block)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -631,10 +631,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_immortal_create`](../../docs/core_catalog/bindings/seq.lm2#L776):**
 
   ```lm2
-  seq\apr_util\bucket_immortal_create(buf := input_buf; nbyte := input_nbyte; list := input_list)
+  seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -649,10 +649,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_immortal_make`](../../docs/core_catalog/bindings/seq.lm2#L1178):**
 
   ```lm2
-  seq\apr_util\bucket_immortal_make(b := input_b; buf := input_buf; nbyte := input_nbyte)
+  seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -667,10 +667,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_mmap_create`](../../docs/core_catalog/bindings/seq.lm2#L1406):**
 
   ```lm2
-  seq\apr_util\bucket_mmap_create(mm := input_mm; start := input_start; length := input_length; list := input_list)
+  seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -685,10 +685,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_mmap_make`](../../docs/core_catalog/bindings/seq.lm2#L1274):**
 
   ```lm2
-  seq\apr_util\bucket_mmap_make(b := input_b; mm := input_mm; start := input_start; length := input_length)
+  seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -703,10 +703,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_pipe_create`](../../docs/core_catalog/bindings/seq.lm2#L1388):**
 
   ```lm2
-  seq\apr_util\bucket_pipe_create(thispipe := input_thispipe; list := input_list)
+  seq\apr_util\bucket_pipe_create(input_thispipe input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -721,10 +721,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_pipe_make`](../../docs/core_catalog/bindings/seq.lm2#L1235):**
 
   ```lm2
-  seq\apr_util\bucket_pipe_make(b := input_b; thispipe := input_thispipe)
+  seq\apr_util\bucket_pipe_make(input_b input_thispipe)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -739,10 +739,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_SUCCESS
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_setaside_noop`](../../docs/core_catalog/bindings/seq.lm2#L1290):**
 
   ```lm2
-  seq\apr_util\bucket_setaside_noop(data := input_data; pool := input_pool)
+  seq\apr_util\bucket_setaside_noop(input_data input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -757,10 +757,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_ENOTIMPL
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_setaside_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1298):**
 
   ```lm2
-  seq\apr_util\bucket_setaside_notimpl(data := input_data; pool := input_pool)
+  seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -775,10 +775,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_shared_copy`](../../docs/core_catalog/bindings/seq.lm2#L1327):**
 
   ```lm2
-  seq\apr_util\bucket_shared_copy(a := input_a; b := input_b)
+  seq\apr_util\bucket_shared_copy(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -793,10 +793,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** TRUE или FALSE; TRUE , если reference count теперь равен нулю, что указывает на то, что сам общий ресурс может быть уничтожен вызывающим объектом.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_shared_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1628):**
 
   ```lm2
-  seq\apr_util\bucket_shared_destroy(data := input_data)
+  seq\apr_util\bucket_shared_destroy(input_data)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -811,10 +811,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_shared_make`](../../docs/core_catalog/bindings/seq.lm2#L1221):**
 
   ```lm2
-  seq\apr_util\bucket_shared_make(b := input_b; data := input_data; start := input_start; length := input_length)
+  seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -829,10 +829,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_EINVAL, если точка не находится внутри сегмента; APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_shared_split`](../../docs/core_catalog/bindings/seq.lm2#L1088):**
 
   ```lm2
-  seq\apr_util\bucket_shared_split(b := input_b; point := input_point)
+  seq\apr_util\bucket_shared_split(input_b input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,10 +847,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_simple_copy`](../../docs/core_catalog/bindings/seq.lm2#L1337):**
 
   ```lm2
-  seq\apr_util\bucket_simple_copy(a := input_a; b := input_b)
+  seq\apr_util\bucket_simple_copy(input_a input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -865,10 +865,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_EINVAL, если точка не находится внутри сегмента; APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_simple_split`](../../docs/core_catalog/bindings/seq.lm2#L1098):**
 
   ```lm2
-  seq\apr_util\bucket_simple_split(b := input_b; point := input_point)
+  seq\apr_util\bucket_simple_split(input_b input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -883,10 +883,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_socket_create`](../../docs/core_catalog/bindings/seq.lm2#L1545):**
 
   ```lm2
-  seq\apr_util\bucket_socket_create(thissock := input_thissock; list := input_list)
+  seq\apr_util\bucket_socket_create(input_thissock input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -901,10 +901,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_socket_make`](../../docs/core_catalog/bindings/seq.lm2#L1312):**
 
   ```lm2
-  seq\apr_util\bucket_socket_make(b := input_b; thissock := input_thissock)
+  seq\apr_util\bucket_socket_make(input_b input_thissock)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -919,10 +919,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** APR_ENOTIMPL
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_split_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1125):**
 
   ```lm2
-  seq\apr_util\bucket_split_notimpl(data := input_data; point := input_point)
+  seq\apr_util\bucket_split_notimpl(input_data input_point)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -937,10 +937,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_transient_create`](../../docs/core_catalog/bindings/seq.lm2#L785):**
 
   ```lm2
-  seq\apr_util\bucket_transient_create(buf := input_buf; nbyte := input_nbyte; list := input_list)
+  seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -955,10 +955,10 @@ APR brigade связывает последовательность buckets. Buc
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова:**
+  **Форма вызова [`apr_bucket_transient_make`](../../docs/core_catalog/bindings/seq.lm2#L1187):**
 
   ```lm2
-  seq\apr_util\bucket_transient_make(b := input_b; buf := input_buf; nbyte := input_nbyte)
+  seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -975,10 +975,10 @@ APR brigade связывает последовательность buckets. Buc
 
 - [`seq\kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2319)
 
-  **Форма вызова:**
+  **Форма вызова [`kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2319):**
 
   ```lm2
-  seq\klib\kf_gammap(s := input_s; z := input_z)
+  seq\klib\kf_gammap(input_s input_z)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -11,4 +11,4 @@ LmxServerExampleFinish:
     @: observation
     return: @LmxServerDecision
     finish:
-        return: LmxServerDecide\make(finished := 1; observation := observation)
+        return: LmxServerDecide\make(finished := 1, observation := observation)

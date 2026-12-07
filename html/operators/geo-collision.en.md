@@ -37,10 +37,10 @@ Supporting operations convert points and directions between object-local coordin
 
   Inflating a shape.
 
-  **Call shape:**
+  **Call shape [`c2Inflate`](../../docs/core_catalog/bindings/geo.lm2#L888):**
 
   ```lm2
-  geo\collision\cute_c2\c2Inflate(shape := input_shape; type := input_type; skin_factor := input_skin_factor)
+  geo\collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -51,10 +51,10 @@ Supporting operations convert points and directions between object-local coordin
 
 - [`geo\collision\c2Project`](../../docs/core_catalog/bindings/geo.lm2#L566)
 
-  **Call shape:**
+  **Call shape [`c2Project`](../../docs/core_catalog/bindings/geo.lm2#L566):**
 
   ```lm2
-  geo\collision\cute_c2\c2Project(h := input_h; p := input_p)
+  geo\collision\cute_c2\c2Project(input_h input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -65,10 +65,10 @@ Supporting operations convert points and directions between object-local coordin
 
 - [`geo\collision\c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L685)
 
-  **Call shape:**
+  **Call shape [`c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L685):**
 
   ```lm2
-  geo\collision\cute_c2\c2Transform(p := input_p; radians := input_radians)
+  geo\collision\cute_c2\c2Transform(input_p input_radians)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -91,10 +91,10 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
 - [`geo\collision\c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L554)
 
-  **Call shape:**
+  **Call shape [`c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L554):**
 
   ```lm2
-  geo\collision\cute_c2\c2CastRay(A := input_A; B := input_B; bx := input_bx; typeB := input_typeB; out := input_out)
+  geo\collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -105,10 +105,10 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
 - [`geo\collision\c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L837)
 
-  **Call shape:**
+  **Call shape [`c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L837):**
 
   ```lm2
-  geo\collision\cute_c2\c2Collide(A := input_A; ax := input_ax; typeA := input_typeA; B := input_B; bx := input_bx; typeB := input_typeB; m := input_m)
+  geo\collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx input_typeB input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,10 +121,10 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   Generic collision detection routines, useful for games that want to use some poly- morphism to write more generic-styled code. Internally calls various above functions. For AABBs/Circles/Capsules ax and bx are ignored. For polys ax and bx can define model to world transformations (for polys only), or be NULL for identity transforms.
 
-  **Call shape:**
+  **Call shape [`c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L861):**
 
   ```lm2
-  geo\collision\cute_c2\c2Collided(A := input_A; ax := input_ax; typeA := input_typeA; B := input_B; bx := input_bx; typeB := input_typeB)
+  geo\collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx input_typeB)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -137,10 +137,10 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   This is an advanced function, intended to be used by people who know what they're doing.
 
-  **Call shape:**
+  **Call shape [`c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L789):**
 
   ```lm2
-  geo\collision\cute_c2\c2GJK(A := input_A; typeA := input_typeA; ax_ptr := input_ax_ptr; B := input_B; typeB := input_typeB; bx_ptr := input_bx_ptr; outA := input_outA; outB := input_outB; use_radius := input_use_radius; iterations := input_iterations; cache := input_cache)
+  geo\collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -151,10 +151,10 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
 - [`geo\collision\c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L656)
 
-  **Call shape:**
+  **Call shape [`c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L656):**
 
   ```lm2
-  geo\collision\cute_c2\c2Intersect(a := input_a; b := input_b; da := input_da; db := input_db)
+  geo\collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -167,10 +167,10 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   Returns true if two given objects interest.
 
-  **Call shape:**
+  **Call shape [`ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1265):**
 
   ```lm2
-  geo\collision\libccd\ccdGJKIntersect(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd)
+  geo\collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -183,10 +183,10 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   Computes penetration of obj2 into obj1. Depth of penetration, direction and position is returned. It means that if obj2 is translated by distance depth in direction dir objects will have touching contact, pos should be position in global coordinates where force should take a place.
 
-  **Call shape:**
+  **Call shape [`ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1315):**
 
   ```lm2
-  geo\collision\libccd\ccdGJKPenetration(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; depth := input_depth; dir := input_dir; pos := input_pos)
+  geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -199,10 +199,10 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   This function computes separation vector of two objects. Separation vector is minimal translation of obj2 to get obj1 and obj2 speparated (without intersection). Returns 0 if obj1 and obj2 intersect and sep is filled with translation vector. If obj1 and obj2 don't intersect -1 is returned. If memory allocation fails -2 is returned.
 
-  **Call shape:**
+  **Call shape [`ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L1292):**
 
   ```lm2
-  geo\collision\libccd\ccdGJKSeparate(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; sep := input_sep)
+  geo\collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -215,10 +215,10 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   Returns true if two given objects intersect - MPR algorithm is used.
 
-  **Call shape:**
+  **Call shape [`ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1273):**
 
   ```lm2
-  geo\collision\libccd\ccdMPRIntersect(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd)
+  geo\collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -242,7 +242,7 @@ Examples:
         c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d: ccd
         return: int
         run:
-            return: geo\collision\ccdGJKIntersect(obj1 := obj1; obj2 := obj2; ccd := ccd)
+            return: geo\collision\ccdGJKIntersect(obj1 obj2 ccd)
 ```
 
 Native inputs of this example:
@@ -277,10 +277,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L22)
 
-  **Call shape:**
+  **Call shape [`c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L22):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoAABB(A := input_A; B := input_B)
+  geo\collision\cute_c2\c2AABBtoAABB(input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -291,10 +291,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L283)
 
-  **Call shape:**
+  **Call shape [`c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L283):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoAABBManifold(A := input_A; B := input_B; m := input_m)
+  geo\collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -305,10 +305,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L295)
 
-  **Call shape:**
+  **Call shape [`c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L295):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoCapsule(A := input_A; B := input_B)
+  geo\collision\cute_c2\c2AABBtoCapsule(input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -319,10 +319,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L308)
 
-  **Call shape:**
+  **Call shape [`c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L308):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoCapsuleManifold(A := input_A; B := input_B; m := input_m)
+  geo\collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -333,10 +333,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L322)
 
-  **Call shape:**
+  **Call shape [`c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L322):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoPoly(A := input_A; B := input_B; bx := input_bx)
+  geo\collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -349,10 +349,10 @@ Test execution status: `NOT_RUN`.
 
   Forms a c2Poly and uses c2PolytoPolyManifold
 
-  **Call shape:**
+  **Call shape [`c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L338):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoPolyManifold(A := input_A; B := input_B; bx := input_bx; m := input_m)
+  geo\collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -363,10 +363,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L34)
 
-  **Call shape:**
+  **Call shape [`c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L34):**
 
   ```lm2
-  geo\collision\cute_c2\c2CapsuletoCapsule(A := input_A; B := input_B)
+  geo\collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -377,10 +377,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L351)
 
-  **Call shape:**
+  **Call shape [`c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L351):**
 
   ```lm2
-  geo\collision\cute_c2\c2CapsuletoCapsuleManifold(A := input_A; B := input_B; m := input_m)
+  geo\collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -391,10 +391,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L365)
 
-  **Call shape:**
+  **Call shape [`c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L365):**
 
   ```lm2
-  geo\collision\cute_c2\c2CapsuletoPoly(A := input_A; B := input_B; bx := input_bx)
+  geo\collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -405,10 +405,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L380)
 
-  **Call shape:**
+  **Call shape [`c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L380):**
 
   ```lm2
-  geo\collision\cute_c2\c2CapsuletoPolyManifold(A := input_A; B := input_B; bx := input_bx; m := input_m)
+  geo\collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -419,10 +419,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L392)
 
-  **Call shape:**
+  **Call shape [`c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L392):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoAABB(A := input_A; B := input_B)
+  geo\collision\cute_c2\c2CircletoAABB(input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -433,10 +433,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L405)
 
-  **Call shape:**
+  **Call shape [`c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L405):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoAABBManifold(A := input_A; B := input_B; m := input_m)
+  geo\collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -449,10 +449,10 @@ Test execution status: `NOT_RUN`.
 
   See: https://randygaul.github.io/math/collision-detection/2014/07/01/Distance-Point-to-Line-Segment.html
 
-  **Call shape:**
+  **Call shape [`c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L418):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoCapsule(A := input_A; B := input_B)
+  geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -463,10 +463,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L431)
 
-  **Call shape:**
+  **Call shape [`c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L431):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoCapsuleManifold(A := input_A; B := input_B; m := input_m)
+  geo\collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -479,10 +479,10 @@ Test execution status: `NOT_RUN`.
 
   boolean collision detection these versions are faster than the manifold versions, but only give a YES/NO result
 
-  **Call shape:**
+  **Call shape [`c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L47):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoCircle(A := input_A; B := input_B)
+  geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -495,10 +495,10 @@ Test execution status: `NOT_RUN`.
 
   manifold generation These functions are (generally) slower than the boolean versions, but will compute one or two points that represent the plane of contact. This information is usually needed to resolve and prevent shapes from colliding. If no collision occured the count member of the manifold struct is set to 0.
 
-  **Call shape:**
+  **Call shape [`c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L447):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoCircleManifold(A := input_A; B := input_B; m := input_m)
+  geo\collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -509,10 +509,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L476)
 
-  **Call shape:**
+  **Call shape [`c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L476):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoPoly(A := input_A; B := input_B; bx := input_bx)
+  geo\collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -523,10 +523,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L462)
 
-  **Call shape:**
+  **Call shape [`c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L462):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoPolyManifold(A := input_A; B := input_B; bx := input_bx; m := input_m)
+  geo\collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -539,10 +539,10 @@ Test execution status: `NOT_RUN`.
 
   Computes 2D convex hull. Will not do anything if less than two verts supplied. If more than C2_MAX_POLYGON_VERTS are supplied extras are ignored.
 
-  **Call shape:**
+  **Call shape [`c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L902):**
 
   ```lm2
-  geo\collision\cute_c2\c2Hull(verts := input_verts; count := input_count)
+  geo\collision\cute_c2\c2Hull(input_verts input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -555,10 +555,10 @@ Test execution status: `NOT_RUN`.
 
   runs c2Hull and c2Norms, assumes p->verts and p->count are both set to valid values
 
-  **Call shape:**
+  **Call shape [`c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L954):**
 
   ```lm2
-  geo\collision\cute_c2\c2MakePoly(p := input_p)
+  geo\collision\cute_c2\c2MakePoly(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -569,10 +569,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L758)
 
-  **Call shape:**
+  **Call shape [`c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L758):**
 
   ```lm2
-  geo\collision\cute_c2\c2PolytoPoly(A := input_A; ax := input_ax; B := input_B; bx := input_bx)
+  geo\collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -585,10 +585,10 @@ Test execution status: `NOT_RUN`.
 
   Please see Dirk Gregorius's 2013 GDC lecture on the Separating Axis Theorem for a full-algorithm overview. The short description is: Test A against faces of B, test B against faces of A Define the reference and incident shapes (denoted by r and i respectively) Define the reference face as the axis of minimum penetration Find the incident face, which is most anti-normal face Clip incident face to reference face side planes Keep all points behind the reference face
 
-  **Call shape:**
+  **Call shape [`c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L742):**
 
   ```lm2
-  geo\collision\cute_c2\c2PolytoPolyManifold(A := input_A; ax := input_ax; B := input_B; bx := input_bx; m := input_m)
+  geo\collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -599,10 +599,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L490)
 
-  **Call shape:**
+  **Call shape [`c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L490):**
 
   ```lm2
-  geo\collision\cute_c2\c2RaytoAABB(A := input_A; B := input_B; out := input_out)
+  geo\collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -613,10 +613,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L504)
 
-  **Call shape:**
+  **Call shape [`c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L504):**
 
   ```lm2
-  geo\collision\cute_c2\c2RaytoCapsule(A := input_A; B := input_B; out := input_out)
+  geo\collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -629,10 +629,10 @@ Test execution status: `NOT_RUN`.
 
   ray operations output is placed into the c2Raycast struct, which represents the hit location of the ray. the out param contains no meaningful information if these funcs return 0
 
-  **Call shape:**
+  **Call shape [`c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L520):**
 
   ```lm2
-  geo\collision\cute_c2\c2RaytoCircle(A := input_A; B := input_B; out := input_out)
+  geo\collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -643,10 +643,10 @@ Test execution status: `NOT_RUN`.
 
 - [`geo\collision\c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L536)
 
-  **Call shape:**
+  **Call shape [`c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L536):**
 
   ```lm2
-  geo\collision\cute_c2\c2RaytoPoly(A := input_A; B := input_B; bx_ptr := input_bx_ptr; out := input_out)
+  geo\collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -669,7 +669,7 @@ Examples:
         c.c2Circle: B
         return: int
         run:
-            return: geo\collision\c2CircletoCircle(A := A; B := B)
+            return: geo\collision\c2CircletoCircle(A B)
 ```
 
 Native inputs of this example:
@@ -698,10 +698,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L227)
 
-  **Call shape:**
+  **Call shape [`c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L227):**
 
   ```lm2
-  geo\collision\cute_c2\c2Dot(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Dot(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -712,10 +712,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1372)
 
-  **Call shape:**
+  **Call shape [`ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1372):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatSetAngleAxis(q := input_q; angle := input_angle; axis := input_axis)
+  geo\collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -728,10 +728,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Cross product: d = a x b.
 
-  **Call shape:**
+  **Call shape [`ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L1506):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Cross(d := input_d; a := input_a; b := input_b)
+  geo\collision\libccd\ccdVec3Cross(input_d input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -744,10 +744,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Dot product of two vectors.
 
-  **Call shape:**
+  **Call shape [`ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L1161):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Dot(a := input_a; b := input_b)
+  geo\collision\libccd\ccdVec3Dot(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -760,10 +760,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Returns distance^2 of point P to segment ab. If witness is non-NULL it is filled with coordinates of point from which was computed distance to point P.
 
-  **Call shape:**
+  **Call shape [`ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L1216):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3PointSegmentDist2(P := input_P; a := input_a; b := input_b; witness := input_witness)
+  geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witness)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -776,10 +776,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Returns distance^2 of point P from triangle formed by triplet a, b, c. If witness vector is provided it is filled with coordinates of point from which was computed distance to point P.
 
-  **Call shape:**
+  **Call shape [`ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1236):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3PointTriDist2(P := input_P; a := input_a; b := input_b; c := input_c; witness := input_witness)
+  geo\collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_witness)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -800,10 +800,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L118)
 
-  **Call shape:**
+  **Call shape [`c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L118):**
 
   ```lm2
-  geo\collision\cute_c2\c2Absv(a := input_a)
+  geo\collision\cute_c2\c2Absv(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -814,10 +814,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Add`](../../docs/core_catalog/bindings/geo.lm2#L186)
 
-  **Call shape:**
+  **Call shape [`c2Add`](../../docs/core_catalog/bindings/geo.lm2#L186):**
 
   ```lm2
-  geo\collision\cute_c2\c2Add(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Add(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -828,10 +828,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L913)
 
-  **Call shape:**
+  **Call shape [`c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L913):**
 
   ```lm2
-  geo\collision\cute_c2\c2BBVerts(out := input_out; bb := input_bb)
+  geo\collision\cute_c2\c2BBVerts(input_out input_bb)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -842,10 +842,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L123)
 
-  **Call shape:**
+  **Call shape [`c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L123):**
 
   ```lm2
-  geo\collision\cute_c2\c2CCW90(a := input_a)
+  geo\collision\cute_c2\c2CCW90(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -856,10 +856,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L156)
 
-  **Call shape:**
+  **Call shape [`c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L156):**
 
   ```lm2
-  geo\collision\cute_c2\c2Clampv(a := input_a; lo := input_lo; hi := input_hi)
+  geo\collision\cute_c2\c2Clampv(input_a input_lo input_hi)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -870,10 +870,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L221)
 
-  **Call shape:**
+  **Call shape [`c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L221):**
 
   ```lm2
-  geo\collision\cute_c2\c2Det2(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Det2(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -884,10 +884,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L577)
 
-  **Call shape:**
+  **Call shape [`c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L577):**
 
   ```lm2
-  geo\collision\cute_c2\c2Dist(h := input_h; p := input_p)
+  geo\collision\cute_c2\c2Dist(input_h input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -898,10 +898,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Div`](../../docs/core_catalog/bindings/geo.lm2#L668)
 
-  **Call shape:**
+  **Call shape [`c2Div`](../../docs/core_catalog/bindings/geo.lm2#L668):**
 
   ```lm2
-  geo\collision\cute_c2\c2Div(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Div(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -912,10 +912,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L165)
 
-  **Call shape:**
+  **Call shape [`c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L165):**
 
   ```lm2
-  geo\collision\cute_c2\c2Hmax(a := input_a)
+  geo\collision\cute_c2\c2Hmax(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -926,10 +926,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L170)
 
-  **Call shape:**
+  **Call shape [`c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L170):**
 
   ```lm2
-  geo\collision\cute_c2\c2Hmin(a := input_a)
+  geo\collision\cute_c2\c2Hmin(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,10 +940,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Len`](../../docs/core_catalog/bindings/geo.lm2#L175)
 
-  **Call shape:**
+  **Call shape [`c2Len`](../../docs/core_catalog/bindings/geo.lm2#L175):**
 
   ```lm2
-  geo\collision\cute_c2\c2Len(a := input_a)
+  geo\collision\cute_c2\c2Len(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -954,10 +954,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L640)
 
-  **Call shape:**
+  **Call shape [`c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L640):**
 
   ```lm2
-  geo\collision\cute_c2\c2Lerp(a := input_a; b := input_b; t := input_t)
+  geo\collision\cute_c2\c2Lerp(input_a input_b input_t)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -968,10 +968,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L192)
 
-  **Call shape:**
+  **Call shape [`c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L192):**
 
   ```lm2
-  geo\collision\cute_c2\c2Maxv(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Maxv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -982,10 +982,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L198)
 
-  **Call shape:**
+  **Call shape [`c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L198):**
 
   ```lm2
-  geo\collision\cute_c2\c2Minv(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Minv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -996,10 +996,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L70)
 
-  **Call shape:**
+  **Call shape [`c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L70):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulmm(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulmm(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1010,10 +1010,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L76)
 
-  **Call shape:**
+  **Call shape [`c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L76):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulmmT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulmmT(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1024,10 +1024,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L589)
 
-  **Call shape:**
+  **Call shape [`c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L589):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulmv(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulmv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1038,10 +1038,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L595)
 
-  **Call shape:**
+  **Call shape [`c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L595):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulmvT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulmvT(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1052,10 +1052,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L88)
 
-  **Call shape:**
+  **Call shape [`c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L88):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulrr(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulrr(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1066,10 +1066,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L94)
 
-  **Call shape:**
+  **Call shape [`c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L94):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulrrT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulrrT(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1080,10 +1080,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L607)
 
-  **Call shape:**
+  **Call shape [`c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L607):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulrv(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulrv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1094,10 +1094,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L613)
 
-  **Call shape:**
+  **Call shape [`c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L613):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulrvT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulrvT(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1108,10 +1108,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L674)
 
-  **Call shape:**
+  **Call shape [`c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L674):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulvs(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulvs(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1122,10 +1122,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L204)
 
-  **Call shape:**
+  **Call shape [`c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L204):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulvv(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulvv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1136,10 +1136,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L697)
 
-  **Call shape:**
+  **Call shape [`c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L697):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulxh(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulxh(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1150,10 +1150,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L703)
 
-  **Call shape:**
+  **Call shape [`c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L703):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulxhT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulxhT(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1164,10 +1164,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L715)
 
-  **Call shape:**
+  **Call shape [`c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L715):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulxv(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulxv(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1178,10 +1178,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L721)
 
-  **Call shape:**
+  **Call shape [`c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L721):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulxvT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulxvT(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1192,10 +1192,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L239)
 
-  **Call shape:**
+  **Call shape [`c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L239):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulxx(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Mulxx(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1206,10 +1206,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L245)
 
-  **Call shape:**
+  **Call shape [`c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L245):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulxxT(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2MulxxT(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1220,10 +1220,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L128)
 
-  **Call shape:**
+  **Call shape [`c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L128):**
 
   ```lm2
-  geo\collision\cute_c2\c2Neg(a := input_a)
+  geo\collision\cute_c2\c2Neg(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1234,10 +1234,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L133)
 
-  **Call shape:**
+  **Call shape [`c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L133):**
 
   ```lm2
-  geo\collision\cute_c2\c2Norm(a := input_a)
+  geo\collision\cute_c2\c2Norm(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1248,10 +1248,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L926)
 
-  **Call shape:**
+  **Call shape [`c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L926):**
 
   ```lm2
-  geo\collision\cute_c2\c2Norms(verts := input_verts; norms := input_norms; count := input_count)
+  geo\collision\cute_c2\c2Norms(input_verts input_norms input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1264,10 +1264,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   halfspace ops
 
-  **Call shape:**
+  **Call shape [`c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L58):**
 
   ```lm2
-  geo\collision\cute_c2\c2Origin(h := input_h)
+  geo\collision\cute_c2\c2Origin(input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1278,10 +1278,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L627)
 
-  **Call shape:**
+  **Call shape [`c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L627):**
 
   ```lm2
-  geo\collision\cute_c2\c2Parallel(a := input_a; b := input_b; kTol := input_kTol)
+  geo\collision\cute_c2\c2Parallel(input_a input_b input_kTol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1294,10 +1294,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   rotation ops
 
-  **Call shape:**
+  **Call shape [`c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L256):**
 
   ```lm2
-  geo\collision\cute_c2\c2Rot(radians := input_radians)
+  geo\collision\cute_c2\c2Rot(input_radians)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1308,7 +1308,7 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L935)
 
-  **Call shape:**
+  **Call shape [`c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L935):**
 
   ```lm2
   geo\collision\cute_c2\c2RotIdentity()
@@ -1322,10 +1322,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L103)
 
-  **Call shape:**
+  **Call shape [`c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L103):**
 
   ```lm2
-  geo\collision\cute_c2\c2RotX(r := input_r)
+  geo\collision\cute_c2\c2RotX(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1336,10 +1336,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L108)
 
-  **Call shape:**
+  **Call shape [`c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L108):**
 
   ```lm2
-  geo\collision\cute_c2\c2RotY(r := input_r)
+  geo\collision\cute_c2\c2RotY(input_r)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1350,10 +1350,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L138)
 
-  **Call shape:**
+  **Call shape [`c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L138):**
 
   ```lm2
-  geo\collision\cute_c2\c2SafeNorm(a := input_a)
+  geo\collision\cute_c2\c2SafeNorm(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1364,10 +1364,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L874)
 
-  **Call shape:**
+  **Call shape [`c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L874):**
 
   ```lm2
-  geo\collision\cute_c2\c2SinCos(radians := input_radians; s := input_s; c := input_c)
+  geo\collision\cute_c2\c2SinCos(input_radians input_s input_c)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1378,10 +1378,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L143)
 
-  **Call shape:**
+  **Call shape [`c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L143):**
 
   ```lm2
-  geo\collision\cute_c2\c2Skew(a := input_a)
+  geo\collision\cute_c2\c2Skew(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1392,10 +1392,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L210)
 
-  **Call shape:**
+  **Call shape [`c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L210):**
 
   ```lm2
-  geo\collision\cute_c2\c2Sub(a := input_a; b := input_b)
+  geo\collision\cute_c2\c2Sub(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1408,10 +1408,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   This is an advanced function, intended to be used by people who know what they're doing.
 
-  **Call shape:**
+  **Call shape [`c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L816):**
 
   ```lm2
-  geo\collision\cute_c2\c2TOI(A := input_A; typeA := input_typeA; ax_ptr := input_ax_ptr; vA := input_vA; B := input_B; typeB := input_typeB; bx_ptr := input_bx_ptr; vB := input_vB; use_radius := input_use_radius)
+  geo\collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1424,10 +1424,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   The rest of the functions in the header-only portion are all for internal use and use the author's personal naming conventions. It is recommended to use one's own math library instead of the one embedded here in cute_c2, but for those curious or interested in trying it out here's the details:
 
-  **Call shape:**
+  **Call shape [`c2V`](../../docs/core_catalog/bindings/geo.lm2#L270):**
 
   ```lm2
-  geo\collision\cute_c2\c2V(x := input_x; y := input_y)
+  geo\collision\cute_c2\c2V(input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1440,7 +1440,7 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   transform ops
 
-  **Call shape:**
+  **Call shape [`c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L944):**
 
   ```lm2
   geo\collision\cute_c2\c2xIdentity()
@@ -1456,10 +1456,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Returns true if a and b equal. *
 
-  **Call shape:**
+  **Call shape [`ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L1109):**
 
   ```lm2
-  geo\collision\libccd\ccdEq(a := input_a; b := input_b)
+  geo\collision\libccd\ccdEq(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1472,10 +1472,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Default first direction.
 
-  **Call shape:**
+  **Call shape [`ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L1250):**
 
   ```lm2
-  geo\collision\libccd\ccdFirstDirDefault(o1 := input_o1; o2 := input_o2; dir := input_dir)
+  geo\collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1488,10 +1488,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Returns true if val is zero. *
 
-  **Call shape:**
+  **Call shape [`ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L1119):**
 
   ```lm2
-  geo\collision\libccd\ccdIsZero(val := input_val)
+  geo\collision\libccd\ccdIsZero(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1504,10 +1504,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Computes penetration of obj2 into obj1. Depth of penetration, direction and position is returned, i.e. if obj2 is translated by computed depth in resulting direction obj1 and obj2 would have touching contact. Position is point in global coordinates where force should take a place.
 
-  **Call shape:**
+  **Call shape [`ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1328):**
 
   ```lm2
-  geo\collision\libccd\ccdMPRPenetration(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; depth := input_depth; dir := input_dir; pos := input_pos)
+  geo\collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1518,10 +1518,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1410)
 
-  **Call shape:**
+  **Call shape [`ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1410):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatCopy(dest := input_dest; src := input_src)
+  geo\collision\libccd\ccdQuatCopy(input_dest input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1534,10 +1534,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Inverts quaternion. Returns 0 on success.
 
-  **Call shape:**
+  **Call shape [`ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L1531):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatInvert(q := input_q)
+  geo\collision\libccd\ccdQuatInvert(input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1548,10 +1548,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1399)
 
-  **Call shape:**
+  **Call shape [`ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1399):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatInvert2(dest := input_dest; src := input_src)
+  geo\collision\libccd\ccdQuatInvert2(input_dest input_src)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1562,10 +1562,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1135)
 
-  **Call shape:**
+  **Call shape [`ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1135):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatLen(q := input_q)
+  geo\collision\libccd\ccdQuatLen(input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1578,10 +1578,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   * INLINES ***
 
-  **Call shape:**
+  **Call shape [`ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L1141):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatLen2(q := input_q)
+  geo\collision\libccd\ccdQuatLen2(input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1594,10 +1594,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   q = q * q2
 
-  **Call shape:**
+  **Call shape [`ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L1422):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatMul(q := input_q; q2 := input_q2)
+  geo\collision\libccd\ccdQuatMul(input_q input_q2)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1610,10 +1610,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   q = a * b
 
-  **Call shape:**
+  **Call shape [`ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L1387):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatMul2(q := input_q; a := input_a; b := input_b)
+  geo\collision\libccd\ccdQuatMul2(input_q input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1624,10 +1624,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1536)
 
-  **Call shape:**
+  **Call shape [`ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1536):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatNormalize(q := input_q)
+  geo\collision\libccd\ccdQuatNormalize(input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1640,10 +1640,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Rotate vector v by quaternion q.
 
-  **Call shape:**
+  **Call shape [`ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L1464):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatRotVec(v := input_v; q := input_q)
+  geo\collision\libccd\ccdQuatRotVec(input_v input_q)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1654,10 +1654,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1340)
 
-  **Call shape:**
+  **Call shape [`ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1340):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatScale(q := input_q; k := input_k)
+  geo\collision\libccd\ccdQuatScale(input_q input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1668,10 +1668,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1358)
 
-  **Call shape:**
+  **Call shape [`ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1358):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatSet(q := input_q; x := input_x; y := input_y; z := input_z; w := input_w)
+  geo\collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1684,10 +1684,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Returns sign of value.
 
-  **Call shape:**
+  **Call shape [`ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L1125):**
 
   ```lm2
-  geo\collision\libccd\ccdSign(val := input_val)
+  geo\collision\libccd\ccdSign(input_val)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1700,10 +1700,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Adds coordinates of vector w to vector v. v = v + w
 
-  **Call shape:**
+  **Call shape [`ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L1477):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Add(v := input_v; w := input_w)
+  geo\collision\libccd\ccdVec3Add(input_v input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1716,10 +1716,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   v = w
 
-  **Call shape:**
+  **Call shape [`ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L1484):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Copy(v := input_v; w := input_w)
+  geo\collision\libccd\ccdVec3Copy(input_v input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1732,10 +1732,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Returns distance between a and b.
 
-  **Call shape:**
+  **Call shape [`ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L1154):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Dist2(a := input_a; b := input_b)
+  geo\collision\libccd\ccdVec3Dist2(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1748,10 +1748,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Returns true if a and b equal.
 
-  **Call shape:**
+  **Call shape [`ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L1173):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Eq(a := input_a; b := input_b)
+  geo\collision\libccd\ccdVec3Eq(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1764,10 +1764,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Returns squared length of vector.
 
-  **Call shape:**
+  **Call shape [`ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L1183):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Len2(v := input_v)
+  geo\collision\libccd\ccdVec3Len2(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1780,10 +1780,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Normalizes given vector to unit length.
 
-  **Call shape:**
+  **Call shape [`ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L1547):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Normalize(d := input_d)
+  geo\collision\libccd\ccdVec3Normalize(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1796,10 +1796,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   d = d * k;
 
-  **Call shape:**
+  **Call shape [`ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L1435):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Scale(d := input_d; k := input_k)
+  geo\collision\libccd\ccdVec3Scale(input_d input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1810,10 +1810,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1451)
 
-  **Call shape:**
+  **Call shape [`ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1451):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Set(v := input_v; x := input_x; y := input_y; z := input_z)
+  geo\collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1826,10 +1826,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   Substracts coordinates of vector w from vector v. v = v - w
 
-  **Call shape:**
+  **Call shape [`ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L1491):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Sub(v := input_v; w := input_w)
+  geo\collision\libccd\ccdVec3Sub(input_v input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1842,10 +1842,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   d = v - w
 
-  **Call shape:**
+  **Call shape [`ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L1520):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Sub2(d := input_d; v := input_v; w := input_w)
+  geo\collision\libccd\ccdVec3Sub2(input_d input_v input_w)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1856,10 +1856,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1188)
 
-  **Call shape:**
+  **Call shape [`ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1188):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3X(v := input_v)
+  geo\collision\libccd\ccdVec3X(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1870,10 +1870,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1193)
 
-  **Call shape:**
+  **Call shape [`ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1193):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Y(v := input_v)
+  geo\collision\libccd\ccdVec3Y(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1884,10 +1884,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
 - [`geo\collision\ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1198)
 
-  **Call shape:**
+  **Call shape [`ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1198):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Z(v := input_v)
+  geo\collision\libccd\ccdVec3Z(input_v)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

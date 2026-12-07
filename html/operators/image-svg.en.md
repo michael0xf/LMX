@@ -30,7 +30,7 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 
   Create a new svgtiny_diagram structure.
 
-  **Call shape:**
+  **Call shape [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L70839):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_create()
@@ -46,10 +46,10 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 
   Free all memory used by a diagram.
 
-  **Call shape:**
+  **Call shape [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L70808):**
 
   ```lm2
-  image\svg\libsvgtiny\svgtiny_free(svg := input_svg)
+  image\svg\libsvgtiny\svgtiny_free(input_svg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -62,10 +62,10 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 
   Parse a block of memory into a svgtiny_diagram.
 
-  **Call shape:**
+  **Call shape [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L70829):**
 
   ```lm2
-  image\svg\libsvgtiny\svgtiny_parse(diagram := input_diagram; buffer := input_buffer; size := input_size; url := input_url; width := input_width; height := input_height)
+  image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -92,7 +92,7 @@ Examples:
         int: height
         return: c.svgtiny_code
         run:
-            return: image\svg\svgtiny_parse(diagram := diagram; buffer := buffer; size := size; url := url; width := width; height := height)
+            return: image\svg\svgtiny_parse(diagram buffer size url width height)
 ```
 
 Native inputs of this example:

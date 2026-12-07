@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_50ba181697b2e286"></a>
 ## `drwav_alaw_to_f32`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `float *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_alaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -23,10 +25,10 @@ function низкого уровня для преобразования выб�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_alaw_to_f32`](../audio.lm2#L3592):**
 
 ```lm2
-audio\dr_wav\drwav_alaw_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,11 +41,11 @@ audio\dr_wav\drwav_alaw_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_alaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -53,10 +55,10 @@ function низкого уровня для преобразования выб�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_alaw_to_s16`](../audio.lm2#L3303):**
 
 ```lm2
-audio\dr_wav\drwav_alaw_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,11 +71,11 @@ audio\dr_wav\drwav_alaw_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_alaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -83,10 +85,10 @@ function низкого уровня для преобразования выб�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_alaw_to_s32`](../audio.lm2#L3384):**
 
 ```lm2
-audio\dr_wav\drwav_alaw_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -99,9 +101,9 @@ audio\dr_wav\drwav_alaw_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API float drwav_bytes_to_f32 ( const drwav_uint8 * data )
@@ -109,10 +111,10 @@ DRWAV_API float drwav_bytes_to_f32 ( const drwav_uint8 * data )
 
 **Native result:** `float`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_bytes_to_f32`](../audio.lm2#L2411):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_f32(data := input_data)
+audio\dr_wav\drwav_bytes_to_f32(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,9 +129,9 @@ audio\dr_wav\drwav_bytes_to_f32(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API drwav_int16 drwav_bytes_to_s16 ( const drwav_uint8 * data )
@@ -137,10 +139,10 @@ DRWAV_API drwav_int16 drwav_bytes_to_s16 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_int16`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_bytes_to_s16`](../audio.lm2#L2356):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_s16(data := input_data)
+audio\dr_wav\drwav_bytes_to_s16(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -155,9 +157,9 @@ audio\dr_wav\drwav_bytes_to_s16(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API drwav_int32 drwav_bytes_to_s32 ( const drwav_uint8 * data )
@@ -165,10 +167,10 @@ DRWAV_API drwav_int32 drwav_bytes_to_s32 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_int32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_bytes_to_s32`](../audio.lm2#L2365):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_s32(data := input_data)
+audio\dr_wav\drwav_bytes_to_s32(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -183,9 +185,9 @@ audio\dr_wav\drwav_bytes_to_s32(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API drwav_int64 drwav_bytes_to_s64 ( const drwav_uint8 * data )
@@ -193,10 +195,10 @@ DRWAV_API drwav_int64 drwav_bytes_to_s64 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_int64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_bytes_to_s64`](../audio.lm2#L2374):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_s64(data := input_data)
+audio\dr_wav\drwav_bytes_to_s64(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -211,9 +213,9 @@ audio\dr_wav\drwav_bytes_to_s64(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API drwav_uint16 drwav_bytes_to_u16 ( const drwav_uint8 * data )
@@ -223,10 +225,10 @@ DRWAV_API drwav_uint16 drwav_bytes_to_u16 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_uint16`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_bytes_to_u16`](../audio.lm2#L2384):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_u16(data := input_data)
+audio\dr_wav\drwav_bytes_to_u16(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,9 +241,9 @@ audio\dr_wav\drwav_bytes_to_u16(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API drwav_uint32 drwav_bytes_to_u32 ( const drwav_uint8 * data )
@@ -249,10 +251,10 @@ DRWAV_API drwav_uint32 drwav_bytes_to_u32 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_uint32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_bytes_to_u32`](../audio.lm2#L2393):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_u32(data := input_data)
+audio\dr_wav\drwav_bytes_to_u32(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -267,9 +269,9 @@ audio\dr_wav\drwav_bytes_to_u32(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_bytes_to_u64 ( const drwav_uint8 * data )
@@ -277,10 +279,10 @@ DRWAV_API drwav_uint64 drwav_bytes_to_u64 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_bytes_to_u64`](../audio.lm2#L2402):**
 
 ```lm2
-audio\dr_wav\drwav_bytes_to_u64(data := input_data)
+audio\dr_wav\drwav_bytes_to_u64(input_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -295,11 +297,11 @@ audio\dr_wav\drwav_bytes_to_u64(data := input_data)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Параметр исходного C-объявления. |
-| `pIn` | `const float *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_float_965ace7e6a` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_f32_to_s16 ( drwav_int16 * pOut , const float * pIn , size_t sampleCount )
@@ -309,10 +311,10 @@ function низкого уровня для преобразования выб�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_f32_to_s16`](../audio.lm2#L3342):**
 
 ```lm2
-audio\dr_wav\drwav_f32_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -325,11 +327,11 @@ audio\dr_wav\drwav_f32_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Параметр исходного C-объявления. |
-| `pIn` | `const float *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_float_965ace7e6a` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_f32_to_s32 ( drwav_int32 * pOut , const float * pIn , size_t sampleCount )
@@ -339,10 +341,10 @@ function низкого уровня для преобразования выб�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_f32_to_s32`](../audio.lm2#L3423):**
 
 ```lm2
-audio\dr_wav\drwav_f32_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -355,11 +357,11 @@ audio\dr_wav\drwav_f32_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `float *` | Параметр исходного C-объявления. |
-| `pIn` | `const double *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_double_229eb338aa` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_f64_to_f32 ( float * pOut , const double * pIn , size_t sampleCount )
@@ -369,10 +371,10 @@ function низкого уровня для преобразования выб�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_f64_to_f32`](../audio.lm2#L3550):**
 
 ```lm2
-audio\dr_wav\drwav_f64_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -385,11 +387,11 @@ audio\dr_wav\drwav_f64_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Параметр исходного C-объявления. |
-| `pIn` | `const double *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_double_229eb338aa` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_f64_to_s16 ( drwav_int16 * pOut , const double * pIn , size_t sampleCount )
@@ -399,10 +401,10 @@ function низкого уровня для преобразования выб�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_f64_to_s16`](../audio.lm2#L3275):**
 
 ```lm2
-audio\dr_wav\drwav_f64_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -415,11 +417,11 @@ audio\dr_wav\drwav_f64_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Параметр исходного C-объявления. |
-| `pIn` | `const double *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_double_229eb338aa` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_f64_to_s32 ( drwav_int32 * pOut , const double * pIn , size_t sampleCount )
@@ -429,10 +431,10 @@ function низкого уровня для преобразования выб�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_f64_to_s32`](../audio.lm2#L3356):**
 
 ```lm2
-audio\dr_wav\drwav_f64_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -445,9 +447,9 @@ audio\dr_wav\drwav_f64_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFMT` | `const drwav_fmt *` | Параметр исходного C-объявления. |
+| `pFMT` | `c.lmx_media_dr_wav_readonly_drwav_fmt_02574b1a9e` | — |
 
 ```c
 DRWAV_API drwav_uint16 drwav_fmt_get_format ( const drwav_fmt * pFMT )
@@ -455,10 +457,10 @@ DRWAV_API drwav_uint16 drwav_fmt_get_format ( const drwav_fmt * pFMT )
 
 **Native result:** `drwav_uint16`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_fmt_get_format`](../audio.lm2#L2333):**
 
 ```lm2
-audio\dr_wav\drwav_fmt_get_format(pFMT := input_pFMT)
+audio\dr_wav\drwav_fmt_get_format(input_pFMT)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -473,10 +475,10 @@ audio\dr_wav\drwav_fmt_get_format(pFMT := input_pFMT)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
-| `b` | `const char *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `b` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_fourcc_equal ( const drwav_uint8 * a , const char * b )
@@ -486,10 +488,10 @@ DRWAV_API drwav_bool32 drwav_fourcc_equal ( const drwav_uint8 * a , const char *
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_fourcc_equal`](../audio.lm2#L2566):**
 
 ```lm2
-audio\dr_wav\drwav_fourcc_equal(a := input_a; b := input_b)
+audio\dr_wav\drwav_fourcc_equal(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -502,10 +504,10 @@ audio\dr_wav\drwav_fourcc_equal(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `void *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `p` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API void drwav_free ( void * p , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -515,10 +517,10 @@ DRWAV_API void drwav_free ( void * p , const drwav_allocation_callbacks * pAlloc
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_free`](../audio.lm2#L2689):**
 
 ```lm2
-audio\dr_wav\drwav_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -531,10 +533,10 @@ audio\dr_wav\drwav_free(p := input_p; pAllocationCallbacks := input_pAllocationC
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `pCursor` | `drwav_uint64 *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `pCursor` | `@c.drwav_uint64` | — |
 
 ```c
 DRWAV_API drwav_result drwav_get_cursor_in_pcm_frames ( drwav * pWav , drwav_uint64 * pCursor )
@@ -544,10 +546,10 @@ DRWAV_API drwav_result drwav_get_cursor_in_pcm_frames ( drwav * pWav , drwav_uin
 
 **Native result:** `drwav_result`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_get_cursor_in_pcm_frames`](../audio.lm2#L3436):**
 
 ```lm2
-audio\dr_wav\drwav_get_cursor_in_pcm_frames(pWav := input_pWav; pCursor := input_pCursor)
+audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -560,10 +562,10 @@ audio\dr_wav\drwav_get_cursor_in_pcm_frames(pWav := input_pWav; pCursor := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `pLength` | `drwav_uint64 *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `pLength` | `@c.drwav_uint64` | — |
 
 ```c
 DRWAV_API drwav_result drwav_get_length_in_pcm_frames ( drwav * pWav , drwav_uint64 * pLength )
@@ -573,10 +575,10 @@ DRWAV_API drwav_result drwav_get_length_in_pcm_frames ( drwav * pWav , drwav_uin
 
 **Native result:** `drwav_result`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_get_length_in_pcm_frames`](../audio.lm2#L3448):**
 
 ```lm2
-audio\dr_wav\drwav_get_length_in_pcm_frames(pWav := input_pWav; pLength := input_pLength)
+audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -589,10 +591,10 @@ audio\dr_wav\drwav_get_length_in_pcm_frames(pWav := input_pWav; pLength := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const drwav_uint8 [ 16 ]` | Параметр исходного C-объявления. |
-| `b` | `const drwav_uint8 [ 16 ]` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_media_dr_wav_readonly_drwav_uint8_16_cc7e42d058` | — |
+| `b` | `c.lmx_media_dr_wav_readonly_drwav_uint8_16_cc7e42d058` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_guid_equal ( const drwav_uint8 a [ 16 ] , const drwav_uint8 b [ 16 ] )
@@ -602,10 +604,10 @@ DRWAV_API drwav_bool32 drwav_guid_equal ( const drwav_uint8 a [ 16 ] , const drw
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_guid_equal`](../audio.lm2#L2346):**
 
 ```lm2
-audio\dr_wav\drwav_guid_equal(a := input_a; b := input_b)
+audio\dr_wav\drwav_guid_equal(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -618,14 +620,14 @@ audio\dr_wav\drwav_guid_equal(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `onRead` | `drwav_read_proc` | Параметр исходного C-объявления. |
-| `onSeek` | `drwav_seek_proc` | Параметр исходного C-объявления. |
-| `onTell` | `drwav_tell_proc` | Параметр исходного C-объявления. |
-| `pUserData` | `void *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `onRead` | `c.drwav_read_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `onTell` | `c.drwav_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -658,10 +660,10 @@ callback onChunk не вызывается для фрагментов WAVE ил
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init`](../audio.lm2#L2736):**
 
 ```lm2
-audio\dr_wav\drwav_init(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -674,17 +676,17 @@ audio\dr_wav\drwav_init(pWav := input_pWav; onRead := input_onRead; onSeek := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `onRead` | `drwav_read_proc` | Параметр исходного C-объявления. |
-| `onSeek` | `drwav_seek_proc` | Параметр исходного C-объявления. |
-| `onTell` | `drwav_tell_proc` | Параметр исходного C-объявления. |
-| `onChunk` | `drwav_chunk_proc` | Параметр исходного C-объявления. |
-| `pReadSeekTellUserData` | `void *` | Параметр исходного C-объявления. |
-| `pChunkUserData` | `void *` | Параметр исходного C-объявления. |
-| `flags` | `drwav_uint32` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `onRead` | `c.drwav_read_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `onTell` | `c.drwav_tell_proc` | — |
+| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pReadSeekTellUserData` | `@` | — |
+| `pChunkUserData` | `@` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_ex ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , drwav_chunk_proc onChunk , void * pReadSeekTellUserData , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -692,10 +694,10 @@ DRWAV_API drwav_bool32 drwav_init_ex ( drwav * pWav , drwav_read_proc onRead , d
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_ex`](../audio.lm2#L2715):**
 
 ```lm2
-audio\dr_wav\drwav_init_ex(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; onChunk := input_onChunk; pReadSeekTellUserData := input_pReadSeekTellUserData; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell input_onChunk input_pReadSeekTellUserData input_pChunkUserData input_flags input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -710,11 +712,11 @@ audio\dr_wav\drwav_init_ex(pWav := input_pWav; onRead := input_onRead; onSeek :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file ( drwav * pWav , const char * filename , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -726,10 +728,10 @@ DRWAV_API drwav_bool32 drwav_init_file ( drwav * pWav , const char * filename , 
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_file`](../audio.lm2#L2967):**
 
 ```lm2
-audio\dr_wav\drwav_init_file(pWav := input_pWav; filename := input_filename; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,14 +744,14 @@ audio\dr_wav\drwav_init_file(pWav := input_pWav; filename := input_filename; pAl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `onChunk` | `drwav_chunk_proc` | Параметр исходного C-объявления. |
-| `pChunkUserData` | `void *` | Параметр исходного C-объявления. |
-| `flags` | `drwav_uint32` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pChunkUserData` | `@` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_ex ( drwav * pWav , const char * filename , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -757,10 +759,10 @@ DRWAV_API drwav_bool32 drwav_init_file_ex ( drwav * pWav , const char * filename
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_file_ex`](../audio.lm2#L2952):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_ex(pWav := input_pWav; filename := input_filename; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -775,14 +777,14 @@ audio\dr_wav\drwav_init_file_ex(pWav := input_pWav; filename := input_filename; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `filename` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `onChunk` | `drwav_chunk_proc` | Параметр исходного C-объявления. |
-| `pChunkUserData` | `void *` | Параметр исходного C-объявления. |
-| `flags` | `drwav_uint32` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pChunkUserData` | `@` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_ex_w ( drwav * pWav , const wchar_t * filename , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -790,10 +792,10 @@ DRWAV_API drwav_bool32 drwav_init_file_ex_w ( drwav * pWav , const wchar_t * fil
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_file_ex_w`](../audio.lm2#L3180):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_ex_w(pWav := input_pWav; filename := input_filename; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -808,11 +810,11 @@ audio\dr_wav\drwav_init_file_ex_w(pWav := input_pWav; filename := input_filename
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `filename` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_w ( drwav * pWav , const wchar_t * filename , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -820,10 +822,10 @@ DRWAV_API drwav_bool32 drwav_init_file_w ( drwav * pWav , const wchar_t * filena
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_file_w`](../audio.lm2#L3210):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_w(pWav := input_pWav; filename := input_filename; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -838,12 +840,12 @@ audio\dr_wav\drwav_init_file_w(pWav := input_pWav; filename := input_filename; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `flags` | `drwav_uint32` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_with_metadata ( drwav * pWav , const char * filename , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -851,10 +853,10 @@ DRWAV_API drwav_bool32 drwav_init_file_with_metadata ( drwav * pWav , const char
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_file_with_metadata`](../audio.lm2#L2932):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_with_metadata(pWav := input_pWav; filename := input_filename; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -869,12 +871,12 @@ audio\dr_wav\drwav_init_file_with_metadata(pWav := input_pWav; filename := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `filename` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `flags` | `drwav_uint32` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_with_metadata_w ( drwav * pWav , const wchar_t * filename , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -882,10 +884,10 @@ DRWAV_API drwav_bool32 drwav_init_file_with_metadata_w ( drwav * pWav , const wc
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_file_with_metadata_w`](../audio.lm2#L3196):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_with_metadata_w(pWav := input_pWav; filename := input_filename; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_flags input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -900,12 +902,12 @@ audio\dr_wav\drwav_init_file_with_metadata_w(pWav := input_pWav; filename := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -917,10 +919,10 @@ DRWAV_API drwav_bool32 drwav_init_file_write ( drwav * pWav , const char * filen
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_file_write`](../audio.lm2#L3019):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -933,13 +935,13 @@ audio\dr_wav\drwav_init_file_write(pWav := input_pWav; filename := input_filenam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `totalSampleCount` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalSampleCount` | `c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -947,10 +949,10 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential ( drwav * pWav , const c
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_file_write_sequential`](../audio.lm2#L3002):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_sequential(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; totalSampleCount := input_totalSampleCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -965,13 +967,13 @@ audio\dr_wav\drwav_init_file_write_sequential(pWav := input_pWav; filename := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `totalPCMFrameCount` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalPCMFrameCount` | `c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -979,10 +981,10 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames ( drwav * pWa
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_file_write_sequential_pcm_frames`](../audio.lm2#L2985):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -997,13 +999,13 @@ audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(pWav := input_pWav; fil
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `filename` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `totalPCMFrameCount` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalPCMFrameCount` | `c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1011,10 +1013,10 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames_w ( drwav * p
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_file_write_sequential_pcm_frames_w`](../audio.lm2#L3228):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1029,13 +1031,13 @@ audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(pWav := input_pWav; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `filename` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `totalSampleCount` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalSampleCount` | `c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1043,10 +1045,10 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential_w ( drwav * pWav , const
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_file_write_sequential_w`](../audio.lm2#L3245):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_sequential_w(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; totalSampleCount := input_totalSampleCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1061,12 +1063,12 @@ audio\dr_wav\drwav_init_file_write_sequential_w(pWav := input_pWav; filename := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `filename` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1074,10 +1076,10 @@ DRWAV_API drwav_bool32 drwav_init_file_write_w ( drwav * pWav , const wchar_t * 
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_file_write_w`](../audio.lm2#L3261):**
 
 ```lm2
-audio\dr_wav\drwav_init_file_write_w(pWav := input_pWav; filename := input_filename; pFormat := input_pFormat; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1092,12 +1094,12 @@ audio\dr_wav\drwav_init_file_write_w(pWav := input_pWav; filename := input_filen
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `dataSize` | `size_t` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `dataSize` | `size_t` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory ( drwav * pWav , const void * data , size_t dataSize , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1111,10 +1113,10 @@ buffer должен содержать содержимое всего волн�
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_memory`](../audio.lm2#L3120):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory(pWav := input_pWav; data := input_data; dataSize := input_dataSize; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1127,15 +1129,15 @@ audio\dr_wav\drwav_init_memory(pWav := input_pWav; data := input_data; dataSize 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `dataSize` | `size_t` | Параметр исходного C-объявления. |
-| `onChunk` | `drwav_chunk_proc` | Параметр исходного C-объявления. |
-| `pChunkUserData` | `void *` | Параметр исходного C-объявления. |
-| `flags` | `drwav_uint32` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `dataSize` | `size_t` | — |
+| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pChunkUserData` | `@` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_ex ( drwav * pWav , const void * data , size_t dataSize , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1143,10 +1145,10 @@ DRWAV_API drwav_bool32 drwav_init_memory_ex ( drwav * pWav , const void * data ,
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_memory_ex`](../audio.lm2#L3160):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_ex(pWav := input_pWav; data := input_data; dataSize := input_dataSize; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1161,13 +1163,13 @@ audio\dr_wav\drwav_init_memory_ex(pWav := input_pWav; data := input_data; dataSi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `dataSize` | `size_t` | Параметр исходного C-объявления. |
-| `flags` | `drwav_uint32` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `dataSize` | `size_t` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_with_metadata ( drwav * pWav , const void * data , size_t dataSize , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1175,10 +1177,10 @@ DRWAV_API drwav_bool32 drwav_init_memory_with_metadata ( drwav * pWav , const vo
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_memory_with_metadata`](../audio.lm2#L3138):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_with_metadata(pWav := input_pWav; data := input_data; dataSize := input_dataSize; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSize input_flags input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1193,13 +1195,13 @@ audio\dr_wav\drwav_init_memory_with_metadata(pWav := input_pWav; data := input_d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `ppData` | `void * *` | Параметр исходного C-объявления. |
-| `pDataSize` | `size_t *` | Параметр исходного C-объявления. |
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `ppData` | `@@` | — |
+| `pDataSize` | `@size_t` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_write ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1213,10 +1215,10 @@ buffer останется выделенным даже после вызова 
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_memory_write`](../audio.lm2#L3467):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_write(pWav := input_pWav; ppData := input_ppData; pDataSize := input_pDataSize; pFormat := input_pFormat; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1229,14 +1231,14 @@ audio\dr_wav\drwav_init_memory_write(pWav := input_pWav; ppData := input_ppData;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `ppData` | `void * *` | Параметр исходного C-объявления. |
-| `pDataSize` | `size_t *` | Параметр исходного C-объявления. |
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `totalSampleCount` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `ppData` | `@@` | — |
+| `pDataSize` | `@size_t` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalSampleCount` | `c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_write_sequential ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1244,10 +1246,10 @@ DRWAV_API drwav_bool32 drwav_init_memory_write_sequential ( drwav * pWav , void 
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_memory_write_sequential`](../audio.lm2#L3506):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_write_sequential(pWav := input_pWav; ppData := input_ppData; pDataSize := input_pDataSize; pFormat := input_pFormat; totalSampleCount := input_totalSampleCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pDataSize input_pFormat input_totalSampleCount input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1262,14 +1264,14 @@ audio\dr_wav\drwav_init_memory_write_sequential(pWav := input_pWav; ppData := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `ppData` | `void * *` | Параметр исходного C-объявления. |
-| `pDataSize` | `size_t *` | Параметр исходного C-объявления. |
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `totalPCMFrameCount` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `ppData` | `@@` | — |
+| `pDataSize` | `@size_t` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalPCMFrameCount` | `c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_write_sequential_pcm_frames ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1277,10 +1279,10 @@ DRWAV_API drwav_bool32 drwav_init_memory_write_sequential_pcm_frames ( drwav * p
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_memory_write_sequential_pcm_frames`](../audio.lm2#L3487):**
 
 ```lm2
-audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(pWav := input_pWav; ppData := input_ppData; pDataSize := input_pDataSize; pFormat := input_pFormat; totalPCMFrameCount := input_totalPCMFrameCount; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppData input_pDataSize input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1295,15 +1297,15 @@ audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(pWav := input_pWav; p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `onRead` | `drwav_read_proc` | Параметр исходного C-объявления. |
-| `onSeek` | `drwav_seek_proc` | Параметр исходного C-объявления. |
-| `onTell` | `drwav_tell_proc` | Параметр исходного C-объявления. |
-| `pUserData` | `void *` | Параметр исходного C-объявления. |
-| `flags` | `drwav_uint32` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `onRead` | `c.drwav_read_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `onTell` | `c.drwav_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `flags` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_with_metadata ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1311,10 +1313,10 @@ DRWAV_API drwav_bool32 drwav_init_with_metadata ( drwav * pWav , drwav_read_proc
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_with_metadata`](../audio.lm2#L2758):**
 
 ```lm2
-audio\dr_wav\drwav_init_with_metadata(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_flags input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1329,14 +1331,14 @@ audio\dr_wav\drwav_init_with_metadata(pWav := input_pWav; onRead := input_onRead
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `onWrite` | `drwav_write_proc` | Параметр исходного C-объявления. |
-| `onSeek` | `drwav_seek_proc` | Параметр исходного C-объявления. |
-| `pUserData` | `void *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `onWrite` | `c.drwav_write_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write ( drwav * pWav , const drwav_data_format * pFormat , drwav_write_proc onWrite , drwav_seek_proc onSeek , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1361,10 +1363,10 @@ pUserData [in, необязательно] pointer на данные, опред
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_write`](../audio.lm2#L3103):**
 
 ```lm2
-audio\dr_wav\drwav_init_write(pWav := input_pWav; pFormat := input_pFormat; onWrite := input_onWrite; onSeek := input_onSeek; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1377,14 +1379,14 @@ audio\dr_wav\drwav_init_write(pWav := input_pWav; pFormat := input_pFormat; onWr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `totalSampleCount` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `onWrite` | `drwav_write_proc` | Параметр исходного C-объявления. |
-| `pUserData` | `void *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalSampleCount` | `c.drwav_uint64` | — |
+| `onWrite` | `c.drwav_write_proc` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write_sequential ( drwav * pWav , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , drwav_write_proc onWrite , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1392,10 +1394,10 @@ DRWAV_API drwav_bool32 drwav_init_write_sequential ( drwav * pWav , const drwav_
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_write_sequential`](../audio.lm2#L3082):**
 
 ```lm2
-audio\dr_wav\drwav_init_write_sequential(pWav := input_pWav; pFormat := input_pFormat; totalSampleCount := input_totalSampleCount; onWrite := input_onWrite; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSampleCount input_onWrite input_pUserData input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1410,14 +1412,14 @@ audio\dr_wav\drwav_init_write_sequential(pWav := input_pWav; pFormat := input_pF
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `totalPCMFrameCount` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `onWrite` | `drwav_write_proc` | Параметр исходного C-объявления. |
-| `pUserData` | `void *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalPCMFrameCount` | `c.drwav_uint64` | — |
+| `onWrite` | `c.drwav_write_proc` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write_sequential_pcm_frames ( drwav * pWav , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , drwav_write_proc onWrite , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1425,10 +1427,10 @@ DRWAV_API drwav_bool32 drwav_init_write_sequential_pcm_frames ( drwav * pWav , c
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_write_sequential_pcm_frames`](../audio.lm2#L3063):**
 
 ```lm2
-audio\dr_wav\drwav_init_write_sequential_pcm_frames(pWav := input_pWav; pFormat := input_pFormat; totalPCMFrameCount := input_totalPCMFrameCount; onWrite := input_onWrite; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat input_totalPCMFrameCount input_onWrite input_pUserData input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1443,16 +1445,16 @@ audio\dr_wav\drwav_init_write_sequential_pcm_frames(pWav := input_pWav; pFormat 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `onWrite` | `drwav_write_proc` | Параметр исходного C-объявления. |
-| `onSeek` | `drwav_seek_proc` | Параметр исходного C-объявления. |
-| `pUserData` | `void *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
-| `pMetadata` | `drwav_metadata *` | Параметр исходного C-объявления. |
-| `metadataCount` | `drwav_uint32` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `onWrite` | `c.drwav_write_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `pUserData` | `@` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pMetadata` | `@c.drwav_metadata` | — |
+| `metadataCount` | `c.drwav_uint32` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write_with_metadata ( drwav * pWav , const drwav_data_format * pFormat , drwav_write_proc onWrite , drwav_seek_proc onSeek , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks , drwav_metadata * pMetadata , drwav_uint32 metadataCount )
@@ -1460,10 +1462,10 @@ DRWAV_API drwav_bool32 drwav_init_write_with_metadata ( drwav * pWav , const drw
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_init_write_with_metadata`](../audio.lm2#L3043):**
 
 ```lm2
-audio\dr_wav\drwav_init_write_with_metadata(pWav := input_pWav; pFormat := input_pFormat; onWrite := input_onWrite; onSeek := input_onSeek; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks; pMetadata := input_pMetadata; metadataCount := input_metadataCount)
+audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks input_pMetadata input_metadataCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1478,11 +1480,11 @@ audio\dr_wav\drwav_init_write_with_metadata(pWav := input_pWav; pFormat := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `float *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_mulaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -1492,10 +1494,10 @@ function низкого уровня для преобразования выб�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_mulaw_to_f32`](../audio.lm2#L3600):**
 
 ```lm2
-audio\dr_wav\drwav_mulaw_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1508,11 +1510,11 @@ audio\dr_wav\drwav_mulaw_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCoun
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_mulaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -1522,10 +1524,10 @@ function низкого уровня для преобразования выб�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_mulaw_to_s16`](../audio.lm2#L3311):**
 
 ```lm2
-audio\dr_wav\drwav_mulaw_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1538,11 +1540,11 @@ audio\dr_wav\drwav_mulaw_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCoun
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_mulaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -1552,10 +1554,10 @@ function низкого уровня для преобразования выб�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_mulaw_to_s32`](../audio.lm2#L3392):**
 
 ```lm2
-audio\dr_wav\drwav_mulaw_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1568,16 +1570,16 @@ audio\dr_wav\drwav_mulaw_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCoun
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drwav_read_proc` | Параметр исходного C-объявления. |
-| `onSeek` | `drwav_seek_proc` | Параметр исходного C-объявления. |
-| `onTell` | `drwav_tell_proc` | Параметр исходного C-объявления. |
-| `pUserData` | `void *` | Параметр исходного C-объявления. |
-| `channelsOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `sampleRateOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `onRead` | `c.drwav_read_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `onTell` | `c.drwav_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API float * drwav_open_and_read_pcm_frames_f32 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1585,10 +1587,10 @@ DRWAV_API float * drwav_open_and_read_pcm_frames_f32 ( drwav_read_proc onRead , 
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_open_and_read_pcm_frames_f32`](../audio.lm2#L2435):**
 
 ```lm2
-audio\dr_wav\drwav_open_and_read_pcm_frames_f32(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1603,16 +1605,16 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_f32(onRead := input_onRead; onSeek :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drwav_read_proc` | Параметр исходного C-объявления. |
-| `onSeek` | `drwav_seek_proc` | Параметр исходного C-объявления. |
-| `onTell` | `drwav_tell_proc` | Параметр исходного C-объявления. |
-| `pUserData` | `void *` | Параметр исходного C-объявления. |
-| `channelsOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `sampleRateOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `onRead` | `c.drwav_read_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `onTell` | `c.drwav_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_and_read_pcm_frames_s16 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1624,10 +1626,10 @@ return value — это выделенный в heap buffer, содержащи�
 
 **Native result:** `drwav_int16 *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_open_and_read_pcm_frames_s16`](../audio.lm2#L2482):**
 
 ```lm2
-audio\dr_wav\drwav_open_and_read_pcm_frames_s16(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1640,16 +1642,16 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_s16(onRead := input_onRead; onSeek :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `drwav_read_proc` | Параметр исходного C-объявления. |
-| `onSeek` | `drwav_seek_proc` | Параметр исходного C-объявления. |
-| `onTell` | `drwav_tell_proc` | Параметр исходного C-объявления. |
-| `pUserData` | `void *` | Параметр исходного C-объявления. |
-| `channelsOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `sampleRateOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `onRead` | `c.drwav_read_proc` | — |
+| `onSeek` | `c.drwav_seek_proc` | — |
+| `onTell` | `c.drwav_tell_proc` | — |
+| `pUserData` | `@` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_and_read_pcm_frames_s32 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1657,10 +1659,10 @@ DRWAV_API drwav_int32 * drwav_open_and_read_pcm_frames_s32 ( drwav_read_proc onR
 
 **Native result:** `drwav_int32 *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_open_and_read_pcm_frames_s32`](../audio.lm2#L2458):**
 
 ```lm2
-audio\dr_wav\drwav_open_and_read_pcm_frames_s32(onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1675,13 +1677,13 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_s32(onRead := input_onRead; onSeek :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `channelsOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `sampleRateOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1689,10 +1691,10 @@ DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32 ( const char * filenam
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_open_file_and_read_pcm_frames_f32`](../audio.lm2#L2535):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1707,13 +1709,13 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(filename := input_filename;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `channelsOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `sampleRateOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1721,10 +1723,10 @@ DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32_w ( const wchar_t * fi
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_open_file_and_read_pcm_frames_f32_w`](../audio.lm2#L2677):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1739,13 +1741,13 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(filename := input_filenam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `channelsOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `sampleRateOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1757,10 +1759,10 @@ return value — это выделенный в heap buffer, содержащи�
 
 **Native result:** `drwav_int16 *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_open_file_and_read_pcm_frames_s16`](../audio.lm2#L2501):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1773,13 +1775,13 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(filename := input_filename;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `channelsOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `sampleRateOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1787,10 +1789,10 @@ DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16_w ( const wchar_
 
 **Native result:** `drwav_int16 *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_open_file_and_read_pcm_frames_s16_w`](../audio.lm2#L2643):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1805,13 +1807,13 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(filename := input_filenam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const char *` | Параметр исходного C-объявления. |
-| `channelsOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `sampleRateOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1819,10 +1821,10 @@ DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32 ( const char * f
 
 **Native result:** `drwav_int32 *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_open_file_and_read_pcm_frames_s32`](../audio.lm2#L2518):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1837,13 +1839,13 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(filename := input_filename;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `const wchar_t *` | Параметр исходного C-объявления. |
-| `channelsOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `sampleRateOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1851,10 +1853,10 @@ DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32_w ( const wchar_
 
 **Native result:** `drwav_int32 *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_open_file_and_read_pcm_frames_s32_w`](../audio.lm2#L2660):**
 
 ```lm2
-audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(filename := input_filename; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1869,14 +1871,14 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(filename := input_filenam
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `dataSize` | `size_t` | Параметр исходного C-объявления. |
-| `channelsOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `sampleRateOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `dataSize` | `size_t` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API float * drwav_open_memory_and_read_pcm_frames_f32 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1884,10 +1886,10 @@ DRWAV_API float * drwav_open_memory_and_read_pcm_frames_f32 ( const void * data 
 
 **Native result:** `float *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L2605):**
 
 ```lm2
-audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(data := input_data; dataSize := input_dataSize; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1902,14 +1904,14 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(data := input_data; dataS
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `dataSize` | `size_t` | Параметр исходного C-объявления. |
-| `channelsOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `sampleRateOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `dataSize` | `size_t` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_memory_and_read_pcm_frames_s16 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1921,10 +1923,10 @@ return value — это выделенный в heap buffer, содержащи�
 
 **Native result:** `drwav_int16 *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L2625):**
 
 ```lm2
-audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(data := input_data; dataSize := input_dataSize; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1937,14 +1939,14 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(data := input_data; dataS
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const void *` | Параметр исходного C-объявления. |
-| `dataSize` | `size_t` | Параметр исходного C-объявления. |
-| `channelsOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `sampleRateOut` | `unsigned int *` | Параметр исходного C-объявления. |
-| `totalFrameCountOut` | `drwav_uint64 *` | Параметр исходного C-объявления. |
-| `pAllocationCallbacks` | `const drwav_allocation_callbacks *` | Параметр исходного C-объявления. |
+| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `dataSize` | `size_t` | — |
+| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
+| `totalFrameCountOut` | `@c.drwav_uint64` | — |
+| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_memory_and_read_pcm_frames_s32 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1952,10 +1954,10 @@ DRWAV_API drwav_int32 * drwav_open_memory_and_read_pcm_frames_s32 ( const void *
 
 **Native result:** `drwav_int32 *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_open_memory_and_read_pcm_frames_s32`](../audio.lm2#L2586):**
 
 ```lm2
-audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(data := input_data; dataSize := input_dataSize; channelsOut := input_channelsOut; sampleRateOut := input_sampleRateOut; totalFrameCountOut := input_totalFrameCountOut; pAllocationCallbacks := input_pAllocationCallbacks)
+audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1970,11 +1972,11 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(data := input_data; dataS
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `void *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
@@ -1992,10 +1994,10 @@ pBufferOut может быть NULL, и в этом случае будет вы
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_read_pcm_frames`](../audio.lm2#L2815):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2008,11 +2010,11 @@ audio\dr_wav\drwav_read_pcm_frames(pWav := input_pWav; framesToRead := input_fra
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `void *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_be ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
@@ -2020,10 +2022,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_be ( drwav * pWav , drwav_uint64 fr
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_read_pcm_frames_be`](../audio.lm2#L2822):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_be(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2038,11 +2040,11 @@ audio\dr_wav\drwav_read_pcm_frames_be(pWav := input_pWav; framesToRead := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `float *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@float` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32 ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
@@ -2058,10 +2060,10 @@ pBufferOut может быть NULL, и в этом случае будет вы
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_read_pcm_frames_f32`](../audio.lm2#L2902):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_f32(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2074,11 +2076,11 @@ audio\dr_wav\drwav_read_pcm_frames_f32(pWav := input_pWav; framesToRead := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `float *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@float` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32be ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
@@ -2086,10 +2088,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32be ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_read_pcm_frames_f32be`](../audio.lm2#L2909):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_f32be(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2104,11 +2106,11 @@ audio\dr_wav\drwav_read_pcm_frames_f32be(pWav := input_pWav; framesToRead := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `float *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@float` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32le ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
@@ -2116,10 +2118,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32le ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_read_pcm_frames_f32le`](../audio.lm2#L2916):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_f32le(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2134,11 +2136,11 @@ audio\dr_wav\drwav_read_pcm_frames_f32le(pWav := input_pWav; framesToRead := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `void *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_le ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
@@ -2146,10 +2148,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_le ( drwav * pWav , drwav_uint64 fr
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_read_pcm_frames_le`](../audio.lm2#L2829):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_le(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2164,11 +2166,11 @@ audio\dr_wav\drwav_read_pcm_frames_le(pWav := input_pWav; framesToRead := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `drwav_int16 *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@c.drwav_int16` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
@@ -2184,10 +2186,10 @@ pBufferOut может быть NULL, и в этом случае будет вы
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_read_pcm_frames_s16`](../audio.lm2#L2844):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s16(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2200,11 +2202,11 @@ audio\dr_wav\drwav_read_pcm_frames_s16(pWav := input_pWav; framesToRead := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `drwav_int16 *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@c.drwav_int16` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16be ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
@@ -2212,10 +2214,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16be ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_read_pcm_frames_s16be`](../audio.lm2#L2851):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s16be(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2230,11 +2232,11 @@ audio\dr_wav\drwav_read_pcm_frames_s16be(pWav := input_pWav; framesToRead := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `drwav_int16 *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@c.drwav_int16` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16le ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
@@ -2242,10 +2244,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16le ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_read_pcm_frames_s16le`](../audio.lm2#L2858):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s16le(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2260,11 +2262,11 @@ audio\dr_wav\drwav_read_pcm_frames_s16le(pWav := input_pWav; framesToRead := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `drwav_int32 *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@c.drwav_int32` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
@@ -2280,10 +2282,10 @@ pBufferOut может быть NULL, и в этом случае будет вы
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_read_pcm_frames_s32`](../audio.lm2#L2873):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s32(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2296,11 +2298,11 @@ audio\dr_wav\drwav_read_pcm_frames_s32(pWav := input_pWav; framesToRead := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `drwav_int32 *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@c.drwav_int32` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32be ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
@@ -2308,10 +2310,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32be ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_read_pcm_frames_s32be`](../audio.lm2#L2880):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s32be(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2326,11 +2328,11 @@ audio\dr_wav\drwav_read_pcm_frames_s32be(pWav := input_pWav; framesToRead := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToRead` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pBufferOut` | `drwav_int32 *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToRead` | `c.drwav_uint64` | — |
+| `pBufferOut` | `@c.drwav_int32` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32le ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
@@ -2338,10 +2340,10 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32le ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_read_pcm_frames_s32le`](../audio.lm2#L2887):**
 
 ```lm2
-audio\dr_wav\drwav_read_pcm_frames_s32le(pWav := input_pWav; framesToRead := input_framesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2356,11 +2358,11 @@ audio\dr_wav\drwav_read_pcm_frames_s32le(pWav := input_pWav; framesToRead := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `bytesToRead` | `size_t` | Параметр исходного C-объявления. |
-| `pBufferOut` | `void *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `bytesToRead` | `size_t` | — |
+| `pBufferOut` | `@` | — |
 
 ```c
 DRWAV_API size_t drwav_read_raw ( drwav * pWav , size_t bytesToRead , void * pBufferOut )
@@ -2378,10 +2380,10 @@ pBufferOut может быть NULL, и в этом случае будет вы
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_read_raw`](../audio.lm2#L3536):**
 
 ```lm2
-audio\dr_wav\drwav_read_raw(pWav := input_pWav; bytesToRead := input_bytesToRead; pBufferOut := input_pBufferOut)
+audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2394,11 +2396,11 @@ audio\dr_wav\drwav_read_raw(pWav := input_pWav; bytesToRead := input_bytesToRead
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `float *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_int16 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int16_9250b515d7` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s16_to_f32 ( float * pOut , const drwav_int16 * pIn , size_t sampleCount )
@@ -2408,10 +2410,10 @@ function низкого уровня для преобразования signed 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_s16_to_f32`](../audio.lm2#L3564):**
 
 ```lm2
-audio\dr_wav\drwav_s16_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2424,11 +2426,11 @@ audio\dr_wav\drwav_s16_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_int16 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int16_9250b515d7` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s16_to_s32 ( drwav_int32 * pOut , const drwav_int16 * pIn , size_t sampleCount )
@@ -2438,10 +2440,10 @@ function низкого уровня для преобразования signed 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_s16_to_s32`](../audio.lm2#L3370):**
 
 ```lm2
-audio\dr_wav\drwav_s16_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2454,11 +2456,11 @@ audio\dr_wav\drwav_s16_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `float *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s24_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2468,10 +2470,10 @@ function низкого уровня для преобразования упа�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_s24_to_f32`](../audio.lm2#L3609):**
 
 ```lm2
-audio\dr_wav\drwav_s24_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2484,11 +2486,11 @@ audio\dr_wav\drwav_s24_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s24_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2498,10 +2500,10 @@ function низкого уровня для преобразования упа�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_s24_to_s16`](../audio.lm2#L3320):**
 
 ```lm2
-audio\dr_wav\drwav_s24_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2514,11 +2516,11 @@ audio\dr_wav\drwav_s24_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s24_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2528,10 +2530,10 @@ function низкого уровня для преобразования упа�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_s24_to_s32`](../audio.lm2#L3401):**
 
 ```lm2
-audio\dr_wav\drwav_s24_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2544,11 +2546,11 @@ audio\dr_wav\drwav_s24_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `float *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_int32 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int32_c8f796e693` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s32_to_f32 ( float * pOut , const drwav_int32 * pIn , size_t sampleCount )
@@ -2558,10 +2560,10 @@ function низкого уровня для преобразования signed 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_s32_to_f32`](../audio.lm2#L3578):**
 
 ```lm2
-audio\dr_wav\drwav_s32_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2574,11 +2576,11 @@ audio\dr_wav\drwav_s32_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_int32 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int32_c8f796e693` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_s32_to_s16 ( drwav_int16 * pOut , const drwav_int32 * pIn , size_t sampleCount )
@@ -2588,10 +2590,10 @@ function низкого уровня для преобразования signed 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_s32_to_s16`](../audio.lm2#L3289):**
 
 ```lm2
-audio\dr_wav\drwav_s32_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2604,10 +2606,10 @@ audio\dr_wav\drwav_s32_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `targetFrameIndex` | `drwav_uint64` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `targetFrameIndex` | `c.drwav_uint64` | — |
 
 ```c
 DRWAV_API drwav_bool32 drwav_seek_to_pcm_frame ( drwav * pWav , drwav_uint64 targetFrameIndex )
@@ -2619,10 +2621,10 @@ DRWAV_API drwav_bool32 drwav_seek_to_pcm_frame ( drwav * pWav , drwav_uint64 tar
 
 **Native result:** `drwav_bool32`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_seek_to_pcm_frame`](../audio.lm2#L2771):**
 
 ```lm2
-audio\dr_wav\drwav_seek_to_pcm_frame(pWav := input_pWav; targetFrameIndex := input_targetFrameIndex)
+audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2635,9 +2637,9 @@ audio\dr_wav\drwav_seek_to_pcm_frame(pWav := input_pWav; targetFrameIndex := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
 
 ```c
 DRWAV_API drwav_metadata * drwav_take_ownership_of_metadata ( drwav * pWav )
@@ -2651,10 +2653,10 @@ DRWAV_API drwav_metadata * drwav_take_ownership_of_metadata ( drwav * pWav )
 
 **Native result:** `drwav_metadata *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_take_ownership_of_metadata`](../audio.lm2#L3648):**
 
 ```lm2
-audio\dr_wav\drwav_take_ownership_of_metadata(pWav := input_pWav)
+audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2667,12 +2669,12 @@ audio\dr_wav\drwav_take_ownership_of_metadata(pWav := input_pWav)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFormat` | `const drwav_data_format *` | Параметр исходного C-объявления. |
-| `totalFrameCount` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pMetadata` | `drwav_metadata *` | Параметр исходного C-объявления. |
-| `metadataCount` | `drwav_uint32` | Параметр исходного C-объявления. |
+| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
+| `totalFrameCount` | `c.drwav_uint64` | — |
+| `pMetadata` | `@c.drwav_metadata` | — |
+| `metadataCount` | `c.drwav_uint32` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_target_write_size_bytes ( const drwav_data_format * pFormat , drwav_uint64 totalFrameCount , drwav_metadata * pMetadata , drwav_uint32 metadataCount )
@@ -2692,10 +2694,10 @@ argument метаданных может быть NULL, что означает 
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_target_write_size_bytes`](../audio.lm2#L2553):**
 
 ```lm2
-audio\dr_wav\drwav_target_write_size_bytes(pFormat := input_pFormat; totalFrameCount := input_totalFrameCount; pMetadata := input_pMetadata; metadataCount := input_metadataCount)
+audio\dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount input_pMetadata input_metadataCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2708,11 +2710,11 @@ audio\dr_wav\drwav_target_write_size_bytes(pFormat := input_pFormat; totalFrameC
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `float *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@float` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_u8_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2722,10 +2724,10 @@ function низкого уровня для преобразования unsigne
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_u8_to_f32`](../audio.lm2#L3617):**
 
 ```lm2
-audio\dr_wav\drwav_u8_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2738,11 +2740,11 @@ audio\dr_wav\drwav_u8_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int16 *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int16` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_u8_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2752,10 +2754,10 @@ function низкого уровня для преобразования unsigne
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_u8_to_s16`](../audio.lm2#L3328):**
 
 ```lm2
-audio\dr_wav\drwav_u8_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2768,11 +2770,11 @@ audio\dr_wav\drwav_u8_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pOut` | `drwav_int32 *` | Параметр исходного C-объявления. |
-| `pIn` | `const drwav_uint8 *` | Параметр исходного C-объявления. |
-| `sampleCount` | `size_t` | Параметр исходного C-объявления. |
+| `pOut` | `@c.drwav_int32` | — |
+| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `sampleCount` | `size_t` | — |
 
 ```c
 DRWAV_API void drwav_u8_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
@@ -2782,10 +2784,10 @@ function низкого уровня для преобразования unsigne
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_u8_to_s32`](../audio.lm2#L3409):**
 
 ```lm2
-audio\dr_wav\drwav_u8_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2798,9 +2800,9 @@ audio\dr_wav\drwav_u8_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
 
 ```c
 DRWAV_API drwav_result drwav_uninit ( drwav * pWav )
@@ -2812,10 +2814,10 @@ DRWAV_API drwav_result drwav_uninit ( drwav * pWav )
 
 **Native result:** `drwav_result`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_uninit`](../audio.lm2#L3637):**
 
 ```lm2
-audio\dr_wav\drwav_uninit(pWav := input_pWav)
+audio\dr_wav\drwav_uninit(input_pWav)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2828,11 +2830,11 @@ audio\dr_wav\drwav_uninit(pWav := input_pWav)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMajor` | `drwav_uint32 *` | Параметр исходного C-объявления. |
-| `pMinor` | `drwav_uint32 *` | Параметр исходного C-объявления. |
-| `pRevision` | `drwav_uint32 *` | Параметр исходного C-объявления. |
+| `pMajor` | `@c.drwav_uint32` | — |
+| `pMinor` | `@c.drwav_uint32` | — |
+| `pRevision` | `@c.drwav_uint32` | — |
 
 ```c
 DRWAV_API void drwav_version ( drwav_uint32 * pMajor , drwav_uint32 * pMinor , drwav_uint32 * pRevision )
@@ -2842,10 +2844,10 @@ flag для передачи в drwav_init_ex() и т. д.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_version`](../audio.lm2#L3662):**
 
 ```lm2
-audio\dr_wav\drwav_version(pMajor := input_pMajor; pMinor := input_pMinor; pRevision := input_pRevision)
+audio\dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2866,7 +2868,7 @@ DRWAV_API const char * drwav_version_string ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_version_string`](../audio.lm2#L3626):**
 
 ```lm2
 audio\dr_wav\drwav_version_string()
@@ -2884,11 +2886,11 @@ audio\dr_wav\drwav_version_string()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToWrite` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pData` | `const void *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToWrite` | `c.drwav_uint64` | — |
+| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_write_pcm_frames ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
@@ -2902,10 +2904,10 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames ( drwav * pWav , drwav_uint64 fram
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_write_pcm_frames`](../audio.lm2#L2786):**
 
 ```lm2
-audio\dr_wav\drwav_write_pcm_frames(pWav := input_pWav; framesToWrite := input_framesToWrite; pData := input_pData)
+audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2918,11 +2920,11 @@ audio\dr_wav\drwav_write_pcm_frames(pWav := input_pWav; framesToWrite := input_f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToWrite` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pData` | `const void *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToWrite` | `c.drwav_uint64` | — |
+| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_write_pcm_frames_be ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
@@ -2930,10 +2932,10 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames_be ( drwav * pWav , drwav_uint64 f
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_write_pcm_frames_be`](../audio.lm2#L2793):**
 
 ```lm2
-audio\dr_wav\drwav_write_pcm_frames_be(pWav := input_pWav; framesToWrite := input_framesToWrite; pData := input_pData)
+audio\dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pData)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2948,11 +2950,11 @@ audio\dr_wav\drwav_write_pcm_frames_be(pWav := input_pWav; framesToWrite := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `framesToWrite` | `drwav_uint64` | Параметр исходного C-объявления. |
-| `pData` | `const void *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `framesToWrite` | `c.drwav_uint64` | — |
+| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
 
 ```c
 DRWAV_API drwav_uint64 drwav_write_pcm_frames_le ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
@@ -2960,10 +2962,10 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames_le ( drwav * pWav , drwav_uint64 f
 
 **Native result:** `drwav_uint64`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_write_pcm_frames_le`](../audio.lm2#L2800):**
 
 ```lm2
-audio\dr_wav\drwav_write_pcm_frames_le(pWav := input_pWav; framesToWrite := input_framesToWrite; pData := input_pData)
+audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pData)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2978,11 +2980,11 @@ audio\dr_wav\drwav_write_pcm_frames_le(pWav := input_pWav; framesToWrite := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pWav` | `drwav *` | Параметр исходного C-объявления. |
-| `bytesToWrite` | `size_t` | Параметр исходного C-объявления. |
-| `pData` | `const void *` | Параметр исходного C-объявления. |
+| `pWav` | `@c.drwav` | — |
+| `bytesToWrite` | `size_t` | — |
+| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
 
 ```c
 DRWAV_API size_t drwav_write_raw ( drwav * pWav , size_t bytesToWrite , const void * pData )
@@ -2994,10 +2996,10 @@ DRWAV_API size_t drwav_write_raw ( drwav * pWav , size_t bytesToWrite , const vo
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`drwav_write_raw`](../audio.lm2#L3521):**
 
 ```lm2
-audio\dr_wav\drwav_write_raw(pWav := input_pWav; bytesToWrite := input_bytesToWrite; pData := input_pData)
+audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

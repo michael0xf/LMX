@@ -24,11 +24,11 @@ Transfer:
         int: b db\readLocked(toId)
         if: amount < 0 || fromId = toId || a < amount
             throw: Funds()
-        db\write(fromId; a - amount)
-        db\write(toId; b + amount)
+        db\write(fromId, a - amount)
+        db\write(toId, b + amount)
     execute:
         throws: copy(@partial\throws)
-        db\atomic(body := partial(@body; (db; fromId; toId; amount)))
+        db\atomic(body := partial(@body, (db; fromId; toId; amount)))
 ```
 
 db.atomic calls body synchronously; readLocked locks the required row until the transaction ends. In the scenario, fromId < toId; the general case requires a consistent acquisition order. All db methods form an adapter port. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.

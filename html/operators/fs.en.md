@@ -45,10 +45,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   **Result:** the amount of remaining space, in bytes.
 
-  **Call shape:**
+  **Call shape [`SDL_GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3048):**
 
   ```lm2
-  fs\sdl\GetStorageSpaceRemaining(storage := input_storage)
+  fs\sdl\GetStorageSpaceRemaining(input_storage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -61,10 +61,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Runs a consistency check on given filesystem.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L3625):**
 
   ```lm2
-  fs\spiffs\SPIFFS_check(fs := input_fs)
+  fs\spiffs\SPIFFS_check(input_fs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -77,10 +77,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Formats the entire file system. All data will be lost. The filesystem must not be mounted when calling this.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L3637):**
 
   ```lm2
-  fs\spiffs\SPIFFS_format(fs := input_fs)
+  fs\spiffs\SPIFFS_format(input_fs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -93,10 +93,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Will try to make room for given amount of bytes in the filesystem by moving pages and erasing blocks. If it is physically impossible, err_no will be set to SPIFFS_ERR_FULL. If there already is this amount (or more) of free space, SPIFFS_gc will silently return. It is recommended to call SPIFFS_info before invoking this method in order to determine what amount of bytes to give.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L3568):**
 
   ```lm2
-  fs\spiffs\SPIFFS_gc(fs := input_fs; size := input_size)
+  fs\spiffs\SPIFFS_gc(input_fs input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -109,10 +109,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Tries to find a block where most or all pages are deleted, and erase that block if found. Does not care for wear levelling. Will not move pages around. If parameter max_free_pages are set to 0, only blocks with only deleted pages will be selected.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L3499):**
 
   ```lm2
-  fs\spiffs\SPIFFS_gc_quick(fs := input_fs; max_free_pages := input_max_free_pages)
+  fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -125,10 +125,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Initializes the file system dynamic parameters and mounts the filesystem. If SPIFFS_USE_MAGIC is enabled the mounting may fail with SPIFFS_ERR_NOT_A_FS if the flash does not contain a recognizable file system. In this case, SPIFFS_format must be called prior to remounting.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3596):**
 
   ```lm2
-  fs\spiffs\SPIFFS_mount(fs := input_fs; config := input_config; work := input_work; fd_space := input_fd_space; fd_space_size := input_fd_space_size; cache := input_cache; cache_size := input_cache_size; check_cb_f := input_check_cb_f)
+  fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -141,10 +141,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Returns nonzero if spiffs is mounted, or zero if unmounted.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L3653):**
 
   ```lm2
-  fs\spiffs\SPIFFS_mounted(fs := input_fs)
+  fs\spiffs\SPIFFS_mounted(input_fs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -157,10 +157,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Special function. This takes a spiffs config struct and returns the number of blocks this file system was formatted with. This function relies on that following info is set correctly in given config struct:
 
-  **Call shape:**
+  **Call shape [`SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L3691):**
 
   ```lm2
-  fs\spiffs\SPIFFS_probe_fs(config := input_config)
+  fs\spiffs\SPIFFS_probe_fs(input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -173,10 +173,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Unmounts the file system. All file handles will be flushed of any cached writes and closed.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L3668):**
 
   ```lm2
-  fs\spiffs\SPIFFS_unmount(fs := input_fs)
+  fs\spiffs\SPIFFS_unmount(input_fs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -189,10 +189,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Prints out a visualization of the filesystem.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L3643):**
 
   ```lm2
-  fs\spiffs\SPIFFS_vis(fs := input_fs)
+  fs\spiffs\SPIFFS_vis(input_fs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -205,7 +205,7 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Prototypes for disk control functions
 
-  **Call form:** application/port-owned hook requires an explicit owner implementation
+  **Call form `disk_initialize`:** application/port-owned hook requires an explicit owner implementation
 
   Source: [diskio.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L26) · [diskio.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L29)
 
@@ -213,33 +213,33 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
 - [`fs\disk_ioctl`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f3e0a702e5211500)
 
-  **Call form:** application/port-owned hook requires an explicit owner implementation
+  **Call form `disk_ioctl`:** application/port-owned hook requires an explicit owner implementation
 
-  Source: [diskio.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L33)
+  Source: [diskio.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L33) · [diskio.c:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.c#L205)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_f3e0a702e5211500).
 
 - [`fs\disk_read`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_53c49a3680375bd3)
 
-  **Call form:** application/port-owned hook requires an explicit owner implementation
+  **Call form `disk_read`:** application/port-owned hook requires an explicit owner implementation
 
-  Source: [diskio.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L31)
+  Source: [diskio.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L31) · [diskio.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.c#L105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_53c49a3680375bd3).
 
 - [`fs\disk_status`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0445fa7edc9e5266)
 
-  **Call form:** application/port-owned hook requires an explicit owner implementation
+  **Call form `disk_status`:** application/port-owned hook requires an explicit owner implementation
 
-  Source: [diskio.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L30)
+  Source: [diskio.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L30) · [diskio.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.c#L28)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_0445fa7edc9e5266).
 
 - [`fs\disk_write`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_7de8397035465e24)
 
-  **Call form:** application/port-owned hook requires an explicit owner implementation
+  **Call form `disk_write`:** application/port-owned hook requires an explicit owner implementation
 
-  Source: [diskio.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L32)
+  Source: [diskio.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.h#L32) · [diskio.c:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/diskio.c#L155)
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_7de8397035465e24).
 
@@ -247,10 +247,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Get number of free clusters on the drive
 
-  **Call shape:**
+  **Call shape [`f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1311):**
 
   ```lm2
-  fs\fatfs\f_getfree(path := input_path; nclst := input_nclst; fatfs := input_fatfs)
+  fs\fatfs\f_getfree(input_path input_nclst input_fatfs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -263,10 +263,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Get volume label
 
-  **Call shape:**
+  **Call shape [`f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1352):**
 
   ```lm2
-  fs\fatfs\f_getlabel(path := input_path; label := input_label; vsn := input_vsn)
+  fs\fatfs\f_getlabel(input_path input_label input_vsn)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -279,10 +279,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Create a FAT volume
 
-  **Call shape:**
+  **Call shape [`f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1283):**
 
   ```lm2
-  fs\fatfs\f_mkfs(path := input_path; opt := input_opt; work := input_work; len := input_len)
+  fs\fatfs\f_mkfs(input_path input_opt input_work input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -295,10 +295,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Mount/Unmount a logical drive
 
-  **Call shape:**
+  **Call shape [`f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1417):**
 
   ```lm2
-  fs\fatfs\f_mount(fs := input_fs; path := input_path; opt := input_opt)
+  fs\fatfs\f_mount(input_fs input_path input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -311,10 +311,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Set volume label
 
-  **Call shape:**
+  **Call shape [`f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1125):**
 
   ```lm2
-  fs\fatfs\f_setlabel(label := input_label)
+  fs\fatfs\f_setlabel(input_label)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -327,10 +327,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Format a block device with the littlefs
 
-  **Call shape:**
+  **Call shape [`lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2301):**
 
   ```lm2
-  fs\littlefs\lfs_format(lfs := input_lfs; config := input_config)
+  fs\littlefs\lfs_format(input_lfs input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -343,10 +343,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Attempt any janitorial work
 
-  **Call shape:**
+  **Call shape [`lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2577):**
 
   ```lm2
-  fs\littlefs\lfs_fs_gc(lfs := input_lfs)
+  fs\littlefs\lfs_fs_gc(input_lfs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -359,10 +359,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Grows the filesystem to a new size, updating the superblock with the new block count.
 
-  **Call shape:**
+  **Call shape [`lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2158):**
 
   ```lm2
-  fs\littlefs\lfs_fs_grow(lfs := input_lfs; block_count := input_block_count)
+  fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -375,10 +375,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Attempt to make the filesystem consistent and ready for writing
 
-  **Call shape:**
+  **Call shape [`lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2583):**
 
   ```lm2
-  fs\littlefs\lfs_fs_mkconsistent(lfs := input_lfs)
+  fs\littlefs\lfs_fs_mkconsistent(input_lfs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -391,10 +391,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Traverse through all blocks in use by the filesystem
 
-  **Call shape:**
+  **Call shape [`lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2173):**
 
   ```lm2
-  fs\littlefs\lfs_fs_traverse(lfs := input_lfs; cb := input_cb; data := input_data)
+  fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -407,10 +407,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Attempts to migrate a previous version of littlefs
 
-  **Call shape:**
+  **Call shape [`lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2289):**
 
   ```lm2
-  fs\littlefs\lfs_migrate(lfs := input_lfs; cfg := input_cfg)
+  fs\littlefs\lfs_migrate(input_lfs input_cfg)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -423,10 +423,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Mounts a littlefs
 
-  **Call shape:**
+  **Call shape [`lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2308):**
 
   ```lm2
-  fs\littlefs\lfs_mount(lfs := input_lfs; config := input_config)
+  fs\littlefs\lfs_mount(input_lfs input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -439,10 +439,10 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Unmounts a littlefs
 
-  **Call shape:**
+  **Call shape [`lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2589):**
 
   ```lm2
-  fs\littlefs\lfs_unmount(lfs := input_lfs)
+  fs\littlefs\lfs_unmount(input_lfs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -471,7 +471,7 @@ A path locates a file relative to a current directory, root or selected storage.
   doesn't implement this functionality, call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3025):**
 
   ```lm2
   fs\sdl\GetBasePath()
@@ -490,10 +490,10 @@ A path locates a file relative to a current directory, root or selected storage.
   **Result:** true on success or false if the file doesn't exist, or another
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L2856):**
 
   ```lm2
-  fs\sdl\GetPathInfo(path := input_path; info := input_info)
+  fs\sdl\GetPathInfo(input_path input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -511,10 +511,10 @@ A path locates a file relative to a current directory, root or selected storage.
   etc.). This should be freed with SDL_free() when it is no longer
   needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L2731):**
 
   ```lm2
-  fs\sdl\GetPrefPath(org := input_org; app := input_app)
+  fs\sdl\GetPrefPath(input_org input_app)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -530,10 +530,10 @@ A path locates a file relative to a current directory, root or selected storage.
   **Result:** true on success or false if the file doesn't exist, or another
   failure; call SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L2896):**
 
   ```lm2
-  fs\sdl\GetStoragePathInfo(storage := input_storage; path := input_path; info := input_info)
+  fs\sdl\GetStoragePathInfo(input_storage input_path input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -549,10 +549,10 @@ A path locates a file relative to a current directory, root or selected storage.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L2749):**
 
   ```lm2
-  fs\sdl\RemovePath(path := input_path)
+  fs\sdl\RemovePath(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -568,10 +568,10 @@ A path locates a file relative to a current directory, root or selected storage.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L2979):**
 
   ```lm2
-  fs\sdl\RemoveStoragePath(storage := input_storage; path := input_path)
+  fs\sdl\RemoveStoragePath(input_storage input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -587,10 +587,10 @@ A path locates a file relative to a current directory, root or selected storage.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L2717):**
 
   ```lm2
-  fs\sdl\RenamePath(oldpath := input_oldpath; newpath := input_newpath)
+  fs\sdl\RenamePath(input_oldpath input_newpath)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -606,10 +606,10 @@ A path locates a file relative to a current directory, root or selected storage.
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L2957):**
 
   ```lm2
-  fs\sdl\RenameStoragePath(storage := input_storage; oldpath := input_oldpath; newpath := input_newpath)
+  fs\sdl\RenameStoragePath(input_storage input_oldpath input_newpath)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -622,10 +622,10 @@ A path locates a file relative to a current directory, root or selected storage.
 
   Determine the encoding used internally by the FilePath functions Use apr_os_locale_encoding() and/or apr_os_default_encoding() to get the name of the path encoding if it's not UTF-8.
 
-  **Call shape:**
+  **Call shape [`apr_filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L584):**
 
   ```lm2
-  fs\apr\filepath_encoding(style := input_style; p := input_p)
+  fs\apr\filepath_encoding(input_style input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -638,10 +638,10 @@ A path locates a file relative to a current directory, root or selected storage.
 
   Return the default file path (for relative file names)
 
-  **Call shape:**
+  **Call shape [`apr_filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L833):**
 
   ```lm2
-  fs\apr\filepath_get(path := input_path; flags := input_flags; p := input_p)
+  fs\apr\filepath_get(input_path input_flags input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -654,10 +654,10 @@ A path locates a file relative to a current directory, root or selected storage.
 
   Merge a list of search path components into a single search path emtpy strings in the source array are ignored. the path separator in `liststr` is system specific; e.g., ':' on Unix, ';' on Windows, etc.
 
-  **Call shape:**
+  **Call shape [`apr_filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L871):**
 
   ```lm2
-  fs\apr\filepath_list_merge(liststr := input_liststr; pathelts := input_pathelts; p := input_p)
+  fs\apr\filepath_list_merge(input_liststr input_pathelts input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -670,10 +670,10 @@ A path locates a file relative to a current directory, root or selected storage.
 
   Split a search path into separate components empty path components do not become part of `pathelts.` the path separator in `liststr` is system specific; e.g., ':' on Unix, ';' on Windows, etc.
 
-  **Call shape:**
+  **Call shape [`apr_filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L615):**
 
   ```lm2
-  fs\apr\filepath_list_split(pathelts := input_pathelts; liststr := input_liststr; p := input_p)
+  fs\apr\filepath_list_split(input_pathelts input_liststr input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -686,10 +686,10 @@ A path locates a file relative to a current directory, root or selected storage.
 
   Merge additional file path onto the previously processed rootpath if the flag APR_FILEPATH_TRUENAME is given, and the addpath contains wildcard characters ('*', '?') on platforms that don't support such characters within filenames, the paths will be merged, but the result code will be APR_EPATHWILD, and all further segments will not reflect the true filenames including the wildcard and following segments.
 
-  **Call shape:**
+  **Call shape [`apr_filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L855):**
 
   ```lm2
-  fs\apr\filepath_merge(newpath := input_newpath; rootpath := input_rootpath; addpath := input_addpath; flags := input_flags; p := input_p)
+  fs\apr\filepath_merge(input_newpath input_rootpath input_addpath input_flags input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -702,10 +702,10 @@ A path locates a file relative to a current directory, root or selected storage.
 
   Extract the rootpath from the given filepath on return, filepath points to the first non-root character in the given filepath. In the simplest example, given a filepath of "/foo", returns the rootpath of "/" and filepath points at "foo". This is far more complex on other platforms, which will canonicalize the root form to a consistant format, given the APR_FILEPATH_TRUENAME flag, and also test for the validity of that root (e.g., that a drive d:/ or network share //machine/foovol/). The function returns APR_ERELATIVE if filepath isn't rooted (an error), APR_EINCOMPLETE if the root path is ambiguous (but potentially legitimate, e.g. "/" on Windows is incomplete because it doesn't specify the drive letter), or APR_EBADPATH if the root is simply invalid. APR_SUCCESS is returned if filepath is an absolute path.
 
-  **Call shape:**
+  **Call shape [`apr_filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L41):**
 
   ```lm2
-  fs\apr\filepath_root(rootpath := input_rootpath; filepath := input_filepath; flags := input_flags; p := input_p)
+  fs\apr\filepath_root(input_rootpath input_filepath input_flags input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -718,10 +718,10 @@ A path locates a file relative to a current directory, root or selected storage.
 
   Set the default file path (for relative file names)
 
-  **Call shape:**
+  **Call shape [`apr_filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L226):**
 
   ```lm2
-  fs\apr\filepath_set(path := input_path; p := input_p)
+  fs\apr\filepath_set(input_path input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -748,10 +748,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2742):**
 
   ```lm2
-  fs\sdl\CreateDirectory(path := input_path)
+  fs\sdl\CreateDirectory(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -767,10 +767,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2971):**
 
   ```lm2
-  fs\sdl\CreateStorageDirectory(storage := input_storage; path := input_path)
+  fs\sdl\CreateStorageDirectory(input_storage input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -786,10 +786,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2791):**
 
   ```lm2
-  fs\sdl\EnumerateDirectory(path := input_path; callback := input_callback; userdata := input_userdata)
+  fs\sdl\EnumerateDirectory(input_path input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -805,10 +805,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2914):**
 
   ```lm2
-  fs\sdl\EnumerateStorageDirectory(storage := input_storage; path := input_path; callback := input_callback; userdata := input_userdata)
+  fs\sdl\EnumerateStorageDirectory(input_storage input_path input_callback input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -825,7 +825,7 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   platform-dependent notation. NULL if there's a problem. This
   should be freed with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3036):**
 
   ```lm2
   fs\sdl\GetCurrentDirectory()
@@ -845,10 +845,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   SDL_GetError() for more information. This is a single allocation
   that should be freed with SDL_free() when it is no longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2824):**
 
   ```lm2
-  fs\sdl\GlobDirectory(path := input_path; pattern := input_pattern; flags := input_flags; count := input_count)
+  fs\sdl\GlobDirectory(input_path input_pattern input_flags input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -867,10 +867,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   allocation that should be freed with SDL_free() when it is no
   longer needed.
 
-  **Call shape:**
+  **Call shape [`SDL_GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2878):**
 
   ```lm2
-  fs\sdl\GlobStorageDirectory(storage := input_storage; path := input_path; pattern := input_pattern; flags := input_flags; count := input_count)
+  fs\sdl\GlobStorageDirectory(input_storage input_path input_pattern input_flags input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -883,10 +883,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Opens a file by given dir entry. Optimization purposes, when traversing a file system with SPIFFS_readdir a normal SPIFFS_open would need to traverse the filesystem again to find the file, whilst SPIFFS_open_by_dirent already knows where the file resides.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3263):**
 
   ```lm2
-  fs\spiffs\SPIFFS_open_by_dirent(fs := input_fs; e := input_e; flags := input_flags; mode := input_mode)
+  fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -899,10 +899,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   close the specified directory.
 
-  **Call shape:**
+  **Call shape [`apr_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L882):**
 
   ```lm2
-  fs\apr\dir_close(thedir := input_thedir)
+  fs\apr\dir_close(input_thedir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -915,10 +915,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Create a new directory on the file system.
 
-  **Call shape:**
+  **Call shape [`apr_dir_make`](../../docs/core_catalog/bindings/fs.lm2#L116):**
 
   ```lm2
-  fs\apr\dir_make(path := input_path; perm := input_perm; pool := input_pool)
+  fs\apr\dir_make(input_path input_perm input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -931,10 +931,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Creates a new directory on the file system, but behaves like 'mkdir -p'. Creates intermediate directories as required. No error will be reported if PATH already exists.
 
-  **Call shape:**
+  **Call shape [`apr_dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L125):**
 
   ```lm2
-  fs\apr\dir_make_recursive(path := input_path; perm := input_perm; pool := input_pool)
+  fs\apr\dir_make_recursive(input_path input_perm input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -947,10 +947,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Open the specified directory.
 
-  **Call shape:**
+  **Call shape [`apr_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L630):**
 
   ```lm2
-  fs\apr\dir_open(new_dir := input_new_dir; dirname := input_dirname; pool := input_pool)
+  fs\apr\dir_open(input_new_dir input_dirname input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -963,10 +963,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Read the next entry from the specified directory. No ordering is guaranteed for the entries read.
 
-  **Call shape:**
+  **Call shape [`apr_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L508):**
 
   ```lm2
-  fs\apr\dir_read(finfo := input_finfo; wanted := input_wanted; thedir := input_thedir)
+  fs\apr\dir_read(input_finfo input_wanted input_thedir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -979,10 +979,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Remove directory from the file system. Removing a directory which is in-use (e.g., the current working directory, or during apr_dir_read, or with an open file) is not portable.
 
-  **Call shape:**
+  **Call shape [`apr_dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L239):**
 
   ```lm2
-  fs\apr\dir_remove(path := input_path; pool := input_pool)
+  fs\apr\dir_remove(input_path input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -995,10 +995,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Rewind the directory to the first entry.
 
-  **Call shape:**
+  **Call shape [`apr_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L888):**
 
   ```lm2
-  fs\apr\dir_rewind(thedir := input_thedir)
+  fs\apr\dir_rewind(input_thedir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1011,10 +1011,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Find an existing directory suitable as a temporary storage location.
 
-  **Call shape:**
+  **Call shape [`apr_temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L67):**
 
   ```lm2
-  fs\apr\temp_dir_get(temp_dir := input_temp_dir; p := input_p)
+  fs\apr\temp_dir_get(input_temp_dir input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1027,10 +1027,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Change current directory
 
-  **Call shape:**
+  **Call shape [`f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1147):**
 
   ```lm2
-  fs\fatfs\f_chdir(path := input_path)
+  fs\fatfs\f_chdir(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1043,10 +1043,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Change current drive
 
-  **Call shape:**
+  **Call shape [`f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1153):**
 
   ```lm2
-  fs\fatfs\f_chdrive(path := input_path)
+  fs\fatfs\f_chdrive(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1059,10 +1059,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Find first file
 
-  **Call shape:**
+  **Call shape [`f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1402):**
 
   ```lm2
-  fs\fatfs\f_findfirst(dp := input_dp; fno := input_fno; path := input_path; pattern := input_pattern)
+  fs\fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1075,10 +1075,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Find next file
 
-  **Call shape:**
+  **Call shape [`f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1378):**
 
   ```lm2
-  fs\fatfs\f_findnext(dp := input_dp; fno := input_fno)
+  fs\fatfs\f_findnext(input_dp input_fno)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1091,10 +1091,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Create a sub directory
 
-  **Call shape:**
+  **Call shape [`f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1159):**
 
   ```lm2
-  fs\fatfs\f_mkdir(path := input_path)
+  fs\fatfs\f_mkdir(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1107,10 +1107,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Close a directory
 
-  **Call shape:**
+  **Call shape [`lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2346):**
 
   ```lm2
-  fs\littlefs\lfs_dir_close(lfs := input_lfs; dir := input_dir)
+  fs\littlefs\lfs_dir_close(input_lfs input_dir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,10 +1123,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Open a directory
 
-  **Call shape:**
+  **Call shape [`lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2383):**
 
   ```lm2
-  fs\littlefs\lfs_dir_open(lfs := input_lfs; dir := input_dir; path := input_path)
+  fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1139,10 +1139,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Read an entry in the directory
 
-  **Call shape:**
+  **Call shape [`lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2398):**
 
   ```lm2
-  fs\littlefs\lfs_dir_read(lfs := input_lfs; dir := input_dir; info := input_info)
+  fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1155,10 +1155,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Change the position of the directory to the beginning of the directory
 
-  **Call shape:**
+  **Call shape [`lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2353):**
 
   ```lm2
-  fs\littlefs\lfs_dir_rewind(lfs := input_lfs; dir := input_dir)
+  fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1171,10 +1171,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Change the position of the directory
 
-  **Call shape:**
+  **Call shape [`lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2368):**
 
   ```lm2
-  fs\littlefs\lfs_dir_seek(lfs := input_lfs; dir := input_dir; off := input_off)
+  fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1187,10 +1187,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Return the position of the directory
 
-  **Call shape:**
+  **Call shape [`lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2334):**
 
   ```lm2
-  fs\littlefs\lfs_dir_tell(lfs := input_lfs; dir := input_dir)
+  fs\littlefs\lfs_dir_tell(input_lfs input_dir)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1203,10 +1203,10 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   Create a directory
 
-  **Call shape:**
+  **Call shape [`lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2186):**
 
   ```lm2
-  fs\littlefs\lfs_mkdir(lfs := input_lfs; path := input_path)
+  fs\littlefs\lfs_mkdir(input_lfs input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1232,10 +1232,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Create a named pipe.
 
-  **Call shape:**
+  **Call shape [`apr_file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L102):**
 
   ```lm2
-  fs\apr\file_namedpipe_create(filename := input_filename; perm := input_perm; pool := input_pool)
+  fs\apr\file_namedpipe_create(input_filename input_perm input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1248,10 +1248,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   open standard error as an apr file pointer, with flags. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Call shape:**
+  **Call shape [`apr_file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L646):**
 
   ```lm2
-  fs\apr\file_open_flags_stderr(thefile := input_thefile; flags := input_flags; pool := input_pool)
+  fs\apr\file_open_flags_stderr(input_thefile input_flags input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1264,10 +1264,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   open standard input as an apr file pointer, with flags. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Call shape:**
+  **Call shape [`apr_file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L655):**
 
   ```lm2
-  fs\apr\file_open_flags_stdin(thefile := input_thefile; flags := input_flags; pool := input_pool)
+  fs\apr\file_open_flags_stdin(input_thefile input_flags input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1280,10 +1280,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   open standard output as an apr file pointer, with flags. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Call shape:**
+  **Call shape [`apr_file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L664):**
 
   ```lm2
-  fs\apr\file_open_flags_stdout(thefile := input_thefile; flags := input_flags; pool := input_pool)
+  fs\apr\file_open_flags_stdout(input_thefile input_flags input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1296,10 +1296,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Open standard error as an apr file pointer. The only reason that the apr_file_open_std* functions exist is that you may not always have a stderr/out/in on Windows. This is generally a problem with newer versions of Windows and services.
 
-  **Call shape:**
+  **Call shape [`apr_file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L726):**
 
   ```lm2
-  fs\apr\file_open_stderr(thefile := input_thefile; pool := input_pool)
+  fs\apr\file_open_stderr(input_thefile input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1312,10 +1312,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   open standard input as an apr file pointer. See remarks for apr_file_open_stderr().
 
-  **Call shape:**
+  **Call shape [`apr_file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L733):**
 
   ```lm2
-  fs\apr\file_open_stdin(thefile := input_thefile; pool := input_pool)
+  fs\apr\file_open_stdin(input_thefile input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1328,10 +1328,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   open standard output as an apr file pointer. See remarks for apr_file_open_stderr().
 
-  **Call shape:**
+  **Call shape [`apr_file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L740):**
 
   ```lm2
-  fs\apr\file_open_stdout(thefile := input_thefile; pool := input_pool)
+  fs\apr\file_open_stdout(input_thefile input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1344,10 +1344,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Create an anonymous pipe. By default, the returned file descriptors will be inherited by child processes created using apr_proc_create(). This can be changed using apr_file_inherit_unset(). Some platforms cannot toggle between blocking and nonblocking, and when passing a pipe as a standard handle to an application which does not expect it, a non-blocking stream will fluxor the client app.
 
-  **Call shape:**
+  **Call shape [`apr_file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L818):**
 
   ```lm2
-  fs\apr\file_pipe_create(in := input_in; out := input_out; pool := input_pool)
+  fs\apr\file_pipe_create(input_in input_out input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1360,10 +1360,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Create an anonymous pipe which portably supports async timeout options. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK By default, the returned file descriptors will be inherited by child processes created using apr_proc_create(). This can be changed using apr_file_inherit_unset(). Some platforms cannot toggle between blocking and nonblocking, and when passing a pipe as a standard handle to an application which does not expect it, a non-blocking stream will fluxor the client app. Use this function rather than apr_file_pipe_create() to create pipes where one or both ends require non-blocking semantics.
 
-  **Call shape:**
+  **Call shape [`apr_file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L800):**
 
   ```lm2
-  fs\apr\file_pipe_create_ex(in := input_in; out := input_out; blocking := input_blocking; pool := input_pool)
+  fs\apr\file_pipe_create_ex(input_in input_out input_blocking input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1376,10 +1376,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Create an anonymous pipe which portably supports async timeout options, placing each side of the pipe in a different pool. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK By default, the returned file descriptors will be inherited by child processes created using apr_proc_create(). This can be changed using apr_file_inherit_unset(). Some platforms cannot toggle between blocking and nonblocking, and when passing a pipe as a standard handle to an application which does not expect it, a non-blocking stream will fluxor the client app. Use this function rather than apr_file_pipe_create() to create pipes where one or both ends require non-blocking semantics.
 
-  **Call shape:**
+  **Call shape [`apr_file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L780):**
 
   ```lm2
-  fs\apr\file_pipe_create_pools(in := input_in; out := input_out; blocking := input_blocking; pool_in := input_pool_in; pool_out := input_pool_out)
+  fs\apr\file_pipe_create_pools(input_in input_out input_blocking input_pool_in input_pool_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1390,10 +1390,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L1682)
 
-  **Call shape:**
+  **Call shape [`gb_file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L1682):**
 
   ```lm2
-  fs\gb\file_get_standard(std := input_std)
+  fs\gb\file_get_standard(input_std)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1419,10 +1419,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
   returns an error, the container data will be freed; the error is
   only for informational purposes.
 
-  **Call shape:**
+  **Call shape [`SDL_CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3061):**
 
   ```lm2
-  fs\sdl\CloseStorage(storage := input_storage)
+  fs\sdl\CloseStorage(input_storage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1438,10 +1438,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
   **Result:** either a null-terminated C string containing the full path to the
   folder, or NULL if an error happened.
 
-  **Call shape:**
+  **Call shape [`SDL_GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L2695):**
 
   ```lm2
-  fs\sdl\GetUserFolder(folder := input_folder)
+  fs\sdl\GetUserFolder(input_folder)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1457,10 +1457,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
   **Result:** a filesystem storage container on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L2760):**
 
   ```lm2
-  fs\sdl\OpenFileStorage(path := input_path)
+  fs\sdl\OpenFileStorage(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1476,10 +1476,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
   **Result:** a storage container on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L2775):**
 
   ```lm2
-  fs\sdl\OpenStorage(iface := input_iface; userdata := input_userdata)
+  fs\sdl\OpenStorage(input_iface input_userdata)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1495,10 +1495,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
   **Result:** a title storage container on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L2805):**
 
   ```lm2
-  fs\sdl\OpenTitleStorage(override := input_override; props := input_props)
+  fs\sdl\OpenTitleStorage(input_override input_props)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1514,10 +1514,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
   **Result:** a user storage container on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L2840):**
 
   ```lm2
-  fs\sdl\OpenUserStorage(org := input_org; app := input_app; props := input_props)
+  fs\sdl\OpenUserStorage(input_org input_app input_props)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1538,10 +1538,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Closes a filehandle. If there are pending write operations, these are finalized before closing.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3276):**
 
   ```lm2
-  fs\spiffs\SPIFFS_close(fs := input_fs; fh := input_fh)
+  fs\spiffs\SPIFFS_close(input_fs input_fh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1554,10 +1554,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Closes a directory stream
 
-  **Call shape:**
+  **Call shape [`SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L3679):**
 
   ```lm2
-  fs\spiffs\SPIFFS_closedir(d := input_d)
+  fs\spiffs\SPIFFS_closedir(input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1570,10 +1570,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Creates a new file.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3162):**
 
   ```lm2
-  fs\spiffs\SPIFFS_creat(fs := input_fs; path := input_path; mode := input_mode)
+  fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1586,10 +1586,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Opens/creates a file.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3227):**
 
   ```lm2
-  fs\spiffs\SPIFFS_open(fs := input_fs; path := input_path; flags := input_flags; mode := input_mode)
+  fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1602,10 +1602,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Opens a file by given page index. Optimization purposes, opens a file by directly pointing to the page index in the spi flash. If the page index does not point to a file header SPIFFS_ERR_NOT_A_FILE is returned.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L3484):**
 
   ```lm2
-  fs\spiffs\SPIFFS_open_by_page(fs := input_fs; page_ix := input_page_ix; flags := input_flags; mode := input_mode)
+  fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1618,10 +1618,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Opens a directory stream corresponding to the given name. The stream is positioned at the first entry in the directory. On hydrogen builds the name argument is ignored as hydrogen builds always correspond to a flat file structure - no directories.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3179):**
 
   ```lm2
-  fs\spiffs\SPIFFS_opendir(fs := input_fs; name := input_name; d := input_d)
+  fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1634,10 +1634,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Close the specified file.
 
-  **Call shape:**
+  **Call shape [`apr_file_close`](../../docs/core_catalog/bindings/fs.lm2#L910):**
 
   ```lm2
-  fs\apr\file_close(file := input_file)
+  fs\apr\file_close(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1650,10 +1650,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Duplicate the specified file descriptor. *new_file must point to a valid apr_file_t, or point to NULL.
 
-  **Call shape:**
+  **Call shape [`apr_file_dup`](../../docs/core_catalog/bindings/fs.lm2#L701):**
 
   ```lm2
-  fs\apr\file_dup(new_file := input_new_file; old_file := input_old_file; p := input_p)
+  fs\apr\file_dup(input_new_file input_old_file input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1666,10 +1666,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Duplicate the specified file descriptor and close the original new_file MUST point at a valid apr_file_t. It cannot be NULL.
 
-  **Call shape:**
+  **Call shape [`apr_file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L463):**
 
   ```lm2
-  fs\apr\file_dup2(new_file := input_new_file; old_file := input_old_file; p := input_p)
+  fs\apr\file_dup2(input_new_file input_old_file input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1682,10 +1682,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Open a temporary file
 
-  **Call shape:**
+  **Call shape [`apr_file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L758):**
 
   ```lm2
-  fs\apr\file_mktemp(fp := input_fp; templ := input_templ; flags := input_flags; p := input_p)
+  fs\apr\file_mktemp(input_fp input_templ input_flags input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1698,10 +1698,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Open the specified file. #APR_FOPEN_READ open for reading #APR_FOPEN_WRITE open for writing #APR_FOPEN_CREATE create the file if not there #APR_FOPEN_APPEND file ptr is set to end prior to all writes #APR_FOPEN_TRUNCATE set length to zero if file exists #APR_FOPEN_BINARY not a text file #APR_FOPEN_BUFFERED buffer the data. Default is non-buffered #APR_FOPEN_EXCL return error if #APR_FOPEN_CREATE and file exists #APR_FOPEN_DELONCLOSE delete the file after closing #APR_FOPEN_XTHREAD Platform dependent tag to open the file for use across multiple threads #APR_FOPEN_SHARELOCK Platform dependent support for higher level locked read/write access to support writes across process/machines #APR_FOPEN_NOCLEANUP Do not register a cleanup with the pool passed in on the `pool` argument (see below) #APR_FOPEN_SENDFILE_ENABLED Open with appropriate platform semantics for sendfile operations. Advisory only, apr_socket_sendfile does not check this flag #APR_FOPEN_LARGEFILE Platform dependent flag to enable large file support, see WARNING below #APR_FOPEN_SPARSE Platform dependent flag to enable sparse file support, see WARNING below #APR_FOPEN_NONBLOCK Platform dependent flag to enable non blocking file io If perm is #APR_FPROT_OS_DEFAULT and the file is being created, appropriate default permissions will be used. By default, the returned file descriptor will not be inherited by child processes created by apr_proc_create(). This can be changed using apr_file_inherit_set().
 
-  **Call shape:**
+  **Call shape [`apr_file_open`](../../docs/core_catalog/bindings/fs.lm2#L686):**
 
   ```lm2
-  fs\apr\file_open(newf := input_newf; fname := input_fname; flag := input_flag; perm := input_perm; pool := input_pool)
+  fs\apr\file_open(input_newf input_fname input_flag input_perm input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1714,10 +1714,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Close an open file object
 
-  **Call shape:**
+  **Call shape [`f_close`](../../docs/core_catalog/bindings/fs.lm2#L1581):**
 
   ```lm2
-  fs\fatfs\f_close(fp := input_fp)
+  fs\fatfs\f_close(input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1730,10 +1730,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Close an open directory
 
-  **Call shape:**
+  **Call shape [`f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1570):**
 
   ```lm2
-  fs\fatfs\f_closedir(dp := input_dp)
+  fs\fatfs\f_closedir(input_dp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1746,10 +1746,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Open or create a file
 
-  **Call shape:**
+  **Call shape [`f_open`](../../docs/core_catalog/bindings/fs.lm2#L1477):**
 
   ```lm2
-  fs\fatfs\f_open(fp := input_fp; path := input_path; mode := input_mode)
+  fs\fatfs\f_open(input_fp input_path input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1762,10 +1762,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Open a directory
 
-  **Call shape:**
+  **Call shape [`f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1365):**
 
   ```lm2
-  fs\fatfs\f_opendir(dp := input_dp; path := input_path)
+  fs\fatfs\f_opendir(input_dp input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1776,10 +1776,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\gb\file_close`](../../docs/core_catalog/bindings/fs.lm2#L1947)
 
-  **Call shape:**
+  **Call shape [`gb_file_close`](../../docs/core_catalog/bindings/fs.lm2#L1947):**
 
   ```lm2
-  fs\gb\file_close(file := input_file)
+  fs\gb\file_close(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1790,10 +1790,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\file_create`](../../docs/core_catalog/bindings/fs.lm2#L1826)
 
-  **Call shape:**
+  **Call shape [`gb_file_create`](../../docs/core_catalog/bindings/fs.lm2#L1826):**
 
   ```lm2
-  fs\gb\file_create(file := input_file; filename := input_filename)
+  fs\gb\file_create(input_file input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1804,10 +1804,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\gb\file_open`](../../docs/core_catalog/bindings/fs.lm2#L1832)
 
-  **Call shape:**
+  **Call shape [`gb_file_open`](../../docs/core_catalog/bindings/fs.lm2#L1832):**
 
   ```lm2
-  fs\gb\file_open(file := input_file; filename := input_filename)
+  fs\gb\file_open(input_file input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1818,10 +1818,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L1780)
 
-  **Call shape:**
+  **Call shape [`gb_file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L1780):**
 
   ```lm2
-  fs\gb\file_open_mode(file := input_file; mode := input_mode; filename := input_filename)
+  fs\gb\file_open_mode(input_file input_mode input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1834,10 +1834,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Close a file
 
-  **Call shape:**
+  **Call shape [`lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2430):**
 
   ```lm2
-  fs\littlefs\lfs_file_close(lfs := input_lfs; file := input_file)
+  fs\littlefs\lfs_file_close(input_lfs input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1850,10 +1850,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Open a file
 
-  **Call shape:**
+  **Call shape [`lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2510):**
 
   ```lm2
-  fs\littlefs\lfs_file_open(lfs := input_lfs; file := input_file; path := input_path; flags := input_flags)
+  fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1866,10 +1866,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Open a file with extra configuration
 
-  **Call shape:**
+  **Call shape [`lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2529):**
 
   ```lm2
-  fs\littlefs\lfs_file_opencfg(lfs := input_lfs; file := input_file; path := input_path; flags := input_flags; config := input_config)
+  fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1890,10 +1890,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Registers a callback function that keeps track on operations on file headers. Do note, that this callback is called from within internal spiffs mechanisms. Any operations on the actual file system being callbacked from in this callback will mess things up for sure - do not do this. This can be used to track where files are and move around during garbage collection, which in turn can be used to build location tables in ram. Used in conjuction with SPIFFS_open_by_page this may improve performance when opening a lot of files. Must be invoked after mount.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L3396):**
 
   ```lm2
-  fs\spiffs\SPIFFS_set_file_callback_func(fs := input_fs; cb_func := input_cb_func)
+  fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1906,10 +1906,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Append the specified file to another file. The new file does not need to exist, it will be created if required. Note that advanced filesystem permissions such as ACLs are not duplicated by this API. The target permissions (including duplicating the source file permissions) are assigned only when the target file does not yet exist.
 
-  **Call shape:**
+  **Call shape [`apr_file_append`](../../docs/core_catalog/bindings/fs.lm2#L189):**
 
   ```lm2
-  fs\apr\file_append(from_path := input_from_path; to_path := input_to_path; perms := input_perms; pool := input_pool)
+  fs\apr\file_append(input_from_path input_to_path input_perms input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1922,10 +1922,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Set attributes of the specified file. #APR_FILE_ATTR_READONLY - make the file readonly #APR_FILE_ATTR_EXECUTABLE - make the file executable #APR_FILE_ATTR_HIDDEN - make the file hidden This function should be used in preference to explicit manipulation of the file permissions, because the operations to provide these attributes are platform specific and may involve more than simply setting permission bits.
 
-  **Call shape:**
+  **Call shape [`apr_file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L87):**
 
   ```lm2
-  fs\apr\file_attrs_set(fname := input_fname; attributes := input_attributes; attr_mask := input_attr_mask; pool := input_pool)
+  fs\apr\file_attrs_set(input_fname input_attributes input_attr_mask input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1938,10 +1938,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Give the specified apr file handle a new buffer It is possible to add a buffer to previously unbuffered file handles, the #APR_FOPEN_BUFFERED flag will be added to the file handle's flags. Likewise, with buffer=NULL and bufsize=0 arguments it is possible to make a previously buffered file handle unbuffered.
 
-  **Call shape:**
+  **Call shape [`apr_file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L493):**
 
   ```lm2
-  fs\apr\file_buffer_set(thefile := input_thefile; buffer := input_buffer; bufsize := input_bufsize)
+  fs\apr\file_buffer_set(input_thefile input_buffer input_bufsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1954,10 +1954,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Return the data associated with the current file.
 
-  **Call shape:**
+  **Call shape [`apr_file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L599):**
 
   ```lm2
-  fs\apr\file_data_get(data := input_data; key := input_key; file := input_file)
+  fs\apr\file_data_get(input_data input_key input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1970,10 +1970,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Set the data associated with the current file.
 
-  **Call shape:**
+  **Call shape [`apr_file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L429):**
 
   ```lm2
-  fs\apr\file_data_set(file := input_file; data := input_data; key := input_key; cleanup := input_cleanup)
+  fs\apr\file_data_set(input_file input_data input_key input_cleanup)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1988,10 +1988,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   **Result:** apr_int32_t the flags
 
-  **Call shape:**
+  **Call shape [`apr_file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L900):**
 
   ```lm2
-  fs\apr\file_flags_get(f := input_f)
+  fs\apr\file_flags_get(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2004,10 +2004,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   return the file name of the current file.
 
-  **Call shape:**
+  **Call shape [`apr_file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L54):**
 
   ```lm2
-  fs\apr\file_name_get(new_path := input_new_path; thefile := input_thefile)
+  fs\apr\file_name_get(input_new_path input_thefile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2020,10 +2020,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   set the specified file's permission bits.
 
-  **Call shape:**
+  **Call shape [`apr_file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L138):**
 
   ```lm2
-  fs\apr\file_perms_set(fname := input_fname; perms := input_perms)
+  fs\apr\file_perms_set(input_fname input_perms)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2036,10 +2036,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Move the specified file descriptor to a new pool Unlike apr_file_dup2(), this function doesn't do an OS dup() operation on the underlying descriptor; it just moves the descriptor's apr_file_t wrapper to a new pool. The new pool need not be an ancestor of old_file's pool. After calling this function, old_file may not be used
 
-  **Call shape:**
+  **Call shape [`apr_file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L711):**
 
   ```lm2
-  fs\apr\file_setaside(new_file := input_new_file; old_file := input_old_file; p := input_p)
+  fs\apr\file_setaside(input_new_file input_old_file input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2052,10 +2052,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Truncate the file's length to the specified offset The read/write file offset is repositioned to offset.
 
-  **Call shape:**
+  **Call shape [`apr_file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L293):**
 
   ```lm2
-  fs\apr\file_trunc(fp := input_fp; offset := input_offset)
+  fs\apr\file_trunc(input_fp input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2068,10 +2068,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Divide a physical drive into some partitions
 
-  **Call shape:**
+  **Call shape [`f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1212):**
 
   ```lm2
-  fs\fatfs\f_fdisk(pdrv := input_pdrv; ptbl := input_ptbl; work := input_work)
+  fs\fatfs\f_fdisk(input_pdrv input_ptbl input_work)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2084,10 +2084,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   Set current code page
 
-  **Call shape:**
+  **Call shape [`f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1114):**
 
   ```lm2
-  fs\fatfs\f_setcp(cp := input_cp)
+  fs\fatfs\f_setcp(input_cp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2098,10 +2098,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L1984)
 
-  **Call shape:**
+  **Call shape [`gb_file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L1984):**
 
   ```lm2
-  fs\gb\file_free_contents(fc := input_fc)
+  fs\gb\file_free_contents(input_fc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2112,10 +2112,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L1938)
 
-  **Call shape:**
+  **Call shape [`gb_file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L1938):**
 
   ```lm2
-  fs\gb\file_has_changed(file := input_file)
+  fs\gb\file_has_changed(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2126,10 +2126,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\file_move`](../../docs/core_catalog/bindings/fs.lm2#L1694)
 
-  **Call shape:**
+  **Call shape [`gb_file_move`](../../docs/core_catalog/bindings/fs.lm2#L1694):**
 
   ```lm2
-  fs\gb\file_move(existing_filename := input_existing_filename; new_filename := input_new_filename)
+  fs\gb\file_move(input_existing_filename input_new_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2140,10 +2140,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\file_name`](../../docs/core_catalog/bindings/fs.lm2#L1975)
 
-  **Call shape:**
+  **Call shape [`gb_file_name`](../../docs/core_catalog/bindings/fs.lm2#L1975):**
 
   ```lm2
-  fs\gb\file_name(file := input_file)
+  fs\gb\file_name(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2154,10 +2154,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\file_new`](../../docs/core_catalog/bindings/fs.lm2#L1766)
 
-  **Call shape:**
+  **Call shape [`gb_file_new`](../../docs/core_catalog/bindings/fs.lm2#L1766):**
 
   ```lm2
-  fs\gb\file_new(file := input_file; fd := input_fd; ops := input_ops; filename := input_filename)
+  fs\gb\file_new(input_file input_fd input_ops input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2168,10 +2168,10 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\file_skip`](../../docs/core_catalog/bindings/fs.lm2#L1792)
 
-  **Call shape:**
+  **Call shape [`gb_file_skip`](../../docs/core_catalog/bindings/fs.lm2#L1792):**
 
   ```lm2
-  fs\gb\file_skip(file := input_file; bytes := input_bytes)
+  fs\gb\file_skip(input_file input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2199,10 +2199,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
   **Result:** true if the file was read or false on failure; call SDL_GetError()
   for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2997):**
 
   ```lm2
-  fs\sdl\ReadStorageFile(storage := input_storage; path := input_path; destination := input_destination; length := input_length)
+  fs\sdl\ReadStorageFile(input_storage input_path input_destination input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2217,10 +2217,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **Result:** true if the container is ready, false otherwise.
 
-  **Call shape:**
+  **Call shape [`SDL_StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3068):**
 
   ```lm2
-  fs\sdl\StorageReady(storage := input_storage)
+  fs\sdl\StorageReady(input_storage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2233,10 +2233,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Check if EOF reached.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3283):**
 
   ```lm2
-  fs\spiffs\SPIFFS_eof(fs := input_fs; fh := input_fh)
+  fs\spiffs\SPIFFS_eof(input_fs input_fh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2249,10 +2249,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Moves the read/write file offset. Resulting offset is returned or negative if error. lseek(fs, fd, 0, SPIFFS_SEEK_CUR) will thus return current offset.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L3349):**
 
   ```lm2
-  fs\spiffs\SPIFFS_lseek(fs := input_fs; fh := input_fh; offs := input_offs; whence := input_whence)
+  fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2267,10 +2267,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **Result:** number of bytes read, or -1 if error
 
-  **Call shape:**
+  **Call shape [`SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L3414):**
 
   ```lm2
-  fs\spiffs\SPIFFS_read(fs := input_fs; fh := input_fh; buf := input_buf; len := input_len)
+  fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2285,10 +2285,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   **Result:** null if error or end of stream, else given dirent is returned
 
-  **Call shape:**
+  **Call shape [`SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3134):**
 
   ```lm2
-  fs\spiffs\SPIFFS_readdir(d := input_d; e := input_e)
+  fs\spiffs\SPIFFS_readdir(input_d input_e)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2301,10 +2301,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Get position in file.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3314):**
 
   ```lm2
-  fs\spiffs\SPIFFS_tell(fs := input_fs; fh := input_fh)
+  fs\spiffs\SPIFFS_tell(input_fs input_fh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2317,10 +2317,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Are we at the end of the file Returns #APR_EOF if we are at the end of file, #APR_SUCCESS otherwise.
 
-  **Call shape:**
+  **Call shape [`apr_file_eof`](../../docs/core_catalog/bindings/fs.lm2#L920):**
 
   ```lm2
-  fs\apr\file_eof(fptr := input_fptr)
+  fs\apr\file_eof(input_fptr)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2333,10 +2333,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Read a character from the specified file.
 
-  **Call shape:**
+  **Call shape [`apr_file_getc`](../../docs/core_catalog/bindings/fs.lm2#L570):**
 
   ```lm2
-  fs\apr\file_getc(ch := input_ch; thefile := input_thefile)
+  fs\apr\file_getc(input_ch input_thefile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2349,10 +2349,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Read a line from the specified file The buffer will be NUL-terminated if any characters are stored. The newline at the end of the line will not be stripped.
 
-  **Call shape:**
+  **Call shape [`apr_file_gets`](../../docs/core_catalog/bindings/fs.lm2#L557):**
 
   ```lm2
-  fs\apr\file_gets(str := input_str; len := input_len; thefile := input_thefile)
+  fs\apr\file_gets(input_str input_len input_thefile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2365,10 +2365,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Read data from the specified file. apr_file_read() will read up to the specified number of bytes, but never more. If there isn't enough data to fill that number of bytes, all of the available data is read. The third argument is modified to reflect the number of bytes read. If a char was put back into the stream via ungetc, it will be the first character returned.
 
-  **Call shape:**
+  **Call shape [`apr_file_read`](../../docs/core_catalog/bindings/fs.lm2#L447):**
 
   ```lm2
-  fs\apr\file_read(thefile := input_thefile; buf := input_buf; nbytes := input_nbytes)
+  fs\apr\file_read(input_thefile input_buf input_nbytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2381,10 +2381,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Read data from the specified file, ensuring that the buffer is filled before returning. apr_file_read_full() will read up to the specified number of bytes, but never more. If there isn't enough data to fill that number of bytes, then the process/thread will block until it is available or EOF is reached. If a char was put back into the stream via ungetc, it will be the first character returned.
 
-  **Call shape:**
+  **Call shape [`apr_file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L412):**
 
   ```lm2
-  fs\apr\file_read_full(thefile := input_thefile; buf := input_buf; nbytes := input_nbytes; bytes_read := input_bytes_read)
+  fs\apr\file_read_full(input_thefile input_buf input_nbytes input_bytes_read)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2397,10 +2397,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Move the read/write file offset to a specified byte within a file. #APR_SET -- set the offset to offset #APR_CUR -- add the offset to the current position #APR_END -- add the offset to the current file size The third argument is modified to be the offset the pointer was actually moved to.
 
-  **Call shape:**
+  **Call shape [`apr_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L310):**
 
   ```lm2
-  fs\apr\file_seek(thefile := input_thefile; where := input_where; offset := input_offset)
+  fs\apr\file_seek(input_thefile input_where input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2413,10 +2413,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Put a character back onto a specified stream.
 
-  **Call shape:**
+  **Call shape [`apr_file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L266):**
 
   ```lm2
-  fs\apr\file_ungetc(ch := input_ch; thefile := input_thefile)
+  fs\apr\file_ungetc(input_ch input_thefile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2429,10 +2429,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Get current directory
 
-  **Call shape:**
+  **Call shape [`f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1524):**
 
   ```lm2
-  fs\fatfs\f_getcwd(buff := input_buff; len := input_len)
+  fs\fatfs\f_getcwd(input_buff input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2445,10 +2445,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Get a string from the file
 
-  **Call shape:**
+  **Call shape [`f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1539):**
 
   ```lm2
-  fs\fatfs\f_gets(buff := input_buff; len := input_len; fp := input_fp)
+  fs\fatfs\f_gets(input_buff input_len input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2461,10 +2461,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Move file pointer of the file object
 
-  **Call shape:**
+  **Call shape [`f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1430):**
 
   ```lm2
-  fs\fatfs\f_lseek(fp := input_fp; ofs := input_ofs)
+  fs\fatfs\f_lseek(input_fp input_ofs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2477,10 +2477,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Read data from the file
 
-  **Call shape:**
+  **Call shape [`f_read`](../../docs/core_catalog/bindings/fs.lm2#L1511):**
 
   ```lm2
-  fs\fatfs\f_read(fp := input_fp; buff := input_buff; btr := input_btr; br := input_br)
+  fs\fatfs\f_read(input_fp input_buff input_btr input_br)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2493,10 +2493,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Read a directory item
 
-  **Call shape:**
+  **Call shape [`f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1385):**
 
   ```lm2
-  fs\fatfs\f_readdir(dp := input_dp; fno := input_fno)
+  fs\fatfs\f_readdir(input_dp input_fno)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2507,10 +2507,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
 - [`fs\gb\file_read`](../../docs/core_catalog/bindings/fs.lm2#L1894)
 
-  **Call shape:**
+  **Call shape [`gb_file_read`](../../docs/core_catalog/bindings/fs.lm2#L1894):**
 
   ```lm2
-  fs\gb\file_read(file := input_file; buffer := input_buffer; size := input_size)
+  fs\gb\file_read(input_file input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2521,10 +2521,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
 - [`fs\file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L1910)
 
-  **Call shape:**
+  **Call shape [`gb_file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L1910):**
 
   ```lm2
-  fs\gb\file_read_at(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset)
+  fs\gb\file_read_at(input_file input_buffer input_size input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2535,10 +2535,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
 - [`fs\file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1928)
 
-  **Call shape:**
+  **Call shape [`gb_file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1928):**
 
   ```lm2
-  fs\gb\file_read_at_check(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset; bytes_read := input_bytes_read)
+  fs\gb\file_read_at_check(input_file input_buffer input_size input_offset input_bytes_read)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2549,10 +2549,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
 - [`fs\file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L1736)
 
-  **Call shape:**
+  **Call shape [`gb_file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L1736):**
 
   ```lm2
-  fs\gb\file_read_contents(a := input_a; zero_terminate := input_zero_terminate; filepath := input_filepath)
+  fs\gb\file_read_contents(input_a input_zero_terminate input_filepath)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2563,10 +2563,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
 - [`fs\gb\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L1803)
 
-  **Call shape:**
+  **Call shape [`gb_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L1803):**
 
   ```lm2
-  fs\gb\file_seek(file := input_file; offset := input_offset)
+  fs\gb\file_seek(input_file input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2577,10 +2577,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
 - [`fs\file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L1956)
 
-  **Call shape:**
+  **Call shape [`gb_file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L1956):**
 
   ```lm2
-  fs\gb\file_seek_to_end(file := input_file)
+  fs\gb\file_seek_to_end(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2591,10 +2591,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
 - [`fs\file_tell`](../../docs/core_catalog/bindings/fs.lm2#L1966)
 
-  **Call shape:**
+  **Call shape [`gb_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L1966):**
 
   ```lm2
-  fs\gb\file_tell(file := input_file)
+  fs\gb\file_tell(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2607,10 +2607,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Read data from file
 
-  **Call shape:**
+  **Call shape [`lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2546):**
 
   ```lm2
-  fs\littlefs\lfs_file_read(lfs := input_lfs; file := input_file; buffer := input_buffer; size := input_size)
+  fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2623,10 +2623,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Change the position of the file to the beginning of the file
 
-  **Call shape:**
+  **Call shape [`lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2437):**
 
   ```lm2
-  fs\littlefs\lfs_file_rewind(lfs := input_lfs; file := input_file)
+  fs\littlefs\lfs_file_rewind(input_lfs input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2639,10 +2639,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Change the position of the file
 
-  **Call shape:**
+  **Call shape [`lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2476):**
 
   ```lm2
-  fs\littlefs\lfs_file_seek(lfs := input_lfs; file := input_file; off := input_off; whence := input_whence)
+  fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2655,10 +2655,10 @@ Track the actual number of bytes read, which can be less than requested. Seeking
 
   Return the position of the file
 
-  **Call shape:**
+  **Call shape [`lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2418):**
 
   ```lm2
-  fs\littlefs\lfs_file_tell(lfs := input_lfs; file := input_file)
+  fs\littlefs\lfs_file_tell(input_lfs input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2683,7 +2683,7 @@ Examples:
         c.s32_t: len
         return: c.s32_t
         run:
-            return: fs\SPIFFS_read(fs := fs; fh := fh; buf := buf; len := len)
+            return: fs\SPIFFS_read(fs fh buf len)
 ```
 
 Native inputs of this example:
@@ -2729,7 +2729,7 @@ Examples:
         @c.UINT: br
         return: c.FRESULT
         run:
-            return: fs\f_read(fp := fp; buff := buff; btr := btr; br := br)
+            return: fs\f_read(fp buff btr br)
 ```
 
 Native inputs of this example:
@@ -2779,10 +2779,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L2709):**
 
   ```lm2
-  fs\sdl\CopyFile(oldpath := input_oldpath; newpath := input_newpath)
+  fs\sdl\CopyFile(input_oldpath input_newpath)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2798,10 +2798,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape:**
+  **Call shape [`SDL_CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2948):**
 
   ```lm2
-  fs\sdl\CopyStorageFile(storage := input_storage; oldpath := input_oldpath; newpath := input_newpath)
+  fs\sdl\CopyStorageFile(input_storage input_oldpath input_newpath)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2817,10 +2817,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   **Result:** true if the file was written or false on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2932):**
 
   ```lm2
-  fs\sdl\WriteStorageFile(storage := input_storage; path := input_path; source := input_source; length := input_length)
+  fs\sdl\WriteStorageFile(input_storage input_path input_source input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2833,10 +2833,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Flushes all pending write operations from cache for given file
 
-  **Call shape:**
+  **Call shape [`SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3290):**
 
   ```lm2
-  fs\spiffs\SPIFFS_fflush(fs := input_fs; fh := input_fh)
+  fs\spiffs\SPIFFS_fflush(input_fs input_fh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2849,10 +2849,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Removes a file by filehandle
 
-  **Call shape:**
+  **Call shape [`SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3297):**
 
   ```lm2
-  fs\spiffs\SPIFFS_fremove(fs := input_fs; fh := input_fh)
+  fs\spiffs\SPIFFS_fremove(input_fs input_fh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2867,10 +2867,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **Result:** 0 on success, error code otherwise
 
-  **Call shape:**
+  **Call shape [`SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L3365):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ftruncate(fs := input_fs; fh := input_fh; new_size := input_new_size)
+  fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2883,10 +2883,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Removes a file by path
 
-  **Call shape:**
+  **Call shape [`SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3147):**
 
   ```lm2
-  fs\spiffs\SPIFFS_remove(fs := input_fs; path := input_path)
+  fs\spiffs\SPIFFS_remove(input_fs input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2899,10 +2899,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Renames a file
 
-  **Call shape:**
+  **Call shape [`SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3242):**
 
   ```lm2
-  fs\spiffs\SPIFFS_rename(fs := input_fs; old := input_old; newPath := input_newPath)
+  fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2917,10 +2917,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **Result:** number of bytes written, or -1 if error
 
-  **Call shape:**
+  **Call shape [`SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L3424):**
 
   ```lm2
-  fs\spiffs\SPIFFS_write(fs := input_fs; fh := input_fh; buf := input_buf; len := input_len)
+  fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2933,10 +2933,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Copy the specified file to another file. The new file does not need to exist, it will be created if required.
 
-  **Call shape:**
+  **Call shape [`apr_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L200):**
 
   ```lm2
-  fs\apr\file_copy(from_path := input_from_path; to_path := input_to_path; perms := input_perms; pool := input_pool)
+  fs\apr\file_copy(input_from_path input_to_path input_perms input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2949,10 +2949,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Transfer all file modified data to disk.
 
-  **Call shape:**
+  **Call shape [`apr_file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L940):**
 
   ```lm2
-  fs\apr\file_datasync(thefile := input_thefile)
+  fs\apr\file_datasync(input_thefile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2965,10 +2965,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Flush the file's buffer.
 
-  **Call shape:**
+  **Call shape [`apr_file_flush`](../../docs/core_catalog/bindings/fs.lm2#L946):**
 
   ```lm2
-  fs\apr\file_flush(thefile := input_thefile)
+  fs\apr\file_flush(input_thefile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2981,10 +2981,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Create a hard link to the specified file. Both files must reside on the same device.
 
-  **Call shape:**
+  **Call shape [`apr_file_link`](../../docs/core_catalog/bindings/fs.lm2#L20):**
 
   ```lm2
-  fs\apr\file_link(from_path := input_from_path; to_path := input_to_path)
+  fs\apr\file_link(input_from_path input_to_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2999,7 +2999,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   **Result:** The number of bytes written
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `apr_file_printf`:** variadic arguments require a finite typed specialization
 
   Source: [apr_file_io.h:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L836) · [apr_file_io.h:843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L843)
 
@@ -3009,10 +3009,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Write a character into the specified file.
 
-  **Call shape:**
+  **Call shape [`apr_file_putc`](../../docs/core_catalog/bindings/fs.lm2#L259):**
 
   ```lm2
-  fs\apr\file_putc(ch := input_ch; thefile := input_thefile)
+  fs\apr\file_putc(input_ch input_thefile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3025,10 +3025,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Write the string into the specified file.
 
-  **Call shape:**
+  **Call shape [`apr_file_puts`](../../docs/core_catalog/bindings/fs.lm2#L213):**
 
   ```lm2
-  fs\apr\file_puts(str := input_str; thefile := input_thefile)
+  fs\apr\file_puts(input_str input_thefile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3041,10 +3041,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Delete the specified file. If the file is open, it won't be removed until all instances are closed.
 
-  **Call shape:**
+  **Call shape [`apr_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L246):**
 
   ```lm2
-  fs\apr\file_remove(path := input_path; pool := input_pool)
+  fs\apr\file_remove(input_path input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3057,10 +3057,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Rename the specified file.
 
-  **Call shape:**
+  **Call shape [`apr_file_rename`](../../docs/core_catalog/bindings/fs.lm2#L168):**
 
   ```lm2
-  fs\apr\file_rename(from_path := input_from_path; to_path := input_to_path; pool := input_pool)
+  fs\apr\file_rename(input_from_path input_to_path input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3073,10 +3073,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Transfer all file modified data and metadata to disk.
 
-  **Call shape:**
+  **Call shape [`apr_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L952):**
 
   ```lm2
-  fs\apr\file_sync(thefile := input_thefile)
+  fs\apr\file_sync(input_thefile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3089,10 +3089,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Write data to the specified file. apr_file_write() will write up to the specified number of bytes, but never more. If the OS cannot write that many bytes, it will write as many as it can. The third argument is modified to reflect the * number of bytes written.
 
-  **Call shape:**
+  **Call shape [`apr_file_write`](../../docs/core_catalog/bindings/fs.lm2#L377):**
 
   ```lm2
-  fs\apr\file_write(thefile := input_thefile; buf := input_buf; nbytes := input_nbytes)
+  fs\apr\file_write(input_thefile input_buf input_nbytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3105,10 +3105,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Write data to the specified file, ensuring that all of the data is written before returning. apr_file_write_full() will write up to the specified number of bytes, but never more. If the OS cannot write that many bytes, the process/thread will block until they can be written. Exceptional error such as "out of space" or "pipe closed" will terminate with an error.
 
-  **Call shape:**
+  **Call shape [`apr_file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L360):**
 
   ```lm2
-  fs\apr\file_write_full(thefile := input_thefile; buf := input_buf; nbytes := input_nbytes; bytes_written := input_bytes_written)
+  fs\apr\file_write_full(input_thefile input_buf input_nbytes input_bytes_written)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3121,10 +3121,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Write data from iovec array to the specified file. It is possible for both bytes to be written and an error to be returned. #APR_EINTR is never returned.
 
-  **Call shape:**
+  **Call shape [`apr_file_writev`](../../docs/core_catalog/bindings/fs.lm2#L329):**
 
   ```lm2
-  fs\apr\file_writev(thefile := input_thefile; vec := input_vec; nvec := input_nvec; nbytes := input_nbytes)
+  fs\apr\file_writev(input_thefile input_vec input_nvec input_nbytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3137,10 +3137,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Write data from iovec array to the specified file, ensuring that all of the data is written before returning. apr_file_writev_full() is available even if the underlying operating system doesn't provide writev().
 
-  **Call shape:**
+  **Call shape [`apr_file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L340):**
 
   ```lm2
-  fs\apr\file_writev_full(thefile := input_thefile; vec := input_vec; nvec := input_nvec; nbytes := input_nbytes)
+  fs\apr\file_writev_full(input_thefile input_vec input_nvec input_nbytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3153,10 +3153,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Allocate a contiguous block to the file
 
-  **Call shape:**
+  **Call shape [`f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1445):**
 
   ```lm2
-  fs\fatfs\f_expand(fp := input_fp; fsz := input_fsz; opt := input_opt)
+  fs\fatfs\f_expand(input_fp input_fsz input_opt)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3169,10 +3169,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Forward data to the stream
 
-  **Call shape:**
+  **Call shape [`f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1462):**
 
   ```lm2
-  fs\fatfs\f_forward(fp := input_fp; func := input_func; btf := input_btf; bf := input_bf)
+  fs\fatfs\f_forward(input_fp input_func input_btf input_bf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3185,7 +3185,7 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Put a formatted string to the file
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `f_printf`:** variadic arguments require a finite typed specialization
 
   Source: [ff.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L355) · [ff.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/fatfs/source/ff.h#L355)
 
@@ -3195,10 +3195,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Put a character to the file
 
-  **Call shape:**
+  **Call shape [`f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1238):**
 
   ```lm2
-  fs\fatfs\f_putc(c := input_c; fp := input_fp)
+  fs\fatfs\f_putc(input_c input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3211,10 +3211,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Put a string to the file
 
-  **Call shape:**
+  **Call shape [`f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1324):**
 
   ```lm2
-  fs\fatfs\f_puts(str := input_str; cp := input_cp)
+  fs\fatfs\f_puts(input_str input_cp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3227,10 +3227,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Rename/Move a file or directory
 
-  **Call shape:**
+  **Call shape [`f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1137):**
 
   ```lm2
-  fs\fatfs\f_rename(path_old := input_path_old; path_new := input_path_new)
+  fs\fatfs\f_rename(input_path_old input_path_new)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3243,10 +3243,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Flush cached data of the writing file
 
-  **Call shape:**
+  **Call shape [`f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1587):**
 
   ```lm2
-  fs\fatfs\f_sync(fp := input_fp)
+  fs\fatfs\f_sync(input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3259,10 +3259,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Truncate the file
 
-  **Call shape:**
+  **Call shape [`f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1593):**
 
   ```lm2
-  fs\fatfs\f_truncate(fp := input_fp)
+  fs\fatfs\f_truncate(input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3275,10 +3275,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Delete an existing file or directory
 
-  **Call shape:**
+  **Call shape [`f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1165):**
 
   ```lm2
-  fs\fatfs\f_unlink(path := input_path)
+  fs\fatfs\f_unlink(input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3291,10 +3291,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Write data to the file
 
-  **Call shape:**
+  **Call shape [`f_write`](../../docs/core_catalog/bindings/fs.lm2#L1494):**
 
   ```lm2
-  fs\fatfs\f_write(fp := input_fp; buff := input_buff; btw := input_btw; bw := input_bw)
+  fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3305,10 +3305,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
 - [`fs\gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L1750)
 
-  **Call shape:**
+  **Call shape [`gb_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L1750):**
 
   ```lm2
-  fs\gb\file_copy(existing_filename := input_existing_filename; new_filename := input_new_filename; fail_if_exists := input_fail_if_exists)
+  fs\gb\file_copy(input_existing_filename input_new_filename input_fail_if_exists)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3319,10 +3319,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
 - [`fs\gb\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L1703)
 
-  **Call shape:**
+  **Call shape [`gb_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L1703):**
 
   ```lm2
-  fs\gb\file_remove(filename := input_filename)
+  fs\gb\file_remove(input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3333,10 +3333,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
 - [`fs\file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1814)
 
-  **Call shape:**
+  **Call shape [`gb_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1814):**
 
   ```lm2
-  fs\gb\file_truncate(file := input_file; size := input_size)
+  fs\gb\file_truncate(input_file input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3347,10 +3347,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
 - [`fs\gb\file_write`](../../docs/core_catalog/bindings/fs.lm2#L1864)
 
-  **Call shape:**
+  **Call shape [`gb_file_write`](../../docs/core_catalog/bindings/fs.lm2#L1864):**
 
   ```lm2
-  fs\gb\file_write(file := input_file; buffer := input_buffer; size := input_size)
+  fs\gb\file_write(input_file input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3361,10 +3361,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
 - [`fs\file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L1880)
 
-  **Call shape:**
+  **Call shape [`gb_file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L1880):**
 
   ```lm2
-  fs\gb\file_write_at(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset)
+  fs\gb\file_write_at(input_file input_buffer input_size input_offset)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3375,10 +3375,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
 - [`fs\file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1850)
 
-  **Call shape:**
+  **Call shape [`gb_file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1850):**
 
   ```lm2
-  fs\gb\file_write_at_check(file := input_file; buffer := input_buffer; size := input_size; offset := input_offset; bytes_written := input_bytes_written)
+  fs\gb\file_write_at_check(input_file input_buffer input_size input_offset input_bytes_written)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3391,10 +3391,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Synchronize a file on storage
 
-  **Call shape:**
+  **Call shape [`lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2444):**
 
   ```lm2
-  fs\littlefs\lfs_file_sync(lfs := input_lfs; file := input_file)
+  fs\littlefs\lfs_file_sync(input_lfs input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3407,10 +3407,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Truncates the size of the file to the specified size
 
-  **Call shape:**
+  **Call shape [`lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2459):**
 
   ```lm2
-  fs\littlefs\lfs_file_truncate(lfs := input_lfs; file := input_file; size := input_size)
+  fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3423,10 +3423,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Write data to file
 
-  **Call shape:**
+  **Call shape [`lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2493):**
 
   ```lm2
-  fs\littlefs\lfs_file_write(lfs := input_lfs; file := input_file; buffer := input_buffer; size := input_size)
+  fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3439,10 +3439,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Removes a file or directory
 
-  **Call shape:**
+  **Call shape [`lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2193):**
 
   ```lm2
-  fs\littlefs\lfs_remove(lfs := input_lfs; path := input_path)
+  fs\littlefs\lfs_remove(input_lfs input_path)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3455,10 +3455,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Removes a custom attribute
 
-  **Call shape:**
+  **Call shape [`lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2208):**
 
   ```lm2
-  fs\littlefs\lfs_removeattr(lfs := input_lfs; path := input_path; type := input_type)
+  fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3471,10 +3471,10 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   Rename or move a file or directory
 
-  **Call shape:**
+  **Call shape [`lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2223):**
 
   ```lm2
-  fs\littlefs\lfs_rename(lfs := input_lfs; oldpath := input_oldpath; newpath := input_newpath)
+  fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3501,10 +3501,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
   **Result:** true if the file could be queried or false on failure; call
   SDL_GetError() for more information.
 
-  **Call shape:**
+  **Call shape [`SDL_GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3013):**
 
   ```lm2
-  fs\sdl\GetStorageFileSize(storage := input_storage; path := input_path; length := input_length)
+  fs\sdl\GetStorageFileSize(input_storage input_path input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3517,10 +3517,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Gets file status by filehandle
 
-  **Call shape:**
+  **Call shape [`SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L3464):**
 
   ```lm2
-  fs\spiffs\SPIFFS_fstat(fs := input_fs; fh := input_fh; s := input_s)
+  fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3533,10 +3533,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Updates file's metadata
 
-  **Call shape:**
+  **Call shape [`SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L3329):**
 
   ```lm2
-  fs\spiffs\SPIFFS_fupdate_meta(fs := input_fs; fh := input_fh; meta := input_meta)
+  fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3549,10 +3549,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Returns number of total bytes available and number of used bytes. This is an estimation, and depends on if there a many files with little data or few files with much data. NB: If used number of bytes exceeds total bytes, a SPIFFS_check should run. This indicates a power loss in midst of things. In worst case (repeated powerlosses in mending or gc) you might have to delete some files.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3614):**
 
   ```lm2
-  fs\spiffs\SPIFFS_info(fs := input_fs; total := input_total; used := input_used)
+  fs\spiffs\SPIFFS_info(input_fs input_total input_used)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3565,10 +3565,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Gets file status by path
 
-  **Call shape:**
+  **Call shape [`SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3194):**
 
   ```lm2
-  fs\spiffs\SPIFFS_stat(fs := input_fs; path := input_path; s := input_s)
+  fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3581,10 +3581,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Updates file's metadata
 
-  **Call shape:**
+  **Call shape [`SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3209):**
 
   ```lm2
-  fs\spiffs\SPIFFS_update_meta(fs := input_fs; name := input_name; meta := input_meta)
+  fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3597,10 +3597,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Get the size of any buffer for the specified apr file handle
 
-  **Call shape:**
+  **Call shape [`apr_file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L930):**
 
   ```lm2
-  fs\apr\file_buffer_size_get(thefile := input_thefile)
+  fs\apr\file_buffer_size_get(input_thefile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3613,10 +3613,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   get the specified file's stats.
 
-  **Call shape:**
+  **Call shape [`apr_file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L523):**
 
   ```lm2
-  fs\apr\file_info_get(finfo := input_finfo; wanted := input_wanted; thefile := input_thefile)
+  fs\apr\file_info_get(input_finfo input_wanted input_thefile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3629,10 +3629,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Establish a lock on the specified, open file. The lock may be advisory or mandatory, at the discretion of the platform. The lock applies to the file as a whole, rather than a specific range. Locks are established on a per-thread/process basis; a second lock by the same thread will not block.
 
-  **Call shape:**
+  **Call shape [`apr_file_lock`](../../docs/core_catalog/bindings/fs.lm2#L392):**
 
   ```lm2
-  fs\apr\file_lock(thefile := input_thefile; type := input_type)
+  fs\apr\file_lock(input_thefile input_type)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3645,10 +3645,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Set the mtime of the specified file.
 
-  **Call shape:**
+  **Call shape [`apr_file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L153):**
 
   ```lm2
-  fs\apr\file_mtime_set(fname := input_fname; mtime := input_mtime; pool := input_pool)
+  fs\apr\file_mtime_set(input_fname input_mtime input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3661,10 +3661,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Get the timeout value for a pipe or manipulate the blocking state.
 
-  **Call shape:**
+  **Call shape [`apr_file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L476):**
 
   ```lm2
-  fs\apr\file_pipe_timeout_get(thepipe := input_thepipe; timeout := input_timeout)
+  fs\apr\file_pipe_timeout_get(input_thepipe input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3677,10 +3677,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Set the timeout value for a pipe or manipulate the blocking state.
 
-  **Call shape:**
+  **Call shape [`apr_file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L280):**
 
   ```lm2
-  fs\apr\file_pipe_timeout_set(thepipe := input_thepipe; timeout := input_timeout)
+  fs\apr\file_pipe_timeout_set(input_thepipe input_timeout)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3693,10 +3693,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Remove any outstanding locks on the file.
 
-  **Call shape:**
+  **Call shape [`apr_file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L958):**
 
   ```lm2
-  fs\apr\file_unlock(thefile := input_thefile)
+  fs\apr\file_unlock(input_thefile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3709,10 +3709,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   get the specified file's stats. The file is specified by filename, instead of using a pre-opened file.
 
-  **Call shape:**
+  **Call shape [`apr_stat`](../../docs/core_catalog/bindings/fs.lm2#L541):**
 
   ```lm2
-  fs\apr\stat(finfo := input_finfo; fname := input_fname; wanted := input_wanted; pool := input_pool)
+  fs\apr\stat(input_finfo input_fname input_wanted input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3725,10 +3725,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Change attribute of a file/dir
 
-  **Call shape:**
+  **Call shape [`f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1266):**
 
   ```lm2
-  fs\fatfs\f_chmod(path := input_path; attr := input_attr; mask := input_mask)
+  fs\fatfs\f_chmod(input_path input_attr input_mask)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3741,10 +3741,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Get file status
 
-  **Call shape:**
+  **Call shape [`f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1337):**
 
   ```lm2
-  fs\fatfs\f_stat(path := input_path; fno := input_fno)
+  fs\fatfs\f_stat(input_path input_fno)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3757,10 +3757,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Change timestamp of a file/dir
 
-  **Call shape:**
+  **Call shape [`f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1296):**
 
   ```lm2
-  fs\fatfs\f_utime(path := input_path; fno := input_fno)
+  fs\fatfs\f_utime(input_path input_fno)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3773,10 +3773,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Should these have different na,es as they do not take in a gbFile * ???
 
-  **Call shape:**
+  **Call shape [`gb_file_exists`](../../docs/core_catalog/bindings/fs.lm2#L1713):**
 
   ```lm2
-  fs\gb\file_exists(filepath := input_filepath)
+  fs\gb\file_exists(input_filepath)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3787,10 +3787,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
 - [`fs\file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L1722)
 
-  **Call shape:**
+  **Call shape [`gb_file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L1722):**
 
   ```lm2
-  fs\gb\file_last_write_time(filepath := input_filepath)
+  fs\gb\file_last_write_time(input_filepath)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3801,10 +3801,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
 - [`fs\file_size`](../../docs/core_catalog/bindings/fs.lm2#L1961)
 
-  **Call shape:**
+  **Call shape [`gb_file_size`](../../docs/core_catalog/bindings/fs.lm2#L1961):**
 
   ```lm2
-  fs\gb\file_size(file := input_file)
+  fs\gb\file_size(input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3817,7 +3817,7 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   RTC function (provided by user)
 
-  **Call shape:**
+  **Call shape [`get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1549):**
 
   ```lm2
   fs\fatfs\get_fattime()
@@ -3833,10 +3833,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Return the size of the file
 
-  **Call shape:**
+  **Call shape [`lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2411):**
 
   ```lm2
-  fs\littlefs\lfs_file_size(lfs := input_lfs; file := input_file)
+  fs\littlefs\lfs_file_size(input_lfs input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3849,10 +3849,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Finds the current size of the filesystem
 
-  **Call shape:**
+  **Call shape [`lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2567):**
 
   ```lm2
-  fs\littlefs\lfs_fs_size(lfs := input_lfs)
+  fs\littlefs\lfs_fs_size(input_lfs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3865,10 +3865,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Filesystem-level filesystem operations
 
-  **Call shape:**
+  **Call shape [`lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2321):**
 
   ```lm2
-  fs\littlefs\lfs_fs_stat(lfs := input_lfs; fsinfo := input_fsinfo)
+  fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3881,10 +3881,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Get a custom attribute
 
-  **Call shape:**
+  **Call shape [`lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2257):**
 
   ```lm2
-  fs\littlefs\lfs_getattr(lfs := input_lfs; path := input_path; type := input_type; buffer := input_buffer; size := input_size)
+  fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3897,10 +3897,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Set custom attributes
 
-  **Call shape:**
+  **Call shape [`lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2276):**
 
   ```lm2
-  fs\littlefs\lfs_setattr(lfs := input_lfs; path := input_path; type := input_type; buffer := input_buffer; size := input_size)
+  fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3913,10 +3913,10 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Find info about a file or directory
 
-  **Call shape:**
+  **Call shape [`lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2238):**
 
   ```lm2
-  fs\littlefs\lfs_stat(lfs := input_lfs; path := input_path; info := input_info)
+  fs\littlefs\lfs_stat(input_lfs input_path input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3939,10 +3939,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Returns number of bytes needed for the cache buffer given amount of cache pages.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L3553):**
 
   ```lm2
-  fs\spiffs\SPIFFS_buffer_bytes_for_cache(fs := input_fs; num_pages := input_num_pages)
+  fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3955,10 +3955,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Returns number of bytes needed for the filedescriptor buffer given amount of file descriptors.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L3541):**
 
   ```lm2
-  fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(fs := input_fs; num_descs := input_num_descs)
+  fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3974,10 +3974,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
   **Result:** needed number of elements in a spiffs_page_ix array needed to
   map given amount of bytes in a file
 
-  **Call shape:**
+  **Call shape [`SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L3514):**
 
   ```lm2
-  fs\spiffs\SPIFFS_bytes_to_ix_map_entries(fs := input_fs; bytes := input_bytes)
+  fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3990,10 +3990,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Clears last error.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L3662):**
 
   ```lm2
-  fs\spiffs\SPIFFS_clearerr(fs := input_fs)
+  fs\spiffs\SPIFFS_clearerr(input_fs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4006,10 +4006,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Returns last error of last file operation.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L3631):**
 
   ```lm2
-  fs\spiffs\SPIFFS_errno(fs := input_fs)
+  fs\spiffs\SPIFFS_errno(input_fs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4022,10 +4022,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Maps the first level index lookup to a given memory map. This will make reading big files faster, as the memory map will be used for looking up data pages instead of searching for the indices on the physical medium. When mapping, all affected indicies are found and the information is copied to the array. Whole file or only parts of it may be mapped. The index map will cover file contents from argument offset until and including arguments (offset+len). It is valid to map a longer range than the current file size. The map will then be populated when the file grows. On garbage collections and file data page movements, the map array will be automatically updated. Do not tamper with the map array, as this contains the references to the data pages. Modifying it from outside will corrupt any future readings using this file descriptor. The map will no longer be used when the file descriptor closed or the file is unmapped. This can be useful to get faster and more deterministic timing when reading large files, or when seeking and reading a lot within a file.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L3449):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ix_map(fs := input_fs; fh := input_fh; map := input_map; offset := input_offset; len := input_len; map_buf := input_map_buf)
+  fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4041,10 +4041,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
   **Result:** amount of file data in bytes that can be mapped given a map
   buffer having given amount of spiffs_page_ix entries
 
-  **Call shape:**
+  **Call shape [`SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L3529):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ix_map_entries_to_bytes(fs := input_fs; map_page_ix_entries := input_map_page_ix_entries)
+  fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4057,10 +4057,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Moves the offset for the index map given in function SPIFFS_ix_map. Parts or all of the map buffer will repopulated.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L3380):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ix_remap(fs := input_fs; fh := input_fh; offs := input_offs)
+  fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4073,10 +4073,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Unmaps the index lookup from this filehandle. All future readings will proceed as normal, requiring reading of the first level indices from physical media. The map and map buffer given in function SPIFFS_ix_map will no longer be referenced by spiffs. It is not strictly necessary to unmap a file before closing it, as closing a file will automatically unmap it.
 
-  **Call shape:**
+  **Call shape [`SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3307):**
 
   ```lm2
-  fs\spiffs\SPIFFS_ix_unmap(fs := input_fs; fh := input_fh)
+  fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4089,10 +4089,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Allocate memory block
 
-  **Call shape:**
+  **Call shape [`ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1103):**
 
   ```lm2
-  fs\fatfs\ff_memalloc(msize := input_msize)
+  fs\fatfs\ff_memalloc(input_msize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4105,10 +4105,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Free memory block
 
-  **Call shape:**
+  **Call shape [`ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1559):**
 
   ```lm2
-  fs\fatfs\ff_memfree(mblock := input_mblock)
+  fs\fatfs\ff_memfree(input_mblock)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4121,10 +4121,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Create a sync object
 
-  **Call shape:**
+  **Call shape [`ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1176):**
 
   ```lm2
-  fs\fatfs\ff_mutex_create(vol := input_vol)
+  fs\fatfs\ff_mutex_create(input_vol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4137,10 +4137,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Delete a sync object
 
-  **Call shape:**
+  **Call shape [`ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1191):**
 
   ```lm2
-  fs\fatfs\ff_mutex_delete(vol := input_vol)
+  fs\fatfs\ff_mutex_delete(input_vol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4153,10 +4153,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Unlock sync object
 
-  **Call shape:**
+  **Call shape [`ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1197):**
 
   ```lm2
-  fs\fatfs\ff_mutex_give(vol := input_vol)
+  fs\fatfs\ff_mutex_give(input_vol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4169,10 +4169,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Lock sync object
 
-  **Call shape:**
+  **Call shape [`ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1182):**
 
   ```lm2
-  fs\fatfs\ff_mutex_take(vol := input_vol)
+  fs\fatfs\ff_mutex_take(input_vol)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4185,10 +4185,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   LFN support functions (defined in ffunicode.c)
 
-  **Call shape:**
+  **Call shape [`ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1251):**
 
   ```lm2
-  fs\fatfs\ff_oem2uni(oem := input_oem; cp := input_cp)
+  fs\fatfs\ff_oem2uni(input_oem input_cp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4201,10 +4201,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Unicode to OEM code conversion
 
-  **Call shape:**
+  **Call shape [`ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1225):**
 
   ```lm2
-  fs\fatfs\ff_uni2oem(uni := input_uni; cp := input_cp)
+  fs\fatfs\ff_uni2oem(input_uni input_cp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4217,10 +4217,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Unicode upper-case conversion
 
-  **Call shape:**
+  **Call shape [`ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1092):**
 
   ```lm2
-  fs\fatfs\ff_wtoupper(uni := input_uni)
+  fs\fatfs\ff_wtoupper(input_uni)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4233,10 +4233,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Align to nearest multiple of a size
 
-  **Call shape:**
+  **Call shape [`lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L2093):**
 
   ```lm2
-  fs\littlefs\lfs_aligndown(a := input_a; alignment := input_alignment)
+  fs\littlefs\lfs_aligndown(input_a input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4247,10 +4247,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
 - [`fs\lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L2099)
 
-  **Call shape:**
+  **Call shape [`lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L2099):**
 
   ```lm2
-  fs\littlefs\lfs_alignup(a := input_a; alignment := input_alignment)
+  fs\littlefs\lfs_alignup(input_a input_alignment)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4263,10 +4263,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Software CRC implementation with small lookup table
 
-  **Call shape:**
+  **Call shape [`lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2145):**
 
   ```lm2
-  fs\littlefs\lfs_crc(crc := input_crc; buffer := input_buffer; size := input_size)
+  fs\littlefs\lfs_crc(input_crc input_buffer input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4279,10 +4279,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Count the number of trailing binary zeros in a lfs_ctz(0) may be undefined
 
-  **Call shape:**
+  **Call shape [`lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2047):**
 
   ```lm2
-  fs\littlefs\lfs_ctz(a := input_a)
+  fs\littlefs\lfs_ctz(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4295,10 +4295,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Deallocate memory, only used if buffers are not provided to littlefs
 
-  **Call shape:**
+  **Call shape [`lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2556):**
 
   ```lm2
-  fs\littlefs\lfs_free(p := input_p)
+  fs\littlefs\lfs_free(input_p)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4311,10 +4311,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Convert between 32-bit big-endian and native order
 
-  **Call shape:**
+  **Call shape [`lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2053):**
 
   ```lm2
-  fs\littlefs\lfs_frombe32(a := input_a)
+  fs\littlefs\lfs_frombe32(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4327,10 +4327,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Convert between 32-bit little-endian and native order
 
-  **Call shape:**
+  **Call shape [`lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2059):**
 
   ```lm2
-  fs\littlefs\lfs_fromle32(a := input_a)
+  fs\littlefs\lfs_fromle32(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4343,10 +4343,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Allocate memory, only used if buffers are not provided to littlefs
 
-  **Call shape:**
+  **Call shape [`lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2600):**
 
   ```lm2
-  fs\littlefs\lfs_malloc(size := input_size)
+  fs\littlefs\lfs_malloc(input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4359,10 +4359,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Builtin functions, these may be replaced by more efficient toolchain-specific implementations. LFS_NO_INTRINSICS falls back to a more expensive basic C implementation for debugging purposes
 
-  **Call shape:**
+  **Call shape [`lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L2112):**
 
   ```lm2
-  fs\littlefs\lfs_max(a := input_a; b := input_b)
+  fs\littlefs\lfs_max(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4373,10 +4373,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
 - [`fs\lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L2118)
 
-  **Call shape:**
+  **Call shape [`lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L2118):**
 
   ```lm2
-  fs\littlefs\lfs_min(a := input_a; b := input_b)
+  fs\littlefs\lfs_min(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4389,10 +4389,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Find the smallest power of 2 greater than or equal to a
 
-  **Call shape:**
+  **Call shape [`lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2065):**
 
   ```lm2
-  fs\littlefs\lfs_npw2(a := input_a)
+  fs\littlefs\lfs_npw2(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4405,10 +4405,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Count the number of binary ones in a
 
-  **Call shape:**
+  **Call shape [`lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2071):**
 
   ```lm2
-  fs\littlefs\lfs_popc(a := input_a)
+  fs\littlefs\lfs_popc(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4421,10 +4421,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
   Find the sequence comparison of a and b, this is the distance between a and b ignoring overflow
 
-  **Call shape:**
+  **Call shape [`lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L2130):**
 
   ```lm2
-  fs\littlefs\lfs_scmp(a := input_a; b := input_b)
+  fs\littlefs\lfs_scmp(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4435,10 +4435,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
 - [`fs\lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2076)
 
-  **Call shape:**
+  **Call shape [`lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2076):**
 
   ```lm2
-  fs\littlefs\lfs_tobe32(a := input_a)
+  fs\littlefs\lfs_tobe32(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4449,10 +4449,10 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
 - [`fs\lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2081)
 
-  **Call shape:**
+  **Call shape [`lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2081):**
 
   ```lm2
-  fs\littlefs\lfs_tole32(a := input_a)
+  fs\littlefs\lfs_tole32(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -4476,7 +4476,7 @@ Examples:
         size_t: size
         return: c.uint32_t
         run:
-            return: fs\lfs_crc(crc := crc; buffer := buffer; size := size)
+            return: fs\lfs_crc(crc buffer size)
 ```
 
 Native inputs of this example:

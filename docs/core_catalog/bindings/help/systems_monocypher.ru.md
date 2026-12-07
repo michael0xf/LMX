@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_65d0083669bd7a23"></a>
 ## `crypto_aead_init_djb`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_aead_ctx *` | Параметр исходного C-объявления. |
-| `key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `nonce` | `const uint8_t [ 8 ]` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_aead_ctx` | — |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_8_85fb635f4a` | — |
 
 ```c
 void crypto_aead_init_djb ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 8 ] )
@@ -21,10 +23,10 @@ void crypto_aead_init_djb ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_aead_init_djb`](../crypto.lm2#L23785):**
 
 ```lm2
-crypto\monocypher\crypto_aead_init_djb(ctx := input_ctx; key := input_key; nonce := input_nonce)
+crypto\monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,11 +41,11 @@ crypto\monocypher\crypto_aead_init_djb(ctx := input_ctx; key := input_key; nonce
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_aead_ctx *` | Параметр исходного C-объявления. |
-| `key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `nonce` | `const uint8_t [ 12 ]` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_aead_ctx` | — |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_12_f2c9323bcd` | — |
 
 ```c
 void crypto_aead_init_ietf ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 12 ] )
@@ -51,10 +53,10 @@ void crypto_aead_init_ietf ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_aead_init_ietf`](../crypto.lm2#L23798):**
 
 ```lm2
-crypto\monocypher\crypto_aead_init_ietf(ctx := input_ctx; key := input_key; nonce := input_nonce)
+crypto\monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -69,11 +71,11 @@ crypto\monocypher\crypto_aead_init_ietf(ctx := input_ctx; key := input_key; nonc
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_aead_ctx *` | Параметр исходного C-объявления. |
-| `key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `nonce` | `const uint8_t [ 24 ]` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_aead_ctx` | — |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_24_45560701dd` | — |
 
 ```c
 void crypto_aead_init_x ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] )
@@ -81,10 +83,10 @@ void crypto_aead_init_x ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , con
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_aead_init_x`](../crypto.lm2#L23811):**
 
 ```lm2
-crypto\monocypher\crypto_aead_init_x(ctx := input_ctx; key := input_key; nonce := input_nonce)
+crypto\monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -99,16 +101,16 @@ crypto\monocypher\crypto_aead_init_x(ctx := input_ctx; key := input_key; nonce :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cipher_text` | `uint8_t *` | Параметр исходного C-объявления. |
-| `mac` | `uint8_t [ 16 ]` | Параметр исходного C-объявления. |
-| `key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `nonce` | `const uint8_t [ 24 ]` | Параметр исходного C-объявления. |
-| `ad` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `ad_size` | `size_t` | Параметр исходного C-объявления. |
-| `plain_text` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `text_size` | `size_t` | Параметр исходного C-объявления. |
+| `cipher_text` | `@c.uint8_t` | — |
+| `mac` | `c.lmx_systems_monocypher_uint8_t_16_e5f23355cb` | — |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_24_45560701dd` | — |
+| `ad` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `ad_size` | `size_t` | — |
+| `plain_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `text_size` | `size_t` | — |
 
 ```c
 void crypto_aead_lock ( uint8_t * cipher_text , uint8_t mac [ 16 ] , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] , const uint8_t * ad , size_t ad_size , const uint8_t * plain_text , size_t text_size )
@@ -116,10 +118,10 @@ void crypto_aead_lock ( uint8_t * cipher_text , uint8_t mac [ 16 ] , const uint8
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_aead_lock`](../crypto.lm2#L24127):**
 
 ```lm2
-crypto\monocypher\crypto_aead_lock(cipher_text := input_cipher_text; mac := input_mac; key := input_key; nonce := input_nonce; ad := input_ad; ad_size := input_ad_size; plain_text := input_plain_text; text_size := input_text_size)
+crypto\monocypher\crypto_aead_lock(input_cipher_text input_mac input_key input_nonce input_ad input_ad_size input_plain_text input_text_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -134,15 +136,15 @@ crypto\monocypher\crypto_aead_lock(cipher_text := input_cipher_text; mac := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_aead_ctx *` | Параметр исходного C-объявления. |
-| `plain_text` | `uint8_t *` | Параметр исходного C-объявления. |
-| `mac` | `const uint8_t [ 16 ]` | Параметр исходного C-объявления. |
-| `ad` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `ad_size` | `size_t` | Параметр исходного C-объявления. |
-| `cipher_text` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `text_size` | `size_t` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_aead_ctx` | — |
+| `plain_text` | `@c.uint8_t` | — |
+| `mac` | `c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962` | — |
+| `ad` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `ad_size` | `size_t` | — |
+| `cipher_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `text_size` | `size_t` | — |
 
 ```c
 int crypto_aead_read ( crypto_aead_ctx * ctx , uint8_t * plain_text , const uint8_t mac [ 16 ] , const uint8_t * ad , size_t ad_size , const uint8_t * cipher_text , size_t text_size )
@@ -150,10 +152,10 @@ int crypto_aead_read ( crypto_aead_ctx * ctx , uint8_t * plain_text , const uint
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_aead_read`](../crypto.lm2#L23833):**
 
 ```lm2
-crypto\monocypher\crypto_aead_read(ctx := input_ctx; plain_text := input_plain_text; mac := input_mac; ad := input_ad; ad_size := input_ad_size; cipher_text := input_cipher_text; text_size := input_text_size)
+crypto\monocypher\crypto_aead_read(input_ctx input_plain_text input_mac input_ad input_ad_size input_cipher_text input_text_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -168,16 +170,16 @@ crypto\monocypher\crypto_aead_read(ctx := input_ctx; plain_text := input_plain_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `plain_text` | `uint8_t *` | Параметр исходного C-объявления. |
-| `mac` | `const uint8_t [ 16 ]` | Параметр исходного C-объявления. |
-| `key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `nonce` | `const uint8_t [ 24 ]` | Параметр исходного C-объявления. |
-| `ad` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `ad_size` | `size_t` | Параметр исходного C-объявления. |
-| `cipher_text` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `text_size` | `size_t` | Параметр исходного C-объявления. |
+| `plain_text` | `@c.uint8_t` | — |
+| `mac` | `c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962` | — |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_24_45560701dd` | — |
+| `ad` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `ad_size` | `size_t` | — |
+| `cipher_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `text_size` | `size_t` | — |
 
 ```c
 int crypto_aead_unlock ( uint8_t * plain_text , const uint8_t mac [ 16 ] , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] , const uint8_t * ad , size_t ad_size , const uint8_t * cipher_text , size_t text_size )
@@ -185,10 +187,10 @@ int crypto_aead_unlock ( uint8_t * plain_text , const uint8_t mac [ 16 ] , const
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_aead_unlock`](../crypto.lm2#L24023):**
 
 ```lm2
-crypto\monocypher\crypto_aead_unlock(plain_text := input_plain_text; mac := input_mac; key := input_key; nonce := input_nonce; ad := input_ad; ad_size := input_ad_size; cipher_text := input_cipher_text; text_size := input_text_size)
+crypto\monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_nonce input_ad input_ad_size input_cipher_text input_text_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -203,15 +205,15 @@ crypto\monocypher\crypto_aead_unlock(plain_text := input_plain_text; mac := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_aead_ctx *` | Параметр исходного C-объявления. |
-| `cipher_text` | `uint8_t *` | Параметр исходного C-объявления. |
-| `mac` | `uint8_t [ 16 ]` | Параметр исходного C-объявления. |
-| `ad` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `ad_size` | `size_t` | Параметр исходного C-объявления. |
-| `plain_text` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `text_size` | `size_t` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_aead_ctx` | — |
+| `cipher_text` | `@c.uint8_t` | — |
+| `mac` | `c.lmx_systems_monocypher_uint8_t_16_e5f23355cb` | — |
+| `ad` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `ad_size` | `size_t` | — |
+| `plain_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `text_size` | `size_t` | — |
 
 ```c
 void crypto_aead_write ( crypto_aead_ctx * ctx , uint8_t * cipher_text , uint8_t mac [ 16 ] , const uint8_t * ad , size_t ad_size , const uint8_t * plain_text , size_t text_size )
@@ -219,10 +221,10 @@ void crypto_aead_write ( crypto_aead_ctx * ctx , uint8_t * cipher_text , uint8_t
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_aead_write`](../crypto.lm2#L23854):**
 
 ```lm2
-crypto\monocypher\crypto_aead_write(ctx := input_ctx; cipher_text := input_cipher_text; mac := input_mac; ad := input_ad; ad_size := input_ad_size; plain_text := input_plain_text; text_size := input_text_size)
+crypto\monocypher\crypto_aead_write(input_ctx input_cipher_text input_mac input_ad input_ad_size input_plain_text input_text_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -237,14 +239,14 @@ crypto\monocypher\crypto_aead_write(ctx := input_ctx; cipher_text := input_ciphe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `uint8_t *` | Параметр исходного C-объявления. |
-| `hash_size` | `uint32_t` | Параметр исходного C-объявления. |
-| `work_area` | `void *` | Параметр исходного C-объявления. |
-| `config` | `crypto_argon2_config` | Параметр исходного C-объявления. |
-| `inputs` | `crypto_argon2_inputs` | Параметр исходного C-объявления. |
-| `extras` | `crypto_argon2_extras` | Параметр исходного C-объявления. |
+| `hash` | `@c.uint8_t` | — |
+| `hash_size` | `c.uint32_t` | — |
+| `work_area` | `@` | — |
+| `config` | `c.crypto_argon2_config` | — |
+| `inputs` | `c.crypto_argon2_inputs` | — |
+| `extras` | `c.crypto_argon2_extras` | — |
 
 ```c
 void crypto_argon2 ( uint8_t * hash , uint32_t hash_size , void * work_area , crypto_argon2_config config , crypto_argon2_inputs inputs , crypto_argon2_extras extras )
@@ -252,10 +254,10 @@ void crypto_argon2 ( uint8_t * hash , uint32_t hash_size , void * work_area , cr
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_argon2`](../crypto.lm2#L24146):**
 
 ```lm2
-crypto\monocypher\crypto_argon2(hash := input_hash; hash_size := input_hash_size; work_area := input_work_area; config := input_config; inputs := input_inputs; extras := input_extras)
+crypto\monocypher\crypto_argon2(input_hash input_hash_size input_work_area input_config input_inputs input_extras)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -270,12 +272,12 @@ crypto\monocypher\crypto_argon2(hash := input_hash; hash_size := input_hash_size
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `uint8_t *` | Параметр исходного C-объявления. |
-| `hash_size` | `size_t` | Параметр исходного C-объявления. |
-| `message` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `message_size` | `size_t` | Параметр исходного C-объявления. |
+| `hash` | `@c.uint8_t` | — |
+| `hash_size` | `size_t` | — |
+| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message_size` | `size_t` | — |
 
 ```c
 void crypto_blake2b ( uint8_t * hash , size_t hash_size , const uint8_t * message , size_t message_size )
@@ -283,10 +285,10 @@ void crypto_blake2b ( uint8_t * hash , size_t hash_size , const uint8_t * messag
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_blake2b`](../crypto.lm2#L24184):**
 
 ```lm2
-crypto\monocypher\crypto_blake2b(hash := input_hash; hash_size := input_hash_size; message := input_message; message_size := input_message_size)
+crypto\monocypher\crypto_blake2b(input_hash input_hash_size input_message input_message_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -301,10 +303,10 @@ crypto\monocypher\crypto_blake2b(hash := input_hash; hash_size := input_hash_siz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_blake2b_ctx *` | Параметр исходного C-объявления. |
-| `hash` | `uint8_t *` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_blake2b_ctx` | — |
+| `hash` | `@c.uint8_t` | — |
 
 ```c
 void crypto_blake2b_final ( crypto_blake2b_ctx * ctx , uint8_t * hash )
@@ -312,10 +314,10 @@ void crypto_blake2b_final ( crypto_blake2b_ctx * ctx , uint8_t * hash )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_blake2b_final`](../crypto.lm2#L23878):**
 
 ```lm2
-crypto\monocypher\crypto_blake2b_final(ctx := input_ctx; hash := input_hash)
+crypto\monocypher\crypto_blake2b_final(input_ctx input_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -330,10 +332,10 @@ crypto\monocypher\crypto_blake2b_final(ctx := input_ctx; hash := input_hash)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_blake2b_ctx *` | Параметр исходного C-объявления. |
-| `hash_size` | `size_t` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_blake2b_ctx` | — |
+| `hash_size` | `size_t` | — |
 
 ```c
 void crypto_blake2b_init ( crypto_blake2b_ctx * ctx , size_t hash_size )
@@ -341,10 +343,10 @@ void crypto_blake2b_init ( crypto_blake2b_ctx * ctx , size_t hash_size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_blake2b_init`](../crypto.lm2#L23889):**
 
 ```lm2
-crypto\monocypher\crypto_blake2b_init(ctx := input_ctx; hash_size := input_hash_size)
+crypto\monocypher\crypto_blake2b_init(input_ctx input_hash_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -359,14 +361,14 @@ crypto\monocypher\crypto_blake2b_init(ctx := input_ctx; hash_size := input_hash_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `uint8_t *` | Параметр исходного C-объявления. |
-| `hash_size` | `size_t` | Параметр исходного C-объявления. |
-| `key` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `key_size` | `size_t` | Параметр исходного C-объявления. |
-| `message` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `message_size` | `size_t` | Параметр исходного C-объявления. |
+| `hash` | `@c.uint8_t` | — |
+| `hash_size` | `size_t` | — |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `key_size` | `size_t` | — |
+| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message_size` | `size_t` | — |
 
 ```c
 void crypto_blake2b_keyed ( uint8_t * hash , size_t hash_size , const uint8_t * key , size_t key_size , const uint8_t * message , size_t message_size )
@@ -374,10 +376,10 @@ void crypto_blake2b_keyed ( uint8_t * hash , size_t hash_size , const uint8_t * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_blake2b_keyed`](../crypto.lm2#L24203):**
 
 ```lm2
-crypto\monocypher\crypto_blake2b_keyed(hash := input_hash; hash_size := input_hash_size; key := input_key; key_size := input_key_size; message := input_message; message_size := input_message_size)
+crypto\monocypher\crypto_blake2b_keyed(input_hash input_hash_size input_key input_key_size input_message input_message_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -392,12 +394,12 @@ crypto\monocypher\crypto_blake2b_keyed(hash := input_hash; hash_size := input_ha
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_blake2b_ctx *` | Параметр исходного C-объявления. |
-| `hash_size` | `size_t` | Параметр исходного C-объявления. |
-| `key` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `key_size` | `size_t` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_blake2b_ctx` | — |
+| `hash_size` | `size_t` | — |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `key_size` | `size_t` | — |
 
 ```c
 void crypto_blake2b_keyed_init ( crypto_blake2b_ctx * ctx , size_t hash_size , const uint8_t * key , size_t key_size )
@@ -405,10 +407,10 @@ void crypto_blake2b_keyed_init ( crypto_blake2b_ctx * ctx , size_t hash_size , c
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_blake2b_keyed_init`](../crypto.lm2#L23904):**
 
 ```lm2
-crypto\monocypher\crypto_blake2b_keyed_init(ctx := input_ctx; hash_size := input_hash_size; key := input_key; key_size := input_key_size)
+crypto\monocypher\crypto_blake2b_keyed_init(input_ctx input_hash_size input_key input_key_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -423,11 +425,11 @@ crypto\monocypher\crypto_blake2b_keyed_init(ctx := input_ctx; hash_size := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_blake2b_ctx *` | Параметр исходного C-объявления. |
-| `message` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `message_size` | `size_t` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_blake2b_ctx` | — |
+| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message_size` | `size_t` | — |
 
 ```c
 void crypto_blake2b_update ( crypto_blake2b_ctx * ctx , const uint8_t * message , size_t message_size )
@@ -435,10 +437,10 @@ void crypto_blake2b_update ( crypto_blake2b_ctx * ctx , const uint8_t * message 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_blake2b_update`](../crypto.lm2#L23867):**
 
 ```lm2
-crypto\monocypher\crypto_blake2b_update(ctx := input_ctx; message := input_message; message_size := input_message_size)
+crypto\monocypher\crypto_blake2b_update(input_ctx input_message input_message_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -453,14 +455,14 @@ crypto\monocypher\crypto_blake2b_update(ctx := input_ctx; message := input_messa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cipher_text` | `uint8_t *` | Доступное для записи место назначения для text_size byte. Это может быть plain_text; в противном случае их регионы не должны пересекаться. |
-| `plain_text` | `const uint8_t *` | Читаемый ввод byte text_size или собственный нуль для нулевого ввода. |
+| `cipher_text` | `@c.uint8_t` | Доступное для записи место назначения для text_size byte. Это может быть plain_text; в противном случае их регионы не должны пересекаться. |
+| `plain_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | Читаемый ввод byte text_size или собственный нуль для нулевого ввода. |
 | `text_size` | `size_t` | Количество byte read-write. Последний частичный блок byte 64 занимает целое значение счетчика. |
-| `key` | `const uint8_t [ 32 ]` | Читаемый secret key 32-byte. |
-| `nonce` | `const uint8_t [ 8 ]` | Читаемый 8-byte nonce; сохраняйте уникальность позиции stream ключей/нонсов для разных сообщений. |
-| `ctr` | `uint64_t` | Начальный index блока 64, представленный uint64_t. Убедитесь, что выбранный диапазон не переносится. |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | Читаемый secret key 32-byte. |
+| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_8_85fb635f4a` | Читаемый 8-byte nonce; сохраняйте уникальность позиции stream ключей/нонсов для разных сообщений. |
+| `ctr` | `c.uint64_t` | Начальный index блока 64, представленный uint64_t. Убедитесь, что выбранный диапазон не переносится. |
 
 ```c
 uint64_t crypto_chacha20_djb ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 8 ] , uint64_t ctr )
@@ -472,10 +474,10 @@ ChaCha20 преобразует текст XOR с помощью stream, пол�
 
 Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
 
-**Форма вызова:**
+**Форма вызова [`crypto_chacha20_djb`](../crypto.lm2#L24050):**
 
 ```lm2
-crypto\monocypher\crypto_chacha20_djb(cipher_text := input_cipher_text; plain_text := input_plain_text; text_size := input_text_size; key := input_key; nonce := input_nonce; ctr := input_ctr)
+crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -488,11 +490,11 @@ crypto\monocypher\crypto_chacha20_djb(cipher_text := input_cipher_text; plain_te
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `uint8_t [ 32 ]` | Доступный для записи 32-байтовый адрес назначения. |
-| `key` | `const uint8_t [ 32 ]` | Читаемый 32-байтовый ключ. |
-| `in` | `const uint8_t [ 16 ]` | Читаемый входной byte 16, используемый в исходном состоянии ChaCha20. |
+| `out` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | Доступный для записи 32-байтовый адрес назначения. |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | Читаемый 32-байтовый ключ. |
+| `in` | `c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962` | Читаемый входной byte 16, используемый в исходном состоянии ChaCha20. |
 
 ```c
 void crypto_chacha20_h ( uint8_t out [ 32 ] , const uint8_t key [ 32 ] , const uint8_t in [ 16 ] )
@@ -504,10 +506,10 @@ HChaCha20 получает выходной byte 32 из байтового кл
 
 Это специализированная конструкция, а не хеш общего назначения. См. [официальный раздел использования HChaCha20](https://monocypher.org/manual/chacha20), чтобы узнать об использовании по назначению.
 
-**Форма вызова:**
+**Форма вызова [`crypto_chacha20_h`](../crypto.lm2#L23674):**
 
 ```lm2
-crypto\monocypher\crypto_chacha20_h(out := input_out; key := input_key; in := input_in)
+crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -520,14 +522,14 @@ crypto\monocypher\crypto_chacha20_h(out := input_out; key := input_key; in := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cipher_text` | `uint8_t *` | Доступное для записи место назначения для text_size byte. Это может быть plain_text; в противном случае их регионы не должны пересекаться. |
-| `plain_text` | `const uint8_t *` | Читаемый ввод byte text_size или собственный нуль для нулевого ввода. |
+| `cipher_text` | `@c.uint8_t` | Доступное для записи место назначения для text_size byte. Это может быть plain_text; в противном случае их регионы не должны пересекаться. |
+| `plain_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | Читаемый ввод byte text_size или собственный нуль для нулевого ввода. |
 | `text_size` | `size_t` | Количество byte read-write. Последний частичный блок byte 64 занимает целое значение счетчика. |
-| `key` | `const uint8_t [ 32 ]` | Читаемый secret key 32-byte. |
-| `nonce` | `const uint8_t [ 12 ]` | Читаемый 12-byte nonce; сохраняйте уникальность позиции stream ключей/нонсов для разных сообщений. |
-| `ctr` | `uint32_t` | Начальный index блока 64, представленный uint32_t. Убедитесь, что выбранный диапазон не переносится. |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | Читаемый secret key 32-byte. |
+| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_12_f2c9323bcd` | Читаемый 12-byte nonce; сохраняйте уникальность позиции stream ключей/нонсов для разных сообщений. |
+| `ctr` | `c.uint32_t` | Начальный index блока 64, представленный uint32_t. Убедитесь, что выбранный диапазон не переносится. |
 
 ```c
 uint32_t crypto_chacha20_ietf ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 12 ] , uint32_t ctr )
@@ -539,10 +541,10 @@ ChaCha20 преобразует текст XOR с помощью stream, пол�
 
 Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
 
-**Форма вызова:**
+**Форма вызова [`crypto_chacha20_ietf`](../crypto.lm2#L24077):**
 
 ```lm2
-crypto\monocypher\crypto_chacha20_ietf(cipher_text := input_cipher_text; plain_text := input_plain_text; text_size := input_text_size; key := input_key; nonce := input_nonce; ctr := input_ctr)
+crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -555,14 +557,14 @@ crypto\monocypher\crypto_chacha20_ietf(cipher_text := input_cipher_text; plain_t
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cipher_text` | `uint8_t *` | Доступное для записи место назначения для text_size byte. Это может быть plain_text; в противном случае их регионы не должны пересекаться. |
-| `plain_text` | `const uint8_t *` | Читаемый ввод byte text_size или собственный нуль для нулевого ввода. |
+| `cipher_text` | `@c.uint8_t` | Доступное для записи место назначения для text_size byte. Это может быть plain_text; в противном случае их регионы не должны пересекаться. |
+| `plain_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | Читаемый ввод byte text_size или собственный нуль для нулевого ввода. |
 | `text_size` | `size_t` | Количество byte read-write. Последний частичный блок byte 64 занимает целое значение счетчика. |
-| `key` | `const uint8_t [ 32 ]` | Читаемый secret key 32-byte. |
-| `nonce` | `const uint8_t [ 24 ]` | Читаемый 24-byte nonce; сохраняйте уникальность позиции stream ключей/нонсов для разных сообщений. |
-| `ctr` | `uint64_t` | Начальный index блока 64, представленный uint64_t. Убедитесь, что выбранный диапазон не переносится. |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | Читаемый secret key 32-byte. |
+| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_24_45560701dd` | Читаемый 24-byte nonce; сохраняйте уникальность позиции stream ключей/нонсов для разных сообщений. |
+| `ctr` | `c.uint64_t` | Начальный index блока 64, представленный uint64_t. Убедитесь, что выбранный диапазон не переносится. |
 
 ```c
 uint64_t crypto_chacha20_x ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] , uint64_t ctr )
@@ -574,10 +576,10 @@ XChaCha20 преобразует текст XOR с помощью stream, пол
 
 Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
 
-**Форма вызова:**
+**Форма вызова [`crypto_chacha20_x`](../crypto.lm2#L24104):**
 
 ```lm2
-crypto\monocypher\crypto_chacha20_x(cipher_text := input_cipher_text; plain_text := input_plain_text; text_size := input_text_size; key := input_key; nonce := input_nonce; ctr := input_ctr)
+crypto\monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -590,12 +592,12 @@ crypto\monocypher\crypto_chacha20_x(cipher_text := input_cipher_text; plain_text
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `const uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `public_key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `message` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `message_size` | `size_t` | Параметр исходного C-объявления. |
+| `signature` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
+| `public_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message_size` | `size_t` | — |
 
 ```c
 int crypto_ed25519_check ( const uint8_t signature [ 64 ] , const uint8_t public_key [ 32 ] , const uint8_t * message , size_t message_size )
@@ -603,10 +605,10 @@ int crypto_ed25519_check ( const uint8_t signature [ 64 ] , const uint8_t public
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_ed25519_check`](../crypto.lm2#L23457):**
 
 ```lm2
-crypto\monocypher\crypto_ed25519_check(signature := input_signature; public_key := input_public_key; message := input_message; message_size := input_message_size)
+crypto\monocypher\crypto_ed25519_check(input_signature input_public_key input_message input_message_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -621,11 +623,11 @@ crypto\monocypher\crypto_ed25519_check(signature := input_signature; public_key 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `secret_key` | `uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `public_key` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `seed` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `secret_key` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
+| `public_key` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `seed` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
 
 ```c
 void crypto_ed25519_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 32 ] , uint8_t seed [ 32 ] )
@@ -633,10 +635,10 @@ void crypto_ed25519_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_ed25519_key_pair`](../crypto.lm2#L23737):**
 
 ```lm2
-crypto\monocypher\crypto_ed25519_key_pair(secret_key := input_secret_key; public_key := input_public_key; seed := input_seed)
+crypto\monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -651,11 +653,11 @@ crypto\monocypher\crypto_ed25519_key_pair(secret_key := input_secret_key; public
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `const uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `public_key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `message_hash` | `const uint8_t [ 64 ]` | Параметр исходного C-объявления. |
+| `signature` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
+| `public_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `message_hash` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
 
 ```c
 int crypto_ed25519_ph_check ( const uint8_t signature [ 64 ] , const uint8_t public_key [ 32 ] , const uint8_t message_hash [ 64 ] )
@@ -663,10 +665,10 @@ int crypto_ed25519_ph_check ( const uint8_t signature [ 64 ] , const uint8_t pub
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_ed25519_ph_check`](../crypto.lm2#L23479):**
 
 ```lm2
-crypto\monocypher\crypto_ed25519_ph_check(signature := input_signature; public_key := input_public_key; message_hash := input_message_hash)
+crypto\monocypher\crypto_ed25519_ph_check(input_signature input_public_key input_message_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -681,11 +683,11 @@ crypto\monocypher\crypto_ed25519_ph_check(signature := input_signature; public_k
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `secret_key` | `const uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `message_hash` | `const uint8_t [ 64 ]` | Параметр исходного C-объявления. |
+| `signature` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
+| `secret_key` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
+| `message_hash` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
 
 ```c
 void crypto_ed25519_ph_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 64 ] , const uint8_t message_hash [ 64 ] )
@@ -695,10 +697,10 @@ void crypto_ed25519_ph_sign ( uint8_t signature [ 64 ] , const uint8_t secret_ke
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_ed25519_ph_sign`](../crypto.lm2#L23701):**
 
 ```lm2
-crypto\monocypher\crypto_ed25519_ph_sign(signature := input_signature; secret_key := input_secret_key; message_hash := input_message_hash)
+crypto\monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_message_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -711,12 +713,12 @@ crypto\monocypher\crypto_ed25519_ph_sign(signature := input_signature; secret_ke
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `secret_key` | `const uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `message` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `message_size` | `size_t` | Параметр исходного C-объявления. |
+| `signature` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
+| `secret_key` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
+| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message_size` | `size_t` | — |
 
 ```c
 void crypto_ed25519_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 64 ] , const uint8_t * message , size_t message_size )
@@ -724,10 +726,10 @@ void crypto_ed25519_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_ed25519_sign`](../crypto.lm2#L23716):**
 
 ```lm2
-crypto\monocypher\crypto_ed25519_sign(signature := input_signature; secret_key := input_secret_key; message := input_message; message_size := input_message_size)
+crypto\monocypher\crypto_ed25519_sign(input_signature input_secret_key input_message input_message_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,12 +744,12 @@ crypto\monocypher\crypto_ed25519_sign(signature := input_signature; secret_key :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `const uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `public_key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `message` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `message_size` | `size_t` | Параметр исходного C-объявления. |
+| `signature` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
+| `public_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message_size` | `size_t` | — |
 
 ```c
 int crypto_eddsa_check ( const uint8_t signature [ 64 ] , const uint8_t public_key [ 32 ] , const uint8_t * message , size_t message_size )
@@ -755,10 +757,10 @@ int crypto_eddsa_check ( const uint8_t signature [ 64 ] , const uint8_t public_k
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_eddsa_check`](../crypto.lm2#L23465):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_check(signature := input_signature; public_key := input_public_key; message := input_message; message_size := input_message_size)
+crypto\monocypher\crypto_eddsa_check(input_signature input_public_key input_message input_message_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -773,11 +775,11 @@ crypto\monocypher\crypto_eddsa_check(signature := input_signature; public_key :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `const uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `public_key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `h_ram` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `signature` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
+| `public_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `h_ram` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 int crypto_eddsa_check_equation ( const uint8_t signature [ 64 ] , const uint8_t public_key [ 32 ] , const uint8_t h_ram [ 32 ] )
@@ -785,10 +787,10 @@ int crypto_eddsa_check_equation ( const uint8_t signature [ 64 ] , const uint8_t
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_eddsa_check_equation`](../crypto.lm2#L23493):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_check_equation(signature := input_signature; public_key := input_public_key; h_ram := input_h_ram)
+crypto\monocypher\crypto_eddsa_check_equation(input_signature input_public_key input_h_ram)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -803,11 +805,11 @@ crypto\monocypher\crypto_eddsa_check_equation(signature := input_signature; publ
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `secret_key` | `uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `public_key` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `seed` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `secret_key` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
+| `public_key` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `seed` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
 
 ```c
 void crypto_eddsa_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 32 ] , uint8_t seed [ 32 ] )
@@ -815,10 +817,10 @@ void crypto_eddsa_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 32
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_eddsa_key_pair`](../crypto.lm2#L23744):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_key_pair(secret_key := input_secret_key; public_key := input_public_key; seed := input_seed)
+crypto\monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -833,12 +835,12 @@ crypto\monocypher\crypto_eddsa_key_pair(secret_key := input_secret_key; public_k
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `a` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `b` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `c` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `r` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `a` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `b` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `c` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 void crypto_eddsa_mul_add ( uint8_t r [ 32 ] , const uint8_t a [ 32 ] , const uint8_t b [ 32 ] , const uint8_t c [ 32 ] )
@@ -846,10 +848,10 @@ void crypto_eddsa_mul_add ( uint8_t r [ 32 ] , const uint8_t a [ 32 ] , const ui
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_eddsa_mul_add`](../crypto.lm2#L23658):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_mul_add(r := input_r; a := input_a; b := input_b; c := input_c)
+crypto\monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -864,10 +866,10 @@ crypto\monocypher\crypto_eddsa_mul_add(r := input_r; a := input_a; b := input_b;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reduced` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `expanded` | `const uint8_t [ 64 ]` | Параметр исходного C-объявления. |
+| `reduced` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `expanded` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
 
 ```c
 void crypto_eddsa_reduce ( uint8_t reduced [ 32 ] , const uint8_t expanded [ 64 ] )
@@ -875,10 +877,10 @@ void crypto_eddsa_reduce ( uint8_t reduced [ 32 ] , const uint8_t expanded [ 64 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_eddsa_reduce`](../crypto.lm2#L23616):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_reduce(reduced := input_reduced; expanded := input_expanded)
+crypto\monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -893,10 +895,10 @@ crypto\monocypher\crypto_eddsa_reduce(reduced := input_reduced; expanded := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `point` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `scalar` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `point` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `scalar` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 void crypto_eddsa_scalarbase ( uint8_t point [ 32 ] , const uint8_t scalar [ 32 ] )
@@ -904,10 +906,10 @@ void crypto_eddsa_scalarbase ( uint8_t point [ 32 ] , const uint8_t scalar [ 32 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_eddsa_scalarbase`](../crypto.lm2#L23583):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_scalarbase(point := input_point; scalar := input_scalar)
+crypto\monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -922,12 +924,12 @@ crypto\monocypher\crypto_eddsa_scalarbase(point := input_point; scalar := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `secret_key` | `const uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `message` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `message_size` | `size_t` | Параметр исходного C-объявления. |
+| `signature` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
+| `secret_key` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
+| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message_size` | `size_t` | — |
 
 ```c
 void crypto_eddsa_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 64 ] , const uint8_t * message , size_t message_size )
@@ -935,10 +937,10 @@ void crypto_eddsa_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 6
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_eddsa_sign`](../crypto.lm2#L23724):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_sign(signature := input_signature; secret_key := input_secret_key; message := input_message; message_size := input_message_size)
+crypto\monocypher\crypto_eddsa_sign(input_signature input_secret_key input_message input_message_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -953,10 +955,10 @@ crypto\monocypher\crypto_eddsa_sign(signature := input_signature; secret_key := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x25519` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `eddsa` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `x25519` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `eddsa` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 void crypto_eddsa_to_x25519 ( uint8_t x25519 [ 32 ] , const uint8_t eddsa [ 32 ] )
@@ -966,10 +968,10 @@ void crypto_eddsa_to_x25519 ( uint8_t x25519 [ 32 ] , const uint8_t eddsa [ 32 ]
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_eddsa_to_x25519`](../crypto.lm2#L23605):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_to_x25519(x25519 := input_x25519; eddsa := input_eddsa)
+crypto\monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -982,10 +984,10 @@ crypto\monocypher\crypto_eddsa_to_x25519(x25519 := input_x25519; eddsa := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `in` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `out` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `in` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 void crypto_eddsa_trim_scalar ( uint8_t out [ 32 ] , const uint8_t in [ 32 ] )
@@ -995,10 +997,10 @@ void crypto_eddsa_trim_scalar ( uint8_t out [ 32 ] , const uint8_t in [ 32 ] )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_eddsa_trim_scalar`](../crypto.lm2#L23556):**
 
 ```lm2
-crypto\monocypher\crypto_eddsa_trim_scalar(out := input_out; in := input_in)
+crypto\monocypher\crypto_eddsa_trim_scalar(input_out input_in)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1011,11 +1013,11 @@ crypto\monocypher\crypto_eddsa_trim_scalar(out := input_out; in := input_in)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hidden` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `secret_key` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `seed` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `hidden` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `secret_key` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `seed` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
 
 ```c
 void crypto_elligator_key_pair ( uint8_t hidden [ 32 ] , uint8_t secret_key [ 32 ] , uint8_t seed [ 32 ] )
@@ -1025,10 +1027,10 @@ void crypto_elligator_key_pair ( uint8_t hidden [ 32 ] , uint8_t secret_key [ 32
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_elligator_key_pair`](../crypto.lm2#L23441):**
 
 ```lm2
-crypto\monocypher\crypto_elligator_key_pair(hidden := input_hidden; secret_key := input_secret_key; seed := input_seed)
+crypto\monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1041,10 +1043,10 @@ crypto\monocypher\crypto_elligator_key_pair(hidden := input_hidden; secret_key :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curve` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `hidden` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `curve` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `hidden` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 void crypto_elligator_map ( uint8_t curve [ 32 ] , const uint8_t hidden [ 32 ] )
@@ -1052,10 +1054,10 @@ void crypto_elligator_map ( uint8_t curve [ 32 ] , const uint8_t hidden [ 32 ] )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_elligator_map`](../crypto.lm2#L23534):**
 
 ```lm2
-crypto\monocypher\crypto_elligator_map(curve := input_curve; hidden := input_hidden)
+crypto\monocypher\crypto_elligator_map(input_curve input_hidden)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1070,11 +1072,11 @@ crypto\monocypher\crypto_elligator_map(curve := input_curve; hidden := input_hid
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hidden` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `curve` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `tweak` | `uint8_t` | Параметр исходного C-объявления. |
+| `hidden` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `curve` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `tweak` | `c.uint8_t` | — |
 
 ```c
 int crypto_elligator_rev ( uint8_t hidden [ 32 ] , const uint8_t curve [ 32 ] , uint8_t tweak )
@@ -1082,10 +1084,10 @@ int crypto_elligator_rev ( uint8_t hidden [ 32 ] , const uint8_t curve [ 32 ] , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_elligator_rev`](../crypto.lm2#L23523):**
 
 ```lm2
-crypto\monocypher\crypto_elligator_rev(hidden := input_hidden; curve := input_curve; tweak := input_tweak)
+crypto\monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1100,12 +1102,12 @@ crypto\monocypher\crypto_elligator_rev(hidden := input_hidden; curve := input_cu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mac` | `uint8_t [ 16 ]` | Параметр исходного C-объявления. |
-| `message` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `message_size` | `size_t` | Параметр исходного C-объявления. |
-| `key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `mac` | `c.lmx_systems_monocypher_uint8_t_16_e5f23355cb` | — |
+| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message_size` | `size_t` | — |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 void crypto_poly1305 ( uint8_t mac [ 16 ] , const uint8_t * message , size_t message_size , const uint8_t key [ 32 ] )
@@ -1121,10 +1123,10 @@ void crypto_poly1305 ( uint8_t mac [ 16 ] , const uint8_t * message , size_t mes
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_poly1305`](../crypto.lm2#L23509):**
 
 ```lm2
-crypto\monocypher\crypto_poly1305(mac := input_mac; message := input_message; message_size := input_message_size; key := input_key)
+crypto\monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1137,10 +1139,10 @@ crypto\monocypher\crypto_poly1305(mac := input_mac; message := input_message; me
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_poly1305_ctx *` | Параметр исходного C-объявления. |
-| `mac` | `uint8_t [ 16 ]` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_poly1305_ctx` | — |
+| `mac` | `c.lmx_systems_monocypher_uint8_t_16_e5f23355cb` | — |
 
 ```c
 void crypto_poly1305_final ( crypto_poly1305_ctx * ctx , uint8_t mac [ 16 ] )
@@ -1148,10 +1150,10 @@ void crypto_poly1305_final ( crypto_poly1305_ctx * ctx , uint8_t mac [ 16 ] )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_poly1305_final`](../crypto.lm2#L23939):**
 
 ```lm2
-crypto\monocypher\crypto_poly1305_final(ctx := input_ctx; mac := input_mac)
+crypto\monocypher\crypto_poly1305_final(input_ctx input_mac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1166,10 +1168,10 @@ crypto\monocypher\crypto_poly1305_final(ctx := input_ctx; mac := input_mac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_poly1305_ctx *` | Параметр исходного C-объявления. |
-| `key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_poly1305_ctx` | — |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 void crypto_poly1305_init ( crypto_poly1305_ctx * ctx , const uint8_t key [ 32 ] )
@@ -1177,10 +1179,10 @@ void crypto_poly1305_init ( crypto_poly1305_ctx * ctx , const uint8_t key [ 32 ]
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_poly1305_init`](../crypto.lm2#L23928):**
 
 ```lm2
-crypto\monocypher\crypto_poly1305_init(ctx := input_ctx; key := input_key)
+crypto\monocypher\crypto_poly1305_init(input_ctx input_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1195,11 +1197,11 @@ crypto\monocypher\crypto_poly1305_init(ctx := input_ctx; key := input_key)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_poly1305_ctx *` | Параметр исходного C-объявления. |
-| `message` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `message_size` | `size_t` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_poly1305_ctx` | — |
+| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message_size` | `size_t` | — |
 
 ```c
 void crypto_poly1305_update ( crypto_poly1305_ctx * ctx , const uint8_t * message , size_t message_size )
@@ -1207,10 +1209,10 @@ void crypto_poly1305_update ( crypto_poly1305_ctx * ctx , const uint8_t * messag
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_poly1305_update`](../crypto.lm2#L23917):**
 
 ```lm2
-crypto\monocypher\crypto_poly1305_update(ctx := input_ctx; message := input_message; message_size := input_message_size)
+crypto\monocypher\crypto_poly1305_update(input_ctx input_message input_message_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1225,11 +1227,11 @@ crypto\monocypher\crypto_poly1305_update(ctx := input_ctx; message := input_mess
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `message` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `message_size` | `size_t` | Параметр исходного C-объявления. |
+| `hash` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
+| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message_size` | `size_t` | — |
 
 ```c
 void crypto_sha512 ( uint8_t hash [ 64 ] , const uint8_t * message , size_t message_size )
@@ -1237,10 +1239,10 @@ void crypto_sha512 ( uint8_t hash [ 64 ] , const uint8_t * message , size_t mess
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_sha512`](../crypto.lm2#L23687):**
 
 ```lm2
-crypto\monocypher\crypto_sha512(hash := input_hash; message := input_message; message_size := input_message_size)
+crypto\monocypher\crypto_sha512(input_hash input_message input_message_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1255,10 +1257,10 @@ crypto\monocypher\crypto_sha512(hash := input_hash; message := input_message; me
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_sha512_ctx *` | Параметр исходного C-объявления. |
-| `hash` | `uint8_t [ 64 ]` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_sha512_ctx` | — |
+| `hash` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
 
 ```c
 void crypto_sha512_final ( crypto_sha512_ctx * ctx , uint8_t hash [ 64 ] )
@@ -1266,10 +1268,10 @@ void crypto_sha512_final ( crypto_sha512_ctx * ctx , uint8_t hash [ 64 ] )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_sha512_final`](../crypto.lm2#L23963):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_final(ctx := input_ctx; hash := input_hash)
+crypto\monocypher\crypto_sha512_final(input_ctx input_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1284,16 +1286,16 @@ crypto\monocypher\crypto_sha512_final(ctx := input_ctx; hash := input_hash)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `okm` | `uint8_t *` | Параметр исходного C-объявления. |
-| `okm_size` | `size_t` | Параметр исходного C-объявления. |
-| `ikm` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `ikm_size` | `size_t` | Параметр исходного C-объявления. |
-| `salt` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `salt_size` | `size_t` | Параметр исходного C-объявления. |
-| `info` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `info_size` | `size_t` | Параметр исходного C-объявления. |
+| `okm` | `@c.uint8_t` | — |
+| `okm_size` | `size_t` | — |
+| `ikm` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `ikm_size` | `size_t` | — |
+| `salt` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `salt_size` | `size_t` | — |
+| `info` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `info_size` | `size_t` | — |
 
 ```c
 void crypto_sha512_hkdf ( uint8_t * okm , size_t okm_size , const uint8_t * ikm , size_t ikm_size , const uint8_t * salt , size_t salt_size , const uint8_t * info , size_t info_size )
@@ -1301,10 +1303,10 @@ void crypto_sha512_hkdf ( uint8_t * okm , size_t okm_size , const uint8_t * ikm 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_sha512_hkdf`](../crypto.lm2#L24169):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_hkdf(okm := input_okm; okm_size := input_okm_size; ikm := input_ikm; ikm_size := input_ikm_size; salt := input_salt; salt_size := input_salt_size; info := input_info; info_size := input_info_size)
+crypto\monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ikm_size input_salt input_salt_size input_info input_info_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1319,14 +1321,14 @@ crypto\monocypher\crypto_sha512_hkdf(okm := input_okm; okm_size := input_okm_siz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `okm` | `uint8_t *` | Параметр исходного C-объявления. |
-| `okm_size` | `size_t` | Параметр исходного C-объявления. |
-| `prk` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `prk_size` | `size_t` | Параметр исходного C-объявления. |
-| `info` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `info_size` | `size_t` | Параметр исходного C-объявления. |
+| `okm` | `@c.uint8_t` | — |
+| `okm_size` | `size_t` | — |
+| `prk` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `prk_size` | `size_t` | — |
+| `info` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `info_size` | `size_t` | — |
 
 ```c
 void crypto_sha512_hkdf_expand ( uint8_t * okm , size_t okm_size , const uint8_t * prk , size_t prk_size , const uint8_t * info , size_t info_size )
@@ -1334,10 +1336,10 @@ void crypto_sha512_hkdf_expand ( uint8_t * okm , size_t okm_size , const uint8_t
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_sha512_hkdf_expand`](../crypto.lm2#L24221):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_hkdf_expand(okm := input_okm; okm_size := input_okm_size; prk := input_prk; prk_size := input_prk_size; info := input_info; info_size := input_info_size)
+crypto\monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk input_prk_size input_info input_info_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1352,13 +1354,13 @@ crypto\monocypher\crypto_sha512_hkdf_expand(okm := input_okm; okm_size := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hmac` | `uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `key` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `key_size` | `size_t` | Параметр исходного C-объявления. |
-| `message` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `message_size` | `size_t` | Параметр исходного C-объявления. |
+| `hmac` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `key_size` | `size_t` | — |
+| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message_size` | `size_t` | — |
 
 ```c
 void crypto_sha512_hmac ( uint8_t hmac [ 64 ] , const uint8_t * key , size_t key_size , const uint8_t * message , size_t message_size )
@@ -1366,10 +1368,10 @@ void crypto_sha512_hmac ( uint8_t hmac [ 64 ] , const uint8_t * key , size_t key
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_sha512_hmac`](../crypto.lm2#L23761):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_hmac(hmac := input_hmac; key := input_key; key_size := input_key_size; message := input_message; message_size := input_message_size)
+crypto\monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_message input_message_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1384,10 +1386,10 @@ crypto\monocypher\crypto_sha512_hmac(hmac := input_hmac; key := input_key; key_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_sha512_hmac_ctx *` | Параметр исходного C-объявления. |
-| `hmac` | `uint8_t [ 64 ]` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_sha512_hmac_ctx` | — |
+| `hmac` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
 
 ```c
 void crypto_sha512_hmac_final ( crypto_sha512_hmac_ctx * ctx , uint8_t hmac [ 64 ] )
@@ -1395,10 +1397,10 @@ void crypto_sha512_hmac_final ( crypto_sha512_hmac_ctx * ctx , uint8_t hmac [ 64
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_sha512_hmac_final`](../crypto.lm2#L23999):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_hmac_final(ctx := input_ctx; hmac := input_hmac)
+crypto\monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1413,11 +1415,11 @@ crypto\monocypher\crypto_sha512_hmac_final(ctx := input_ctx; hmac := input_hmac)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_sha512_hmac_ctx *` | Параметр исходного C-объявления. |
-| `key` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `key_size` | `size_t` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_sha512_hmac_ctx` | — |
+| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `key_size` | `size_t` | — |
 
 ```c
 void crypto_sha512_hmac_init ( crypto_sha512_hmac_ctx * ctx , const uint8_t * key , size_t key_size )
@@ -1425,10 +1427,10 @@ void crypto_sha512_hmac_init ( crypto_sha512_hmac_ctx * ctx , const uint8_t * ke
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_sha512_hmac_init`](../crypto.lm2#L23976):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_hmac_init(ctx := input_ctx; key := input_key; key_size := input_key_size)
+crypto\monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1443,11 +1445,11 @@ crypto\monocypher\crypto_sha512_hmac_init(ctx := input_ctx; key := input_key; ke
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_sha512_hmac_ctx *` | Параметр исходного C-объявления. |
-| `message` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `message_size` | `size_t` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_sha512_hmac_ctx` | — |
+| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message_size` | `size_t` | — |
 
 ```c
 void crypto_sha512_hmac_update ( crypto_sha512_hmac_ctx * ctx , const uint8_t * message , size_t message_size )
@@ -1455,10 +1457,10 @@ void crypto_sha512_hmac_update ( crypto_sha512_hmac_ctx * ctx , const uint8_t * 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_sha512_hmac_update`](../crypto.lm2#L23988):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_hmac_update(ctx := input_ctx; message := input_message; message_size := input_message_size)
+crypto\monocypher\crypto_sha512_hmac_update(input_ctx input_message input_message_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1473,9 +1475,9 @@ crypto\monocypher\crypto_sha512_hmac_update(ctx := input_ctx; message := input_m
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_sha512_ctx *` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_sha512_ctx` | — |
 
 ```c
 void crypto_sha512_init ( crypto_sha512_ctx * ctx )
@@ -1485,10 +1487,10 @@ SHA 512 -------
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_sha512_init`](../crypto.lm2#L24231):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_init(ctx := input_ctx)
+crypto\monocypher\crypto_sha512_init(input_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1501,11 +1503,11 @@ crypto\monocypher\crypto_sha512_init(ctx := input_ctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `crypto_sha512_ctx *` | Параметр исходного C-объявления. |
-| `message` | `const uint8_t *` | Параметр исходного C-объявления. |
-| `message_size` | `size_t` | Параметр исходного C-объявления. |
+| `ctx` | `@c.crypto_sha512_ctx` | — |
+| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message_size` | `size_t` | — |
 
 ```c
 void crypto_sha512_update ( crypto_sha512_ctx * ctx , const uint8_t * message , size_t message_size )
@@ -1513,10 +1515,10 @@ void crypto_sha512_update ( crypto_sha512_ctx * ctx , const uint8_t * message , 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_sha512_update`](../crypto.lm2#L23952):**
 
 ```lm2
-crypto\monocypher\crypto_sha512_update(ctx := input_ctx; message := input_message; message_size := input_message_size)
+crypto\monocypher\crypto_sha512_update(input_ctx input_message input_message_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1531,10 +1533,10 @@ crypto\monocypher\crypto_sha512_update(ctx := input_ctx; message := input_messag
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const uint8_t [ 16 ]` | Параметр исходного C-объявления. |
-| `b` | `const uint8_t [ 16 ]` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962` | — |
+| `b` | `c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962` | — |
 
 ```c
 int crypto_verify16 ( const uint8_t a [ 16 ] , const uint8_t b [ 16 ] )
@@ -1542,10 +1544,10 @@ int crypto_verify16 ( const uint8_t a [ 16 ] , const uint8_t b [ 16 ] )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_verify16`](../crypto.lm2#L23403):**
 
 ```lm2
-crypto\monocypher\crypto_verify16(a := input_a; b := input_b)
+crypto\monocypher\crypto_verify16(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1560,10 +1562,10 @@ crypto\monocypher\crypto_verify16(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `b` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `b` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 int crypto_verify32 ( const uint8_t a [ 32 ] , const uint8_t b [ 32 ] )
@@ -1571,10 +1573,10 @@ int crypto_verify32 ( const uint8_t a [ 32 ] , const uint8_t b [ 32 ] )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_verify32`](../crypto.lm2#L23415):**
 
 ```lm2
-crypto\monocypher\crypto_verify32(a := input_a; b := input_b)
+crypto\monocypher\crypto_verify32(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1589,10 +1591,10 @@ crypto\monocypher\crypto_verify32(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const uint8_t [ 64 ]` | Параметр исходного C-объявления. |
-| `b` | `const uint8_t [ 64 ]` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
+| `b` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
 
 ```c
 int crypto_verify64 ( const uint8_t a [ 64 ] , const uint8_t b [ 64 ] )
@@ -1600,10 +1602,10 @@ int crypto_verify64 ( const uint8_t a [ 64 ] , const uint8_t b [ 64 ] )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_verify64`](../crypto.lm2#L23427):**
 
 ```lm2
-crypto\monocypher\crypto_verify64(a := input_a; b := input_b)
+crypto\monocypher\crypto_verify64(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1618,10 +1620,10 @@ crypto\monocypher\crypto_verify64(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `secret` | `void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `secret` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 void crypto_wipe ( void * secret , size_t size )
@@ -1629,10 +1631,10 @@ void crypto_wipe ( void * secret , size_t size )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_wipe`](../crypto.lm2#L23772):**
 
 ```lm2
-crypto\monocypher\crypto_wipe(secret := input_secret; size := input_size)
+crypto\monocypher\crypto_wipe(input_secret input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1647,11 +1649,11 @@ crypto\monocypher\crypto_wipe(secret := input_secret; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `raw_shared_secret` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `your_secret_key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `their_public_key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `raw_shared_secret` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `your_secret_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `their_public_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 void crypto_x25519 ( uint8_t raw_shared_secret [ 32 ] , const uint8_t your_secret_key [ 32 ] , const uint8_t their_public_key [ 32 ] )
@@ -1659,10 +1661,10 @@ void crypto_x25519 ( uint8_t raw_shared_secret [ 32 ] , const uint8_t your_secre
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_x25519`](../crypto.lm2#L23643):**
 
 ```lm2
-crypto\monocypher\crypto_x25519(raw_shared_secret := input_raw_shared_secret; your_secret_key := input_your_secret_key; their_public_key := input_their_public_key)
+crypto\monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key input_their_public_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1677,10 +1679,10 @@ crypto\monocypher\crypto_x25519(raw_shared_secret := input_raw_shared_secret; yo
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `sk` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `pk` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `sk` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 void crypto_x25519_dirty_fast ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
@@ -1688,10 +1690,10 @@ void crypto_x25519_dirty_fast ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_x25519_dirty_fast`](../crypto.lm2#L23566):**
 
 ```lm2
-crypto\monocypher\crypto_x25519_dirty_fast(pk := input_pk; sk := input_sk)
+crypto\monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1706,10 +1708,10 @@ crypto\monocypher\crypto_x25519_dirty_fast(pk := input_pk; sk := input_sk)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `sk` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `pk` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `sk` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 void crypto_x25519_dirty_small ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
@@ -1719,10 +1721,10 @@ void crypto_x25519_dirty_small ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_x25519_dirty_small`](../crypto.lm2#L23573):**
 
 ```lm2
-crypto\monocypher\crypto_x25519_dirty_small(pk := input_pk; sk := input_sk)
+crypto\monocypher\crypto_x25519_dirty_small(input_pk input_sk)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1735,11 +1737,11 @@ crypto\monocypher\crypto_x25519_dirty_small(pk := input_pk; sk := input_sk)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blind_salt` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `private_key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `curve_point` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `blind_salt` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `private_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `curve_point` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 void crypto_x25519_inverse ( uint8_t blind_salt [ 32 ] , const uint8_t private_key [ 32 ] , const uint8_t curve_point [ 32 ] )
@@ -1749,10 +1751,10 @@ void crypto_x25519_inverse ( uint8_t blind_salt [ 32 ] , const uint8_t private_k
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_x25519_inverse`](../crypto.lm2#L23631):**
 
 ```lm2
-crypto\monocypher\crypto_x25519_inverse(blind_salt := input_blind_salt; private_key := input_private_key; curve_point := input_curve_point)
+crypto\monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input_curve_point)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1765,10 +1767,10 @@ crypto\monocypher\crypto_x25519_inverse(blind_salt := input_blind_salt; private_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `public_key` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `secret_key` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `public_key` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `secret_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 void crypto_x25519_public_key ( uint8_t public_key [ 32 ] , const uint8_t secret_key [ 32 ] )
@@ -1781,10 +1783,10 @@ key exchange (X-25519) ----------------------
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_x25519_public_key`](../crypto.lm2#L23594):**
 
 ```lm2
-crypto\monocypher\crypto_x25519_public_key(public_key := input_public_key; secret_key := input_secret_key)
+crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1797,10 +1799,10 @@ crypto\monocypher\crypto_x25519_public_key(public_key := input_public_key; secre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `eddsa` | `uint8_t [ 32 ]` | Параметр исходного C-объявления. |
-| `x25519` | `const uint8_t [ 32 ]` | Параметр исходного C-объявления. |
+| `eddsa` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `x25519` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
 
 ```c
 void crypto_x25519_to_eddsa ( uint8_t eddsa [ 32 ] , const uint8_t x25519 [ 32 ] )
@@ -1810,10 +1812,10 @@ void crypto_x25519_to_eddsa ( uint8_t eddsa [ 32 ] , const uint8_t x25519 [ 32 ]
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`crypto_x25519_to_eddsa`](../crypto.lm2#L23545):**
 
 ```lm2
-crypto\monocypher\crypto_x25519_to_eddsa(eddsa := input_eddsa; x25519 := input_x25519)
+crypto\monocypher\crypto_x25519_to_eddsa(input_eddsa input_x25519)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

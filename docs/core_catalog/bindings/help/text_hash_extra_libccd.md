@@ -4,15 +4,17 @@ Pinned source version: `2.0 in upstream CMake; pinned upstream commit`. License:
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_18caf5ebfbf9e9b5"></a>
 ## `ccdEq`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `ccd_real_t` | Parameter of the source C declaration. |
-| `b` | `ccd_real_t` | Parameter of the source C declaration. |
+| `a` | `c.ccd_real_t` | — |
+| `b` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline int ccdEq ( ccd_real_t a , ccd_real_t b )
@@ -22,10 +24,10 @@ Returns true if a and b equal. *
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape:**
+**Call shape [`ccdEq`](../geo.lm2#L1109):**
 
 ```lm2
-geo\collision\libccd\ccdEq(a := input_a; b := input_b)
+geo\collision\libccd\ccdEq(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -38,11 +40,11 @@ Source: [vec3.h:109](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `o1` | `const void *` | Parameter of the source C declaration. |
-| `o2` | `const void *` | Parameter of the source C declaration. |
-| `dir` | `ccd_vec3_t *` | Parameter of the source C declaration. |
+| `o1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `o2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `dir` | `@c.ccd_vec3_t` | — |
 
 ```c
 CCD_EXPORT void ccdFirstDirDefault ( const void * o1 , const void * o2 , ccd_vec3_t * dir )
@@ -52,10 +54,10 @@ Default first direction.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`ccdFirstDirDefault`](../geo.lm2#L1250):**
 
 ```lm2
-geo\collision\libccd\ccdFirstDirDefault(o1 := input_o1; o2 := input_o2; dir := input_dir)
+geo\collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -68,11 +70,11 @@ Source: [ccd.h:72](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `const void *` | Parameter of the source C declaration. |
-| `obj2` | `const void *` | Parameter of the source C declaration. |
-| `ccd` | `const ccd_t *` | Parameter of the source C declaration. |
+| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
 
 ```c
 CCD_EXPORT int ccdGJKIntersect ( const void * obj1 , const void * obj2 , const ccd_t * ccd )
@@ -82,10 +84,10 @@ Returns true if two given objects interest.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ccdGJKIntersect`](../geo.lm2#L1265):**
 
 ```lm2
-geo\collision\libccd\ccdGJKIntersect(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd)
+geo\collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -98,14 +100,14 @@ Source: [ccd.h:93](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `const void *` | Parameter of the source C declaration. |
-| `obj2` | `const void *` | Parameter of the source C declaration. |
-| `ccd` | `const ccd_t *` | Parameter of the source C declaration. |
-| `depth` | `ccd_real_t *` | Parameter of the source C declaration. |
-| `dir` | `ccd_vec3_t *` | Parameter of the source C declaration. |
-| `pos` | `ccd_vec3_t *` | Parameter of the source C declaration. |
+| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
+| `depth` | `@c.ccd_real_t` | — |
+| `dir` | `@c.ccd_vec3_t` | — |
+| `pos` | `@c.ccd_vec3_t` | — |
 
 ```c
 CCD_EXPORT int ccdGJKPenetration ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_real_t * depth , ccd_vec3_t * dir , ccd_vec3_t * pos )
@@ -122,10 +124,10 @@ If memory allocation fails -2 is returned.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ccdGJKPenetration`](../geo.lm2#L1315):**
 
 ```lm2
-geo\collision\libccd\ccdGJKPenetration(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; depth := input_depth; dir := input_dir; pos := input_pos)
+geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -138,12 +140,12 @@ Source: [ccd.h:110](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `const void *` | Parameter of the source C declaration. |
-| `obj2` | `const void *` | Parameter of the source C declaration. |
-| `ccd` | `const ccd_t *` | Parameter of the source C declaration. |
-| `sep` | `ccd_vec3_t *` | Parameter of the source C declaration. |
+| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
+| `sep` | `@c.ccd_vec3_t` | — |
 
 ```c
 CCD_EXPORT int ccdGJKSeparate ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_vec3_t * sep )
@@ -153,10 +155,10 @@ This function computes separation vector of two objects. Separation vector is mi
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ccdGJKSeparate`](../geo.lm2#L1292):**
 
 ```lm2
-geo\collision\libccd\ccdGJKSeparate(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; sep := input_sep)
+geo\collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,9 +171,9 @@ Source: [ccd.h:99](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `val` | `ccd_real_t` | Parameter of the source C declaration. |
+| `val` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline int ccdIsZero ( ccd_real_t val )
@@ -181,10 +183,10 @@ Returns true if val is zero. *
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape:**
+**Call shape [`ccdIsZero`](../geo.lm2#L1119):**
 
 ```lm2
-geo\collision\libccd\ccdIsZero(val := input_val)
+geo\collision\libccd\ccdIsZero(input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -197,11 +199,11 @@ Source: [vec3.h:107](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `const void *` | Parameter of the source C declaration. |
-| `obj2` | `const void *` | Parameter of the source C declaration. |
-| `ccd` | `const ccd_t *` | Parameter of the source C declaration. |
+| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
 
 ```c
 CCD_EXPORT int ccdMPRIntersect ( const void * obj1 , const void * obj2 , const ccd_t * ccd )
@@ -211,10 +213,10 @@ Returns true if two given objects intersect - MPR algorithm is used.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ccdMPRIntersect`](../geo.lm2#L1273):**
 
 ```lm2
-geo\collision\libccd\ccdMPRIntersect(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd)
+geo\collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -227,14 +229,14 @@ Source: [ccd.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `obj1` | `const void *` | Parameter of the source C declaration. |
-| `obj2` | `const void *` | Parameter of the source C declaration. |
-| `ccd` | `const ccd_t *` | Parameter of the source C declaration. |
-| `depth` | `ccd_real_t *` | Parameter of the source C declaration. |
-| `dir` | `ccd_vec3_t *` | Parameter of the source C declaration. |
-| `pos` | `ccd_vec3_t *` | Parameter of the source C declaration. |
+| `obj1` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `obj2` | `c.lmx_text_hash_extra_libccd_readonly_void_42ce094fb7` | — |
+| `ccd` | `c.lmx_text_hash_extra_libccd_readonly_ccd_t_fddb32579d` | — |
+| `depth` | `@c.ccd_real_t` | — |
+| `dir` | `@c.ccd_vec3_t` | — |
+| `pos` | `@c.ccd_vec3_t` | — |
 
 ```c
 CCD_EXPORT int ccdMPRPenetration ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_real_t * depth , ccd_vec3_t * dir , ccd_vec3_t * pos )
@@ -249,10 +251,10 @@ Returns 0 if obj1 and obj2 intersect, otherwise -1 is returned.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`ccdMPRPenetration`](../geo.lm2#L1328):**
 
 ```lm2
-geo\collision\libccd\ccdMPRPenetration(obj1 := input_obj1; obj2 := input_obj2; ccd := input_ccd; depth := input_depth; dir := input_dir; pos := input_pos)
+geo\collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -265,10 +267,10 @@ Source: [ccd.h:134](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `ccd_quat_t *` | Parameter of the source C declaration. |
-| `src` | `const ccd_quat_t *` | Parameter of the source C declaration. |
+| `dest` | `@c.ccd_quat_t` | — |
+| `src` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline void ccdQuatCopy ( ccd_quat_t * dest , const ccd_quat_t * src )
@@ -276,10 +278,10 @@ _ccd_inline void ccdQuatCopy ( ccd_quat_t * dest , const ccd_quat_t * src )
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdQuatCopy`](../geo.lm2#L1410):**
 
 ```lm2
-geo\collision\libccd\ccdQuatCopy(dest := input_dest; src := input_src)
+geo\collision\libccd\ccdQuatCopy(input_dest input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -294,9 +296,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Parameter of the source C declaration. |
+| `q` | `@c.ccd_quat_t` | — |
 
 ```c
 _ccd_inline int ccdQuatInvert ( ccd_quat_t * q )
@@ -306,10 +308,10 @@ Inverts quaternion. Returns 0 on success.
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape:**
+**Call shape [`ccdQuatInvert`](../geo.lm2#L1531):**
 
 ```lm2
-geo\collision\libccd\ccdQuatInvert(q := input_q)
+geo\collision\libccd\ccdQuatInvert(input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -322,10 +324,10 @@ Source: [quat.h:60](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `ccd_quat_t *` | Parameter of the source C declaration. |
-| `src` | `const ccd_quat_t *` | Parameter of the source C declaration. |
+| `dest` | `@c.ccd_quat_t` | — |
+| `src` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline int ccdQuatInvert2 ( ccd_quat_t * dest , const ccd_quat_t * src )
@@ -333,10 +335,10 @@ _ccd_inline int ccdQuatInvert2 ( ccd_quat_t * dest , const ccd_quat_t * src )
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape:**
+**Call shape [`ccdQuatInvert2`](../geo.lm2#L1399):**
 
 ```lm2
-geo\collision\libccd\ccdQuatInvert2(dest := input_dest; src := input_src)
+geo\collision\libccd\ccdQuatInvert2(input_dest input_src)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -351,9 +353,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `const ccd_quat_t *` | Parameter of the source C declaration. |
+| `q` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdQuatLen ( const ccd_quat_t * q )
@@ -361,10 +363,10 @@ _ccd_inline ccd_real_t ccdQuatLen ( const ccd_quat_t * q )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape:**
+**Call shape [`ccdQuatLen`](../geo.lm2#L1135):**
 
 ```lm2
-geo\collision\libccd\ccdQuatLen(q := input_q)
+geo\collision\libccd\ccdQuatLen(input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -379,9 +381,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `const ccd_quat_t *` | Parameter of the source C declaration. |
+| `q` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdQuatLen2 ( const ccd_quat_t * q )
@@ -391,10 +393,10 @@ _ccd_inline ccd_real_t ccdQuatLen2 ( const ccd_quat_t * q )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape:**
+**Call shape [`ccdQuatLen2`](../geo.lm2#L1141):**
 
 ```lm2
-geo\collision\libccd\ccdQuatLen2(q := input_q)
+geo\collision\libccd\ccdQuatLen2(input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -407,10 +409,10 @@ Source: [quat.h:74](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Parameter of the source C declaration. |
-| `q2` | `const ccd_quat_t *` | Parameter of the source C declaration. |
+| `q` | `@c.ccd_quat_t` | — |
+| `q2` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline void ccdQuatMul ( ccd_quat_t * q , const ccd_quat_t * q2 )
@@ -420,10 +422,10 @@ q = q * q2
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdQuatMul`](../geo.lm2#L1422):**
 
 ```lm2
-geo\collision\libccd\ccdQuatMul(q := input_q; q2 := input_q2)
+geo\collision\libccd\ccdQuatMul(input_q input_q2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -436,11 +438,11 @@ Source: [quat.h:49](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Parameter of the source C declaration. |
-| `a` | `const ccd_quat_t *` | Parameter of the source C declaration. |
-| `b` | `const ccd_quat_t *` | Parameter of the source C declaration. |
+| `q` | `@c.ccd_quat_t` | — |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline void ccdQuatMul2 ( ccd_quat_t * q , const ccd_quat_t * a , const ccd_quat_t * b )
@@ -450,10 +452,10 @@ q = a * b
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdQuatMul2`](../geo.lm2#L1387):**
 
 ```lm2
-geo\collision\libccd\ccdQuatMul2(q := input_q; a := input_a; b := input_b)
+geo\collision\libccd\ccdQuatMul2(input_q input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -466,9 +468,9 @@ Source: [quat.h:54](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Parameter of the source C declaration. |
+| `q` | `@c.ccd_quat_t` | — |
 
 ```c
 _ccd_inline int ccdQuatNormalize ( ccd_quat_t * q )
@@ -476,10 +478,10 @@ _ccd_inline int ccdQuatNormalize ( ccd_quat_t * q )
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape:**
+**Call shape [`ccdQuatNormalize`](../geo.lm2#L1536):**
 
 ```lm2
-geo\collision\libccd\ccdQuatNormalize(q := input_q)
+geo\collision\libccd\ccdQuatNormalize(input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -494,10 +496,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `ccd_vec3_t *` | Parameter of the source C declaration. |
-| `q` | `const ccd_quat_t *` | Parameter of the source C declaration. |
+| `v` | `@c.ccd_vec3_t` | — |
+| `q` | `c.lmx_text_hash_extra_libccd_readonly_ccd_quat_t_ed83a085f0` | — |
 
 ```c
 _ccd_inline void ccdQuatRotVec ( ccd_vec3_t * v , const ccd_quat_t * q )
@@ -507,10 +509,10 @@ Rotate vector v by quaternion q.
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdQuatRotVec`](../geo.lm2#L1464):**
 
 ```lm2
-geo\collision\libccd\ccdQuatRotVec(v := input_v; q := input_q)
+geo\collision\libccd\ccdQuatRotVec(input_v input_q)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -523,10 +525,10 @@ Source: [quat.h:68](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Parameter of the source C declaration. |
-| `k` | `ccd_real_t` | Parameter of the source C declaration. |
+| `q` | `@c.ccd_quat_t` | — |
+| `k` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline void ccdQuatScale ( ccd_quat_t * q , ccd_real_t k )
@@ -534,10 +536,10 @@ _ccd_inline void ccdQuatScale ( ccd_quat_t * q , ccd_real_t k )
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdQuatScale`](../geo.lm2#L1340):**
 
 ```lm2
-geo\collision\libccd\ccdQuatScale(q := input_q; k := input_k)
+geo\collision\libccd\ccdQuatScale(input_q input_k)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -552,13 +554,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Parameter of the source C declaration. |
-| `x` | `ccd_real_t` | Parameter of the source C declaration. |
-| `y` | `ccd_real_t` | Parameter of the source C declaration. |
-| `z` | `ccd_real_t` | Parameter of the source C declaration. |
-| `w` | `ccd_real_t` | Parameter of the source C declaration. |
+| `q` | `@c.ccd_quat_t` | — |
+| `x` | `c.ccd_real_t` | — |
+| `y` | `c.ccd_real_t` | — |
+| `z` | `c.ccd_real_t` | — |
+| `w` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline void ccdQuatSet ( ccd_quat_t * q , ccd_real_t x , ccd_real_t y , ccd_real_t z , ccd_real_t w )
@@ -566,10 +568,10 @@ _ccd_inline void ccdQuatSet ( ccd_quat_t * q , ccd_real_t x , ccd_real_t y , ccd
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdQuatSet`](../geo.lm2#L1358):**
 
 ```lm2
-geo\collision\libccd\ccdQuatSet(q := input_q; x := input_x; y := input_y; z := input_z; w := input_w)
+geo\collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -584,11 +586,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `q` | `ccd_quat_t *` | Parameter of the source C declaration. |
-| `angle` | `ccd_real_t` | Parameter of the source C declaration. |
-| `axis` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
+| `q` | `@c.ccd_quat_t` | — |
+| `angle` | `c.ccd_real_t` | — |
+| `axis` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline void ccdQuatSetAngleAxis ( ccd_quat_t * q , ccd_real_t angle , const ccd_vec3_t * axis )
@@ -596,10 +598,10 @@ _ccd_inline void ccdQuatSetAngleAxis ( ccd_quat_t * q , ccd_real_t angle , const
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdQuatSetAngleAxis`](../geo.lm2#L1372):**
 
 ```lm2
-geo\collision\libccd\ccdQuatSetAngleAxis(q := input_q; angle := input_angle; axis := input_axis)
+geo\collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -614,9 +616,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `val` | `ccd_real_t` | Parameter of the source C declaration. |
+| `val` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline int ccdSign ( ccd_real_t val )
@@ -626,10 +628,10 @@ Returns sign of value.
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape:**
+**Call shape [`ccdSign`](../geo.lm2#L1125):**
 
 ```lm2
-geo\collision\libccd\ccdSign(val := input_val)
+geo\collision\libccd\ccdSign(input_val)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -642,10 +644,10 @@ Source: [vec3.h:105](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `ccd_vec3_t *` | Parameter of the source C declaration. |
-| `w` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
+| `v` | `@c.ccd_vec3_t` | — |
+| `w` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline void ccdVec3Add ( ccd_vec3_t * v , const ccd_vec3_t * w )
@@ -655,10 +657,10 @@ Adds coordinates of vector w to vector v. v = v + w
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdVec3Add`](../geo.lm2#L1477):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Add(v := input_v; w := input_w)
+geo\collision\libccd\ccdVec3Add(input_v input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -671,10 +673,10 @@ Source: [vec3.h:151](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `ccd_vec3_t *` | Parameter of the source C declaration. |
-| `w` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
+| `v` | `@c.ccd_vec3_t` | — |
+| `w` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline void ccdVec3Copy ( ccd_vec3_t * v , const ccd_vec3_t * w )
@@ -684,10 +686,10 @@ v = w
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdVec3Copy`](../geo.lm2#L1484):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Copy(v := input_v; w := input_w)
+geo\collision\libccd\ccdVec3Copy(input_v input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -700,11 +702,11 @@ Source: [vec3.h:141](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `ccd_vec3_t *` | Parameter of the source C declaration. |
-| `a` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
-| `b` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
+| `d` | `@c.ccd_vec3_t` | — |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline void ccdVec3Cross ( ccd_vec3_t * d , const ccd_vec3_t * a , const ccd_vec3_t * b )
@@ -714,10 +716,10 @@ Cross product: d = a x b.
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdVec3Cross`](../geo.lm2#L1506):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Cross(d := input_d; a := input_a; b := input_b)
+geo\collision\libccd\ccdVec3Cross(input_d input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -730,10 +732,10 @@ Source: [vec3.h:177](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
-| `b` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Dist2 ( const ccd_vec3_t * a , const ccd_vec3_t * b )
@@ -743,10 +745,10 @@ Returns distance between a and b.
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape:**
+**Call shape [`ccdVec3Dist2`](../geo.lm2#L1154):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Dist2(a := input_a; b := input_b)
+geo\collision\libccd\ccdVec3Dist2(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -759,10 +761,10 @@ Source: [vec3.h:133](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
-| `b` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Dot ( const ccd_vec3_t * a , const ccd_vec3_t * b )
@@ -772,10 +774,10 @@ Dot product of two vectors.
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape:**
+**Call shape [`ccdVec3Dot`](../geo.lm2#L1161):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Dot(a := input_a; b := input_b)
+geo\collision\libccd\ccdVec3Dot(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -788,10 +790,10 @@ Source: [vec3.h:172](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
-| `b` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline int ccdVec3Eq ( const ccd_vec3_t * a , const ccd_vec3_t * b )
@@ -801,10 +803,10 @@ Returns true if a and b equal.
 
 **Native result:** `_ccd_inline int`.
 
-**Call shape:**
+**Call shape [`ccdVec3Eq`](../geo.lm2#L1173):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Eq(a := input_a; b := input_b)
+geo\collision\libccd\ccdVec3Eq(input_a input_b)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -817,9 +819,9 @@ Source: [vec3.h:123](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
+| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Len2 ( const ccd_vec3_t * v )
@@ -829,10 +831,10 @@ Returns squared length of vector.
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape:**
+**Call shape [`ccdVec3Len2`](../geo.lm2#L1183):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Len2(v := input_v)
+geo\collision\libccd\ccdVec3Len2(input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -845,9 +847,9 @@ Source: [vec3.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `ccd_vec3_t *` | Parameter of the source C declaration. |
+| `d` | `@c.ccd_vec3_t` | — |
 
 ```c
 _ccd_inline void ccdVec3Normalize ( ccd_vec3_t * d )
@@ -857,10 +859,10 @@ Normalizes given vector to unit length.
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdVec3Normalize`](../geo.lm2#L1547):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Normalize(d := input_d)
+geo\collision\libccd\ccdVec3Normalize(input_d)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -873,12 +875,12 @@ Source: [vec3.h:166](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `P` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
-| `a` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
-| `b` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
-| `witness` | `ccd_vec3_t *` | Parameter of the source C declaration. |
+| `P` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `witness` | `@c.ccd_vec3_t` | — |
 
 ```c
 CCD_EXPORT ccd_real_t ccdVec3PointSegmentDist2 ( const ccd_vec3_t * P , const ccd_vec3_t * a , const ccd_vec3_t * b , ccd_vec3_t * witness )
@@ -888,10 +890,10 @@ Returns distance^2 of point P to segment ab. If witness is non-NULL it is filled
 
 **Native result:** `ccd_real_t`.
 
-**Call shape:**
+**Call shape [`ccdVec3PointSegmentDist2`](../geo.lm2#L1216):**
 
 ```lm2
-geo\collision\libccd\ccdVec3PointSegmentDist2(P := input_P; a := input_a; b := input_b; witness := input_witness)
+geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witness)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -904,13 +906,13 @@ Source: [vec3.h:183](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `P` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
-| `a` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
-| `b` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
-| `c` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
-| `witness` | `ccd_vec3_t *` | Parameter of the source C declaration. |
+| `P` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `a` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `b` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `c` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `witness` | `@c.ccd_vec3_t` | — |
 
 ```c
 CCD_EXPORT ccd_real_t ccdVec3PointTriDist2 ( const ccd_vec3_t * P , const ccd_vec3_t * a , const ccd_vec3_t * b , const ccd_vec3_t * c , ccd_vec3_t * witness )
@@ -920,10 +922,10 @@ Returns distance^2 of point P from triangle formed by triplet a, b, c. If witnes
 
 **Native result:** `ccd_real_t`.
 
-**Call shape:**
+**Call shape [`ccdVec3PointTriDist2`](../geo.lm2#L1236):**
 
 ```lm2
-geo\collision\libccd\ccdVec3PointTriDist2(P := input_P; a := input_a; b := input_b; c := input_c; witness := input_witness)
+geo\collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_witness)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -936,10 +938,10 @@ Source: [vec3.h:193](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `ccd_vec3_t *` | Parameter of the source C declaration. |
-| `k` | `ccd_real_t` | Parameter of the source C declaration. |
+| `d` | `@c.ccd_vec3_t` | — |
+| `k` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline void ccdVec3Scale ( ccd_vec3_t * d , ccd_real_t k )
@@ -949,10 +951,10 @@ d = d * k;
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdVec3Scale`](../geo.lm2#L1435):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Scale(d := input_d; k := input_k)
+geo\collision\libccd\ccdVec3Scale(input_d input_k)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -965,12 +967,12 @@ Source: [vec3.h:161](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `ccd_vec3_t *` | Parameter of the source C declaration. |
-| `x` | `ccd_real_t` | Parameter of the source C declaration. |
-| `y` | `ccd_real_t` | Parameter of the source C declaration. |
-| `z` | `ccd_real_t` | Parameter of the source C declaration. |
+| `v` | `@c.ccd_vec3_t` | — |
+| `x` | `c.ccd_real_t` | — |
+| `y` | `c.ccd_real_t` | — |
+| `z` | `c.ccd_real_t` | — |
 
 ```c
 _ccd_inline void ccdVec3Set ( ccd_vec3_t * v , ccd_real_t x , ccd_real_t y , ccd_real_t z )
@@ -978,10 +980,10 @@ _ccd_inline void ccdVec3Set ( ccd_vec3_t * v , ccd_real_t x , ccd_real_t y , ccd
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdVec3Set`](../geo.lm2#L1451):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Set(v := input_v; x := input_x; y := input_y; z := input_z)
+geo\collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -996,10 +998,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `ccd_vec3_t *` | Parameter of the source C declaration. |
-| `w` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
+| `v` | `@c.ccd_vec3_t` | — |
+| `w` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline void ccdVec3Sub ( ccd_vec3_t * v , const ccd_vec3_t * w )
@@ -1009,10 +1011,10 @@ Substracts coordinates of vector w from vector v. v = v - w
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdVec3Sub`](../geo.lm2#L1491):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Sub(v := input_v; w := input_w)
+geo\collision\libccd\ccdVec3Sub(input_v input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1025,11 +1027,11 @@ Source: [vec3.h:146](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `ccd_vec3_t *` | Parameter of the source C declaration. |
-| `v` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
-| `w` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
+| `d` | `@c.ccd_vec3_t` | — |
+| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
+| `w` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline void ccdVec3Sub2 ( ccd_vec3_t * d , const ccd_vec3_t * v , const ccd_vec3_t * w )
@@ -1039,10 +1041,10 @@ d = v - w
 
 **Native result:** `_ccd_inline void`.
 
-**Call shape:**
+**Call shape [`ccdVec3Sub2`](../geo.lm2#L1520):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Sub2(d := input_d; v := input_v; w := input_w)
+geo\collision\libccd\ccdVec3Sub2(input_d input_v input_w)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1055,9 +1057,9 @@ Source: [vec3.h:156](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
+| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdVec3X ( const ccd_vec3_t * v )
@@ -1065,10 +1067,10 @@ _ccd_inline ccd_real_t ccdVec3X ( const ccd_vec3_t * v )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape:**
+**Call shape [`ccdVec3X`](../geo.lm2#L1188):**
 
 ```lm2
-geo\collision\libccd\ccdVec3X(v := input_v)
+geo\collision\libccd\ccdVec3X(input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1083,9 +1085,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
+| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Y ( const ccd_vec3_t * v )
@@ -1093,10 +1095,10 @@ _ccd_inline ccd_real_t ccdVec3Y ( const ccd_vec3_t * v )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape:**
+**Call shape [`ccdVec3Y`](../geo.lm2#L1193):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Y(v := input_v)
+geo\collision\libccd\ccdVec3Y(input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1111,9 +1113,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `const ccd_vec3_t *` | Parameter of the source C declaration. |
+| `v` | `c.lmx_text_hash_extra_libccd_readonly_ccd_vec3_t_e2309729ba` | — |
 
 ```c
 _ccd_inline ccd_real_t ccdVec3Z ( const ccd_vec3_t * v )
@@ -1121,10 +1123,10 @@ _ccd_inline ccd_real_t ccdVec3Z ( const ccd_vec3_t * v )
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
-**Call shape:**
+**Call shape [`ccdVec3Z`](../geo.lm2#L1198):**
 
 ```lm2
-geo\collision\libccd\ccdVec3Z(v := input_v)
+geo\collision\libccd\ccdVec3Z(input_v)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

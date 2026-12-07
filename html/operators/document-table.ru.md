@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L95525) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L95529) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 ## Содержание
 
@@ -30,7 +30,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 | `type_size`, `dst_sizes`, `field_offset`, `dst_offset`, `dst_size`, `field_sizes`, `field_offsets`, `field_type` | Описание записи в памяти: общий размер, байтовые смещения/размеры полей и их типы. Оно связывает последовательность записей в buf с полями таблицы. |
 | `buf`, `dst_buf`, `fill_data` | Данные записей: read заполняет буфер, write/append получает содержимое. Fill_data задаёт заполнение; chunk_size и compress настраивают хранение создаваемой таблицы. |
 
-- [`document\table\H5TBAget_fill`](../../docs/core_catalog/bindings/document.lm2#L95920)
+- [`document\table\H5TBAget_fill`](../../docs/core_catalog/bindings/document.lm2#L95924)
 
   ---------------------------------------------------------- H5TBget_fill() считывает значения заполнения атрибутов таблицы в buffer `dst_buf` для таблицы, указанной `dset_id` и `dset_name`, расположенной в `loc_id.`
 
@@ -44,10 +44,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBAget_fill`](../../docs/core_catalog/bindings/document.lm2#L95924):**
 
   ```lm2
-  document\table\hdf5\H5TBAget_fill(loc_id := input_loc_id; dset_name := input_dset_name; dset_id := input_dset_id; dst_buf := input_dst_buf)
+  document\table\hdf5\H5TBAget_fill(input_loc_id input_dset_name input_dset_id input_dst_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -56,7 +56,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca358577df2c63d6).
 
-- [`document\table\H5TBAget_title`](../../docs/core_catalog/bindings/document.lm2#L95998)
+- [`document\table\H5TBAget_title`](../../docs/core_catalog/bindings/document.lm2#L96002)
 
   ------------------------------------------------------------------------- H5TBget_title() возвращает заголовок таблицы, идентифицированной `loc_id`, в buffer `table_title.`
 
@@ -68,10 +68,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBAget_title`](../../docs/core_catalog/bindings/document.lm2#L96002):**
 
   ```lm2
-  document\table\hdf5\H5TBAget_title(loc_id := input_loc_id; table_title := input_table_title)
+  document\table\hdf5\H5TBAget_title(input_loc_id input_table_title)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -80,7 +80,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_922e0df6f22b67f8).
 
-- [`document\table\H5TBdelete_field`](../../docs/core_catalog/bindings/document.lm2#L95543)
+- [`document\table\H5TBdelete_field`](../../docs/core_catalog/bindings/document.lm2#L95547)
 
   ------------------------------------------------------------------------- H5TBdelete_field() удаляет field с именем `field_name` из таблицы `dset_name.` Примечание: эта function требует, чтобы таблица была заново создана и переписана полностью, и это может привести к появлению некоторого неиспользуемого пространства в файле, а также может занять много времени, если таблица большая.
 
@@ -92,10 +92,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBdelete_field`](../../docs/core_catalog/bindings/document.lm2#L95547):**
 
   ```lm2
-  document\table\hdf5\H5TBdelete_field(loc_id := input_loc_id; dset_name := input_dset_name; field_name := input_field_name)
+  document\table\hdf5\H5TBdelete_field(input_loc_id input_dset_name input_field_name)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -104,7 +104,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b5aebd550a1f3dde).
 
-- [`document\table\H5TBget_field_info`](../../docs/core_catalog/bindings/document.lm2#L95814)
+- [`document\table\H5TBget_field_info`](../../docs/core_catalog/bindings/document.lm2#L95818)
 
   ---------------------------------------------------------- H5TBget_field_info() получает информацию о dataset с именем `dset_name`, прикрепленном к object, указанному идентификатором `loc_id.`.
 
@@ -116,10 +116,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBget_field_info`](../../docs/core_catalog/bindings/document.lm2#L95818):**
 
   ```lm2
-  document\table\hdf5\H5TBget_field_info(loc_id := input_loc_id; dset_name := input_dset_name; field_names := input_field_names; field_sizes := input_field_sizes; field_offsets := input_field_offsets; type_size := input_type_size)
+  document\table\hdf5\H5TBget_field_info(input_loc_id input_dset_name input_field_names input_field_sizes input_field_offsets input_type_size)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,7 +128,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e449f75908d025a9).
 
-- [`document\table\H5TBget_table_info`](../../docs/core_catalog/bindings/document.lm2#L95587)
+- [`document\table\H5TBget_table_info`](../../docs/core_catalog/bindings/document.lm2#L95591)
 
   ---------------------------------------------------------- H5TBget_table_info() извлекает измерения таблицы из dataset с именем `dset_name`, прикрепленного к object, указанному идентификатором `loc_id.`.
 
@@ -140,10 +140,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBget_table_info`](../../docs/core_catalog/bindings/document.lm2#L95591):**
 
   ```lm2
-  document\table\hdf5\H5TBget_table_info(loc_id := input_loc_id; dset_name := input_dset_name; nfields := input_nfields; nrecords := input_nrecords)
+  document\table\hdf5\H5TBget_table_info(input_loc_id input_dset_name input_nfields input_nrecords)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -152,7 +152,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c9e6b3eaf3ba7654).
 
-- [`document\table\H5TBinsert_field`](../../docs/core_catalog/bindings/document.lm2#L95649)
+- [`document\table\H5TBinsert_field`](../../docs/core_catalog/bindings/document.lm2#L95653)
 
   ------------------------------------------------------------------------- H5TBinsert_field() вставляет новое field с именем `field_name` в таблицу `dset_name.` Примечание: эта function требует, чтобы таблица была заново создана и перезаписана целиком, и это может привести к появлению некоторого неиспользуемого пространства в файле, а также может занять много времени, если таблица большая.
 
@@ -164,10 +164,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBinsert_field`](../../docs/core_catalog/bindings/document.lm2#L95653):**
 
   ```lm2
-  document\table\hdf5\H5TBinsert_field(loc_id := input_loc_id; dset_name := input_dset_name; field_name := input_field_name; field_type := input_field_type; position := input_position; fill_data := input_fill_data; buf := input_buf)
+  document\table\hdf5\H5TBinsert_field(input_loc_id input_dset_name input_field_name input_field_type input_position input_fill_data input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -176,7 +176,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_62b79a00ec5250d1).
 
-- [`document\table\H5TBread_fields_index`](../../docs/core_catalog/bindings/document.lm2#L95682)
+- [`document\table\H5TBread_fields_index`](../../docs/core_catalog/bindings/document.lm2#L95686)
 
   ------------------------------------------------------------------------- array field_index.) field для чтения H5TBread_fields_index() считывает field, идентифицированные `field_index`, из dataset с именем `dset_name`, прикрепленного к object, указанному идентификатором `loc_id.`.
 
@@ -188,10 +188,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBread_fields_index`](../../docs/core_catalog/bindings/document.lm2#L95686):**
 
   ```lm2
-  document\table\hdf5\H5TBread_fields_index(loc_id := input_loc_id; dset_name := input_dset_name; nfields := input_nfields; field_index := input_field_index; start := input_start; nrecords := input_nrecords; type_size := input_type_size; field_offset := input_field_offset; dst_sizes := input_dst_sizes; buf := input_buf)
+  document\table\hdf5\H5TBread_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -200,7 +200,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6aaf18747b6e8cbf).
 
-- [`document\table\H5TBread_fields_name`](../../docs/core_catalog/bindings/document.lm2#L95713)
+- [`document\table\H5TBread_fields_name`](../../docs/core_catalog/bindings/document.lm2#L95717)
 
   ------------------------------------------------------------------------- H5TBread_fields_name() считывает field, идентифицированные `field_names`, из dataset с именем `dset_name`, прикрепленного к object, указанному идентификатором `loc_id.`.
 
@@ -212,10 +212,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBread_fields_name`](../../docs/core_catalog/bindings/document.lm2#L95717):**
 
   ```lm2
-  document\table\hdf5\H5TBread_fields_name(loc_id := input_loc_id; dset_name := input_dset_name; field_names := input_field_names; start := input_start; nrecords := input_nrecords; type_size := input_type_size; field_offset := input_field_offset; dst_sizes := input_dst_sizes; buf := input_buf)
+  document\table\hdf5\H5TBread_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -224,7 +224,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e8fd141e0202b2ae).
 
-- [`document\table\H5TBread_records`](../../docs/core_catalog/bindings/document.lm2#L95898)
+- [`document\table\H5TBread_records`](../../docs/core_catalog/bindings/document.lm2#L95902)
 
   ------------------------------------------------------------------------- H5TBread_records() считывает некоторые record, идентифицированные из dataset с именем `dset_name`, прикрепленного к object, указанному идентификатором `loc_id.`.
 
@@ -236,10 +236,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBread_records`](../../docs/core_catalog/bindings/document.lm2#L95902):**
 
   ```lm2
-  document\table\hdf5\H5TBread_records(loc_id := input_loc_id; dset_name := input_dset_name; start := input_start; nrecords := input_nrecords; type_size := input_type_size; dst_offset := input_dst_offset; dst_sizes := input_dst_sizes; buf := input_buf)
+  document\table\hdf5\H5TBread_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_dst_offset input_dst_sizes input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -248,7 +248,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_62bcf05ec8209220).
 
-- [`document\table\H5TBread_table`](../../docs/core_catalog/bindings/document.lm2#L95764)
+- [`document\table\H5TBread_table`](../../docs/core_catalog/bindings/document.lm2#L95768)
 
   ------------------------------------------------------------------------- H5TBread_table() считывает таблицу с именем dset_name, прикрепленную к object, указанному идентификатором `loc_id.`.
 
@@ -260,10 +260,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBread_table`](../../docs/core_catalog/bindings/document.lm2#L95768):**
 
   ```lm2
-  document\table\hdf5\H5TBread_table(loc_id := input_loc_id; dset_name := input_dset_name; dst_size := input_dst_size; dst_offset := input_dst_offset; dst_sizes := input_dst_sizes; dst_buf := input_dst_buf)
+  document\table\hdf5\H5TBread_table(input_loc_id input_dset_name input_dst_size input_dst_offset input_dst_sizes input_dst_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -284,7 +284,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 | `type_size`, `dst_sizes`, `field_offset` | Описание записи в памяти: общий размер, байтовые смещения/размеры полей и их типы. Оно связывает последовательность записей в buf с полями таблицы. |
 | `buf` | Данные записей: read заполняет буфер, write/append получает содержимое. Fill_data задаёт заполнение; chunk_size и compress настраивают хранение создаваемой таблицы. |
 
-- [`document\table\H5TBwrite_records`](../../docs/core_catalog/bindings/document.lm2#L95950)
+- [`document\table\H5TBwrite_records`](../../docs/core_catalog/bindings/document.lm2#L95954)
 
   ------------------------------------------------------------------------- H5TBwrite_records() перезаписывает record, начиная с нулевой позиции index таблицы с именем `dset_name`, прикрепленной к object, указанному идентификатором `loc_id.`
 
@@ -296,10 +296,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBwrite_records`](../../docs/core_catalog/bindings/document.lm2#L95954):**
 
   ```lm2
-  document\table\hdf5\H5TBwrite_records(loc_id := input_loc_id; dset_name := input_dset_name; start := input_start; nrecords := input_nrecords; type_size := input_type_size; field_offset := input_field_offset; dst_sizes := input_dst_sizes; buf := input_buf)
+  document\table\hdf5\H5TBwrite_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -308,7 +308,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9075c7fb5f39c955).
 
-- [`document\table\H5TBwrite_fields_index`](../../docs/core_catalog/bindings/document.lm2#L95621)
+- [`document\table\H5TBwrite_fields_index`](../../docs/core_catalog/bindings/document.lm2#L95625)
 
   -------------------------------------------------------------------------- array field_index. H5TBwrite_fields_index() перезаписывает одно или несколько field, указанных `field_index`, buffer `buf` из dataset с именем `dset_name`, прикрепленного к object, указанному идентификатором `loc_id.`.
 
@@ -320,10 +320,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBwrite_fields_index`](../../docs/core_catalog/bindings/document.lm2#L95625):**
 
   ```lm2
-  document\table\hdf5\H5TBwrite_fields_index(loc_id := input_loc_id; dset_name := input_dset_name; nfields := input_nfields; field_index := input_field_index; start := input_start; nrecords := input_nrecords; type_size := input_type_size; field_offset := input_field_offset; dst_sizes := input_dst_sizes; buf := input_buf)
+  document\table\hdf5\H5TBwrite_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -332,7 +332,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e313e7de1973f7b3).
 
-- [`document\table\H5TBwrite_fields_name`](../../docs/core_catalog/bindings/document.lm2#L95982)
+- [`document\table\H5TBwrite_fields_name`](../../docs/core_catalog/bindings/document.lm2#L95986)
 
   ---------------------------------------------------------- H5TBwrite_fields_name() перезаписывает одно или несколько field, указанных в `field_names`, данными в `buf` из dataset с именем `dset_name`, прикрепленного к object, указанному идентификатором `loc_id.`.
 
@@ -344,10 +344,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBwrite_fields_name`](../../docs/core_catalog/bindings/document.lm2#L95986):**
 
   ```lm2
-  document\table\hdf5\H5TBwrite_fields_name(loc_id := input_loc_id; dset_name := input_dset_name; field_names := input_field_names; start := input_start; nrecords := input_nrecords; type_size := input_type_size; field_offset := input_field_offset; dst_sizes := input_dst_sizes; buf := input_buf)
+  document\table\hdf5\H5TBwrite_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -368,7 +368,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 | `type_size`, `dst_sizes`, `field_offset`, `dst_size`, `dst_offset`, `field_types` | Описание записи в памяти: общий размер, байтовые смещения/размеры полей и их типы. Оно связывает последовательность записей в buf с полями таблицы. |
 | `buf`, `fill_data`, `chunk_size`, `compress` | Данные записей: read заполняет буфер, write/append получает содержимое. Fill_data задаёт заполнение; chunk_size и compress настраивают хранение создаваемой таблицы. |
 
-- [`document\table\H5TBadd_records_from`](../../docs/core_catalog/bindings/document.lm2#L95738)
+- [`document\table\H5TBadd_records_from`](../../docs/core_catalog/bindings/document.lm2#L95742)
 
   ------------------------------------------------------------------------- H5TBadd_records_from() добавляет record из dataset с именем dset_name1 в dataset с именем `dset_name2.`. Обе таблицы прикреплены к object, указанному идентификатором loc_id.
 
@@ -380,10 +380,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBadd_records_from`](../../docs/core_catalog/bindings/document.lm2#L95742):**
 
   ```lm2
-  document\table\hdf5\H5TBadd_records_from(loc_id := input_loc_id; dset_name1 := input_dset_name1; start1 := input_start1; nrecords := input_nrecords; dset_name2 := input_dset_name2; start2 := input_start2)
+  document\table\hdf5\H5TBadd_records_from(input_loc_id input_dset_name1 input_start1 input_nrecords input_dset_name2 input_start2)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -392,7 +392,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4e8afa64ba4396b9).
 
-- [`document\table\H5TBappend_records`](../../docs/core_catalog/bindings/document.lm2#L95842)
+- [`document\table\H5TBappend_records`](../../docs/core_catalog/bindings/document.lm2#L95846)
 
   ------------------------------------------------------------------------- H5TBappend_records() добавляет record в конец таблицы с именем `dset_name`, прикрепленной к object, указанному идентификатором `loc_id.`. dataset расширяется для хранения новых record.
 
@@ -404,10 +404,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBappend_records`](../../docs/core_catalog/bindings/document.lm2#L95846):**
 
   ```lm2
-  document\table\hdf5\H5TBappend_records(loc_id := input_loc_id; dset_name := input_dset_name; nrecords := input_nrecords; type_size := input_type_size; field_offset := input_field_offset; dst_sizes := input_dst_sizes; buf := input_buf)
+  document\table\hdf5\H5TBappend_records(input_loc_id input_dset_name input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -416,7 +416,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_62f4506d51860708).
 
-- [`document\table\H5TBcombine_tables`](../../docs/core_catalog/bindings/document.lm2#L95567)
+- [`document\table\H5TBcombine_tables`](../../docs/core_catalog/bindings/document.lm2#L95571)
 
   ------------------------------------------------------------------------- H5TBcombine_tables() объединяет записи из двух dataset с именами dset_name1 и `dset_name2` в новую таблицу с именем dset_name3. Эти таблицы могут находиться в разных файлах, идентифицируемых `loc_id1` и `loc_id2` (идентификаторы получены с помощью H5Fcreate()). Они также могут находиться в одном файле. В этом случае для обоих parameter используется один и тот же идентификатор loc_id1 и `loc_id2.`. Если используются два файла, третья таблица записывается в первый файл.
 
@@ -428,10 +428,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBcombine_tables`](../../docs/core_catalog/bindings/document.lm2#L95571):**
 
   ```lm2
-  document\table\hdf5\H5TBcombine_tables(loc_id1 := input_loc_id1; dset_name1 := input_dset_name1; loc_id2 := input_loc_id2; dset_name2 := input_dset_name2; dset_name3 := input_dset_name3)
+  document\table\hdf5\H5TBcombine_tables(input_loc_id1 input_dset_name1 input_loc_id2 input_dset_name2 input_dset_name3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -440,7 +440,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_075453d797ecb596).
 
-- [`document\table\H5TBdelete_record`](../../docs/core_catalog/bindings/document.lm2#L95785)
+- [`document\table\H5TBdelete_record`](../../docs/core_catalog/bindings/document.lm2#L95789)
 
   ------------------------------------------------------------------------- H5TBdelete_record() удаляет nrecords количество record, начиная с `start`, из середины таблицы `dset_name` ("pulling up"  все record после него).
 
@@ -450,10 +450,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBdelete_record`](../../docs/core_catalog/bindings/document.lm2#L95789):**
 
   ```lm2
-  document\table\hdf5\H5TBdelete_record(loc_id := input_loc_id; dset_name := input_dset_name; start := input_start; nrecords := input_nrecords)
+  document\table\hdf5\H5TBdelete_record(input_loc_id input_dset_name input_start input_nrecords)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -462,7 +462,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_14386abbf30561c6).
 
-- [`document\table\H5TBinsert_record`](../../docs/core_catalog/bindings/document.lm2#L95870)
+- [`document\table\H5TBinsert_record`](../../docs/core_catalog/bindings/document.lm2#L95874)
 
   -------------------------------------------------------------------------- H5TBinsert_record() вставляет record в середину таблицы ("pushing down" все record после нее)
 
@@ -474,10 +474,10 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBinsert_record`](../../docs/core_catalog/bindings/document.lm2#L95874):**
 
   ```lm2
-  document\table\hdf5\H5TBinsert_record(loc_id := input_loc_id; dset_name := input_dset_name; start := input_start; nrecords := input_nrecords; dst_size := input_dst_size; dst_offset := input_dst_offset; dst_sizes := input_dst_sizes; buf := input_buf)
+  document\table\hdf5\H5TBinsert_record(input_loc_id input_dset_name input_start input_nrecords input_dst_size input_dst_offset input_dst_sizes input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -486,7 +486,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_22f3e9d5099115f0).
 
-- [`document\table\H5TBmake_table`](../../docs/core_catalog/bindings/document.lm2#L96037)
+- [`document\table\H5TBmake_table`](../../docs/core_catalog/bindings/document.lm2#L96041)
 
   ------------------------------------------------------------------------- H5TBmake_table() создает и записывает dataset с именем dset_name, прикрепленный к object, указанному идентификатором loc_id.
 
@@ -495,10 +495,10 @@ H5TB представляет таблицу HDF5 как записи с име�
   Успех: 0, Ошибка: -1.
   -------------------------------------------------------------------------
 
-  **Форма вызова:**
+  **Форма вызова [`H5TBmake_table`](../../docs/core_catalog/bindings/document.lm2#L96041):**
 
   ```lm2
-  document\table\hdf5\H5TBmake_table(table_title := input_table_title; loc_id := input_loc_id; dset_name := input_dset_name; nfields := input_nfields; nrecords := input_nrecords; type_size := input_type_size; field_names := input_field_names; field_offset := input_field_offset; field_types := input_field_types; chunk_size := input_chunk_size; fill_data := input_fill_data; compress := input_compress; buf := input_buf)
+  document\table\hdf5\H5TBmake_table(input_table_title input_loc_id input_dset_name input_nfields input_nrecords input_type_size input_field_names input_field_offset input_field_types input_chunk_size input_fill_data input_compress input_buf)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

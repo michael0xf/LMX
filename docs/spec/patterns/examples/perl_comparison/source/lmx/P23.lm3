@@ -16,5 +16,5 @@ Example:
     return: @
     run:
         throws: copy(@collect\throws)
-        @: source (merge(@Squares; (int: limit limit)))
+        @: source (merge(@Squares, (int: limit limit)))
         return: collect(source\Next\next)

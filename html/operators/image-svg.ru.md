@@ -30,7 +30,7 @@
 
   Создайте новую structure svgtiny_diagram.
 
-  **Форма вызова:**
+  **Форма вызова [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L70839):**
 
   ```lm2
   image\svg\libsvgtiny\svgtiny_create()
@@ -46,10 +46,10 @@
 
   Освободите всю memory, используемую диаграммой.
 
-  **Форма вызова:**
+  **Форма вызова [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L70808):**
 
   ```lm2
-  image\svg\libsvgtiny\svgtiny_free(svg := input_svg)
+  image\svg\libsvgtiny\svgtiny_free(input_svg)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -62,10 +62,10 @@
 
   Разобрать блок memory на svgtiny_diagram.
 
-  **Форма вызова:**
+  **Форма вызова [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L70829):**
 
   ```lm2
-  image\svg\libsvgtiny\svgtiny_parse(diagram := input_diagram; buffer := input_buffer; size := input_size; url := input_url; width := input_width; height := input_height)
+  image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -92,7 +92,7 @@ Examples:
         int: height
         return: c.svgtiny_code
         run:
-            return: image\svg\svgtiny_parse(diagram := diagram; buffer := buffer; size := size; url := url; width := width; height := height)
+            return: image\svg\svgtiny_parse(diagram buffer size url width height)
 ```
 
 Нативные входы этого примера:

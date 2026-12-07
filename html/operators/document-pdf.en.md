@@ -10,8 +10,8 @@ Group: `document\pdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| PDFGen | [Help](../../docs/core_catalog/bindings/documents_pdfgen.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L89487) | Create PDF documents, pages, text and vector graphics. |
-| PDFio | [Help](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L90125) | PDF reading and writing with file-owned dictionaries, arrays, objects and streams. |
+| PDFGen | [Help](../../docs/core_catalog/bindings/documents_pdfgen.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L89491) | Create PDF documents, pages, text and vector graphics. |
+| PDFio | [Help](../../docs/core_catalog/bindings/pdf_extra_pdfio.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L90129) | PDF reading and writing with file-owned dictionaries, arrays, objects and streams. |
 
 ## Contents
 
@@ -35,14 +35,14 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 | `filename`, `error_cb`, `error_data`, `fp`, `data`, `datalen`, `buffer`, `bufsize` | A file/byte contents and I/O, error/password callbacks. User state accompanies each callback. |
 | `version`, `media_box`, `crop_box`, `encryption`, `permissions`, `owner_password`, `user_password` | PDF version, page/crop boxes and encryption settings. Permissions defines permitted actions; passwords belong to document owner and reader. |
 
-- [`document\pdf\pdf_clear_err`](../../docs/core_catalog/bindings/document.lm2#L89525)
+- [`document\pdf\pdf_clear_err`](../../docs/core_catalog/bindings/document.lm2#L89529)
 
   Acknowledge an outstanding pdf error
 
-  **Call shape:**
+  **Call shape [`pdf_clear_err`](../../docs/core_catalog/bindings/document.lm2#L89529):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_clear_err(pdf := input_pdf)
+  document\pdf\pdfgen\pdf_clear_err(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -51,16 +51,16 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_b1892ab295be00ea).
 
-- [`document\pdf\pdf_create`](../../docs/core_catalog/bindings/document.lm2#L90068)
+- [`document\pdf\pdf_create`](../../docs/core_catalog/bindings/document.lm2#L90072)
 
   Create a new PDF object, with the given page width/height
 
   **Result:** PDF document object, or NULL on failure
 
-  **Call shape:**
+  **Call shape [`pdf_create`](../../docs/core_catalog/bindings/document.lm2#L90072):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_create(width := input_width; height := input_height; info := input_info)
+  document\pdf\pdfgen\pdf_create(input_width input_height input_info)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,14 +69,14 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_500e16312f328667).
 
-- [`document\pdf\pdf_destroy`](../../docs/core_catalog/bindings/document.lm2#L89531)
+- [`document\pdf\pdf_destroy`](../../docs/core_catalog/bindings/document.lm2#L89535)
 
   Destroy the pdf object, and all of its associated memory
 
-  **Call shape:**
+  **Call shape [`pdf_destroy`](../../docs/core_catalog/bindings/document.lm2#L89535):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_destroy(pdf := input_pdf)
+  document\pdf\pdfgen\pdf_destroy(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -85,16 +85,16 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_3c5cd83b84fc9838).
 
-- [`document\pdf\pdf_get_err`](../../docs/core_catalog/bindings/document.lm2#L89545)
+- [`document\pdf\pdf_get_err`](../../docs/core_catalog/bindings/document.lm2#L89549)
 
   Retrieve the error message if any operation fails
 
   **Result:** NULL if no error message, string description of error otherwise
 
-  **Call shape:**
+  **Call shape [`pdf_get_err`](../../docs/core_catalog/bindings/document.lm2#L89549):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_get_err(pdf := input_pdf; errval := input_errval)
+  document\pdf\pdfgen\pdf_get_err(input_pdf input_errval)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -103,16 +103,16 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_fd5d2c46593ba029).
 
-- [`document\pdf\pdf_save`](../../docs/core_catalog/bindings/document.lm2#L89942)
+- [`document\pdf\pdf_save`](../../docs/core_catalog/bindings/document.lm2#L89946)
 
   Save the given pdf document to the supplied filename.
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape:**
+  **Call shape [`pdf_save`](../../docs/core_catalog/bindings/document.lm2#L89946):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_save(pdf := input_pdf; filename := input_filename)
+  document\pdf\pdfgen\pdf_save(input_pdf input_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -121,16 +121,16 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_eb75225f4319609c).
 
-- [`document\pdf\pdf_save_file`](../../docs/core_catalog/bindings/document.lm2#L90052)
+- [`document\pdf\pdf_save_file`](../../docs/core_catalog/bindings/document.lm2#L90056)
 
   Save the given pdf document to the given FILE output
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape:**
+  **Call shape [`pdf_save_file`](../../docs/core_catalog/bindings/document.lm2#L90056):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_save_file(pdf := input_pdf; fp := input_fp)
+  document\pdf\pdfgen\pdf_save_file(input_pdf input_fp)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -139,14 +139,14 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_0d0fae05dbd2b55f).
 
-- [`document\pdf\pdfioFileAddOutputIntent`](../../docs/core_catalog/bindings/document.lm2#L90896)
+- [`document\pdf\pdfioFileAddOutputIntent`](../../docs/core_catalog/bindings/document.lm2#L90900)
 
   Resource helpers...
 
-  **Call shape:**
+  **Call shape [`pdfioFileAddOutputIntent`](../../docs/core_catalog/bindings/document.lm2#L90900):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileAddOutputIntent(pdf := input_pdf; subtype := input_subtype; condition := input_condition; cond_id := input_cond_id; reg_name := input_reg_name; info := input_info; profile := input_profile)
+  document\pdf\pdfio\pdfioFileAddOutputIntent(input_pdf input_subtype input_condition input_cond_id input_reg_name input_info input_profile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -155,12 +155,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7079aad292a6be4e).
 
-- [`document\pdf\pdfioFileClose`](../../docs/core_catalog/bindings/document.lm2#L91996)
+- [`document\pdf\pdfioFileClose`](../../docs/core_catalog/bindings/document.lm2#L92000)
 
-  **Call shape:**
+  **Call shape [`pdfioFileClose`](../../docs/core_catalog/bindings/document.lm2#L92000):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileClose(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileClose(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,152 +169,152 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8c7d83320cc8b4b1).
 
-- [`document\pdf\pdfioFileCreate`](../../docs/core_catalog/bindings/document.lm2#L90143)
+- [`document\pdf\pdfioFileCreate`](../../docs/core_catalog/bindings/document.lm2#L90147)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreate`](../../docs/core_catalog/bindings/document.lm2#L90147):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreate(filename := input_filename; version := input_version; media_box := input_media_box; crop_box := input_crop_box; error_cb := input_error_cb; error_data := input_error_data)
+  document\pdf\pdfio\pdfioFileCreate(input_filename input_version input_media_box input_crop_box input_error_cb input_error_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:187](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L187)
+  Source: [pdfio.h:187](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L187) · [pdfio-file.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_9bd08d6935a5b5fe).
 
-- [`document\pdf\pdfioFileCreateArrayObj`](../../docs/core_catalog/bindings/document.lm2#L91022)
+- [`document\pdf\pdfioFileCreateArrayObj`](../../docs/core_catalog/bindings/document.lm2#L91026)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateArrayObj`](../../docs/core_catalog/bindings/document.lm2#L91026):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateArrayObj(pdf := input_pdf; array := input_array)
+  document\pdf\pdfio\pdfioFileCreateArrayObj(input_pdf input_array)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:188](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L188)
+  Source: [pdfio.h:188](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L188) · [pdfio-file.c:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L275)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_83678cc67e2bdbe3).
 
-- [`document\pdf\pdfioFileCreateICCObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90936)
+- [`document\pdf\pdfioFileCreateICCObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90940)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateICCObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90940):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateICCObjFromData(pdf := input_pdf; data := input_data; datalen := input_datalen; num_colors := input_num_colors)
+  document\pdf\pdfio\pdfioFileCreateICCObjFromData(input_pdf input_data input_datalen input_num_colors)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:137](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L137)
+  Source: [pdfio-content.h:137](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L137) · [pdfio-content.c:1929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1929)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_9660ffe5004b27a6).
 
-- [`document\pdf\pdfioFileCreateICCObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90874)
+- [`document\pdf\pdfioFileCreateICCObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90878)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateICCObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90878):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateICCObjFromFile(pdf := input_pdf; filename := input_filename; num_colors := input_num_colors)
+  document\pdf\pdfio\pdfioFileCreateICCObjFromFile(input_pdf input_filename input_num_colors)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:138](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L138)
+  Source: [pdfio-content.h:138](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L138) · [pdfio-content.c:1983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1983)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_732da73ede054eeb).
 
-- [`document\pdf\pdfioFileCreateNameObj`](../../docs/core_catalog/bindings/document.lm2#L90771)
+- [`document\pdf\pdfioFileCreateNameObj`](../../docs/core_catalog/bindings/document.lm2#L90775)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateNameObj`](../../docs/core_catalog/bindings/document.lm2#L90775):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateNameObj(pdf := input_pdf; name := input_name)
+  document\pdf\pdfio\pdfioFileCreateNameObj(input_pdf input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:189](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L189)
+  Source: [pdfio.h:189](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L189) · [pdfio-file.c:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b0a89d4f8e4e2c25).
 
-- [`document\pdf\pdfioFileCreateNumberObj`](../../docs/core_catalog/bindings/document.lm2#L90999)
+- [`document\pdf\pdfioFileCreateNumberObj`](../../docs/core_catalog/bindings/document.lm2#L91003)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateNumberObj`](../../docs/core_catalog/bindings/document.lm2#L91003):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateNumberObj(pdf := input_pdf; number := input_number)
+  document\pdf\pdfio\pdfioFileCreateNumberObj(input_pdf input_number)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:190](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L190)
+  Source: [pdfio.h:190](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L190) · [pdfio-file.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_537d048bcaa53a6a).
 
-- [`document\pdf\pdfioFileCreateObj`](../../docs/core_catalog/bindings/document.lm2#L91045)
+- [`document\pdf\pdfioFileCreateObj`](../../docs/core_catalog/bindings/document.lm2#L91049)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateObj`](../../docs/core_catalog/bindings/document.lm2#L91049):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateObj(pdf := input_pdf; dict := input_dict)
+  document\pdf\pdfio\pdfioFileCreateObj(input_pdf input_dict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:191](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L191)
+  Source: [pdfio.h:191](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L191) · [pdfio-file.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L357)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2c92acc93ae015b4).
 
-- [`document\pdf\pdfioFileCreateOutput`](../../docs/core_catalog/bindings/document.lm2#L90218)
+- [`document\pdf\pdfioFileCreateOutput`](../../docs/core_catalog/bindings/document.lm2#L90222)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateOutput`](../../docs/core_catalog/bindings/document.lm2#L90222):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateOutput(output_cb := input_output_cb; output_ctx := input_output_ctx; version := input_version; media_box := input_media_box; crop_box := input_crop_box; error_cb := input_error_cb; error_data := input_error_data)
+  document\pdf\pdfio\pdfioFileCreateOutput(input_output_cb input_output_ctx input_version input_media_box input_crop_box input_error_cb input_error_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:192](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L192)
+  Source: [pdfio.h:192](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L192) · [pdfio-file.c:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L498)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8bccf6e25ad6ec03).
 
-- [`document\pdf\pdfioFileCreateTemporary`](../../docs/core_catalog/bindings/document.lm2#L91954)
+- [`document\pdf\pdfioFileCreateTemporary`](../../docs/core_catalog/bindings/document.lm2#L91958)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateTemporary`](../../docs/core_catalog/bindings/document.lm2#L91958):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateTemporary(buffer := input_buffer; bufsize := input_bufsize; version := input_version; media_box := input_media_box; crop_box := input_crop_box; error_cb := input_error_cb; error_data := input_error_data)
+  document\pdf\pdfio\pdfioFileCreateTemporary(input_buffer input_bufsize input_version input_media_box input_crop_box input_error_cb input_error_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:196](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L196)
+  Source: [pdfio.h:196](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L196) · [pdfio-file.c:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L646)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_dca4b105afdc5e09).
 
-- [`document\pdf\pdfioFileFindObj`](../../docs/core_catalog/bindings/document.lm2#L91133)
+- [`document\pdf\pdfioFileFindObj`](../../docs/core_catalog/bindings/document.lm2#L91137)
 
-  **Call shape:**
+  **Call shape [`pdfioFileFindObj`](../../docs/core_catalog/bindings/document.lm2#L91137):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileFindObj(pdf := input_pdf; number := input_number)
+  document\pdf\pdfio\pdfioFileFindObj(input_pdf input_number)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:197](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L197)
+  Source: [pdfio.h:197](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L197) · [pdfio-file.c:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L772)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e47e272a28ab7f2e).
 
-- [`document\pdf\pdfioFileGetAuthor`](../../docs/core_catalog/bindings/document.lm2#L92005)
+- [`document\pdf\pdfioFileGetAuthor`](../../docs/core_catalog/bindings/document.lm2#L92009)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetAuthor`](../../docs/core_catalog/bindings/document.lm2#L92009):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetAuthor(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetAuthor(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -323,12 +323,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a617f56ae03191bc).
 
-- [`document\pdf\pdfioFileGetCatalog`](../../docs/core_catalog/bindings/document.lm2#L92087)
+- [`document\pdf\pdfioFileGetCatalog`](../../docs/core_catalog/bindings/document.lm2#L92091)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetCatalog`](../../docs/core_catalog/bindings/document.lm2#L92091):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetCatalog(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetCatalog(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -337,26 +337,26 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_49b3974d4832d03a).
 
-- [`document\pdf\pdfioFileGetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L92054)
+- [`document\pdf\pdfioFileGetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L92058)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L92058):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetCreationDate(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetCreationDate(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:200](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L200)
+  Source: [pdfio.h:200](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L200) · [pdfio-file.c:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L868)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_dda0ee773c21930c).
 
-- [`document\pdf\pdfioFileGetCreator`](../../docs/core_catalog/bindings/document.lm2#L92010)
+- [`document\pdf\pdfioFileGetCreator`](../../docs/core_catalog/bindings/document.lm2#L92014)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetCreator`](../../docs/core_catalog/bindings/document.lm2#L92014):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetCreator(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetCreator(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -365,12 +365,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0baacf83b9eef2e2).
 
-- [`document\pdf\pdfioFileGetID`](../../docs/core_catalog/bindings/document.lm2#L92073)
+- [`document\pdf\pdfioFileGetID`](../../docs/core_catalog/bindings/document.lm2#L92077)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetID`](../../docs/core_catalog/bindings/document.lm2#L92077):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetID(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetID(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -379,12 +379,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_81edc6144a9d8934).
 
-- [`document\pdf\pdfioFileGetKeywords`](../../docs/core_catalog/bindings/document.lm2#L92015)
+- [`document\pdf\pdfioFileGetKeywords`](../../docs/core_catalog/bindings/document.lm2#L92019)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetKeywords`](../../docs/core_catalog/bindings/document.lm2#L92019):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetKeywords(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetKeywords(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -393,12 +393,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_191cf252350cbe23).
 
-- [`document\pdf\pdfioFileGetLanguage`](../../docs/core_catalog/bindings/document.lm2#L92020)
+- [`document\pdf\pdfioFileGetLanguage`](../../docs/core_catalog/bindings/document.lm2#L92024)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetLanguage`](../../docs/core_catalog/bindings/document.lm2#L92024):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetLanguage(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetLanguage(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -407,26 +407,26 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2a3154217aa0ede6).
 
-- [`document\pdf\pdfioFileGetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L92059)
+- [`document\pdf\pdfioFileGetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L92063)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L92063):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetModificationDate(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetModificationDate(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:205](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L205)
+  Source: [pdfio.h:205](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L205) · [pdfio-file.c:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L931)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a2625f64189c0220).
 
-- [`document\pdf\pdfioFileGetName`](../../docs/core_catalog/bindings/document.lm2#L92025)
+- [`document\pdf\pdfioFileGetName`](../../docs/core_catalog/bindings/document.lm2#L92029)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetName`](../../docs/core_catalog/bindings/document.lm2#L92029):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetName(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetName(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -435,54 +435,54 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_d2d1e65c257cc68b).
 
-- [`document\pdf\pdfioFileGetNumObjs`](../../docs/core_catalog/bindings/document.lm2#L92096)
+- [`document\pdf\pdfioFileGetNumObjs`](../../docs/core_catalog/bindings/document.lm2#L92100)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetNumObjs`](../../docs/core_catalog/bindings/document.lm2#L92100):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetNumObjs(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetNumObjs(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:207](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L207)
+  Source: [pdfio.h:207](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L207) · [pdfio-file.c:954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L954)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_322089d78a78cf0b).
 
-- [`document\pdf\pdfioFileGetObj`](../../docs/core_catalog/bindings/document.lm2#L91116)
+- [`document\pdf\pdfioFileGetObj`](../../docs/core_catalog/bindings/document.lm2#L91120)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetObj`](../../docs/core_catalog/bindings/document.lm2#L91120):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetObj(pdf := input_pdf; n := input_n)
+  document\pdf\pdfio\pdfioFileGetObj(input_pdf input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:209](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L209)
+  Source: [pdfio.h:209](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L209) · [pdfio-file.c:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L977)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_32042c636a7f8331).
 
-- [`document\pdf\pdfioFileGetPermissions`](../../docs/core_catalog/bindings/document.lm2#L91069)
+- [`document\pdf\pdfioFileGetPermissions`](../../docs/core_catalog/bindings/document.lm2#L91073)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetPermissions`](../../docs/core_catalog/bindings/document.lm2#L91073):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetPermissions(pdf := input_pdf; encryption := input_encryption)
+  document\pdf\pdfio\pdfioFileGetPermissions(input_pdf input_encryption)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:211](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L211)
+  Source: [pdfio.h:211](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L211) · [pdfio-file.c:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2cf55b91a7bd2ac7).
 
-- [`document\pdf\pdfioFileGetProducer`](../../docs/core_catalog/bindings/document.lm2#L92030)
+- [`document\pdf\pdfioFileGetProducer`](../../docs/core_catalog/bindings/document.lm2#L92034)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetProducer`](../../docs/core_catalog/bindings/document.lm2#L92034):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetProducer(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetProducer(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -491,12 +491,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f7dd830c197fdd13).
 
-- [`document\pdf\pdfioFileGetSubject`](../../docs/core_catalog/bindings/document.lm2#L92035)
+- [`document\pdf\pdfioFileGetSubject`](../../docs/core_catalog/bindings/document.lm2#L92039)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetSubject`](../../docs/core_catalog/bindings/document.lm2#L92039):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetSubject(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetSubject(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -505,12 +505,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_bc819fc664b890e8).
 
-- [`document\pdf\pdfioFileGetTitle`](../../docs/core_catalog/bindings/document.lm2#L92040)
+- [`document\pdf\pdfioFileGetTitle`](../../docs/core_catalog/bindings/document.lm2#L92044)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetTitle`](../../docs/core_catalog/bindings/document.lm2#L92044):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetTitle(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetTitle(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -519,166 +519,166 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5a1d4e5bcf60b5e4).
 
-- [`document\pdf\pdfioFileGetVersion`](../../docs/core_catalog/bindings/document.lm2#L92045)
+- [`document\pdf\pdfioFileGetVersion`](../../docs/core_catalog/bindings/document.lm2#L92049)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetVersion`](../../docs/core_catalog/bindings/document.lm2#L92049):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetVersion(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetVersion(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:215](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L215)
+  Source: [pdfio.h:215](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L215) · [pdfio-file.c:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1069)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_091a2bb6edade493).
 
-- [`document\pdf\pdfioFileOpen`](../../docs/core_catalog/bindings/document.lm2#L90161)
+- [`document\pdf\pdfioFileOpen`](../../docs/core_catalog/bindings/document.lm2#L90165)
 
-  **Call shape:**
+  **Call shape [`pdfioFileOpen`](../../docs/core_catalog/bindings/document.lm2#L90165):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileOpen(filename := input_filename; password_cb := input_password_cb; password_data := input_password_data; error_cb := input_error_cb; error_data := input_error_data)
+  document\pdf\pdfio\pdfioFileOpen(input_filename input_password_cb input_password_data input_error_cb input_error_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:216](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L216)
+  Source: [pdfio.h:216](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L216) · [pdfio-file.c:1118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1118)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_1c0b0a11ed43c41b).
 
-- [`document\pdf\pdfioFileSetAuthor`](../../docs/core_catalog/bindings/document.lm2#L90803)
+- [`document\pdf\pdfioFileSetAuthor`](../../docs/core_catalog/bindings/document.lm2#L90807)
 
-  **Call shape:**
+  **Call shape [`pdfioFileSetAuthor`](../../docs/core_catalog/bindings/document.lm2#L90807):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetAuthor(pdf := input_pdf; value := input_value)
+  document\pdf\pdfio\pdfioFileSetAuthor(input_pdf input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:217](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L217)
+  Source: [pdfio.h:217](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L217) · [pdfio-file.c:1262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_03fd6e027cc3f3d9).
 
-- [`document\pdf\pdfioFileSetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L90981)
+- [`document\pdf\pdfioFileSetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L90985)
 
-  **Call shape:**
+  **Call shape [`pdfioFileSetCreationDate`](../../docs/core_catalog/bindings/document.lm2#L90985):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetCreationDate(pdf := input_pdf; value := input_value)
+  document\pdf\pdfio\pdfioFileSetCreationDate(input_pdf input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:218](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L218)
+  Source: [pdfio.h:218](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L218) · [pdfio-file.c:1276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1276)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b5e47a2de78ce8d2).
 
-- [`document\pdf\pdfioFileSetCreator`](../../docs/core_catalog/bindings/document.lm2#L90809)
+- [`document\pdf\pdfioFileSetCreator`](../../docs/core_catalog/bindings/document.lm2#L90813)
 
-  **Call shape:**
+  **Call shape [`pdfioFileSetCreator`](../../docs/core_catalog/bindings/document.lm2#L90813):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetCreator(pdf := input_pdf; value := input_value)
+  document\pdf\pdfio\pdfioFileSetCreator(input_pdf input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:219](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L219)
+  Source: [pdfio.h:219](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L219) · [pdfio-file.c:1289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f9f77c374fa85ccd).
 
-- [`document\pdf\pdfioFileSetKeywords`](../../docs/core_catalog/bindings/document.lm2#L90815)
+- [`document\pdf\pdfioFileSetKeywords`](../../docs/core_catalog/bindings/document.lm2#L90819)
 
-  **Call shape:**
+  **Call shape [`pdfioFileSetKeywords`](../../docs/core_catalog/bindings/document.lm2#L90819):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetKeywords(pdf := input_pdf; value := input_value)
+  document\pdf\pdfio\pdfioFileSetKeywords(input_pdf input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:220](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L220)
+  Source: [pdfio.h:220](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L220) · [pdfio-file.c:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_568f9aab629f302c).
 
-- [`document\pdf\pdfioFileSetLanguage`](../../docs/core_catalog/bindings/document.lm2#L90821)
+- [`document\pdf\pdfioFileSetLanguage`](../../docs/core_catalog/bindings/document.lm2#L90825)
 
-  **Call shape:**
+  **Call shape [`pdfioFileSetLanguage`](../../docs/core_catalog/bindings/document.lm2#L90825):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetLanguage(pdf := input_pdf; value := input_value)
+  document\pdf\pdfio\pdfioFileSetLanguage(input_pdf input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:221](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L221)
+  Source: [pdfio.h:221](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L221) · [pdfio-file.c:1324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f3d58a5d9e760e7e).
 
-- [`document\pdf\pdfioFileSetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L90987)
+- [`document\pdf\pdfioFileSetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L90991)
 
-  **Call shape:**
+  **Call shape [`pdfioFileSetModificationDate`](../../docs/core_catalog/bindings/document.lm2#L90991):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetModificationDate(pdf := input_pdf; value := input_value)
+  document\pdf\pdfio\pdfioFileSetModificationDate(input_pdf input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:222](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L222)
+  Source: [pdfio.h:222](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L222) · [pdfio-file.c:1337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1337)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e19fdbc3fba785f3).
 
-- [`document\pdf\pdfioFileSetPermissions`](../../docs/core_catalog/bindings/document.lm2#L90970)
+- [`document\pdf\pdfioFileSetPermissions`](../../docs/core_catalog/bindings/document.lm2#L90974)
 
-  **Call shape:**
+  **Call shape [`pdfioFileSetPermissions`](../../docs/core_catalog/bindings/document.lm2#L90974):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetPermissions(pdf := input_pdf; permissions := input_permissions; encryption := input_encryption; owner_password := input_owner_password; user_password := input_user_password)
+  document\pdf\pdfio\pdfioFileSetPermissions(input_pdf input_permissions input_encryption input_owner_password input_user_password)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:223](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L223)
+  Source: [pdfio.h:223](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L223) · [pdfio-file.c:1361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1361)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c8fa7890f1fc5060).
 
-- [`document\pdf\pdfioFileSetSubject`](../../docs/core_catalog/bindings/document.lm2#L90827)
+- [`document\pdf\pdfioFileSetSubject`](../../docs/core_catalog/bindings/document.lm2#L90831)
 
-  **Call shape:**
+  **Call shape [`pdfioFileSetSubject`](../../docs/core_catalog/bindings/document.lm2#L90831):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetSubject(pdf := input_pdf; value := input_value)
+  document\pdf\pdfio\pdfioFileSetSubject(input_pdf input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:224](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L224)
+  Source: [pdfio.h:224](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L224) · [pdfio-file.c:1394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1394)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a83dc8964710e454).
 
-- [`document\pdf\pdfioFileSetTitle`](../../docs/core_catalog/bindings/document.lm2#L90833)
+- [`document\pdf\pdfioFileSetTitle`](../../docs/core_catalog/bindings/document.lm2#L90837)
 
-  **Call shape:**
+  **Call shape [`pdfioFileSetTitle`](../../docs/core_catalog/bindings/document.lm2#L90837):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileSetTitle(pdf := input_pdf; value := input_value)
+  document\pdf\pdfio\pdfioFileSetTitle(input_pdf input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:225](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L225)
+  Source: [pdfio.h:225](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L225) · [pdfio-file.c:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L1407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e0d9dd90df18127f).
 
-- [`document\pdf\pdfioObjClose`](../../docs/core_catalog/bindings/document.lm2#L92111)
+- [`document\pdf\pdfioObjClose`](../../docs/core_catalog/bindings/document.lm2#L92115)
 
-  **Call shape:**
+  **Call shape [`pdfioObjClose`](../../docs/core_catalog/bindings/document.lm2#L92115):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjClose(obj := input_obj)
+  document\pdf\pdfio\pdfioObjClose(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -687,40 +687,40 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_34c9ef56968a2b02).
 
-- [`document\pdf\pdfioObjCopy`](../../docs/core_catalog/bindings/document.lm2#L91093)
+- [`document\pdf\pdfioObjCopy`](../../docs/core_catalog/bindings/document.lm2#L91097)
 
-  **Call shape:**
+  **Call shape [`pdfioObjCopy`](../../docs/core_catalog/bindings/document.lm2#L91097):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjCopy(pdf := input_pdf; srcobj := input_srcobj)
+  document\pdf\pdfio\pdfioObjCopy(input_pdf input_srcobj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:228](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L228)
+  Source: [pdfio.h:228](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L228) · [pdfio-object.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-object.c#L62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e7def77c0216898d).
 
-- [`document\pdf\pdfioObjCreateStream`](../../docs/core_catalog/bindings/document.lm2#L91247)
+- [`document\pdf\pdfioObjCreateStream`](../../docs/core_catalog/bindings/document.lm2#L91251)
 
-  **Call shape:**
+  **Call shape [`pdfioObjCreateStream`](../../docs/core_catalog/bindings/document.lm2#L91251):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjCreateStream(obj := input_obj; compression := input_compression)
+  document\pdf\pdfio\pdfioObjCreateStream(input_obj input_compression)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:229](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L229)
+  Source: [pdfio.h:229](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L229) · [pdfio-object.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-object.c#L160)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7a06f2cece8653a8).
 
-- [`document\pdf\pdfioObjGetArray`](../../docs/core_catalog/bindings/document.lm2#L92162)
+- [`document\pdf\pdfioObjGetArray`](../../docs/core_catalog/bindings/document.lm2#L92166)
 
-  **Call shape:**
+  **Call shape [`pdfioObjGetArray`](../../docs/core_catalog/bindings/document.lm2#L92166):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetArray(obj := input_obj)
+  document\pdf\pdfio\pdfioObjGetArray(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -729,12 +729,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b1d8f3725e17f6ff).
 
-- [`document\pdf\pdfioObjGetDict`](../../docs/core_catalog/bindings/document.lm2#L92171)
+- [`document\pdf\pdfioObjGetDict`](../../docs/core_catalog/bindings/document.lm2#L92175)
 
-  **Call shape:**
+  **Call shape [`pdfioObjGetDict`](../../docs/core_catalog/bindings/document.lm2#L92175):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetDict(obj := input_obj)
+  document\pdf\pdfio\pdfioObjGetDict(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -743,12 +743,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_58d42c4a492e5772).
 
-- [`document\pdf\pdfioObjGetGeneration`](../../docs/core_catalog/bindings/document.lm2#L92139)
+- [`document\pdf\pdfioObjGetGeneration`](../../docs/core_catalog/bindings/document.lm2#L92143)
 
-  **Call shape:**
+  **Call shape [`pdfioObjGetGeneration`](../../docs/core_catalog/bindings/document.lm2#L92143):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetGeneration(obj := input_obj)
+  document\pdf\pdfio\pdfioObjGetGeneration(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -757,12 +757,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0181f98d2d295c21).
 
-- [`document\pdf\pdfioObjGetLength`](../../docs/core_catalog/bindings/document.lm2#L92186)
+- [`document\pdf\pdfioObjGetLength`](../../docs/core_catalog/bindings/document.lm2#L92190)
 
-  **Call shape:**
+  **Call shape [`pdfioObjGetLength`](../../docs/core_catalog/bindings/document.lm2#L92190):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetLength(obj := input_obj)
+  document\pdf\pdfio\pdfioObjGetLength(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -771,12 +771,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b90ea813a21b7f01).
 
-- [`document\pdf\pdfioObjGetName`](../../docs/core_catalog/bindings/document.lm2#L92120)
+- [`document\pdf\pdfioObjGetName`](../../docs/core_catalog/bindings/document.lm2#L92124)
 
-  **Call shape:**
+  **Call shape [`pdfioObjGetName`](../../docs/core_catalog/bindings/document.lm2#L92124):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetName(obj := input_obj)
+  document\pdf\pdfio\pdfioObjGetName(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -785,12 +785,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_53ab49c41b1c5ba9).
 
-- [`document\pdf\pdfioObjGetNumber`](../../docs/core_catalog/bindings/document.lm2#L92191)
+- [`document\pdf\pdfioObjGetNumber`](../../docs/core_catalog/bindings/document.lm2#L92195)
 
-  **Call shape:**
+  **Call shape [`pdfioObjGetNumber`](../../docs/core_catalog/bindings/document.lm2#L92195):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetNumber(obj := input_obj)
+  document\pdf\pdfio\pdfioObjGetNumber(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -799,12 +799,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_6656f1208ec031d1).
 
-- [`document\pdf\pdfioObjGetSubtype`](../../docs/core_catalog/bindings/document.lm2#L92125)
+- [`document\pdf\pdfioObjGetSubtype`](../../docs/core_catalog/bindings/document.lm2#L92129)
 
-  **Call shape:**
+  **Call shape [`pdfioObjGetSubtype`](../../docs/core_catalog/bindings/document.lm2#L92129):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetSubtype(obj := input_obj)
+  document\pdf\pdfio\pdfioObjGetSubtype(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -813,12 +813,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_347c30898d7522d0).
 
-- [`document\pdf\pdfioObjGetType`](../../docs/core_catalog/bindings/document.lm2#L92130)
+- [`document\pdf\pdfioObjGetType`](../../docs/core_catalog/bindings/document.lm2#L92134)
 
-  **Call shape:**
+  **Call shape [`pdfioObjGetType`](../../docs/core_catalog/bindings/document.lm2#L92134):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjGetType(obj := input_obj)
+  document\pdf\pdfio\pdfioObjGetType(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -827,17 +827,17 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_407e8f1f96cca2c1).
 
-- [`document\pdf\pdfioObjOpenStream`](../../docs/core_catalog/bindings/document.lm2#L91221)
+- [`document\pdf\pdfioObjOpenStream`](../../docs/core_catalog/bindings/document.lm2#L91225)
 
-  **Call shape:**
+  **Call shape [`pdfioObjOpenStream`](../../docs/core_catalog/bindings/document.lm2#L91225):**
 
   ```lm2
-  document\pdf\pdfio\pdfioObjOpenStream(obj := input_obj; decode := input_decode)
+  document\pdf\pdfio\pdfioObjOpenStream(input_obj input_decode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:238](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L238)
+  Source: [pdfio.h:238](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L238) · [pdfio-object.c:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-object.c#L563)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c66df76a41024d38).
 
@@ -848,14 +848,14 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 | `dict`, `a`, `pdf` | A document, page, PDF object, dictionary/array, content stream or font. These objects are created in the corresponding document context. |
 | `key`, `value`, `n`, `valuelen`, `length`, `cb`, `cb_data` | A dictionary key or array index, assigned value and its length. During dictionary iteration, a callback receives keys along with cb_data. |
 
-- [`document\pdf\pdfioArrayAppendArray`](../../docs/core_catalog/bindings/document.lm2#L91976)
+- [`document\pdf\pdfioArrayAppendArray`](../../docs/core_catalog/bindings/document.lm2#L91980)
 
   Functions...
 
-  **Call shape:**
+  **Call shape [`pdfioArrayAppendArray`](../../docs/core_catalog/bindings/document.lm2#L91980):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendArray(a := input_a; value := input_value)
+  document\pdf\pdfio\pdfioArrayAppendArray(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -864,124 +864,124 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_1b3155b96ef3418e).
 
-- [`document\pdf\pdfioArrayAppendBinary`](../../docs/core_catalog/bindings/document.lm2#L90262)
+- [`document\pdf\pdfioArrayAppendBinary`](../../docs/core_catalog/bindings/document.lm2#L90266)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayAppendBinary`](../../docs/core_catalog/bindings/document.lm2#L90266):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendBinary(a := input_a; value := input_value; valuelen := input_valuelen)
+  document\pdf\pdfio\pdfioArrayAppendBinary(input_a input_value input_valuelen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:133](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L133)
+  Source: [pdfio.h:133](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L133) · [pdfio-array.c:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L50)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a3a65ca1df58d5a9).
 
-- [`document\pdf\pdfioArrayAppendBoolean`](../../docs/core_catalog/bindings/document.lm2#L90230)
+- [`document\pdf\pdfioArrayAppendBoolean`](../../docs/core_catalog/bindings/document.lm2#L90234)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayAppendBoolean`](../../docs/core_catalog/bindings/document.lm2#L90234):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendBoolean(a := input_a; value := input_value)
+  document\pdf\pdfio\pdfioArrayAppendBoolean(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:134](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L134)
+  Source: [pdfio.h:134](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L134) · [pdfio-array.c:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L88)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f12ec090c48c204c).
 
-- [`document\pdf\pdfioArrayAppendDate`](../../docs/core_catalog/bindings/document.lm2#L90274)
+- [`document\pdf\pdfioArrayAppendDate`](../../docs/core_catalog/bindings/document.lm2#L90278)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayAppendDate`](../../docs/core_catalog/bindings/document.lm2#L90278):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendDate(a := input_a; value := input_value)
+  document\pdf\pdfio\pdfioArrayAppendDate(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:135](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L135)
+  Source: [pdfio.h:135](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L135) · [pdfio-array.c:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_49584214d88253d8).
 
-- [`document\pdf\pdfioArrayAppendDict`](../../docs/core_catalog/bindings/document.lm2#L90298)
+- [`document\pdf\pdfioArrayAppendDict`](../../docs/core_catalog/bindings/document.lm2#L90302)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayAppendDict`](../../docs/core_catalog/bindings/document.lm2#L90302):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendDict(a := input_a; value := input_value)
+  document\pdf\pdfio\pdfioArrayAppendDict(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:136](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L136)
+  Source: [pdfio.h:136](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L136) · [pdfio-array.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e09a975179ac17a8).
 
-- [`document\pdf\pdfioArrayAppendName`](../../docs/core_catalog/bindings/document.lm2#L90242)
+- [`document\pdf\pdfioArrayAppendName`](../../docs/core_catalog/bindings/document.lm2#L90246)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayAppendName`](../../docs/core_catalog/bindings/document.lm2#L90246):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendName(a := input_a; value := input_value)
+  document\pdf\pdfio\pdfioArrayAppendName(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:137](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L137)
+  Source: [pdfio.h:137](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L137) · [pdfio-array.c:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L160)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_13175d3256cdc4bb).
 
-- [`document\pdf\pdfioArrayAppendNumber`](../../docs/core_catalog/bindings/document.lm2#L90286)
+- [`document\pdf\pdfioArrayAppendNumber`](../../docs/core_catalog/bindings/document.lm2#L90290)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayAppendNumber`](../../docs/core_catalog/bindings/document.lm2#L90290):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendNumber(a := input_a; value := input_value)
+  document\pdf\pdfio\pdfioArrayAppendNumber(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:138](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L138)
+  Source: [pdfio.h:138](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L138) · [pdfio-array.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L184)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e52d5a6fcb4db201).
 
-- [`document\pdf\pdfioArrayAppendObj`](../../docs/core_catalog/bindings/document.lm2#L90310)
+- [`document\pdf\pdfioArrayAppendObj`](../../docs/core_catalog/bindings/document.lm2#L90314)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayAppendObj`](../../docs/core_catalog/bindings/document.lm2#L90314):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendObj(a := input_a; value := input_value)
+  document\pdf\pdfio\pdfioArrayAppendObj(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:139](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L139)
+  Source: [pdfio.h:139](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L139) · [pdfio-array.c:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L208)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0659fad67cedef73).
 
-- [`document\pdf\pdfioArrayCopy`](../../docs/core_catalog/bindings/document.lm2#L91011)
+- [`document\pdf\pdfioArrayCopy`](../../docs/core_catalog/bindings/document.lm2#L91015)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayCopy`](../../docs/core_catalog/bindings/document.lm2#L91015):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCopy(pdf := input_pdf; a := input_a)
+  document\pdf\pdfio\pdfioArrayCopy(input_pdf input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:141](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L141)
+  Source: [pdfio.h:141](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L141) · [pdfio-array.c:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L257)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_9b6df76da86683ba).
 
-- [`document\pdf\pdfioArrayCreate`](../../docs/core_catalog/bindings/document.lm2#L92068)
+- [`document\pdf\pdfioArrayCreate`](../../docs/core_catalog/bindings/document.lm2#L92072)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayCreate`](../../docs/core_catalog/bindings/document.lm2#L92072):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCreate(pdf := input_pdf)
+  document\pdf\pdfio\pdfioArrayCreate(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -990,180 +990,180 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0a9d87dfcc2ecb2b).
 
-- [`document\pdf\pdfioArrayGetArray`](../../docs/core_catalog/bindings/document.lm2#L90322)
+- [`document\pdf\pdfioArrayGetArray`](../../docs/core_catalog/bindings/document.lm2#L90326)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayGetArray`](../../docs/core_catalog/bindings/document.lm2#L90326):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetArray(a := input_a; n := input_n)
+  document\pdf\pdfio\pdfioArrayGetArray(input_a input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:143](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L143)
+  Source: [pdfio.h:143](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L143) · [pdfio-array.c:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L406)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ed3b6f95970ba498).
 
-- [`document\pdf\pdfioArrayGetBinary`](../../docs/core_catalog/bindings/document.lm2#L90425)
+- [`document\pdf\pdfioArrayGetBinary`](../../docs/core_catalog/bindings/document.lm2#L90429)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayGetBinary`](../../docs/core_catalog/bindings/document.lm2#L90429):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetBinary(a := input_a; n := input_n; length := input_length)
+  document\pdf\pdfio\pdfioArrayGetBinary(input_a input_n input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:144](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L144)
+  Source: [pdfio.h:144](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L144) · [pdfio-array.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L422)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_d4c001a8b27eb874).
 
-- [`document\pdf\pdfioArrayGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90333)
+- [`document\pdf\pdfioArrayGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90337)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90337):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetBoolean(a := input_a; n := input_n)
+  document\pdf\pdfio\pdfioArrayGetBoolean(input_a input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:145](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L145)
+  Source: [pdfio.h:145](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L145) · [pdfio-array.c:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_855bfcc9408afd67).
 
-- [`document\pdf\pdfioArrayGetDate`](../../docs/core_catalog/bindings/document.lm2#L90378)
+- [`document\pdf\pdfioArrayGetDate`](../../docs/core_catalog/bindings/document.lm2#L90382)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayGetDate`](../../docs/core_catalog/bindings/document.lm2#L90382):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetDate(a := input_a; n := input_n)
+  document\pdf\pdfio\pdfioArrayGetDate(input_a input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:146](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L146)
+  Source: [pdfio.h:146](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L146) · [pdfio-array.c:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ba3175cdd74c1cd2).
 
-- [`document\pdf\pdfioArrayGetDict`](../../docs/core_catalog/bindings/document.lm2#L90400)
+- [`document\pdf\pdfioArrayGetDict`](../../docs/core_catalog/bindings/document.lm2#L90404)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayGetDict`](../../docs/core_catalog/bindings/document.lm2#L90404):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetDict(a := input_a; n := input_n)
+  document\pdf\pdfio\pdfioArrayGetDict(input_a input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:147](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L147)
+  Source: [pdfio.h:147](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L147) · [pdfio-array.c:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L485)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0013afe182a653e5).
 
-- [`document\pdf\pdfioArrayGetName`](../../docs/core_catalog/bindings/document.lm2#L90350)
+- [`document\pdf\pdfioArrayGetName`](../../docs/core_catalog/bindings/document.lm2#L90354)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayGetName`](../../docs/core_catalog/bindings/document.lm2#L90354):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetName(a := input_a; n := input_n)
+  document\pdf\pdfio\pdfioArrayGetName(input_a input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:148](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L148)
+  Source: [pdfio.h:148](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L148) · [pdfio-array.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b42190da4c35685d).
 
-- [`document\pdf\pdfioArrayGetNumber`](../../docs/core_catalog/bindings/document.lm2#L90389)
+- [`document\pdf\pdfioArrayGetNumber`](../../docs/core_catalog/bindings/document.lm2#L90393)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayGetNumber`](../../docs/core_catalog/bindings/document.lm2#L90393):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetNumber(a := input_a; n := input_n)
+  document\pdf\pdfio\pdfioArrayGetNumber(input_a input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:149](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L149)
+  Source: [pdfio.h:149](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L149) · [pdfio-array.c:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_644109ee9227e8f5).
 
-- [`document\pdf\pdfioArrayGetObj`](../../docs/core_catalog/bindings/document.lm2#L90411)
+- [`document\pdf\pdfioArrayGetObj`](../../docs/core_catalog/bindings/document.lm2#L90415)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayGetObj`](../../docs/core_catalog/bindings/document.lm2#L90415):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetObj(a := input_a; n := input_n)
+  document\pdf\pdfio\pdfioArrayGetObj(input_a input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:150](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L150)
+  Source: [pdfio.h:150](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L150) · [pdfio-array.c:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L530)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5a377cfc177162a5).
 
-- [`document\pdf\pdfioArrayGetType`](../../docs/core_catalog/bindings/document.lm2#L90367)
+- [`document\pdf\pdfioArrayGetType`](../../docs/core_catalog/bindings/document.lm2#L90371)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayGetType`](../../docs/core_catalog/bindings/document.lm2#L90371):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetType(a := input_a; n := input_n)
+  document\pdf\pdfio\pdfioArrayGetType(input_a input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:153](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L153)
+  Source: [pdfio.h:153](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L153) · [pdfio-array.c:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_1a762650a2955b6b).
 
-- [`document\pdf\pdfioArrayRemove`](../../docs/core_catalog/bindings/document.lm2#L90339)
+- [`document\pdf\pdfioArrayRemove`](../../docs/core_catalog/bindings/document.lm2#L90343)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayRemove`](../../docs/core_catalog/bindings/document.lm2#L90343):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayRemove(a := input_a; n := input_n)
+  document\pdf\pdfio\pdfioArrayRemove(input_a input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:154](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L154)
+  Source: [pdfio.h:154](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L154) · [pdfio-array.c:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L675)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8d8fa98a07dbc8d8).
 
-- [`document\pdf\pdfioDictClear`](../../docs/core_catalog/bindings/document.lm2#L90448)
+- [`document\pdf\pdfioDictClear`](../../docs/core_catalog/bindings/document.lm2#L90452)
 
-  **Call shape:**
+  **Call shape [`pdfioDictClear`](../../docs/core_catalog/bindings/document.lm2#L90452):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictClear(dict := input_dict; key := input_key)
+  document\pdf\pdfio\pdfioDictClear(input_dict input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:156](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L156)
+  Source: [pdfio.h:156](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L156) · [pdfio-dict.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L28)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_dcea4bff082ebb68).
 
-- [`document\pdf\pdfioDictCopy`](../../docs/core_catalog/bindings/document.lm2#L91034)
+- [`document\pdf\pdfioDictCopy`](../../docs/core_catalog/bindings/document.lm2#L91038)
 
-  **Call shape:**
+  **Call shape [`pdfioDictCopy`](../../docs/core_catalog/bindings/document.lm2#L91038):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictCopy(pdf := input_pdf; dict := input_dict)
+  document\pdf\pdfio\pdfioDictCopy(input_pdf input_dict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:157](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L157)
+  Source: [pdfio.h:157](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L157) · [pdfio-dict.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L72)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_28f401304fa125cf).
 
-- [`document\pdf\pdfioDictCreate`](../../docs/core_catalog/bindings/document.lm2#L92082)
+- [`document\pdf\pdfioDictCreate`](../../docs/core_catalog/bindings/document.lm2#L92086)
 
-  **Call shape:**
+  **Call shape [`pdfioDictCreate`](../../docs/core_catalog/bindings/document.lm2#L92086):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictCreate(pdf := input_pdf)
+  document\pdf\pdfio\pdfioDictCreate(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1172,110 +1172,110 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e5966116ce8840a5).
 
-- [`document\pdf\pdfioDictGetArray`](../../docs/core_catalog/bindings/document.lm2#L90521)
+- [`document\pdf\pdfioDictGetArray`](../../docs/core_catalog/bindings/document.lm2#L90525)
 
-  **Call shape:**
+  **Call shape [`pdfioDictGetArray`](../../docs/core_catalog/bindings/document.lm2#L90525):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetArray(dict := input_dict; key := input_key)
+  document\pdf\pdfio\pdfioDictGetArray(input_dict input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:159](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L159)
+  Source: [pdfio.h:159](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L159) · [pdfio-dict.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L267)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5311a9a5e732262c).
 
-- [`document\pdf\pdfioDictGetBinary`](../../docs/core_catalog/bindings/document.lm2#L90588)
+- [`document\pdf\pdfioDictGetBinary`](../../docs/core_catalog/bindings/document.lm2#L90592)
 
-  **Call shape:**
+  **Call shape [`pdfioDictGetBinary`](../../docs/core_catalog/bindings/document.lm2#L90592):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetBinary(dict := input_dict; key := input_key; length := input_length)
+  document\pdf\pdfio\pdfioDictGetBinary(input_dict input_key input_length)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:160](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L160)
+  Source: [pdfio.h:160](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L160) · [pdfio-dict.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ff0235f42d6affb6).
 
-- [`document\pdf\pdfioDictGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90454)
+- [`document\pdf\pdfioDictGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90458)
 
-  **Call shape:**
+  **Call shape [`pdfioDictGetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90458):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetBoolean(dict := input_dict; key := input_key)
+  document\pdf\pdfio\pdfioDictGetBoolean(input_dict input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:161](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L161)
+  Source: [pdfio.h:161](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L161) · [pdfio-dict.c:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L318)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_9e68e57ff023da41).
 
-- [`document\pdf\pdfioDictGetDate`](../../docs/core_catalog/bindings/document.lm2#L90499)
+- [`document\pdf\pdfioDictGetDate`](../../docs/core_catalog/bindings/document.lm2#L90503)
 
-  **Call shape:**
+  **Call shape [`pdfioDictGetDate`](../../docs/core_catalog/bindings/document.lm2#L90503):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetDate(dict := input_dict; key := input_key)
+  document\pdf\pdfio\pdfioDictGetDate(input_dict input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:162](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L162)
+  Source: [pdfio.h:162](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L162) · [pdfio-dict.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L336)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a413c6aa81077318).
 
-- [`document\pdf\pdfioDictGetDict`](../../docs/core_catalog/bindings/document.lm2#L90437)
+- [`document\pdf\pdfioDictGetDict`](../../docs/core_catalog/bindings/document.lm2#L90441)
 
-  **Call shape:**
+  **Call shape [`pdfioDictGetDict`](../../docs/core_catalog/bindings/document.lm2#L90441):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetDict(dict := input_dict; key := input_key)
+  document\pdf\pdfio\pdfioDictGetDict(input_dict input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:163](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L163)
+  Source: [pdfio.h:163](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L163) · [pdfio-dict.c:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L354)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2e2523a00a02bf11).
 
-- [`document\pdf\pdfioDictGetKey`](../../docs/core_catalog/bindings/document.lm2#L90753)
+- [`document\pdf\pdfioDictGetKey`](../../docs/core_catalog/bindings/document.lm2#L90757)
 
-  **Call shape:**
+  **Call shape [`pdfioDictGetKey`](../../docs/core_catalog/bindings/document.lm2#L90757):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetKey(dict := input_dict; n := input_n)
+  document\pdf\pdfio\pdfioDictGetKey(input_dict input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:164](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L164)
+  Source: [pdfio.h:164](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L164) · [pdfio-dict.c:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7f28308c4830d8da).
 
-- [`document\pdf\pdfioDictGetName`](../../docs/core_catalog/bindings/document.lm2#L90471)
+- [`document\pdf\pdfioDictGetName`](../../docs/core_catalog/bindings/document.lm2#L90475)
 
-  **Call shape:**
+  **Call shape [`pdfioDictGetName`](../../docs/core_catalog/bindings/document.lm2#L90475):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetName(dict := input_dict; key := input_key)
+  document\pdf\pdfio\pdfioDictGetName(input_dict input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:165](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L165)
+  Source: [pdfio.h:165](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L165) · [pdfio-dict.c:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_33a23cff58521e3b).
 
-- [`document\pdf\pdfioDictGetNumPairs`](../../docs/core_catalog/bindings/document.lm2#L91986)
+- [`document\pdf\pdfioDictGetNumPairs`](../../docs/core_catalog/bindings/document.lm2#L91990)
 
-  **Call shape:**
+  **Call shape [`pdfioDictGetNumPairs`](../../docs/core_catalog/bindings/document.lm2#L91990):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetNumPairs(dict := input_dict)
+  document\pdf\pdfio\pdfioDictGetNumPairs(input_dict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1284,185 +1284,185 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2a874837a6573db7).
 
-- [`document\pdf\pdfioDictGetNumber`](../../docs/core_catalog/bindings/document.lm2#L90510)
+- [`document\pdf\pdfioDictGetNumber`](../../docs/core_catalog/bindings/document.lm2#L90514)
 
-  **Call shape:**
+  **Call shape [`pdfioDictGetNumber`](../../docs/core_catalog/bindings/document.lm2#L90514):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetNumber(dict := input_dict; key := input_key)
+  document\pdf\pdfio\pdfioDictGetNumber(input_dict input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:167](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L167)
+  Source: [pdfio.h:167](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L167) · [pdfio-dict.c:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L438)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e689e203ad953e3d).
 
-- [`document\pdf\pdfioDictGetObj`](../../docs/core_catalog/bindings/document.lm2#L90532)
+- [`document\pdf\pdfioDictGetObj`](../../docs/core_catalog/bindings/document.lm2#L90536)
 
-  **Call shape:**
+  **Call shape [`pdfioDictGetObj`](../../docs/core_catalog/bindings/document.lm2#L90536):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetObj(dict := input_dict; key := input_key)
+  document\pdf\pdfio\pdfioDictGetObj(input_dict input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:168](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L168)
+  Source: [pdfio.h:168](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L168) · [pdfio-dict.c:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L456)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8d1da5fc2af4030c).
 
-- [`document\pdf\pdfioDictGetType`](../../docs/core_catalog/bindings/document.lm2#L90488)
+- [`document\pdf\pdfioDictGetType`](../../docs/core_catalog/bindings/document.lm2#L90492)
 
-  **Call shape:**
+  **Call shape [`pdfioDictGetType`](../../docs/core_catalog/bindings/document.lm2#L90492):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetType(dict := input_dict; key := input_key)
+  document\pdf\pdfio\pdfioDictGetType(input_dict input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:171](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L171)
+  Source: [pdfio.h:171](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L171) · [pdfio-dict.c:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_9495b9dd0e11908c).
 
-- [`document\pdf\pdfioDictIterateKeys`](../../docs/core_catalog/bindings/document.lm2#L90741)
+- [`document\pdf\pdfioDictIterateKeys`](../../docs/core_catalog/bindings/document.lm2#L90745)
 
-  **Call shape:**
+  **Call shape [`pdfioDictIterateKeys`](../../docs/core_catalog/bindings/document.lm2#L90745):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictIterateKeys(dict := input_dict; cb := input_cb; cb_data := input_cb_data)
+  document\pdf\pdfio\pdfioDictIterateKeys(input_dict input_cb input_cb_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:172](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L172)
+  Source: [pdfio.h:172](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L172) · [pdfio-dict.c:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L653)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a4de7bb3787b64e7).
 
-- [`document\pdf\pdfioDictSetArray`](../../docs/core_catalog/bindings/document.lm2#L90653)
+- [`document\pdf\pdfioDictSetArray`](../../docs/core_catalog/bindings/document.lm2#L90657)
 
-  **Call shape:**
+  **Call shape [`pdfioDictSetArray`](../../docs/core_catalog/bindings/document.lm2#L90657):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetArray(dict := input_dict; key := input_key; value := input_value)
+  document\pdf\pdfio\pdfioDictSetArray(input_dict input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:173](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L173)
+  Source: [pdfio.h:173](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L173) · [pdfio-dict.c:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L744)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_de0f585b6029b62d).
 
-- [`document\pdf\pdfioDictSetBinary`](../../docs/core_catalog/bindings/document.lm2#L90639)
+- [`document\pdf\pdfioDictSetBinary`](../../docs/core_catalog/bindings/document.lm2#L90643)
 
-  **Call shape:**
+  **Call shape [`pdfioDictSetBinary`](../../docs/core_catalog/bindings/document.lm2#L90643):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetBinary(dict := input_dict; key := input_key; value := input_value; valuelen := input_valuelen)
+  document\pdf\pdfio\pdfioDictSetBinary(input_dict input_key input_value input_valuelen)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:174](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L174)
+  Source: [pdfio.h:174](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L174) · [pdfio-dict.c:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L770)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_abd578f3f8cadc6d).
 
-- [`document\pdf\pdfioDictSetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90546)
+- [`document\pdf\pdfioDictSetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90550)
 
-  **Call shape:**
+  **Call shape [`pdfioDictSetBoolean`](../../docs/core_catalog/bindings/document.lm2#L90550):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetBoolean(dict := input_dict; key := input_key; value := input_value)
+  document\pdf\pdfio\pdfioDictSetBoolean(input_dict input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:175](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L175)
+  Source: [pdfio.h:175](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L175) · [pdfio-dict.c:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L806)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_75c769e441c49f6c).
 
-- [`document\pdf\pdfioDictSetDate`](../../docs/core_catalog/bindings/document.lm2#L90560)
+- [`document\pdf\pdfioDictSetDate`](../../docs/core_catalog/bindings/document.lm2#L90564)
 
-  **Call shape:**
+  **Call shape [`pdfioDictSetDate`](../../docs/core_catalog/bindings/document.lm2#L90564):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetDate(dict := input_dict; key := input_key; value := input_value)
+  document\pdf\pdfio\pdfioDictSetDate(input_dict input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:176](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L176)
+  Source: [pdfio.h:176](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L176) · [pdfio-dict.c:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L830)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e794d9a2ffe9cea6).
 
-- [`document\pdf\pdfioDictSetDict`](../../docs/core_catalog/bindings/document.lm2#L90623)
+- [`document\pdf\pdfioDictSetDict`](../../docs/core_catalog/bindings/document.lm2#L90627)
 
-  **Call shape:**
+  **Call shape [`pdfioDictSetDict`](../../docs/core_catalog/bindings/document.lm2#L90627):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetDict(dict := input_dict; key := input_key; value := input_value)
+  document\pdf\pdfio\pdfioDictSetDict(input_dict input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:177](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L177)
+  Source: [pdfio.h:177](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L177) · [pdfio-dict.c:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L854)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_dc5e5c51091c2976).
 
-- [`document\pdf\pdfioDictSetName`](../../docs/core_catalog/bindings/document.lm2#L90602)
+- [`document\pdf\pdfioDictSetName`](../../docs/core_catalog/bindings/document.lm2#L90606)
 
-  **Call shape:**
+  **Call shape [`pdfioDictSetName`](../../docs/core_catalog/bindings/document.lm2#L90606):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetName(dict := input_dict; key := input_key; value := input_value)
+  document\pdf\pdfio\pdfioDictSetName(input_dict input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:178](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L178)
+  Source: [pdfio.h:178](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L178) · [pdfio-dict.c:878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L878)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_d6c7b222bb8f3fab).
 
-- [`document\pdf\pdfioDictSetNull`](../../docs/core_catalog/bindings/document.lm2#L90460)
+- [`document\pdf\pdfioDictSetNull`](../../docs/core_catalog/bindings/document.lm2#L90464)
 
-  **Call shape:**
+  **Call shape [`pdfioDictSetNull`](../../docs/core_catalog/bindings/document.lm2#L90464):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetNull(dict := input_dict; key := input_key)
+  document\pdf\pdfio\pdfioDictSetNull(input_dict input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:179](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L179)
+  Source: [pdfio.h:179](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L179) · [pdfio-dict.c:902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L902)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_33fedf66778837c9).
 
-- [`document\pdf\pdfioDictSetNumber`](../../docs/core_catalog/bindings/document.lm2#L90574)
+- [`document\pdf\pdfioDictSetNumber`](../../docs/core_catalog/bindings/document.lm2#L90578)
 
-  **Call shape:**
+  **Call shape [`pdfioDictSetNumber`](../../docs/core_catalog/bindings/document.lm2#L90578):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetNumber(dict := input_dict; key := input_key; value := input_value)
+  document\pdf\pdfio\pdfioDictSetNumber(input_dict input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:180](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L180)
+  Source: [pdfio.h:180](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L180) · [pdfio-dict.c:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L924)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a592f32ef6534d33).
 
-- [`document\pdf\pdfioDictSetObj`](../../docs/core_catalog/bindings/document.lm2#L90681)
+- [`document\pdf\pdfioDictSetObj`](../../docs/core_catalog/bindings/document.lm2#L90685)
 
-  **Call shape:**
+  **Call shape [`pdfioDictSetObj`](../../docs/core_catalog/bindings/document.lm2#L90685):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetObj(dict := input_dict; key := input_key; value := input_value)
+  document\pdf\pdfio\pdfioDictSetObj(input_dict input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:181](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L181)
+  Source: [pdfio.h:181](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L181) · [pdfio-dict.c:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L948)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_cebb6605eb8c13ba).
 
@@ -1473,12 +1473,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 | `st` | A document, page, PDF object, dictionary/array, content stream or font. These objects are created in the corresponding document context. |
 | `buffer`, `bytes`, `bufsize`, `s`, `format`, `varargs` | Read/write bytes and length, or an output string/format. The stream retains its position between successive calls. |
 
-- [`document\pdf\pdfioStreamClose`](../../docs/core_catalog/bindings/document.lm2#L92260)
+- [`document\pdf\pdfioStreamClose`](../../docs/core_catalog/bindings/document.lm2#L92264)
 
-  **Call shape:**
+  **Call shape [`pdfioStreamClose`](../../docs/core_catalog/bindings/document.lm2#L92264):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamClose(st := input_st)
+  document\pdf\pdfio\pdfioStreamClose(input_st)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1487,95 +1487,95 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b25329a67df41f71).
 
-- [`document\pdf\pdfioStreamConsume`](../../docs/core_catalog/bindings/document.lm2#L91880)
+- [`document\pdf\pdfioStreamConsume`](../../docs/core_catalog/bindings/document.lm2#L91884)
 
-  **Call shape:**
+  **Call shape [`pdfioStreamConsume`](../../docs/core_catalog/bindings/document.lm2#L91884):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamConsume(st := input_st; bytes := input_bytes)
+  document\pdf\pdfio\pdfioStreamConsume(input_st input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:245](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L245)
+  Source: [pdfio.h:245](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L245) · [pdfio-stream.c:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L348)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_73b1d76620870f54).
 
-- [`document\pdf\pdfioStreamGetToken`](../../docs/core_catalog/bindings/document.lm2#L91868)
+- [`document\pdf\pdfioStreamGetToken`](../../docs/core_catalog/bindings/document.lm2#L91872)
 
-  **Call shape:**
+  **Call shape [`pdfioStreamGetToken`](../../docs/core_catalog/bindings/document.lm2#L91872):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamGetToken(st := input_st; buffer := input_buffer; bufsize := input_bufsize)
+  document\pdf\pdfio\pdfioStreamGetToken(input_st input_buffer input_bufsize)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:246](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L246)
+  Source: [pdfio.h:246](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L246) · [pdfio-stream.c:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L397)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a2721e1c2d10c5d6).
 
-- [`document\pdf\pdfioStreamPeek`](../../docs/core_catalog/bindings/document.lm2#L91847)
+- [`document\pdf\pdfioStreamPeek`](../../docs/core_catalog/bindings/document.lm2#L91851)
 
-  **Call shape:**
+  **Call shape [`pdfioStreamPeek`](../../docs/core_catalog/bindings/document.lm2#L91851):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamPeek(st := input_st; buffer := input_buffer; bytes := input_bytes)
+  document\pdf\pdfio\pdfioStreamPeek(input_st input_buffer input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:247](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L247)
+  Source: [pdfio.h:247](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L247) · [pdfio-stream.c:662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L662)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f1b50d6a0e77034a).
 
 - [`document\pdf\pdfioStreamPrintf`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_fe9c9099165e144e)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `pdfioStreamPrintf`:** variadic arguments require a finite typed specialization
 
-  Source: [pdfio.h:248](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L248)
+  Source: [pdfio.h:248](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L248) · [pdfio-stream.c:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L714)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_fe9c9099165e144e).
 
-- [`document\pdf\pdfioStreamPuts`](../../docs/core_catalog/bindings/document.lm2#L91381)
+- [`document\pdf\pdfioStreamPuts`](../../docs/core_catalog/bindings/document.lm2#L91385)
 
-  **Call shape:**
+  **Call shape [`pdfioStreamPuts`](../../docs/core_catalog/bindings/document.lm2#L91385):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamPuts(st := input_st; s := input_s)
+  document\pdf\pdfio\pdfioStreamPuts(input_st input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:250](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L250)
+  Source: [pdfio.h:250](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L250) · [pdfio-stream.c:761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L761)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_be635a34b8fe5100).
 
-- [`document\pdf\pdfioStreamRead`](../../docs/core_catalog/bindings/document.lm2#L91854)
+- [`document\pdf\pdfioStreamRead`](../../docs/core_catalog/bindings/document.lm2#L91858)
 
-  **Call shape:**
+  **Call shape [`pdfioStreamRead`](../../docs/core_catalog/bindings/document.lm2#L91858):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamRead(st := input_st; buffer := input_buffer; bytes := input_bytes)
+  document\pdf\pdfio\pdfioStreamRead(input_st input_buffer input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:251](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L251)
+  Source: [pdfio.h:251](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L251) · [pdfio-stream.c:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L782)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_37f9b05a7022d43a).
 
-- [`document\pdf\pdfioStreamWrite`](../../docs/core_catalog/bindings/document.lm2#L91409)
+- [`document\pdf\pdfioStreamWrite`](../../docs/core_catalog/bindings/document.lm2#L91413)
 
-  **Call shape:**
+  **Call shape [`pdfioStreamWrite`](../../docs/core_catalog/bindings/document.lm2#L91413):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamWrite(st := input_st; buffer := input_buffer; bytes := input_bytes)
+  document\pdf\pdfio\pdfioStreamWrite(input_st input_buffer input_bytes)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:252](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L252)
+  Source: [pdfio.h:252](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L252) · [pdfio-stream.c:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b62dbe94266a35d7).
 
@@ -1587,16 +1587,16 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 | `width`, `x`, `y`, `x1`, `y1`, `x2`, `y2`, `tx` | Coordinates and dimensions in PDF page space. Display_width/display_height specifies image placement size separately from its pixel dimensions. |
 | `colour`, `fill_colour`, `border_width`, `xradius`, `yradius`, `m`, `sx`, `sy` | Stroke/fill colors, width and path geometry. A matrix/scales transforms coordinates, and even_odd selects the fill rule. |
 
-- [`document\pdf\pdf_add_cubic_bezier`](../../docs/core_catalog/bindings/document.lm2#L89579)
+- [`document\pdf\pdf_add_cubic_bezier`](../../docs/core_catalog/bindings/document.lm2#L89583)
 
   Add a cubic bezier curve to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape:**
+  **Call shape [`pdf_add_cubic_bezier`](../../docs/core_catalog/bindings/document.lm2#L89583):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_cubic_bezier(pdf := input_pdf; page := input_page; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; xq1 := input_xq1; yq1 := input_yq1; xq2 := input_xq2; yq2 := input_yq2; width := input_width; colour := input_colour)
+  document\pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_xq2 input_yq2 input_width input_colour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1605,16 +1605,16 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_1a17667a1f85af20).
 
-- [`document\pdf\pdf_add_ellipse`](../../docs/core_catalog/bindings/document.lm2#L89631)
+- [`document\pdf\pdf_add_ellipse`](../../docs/core_catalog/bindings/document.lm2#L89635)
 
   Add an ellipse to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape:**
+  **Call shape [`pdf_add_ellipse`](../../docs/core_catalog/bindings/document.lm2#L89635):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_ellipse(pdf := input_pdf; page := input_page; x := input_x; y := input_y; xradius := input_xradius; yradius := input_yradius; width := input_width; colour := input_colour; fill_colour := input_fill_colour)
+  document\pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_xradius input_yradius input_width input_colour input_fill_colour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1623,16 +1623,16 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_f413221b3703a0f5).
 
-- [`document\pdf\pdf_add_polygon`](../../docs/core_catalog/bindings/document.lm2#L89928)
+- [`document\pdf\pdf_add_polygon`](../../docs/core_catalog/bindings/document.lm2#L89932)
 
   Add an outline polygon to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape:**
+  **Call shape [`pdf_add_polygon`](../../docs/core_catalog/bindings/document.lm2#L89932):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_polygon(pdf := input_pdf; page := input_page; x := input_x; y := input_y; count := input_count; border_width := input_border_width; colour := input_colour)
+  document\pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1641,16 +1641,16 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_989a3135dd634eb5).
 
-- [`document\pdf\pdf_add_quadratic_bezier`](../../docs/core_catalog/bindings/document.lm2#L89865)
+- [`document\pdf\pdf_add_quadratic_bezier`](../../docs/core_catalog/bindings/document.lm2#L89869)
 
   Add a quadratic bezier curve to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape:**
+  **Call shape [`pdf_add_quadratic_bezier`](../../docs/core_catalog/bindings/document.lm2#L89869):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_quadratic_bezier(pdf := input_pdf; page := input_page; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; xq1 := input_xq1; yq1 := input_yq1; width := input_width; colour := input_colour)
+  document\pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_xq1 input_yq1 input_width input_colour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1659,14 +1659,14 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_7c342e1cfffe64f3).
 
-- [`document\pdf\pdfioContentBeginMarked`](../../docs/core_catalog/bindings/document.lm2#L91332)
+- [`document\pdf\pdfioContentBeginMarked`](../../docs/core_catalog/bindings/document.lm2#L91336)
 
   PDF content drawing functions...
 
-  **Call shape:**
+  **Call shape [`pdfioContentBeginMarked`](../../docs/core_catalog/bindings/document.lm2#L91336):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentBeginMarked(st := input_st; tag := input_tag; dict := input_dict)
+  document\pdf\pdfio\pdfioContentBeginMarked(input_st input_tag input_dict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1675,82 +1675,82 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_fe05d65dab9bdebe).
 
-- [`document\pdf\pdfioContentEndMarked`](../../docs/core_catalog/bindings/document.lm2#L92210)
+- [`document\pdf\pdfioContentEndMarked`](../../docs/core_catalog/bindings/document.lm2#L92214)
 
-  **Call shape:**
+  **Call shape [`pdfioContentEndMarked`](../../docs/core_catalog/bindings/document.lm2#L92214):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentEndMarked(st := input_st)
+  document\pdf\pdfio\pdfioContentEndMarked(input_st)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:75](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L75)
+  Source: [pdfio-content.h:75](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L75) · [pdfio-content.c:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L568)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2931cb3a9b38fa9b).
 
-- [`document\pdf\pdfioContentMatrixConcat`](../../docs/core_catalog/bindings/document.lm2#L91445)
+- [`document\pdf\pdfioContentMatrixConcat`](../../docs/core_catalog/bindings/document.lm2#L91449)
 
-  **Call shape:**
+  **Call shape [`pdfioContentMatrixConcat`](../../docs/core_catalog/bindings/document.lm2#L91449):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentMatrixConcat(st := input_st; m := input_m)
+  document\pdf\pdfio\pdfioContentMatrixConcat(input_st input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:78](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L78)
+  Source: [pdfio-content.h:78](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L78) · [pdfio-content.c:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L608)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e76f9d4d5575d852).
 
-- [`document\pdf\pdfioContentMatrixScale`](../../docs/core_catalog/bindings/document.lm2#L91601)
+- [`document\pdf\pdfioContentMatrixScale`](../../docs/core_catalog/bindings/document.lm2#L91605)
 
-  **Call shape:**
+  **Call shape [`pdfioContentMatrixScale`](../../docs/core_catalog/bindings/document.lm2#L91605):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentMatrixScale(st := input_st; sx := input_sx; sy := input_sy)
+  document\pdf\pdfio\pdfioContentMatrixScale(input_st input_sx input_sy)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:80](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L80)
+  Source: [pdfio-content.h:80](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L80) · [pdfio-content.c:639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L639)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a35cc59cd2011c96).
 
-- [`document\pdf\pdfioContentMatrixTranslate`](../../docs/core_catalog/bindings/document.lm2#L91614)
+- [`document\pdf\pdfioContentMatrixTranslate`](../../docs/core_catalog/bindings/document.lm2#L91618)
 
-  **Call shape:**
+  **Call shape [`pdfioContentMatrixTranslate`](../../docs/core_catalog/bindings/document.lm2#L91618):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentMatrixTranslate(st := input_st; tx := input_tx; ty := input_ty)
+  document\pdf\pdfio\pdfioContentMatrixTranslate(input_st input_tx input_ty)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:81](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L81)
+  Source: [pdfio-content.h:81](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L81) · [pdfio-content.c:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L653)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f3e2895601f52d91).
 
-- [`document\pdf\pdfioContentRestore`](../../docs/core_catalog/bindings/document.lm2#L92225)
+- [`document\pdf\pdfioContentRestore`](../../docs/core_catalog/bindings/document.lm2#L92229)
 
-  **Call shape:**
+  **Call shape [`pdfioContentRestore`](../../docs/core_catalog/bindings/document.lm2#L92229):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentRestore(st := input_st)
+  document\pdf\pdfio\pdfioContentRestore(input_st)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:90](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L90)
+  Source: [pdfio-content.h:90](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L90) · [pdfio-content.c:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L786)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b98461d5b6852b6d).
 
-- [`document\pdf\pdfioContentSave`](../../docs/core_catalog/bindings/document.lm2#L92230)
+- [`document\pdf\pdfioContentSave`](../../docs/core_catalog/bindings/document.lm2#L92234)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSave`](../../docs/core_catalog/bindings/document.lm2#L92234):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSave(st := input_st)
+  document\pdf\pdfio\pdfioContentSave(input_st)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1759,31 +1759,31 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_4f83d7353c43eb0f).
 
-- [`document\pdf\pdfioContentSetFlatness`](../../docs/core_catalog/bindings/document.lm2#L91486)
+- [`document\pdf\pdfioContentSetFlatness`](../../docs/core_catalog/bindings/document.lm2#L91490)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetFlatness`](../../docs/core_catalog/bindings/document.lm2#L91490):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFlatness(st := input_st; f := input_f)
+  document\pdf\pdfio\pdfioContentSetFlatness(input_st input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:99](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L99)
+  Source: [pdfio-content.h:99](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L99) · [pdfio-content.c:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L918)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_717bc506cd33f850).
 
-- [`document\pdf\pdfioContentSetMiterLimit`](../../docs/core_catalog/bindings/document.lm2#L91537)
+- [`document\pdf\pdfioContentSetMiterLimit`](../../docs/core_catalog/bindings/document.lm2#L91541)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetMiterLimit`](../../docs/core_catalog/bindings/document.lm2#L91541):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetMiterLimit(st := input_st; limit := input_limit)
+  document\pdf\pdfio\pdfioContentSetMiterLimit(input_st input_limit)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:103](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L103)
+  Source: [pdfio-content.h:103](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L103) · [pdfio-content.c:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L970)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_6dbd35187854ac98).
 
@@ -1795,14 +1795,14 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 | `err_cb`, `err_data`, `filename`, `data`, `data_size` | A file/byte contents and I/O, error/password callbacks. User state accompanies each callback. |
 | `font`, `s`, `size` | Font, text, size and layout settings. Wrap_width bounds line wrapping, align selects alignment, and text_width receives measured width. |
 
-- [`document\pdf\ttfCreate`](../../docs/core_catalog/bindings/document.lm2#L90178)
+- [`document\pdf\ttfCreate`](../../docs/core_catalog/bindings/document.lm2#L90182)
 
   Functions...
 
-  **Call shape:**
+  **Call shape [`ttfCreate`](../../docs/core_catalog/bindings/document.lm2#L90182):**
 
   ```lm2
-  document\pdf\pdfio\ttfCreate(filename := input_filename; idx := input_idx; err_cb := input_err_cb; err_data := input_err_data)
+  document\pdf\pdfio\ttfCreate(input_filename input_idx input_err_cb input_err_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1811,26 +1811,26 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7cc0b7c7aa248637).
 
-- [`document\pdf\ttfCreateData`](../../docs/core_catalog/bindings/document.lm2#L90196)
+- [`document\pdf\ttfCreateData`](../../docs/core_catalog/bindings/document.lm2#L90200)
 
-  **Call shape:**
+  **Call shape [`ttfCreateData`](../../docs/core_catalog/bindings/document.lm2#L90200):**
 
   ```lm2
-  document\pdf\pdfio\ttfCreateData(data := input_data; data_size := input_data_size; idx := input_idx; err_cb := input_err_cb; err_data := input_err_data)
+  document\pdf\pdfio\ttfCreateData(input_data input_data_size input_idx input_err_cb input_err_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ttf.h:84](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L84)
+  Source: [ttf.h:84](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L84) · [ttf.c:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L390)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ca483cd1b5c50341).
 
-- [`document\pdf\ttfDelete`](../../docs/core_catalog/bindings/document.lm2#L92381)
+- [`document\pdf\ttfDelete`](../../docs/core_catalog/bindings/document.lm2#L92385)
 
-  **Call shape:**
+  **Call shape [`ttfDelete`](../../docs/core_catalog/bindings/document.lm2#L92385):**
 
   ```lm2
-  document\pdf\pdfio\ttfDelete(font := input_font)
+  document\pdf\pdfio\ttfDelete(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1839,12 +1839,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ebe7fc22008a296f).
 
-- [`document\pdf\ttfGetAscent`](../../docs/core_catalog/bindings/document.lm2#L92339)
+- [`document\pdf\ttfGetAscent`](../../docs/core_catalog/bindings/document.lm2#L92343)
 
-  **Call shape:**
+  **Call shape [`ttfGetAscent`](../../docs/core_catalog/bindings/document.lm2#L92343):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetAscent(font := input_font)
+  document\pdf\pdfio\ttfGetAscent(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1853,40 +1853,40 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_507901e4d377d1b0).
 
-- [`document\pdf\ttfGetBounds`](../../docs/core_catalog/bindings/document.lm2#L91920)
+- [`document\pdf\ttfGetBounds`](../../docs/core_catalog/bindings/document.lm2#L91924)
 
-  **Call shape:**
+  **Call shape [`ttfGetBounds`](../../docs/core_catalog/bindings/document.lm2#L91924):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetBounds(font := input_font; bounds := input_bounds)
+  document\pdf\pdfio\ttfGetBounds(input_font input_bounds)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ttf.h:87](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L87)
+  Source: [ttf.h:87](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L87) · [ttf.c:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L468)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_3a08f36611769fa8).
 
-- [`document\pdf\ttfGetCMap`](../../docs/core_catalog/bindings/document.lm2#L91932)
+- [`document\pdf\ttfGetCMap`](../../docs/core_catalog/bindings/document.lm2#L91936)
 
-  **Call shape:**
+  **Call shape [`ttfGetCMap`](../../docs/core_catalog/bindings/document.lm2#L91936):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetCMap(font := input_font; num_cmap := input_num_cmap)
+  document\pdf\pdfio\ttfGetCMap(input_font input_num_cmap)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ttf.h:88](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L88)
+  Source: [ttf.h:88](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L88) · [ttf.c:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L504)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_76b2cc8cc8b4439f).
 
-- [`document\pdf\ttfGetCopyright`](../../docs/core_catalog/bindings/document.lm2#L92279)
+- [`document\pdf\ttfGetCopyright`](../../docs/core_catalog/bindings/document.lm2#L92283)
 
-  **Call shape:**
+  **Call shape [`ttfGetCopyright`](../../docs/core_catalog/bindings/document.lm2#L92283):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetCopyright(font := input_font)
+  document\pdf\pdfio\ttfGetCopyright(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1895,12 +1895,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_913a7cbf7661a70c).
 
-- [`document\pdf\ttfGetDescent`](../../docs/core_catalog/bindings/document.lm2#L92349)
+- [`document\pdf\ttfGetDescent`](../../docs/core_catalog/bindings/document.lm2#L92353)
 
-  **Call shape:**
+  **Call shape [`ttfGetDescent`](../../docs/core_catalog/bindings/document.lm2#L92353):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetDescent(font := input_font)
+  document\pdf\pdfio\ttfGetDescent(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1909,26 +1909,26 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ea56518d38e0bb4c).
 
-- [`document\pdf\ttfGetExtents`](../../docs/core_catalog/bindings/document.lm2#L91896)
+- [`document\pdf\ttfGetExtents`](../../docs/core_catalog/bindings/document.lm2#L91900)
 
-  **Call shape:**
+  **Call shape [`ttfGetExtents`](../../docs/core_catalog/bindings/document.lm2#L91900):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetExtents(font := input_font; size := input_size; s := input_s; extents := input_extents)
+  document\pdf\pdfio\ttfGetExtents(input_font input_size input_s input_extents)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ttf.h:92](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L92)
+  Source: [ttf.h:92](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L92) · [ttf.c:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_486997861e5fab56).
 
-- [`document\pdf\ttfGetFamily`](../../docs/core_catalog/bindings/document.lm2#L92284)
+- [`document\pdf\ttfGetFamily`](../../docs/core_catalog/bindings/document.lm2#L92288)
 
-  **Call shape:**
+  **Call shape [`ttfGetFamily`](../../docs/core_catalog/bindings/document.lm2#L92288):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetFamily(font := input_font)
+  document\pdf\pdfio\ttfGetFamily(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1937,12 +1937,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_757474180b249c6d).
 
-- [`document\pdf\ttfGetItalicAngle`](../../docs/core_catalog/bindings/document.lm2#L92330)
+- [`document\pdf\ttfGetItalicAngle`](../../docs/core_catalog/bindings/document.lm2#L92334)
 
-  **Call shape:**
+  **Call shape [`ttfGetItalicAngle`](../../docs/core_catalog/bindings/document.lm2#L92334):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetItalicAngle(font := input_font)
+  document\pdf\pdfio\ttfGetItalicAngle(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1951,26 +1951,26 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_67c414ed3a794da3).
 
-- [`document\pdf\ttfGetPostScriptName`](../../docs/core_catalog/bindings/document.lm2#L92289)
+- [`document\pdf\ttfGetPostScriptName`](../../docs/core_catalog/bindings/document.lm2#L92293)
 
-  **Call shape:**
+  **Call shape [`ttfGetPostScriptName`](../../docs/core_catalog/bindings/document.lm2#L92293):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetPostScriptName(font := input_font)
+  document\pdf\pdfio\ttfGetPostScriptName(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ttf.h:98](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L98)
+  Source: [ttf.h:98](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L98) · [ttf.c:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L706)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0fc0d18ddc682644).
 
-- [`document\pdf\ttfGetStretch`](../../docs/core_catalog/bindings/document.lm2#L92303)
+- [`document\pdf\ttfGetStretch`](../../docs/core_catalog/bindings/document.lm2#L92307)
 
-  **Call shape:**
+  **Call shape [`ttfGetStretch`](../../docs/core_catalog/bindings/document.lm2#L92307):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetStretch(font := input_font)
+  document\pdf\pdfio\ttfGetStretch(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1979,12 +1979,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5e93d65b5c61f2d6).
 
-- [`document\pdf\ttfGetStyle`](../../docs/core_catalog/bindings/document.lm2#L92312)
+- [`document\pdf\ttfGetStyle`](../../docs/core_catalog/bindings/document.lm2#L92316)
 
-  **Call shape:**
+  **Call shape [`ttfGetStyle`](../../docs/core_catalog/bindings/document.lm2#L92316):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetStyle(font := input_font)
+  document\pdf\pdfio\ttfGetStyle(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1993,12 +1993,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_59d3d98e69266d4c).
 
-- [`document\pdf\ttfGetVersion`](../../docs/core_catalog/bindings/document.lm2#L92294)
+- [`document\pdf\ttfGetVersion`](../../docs/core_catalog/bindings/document.lm2#L92298)
 
-  **Call shape:**
+  **Call shape [`ttfGetVersion`](../../docs/core_catalog/bindings/document.lm2#L92298):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetVersion(font := input_font)
+  document\pdf\pdfio\ttfGetVersion(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2007,12 +2007,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_fe09e61d9d12d481).
 
-- [`document\pdf\ttfGetWeight`](../../docs/core_catalog/bindings/document.lm2#L92321)
+- [`document\pdf\ttfGetWeight`](../../docs/core_catalog/bindings/document.lm2#L92325)
 
-  **Call shape:**
+  **Call shape [`ttfGetWeight`](../../docs/core_catalog/bindings/document.lm2#L92325):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetWeight(font := input_font)
+  document\pdf\pdfio\ttfGetWeight(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2021,12 +2021,12 @@ A PDF document owns pages, objects and resources. Dictionaries and arrays descri
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_58213007a1871420).
 
-- [`document\pdf\ttfIsFixedPitch`](../../docs/core_catalog/bindings/document.lm2#L92270)
+- [`document\pdf\ttfIsFixedPitch`](../../docs/core_catalog/bindings/document.lm2#L92274)
 
-  **Call shape:**
+  **Call shape [`ttfIsFixedPitch`](../../docs/core_catalog/bindings/document.lm2#L92274):**
 
   ```lm2
-  document\pdf\pdfio\ttfIsFixedPitch(font := input_font)
+  document\pdf\pdfio\ttfIsFixedPitch(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2046,16 +2046,16 @@ Create a page with dimensions and content, then add it to the document. Page num
 | `width`, `height` | Coordinates and dimensions in PDF page space. Display_width/display_height specifies image placement size separately from its pixel dimensions. |
 | `n`, `srcpage`, `dict`, `degrees`, `decode`, `ch` | Page number/source page, parameter dictionary and rotation angle. Decode selects decoding of an opened page stream; ch is used for character width. |
 
-- [`document\pdf\pdf_append_page`](../../docs/core_catalog/bindings/document.lm2#L89516)
+- [`document\pdf\pdf_append_page`](../../docs/core_catalog/bindings/document.lm2#L89520)
 
   Add a new page to the given pdf
 
   **Result:** new page object
 
-  **Call shape:**
+  **Call shape [`pdf_append_page`](../../docs/core_catalog/bindings/document.lm2#L89520):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_append_page(pdf := input_pdf)
+  document\pdf\pdfgen\pdf_append_page(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2064,16 +2064,16 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_268c763fd31be329).
 
-- [`document\pdf\pdf_height`](../../docs/core_catalog/bindings/document.lm2#L89497)
+- [`document\pdf\pdf_height`](../../docs/core_catalog/bindings/document.lm2#L89501)
 
   Retrieves a PDF document height
 
   **Result:** height of PDF document (in points)
 
-  **Call shape:**
+  **Call shape [`pdf_height`](../../docs/core_catalog/bindings/document.lm2#L89501):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_height(pdf := input_pdf)
+  document\pdf\pdfgen\pdf_height(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2082,16 +2082,16 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_0664010e65fe2217).
 
-- [`document\pdf\pdf_page_set_size`](../../docs/core_catalog/bindings/document.lm2#L89835)
+- [`document\pdf\pdf_page_set_size`](../../docs/core_catalog/bindings/document.lm2#L89839)
 
   Adjust the width/height of a specific page
 
   **Result:** < 0 on failure, 0 on success
 
-  **Call shape:**
+  **Call shape [`pdf_page_set_size`](../../docs/core_catalog/bindings/document.lm2#L89839):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_page_set_size(pdf := input_pdf; page := input_page; width := input_width; height := input_height)
+  document\pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2100,16 +2100,16 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_6c560ee1679af1ca).
 
-- [`document\pdf\pdf_width`](../../docs/core_catalog/bindings/document.lm2#L89504)
+- [`document\pdf\pdf_width`](../../docs/core_catalog/bindings/document.lm2#L89508)
 
   Retrieves a PDF document width
 
   **Result:** width of PDF document (in points)
 
-  **Call shape:**
+  **Call shape [`pdf_width`](../../docs/core_catalog/bindings/document.lm2#L89508):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_width(pdf := input_pdf)
+  document\pdf\pdfgen\pdf_width(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2118,12 +2118,12 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_69504dbf1022ce9e).
 
-- [`document\pdf\pdfioArrayGetSize`](../../docs/core_catalog/bindings/document.lm2#L91964)
+- [`document\pdf\pdfioArrayGetSize`](../../docs/core_catalog/bindings/document.lm2#L91968)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayGetSize`](../../docs/core_catalog/bindings/document.lm2#L91968):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetSize(a := input_a)
+  document\pdf\pdfio\pdfioArrayGetSize(input_a)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2132,28 +2132,28 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_98004f45defe6c26).
 
-- [`document\pdf\pdfioContentMatrixRotate`](../../docs/core_catalog/bindings/document.lm2#L91475)
+- [`document\pdf\pdfioContentMatrixRotate`](../../docs/core_catalog/bindings/document.lm2#L91479)
 
-  **Call shape:**
+  **Call shape [`pdfioContentMatrixRotate`](../../docs/core_catalog/bindings/document.lm2#L91479):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentMatrixRotate(st := input_st; degrees := input_degrees)
+  document\pdf\pdfio\pdfioContentMatrixRotate(input_st input_degrees)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:79](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L79)
+  Source: [pdfio-content.h:79](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L79) · [pdfio-content.c:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2403ecd85f2ab93d).
 
-- [`document\pdf\pdfioFileCreatePage`](../../docs/core_catalog/bindings/document.lm2#L91057)
+- [`document\pdf\pdfioFileCreatePage`](../../docs/core_catalog/bindings/document.lm2#L91061)
 
   TODO: Add number, array, string, etc. versions of pdfioFileCreateObject?
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreatePage`](../../docs/core_catalog/bindings/document.lm2#L91061):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreatePage(pdf := input_pdf; dict := input_dict)
+  document\pdf\pdfio\pdfioFileCreatePage(input_pdf input_dict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2162,12 +2162,12 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_74341e051cc26654).
 
-- [`document\pdf\pdfioFileGetNumPages`](../../docs/core_catalog/bindings/document.lm2#L92101)
+- [`document\pdf\pdfioFileGetNumPages`](../../docs/core_catalog/bindings/document.lm2#L92105)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetNumPages`](../../docs/core_catalog/bindings/document.lm2#L92105):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetNumPages(pdf := input_pdf)
+  document\pdf\pdfio\pdfioFileGetNumPages(input_pdf)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2176,68 +2176,68 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0f84f2a6e707f7fe).
 
-- [`document\pdf\pdfioFileGetPage`](../../docs/core_catalog/bindings/document.lm2#L91122)
+- [`document\pdf\pdfioFileGetPage`](../../docs/core_catalog/bindings/document.lm2#L91126)
 
-  **Call shape:**
+  **Call shape [`pdfioFileGetPage`](../../docs/core_catalog/bindings/document.lm2#L91126):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileGetPage(pdf := input_pdf; n := input_n)
+  document\pdf\pdfio\pdfioFileGetPage(input_pdf input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:210](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L210)
+  Source: [pdfio.h:210](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L210) · [pdfio-file.c:992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L992)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2ab1f53e766b754d).
 
-- [`document\pdf\pdfioPageCopy`](../../docs/core_catalog/bindings/document.lm2#L91104)
+- [`document\pdf\pdfioPageCopy`](../../docs/core_catalog/bindings/document.lm2#L91108)
 
-  **Call shape:**
+  **Call shape [`pdfioPageCopy`](../../docs/core_catalog/bindings/document.lm2#L91108):**
 
   ```lm2
-  document\pdf\pdfio\pdfioPageCopy(pdf := input_pdf; srcpage := input_srcpage)
+  document\pdf\pdfio\pdfioPageCopy(input_pdf input_srcpage)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:240](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L240)
+  Source: [pdfio.h:240](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L240) · [pdfio-page.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-page.c#L25)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_3083fee127addc05).
 
-- [`document\pdf\pdfioPageGetNumStreams`](../../docs/core_catalog/bindings/document.lm2#L92200)
+- [`document\pdf\pdfioPageGetNumStreams`](../../docs/core_catalog/bindings/document.lm2#L92204)
 
-  **Call shape:**
+  **Call shape [`pdfioPageGetNumStreams`](../../docs/core_catalog/bindings/document.lm2#L92204):**
 
   ```lm2
-  document\pdf\pdfio\pdfioPageGetNumStreams(page := input_page)
+  document\pdf\pdfio\pdfioPageGetNumStreams(input_page)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:241](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L241)
+  Source: [pdfio.h:241](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L241) · [pdfio-page.c:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-page.c#L142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_1e072020267469b5).
 
-- [`document\pdf\pdfioPageOpenStream`](../../docs/core_catalog/bindings/document.lm2#L91261)
+- [`document\pdf\pdfioPageOpenStream`](../../docs/core_catalog/bindings/document.lm2#L91265)
 
-  **Call shape:**
+  **Call shape [`pdfioPageOpenStream`](../../docs/core_catalog/bindings/document.lm2#L91265):**
 
   ```lm2
-  document\pdf\pdfio\pdfioPageOpenStream(page := input_page; n := input_n; decode := input_decode)
+  document\pdf\pdfio\pdfioPageOpenStream(input_page input_n input_decode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:242](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L242)
+  Source: [pdfio.h:242](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L242) · [pdfio-page.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-page.c#L165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_efb75499db865525).
 
-- [`document\pdf\ttfGetCapHeight`](../../docs/core_catalog/bindings/document.lm2#L92344)
+- [`document\pdf\ttfGetCapHeight`](../../docs/core_catalog/bindings/document.lm2#L92348)
 
-  **Call shape:**
+  **Call shape [`ttfGetCapHeight`](../../docs/core_catalog/bindings/document.lm2#L92348):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetCapHeight(font := input_font)
+  document\pdf\pdfio\ttfGetCapHeight(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2246,26 +2246,26 @@ Create a page with dimensions and content, then add it to the document. Page num
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_758866442027eea6).
 
-- [`document\pdf\ttfGetWidth`](../../docs/core_catalog/bindings/document.lm2#L91908)
+- [`document\pdf\ttfGetWidth`](../../docs/core_catalog/bindings/document.lm2#L91912)
 
-  **Call shape:**
+  **Call shape [`ttfGetWidth`](../../docs/core_catalog/bindings/document.lm2#L91912):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetWidth(font := input_font; ch := input_ch)
+  document\pdf\pdfio\ttfGetWidth(input_font input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ttf.h:102](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L102)
+  Source: [ttf.h:102](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/ttf.h#L102) · [ttf.c:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/ttf.c#L762)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_50a773a03e338300).
 
-- [`document\pdf\ttfGetXHeight`](../../docs/core_catalog/bindings/document.lm2#L92364)
+- [`document\pdf\ttfGetXHeight`](../../docs/core_catalog/bindings/document.lm2#L92368)
 
-  **Call shape:**
+  **Call shape [`ttfGetXHeight`](../../docs/core_catalog/bindings/document.lm2#L92368):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetXHeight(font := input_font)
+  document\pdf\pdfio\ttfGetXHeight(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2287,7 +2287,7 @@ Examples:
         c.lmx_documents_pdfgen_readonly_struct_pdf_doc_fc57d5c53a: pdf
         return: float
         run:
-            return: document\pdf\pdf_width(pdf := pdf)
+            return: document\pdf\pdf_width(pdf)
 ```
 
 Native inputs of this example:
@@ -2319,7 +2319,7 @@ Examples:
         @c.pdfio_array_t: a
         return: size_t
         run:
-            return: document\pdf\pdfioArrayGetSize(a := a)
+            return: document\pdf\pdfioArrayGetSize(a)
 ```
 
 Native inputs of this example:
@@ -2350,16 +2350,16 @@ Select a font, size and placement settings before writing text. Width measuremen
 | `tx`, `ty`, `xoff`, `yoff`, `height` | Coordinates and dimensions in PDF page space. Display_width/display_height specifies image placement size separately from its pixel dimensions. |
 | `unicode`, `font`, `s`, `size`, `name`, `text`, `spacing`, `font_name` | Font, text, size and layout settings. Wrap_width bounds line wrapping, align selects alignment, and text_width receives measured width. |
 
-- [`document\pdf\pdf_add_text`](../../docs/core_catalog/bindings/document.lm2#L89603)
+- [`document\pdf\pdf_add_text`](../../docs/core_catalog/bindings/document.lm2#L89607)
 
   Add a text string to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape:**
+  **Call shape [`pdf_add_text`](../../docs/core_catalog/bindings/document.lm2#L89607):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_text(pdf := input_pdf; page := input_page; text := input_text; size := input_size; xoff := input_xoff; yoff := input_yoff; colour := input_colour)
+  document\pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size input_xoff input_yoff input_colour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2368,16 +2368,16 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_030ad8ee2780a076).
 
-- [`document\pdf\pdf_add_text_wrap`](../../docs/core_catalog/bindings/document.lm2#L89988)
+- [`document\pdf\pdf_add_text_wrap`](../../docs/core_catalog/bindings/document.lm2#L89992)
 
   Add a text string to the document, making it wrap if it is too long
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape:**
+  **Call shape [`pdf_add_text_wrap`](../../docs/core_catalog/bindings/document.lm2#L89992):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_text_wrap(pdf := input_pdf; page := input_page; text := input_text; size := input_size; xoff := input_xoff; yoff := input_yoff; colour := input_colour; wrap_width := input_wrap_width; align := input_align; height := input_height)
+  document\pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size input_xoff input_yoff input_colour input_wrap_width input_align input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2386,16 +2386,16 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_8fc3a9675c1fc27c).
 
-- [`document\pdf\pdf_get_font_text_width`](../../docs/core_catalog/bindings/document.lm2#L89765)
+- [`document\pdf\pdf_get_font_text_width`](../../docs/core_catalog/bindings/document.lm2#L89769)
 
   Calculate the width of a given string in the current font
 
   **Result:** < 0 on failure, 0 on success
 
-  **Call shape:**
+  **Call shape [`pdf_get_font_text_width`](../../docs/core_catalog/bindings/document.lm2#L89769):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_get_font_text_width(pdf := input_pdf; font_name := input_font_name; text := input_text; size := input_size; text_width := input_text_width)
+  document\pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text input_size input_text_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2404,16 +2404,16 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_c6041e80ea268b49).
 
-- [`document\pdf\pdf_set_font`](../../docs/core_catalog/bindings/document.lm2#L89958)
+- [`document\pdf\pdf_set_font`](../../docs/core_catalog/bindings/document.lm2#L89962)
 
   Sets the font to use for text objects. Default value is Times-Roman if this function is not called. Note: The font selection should be done before text is output, and will remain until pdf_set_font is called again.
 
   **Result:** < 0 on failure, 0 on success
 
-  **Call shape:**
+  **Call shape [`pdf_set_font`](../../docs/core_catalog/bindings/document.lm2#L89962):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_set_font(pdf := input_pdf; font := input_font)
+  document\pdf\pdfgen\pdf_set_font(input_pdf input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2422,166 +2422,166 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_5281e01e5fb4f699).
 
-- [`document\pdf\pdfioArrayAppendString`](../../docs/core_catalog/bindings/document.lm2#L90248)
+- [`document\pdf\pdfioArrayAppendString`](../../docs/core_catalog/bindings/document.lm2#L90252)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayAppendString`](../../docs/core_catalog/bindings/document.lm2#L90252):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayAppendString(a := input_a; value := input_value)
+  document\pdf\pdfio\pdfioArrayAppendString(input_a input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:140](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L140)
+  Source: [pdfio.h:140](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L140) · [pdfio-array.c:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L233)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_d88155222432ef01).
 
-- [`document\pdf\pdfioArrayGetString`](../../docs/core_catalog/bindings/document.lm2#L90356)
+- [`document\pdf\pdfioArrayGetString`](../../docs/core_catalog/bindings/document.lm2#L90360)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayGetString`](../../docs/core_catalog/bindings/document.lm2#L90360):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayGetString(a := input_a; n := input_n)
+  document\pdf\pdfio\pdfioArrayGetString(input_a input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:152](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L152)
+  Source: [pdfio.h:152](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L152) · [pdfio-array.c:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c#L580)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_ad8f8df992374a2f).
 
-- [`document\pdf\pdfioContentSetTextCharacterSpacing`](../../docs/core_catalog/bindings/document.lm2#L91570)
+- [`document\pdf\pdfioContentSetTextCharacterSpacing`](../../docs/core_catalog/bindings/document.lm2#L91574)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetTextCharacterSpacing`](../../docs/core_catalog/bindings/document.lm2#L91574):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextCharacterSpacing(st := input_st; spacing := input_spacing)
+  document\pdf\pdfio\pdfioContentSetTextCharacterSpacing(input_st input_spacing)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:110](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L110)
+  Source: [pdfio-content.h:110](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L110) · [pdfio-content.c:1068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1068)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_6401884f7c91839b).
 
-- [`document\pdf\pdfioContentSetTextFont`](../../docs/core_catalog/bindings/document.lm2#L91395)
+- [`document\pdf\pdfioContentSetTextFont`](../../docs/core_catalog/bindings/document.lm2#L91399)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetTextFont`](../../docs/core_catalog/bindings/document.lm2#L91399):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextFont(st := input_st; name := input_name; size := input_size)
+  document\pdf\pdfio\pdfioContentSetTextFont(input_st input_name input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:111](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L111)
+  Source: [pdfio-content.h:111](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L111) · [pdfio-content.c:1081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1081)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_03b7d4f811c0fc36).
 
-- [`document\pdf\pdfioContentSetTextLeading`](../../docs/core_catalog/bindings/document.lm2#L91526)
+- [`document\pdf\pdfioContentSetTextLeading`](../../docs/core_catalog/bindings/document.lm2#L91530)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetTextLeading`](../../docs/core_catalog/bindings/document.lm2#L91530):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextLeading(st := input_st; leading := input_leading)
+  document\pdf\pdfio\pdfioContentSetTextLeading(input_st input_leading)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:112](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L112)
+  Source: [pdfio-content.h:112](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L112) · [pdfio-content.c:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1095)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_29f7c0baad9d8d47).
 
-- [`document\pdf\pdfioContentSetTextMatrix`](../../docs/core_catalog/bindings/document.lm2#L91451)
+- [`document\pdf\pdfioContentSetTextMatrix`](../../docs/core_catalog/bindings/document.lm2#L91455)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetTextMatrix`](../../docs/core_catalog/bindings/document.lm2#L91455):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextMatrix(st := input_st; m := input_m)
+  document\pdf\pdfio\pdfioContentSetTextMatrix(input_st input_m)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:113](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L113)
+  Source: [pdfio-content.h:113](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L113) · [pdfio-content.c:1108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1108)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_4da7e77588c4850a).
 
-- [`document\pdf\pdfioContentSetTextRenderingMode`](../../docs/core_catalog/bindings/document.lm2#L91463)
+- [`document\pdf\pdfioContentSetTextRenderingMode`](../../docs/core_catalog/bindings/document.lm2#L91467)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetTextRenderingMode`](../../docs/core_catalog/bindings/document.lm2#L91467):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextRenderingMode(st := input_st; mode := input_mode)
+  document\pdf\pdfio\pdfioContentSetTextRenderingMode(input_st input_mode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:114](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L114)
+  Source: [pdfio-content.h:114](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L114) · [pdfio-content.c:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_3f51cac8b6bee61d).
 
-- [`document\pdf\pdfioContentSetTextRise`](../../docs/core_catalog/bindings/document.lm2#L91559)
+- [`document\pdf\pdfioContentSetTextRise`](../../docs/core_catalog/bindings/document.lm2#L91563)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetTextRise`](../../docs/core_catalog/bindings/document.lm2#L91563):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextRise(st := input_st; rise := input_rise)
+  document\pdf\pdfio\pdfioContentSetTextRise(input_st input_rise)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:115](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L115)
+  Source: [pdfio-content.h:115](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L115) · [pdfio-content.c:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_50dd6ba19cf64f1c).
 
-- [`document\pdf\pdfioContentSetTextWordSpacing`](../../docs/core_catalog/bindings/document.lm2#L91576)
+- [`document\pdf\pdfioContentSetTextWordSpacing`](../../docs/core_catalog/bindings/document.lm2#L91580)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetTextWordSpacing`](../../docs/core_catalog/bindings/document.lm2#L91580):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextWordSpacing(st := input_st; spacing := input_spacing)
+  document\pdf\pdfio\pdfioContentSetTextWordSpacing(input_st input_spacing)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:116](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L116)
+  Source: [pdfio-content.h:116](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L116) · [pdfio-content.c:1147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_27099eb5337c6964).
 
-- [`document\pdf\pdfioContentSetTextXScaling`](../../docs/core_catalog/bindings/document.lm2#L91548)
+- [`document\pdf\pdfioContentSetTextXScaling`](../../docs/core_catalog/bindings/document.lm2#L91552)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetTextXScaling`](../../docs/core_catalog/bindings/document.lm2#L91552):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetTextXScaling(st := input_st; percent := input_percent)
+  document\pdf\pdfio\pdfioContentSetTextXScaling(input_st input_percent)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:117](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L117)
+  Source: [pdfio-content.h:117](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L117) · [pdfio-content.c:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1160)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2ba44347923507e0).
 
-- [`document\pdf\pdfioContentTextBegin`](../../docs/core_catalog/bindings/document.lm2#L92240)
+- [`document\pdf\pdfioContentTextBegin`](../../docs/core_catalog/bindings/document.lm2#L92244)
 
-  **Call shape:**
+  **Call shape [`pdfioContentTextBegin`](../../docs/core_catalog/bindings/document.lm2#L92244):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextBegin(st := input_st)
+  document\pdf\pdfio\pdfioContentTextBegin(input_st)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:119](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L119)
+  Source: [pdfio-content.h:119](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L119) · [pdfio-content.c:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_bd3e56e483ff65c1).
 
-- [`document\pdf\pdfioContentTextEnd`](../../docs/core_catalog/bindings/document.lm2#L92245)
+- [`document\pdf\pdfioContentTextEnd`](../../docs/core_catalog/bindings/document.lm2#L92249)
 
-  **Call shape:**
+  **Call shape [`pdfioContentTextEnd`](../../docs/core_catalog/bindings/document.lm2#L92249):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextEnd(st := input_st)
+  document\pdf\pdfio\pdfioContentTextEnd(input_st)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2590,282 +2590,282 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_08756c8eda5dfd77).
 
-- [`document\pdf\pdfioContentTextMeasure`](../../docs/core_catalog/bindings/document.lm2#L91235)
+- [`document\pdf\pdfioContentTextMeasure`](../../docs/core_catalog/bindings/document.lm2#L91239)
 
-  **Call shape:**
+  **Call shape [`pdfioContentTextMeasure`](../../docs/core_catalog/bindings/document.lm2#L91239):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextMeasure(font := input_font; s := input_s; size := input_size)
+  document\pdf\pdfio\pdfioContentTextMeasure(input_font input_s input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:121](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L121)
+  Source: [pdfio-content.h:121](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L121) · [pdfio-content.c:1212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7c49212f4010fba2).
 
-- [`document\pdf\pdfioContentTextMoveLine`](../../docs/core_catalog/bindings/document.lm2#L91621)
+- [`document\pdf\pdfioContentTextMoveLine`](../../docs/core_catalog/bindings/document.lm2#L91625)
 
-  **Call shape:**
+  **Call shape [`pdfioContentTextMoveLine`](../../docs/core_catalog/bindings/document.lm2#L91625):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextMoveLine(st := input_st; tx := input_tx; ty := input_ty)
+  document\pdf\pdfio\pdfioContentTextMoveLine(input_st input_tx input_ty)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:122](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L122)
+  Source: [pdfio-content.h:122](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L122) · [pdfio-content.c:1340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1340)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2a9729c147729077).
 
-- [`document\pdf\pdfioContentTextMoveTo`](../../docs/core_catalog/bindings/document.lm2#L91628)
+- [`document\pdf\pdfioContentTextMoveTo`](../../docs/core_catalog/bindings/document.lm2#L91632)
 
-  **Call shape:**
+  **Call shape [`pdfioContentTextMoveTo`](../../docs/core_catalog/bindings/document.lm2#L91632):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextMoveTo(st := input_st; tx := input_tx; ty := input_ty)
+  document\pdf\pdfio\pdfioContentTextMoveTo(input_st input_tx input_ty)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:123](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L123)
+  Source: [pdfio-content.h:123](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L123) · [pdfio-content.c:1354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1354)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_103b6013ebcf958c).
 
-- [`document\pdf\pdfioContentTextNewLine`](../../docs/core_catalog/bindings/document.lm2#L92250)
+- [`document\pdf\pdfioContentTextNewLine`](../../docs/core_catalog/bindings/document.lm2#L92254)
 
-  **Call shape:**
+  **Call shape [`pdfioContentTextNewLine`](../../docs/core_catalog/bindings/document.lm2#L92254):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextNewLine(st := input_st)
+  document\pdf\pdfio\pdfioContentTextNewLine(input_st)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:124](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L124)
+  Source: [pdfio-content.h:124](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L124) · [pdfio-content.c:1370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1370)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_24b7490dcaf81833).
 
-- [`document\pdf\pdfioContentTextNewLineShow`](../../docs/core_catalog/bindings/document.lm2#L91666)
+- [`document\pdf\pdfioContentTextNewLineShow`](../../docs/core_catalog/bindings/document.lm2#L91670)
 
-  **Call shape:**
+  **Call shape [`pdfioContentTextNewLineShow`](../../docs/core_catalog/bindings/document.lm2#L91670):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextNewLineShow(st := input_st; ws := input_ws; cs := input_cs; unicode := input_unicode; s := input_s)
+  document\pdf\pdfio\pdfioContentTextNewLineShow(input_st input_ws input_cs input_unicode input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:125](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L125)
+  Source: [pdfio-content.h:125](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L125) · [pdfio-content.c:1405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_239f77af6a6b69bf).
 
 - [`document\pdf\pdfioContentTextNewLineShowf`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5b95c2427c2d51dc)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `pdfioContentTextNewLineShowf`:** variadic arguments require a finite typed specialization
 
-  Source: [pdfio-content.h:126](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L126)
+  Source: [pdfio-content.h:126](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L126) · [pdfio-content.c:1455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5b95c2427c2d51dc).
 
-- [`document\pdf\pdfioContentTextNextLine`](../../docs/core_catalog/bindings/document.lm2#L92255)
+- [`document\pdf\pdfioContentTextNextLine`](../../docs/core_catalog/bindings/document.lm2#L92259)
 
-  **Call shape:**
+  **Call shape [`pdfioContentTextNextLine`](../../docs/core_catalog/bindings/document.lm2#L92259):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextNextLine(st := input_st)
+  document\pdf\pdfio\pdfioContentTextNextLine(input_st)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:127](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L127)
+  Source: [pdfio-content.h:127](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L127) · [pdfio-content.c:1384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1384)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_75cd13b37193d279).
 
-- [`document\pdf\pdfioContentTextShow`](../../docs/core_catalog/bindings/document.lm2#L91299)
+- [`document\pdf\pdfioContentTextShow`](../../docs/core_catalog/bindings/document.lm2#L91303)
 
-  **Call shape:**
+  **Call shape [`pdfioContentTextShow`](../../docs/core_catalog/bindings/document.lm2#L91303):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextShow(st := input_st; unicode := input_unicode; s := input_s)
+  document\pdf\pdfio\pdfioContentTextShow(input_st input_unicode input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:128](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L128)
+  Source: [pdfio-content.h:128](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L128) · [pdfio-content.c:1486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1486)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_56b6686b30dd04be).
 
-- [`document\pdf\pdfioContentTextShowJustified`](../../docs/core_catalog/bindings/document.lm2#L91317)
+- [`document\pdf\pdfioContentTextShowJustified`](../../docs/core_catalog/bindings/document.lm2#L91321)
 
-  **Call shape:**
+  **Call shape [`pdfioContentTextShowJustified`](../../docs/core_catalog/bindings/document.lm2#L91321):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentTextShowJustified(st := input_st; unicode := input_unicode; num_fragments := input_num_fragments; offsets := input_offsets; fragments := input_fragments)
+  document\pdf\pdfio\pdfioContentTextShowJustified(input_st input_unicode input_num_fragments input_offsets input_fragments)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:130](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L130)
+  Source: [pdfio-content.h:130](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L130) · [pdfio-content.c:1554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1554)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_55c177b6b7717180).
 
 - [`document\pdf\pdfioContentTextShowf`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_65eedb18d8721ca4)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `pdfioContentTextShowf`:** variadic arguments require a finite typed specialization
 
-  Source: [pdfio-content.h:129](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L129)
+  Source: [pdfio-content.h:129](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L129) · [pdfio-content.c:1515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1515)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_65eedb18d8721ca4).
 
-- [`document\pdf\pdfioDictGetString`](../../docs/core_catalog/bindings/document.lm2#L90477)
+- [`document\pdf\pdfioDictGetString`](../../docs/core_catalog/bindings/document.lm2#L90481)
 
-  **Call shape:**
+  **Call shape [`pdfioDictGetString`](../../docs/core_catalog/bindings/document.lm2#L90481):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetString(dict := input_dict; key := input_key)
+  document\pdf\pdfio\pdfioDictGetString(input_dict input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:170](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L170)
+  Source: [pdfio.h:170](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L170) · [pdfio-dict.c:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L523)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_450b4d135b979dfd).
 
-- [`document\pdf\pdfioDictSetString`](../../docs/core_catalog/bindings/document.lm2#L90609)
+- [`document\pdf\pdfioDictSetString`](../../docs/core_catalog/bindings/document.lm2#L90613)
 
-  **Call shape:**
+  **Call shape [`pdfioDictSetString`](../../docs/core_catalog/bindings/document.lm2#L90613):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetString(dict := input_dict; key := input_key; value := input_value)
+  document\pdf\pdfio\pdfioDictSetString(input_dict input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:183](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L183)
+  Source: [pdfio.h:183](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L183) · [pdfio-dict.c:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L1002)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0ca0e8a64b666478).
 
 - [`document\pdf\pdfioDictSetStringf`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7ded590aebc08b0b)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `pdfioDictSetStringf`:** variadic arguments require a finite typed specialization
 
-  Source: [pdfio.h:184](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L184)
+  Source: [pdfio.h:184](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L184) · [pdfio-dict.c:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L1027)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7ded590aebc08b0b).
 
-- [`document\pdf\pdfioFileCreateFontObjFromBase`](../../docs/core_catalog/bindings/document.lm2#L90765)
+- [`document\pdf\pdfioFileCreateFontObjFromBase`](../../docs/core_catalog/bindings/document.lm2#L90769)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateFontObjFromBase`](../../docs/core_catalog/bindings/document.lm2#L90769):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateFontObjFromBase(pdf := input_pdf; name := input_name)
+  document\pdf\pdfio\pdfioFileCreateFontObjFromBase(input_pdf input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:134](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L134)
+  Source: [pdfio-content.h:134](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L134) · [pdfio-content.c:1710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1710)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8970ad8773ffa630).
 
-- [`document\pdf\pdfioFileCreateFontObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90952)
+- [`document\pdf\pdfioFileCreateFontObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90956)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateFontObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90956):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateFontObjFromData(pdf := input_pdf; data := input_data; datasize := input_datasize; unicode := input_unicode)
+  document\pdf\pdfio\pdfioFileCreateFontObjFromData(input_pdf input_data input_datasize input_unicode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:135](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L135)
+  Source: [pdfio-content.h:135](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L135) · [pdfio-content.c:1770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1770)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_62d9dbc86026d62f).
 
-- [`document\pdf\pdfioFileCreateFontObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90860)
+- [`document\pdf\pdfioFileCreateFontObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90864)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateFontObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90864):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateFontObjFromFile(pdf := input_pdf; filename := input_filename; unicode := input_unicode)
+  document\pdf\pdfio\pdfioFileCreateFontObjFromFile(input_pdf input_filename input_unicode)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:136](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L136)
+  Source: [pdfio-content.h:136](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L136) · [pdfio-content.c:1845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1845)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_541b7818418f4d20).
 
-- [`document\pdf\pdfioFileCreateStringObj`](../../docs/core_catalog/bindings/document.lm2#L90782)
+- [`document\pdf\pdfioFileCreateStringObj`](../../docs/core_catalog/bindings/document.lm2#L90786)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateStringObj`](../../docs/core_catalog/bindings/document.lm2#L90786):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateStringObj(pdf := input_pdf; s := input_s)
+  document\pdf\pdfio\pdfioFileCreateStringObj(input_pdf input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:195](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L195)
+  Source: [pdfio.h:195](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L195) · [pdfio-file.c:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-file.c#L593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_abf103b33629f376).
 
-- [`document\pdf\pdfioPageDictAddFont`](../../docs/core_catalog/bindings/document.lm2#L90694)
+- [`document\pdf\pdfioPageDictAddFont`](../../docs/core_catalog/bindings/document.lm2#L90698)
 
-  **Call shape:**
+  **Call shape [`pdfioPageDictAddFont`](../../docs/core_catalog/bindings/document.lm2#L90698):**
 
   ```lm2
-  document\pdf\pdfio\pdfioPageDictAddFont(dict := input_dict; name := input_name; obj := input_obj)
+  document\pdf\pdfio\pdfioPageDictAddFont(input_dict input_name input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:149](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L149)
+  Source: [pdfio-content.h:149](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L149) · [pdfio-content.c:2380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2380)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_594e29f8a624b1d9).
 
-- [`document\pdf\pdfioStreamPutChar`](../../docs/core_catalog/bindings/document.lm2#L91833)
+- [`document\pdf\pdfioStreamPutChar`](../../docs/core_catalog/bindings/document.lm2#L91837)
 
-  **Call shape:**
+  **Call shape [`pdfioStreamPutChar`](../../docs/core_catalog/bindings/document.lm2#L91837):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStreamPutChar(st := input_st; ch := input_ch)
+  document\pdf\pdfio\pdfioStreamPutChar(input_st input_ch)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:249](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L249)
+  Source: [pdfio.h:249](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L249) · [pdfio-stream.c:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-stream.c#L741)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_9577cb75de8d6e2a).
 
-- [`document\pdf\pdfioStringCreate`](../../docs/core_catalog/bindings/document.lm2#L90793)
+- [`document\pdf\pdfioStringCreate`](../../docs/core_catalog/bindings/document.lm2#L90797)
 
-  **Call shape:**
+  **Call shape [`pdfioStringCreate`](../../docs/core_catalog/bindings/document.lm2#L90797):**
 
   ```lm2
-  document\pdf\pdfio\pdfioStringCreate(pdf := input_pdf; s := input_s)
+  document\pdf\pdfio\pdfioStringCreate(input_pdf input_s)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:254](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L254)
+  Source: [pdfio.h:254](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L254) · [pdfio-string.c:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-string.c#L718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8f39231666704616).
 
 - [`document\pdf\pdfioStringCreatef`](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c9bc6f4ed40c468d)
 
-  **Call form:** variadic arguments require a finite typed specialization
+  **Call form `pdfioStringCreatef`:** variadic arguments require a finite typed specialization
 
-  Source: [pdfio.h:255](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L255)
+  Source: [pdfio.h:255](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L255) · [pdfio-string.c:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-string.c#L795)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c9bc6f4ed40c468d).
 
-- [`document\pdf\ttfGetMaxChar`](../../docs/core_catalog/bindings/document.lm2#L92354)
+- [`document\pdf\ttfGetMaxChar`](../../docs/core_catalog/bindings/document.lm2#L92358)
 
-  **Call shape:**
+  **Call shape [`ttfGetMaxChar`](../../docs/core_catalog/bindings/document.lm2#L92358):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetMaxChar(font := input_font)
+  document\pdf\pdfio\ttfGetMaxChar(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2874,12 +2874,12 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c1df1181096df88e).
 
-- [`document\pdf\ttfGetMinChar`](../../docs/core_catalog/bindings/document.lm2#L92359)
+- [`document\pdf\ttfGetMinChar`](../../docs/core_catalog/bindings/document.lm2#L92363)
 
-  **Call shape:**
+  **Call shape [`ttfGetMinChar`](../../docs/core_catalog/bindings/document.lm2#L92363):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetMinChar(font := input_font)
+  document\pdf\pdfio\ttfGetMinChar(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2888,12 +2888,12 @@ Select a font, size and placement settings before writing text. Width measuremen
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_80748c972ef52cd0).
 
-- [`document\pdf\ttfGetNumFonts`](../../docs/core_catalog/bindings/document.lm2#L92373)
+- [`document\pdf\ttfGetNumFonts`](../../docs/core_catalog/bindings/document.lm2#L92377)
 
-  **Call shape:**
+  **Call shape [`ttfGetNumFonts`](../../docs/core_catalog/bindings/document.lm2#L92377):**
 
   ```lm2
-  document\pdf\pdfio\ttfGetNumFonts(font := input_font)
+  document\pdf\pdfio\ttfGetNumFonts(input_font)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2914,16 +2914,16 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 | `colour`, `border_width`, `even_odd`, `fill_colour`, `m`, `stroke_colour`, `stroke_width`, `radius` | Stroke/fill colors, width and path geometry. A matrix/scales transforms coordinates, and even_odd selects the fill rule. |
 | `g`, `r`, `b`, `num_colors`, `name`, `c`, `m`, `k` | RGB/CMYK components, color-space settings or an array of drawing commands with its operation count. |
 
-- [`document\pdf\pdf_add_barcode`](../../docs/core_catalog/bindings/document.lm2#L89743)
+- [`document\pdf\pdf_add_barcode`](../../docs/core_catalog/bindings/document.lm2#L89747)
 
   Add a barcode to the document
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape:**
+  **Call shape [`pdf_add_barcode`](../../docs/core_catalog/bindings/document.lm2#L89747):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_barcode(pdf := input_pdf; page := input_page; code := input_code; x := input_x; y := input_y; width := input_width; height := input_height; string := input_string; colour := input_colour)
+  document\pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x input_y input_width input_height input_string input_colour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2932,16 +2932,16 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_2c32cb1db1b808a6).
 
-- [`document\pdf\pdf_add_circle`](../../docs/core_catalog/bindings/document.lm2#L89891)
+- [`document\pdf\pdf_add_circle`](../../docs/core_catalog/bindings/document.lm2#L89895)
 
   Add a circle to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape:**
+  **Call shape [`pdf_add_circle`](../../docs/core_catalog/bindings/document.lm2#L89895):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_circle(pdf := input_pdf; page := input_page; x := input_x; y := input_y; radius := input_radius; width := input_width; colour := input_colour; fill_colour := input_fill_colour)
+  document\pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_radius input_width input_colour input_fill_colour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2950,16 +2950,16 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_b30090617c8d9753).
 
-- [`document\pdf\pdf_add_custom_path`](../../docs/core_catalog/bindings/document.lm2#L89817)
+- [`document\pdf\pdf_add_custom_path`](../../docs/core_catalog/bindings/document.lm2#L89821)
 
   Add a custom path to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape:**
+  **Call shape [`pdf_add_custom_path`](../../docs/core_catalog/bindings/document.lm2#L89821):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_custom_path(pdf := input_pdf; page := input_page; operations := input_operations; operation_count := input_operation_count; stroke_width := input_stroke_width; stroke_colour := input_stroke_colour; fill_colour := input_fill_colour)
+  document\pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations input_operation_count input_stroke_width input_stroke_colour input_fill_colour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2968,16 +2968,16 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_ca42ffc3b9d6c9a9).
 
-- [`document\pdf\pdf_add_filled_polygon`](../../docs/core_catalog/bindings/document.lm2#L89915)
+- [`document\pdf\pdf_add_filled_polygon`](../../docs/core_catalog/bindings/document.lm2#L89919)
 
   Add a filled polygon to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape:**
+  **Call shape [`pdf_add_filled_polygon`](../../docs/core_catalog/bindings/document.lm2#L89919):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_filled_polygon(pdf := input_pdf; page := input_page; x := input_x; y := input_y; count := input_count; border_width := input_border_width; colour := input_colour)
+  document\pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y input_count input_border_width input_colour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2986,16 +2986,16 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_75e90b0934ed70ed).
 
-- [`document\pdf\pdf_add_filled_rectangle`](../../docs/core_catalog/bindings/document.lm2#L89701)
+- [`document\pdf\pdf_add_filled_rectangle`](../../docs/core_catalog/bindings/document.lm2#L89705)
 
   Add a filled rectangle to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape:**
+  **Call shape [`pdf_add_filled_rectangle`](../../docs/core_catalog/bindings/document.lm2#L89705):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_filled_rectangle(pdf := input_pdf; page := input_page; x := input_x; y := input_y; width := input_width; height := input_height; border_width := input_border_width; colour := input_colour)
+  document\pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3004,16 +3004,16 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_b2271a8e19431571).
 
-- [`document\pdf\pdf_add_line`](../../docs/core_catalog/bindings/document.lm2#L89676)
+- [`document\pdf\pdf_add_line`](../../docs/core_catalog/bindings/document.lm2#L89680)
 
   Add a line to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape:**
+  **Call shape [`pdf_add_line`](../../docs/core_catalog/bindings/document.lm2#L89680):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_line(pdf := input_pdf; page := input_page; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; width := input_width; colour := input_colour)
+  document\pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2 input_y2 input_width input_colour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3022,16 +3022,16 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_02378b6a48c3d7be).
 
-- [`document\pdf\pdf_add_rectangle`](../../docs/core_catalog/bindings/document.lm2#L89715)
+- [`document\pdf\pdf_add_rectangle`](../../docs/core_catalog/bindings/document.lm2#L89719)
 
   Add an outline rectangle to the document
 
   **Result:** 0 on success, < 0 on failure
 
-  **Call shape:**
+  **Call shape [`pdf_add_rectangle`](../../docs/core_catalog/bindings/document.lm2#L89719):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_rectangle(pdf := input_pdf; page := input_page; x := input_x; y := input_y; width := input_width; height := input_height; border_width := input_border_width; colour := input_colour)
+  document\pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input_width input_height input_border_width input_colour)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3040,16 +3040,16 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_0fc9f8b49fc9e63b).
 
-- [`document\pdf\pdf_add_rgb24`](../../docs/core_catalog/bindings/document.lm2#L89793)
+- [`document\pdf\pdf_add_rgb24`](../../docs/core_catalog/bindings/document.lm2#L89797)
 
   Add a raw 24 bit per pixel RGB buffer as an image to the document
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape:**
+  **Call shape [`pdf_add_rgb24`](../../docs/core_catalog/bindings/document.lm2#L89797):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_rgb24(pdf := input_pdf; page := input_page; x := input_x; y := input_y; display_width := input_display_width; display_height := input_display_height; data := input_data; width := input_width; height := input_height)
+  document\pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_width input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3058,14 +3058,14 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_61b9e555f702f33d).
 
-- [`document\pdf\pdfioArrayCreateColorFromICCObj`](../../docs/core_catalog/bindings/document.lm2#L91082)
+- [`document\pdf\pdfioArrayCreateColorFromICCObj`](../../docs/core_catalog/bindings/document.lm2#L91086)
 
   Functions...
 
-  **Call shape:**
+  **Call shape [`pdfioArrayCreateColorFromICCObj`](../../docs/core_catalog/bindings/document.lm2#L91086):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(pdf := input_pdf; icc_object := input_icc_object)
+  document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(input_pdf input_icc_object)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3074,166 +3074,166 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_6a19a7e1fd01e939).
 
-- [`document\pdf\pdfioArrayCreateColorFromMatrix`](../../docs/core_catalog/bindings/document.lm2#L91179)
+- [`document\pdf\pdfioArrayCreateColorFromMatrix`](../../docs/core_catalog/bindings/document.lm2#L91183)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayCreateColorFromMatrix`](../../docs/core_catalog/bindings/document.lm2#L91183):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCreateColorFromMatrix(pdf := input_pdf; num_colors := input_num_colors; gamma := input_gamma; matrix := input_matrix; white_point := input_white_point)
+  document\pdf\pdfio\pdfioArrayCreateColorFromMatrix(input_pdf input_num_colors input_gamma input_matrix input_white_point)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:66](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L66)
+  Source: [pdfio-content.h:66](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L66) · [pdfio-content.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0cc06e5fcf141931).
 
-- [`document\pdf\pdfioArrayCreateColorFromPalette`](../../docs/core_catalog/bindings/document.lm2#L91147)
+- [`document\pdf\pdfioArrayCreateColorFromPalette`](../../docs/core_catalog/bindings/document.lm2#L91151)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayCreateColorFromPalette`](../../docs/core_catalog/bindings/document.lm2#L91151):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCreateColorFromPalette(pdf := input_pdf; num_colors := input_num_colors; colors := input_colors)
+  document\pdf\pdfio\pdfioArrayCreateColorFromPalette(input_pdf input_num_colors input_colors)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:67](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L67)
+  Source: [pdfio-content.h:67](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L67) · [pdfio-content.c:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L316)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_d8c292ef14facb46).
 
-- [`document\pdf\pdfioArrayCreateColorFromPrimaries`](../../docs/core_catalog/bindings/document.lm2#L91209)
+- [`document\pdf\pdfioArrayCreateColorFromPrimaries`](../../docs/core_catalog/bindings/document.lm2#L91213)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayCreateColorFromPrimaries`](../../docs/core_catalog/bindings/document.lm2#L91213):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCreateColorFromPrimaries(pdf := input_pdf; num_colors := input_num_colors; gamma := input_gamma; wx := input_wx; wy := input_wy; rx := input_rx; ry := input_ry; gx := input_gx; gy := input_gy; bx := input_bx; by := input_by)
+  document\pdf\pdfio\pdfioArrayCreateColorFromPrimaries(input_pdf input_num_colors input_gamma input_wx input_wy input_rx input_ry input_gx input_gy input_bx input_by)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:68](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L68)
+  Source: [pdfio-content.h:68](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L68) · [pdfio-content.c:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L353)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c0d0ef9dd3498f50).
 
-- [`document\pdf\pdfioArrayCreateColorFromStandard`](../../docs/core_catalog/bindings/document.lm2#L91161)
+- [`document\pdf\pdfioArrayCreateColorFromStandard`](../../docs/core_catalog/bindings/document.lm2#L91165)
 
-  **Call shape:**
+  **Call shape [`pdfioArrayCreateColorFromStandard`](../../docs/core_catalog/bindings/document.lm2#L91165):**
 
   ```lm2
-  document\pdf\pdfio\pdfioArrayCreateColorFromStandard(pdf := input_pdf; num_colors := input_num_colors; cs := input_cs)
+  document\pdf\pdfio\pdfioArrayCreateColorFromStandard(input_pdf input_num_colors input_cs)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:69](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L69)
+  Source: [pdfio-content.h:69](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L69) · [pdfio-content.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L422)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_b18764a8e7aae02e).
 
-- [`document\pdf\pdfioContentClip`](../../docs/core_catalog/bindings/document.lm2#L91273)
+- [`document\pdf\pdfioContentClip`](../../docs/core_catalog/bindings/document.lm2#L91277)
 
-  **Call shape:**
+  **Call shape [`pdfioContentClip`](../../docs/core_catalog/bindings/document.lm2#L91277):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentClip(st := input_st; even_odd := input_even_odd)
+  document\pdf\pdfio\pdfioContentClip(input_st input_even_odd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:73](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L73)
+  Source: [pdfio-content.h:73](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L73) · [pdfio-content.c:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L531)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_736ccbbdc5748892).
 
-- [`document\pdf\pdfioContentFill`](../../docs/core_catalog/bindings/document.lm2#L91279)
+- [`document\pdf\pdfioContentFill`](../../docs/core_catalog/bindings/document.lm2#L91283)
 
-  **Call shape:**
+  **Call shape [`pdfioContentFill`](../../docs/core_catalog/bindings/document.lm2#L91283):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentFill(st := input_st; even_odd := input_even_odd)
+  document\pdf\pdfio\pdfioContentFill(input_st input_even_odd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:76](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L76)
+  Source: [pdfio-content.h:76](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L76) · [pdfio-content.c:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L581)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_62290b2cd4956539).
 
-- [`document\pdf\pdfioContentFillAndStroke`](../../docs/core_catalog/bindings/document.lm2#L91285)
+- [`document\pdf\pdfioContentFillAndStroke`](../../docs/core_catalog/bindings/document.lm2#L91289)
 
-  **Call shape:**
+  **Call shape [`pdfioContentFillAndStroke`](../../docs/core_catalog/bindings/document.lm2#L91289):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentFillAndStroke(st := input_st; even_odd := input_even_odd)
+  document\pdf\pdfio\pdfioContentFillAndStroke(input_st input_even_odd)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:77](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L77)
+  Source: [pdfio-content.h:77](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L77) · [pdfio-content.c:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L594)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8a825eddf831991a).
 
-- [`document\pdf\pdfioContentPathClose`](../../docs/core_catalog/bindings/document.lm2#L92215)
+- [`document\pdf\pdfioContentPathClose`](../../docs/core_catalog/bindings/document.lm2#L92219)
 
-  **Call shape:**
+  **Call shape [`pdfioContentPathClose`](../../docs/core_catalog/bindings/document.lm2#L92219):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathClose(st := input_st)
+  document\pdf\pdfio\pdfioContentPathClose(input_st)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:82](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L82)
+  Source: [pdfio-content.h:82](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L82) · [pdfio-content.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L667)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2b074edc7cba1d7b).
 
-- [`document\pdf\pdfioContentPathCurve`](../../docs/core_catalog/bindings/document.lm2#L91821)
+- [`document\pdf\pdfioContentPathCurve`](../../docs/core_catalog/bindings/document.lm2#L91825)
 
-  **Call shape:**
+  **Call shape [`pdfioContentPathCurve`](../../docs/core_catalog/bindings/document.lm2#L91825):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathCurve(st := input_st; x1 := input_x1; y1 := input_y1; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3)
+  document\pdf\pdfio\pdfioContentPathCurve(input_st input_x1 input_y1 input_x2 input_y2 input_x3 input_y3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:83](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L83)
+  Source: [pdfio-content.h:83](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L83) · [pdfio-content.c:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L679)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_2400790a543ab6c5).
 
-- [`document\pdf\pdfioContentPathCurve13`](../../docs/core_catalog/bindings/document.lm2#L91765)
+- [`document\pdf\pdfioContentPathCurve13`](../../docs/core_catalog/bindings/document.lm2#L91769)
 
-  **Call shape:**
+  **Call shape [`pdfioContentPathCurve13`](../../docs/core_catalog/bindings/document.lm2#L91769):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathCurve13(st := input_st; x1 := input_x1; y1 := input_y1; x3 := input_x3; y3 := input_y3)
+  document\pdf\pdfio\pdfioContentPathCurve13(input_st input_x1 input_y1 input_x3 input_y3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:84](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L84)
+  Source: [pdfio-content.h:84](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L84) · [pdfio-content.c:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L697)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_05c139fa17f813f9).
 
-- [`document\pdf\pdfioContentPathCurve23`](../../docs/core_catalog/bindings/document.lm2#L91782)
+- [`document\pdf\pdfioContentPathCurve23`](../../docs/core_catalog/bindings/document.lm2#L91786)
 
-  **Call shape:**
+  **Call shape [`pdfioContentPathCurve23`](../../docs/core_catalog/bindings/document.lm2#L91786):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathCurve23(st := input_st; x2 := input_x2; y2 := input_y2; x3 := input_x3; y3 := input_y3)
+  document\pdf\pdfio\pdfioContentPathCurve23(input_st input_x2 input_y2 input_x3 input_y3)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:85](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L85)
+  Source: [pdfio-content.h:85](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L85) · [pdfio-content.c:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L713)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_59db04057fa6c94d).
 
-- [`document\pdf\pdfioContentPathEnd`](../../docs/core_catalog/bindings/document.lm2#L92220)
+- [`document\pdf\pdfioContentPathEnd`](../../docs/core_catalog/bindings/document.lm2#L92224)
 
-  **Call shape:**
+  **Call shape [`pdfioContentPathEnd`](../../docs/core_catalog/bindings/document.lm2#L92224):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathEnd(st := input_st)
+  document\pdf\pdfio\pdfioContentPathEnd(input_st)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3242,278 +3242,278 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_142547a1f5f81c48).
 
-- [`document\pdf\pdfioContentPathLineTo`](../../docs/core_catalog/bindings/document.lm2#L91641)
+- [`document\pdf\pdfioContentPathLineTo`](../../docs/core_catalog/bindings/document.lm2#L91645)
 
-  **Call shape:**
+  **Call shape [`pdfioContentPathLineTo`](../../docs/core_catalog/bindings/document.lm2#L91645):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathLineTo(st := input_st; x := input_x; y := input_y)
+  document\pdf\pdfio\pdfioContentPathLineTo(input_st input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:87](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L87)
+  Source: [pdfio-content.h:87](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L87) · [pdfio-content.c:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L742)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_6dc1da7d167950b7).
 
-- [`document\pdf\pdfioContentPathMoveTo`](../../docs/core_catalog/bindings/document.lm2#L91648)
+- [`document\pdf\pdfioContentPathMoveTo`](../../docs/core_catalog/bindings/document.lm2#L91652)
 
-  **Call shape:**
+  **Call shape [`pdfioContentPathMoveTo`](../../docs/core_catalog/bindings/document.lm2#L91652):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathMoveTo(st := input_st; x := input_x; y := input_y)
+  document\pdf\pdfio\pdfioContentPathMoveTo(input_st input_x input_y)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:88](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L88)
+  Source: [pdfio-content.h:88](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L88) · [pdfio-content.c:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L756)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_7151ed5598ab2762).
 
-- [`document\pdf\pdfioContentPathRect`](../../docs/core_catalog/bindings/document.lm2#L91799)
+- [`document\pdf\pdfioContentPathRect`](../../docs/core_catalog/bindings/document.lm2#L91803)
 
-  **Call shape:**
+  **Call shape [`pdfioContentPathRect`](../../docs/core_catalog/bindings/document.lm2#L91803):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentPathRect(st := input_st; x := input_x; y := input_y; width := input_width; height := input_height)
+  document\pdf\pdfio\pdfioContentPathRect(input_st input_x input_y input_width input_height)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:89](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L89)
+  Source: [pdfio-content.h:89](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L89) · [pdfio-content.c:774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L774)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_21145a614bd24101).
 
-- [`document\pdf\pdfioContentSetDashPattern`](../../docs/core_catalog/bindings/document.lm2#L91682)
+- [`document\pdf\pdfioContentSetDashPattern`](../../docs/core_catalog/bindings/document.lm2#L91686)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetDashPattern`](../../docs/core_catalog/bindings/document.lm2#L91686):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetDashPattern(st := input_st; phase := input_phase; on := input_on; off := input_off)
+  document\pdf\pdfio\pdfioContentSetDashPattern(input_st input_phase input_on input_off)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:92](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L92)
+  Source: [pdfio-content.h:92](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L92) · [pdfio-content.c:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L815)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_69971e4747beb8d0).
 
-- [`document\pdf\pdfioContentSetFillColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L91739)
+- [`document\pdf\pdfioContentSetFillColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L91743)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetFillColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L91743):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFillColorDeviceCMYK(st := input_st; c := input_c; m := input_m; y := input_y; k := input_k)
+  document\pdf\pdfio\pdfioContentSetFillColorDeviceCMYK(input_st input_c input_m input_y input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:93](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L93)
+  Source: [pdfio-content.h:93](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L93) · [pdfio-content.c:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L833)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f23cadd76c510abc).
 
-- [`document\pdf\pdfioContentSetFillColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L91497)
+- [`document\pdf\pdfioContentSetFillColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L91501)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetFillColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L91501):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFillColorDeviceGray(st := input_st; g := input_g)
+  document\pdf\pdfio\pdfioContentSetFillColorDeviceGray(input_st input_g)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:94](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L94)
+  Source: [pdfio-content.h:94](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L94) · [pdfio-content.c:849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L849)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_5c45572c435e16bc).
 
-- [`document\pdf\pdfioContentSetFillColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L91697)
+- [`document\pdf\pdfioContentSetFillColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L91701)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetFillColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L91701):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFillColorDeviceRGB(st := input_st; r := input_r; g := input_g; b := input_b)
+  document\pdf\pdfio\pdfioContentSetFillColorDeviceRGB(input_st input_r input_g input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:95](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L95)
+  Source: [pdfio-content.h:95](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L95) · [pdfio-content.c:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L864)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_0941b04df0008f97).
 
-- [`document\pdf\pdfioContentSetFillColorGray`](../../docs/core_catalog/bindings/document.lm2#L91503)
+- [`document\pdf\pdfioContentSetFillColorGray`](../../docs/core_catalog/bindings/document.lm2#L91507)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetFillColorGray`](../../docs/core_catalog/bindings/document.lm2#L91507):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFillColorGray(st := input_st; g := input_g)
+  document\pdf\pdfio\pdfioContentSetFillColorGray(input_st input_g)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:96](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L96)
+  Source: [pdfio-content.h:96](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L96) · [pdfio-content.c:877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L877)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_3617514c1a1f72d2).
 
-- [`document\pdf\pdfioContentSetFillColorRGB`](../../docs/core_catalog/bindings/document.lm2#L91705)
+- [`document\pdf\pdfioContentSetFillColorRGB`](../../docs/core_catalog/bindings/document.lm2#L91709)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetFillColorRGB`](../../docs/core_catalog/bindings/document.lm2#L91709):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFillColorRGB(st := input_st; r := input_r; g := input_g; b := input_b)
+  document\pdf\pdfio\pdfioContentSetFillColorRGB(input_st input_r input_g input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:97](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L97)
+  Source: [pdfio-content.h:97](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L97) · [pdfio-content.c:892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L892)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_6fa5184ba3e03fa0).
 
-- [`document\pdf\pdfioContentSetFillColorSpace`](../../docs/core_catalog/bindings/document.lm2#L91364)
+- [`document\pdf\pdfioContentSetFillColorSpace`](../../docs/core_catalog/bindings/document.lm2#L91368)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetFillColorSpace`](../../docs/core_catalog/bindings/document.lm2#L91368):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetFillColorSpace(st := input_st; name := input_name)
+  document\pdf\pdfio\pdfioContentSetFillColorSpace(input_st input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:98](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L98)
+  Source: [pdfio-content.h:98](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L98) · [pdfio-content.c:905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L905)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_14e2a08904d3f6f9).
 
-- [`document\pdf\pdfioContentSetLineCap`](../../docs/core_catalog/bindings/document.lm2#L91421)
+- [`document\pdf\pdfioContentSetLineCap`](../../docs/core_catalog/bindings/document.lm2#L91425)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetLineCap`](../../docs/core_catalog/bindings/document.lm2#L91425):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetLineCap(st := input_st; lc := input_lc)
+  document\pdf\pdfio\pdfioContentSetLineCap(input_st input_lc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:100](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L100)
+  Source: [pdfio-content.h:100](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L100) · [pdfio-content.c:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L931)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a1aa5ddfe4ff2e85).
 
-- [`document\pdf\pdfioContentSetLineJoin`](../../docs/core_catalog/bindings/document.lm2#L91433)
+- [`document\pdf\pdfioContentSetLineJoin`](../../docs/core_catalog/bindings/document.lm2#L91437)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetLineJoin`](../../docs/core_catalog/bindings/document.lm2#L91437):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetLineJoin(st := input_st; lj := input_lj)
+  document\pdf\pdfio\pdfioContentSetLineJoin(input_st input_lj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:101](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L101)
+  Source: [pdfio-content.h:101](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L101) · [pdfio-content.c:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L944)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_71e76462834d4d55).
 
-- [`document\pdf\pdfioContentSetLineWidth`](../../docs/core_catalog/bindings/document.lm2#L91587)
+- [`document\pdf\pdfioContentSetLineWidth`](../../docs/core_catalog/bindings/document.lm2#L91591)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetLineWidth`](../../docs/core_catalog/bindings/document.lm2#L91591):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetLineWidth(st := input_st; width := input_width)
+  document\pdf\pdfio\pdfioContentSetLineWidth(input_st input_width)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:102](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L102)
+  Source: [pdfio-content.h:102](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L102) · [pdfio-content.c:956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L956)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_eb2a06a86ad24845).
 
-- [`document\pdf\pdfioContentSetStrokeColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L91748)
+- [`document\pdf\pdfioContentSetStrokeColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L91752)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetStrokeColorDeviceCMYK`](../../docs/core_catalog/bindings/document.lm2#L91752):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetStrokeColorDeviceCMYK(st := input_st; c := input_c; m := input_m; y := input_y; k := input_k)
+  document\pdf\pdfio\pdfioContentSetStrokeColorDeviceCMYK(input_st input_c input_m input_y input_k)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:104](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L104)
+  Source: [pdfio-content.h:104](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L104) · [pdfio-content.c:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L983)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_326b2d5f095e7a9d).
 
-- [`document\pdf\pdfioContentSetStrokeColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L91509)
+- [`document\pdf\pdfioContentSetStrokeColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L91513)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetStrokeColorDeviceGray`](../../docs/core_catalog/bindings/document.lm2#L91513):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetStrokeColorDeviceGray(st := input_st; g := input_g)
+  document\pdf\pdfio\pdfioContentSetStrokeColorDeviceGray(input_st input_g)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:105](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L105)
+  Source: [pdfio-content.h:105](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L105) · [pdfio-content.c:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L999)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8edeff5831e9d58b).
 
-- [`document\pdf\pdfioContentSetStrokeColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L91713)
+- [`document\pdf\pdfioContentSetStrokeColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L91717)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetStrokeColorDeviceRGB`](../../docs/core_catalog/bindings/document.lm2#L91717):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetStrokeColorDeviceRGB(st := input_st; r := input_r; g := input_g; b := input_b)
+  document\pdf\pdfio\pdfioContentSetStrokeColorDeviceRGB(input_st input_r input_g input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:106](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L106)
+  Source: [pdfio-content.h:106](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L106) · [pdfio-content.c:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1014)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_453b81892e90f9cf).
 
-- [`document\pdf\pdfioContentSetStrokeColorGray`](../../docs/core_catalog/bindings/document.lm2#L91515)
+- [`document\pdf\pdfioContentSetStrokeColorGray`](../../docs/core_catalog/bindings/document.lm2#L91519)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetStrokeColorGray`](../../docs/core_catalog/bindings/document.lm2#L91519):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetStrokeColorGray(st := input_st; g := input_g)
+  document\pdf\pdfio\pdfioContentSetStrokeColorGray(input_st input_g)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:107](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L107)
+  Source: [pdfio-content.h:107](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L107) · [pdfio-content.c:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1027)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_8e84516cba91447b).
 
-- [`document\pdf\pdfioContentSetStrokeColorRGB`](../../docs/core_catalog/bindings/document.lm2#L91721)
+- [`document\pdf\pdfioContentSetStrokeColorRGB`](../../docs/core_catalog/bindings/document.lm2#L91725)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetStrokeColorRGB`](../../docs/core_catalog/bindings/document.lm2#L91725):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetStrokeColorRGB(st := input_st; r := input_r; g := input_g; b := input_b)
+  document\pdf\pdfio\pdfioContentSetStrokeColorRGB(input_st input_r input_g input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:108](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L108)
+  Source: [pdfio-content.h:108](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L108) · [pdfio-content.c:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1042)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_c4ab5b17c9b3613d).
 
-- [`document\pdf\pdfioContentSetStrokeColorSpace`](../../docs/core_catalog/bindings/document.lm2#L91370)
+- [`document\pdf\pdfioContentSetStrokeColorSpace`](../../docs/core_catalog/bindings/document.lm2#L91374)
 
-  **Call shape:**
+  **Call shape [`pdfioContentSetStrokeColorSpace`](../../docs/core_catalog/bindings/document.lm2#L91374):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentSetStrokeColorSpace(st := input_st; name := input_name)
+  document\pdf\pdfio\pdfioContentSetStrokeColorSpace(input_st input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:109](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L109)
+  Source: [pdfio-content.h:109](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L109) · [pdfio-content.c:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L1055)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_fe6fac3cc55937cb).
 
-- [`document\pdf\pdfioContentStroke`](../../docs/core_catalog/bindings/document.lm2#L92235)
+- [`document\pdf\pdfioContentStroke`](../../docs/core_catalog/bindings/document.lm2#L92239)
 
-  **Call shape:**
+  **Call shape [`pdfioContentStroke`](../../docs/core_catalog/bindings/document.lm2#L92239):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentStroke(st := input_st)
+  document\pdf\pdfio\pdfioContentStroke(input_st)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3522,42 +3522,42 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_67d88a5d3f4d66eb).
 
-- [`document\pdf\pdfioDictGetRect`](../../docs/core_catalog/bindings/document.lm2#L90715)
+- [`document\pdf\pdfioDictGetRect`](../../docs/core_catalog/bindings/document.lm2#L90719)
 
-  **Call shape:**
+  **Call shape [`pdfioDictGetRect`](../../docs/core_catalog/bindings/document.lm2#L90719):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictGetRect(dict := input_dict; key := input_key; rect := input_rect)
+  document\pdf\pdfio\pdfioDictGetRect(input_dict input_key input_rect)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:169](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L169)
+  Source: [pdfio.h:169](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L169) · [pdfio-dict.c:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L474)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_01ea15476b91ddce).
 
-- [`document\pdf\pdfioDictSetRect`](../../docs/core_catalog/bindings/document.lm2#L90728)
+- [`document\pdf\pdfioDictSetRect`](../../docs/core_catalog/bindings/document.lm2#L90732)
 
-  **Call shape:**
+  **Call shape [`pdfioDictSetRect`](../../docs/core_catalog/bindings/document.lm2#L90732):**
 
   ```lm2
-  document\pdf\pdfio\pdfioDictSetRect(dict := input_dict; key := input_key; value := input_value)
+  document\pdf\pdfio\pdfioDictSetRect(input_dict input_key input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio.h:182](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L182)
+  Source: [pdfio.h:182](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio.h#L182) · [pdfio-dict.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-dict.c#L973)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_6091de99c0c3604e).
 
-- [`document\pdf\pdfioPageDictAddColorSpace`](../../docs/core_catalog/bindings/document.lm2#L90667)
+- [`document\pdf\pdfioPageDictAddColorSpace`](../../docs/core_catalog/bindings/document.lm2#L90671)
 
   Page dictionary helpers...
 
-  **Call shape:**
+  **Call shape [`pdfioPageDictAddColorSpace`](../../docs/core_catalog/bindings/document.lm2#L90671):**
 
   ```lm2
-  document\pdf\pdfio\pdfioPageDictAddColorSpace(dict := input_dict; name := input_name; data := input_data)
+  document\pdf\pdfio\pdfioPageDictAddColorSpace(input_dict input_name input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3577,16 +3577,16 @@ Create an image from a file or pixel array, attach it to page resources and plac
 | `x`, `y`, `display_width`, `display_height`, `width`, `height` | Coordinates and dimensions in PDF page space. Display_width/display_height specifies image placement size separately from its pixel dimensions. |
 | `data`, `interpolate`, `len`, `color_data`, `w`, `h`, `width`, `height` | Source pixels with dimensions/channel count or an image file. Alpha describes transparency; interpolate selects interpolation when scaling. |
 
-- [`document\pdf\pdf_add_image_data`](../../docs/core_catalog/bindings/document.lm2#L90014)
+- [`document\pdf\pdf_add_image_data`](../../docs/core_catalog/bindings/document.lm2#L90018)
 
   Add image data as an image to the document. Image data must be one of: JPEG, PNG, PPM or BMP formats
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape:**
+  **Call shape [`pdf_add_image_data`](../../docs/core_catalog/bindings/document.lm2#L90018):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_image_data(pdf := input_pdf; page := input_page; x := input_x; y := input_y; display_width := input_display_width; display_height := input_display_height; data := input_data; len := input_len)
+  document\pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y input_display_width input_display_height input_data input_len)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3595,16 +3595,16 @@ Create an image from a file or pixel array, attach it to page resources and plac
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_36152f0243ee3de4).
 
-- [`document\pdf\pdf_add_image_file`](../../docs/core_catalog/bindings/document.lm2#L90038)
+- [`document\pdf\pdf_add_image_file`](../../docs/core_catalog/bindings/document.lm2#L90042)
 
   Add an image file as an image to the document. Support image formats: JPEG, PNG, BMP & PPM
 
   **Result:** < 0 on failure, >= 0 on success
 
-  **Call shape:**
+  **Call shape [`pdf_add_image_file`](../../docs/core_catalog/bindings/document.lm2#L90042):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_image_file(pdf := input_pdf; page := input_page; x := input_x; y := input_y; display_width := input_display_width; display_height := input_display_height; image_filename := input_image_filename)
+  document\pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y input_display_width input_display_height input_image_filename)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3613,56 +3613,56 @@ Create an image from a file or pixel array, attach it to page resources and plac
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_pdfgen.md#method-capi_6f284dd1c94adb4f).
 
-- [`document\pdf\pdfioContentDrawImage`](../../docs/core_catalog/bindings/document.lm2#L91352)
+- [`document\pdf\pdfioContentDrawImage`](../../docs/core_catalog/bindings/document.lm2#L91356)
 
-  **Call shape:**
+  **Call shape [`pdfioContentDrawImage`](../../docs/core_catalog/bindings/document.lm2#L91356):**
 
   ```lm2
-  document\pdf\pdfio\pdfioContentDrawImage(st := input_st; name := input_name; x := input_x; y := input_y; w := input_w; h := input_h)
+  document\pdf\pdfio\pdfioContentDrawImage(input_st input_name input_x input_y input_w input_h)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:74](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L74)
+  Source: [pdfio-content.h:74](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L74) · [pdfio-content.c:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L551)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_f804db2d77f5232a).
 
-- [`document\pdf\pdfioFileCreateImageObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90920)
+- [`document\pdf\pdfioFileCreateImageObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90924)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateImageObjFromData`](../../docs/core_catalog/bindings/document.lm2#L90924):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateImageObjFromData(pdf := input_pdf; data := input_data; width := input_width; height := input_height; num_colors := input_num_colors; color_data := input_color_data; alpha := input_alpha; interpolate := input_interpolate)
+  document\pdf\pdfio\pdfioFileCreateImageObjFromData(input_pdf input_data input_width input_height input_num_colors input_color_data input_alpha input_interpolate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:139](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L139)
+  Source: [pdfio-content.h:139](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L139) · [pdfio-content.c:2083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2083)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_bcd8ecace4475d34).
 
-- [`document\pdf\pdfioFileCreateImageObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90847)
+- [`document\pdf\pdfioFileCreateImageObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90851)
 
-  **Call shape:**
+  **Call shape [`pdfioFileCreateImageObjFromFile`](../../docs/core_catalog/bindings/document.lm2#L90851):**
 
   ```lm2
-  document\pdf\pdfio\pdfioFileCreateImageObjFromFile(pdf := input_pdf; filename := input_filename; interpolate := input_interpolate)
+  document\pdf\pdfio\pdfioFileCreateImageObjFromFile(input_pdf input_filename input_interpolate)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:140](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L140)
+  Source: [pdfio-content.h:140](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L140) · [pdfio-content.c:2143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2143)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a680ea7c40fe031f).
 
-- [`document\pdf\pdfioImageGetBytesPerLine`](../../docs/core_catalog/bindings/document.lm2#L92181)
+- [`document\pdf\pdfioImageGetBytesPerLine`](../../docs/core_catalog/bindings/document.lm2#L92185)
 
   Image object helpers...
 
-  **Call shape:**
+  **Call shape [`pdfioImageGetBytesPerLine`](../../docs/core_catalog/bindings/document.lm2#L92185):**
 
   ```lm2
-  document\pdf\pdfio\pdfioImageGetBytesPerLine(obj := input_obj)
+  document\pdf\pdfio\pdfioImageGetBytesPerLine(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3671,12 +3671,12 @@ Create an image from a file or pixel array, attach it to page resources and plac
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_663a1ea8da87e7af).
 
-- [`document\pdf\pdfioImageGetHeight`](../../docs/core_catalog/bindings/document.lm2#L92148)
+- [`document\pdf\pdfioImageGetHeight`](../../docs/core_catalog/bindings/document.lm2#L92152)
 
-  **Call shape:**
+  **Call shape [`pdfioImageGetHeight`](../../docs/core_catalog/bindings/document.lm2#L92152):**
 
   ```lm2
-  document\pdf\pdfio\pdfioImageGetHeight(obj := input_obj)
+  document\pdf\pdfio\pdfioImageGetHeight(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3685,12 +3685,12 @@ Create an image from a file or pixel array, attach it to page resources and plac
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_e08c9a4261551b90).
 
-- [`document\pdf\pdfioImageGetWidth`](../../docs/core_catalog/bindings/document.lm2#L92153)
+- [`document\pdf\pdfioImageGetWidth`](../../docs/core_catalog/bindings/document.lm2#L92157)
 
-  **Call shape:**
+  **Call shape [`pdfioImageGetWidth`](../../docs/core_catalog/bindings/document.lm2#L92157):**
 
   ```lm2
-  document\pdf\pdfio\pdfioImageGetWidth(obj := input_obj)
+  document\pdf\pdfio\pdfioImageGetWidth(input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3699,17 +3699,17 @@ Create an image from a file or pixel array, attach it to page resources and plac
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a8bfb63f2398818a).
 
-- [`document\pdf\pdfioPageDictAddImage`](../../docs/core_catalog/bindings/document.lm2#L90701)
+- [`document\pdf\pdfioPageDictAddImage`](../../docs/core_catalog/bindings/document.lm2#L90705)
 
-  **Call shape:**
+  **Call shape [`pdfioPageDictAddImage`](../../docs/core_catalog/bindings/document.lm2#L90705):**
 
   ```lm2
-  document\pdf\pdfio\pdfioPageDictAddImage(dict := input_dict; name := input_name; obj := input_obj)
+  document\pdf\pdfio\pdfioPageDictAddImage(input_dict input_name input_obj)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [pdfio-content.h:150](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L150)
+  Source: [pdfio-content.h:150](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L150) · [pdfio-content.c:2423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pdfio/pdfio-content.c#L2423)
 
   [Full method reference](../../docs/core_catalog/bindings/help/pdf_extra_pdfio.md#method-capi_a7de139d690938e1).
 
@@ -3723,16 +3723,16 @@ A bookmark connects a label to a document location and can belong to a bookmark 
 | `pdf`, `page` | A document, page, PDF object, dictionary/array, content stream or font. These objects are created in the corresponding document context. |
 | `parent`, `name`, `page` | Parent bookmark, caption and target page. Parent determines the new entry’s place in the navigation tree. |
 
-- [`document\pdf\pdf_add_bookmark`](../../docs/core_catalog/bindings/document.lm2#L89650)
+- [`document\pdf\pdf_add_bookmark`](../../docs/core_catalog/bindings/document.lm2#L89654)
 
   Add a bookmark to the document
 
   **Result:** < 0 on failure, new bookmark id on success
 
-  **Call shape:**
+  **Call shape [`pdf_add_bookmark`](../../docs/core_catalog/bindings/document.lm2#L89654):**
 
   ```lm2
-  document\pdf\pdfgen\pdf_add_bookmark(pdf := input_pdf; page := input_page; parent := input_parent; name := input_name)
+  document\pdf\pdfgen\pdf_add_bookmark(input_pdf input_page input_parent input_name)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

@@ -5,14 +5,14 @@ CapturePrototype:
         int: second
         return: int
         apply:
-            return: node\binary(node\saved; second)
+            return: node\binary(node\saved second)
 
 Curry:
     @: binary
     int: first
     return: @
     capture:
-        @: instance (merge(@CapturePrototype; ()))
+        @: instance (merge(@CapturePrototype, ()))
         @: owner parent(@instance\inputs)
         owner\saved := first
         owner\binary := binary

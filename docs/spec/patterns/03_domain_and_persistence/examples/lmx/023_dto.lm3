@@ -6,4 +6,4 @@ Export:
     @: account
     return: @
     dto:
-        return: (merge(@AccountDto; (int: id account\id; int: cents account\cents)))
+        return: (merge(@AccountDto, (int: id account\id; int: cents account\cents)))

@@ -44,7 +44,7 @@ C99Help_base_cquadpack:
             int: kp 0
             return: double
             run:
-                return: math\integrate\lmx_quadpack_dqwgtc(x := x; c := c; p2 := p2; p3 := p3; p4 := p4; kp := kp)
+                return: math\integrate\lmx_quadpack_dqwgtc(x c p2 p3 p4 kp)
     ---
     Tests:
         []char: file "base_cquadpack.help.lm2"
@@ -62,7 +62,7 @@ C99Help_base_cquadpack:
                 double: input00_03 0.0
                 double: input00_04 0.0
                 int: input00_05 0
-                double: actual00 C99Help_base_cquadpack\Examples\usage\run(x := input00_00; c := input00_01; p2 := input00_02; p3 := input00_03; p4 := input00_04; kp := input00_05)
+                double: actual00 C99Help_base_cquadpack\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
                 if: actual00 != (0.5)
                     return: 0
                 return: 1

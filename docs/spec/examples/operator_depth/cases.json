@@ -154,7 +154,7 @@
     },
     {
       "id": "exact_dotted_name",
-      "source": "return: `.+`(1; 2)",
+      "source": "return: `.+`(1 2)",
       "given": "No ordinary declaration of literal name .+",
       "outcome": "ORDINARY_NAME_LOOKUP_DIAGNOSTIC",
       "reason": "Exact name stays opaque and is not a builtin alias",
@@ -164,7 +164,7 @@
     },
     {
       "id": "exact_explicit_depth_name",
-      "source": "return: `.(2)+`(rows; 10)",
+      "source": "return: `.(2)+`(rows 10)",
       "given": "No ordinary declaration of literal name .(2)+",
       "outcome": "ORDINARY_NAME_LOOKUP_DIAGNOSTIC",
       "reason": "No depth expression is extracted from the identifier",

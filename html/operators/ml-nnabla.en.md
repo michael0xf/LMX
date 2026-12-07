@@ -37,10 +37,10 @@ Prepare the context, input tensors and storage before executing a network and re
 
   Allocate Flip local context
 
-  **Call shape:**
+  **Call shape [`allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2288):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -53,10 +53,10 @@ Prepare the context, input tensors and storage before executing a network and re
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2294):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -69,10 +69,10 @@ Prepare the context, input tensors and storage before executing a network and re
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2312):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -85,10 +85,10 @@ Prepare the context, input tensors and storage before executing a network and re
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2318):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -101,10 +101,10 @@ Prepare the context, input tensors and storage before executing a network and re
 
   Allocate Shift local context
 
-  **Call shape:**
+  **Call shape [`allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2438):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -117,10 +117,10 @@ Prepare the context, input tensors and storage before executing a network and re
 
   Free Flip local context
 
-  **Call shape:**
+  **Call shape [`free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3032):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_flip_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,10 +133,10 @@ Prepare the context, input tensors and storage before executing a network and re
 
   Free Identity local context
 
-  **Call shape:**
+  **Call shape [`free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3038):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_identity_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -149,10 +149,10 @@ Prepare the context, input tensors and storage before executing a network and re
 
   Free MatrixDiag local context
 
-  **Call shape:**
+  **Call shape [`free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3056):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -165,10 +165,10 @@ Prepare the context, input tensors and storage before executing a network and re
 
   Free MatrixDiagPart local context
 
-  **Call shape:**
+  **Call shape [`free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3062):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -181,10 +181,10 @@ Prepare the context, input tensors and storage before executing a network and re
 
   Free Shift local context
 
-  **Call shape:**
+  **Call shape [`free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3182):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_shift_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,10 +195,10 @@ Prepare the context, input tensors and storage before executing a network and re
 
 - [`ml\nnabla\lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1966)
 
-  **Call shape:**
+  **Call shape [`lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1966):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(context := input_context; data := input_data; size := input_size)
+  ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -219,10 +219,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Free Slice local context
 
-  **Call shape:**
+  **Call shape [`free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3200):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_slice_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -235,10 +235,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Allocate Slice local context
 
-  **Call shape:**
+  **Call shape [`allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2456):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -251,10 +251,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Allocate Concatenate local context
 
-  **Call shape:**
+  **Call shape [`allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2234):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -267,10 +267,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Allocate Pad local context
 
-  **Call shape:**
+  **Call shape [`allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2372):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -283,10 +283,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Allocate Reshape local context
 
-  **Call shape:**
+  **Call shape [`allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2420):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -299,10 +299,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Allocate Split local context
 
-  **Call shape:**
+  **Call shape [`allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2468):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_split_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -315,10 +315,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Allocate Stack local context
 
-  **Call shape:**
+  **Call shape [`allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2474):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -331,10 +331,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Allocate Transpose local context
 
-  **Call shape:**
+  **Call shape [`allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2510):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -347,10 +347,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Exec Concatenate
 
-  **Call shape:**
+  **Call shape [`exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2606):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_concatenate(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -363,10 +363,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Exec Reshape
 
-  **Call shape:**
+  **Call shape [`exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L2792):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_reshape(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -379,10 +379,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Exec Slice
 
-  **Call shape:**
+  **Call shape [`exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L2828):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_slice(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -395,10 +395,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Exec Split
 
-  **Call shape:**
+  **Call shape [`exec_split`](../../docs/core_catalog/bindings/ml.lm2#L2840):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_split(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_split(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -411,10 +411,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Exec Stack
 
-  **Call shape:**
+  **Call shape [`exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L2846):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_stack(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -427,10 +427,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Exec Transpose
 
-  **Call shape:**
+  **Call shape [`exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L2882):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_transpose(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -443,10 +443,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Free Concatenate local context
 
-  **Call shape:**
+  **Call shape [`free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2978):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -459,10 +459,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Free Pad local context
 
-  **Call shape:**
+  **Call shape [`free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3116):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_pad_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -475,10 +475,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Free Reshape local context
 
-  **Call shape:**
+  **Call shape [`free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3164):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_reshape_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -491,10 +491,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Free Split local context
 
-  **Call shape:**
+  **Call shape [`free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3212):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_split_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -507,10 +507,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Free Stack local context
 
-  **Call shape:**
+  **Call shape [`free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3218):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_stack_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -523,10 +523,10 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
   Free Transpose local context
 
-  **Call shape:**
+  **Call shape [`free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3254):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_transpose_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -550,10 +550,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2150):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -566,10 +566,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate Add2 local context
 
-  **Call shape:**
+  **Call shape [`allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2156):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -582,10 +582,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate AddScalar local context
 
-  **Call shape:**
+  **Call shape [`allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2162):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -598,10 +598,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate Div2 local context
 
-  **Call shape:**
+  **Call shape [`allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2264):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -614,10 +614,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2282):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -630,10 +630,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2306):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_log_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -646,10 +646,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2330):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -662,10 +662,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate MaximumScalar local context
 
-  **Call shape:**
+  **Call shape [`allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2336):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -678,10 +678,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2348):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -694,10 +694,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate MinimumScalar local context
 
-  **Call shape:**
+  **Call shape [`allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2354):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -710,10 +710,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate Mul2 local context
 
-  **Call shape:**
+  **Call shape [`allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2360):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -726,10 +726,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate MulScalar local context
 
-  **Call shape:**
+  **Call shape [`allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2366):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -742,10 +742,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate Pow2 local context
 
-  **Call shape:**
+  **Call shape [`allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2378):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -758,10 +758,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate PowScalar local context
 
-  **Call shape:**
+  **Call shape [`allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2384):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -774,10 +774,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate RDivScalar local context
 
-  **Call shape:**
+  **Call shape [`allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2396):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -790,10 +790,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate RPowScalar local context
 
-  **Call shape:**
+  **Call shape [`allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2402):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -806,10 +806,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate RSubScalar local context
 
-  **Call shape:**
+  **Call shape [`allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2408):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -822,10 +822,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2426):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_round_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -838,10 +838,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate Sign local context
 
-  **Call shape:**
+  **Call shape [`allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2450):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -854,10 +854,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate Sub2 local context
 
-  **Call shape:**
+  **Call shape [`allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2480):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -870,10 +870,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec Abs
 
-  **Call shape:**
+  **Call shape [`exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2522):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_abs(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -886,10 +886,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec Add2
 
-  **Call shape:**
+  **Call shape [`exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2528):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_add2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -902,10 +902,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec AddScalar
 
-  **Call shape:**
+  **Call shape [`exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2534):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_add_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -918,10 +918,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec Div2
 
-  **Call shape:**
+  **Call shape [`exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2636):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_div2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -934,10 +934,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec Exp
 
-  **Call shape:**
+  **Call shape [`exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2654):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_exp(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -950,10 +950,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec Log
 
-  **Call shape:**
+  **Call shape [`exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2678):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_log(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_log(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -966,10 +966,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec Maximum2
 
-  **Call shape:**
+  **Call shape [`exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2702):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_maximum2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -982,10 +982,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec MaximumScalar
 
-  **Call shape:**
+  **Call shape [`exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2708):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -998,10 +998,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec Minimum2
 
-  **Call shape:**
+  **Call shape [`exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2720):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_minimum2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1014,10 +1014,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec MinimumScalar
 
-  **Call shape:**
+  **Call shape [`exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2726):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1030,10 +1030,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec Mul2
 
-  **Call shape:**
+  **Call shape [`exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2732):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_mul2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1046,10 +1046,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec MulScalar
 
-  **Call shape:**
+  **Call shape [`exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2738):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_mul_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1062,10 +1062,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec Pow2
 
-  **Call shape:**
+  **Call shape [`exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2750):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_pow2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1078,10 +1078,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec PowScalar
 
-  **Call shape:**
+  **Call shape [`exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2756):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_pow_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1094,10 +1094,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec RDivScalar
 
-  **Call shape:**
+  **Call shape [`exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2768):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1110,10 +1110,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec RPowScalar
 
-  **Call shape:**
+  **Call shape [`exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2774):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1126,10 +1126,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec RSubScalar
 
-  **Call shape:**
+  **Call shape [`exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2780):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1142,10 +1142,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec Round
 
-  **Call shape:**
+  **Call shape [`exec_round`](../../docs/core_catalog/bindings/ml.lm2#L2798):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_round(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_round(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1158,10 +1158,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec Sign
 
-  **Call shape:**
+  **Call shape [`exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L2822):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sign(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1174,10 +1174,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec Sub2
 
-  **Call shape:**
+  **Call shape [`exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L2852):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sub2(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1190,10 +1190,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free Abs local context
 
-  **Call shape:**
+  **Call shape [`free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2894):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_abs_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1206,10 +1206,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free Add2 local context
 
-  **Call shape:**
+  **Call shape [`free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2900):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_add2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1222,10 +1222,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free AddScalar local context
 
-  **Call shape:**
+  **Call shape [`free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2906):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1238,10 +1238,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free Div2 local context
 
-  **Call shape:**
+  **Call shape [`free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3008):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_div2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1254,10 +1254,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free Exp local context
 
-  **Call shape:**
+  **Call shape [`free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3026):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_exp_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1270,10 +1270,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free Log local context
 
-  **Call shape:**
+  **Call shape [`free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3050):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_log_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1286,10 +1286,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free Maximum2 local context
 
-  **Call shape:**
+  **Call shape [`free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3074):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1302,10 +1302,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free MaximumScalar local context
 
-  **Call shape:**
+  **Call shape [`free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3080):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1318,10 +1318,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free Minimum2 local context
 
-  **Call shape:**
+  **Call shape [`free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3092):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1334,10 +1334,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free MinimumScalar local context
 
-  **Call shape:**
+  **Call shape [`free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3098):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1350,10 +1350,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free Mul2 local context
 
-  **Call shape:**
+  **Call shape [`free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3104):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_mul2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1366,10 +1366,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free MulScalar local context
 
-  **Call shape:**
+  **Call shape [`free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3110):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1382,10 +1382,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free Pow2 local context
 
-  **Call shape:**
+  **Call shape [`free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3122):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_pow2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1398,10 +1398,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free PowScalar local context
 
-  **Call shape:**
+  **Call shape [`free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3128):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1414,10 +1414,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free RDivScalar local context
 
-  **Call shape:**
+  **Call shape [`free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3140):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1430,10 +1430,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free RPowScalar local context
 
-  **Call shape:**
+  **Call shape [`free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3146):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1446,10 +1446,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free RSubScalar local context
 
-  **Call shape:**
+  **Call shape [`free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3152):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1462,10 +1462,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free Round local context
 
-  **Call shape:**
+  **Call shape [`free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3170):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_round_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1478,10 +1478,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free Sign local context
 
-  **Call shape:**
+  **Call shape [`free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3194):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sign_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1494,10 +1494,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free Sub2 local context
 
-  **Call shape:**
+  **Call shape [`free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3224):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sub2_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1515,10 +1515,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate BatchMatmul local context
 
-  **Call shape:**
+  **Call shape [`allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2180):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1531,10 +1531,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec BatchMatmul
 
-  **Call shape:**
+  **Call shape [`exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2552):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_batch_matmul(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1547,10 +1547,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free BatchMatmul local context
 
-  **Call shape:**
+  **Call shape [`free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2924):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1568,10 +1568,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate BatchNormalization local context
 
-  **Call shape:**
+  **Call shape [`allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2186):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1584,10 +1584,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec BatchNormalization
 
-  **Call shape:**
+  **Call shape [`exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2558):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_batch_normalization(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1600,10 +1600,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free BatchNormalization local context
 
-  **Call shape:**
+  **Call shape [`free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2930):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1621,10 +1621,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate MeanSubtraction local context
 
-  **Call shape:**
+  **Call shape [`allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2342):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1637,10 +1637,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec MeanSubtraction
 
-  **Call shape:**
+  **Call shape [`exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2714):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1653,10 +1653,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free MeanSubtraction local context
 
-  **Call shape:**
+  **Call shape [`free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3086):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1674,10 +1674,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Allocate Sum local context
 
-  **Call shape:**
+  **Call shape [`allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2486):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1690,10 +1690,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Exec Sum
 
-  **Call shape:**
+  **Call shape [`exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L2858):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sum(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1706,10 +1706,10 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
   Free Sum local context
 
-  **Call shape:**
+  **Call shape [`free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3230):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sum_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1733,10 +1733,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2204):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1749,10 +1749,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2210):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1765,10 +1765,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Allocate CReLU local context
 
-  **Call shape:**
+  **Call shape [`allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2246):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1781,10 +1781,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Allocate LeakyReLU local context
 
-  **Call shape:**
+  **Call shape [`allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2300):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1797,10 +1797,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Allocate PReLU local context
 
-  **Call shape:**
+  **Call shape [`allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2390):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1813,10 +1813,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Allocate ReLU local context
 
-  **Call shape:**
+  **Call shape [`allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2414):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1829,10 +1829,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2444):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1845,10 +1845,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2504):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1861,10 +1861,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Exec BinarySigmoid
 
-  **Call shape:**
+  **Call shape [`exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2576):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1877,10 +1877,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Exec BinaryTanh
 
-  **Call shape:**
+  **Call shape [`exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2582):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_tanh(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1893,10 +1893,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Exec CReLU
 
-  **Call shape:**
+  **Call shape [`exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2618):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_crelu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1909,10 +1909,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Exec LeakyReLU
 
-  **Call shape:**
+  **Call shape [`exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2672):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_leaky_relu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1925,10 +1925,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Exec PReLU
 
-  **Call shape:**
+  **Call shape [`exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2762):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_prelu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1941,10 +1941,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Exec ReLU
 
-  **Call shape:**
+  **Call shape [`exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2786):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_relu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1957,10 +1957,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Exec Sigmoid
 
-  **Call shape:**
+  **Call shape [`exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2816):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sigmoid(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1973,10 +1973,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Exec Tanh
 
-  **Call shape:**
+  **Call shape [`exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2876):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_tanh(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1989,10 +1989,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Free BinarySigmoid local context
 
-  **Call shape:**
+  **Call shape [`free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2948):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2005,10 +2005,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Free BinaryTanh local context
 
-  **Call shape:**
+  **Call shape [`free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2954):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2021,10 +2021,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Free CReLU local context
 
-  **Call shape:**
+  **Call shape [`free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2990):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_crelu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2037,10 +2037,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Free LeakyReLU local context
 
-  **Call shape:**
+  **Call shape [`free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3044):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2053,10 +2053,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Free PReLU local context
 
-  **Call shape:**
+  **Call shape [`free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3134):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_prelu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2069,10 +2069,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Free ReLU local context
 
-  **Call shape:**
+  **Call shape [`free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3158):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_relu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2085,10 +2085,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Free Sigmoid local context
 
-  **Call shape:**
+  **Call shape [`free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3188):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2101,10 +2101,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Free Tanh local context
 
-  **Call shape:**
+  **Call shape [`free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3248):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_tanh_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2122,10 +2122,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Allocate CELU local context
 
-  **Call shape:**
+  **Call shape [`allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2228):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2138,10 +2138,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Allocate ELU local context
 
-  **Call shape:**
+  **Call shape [`allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2276):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2154,10 +2154,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Allocate SELU local context
 
-  **Call shape:**
+  **Call shape [`allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2432):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2170,10 +2170,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   @}
 
-  **Call shape:**
+  **Call shape [`allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2498):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2186,10 +2186,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Exec CELU
 
-  **Call shape:**
+  **Call shape [`exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2600):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_celu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2202,10 +2202,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Exec ELU
 
-  **Call shape:**
+  **Call shape [`exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2648):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_elu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2218,10 +2218,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Exec SELU
 
-  **Call shape:**
+  **Call shape [`exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L2804):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_selu(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2234,10 +2234,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Exec Swish
 
-  **Call shape:**
+  **Call shape [`exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L2870):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_swish(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2250,10 +2250,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Free CELU local context
 
-  **Call shape:**
+  **Call shape [`free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2972):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_celu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2266,10 +2266,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Free ELU local context
 
-  **Call shape:**
+  **Call shape [`free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3020):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_elu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2282,10 +2282,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Free SELU local context
 
-  **Call shape:**
+  **Call shape [`free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3176):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_selu_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2298,10 +2298,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Free Swish local context
 
-  **Call shape:**
+  **Call shape [`free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3242):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_swish_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2319,10 +2319,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Allocate Softmax local context
 
-  **Call shape:**
+  **Call shape [`allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2462):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2335,10 +2335,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Exec Softmax
 
-  **Call shape:**
+  **Call shape [`exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L2834):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_softmax(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2351,10 +2351,10 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   Free Softmax local context
 
-  **Call shape:**
+  **Call shape [`free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3206):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_softmax_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2374,10 +2374,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Allocate AveragePooling local context
 
-  **Call shape:**
+  **Call shape [`allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2174):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2390,10 +2390,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Allocate BinaryConnectConvolution local context
 
-  **Call shape:**
+  **Call shape [`allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2198):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2406,10 +2406,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Allocate BinaryWeightConvolution local context
 
-  **Call shape:**
+  **Call shape [`allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2222):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2422,10 +2422,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Allocate Convolution local context
 
-  **Call shape:**
+  **Call shape [`allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2240):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2438,10 +2438,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Allocate Deconvolution local context
 
-  **Call shape:**
+  **Call shape [`allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2252):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2454,10 +2454,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Allocate DepthwiseConvolution local context
 
-  **Call shape:**
+  **Call shape [`allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2258):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2470,10 +2470,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Allocate MaxPooling local context
 
-  **Call shape:**
+  **Call shape [`allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2324):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2486,10 +2486,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Allocate SumPooling local context
 
-  **Call shape:**
+  **Call shape [`allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2492):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2502,10 +2502,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Allocate Unpooling local context
 
-  **Call shape:**
+  **Call shape [`allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2516):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2518,10 +2518,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Exec AveragePooling
 
-  **Call shape:**
+  **Call shape [`exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2546):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_average_pooling(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2534,10 +2534,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Exec BinaryConnectConvolution
 
-  **Call shape:**
+  **Call shape [`exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2570):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2550,10 +2550,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Exec BinaryWeightConvolution
 
-  **Call shape:**
+  **Call shape [`exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2594):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2566,10 +2566,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Exec Convolution
 
-  **Call shape:**
+  **Call shape [`exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2612):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_convolution(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2582,10 +2582,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Exec Deconvolution
 
-  **Call shape:**
+  **Call shape [`exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2624):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_deconvolution(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2598,10 +2598,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Exec DepthwiseConvolution
 
-  **Call shape:**
+  **Call shape [`exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2630):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2614,10 +2614,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Exec MaxPooling
 
-  **Call shape:**
+  **Call shape [`exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2696):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_max_pooling(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2630,10 +2630,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Exec SumPooling
 
-  **Call shape:**
+  **Call shape [`exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2864):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sum_pooling(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2646,10 +2646,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Exec Unpooling
 
-  **Call shape:**
+  **Call shape [`exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L2888):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_unpooling(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2662,10 +2662,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Free AveragePooling local context
 
-  **Call shape:**
+  **Call shape [`free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2918):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2678,10 +2678,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Free BinaryConnectConvolution local context
 
-  **Call shape:**
+  **Call shape [`free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2942):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2694,10 +2694,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Free BinaryWeightConvolution local context
 
-  **Call shape:**
+  **Call shape [`free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2966):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2710,10 +2710,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Free Convolution local context
 
-  **Call shape:**
+  **Call shape [`free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2984):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2726,10 +2726,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Free Deconvolution local context
 
-  **Call shape:**
+  **Call shape [`free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2996):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2742,10 +2742,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Free DepthwiseConvolution local context
 
-  **Call shape:**
+  **Call shape [`free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3002):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2758,10 +2758,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Free MaxPooling local context
 
-  **Call shape:**
+  **Call shape [`free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3068):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2774,10 +2774,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Free SumPooling local context
 
-  **Call shape:**
+  **Call shape [`free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3236):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2790,10 +2790,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Free Unpooling local context
 
-  **Call shape:**
+  **Call shape [`free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3260):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2818,10 +2818,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** `rt_return_value_t`
 
-  **Call shape:**
+  **Call shape [`rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L1952):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_add_callback(context := input_context; type := input_type; allocate_local_context := input_allocate_local_context)
+  ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_allocate_local_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2834,10 +2834,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Allocate Affine local context
 
-  **Call shape:**
+  **Call shape [`allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2168):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2850,10 +2850,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Allocate BinaryConnectAffine local context
 
-  **Call shape:**
+  **Call shape [`allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2192):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2866,10 +2866,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Allocate BinaryWeightAffine local context
 
-  **Call shape:**
+  **Call shape [`allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2216):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2882,10 +2882,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Allocate Dropout local context
 
-  **Call shape:**
+  **Call shape [`allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2270):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2898,10 +2898,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Exec Affine
 
-  **Call shape:**
+  **Call shape [`exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2540):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_affine(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2914,10 +2914,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Exec BinaryConnectAffine
 
-  **Call shape:**
+  **Call shape [`exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2564):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2930,10 +2930,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Exec BinaryWeightAffine
 
-  **Call shape:**
+  **Call shape [`exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2588):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2946,10 +2946,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Exec Dropout
 
-  **Call shape:**
+  **Call shape [`exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2642):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_dropout(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2962,10 +2962,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Free Affine local context
 
-  **Call shape:**
+  **Call shape [`free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2912):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_affine_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2978,10 +2978,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Free BinaryConnectAffine local context
 
-  **Call shape:**
+  **Call shape [`free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2936):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2994,10 +2994,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Free BinaryWeightAffine local context
 
-  **Call shape:**
+  **Call shape [`free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2960):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3010,10 +3010,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Free Dropout local context
 
-  **Call shape:**
+  **Call shape [`free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3014):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_dropout_local_context(f := input_f)
+  ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3028,10 +3028,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** `rt_return_value_t`
 
-  **Call shape:**
+  **Call shape [`rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2132):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_allocate_context(context := input_context)
+  ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3044,7 +3044,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   return c runtime version string
 
-  **Call shape:**
+  **Call shape [`rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2098):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
@@ -3062,10 +3062,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** `rt_return_value_t`
 
-  **Call shape:**
+  **Call shape [`rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L1906):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_forward(context := input_context)
+  ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3080,10 +3080,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** `rt_return_value_t`
 
-  **Call shape:**
+  **Call shape [`rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2139):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_free_context(context := input_context)
+  ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3098,10 +3098,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** `rt_return_value_t`
 
-  **Call shape:**
+  **Call shape [`rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L1981):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_initialize_context(context := input_context; network := input_network)
+  ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3116,10 +3116,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** pointer
 
-  **Call shape:**
+  **Call shape [`rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2032):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_buffer(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3134,10 +3134,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** Dimension size
 
-  **Call shape:**
+  **Call shape [`rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L1995):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_dimension(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3152,10 +3152,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** Size
 
-  **Call shape:**
+  **Call shape [`rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2079):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_shape(context := input_context; index := input_index; shape_index := input_shape_index)
+  ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3170,10 +3170,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** Size of data
 
-  **Call shape:**
+  **Call shape [`rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2003):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_size(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3188,10 +3188,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** pointer to variable description.
 
-  **Call shape:**
+  **Call shape [`rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2054):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_variable(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3204,7 +3204,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   return nnabla version string
 
-  **Call shape:**
+  **Call shape [`rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2104):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
@@ -3220,7 +3220,7 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   return nnb revision
 
-  **Call shape:**
+  **Call shape [`rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2110):**
 
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
@@ -3244,6 +3244,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   Source-grounded example from the component help. Expected result: 3. Execution: NOT_RUN.
 
+  **Call shape [`rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2119):**
+
+  ```lm2
+  ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+  ```
+
+  This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
   Source: [runtime.h:319](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L319) · [runtime.h:320](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/runtime.h#L320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/nnabla_c_runtime_nnabla_c_runtime.md#method-capi_ba13fbc7a4db6d45).
@@ -3254,10 +3262,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** Number of inputs
 
-  **Call shape:**
+  **Call shape [`rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L1917):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_num_of_input(context := input_context)
+  ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3272,10 +3280,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** Number of outputs
 
-  **Call shape:**
+  **Call shape [`rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L1924):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_num_of_output(context := input_context)
+  ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3290,10 +3298,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** pointer
 
-  **Call shape:**
+  **Call shape [`rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2040):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_buffer(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3308,10 +3316,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** Dimension size
 
-  **Call shape:**
+  **Call shape [`rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2011):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_dimension(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3326,10 +3334,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** Size
 
-  **Call shape:**
+  **Call shape [`rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2088):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_shape(context := input_context; index := input_index; shape_index := input_shape_index)
+  ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3344,10 +3352,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** Size of data
 
-  **Call shape:**
+  **Call shape [`rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2019):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_size(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3362,10 +3370,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   **Result:** pointer to variable description.
 
-  **Call shape:**
+  **Call shape [`rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2063):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_variable(context := input_context; index := input_index)
+  ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3378,10 +3386,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   user set free func.
 
-  **Call shape:**
+  **Call shape [`rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L1888):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_free(user_free := input_user_free)
+  ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3394,10 +3402,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   user set malloc func.
 
-  **Call shape:**
+  **Call shape [`rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1872):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_malloc(user_malloc := input_user_malloc)
+  ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3410,10 +3418,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   user set variable free func.
 
-  **Call shape:**
+  **Call shape [`rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L1894):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_variable_free(user_free := input_user_free)
+  ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3426,10 +3434,10 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   user set variable malloc func.
 
-  **Call shape:**
+  **Call shape [`rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1878):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(user_malloc := input_user_malloc)
+  ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3479,10 +3487,10 @@ Test execution status: `NOT_RUN`.
 
   Exec Flip
 
-  **Call shape:**
+  **Call shape [`exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2660):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_flip(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3495,10 +3503,10 @@ Test execution status: `NOT_RUN`.
 
   Exec Identity
 
-  **Call shape:**
+  **Call shape [`exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2666):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_identity(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3511,10 +3519,10 @@ Test execution status: `NOT_RUN`.
 
   Exec MatrixDiag
 
-  **Call shape:**
+  **Call shape [`exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2684):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_matrix_diag(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3527,10 +3535,10 @@ Test execution status: `NOT_RUN`.
 
   Exec MatrixDiagPart
 
-  **Call shape:**
+  **Call shape [`exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2690):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3543,10 +3551,10 @@ Test execution status: `NOT_RUN`.
 
   Exec Pad
 
-  **Call shape:**
+  **Call shape [`exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2744):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_pad(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3559,10 +3567,10 @@ Test execution status: `NOT_RUN`.
 
   Exec Shift
 
-  **Call shape:**
+  **Call shape [`exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L2810):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_shift(f := input_f)
+  ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -3573,10 +3581,10 @@ Test execution status: `NOT_RUN`.
 
 - [`ml\nnabla\lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1936)
 
-  **Call shape:**
+  **Call shape [`lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1936):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(data := input_data; size := input_size)
+  ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

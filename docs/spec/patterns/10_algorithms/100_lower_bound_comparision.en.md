@@ -30,8 +30,8 @@ The selected driver is part of the fixture, not a special entry point. The root 
 
 | Style | Ordinary call after startup |
 | --- | --- |
-| Procedural | `FxLowerBound\lowerBound(items; needleRecord; less)` |
-| Functional | `LowerBound\run(items; needleRecord; less)` |
+| Procedural | `FxLowerBound\lowerBound(items needleRecord less)` |
+| Functional | `LowerBound\run(items needleRecord less)` |
 
 ## LMX — procedural
 
@@ -66,11 +66,11 @@ LowerBoundStep:
         @: searchKey needle
         @: comparator less
         int: middle begin + (finish - begin) / 2
-        @: item FxSeqRead\read(sourceItems; middle)
-        @: flag FxApply\apply(comparator; FxTwo\make(item; searchKey))
+        @: item FxSeqRead\read(sourceItems middle)
+        @: flag FxApply\apply(comparator, FxTwo\make(item searchKey))
         if: FxSeqPredicate\truth(flag) != 0
-            return: search(sourceItems; searchKey; comparator; middle + 1; finish)
-        return: search(sourceItems; searchKey; comparator; begin; middle)
+            return: search(sourceItems, searchKey, comparator, middle + 1, finish)
+        return: search(sourceItems searchKey comparator begin middle)
 
 LowerBound:
     @: items
@@ -84,7 +84,7 @@ LowerBound:
         int: count length(sourceItems)
         if: count = 0
             return: 0
-        return: LowerBoundStep\search(sourceItems; needle; less; 0; count)
+        return: LowerBoundStep\search(sourceItems needle less 0 count)
 ```
 
 ## Python
@@ -149,8 +149,8 @@ The programs in other languages were checked with a [reproducible runner](tests/
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 508 | 25 |
-| LMX — functional | 820 | 35 |
+| LMX — procedural | 506 | 25 |
+| LMX — functional | 810 | 35 |
 | Python | <span style="color:#176233"><u>182</u></span> | 10 |
 | C++ | 328 | 13 |
 

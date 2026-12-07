@@ -18,7 +18,7 @@ Example:
     run:
         throws: copy(@byteText\throws) copy(@replace\throws) copy(@partial\throws)
         @: state ([]char: replacement ""; int: changed 0)
-        sys\resize(state\replacement; length(replacement))
+        sys\resize(state\replacement, length(replacement))
         state\replacement := replacement
-        []char: out replace(byteText(text); needle; partial(@CountedReplacement\make; (state)))
+        []char: out replace(byteText(text), needle, partial(@CountedReplacement\make, (state)))
         return: (out; state\changed)

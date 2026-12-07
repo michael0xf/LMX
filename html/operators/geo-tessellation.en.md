@@ -31,10 +31,10 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   tessAddContour() - Adds a contour to be tesselated. The type of the vertex coordinates is assumed to be TESSreal. Parameters: tess - pointer to tesselator object. size - number of coordinates per vertex. Must be 2 or 3. pointer - pointer to the first coordinate of the first vertex in the array. stride - defines offset in bytes between consecutive vertices. count - number of vertices in contour.
 
-  **Call shape:**
+  **Call shape [`tessAddContour`](../../docs/core_catalog/bindings/geo.lm2#L4663):**
 
   ```lm2
-  geo\tessellation\libtess2\tessAddContour(tess := input_tess; size := input_size; pointer := input_pointer; stride := input_stride; count := input_count)
+  geo\tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -47,10 +47,10 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   tessDeleteTess() - Deletes a tesselator. Parameters: tess - pointer to tesselator object to be deleted.
 
-  **Call shape:**
+  **Call shape [`tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L4780):**
 
   ```lm2
-  geo\tessellation\libtess2\tessDeleteTess(tess := input_tess)
+  geo\tessellation\libtess2\tessDeleteTess(input_tess)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -63,10 +63,10 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   tessGetElementCount() - Returns number of elements in the the tesselated output.
 
-  **Call shape:**
+  **Call shape [`tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L4765):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetElementCount(tess := input_tess)
+  geo\tessellation\libtess2\tessGetElementCount(input_tess)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -79,10 +79,10 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   tessGetElements() - Returns pointer to the first element.
 
-  **Call shape:**
+  **Call shape [`tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L4737):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetElements(tess := input_tess)
+  geo\tessellation\libtess2\tessGetElements(input_tess)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,10 +95,10 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   Return the success or failure status. If tessTesselate fails (or will fail, e.g. after invalid data is passed to tessAddContour), this can indicate more specifically why. It can also be checked after tessAddContour to see whether to bail out early.
 
-  **Call shape:**
+  **Call shape [`tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L4727):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetStatus(tess := input_tess)
+  geo\tessellation\libtess2\tessGetStatus(input_tess)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -111,10 +111,10 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   tessGetVertexCount() - Returns number of vertices in the tesselated output.
 
-  **Call shape:**
+  **Call shape [`tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L4771):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetVertexCount(tess := input_tess)
+  geo\tessellation\libtess2\tessGetVertexCount(input_tess)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -127,10 +127,10 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   tessGetVertexIndices() - Returns pointer to first vertex index. Vertex indices can be used to map the generated vertices to the original vertices. Every point added using tessAddContour() will get a new index starting at 0. New vertices generated at the intersections of segments are assigned value TESS_UNDEF.
 
-  **Call shape:**
+  **Call shape [`tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L4745):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetVertexIndices(tess := input_tess)
+  geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -143,10 +143,10 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   tessGetVertices() - Returns pointer to first coordinate of first vertex.
 
-  **Call shape:**
+  **Call shape [`tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L4755):**
 
   ```lm2
-  geo\tessellation\libtess2\tessGetVertices(tess := input_tess)
+  geo\tessellation\libtess2\tessGetVertices(input_tess)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -161,10 +161,10 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   **Result:** new tesselator object.
 
-  **Call shape:**
+  **Call shape [`tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L4714):**
 
   ```lm2
-  geo\tessellation\libtess2\tessNewTess(alloc := input_alloc)
+  geo\tessellation\libtess2\tessNewTess(input_alloc)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -177,10 +177,10 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   tessSetOption() - Toggles optional tessellation parameters Parameters: option - one of TessOption value - 1 if enabled, 0 if disabled.
 
-  **Call shape:**
+  **Call shape [`tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L4678):**
 
   ```lm2
-  geo\tessellation\libtess2\tessSetOption(tess := input_tess; option := input_option; value := input_value)
+  geo\tessellation\libtess2\tessSetOption(input_tess input_option input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -196,10 +196,10 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   **Result:** 1 if succeed, 0 if failed (tessGetStatus can be used after to get a more
   specific failure status)
 
-  **Call shape:**
+  **Call shape [`tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L4702):**
 
   ```lm2
-  geo\tessellation\libtess2\tessTesselate(tess := input_tess; windingRule := input_windingRule; elementType := input_elementType; polySize := input_polySize; vertexSize := input_vertexSize; normal := input_normal)
+  geo\tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -221,7 +221,7 @@ Examples:
         @c.TESStesselator: tess
         return: int
         run:
-            return: geo\tessellation\tessGetElementCount(tess := tess)
+            return: geo\tessellation\tessGetElementCount(tess)
 ```
 
 Native inputs of this example:

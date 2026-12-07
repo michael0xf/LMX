@@ -46,10 +46,10 @@
 
 - [`document\binary\cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L14433)
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L14433):**
 
   ```lm2
-  document\binary\tinycbor\cbor_error_string(error := input_error)
+  document\binary\tinycbor\cbor_error_string(input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -62,10 +62,10 @@
 
   Инициализирует анализатор CBOR для анализа byte `size`, начинающихся с buffer \a. При анализе будут использоваться flag, установленные в `flags.`. iterator для первого элемента возвращается в `it.`.
 
-  **Форма вызова:**
+  **Форма вызова [`cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15001):**
 
   ```lm2
-  document\binary\tinycbor\cbor_parser_init(buffer := input_buffer; size := input_size; flags := input_flags; parser := input_parser; it := input_it)
+  document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -78,10 +78,10 @@
 
   Инициализирует context CMP.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1602):**
 
   ```lm2
-  document\binary\cmp\cmp_init(ctx := input_ctx; buf := input_buf; read := input_read; skip := input_skip; write := input_write)
+  document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -94,7 +94,7 @@
 
   Возвращает версию MessagePack, используемую CMP.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2163):**
 
   ```lm2
   document\binary\cmp\cmp_mp_version()
@@ -110,10 +110,10 @@
 
   Возвращает строковое описание ошибки context CMP.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2214):**
 
   ```lm2
-  document\binary\cmp\cmp_strerror(ctx := input_ctx)
+  document\binary\cmp\cmp_strerror(input_ctx)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,7 +126,7 @@
 
   Возвращает версию CMP.
 
-  **Форма вызова:**
+  **Форма вызова [`cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2169):**
 
   ```lm2
   document\binary\cmp\cmp_version()
@@ -142,10 +142,10 @@
 
   Реализуйте это и определите `MPACK_CUSTOM_ASSERT` для использования пользовательской function утверждения.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2535):**
 
   ```lm2
-  document\binary\mpack\mpack_assert_fail(message := input_message)
+  document\binary\mpack\mpack_assert_fail(input_message)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -158,10 +158,10 @@
 
   Если у нас есть собственный обработчик утверждений, по умолчанию он оборачивается функцией разрыва. Это позволяет пользователям MPack реализовывать только mpack_assert_fail(), не беспокоясь о разнице между утверждением и прерыванием.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2542):**
 
   ```lm2
-  document\binary\mpack\mpack_break_hit(message := input_message)
+  document\binary\mpack\mpack_break_hit(input_message)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -172,7 +172,7 @@
 
 - [`document\binary\mpack_break_hit_format`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_dd858b6825ec94b2)
 
-  **Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+  **Форма вызова `mpack_break_hit_format`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
   Источник: [mpack-platform.h:1701](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L1701)
 
@@ -182,10 +182,10 @@
 
   Преобразует ошибку MPack в string. Эта function возвращает пустую string, если MPACK_DEBUG не установлен.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L2682):**
 
   ```lm2
-  document\binary\mpack\mpack_error_to_string(error := input_error)
+  document\binary\mpack\mpack_error_to_string(input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -196,10 +196,10 @@
 
 - [`document\binary\mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3689)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3689):**
 
   ```lm2
-  document\binary\mpack\mpack_print_file_callback(context := input_context; data := input_data; count := input_count)
+  document\binary\mpack\mpack_print_file_callback(input_context input_data input_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -210,10 +210,10 @@
 
 - [`document\binary\mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L5953)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L5953):**
 
   ```lm2
-  document\binary\mpack\mpack_print_flush(print := input_print)
+  document\binary\mpack\mpack_print_flush(input_print)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -226,10 +226,10 @@
 
   Возвращает true, если данная string не содержит нулевых byte.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L3206):**
 
   ```lm2
-  document\binary\mpack\mpack_str_check_no_null(str := input_str; bytes := input_bytes)
+  document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -242,10 +242,10 @@
 
   Возвращает true, если заданная string UTF-8  действительна.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L3213):**
 
   ```lm2
-  document\binary\mpack\mpack_utf8_check(str := input_str; bytes := input_bytes)
+  document\binary\mpack\mpack_utf8_check(input_str input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -258,10 +258,10 @@
 
   Возвращает true, если заданная string UTF-8  действительна и не содержит нулевых символов.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L3220):**
 
   ```lm2
-  document\binary\mpack\mpack_utf8_check_no_null(str := input_str; bytes := input_bytes)
+  document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -272,10 +272,10 @@
 
 - [`document\binary\pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7469)
 
-  **Форма вызова:**
+  **Форма вызова [`pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L7469):**
 
   ```lm2
-  document\binary\nanopb\pb_default_field_callback(istream := input_istream; ostream := input_ostream; field := input_field)
+  document\binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -288,10 +288,10 @@
 
   Проверьте текстовую string UTF-8 .
 
-  **Форма вызова:**
+  **Форма вызова [`pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7236):**
 
   ```lm2
-  document\binary\nanopb\pb_validate_utf8(s := input_s)
+  document\binary\nanopb\pb_validate_utf8(input_s)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -308,10 +308,10 @@
 
   Это не является thread-safe, поскольку для форматирования используется статический buffer, но это всего лишь диагностика, а единственным последствием является неправильное описание.
 
-  **Форма вызова:**
+  **Форма вызова [`qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L7853):**
 
   ```lm2
-  document\binary\qcbor\qcbor_err_to_str(uErr := input_uErr)
+  document\binary\qcbor\qcbor_err_to_str(input_uErr)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -360,10 +360,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Продвинуть вывод суммы, предполагая, что она была записана вызывающим абонентом.
 
-  **Форма вызова:**
+  **Форма вызова [`UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13069):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_Advance(pUOutBuf := input_pUOutBuf; uAmount := input_uAmount)
+  document\binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -374,10 +374,10 @@ MPack может разобрать сообщение в дерево и пре
 
 - [`document\binary\mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4954)
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4954):**
 
   ```lm2
-  document\binary\mpack\mpack_track_peek_element(track := input_track; read := input_read)
+  document\binary\mpack\mpack_track_peek_element(input_track input_read)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -390,10 +390,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Возвращает пользовательский context для callback дерева.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6433):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_context(tree := input_tree)
+  document\binary\mpack\mpack_tree_context(input_tree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -406,10 +406,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Уничтожает дерево.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6397):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_destroy(tree := input_tree)
+  document\binary\mpack\mpack_tree_destroy(input_tree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -422,10 +422,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Возвращает состояние ошибки дерева.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6403):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_error(tree := input_tree)
+  document\binary\mpack\mpack_tree_error(input_tree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -438,10 +438,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Помещает дерево в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5088):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_flag_error(tree := input_tree; error := input_error)
+  document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -454,10 +454,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Устарело.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L5028):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init(tree := input_tree; data := input_data; length := input_length)
+  document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -470,10 +470,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Инициализирует анализатор дерева с заданными данными.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L5036):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_data(tree := input_tree; data := input_data; length := input_length)
+  document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -486,10 +486,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Инициализирует дерево MPack непосредственно в состояние ошибки. Используйте это, если вы пишете оболочку для другой function <tt>mpack_tree_init*()</tt> , установка которой может привести к сбою.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L5096):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_error(tree := input_tree; error := input_error)
+  document\binary\mpack\mpack_tree_init_error(input_tree input_error)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -502,10 +502,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Устарело.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L5049):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_file(tree := input_tree; filename := input_filename; max_bytes := input_max_bytes)
+  document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -518,10 +518,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Инициализирует дерево для анализа данного файла. Дерево должно быть уничтожено с помощью mpack_tree_destroy(), даже если анализ не удался.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5058):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_filename(tree := input_tree; filename := input_filename; max_bytes := input_max_bytes)
+  document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -534,10 +534,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Инициализирует анализатор дерева с заданными данными, используя заданный пул данных узла для хранения результатов.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L5076):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_pool(tree := input_tree; data := input_data; length := input_length; node_pool := input_node_pool; node_pool_count := input_node_pool_count)
+  document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -550,10 +550,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Инициализирует дерево для анализа данного libc FILE. Это можно использовать для чтения со стандартного ввода или из файла, открытого отдельно.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5168):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_stdfile(tree := input_tree; stdfile := input_stdfile; max_bytes := input_max_bytes; close_when_done := input_close_when_done)
+  document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -566,10 +566,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Инициализирует анализатор дерева из неограниченного stream или stream неизвестной длины.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L5126):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_stream(tree := input_tree; read_fn := input_read_fn; context := input_context; max_message_size := input_max_message_size; max_message_nodes := input_max_message_nodes)
+  document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -582,10 +582,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Анализирует сообщение MessagePack в дереве immutable узлов.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6452):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_parse(tree := input_tree)
+  document\binary\mpack\mpack_tree_parse(input_tree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -598,10 +598,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Возвращает корневой узел дерева, если дерево не находится в состоянии ошибки. В противном случае возвращает нулевой узел.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6423):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_root(tree := input_tree)
+  document\binary\mpack\mpack_tree_root(input_tree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -614,10 +614,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Устанавливает пользовательский pointer для передачи в callback дерева, такие как демонтаж.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L5150):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_context(tree := input_tree; context := input_context)
+  document\binary\mpack\mpack_tree_set_context(input_tree input_context)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -630,10 +630,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Устанавливает function ошибки, которая будет вызываться, когда в дереве отмечена ошибка.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5108):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_error_handler(tree := input_tree; error_fn := input_error_fn)
+  document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -646,10 +646,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Устанавливает максимальный размер byte и максимальное количество узлов, разрешенных для одного сообщения.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L5195):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_limits(tree := input_tree; max_message_size := input_max_message_size; max_message_nodes := input_max_message_nodes)
+  document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -662,10 +662,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Устанавливает function удаления, которая будет вызываться при уничтожении дерева.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5138):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_teardown(tree := input_tree; teardown := input_teardown)
+  document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -678,10 +678,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Возвращает размер текущего проанализированного сообщения в byte.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6443):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_size(tree := input_tree)
+  document\binary\mpack\mpack_tree_size(input_tree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -694,10 +694,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Пытается проанализировать сообщение MessagePack из неблокирующего stream в дерево immutable узлов.
 
-  **Форма вызова:**
+  **Форма вызова [`mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6387):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_try_parse(tree := input_tree)
+  document\binary\mpack\mpack_tree_try_parse(input_tree)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -710,10 +710,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Инициализируйте structure iterator field в начале. Возвращает false, если type сообщения пуст.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7320):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin(iter := input_iter; desc := input_desc; message := input_message)
+  document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -726,10 +726,10 @@ MPack может разобрать сообщение в дерево и пре
 
   То же, что pb_field_iter_begin(), но для константного pointer сообщения. Обратите внимание, что pointer в pb_field_iter_t не будут константными, но их не следует записывать при использовании этих function.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7305):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin_const(iter := input_iter; desc := input_desc; message := input_message)
+  document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -742,10 +742,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Получите iterator field для field расширения.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7346):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin_extension(iter := input_iter; extension := input_extension)
+  document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -756,10 +756,10 @@ MPack может разобрать сообщение в дерево и пре
 
 - [`document\binary\pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7289)
 
-  **Форма вызова:**
+  **Форма вызова [`pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7289):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin_extension_const(iter := input_iter; extension := input_extension)
+  document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -772,10 +772,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Перемещайте iterator до тех пор, пока он не укажет на field с данным тегом. Возвращает false, если такого field не существует.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7333):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_find(iter := input_iter; tag := input_tag)
+  document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -788,10 +788,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Найдите field type PB_LTYPE_EXTENSION или верните false, если оно не найдено. В сообщении может быть только одно field диапазона расширений.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L7716):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_find_extension(iter := input_iter)
+  document\binary\nanopb\pb_field_iter_find_extension(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -804,10 +804,10 @@ MPack может разобрать сообщение в дерево и пре
 
   Переместить iterator к следующему field. Возвращает false, когда iterator возвращается к первому field.
 
-  **Форма вызова:**
+  **Форма вызова [`pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L7722):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_next(iter := input_iter)
+  document\binary\nanopb\pb_field_iter_next(input_iter)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

@@ -77,7 +77,7 @@ Example:
     int: newWidth
     return: @
     run:
-        @: rectangle (merge(@Rectangle; ()))
+        @: rectangle (merge(@Rectangle, ()))
         rectangle := parent(@rectangle\area)
         rectangle\width := width
         rectangle\height := height

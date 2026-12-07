@@ -4,6 +4,8 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_99508543c44899a0"></a>
 ## `kfc_cleanup`
 
@@ -19,7 +21,7 @@ void KISS_FFT_API kfc_cleanup ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kfc_cleanup`](../math.lm2#L37613):**
 
 ```lm2
 math\transform\kissfft\kfc_cleanup()
@@ -35,11 +37,11 @@ math\transform\kissfft\kfc_cleanup()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nfft` | `int` | Параметр исходного C-объявления. |
-| `fin` | `const kiss_fft_cpx *` | Параметр исходного C-объявления. |
-| `fout` | `kiss_fft_cpx *` | Параметр исходного C-объявления. |
+| `nfft` | `int` | — |
+| `fin` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `fout` | `@c.kiss_fft_cpx` | — |
 
 ```c
 void KISS_FFT_API kfc_fft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -49,10 +51,10 @@ void KISS_FFT_API kfc_fft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx *
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kfc_fft`](../math.lm2#L37564):**
 
 ```lm2
-math\transform\kissfft\kfc_fft(nfft := input_nfft; fin := input_fin; fout := input_fout)
+math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,11 +67,11 @@ math\transform\kissfft\kfc_fft(nfft := input_nfft; fin := input_fin; fout := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nfft` | `int` | Параметр исходного C-объявления. |
-| `fin` | `const kiss_fft_cpx *` | Параметр исходного C-объявления. |
-| `fout` | `kiss_fft_cpx *` | Параметр исходного C-объявления. |
+| `nfft` | `int` | — |
+| `fin` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `fout` | `@c.kiss_fft_cpx` | — |
 
 ```c
 void KISS_FFT_API kfc_ifft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -79,10 +81,10 @@ void KISS_FFT_API kfc_ifft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kfc_ifft`](../math.lm2#L37572):**
 
 ```lm2
-math\transform\kissfft\kfc_ifft(nfft := input_nfft; fin := input_fin; fout := input_fout)
+math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,11 +97,11 @@ math\transform\kissfft\kfc_ifft(nfft := input_nfft; fin := input_fin; fout := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fft_cfg` | Параметр исходного C-объявления. |
-| `fin` | `const kiss_fft_cpx *` | Параметр исходного C-объявления. |
-| `fout` | `kiss_fft_cpx *` | Параметр исходного C-объявления. |
+| `cfg` | `c.kiss_fft_cfg` | — |
+| `fin` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `fout` | `@c.kiss_fft_cpx` | — |
 
 ```c
 void KISS_FFT_API kiss_fft ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -112,10 +114,10 @@ kiss_fft(cfg,in_out_buf)
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kiss_fft`](../math.lm2#L37428):**
 
 ```lm2
-math\transform\kissfft\kiss_fft(cfg := input_cfg; fin := input_fin; fout := input_fout)
+math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -128,12 +130,12 @@ math\transform\kissfft\kiss_fft(cfg := input_cfg; fin := input_fin; fout := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nfft` | `int` | Параметр исходного C-объявления. |
-| `inverse_fft` | `int` | Параметр исходного C-объявления. |
-| `mem` | `void *` | Параметр исходного C-объявления. |
-| `lenmem` | `size_t *` | Параметр исходного C-объявления. |
+| `nfft` | `int` | — |
+| `inverse_fft` | `int` | — |
+| `mem` | `@` | — |
+| `lenmem` | `@size_t` | — |
 
 ```c
 kiss_fft_cfg KISS_FFT_API kiss_fft_alloc ( int nfft , int inverse_fft , void * mem , size_t * lenmem )
@@ -161,10 +163,10 @@ return value — это непрерывный блок memory, выделенн
 
 **Native result:** `kiss_fft_cfg`.
 
-**Форма вызова:**
+**Форма вызова [`kiss_fft_alloc`](../math.lm2#L37589):**
 
 ```lm2
-math\transform\kissfft\kiss_fft_alloc(nfft := input_nfft; inverse_fft := input_inverse_fft; mem := input_mem; lenmem := input_lenmem)
+math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -187,7 +189,7 @@ void KISS_FFT_API kiss_fft_cleanup ( void )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kiss_fft_cleanup`](../math.lm2#L37620):**
 
 ```lm2
 math\transform\kissfft\kiss_fft_cleanup()
@@ -203,9 +205,9 @@ math\transform\kissfft\kiss_fft_cleanup()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `int` | Параметр исходного C-объявления. |
+| `n` | `int` | — |
 
 ```c
 int KISS_FFT_API kiss_fft_next_fast_size ( int n )
@@ -223,10 +225,10 @@ math\transform\kissfft\kiss_fft_next_fast_size(17)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 18. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`kiss_fft_next_fast_size`](../math.lm2#L37414):**
 
 ```lm2
-math\transform\kissfft\kiss_fft_next_fast_size(n := input_n)
+math\transform\kissfft\kiss_fft_next_fast_size(input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -239,12 +241,12 @@ math\transform\kissfft\kiss_fft_next_fast_size(n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fft_cfg` | Параметр исходного C-объявления. |
-| `fin` | `const kiss_fft_cpx *` | Параметр исходного C-объявления. |
-| `fout` | `kiss_fft_cpx *` | Параметр исходного C-объявления. |
-| `fin_stride` | `int` | Параметр исходного C-объявления. |
+| `cfg` | `c.kiss_fft_cfg` | — |
+| `fin` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `fout` | `@c.kiss_fft_cpx` | — |
+| `fin_stride` | `int` | — |
 
 ```c
 void KISS_FFT_API kiss_fft_stride ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout , int fin_stride )
@@ -254,10 +256,10 @@ void KISS_FFT_API kiss_fft_stride ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kiss_fft_stride`](../math.lm2#L37444):**
 
 ```lm2
-math\transform\kissfft\kiss_fft_stride(cfg := input_cfg; fin := input_fin; fout := input_fout; fin_stride := input_fin_stride)
+math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -270,11 +272,11 @@ math\transform\kissfft\kiss_fft_stride(cfg := input_cfg; fin := input_fin; fout 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fftnd_cfg` | Параметр исходного C-объявления. |
-| `fin` | `const kiss_fft_cpx *` | Параметр исходного C-объявления. |
-| `fout` | `kiss_fft_cpx *` | Параметр исходного C-объявления. |
+| `cfg` | `c.kiss_fftnd_cfg` | — |
+| `fin` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `fout` | `@c.kiss_fft_cpx` | — |
 
 ```c
 void KISS_FFT_API kiss_fftnd ( kiss_fftnd_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
@@ -315,10 +317,10 @@ FFT каждый столбец размером 2.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kiss_fftnd`](../math.lm2#L37458):**
 
 ```lm2
-math\transform\kissfft\kiss_fftnd(cfg := input_cfg; fin := input_fin; fout := input_fout)
+math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -331,13 +333,13 @@ math\transform\kissfft\kiss_fftnd(cfg := input_cfg; fin := input_fin; fout := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dims` | `const int *` | Параметр исходного C-объявления. |
-| `ndims` | `int` | Параметр исходного C-объявления. |
-| `inverse_fft` | `int` | Параметр исходного C-объявления. |
-| `mem` | `void *` | Параметр исходного C-объявления. |
-| `lenmem` | `size_t *` | Параметр исходного C-объявления. |
+| `dims` | `c.lmx_base_kissfft_readonly_int_a8f883e564` | — |
+| `ndims` | `int` | — |
+| `inverse_fft` | `int` | — |
+| `mem` | `@` | — |
+| `lenmem` | `@size_t` | — |
 
 ```c
 kiss_fftnd_cfg KISS_FFT_API kiss_fftnd_alloc ( const int * dims , int ndims , int inverse_fft , void * mem , size_t * lenmem )
@@ -345,10 +347,10 @@ kiss_fftnd_cfg KISS_FFT_API kiss_fftnd_alloc ( const int * dims , int ndims , in
 
 **Native result:** `kiss_fftnd_cfg`.
 
-**Форма вызова:**
+**Форма вызова [`kiss_fftnd_alloc`](../math.lm2#L37533):**
 
 ```lm2
-math\transform\kissfft\kiss_fftnd_alloc(dims := input_dims; ndims := input_ndims; inverse_fft := input_inverse_fft; mem := input_mem; lenmem := input_lenmem)
+math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -363,11 +365,11 @@ math\transform\kissfft\kiss_fftnd_alloc(dims := input_dims; ndims := input_ndims
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fftndr_cfg` | Параметр исходного C-объявления. |
-| `timedata` | `const kiss_fft_scalar *` | Параметр исходного C-объявления. |
-| `freqdata` | `kiss_fft_cpx *` | Параметр исходного C-объявления. |
+| `cfg` | `c.kiss_fftndr_cfg` | — |
+| `timedata` | `c.lmx_base_kissfft_readonly_kiss_fft_scalar_8df1cb6d20` | — |
+| `freqdata` | `@c.kiss_fft_cpx` | — |
 
 ```c
 void KISS_FFT_API kiss_fftndr ( kiss_fftndr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )
@@ -379,10 +381,10 @@ dims[0] должны быть четными
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kiss_fftndr`](../math.lm2#L37487):**
 
 ```lm2
-math\transform\kissfft\kiss_fftndr(cfg := input_cfg; timedata := input_timedata; freqdata := input_freqdata)
+math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -395,13 +397,13 @@ math\transform\kissfft\kiss_fftndr(cfg := input_cfg; timedata := input_timedata;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dims` | `const int *` | Параметр исходного C-объявления. |
-| `ndims` | `int` | Параметр исходного C-объявления. |
-| `inverse_fft` | `int` | Параметр исходного C-объявления. |
-| `mem` | `void *` | Параметр исходного C-объявления. |
-| `lenmem` | `size_t *` | Параметр исходного C-объявления. |
+| `dims` | `c.lmx_base_kissfft_readonly_int_a8f883e564` | — |
+| `ndims` | `int` | — |
+| `inverse_fft` | `int` | — |
+| `mem` | `@` | — |
+| `lenmem` | `@size_t` | — |
 
 ```c
 kiss_fftndr_cfg KISS_FFT_API kiss_fftndr_alloc ( const int * dims , int ndims , int inverse_fft , void * mem , size_t * lenmem )
@@ -409,10 +411,10 @@ kiss_fftndr_cfg KISS_FFT_API kiss_fftndr_alloc ( const int * dims , int ndims , 
 
 **Native result:** `kiss_fftndr_cfg`.
 
-**Форма вызова:**
+**Форма вызова [`kiss_fftndr_alloc`](../math.lm2#L37550):**
 
 ```lm2
-math\transform\kissfft\kiss_fftndr_alloc(dims := input_dims; ndims := input_ndims; inverse_fft := input_inverse_fft; mem := input_mem; lenmem := input_lenmem)
+math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -427,11 +429,11 @@ math\transform\kissfft\kiss_fftndr_alloc(dims := input_dims; ndims := input_ndim
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fftndr_cfg` | Параметр исходного C-объявления. |
-| `freqdata` | `const kiss_fft_cpx *` | Параметр исходного C-объявления. |
-| `timedata` | `kiss_fft_scalar *` | Параметр исходного C-объявления. |
+| `cfg` | `c.kiss_fftndr_cfg` | — |
+| `freqdata` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `timedata` | `@c.kiss_fft_scalar` | — |
 
 ```c
 void KISS_FFT_API kiss_fftndri ( kiss_fftndr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )
@@ -441,10 +443,10 @@ void KISS_FFT_API kiss_fftndri ( kiss_fftndr_cfg cfg , const kiss_fft_cpx * freq
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kiss_fftndri`](../math.lm2#L37473):**
 
 ```lm2
-math\transform\kissfft\kiss_fftndri(cfg := input_cfg; freqdata := input_freqdata; timedata := input_timedata)
+math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -457,11 +459,11 @@ math\transform\kissfft\kiss_fftndri(cfg := input_cfg; freqdata := input_freqdata
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fftr_cfg` | Параметр исходного C-объявления. |
-| `timedata` | `const kiss_fft_scalar *` | Параметр исходного C-объявления. |
-| `freqdata` | `kiss_fft_cpx *` | Параметр исходного C-объявления. |
+| `cfg` | `c.kiss_fftr_cfg` | — |
+| `timedata` | `c.lmx_base_kissfft_readonly_kiss_fft_scalar_8df1cb6d20` | — |
+| `freqdata` | `@c.kiss_fft_cpx` | — |
 
 ```c
 void KISS_FFT_API kiss_fftr ( kiss_fftr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )
@@ -473,10 +475,10 @@ void KISS_FFT_API kiss_fftr ( kiss_fftr_cfg cfg , const kiss_fft_scalar * timeda
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kiss_fftr`](../math.lm2#L37515):**
 
 ```lm2
-math\transform\kissfft\kiss_fftr(cfg := input_cfg; timedata := input_timedata; freqdata := input_freqdata)
+math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -489,12 +491,12 @@ math\transform\kissfft\kiss_fftr(cfg := input_cfg; timedata := input_timedata; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nfft` | `int` | Параметр исходного C-объявления. |
-| `inverse_fft` | `int` | Параметр исходного C-объявления. |
-| `mem` | `void *` | Параметр исходного C-объявления. |
-| `lenmem` | `size_t *` | Параметр исходного C-объявления. |
+| `nfft` | `int` | — |
+| `inverse_fft` | `int` | — |
+| `mem` | `@` | — |
+| `lenmem` | `@size_t` | — |
 
 ```c
 kiss_fftr_cfg KISS_FFT_API kiss_fftr_alloc ( int nfft , int inverse_fft , void * mem , size_t * lenmem )
@@ -502,10 +504,10 @@ kiss_fftr_cfg KISS_FFT_API kiss_fftr_alloc ( int nfft , int inverse_fft , void *
 
 **Native result:** `kiss_fftr_cfg`.
 
-**Форма вызова:**
+**Форма вызова [`kiss_fftr_alloc`](../math.lm2#L37604):**
 
 ```lm2
-math\transform\kissfft\kiss_fftr_alloc(nfft := input_nfft; inverse_fft := input_inverse_fft; mem := input_mem; lenmem := input_lenmem)
+math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -520,11 +522,11 @@ math\transform\kissfft\kiss_fftr_alloc(nfft := input_nfft; inverse_fft := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cfg` | `kiss_fftr_cfg` | Параметр исходного C-объявления. |
-| `freqdata` | `const kiss_fft_cpx *` | Параметр исходного C-объявления. |
-| `timedata` | `kiss_fft_scalar *` | Параметр исходного C-объявления. |
+| `cfg` | `c.kiss_fftr_cfg` | — |
+| `freqdata` | `c.lmx_base_kissfft_readonly_kiss_fft_cpx_f68f835a77` | — |
+| `timedata` | `@c.kiss_fft_scalar` | — |
 
 ```c
 void KISS_FFT_API kiss_fftri ( kiss_fftr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )
@@ -534,10 +536,10 @@ void KISS_FFT_API kiss_fftri ( kiss_fftr_cfg cfg , const kiss_fft_cpx * freqdata
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`kiss_fftri`](../math.lm2#L37501):**
 
 ```lm2
-math\transform\kissfft\kiss_fftri(cfg := input_cfg; freqdata := input_freqdata; timedata := input_timedata)
+math\transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

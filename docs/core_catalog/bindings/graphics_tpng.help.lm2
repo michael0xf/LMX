@@ -62,7 +62,7 @@ C99Help_graphics_tpng:
             @c.uint32_t: h
             return: @c.uint8_t
             run:
-                return: image\tpng_get_rgba(rawData := rawData; rawSize := rawSize; w := w; h := h)
+                return: image\tpng_get_rgba(rawData rawSize w h)
     ---
     Tests:
         []char: file "graphics_tpng.help.lm2"
@@ -97,13 +97,13 @@ C99Help_graphics_tpng:
                 c.uint32_t: input00_01 rawSize
                 @c.uint32_t: input00_02 w
                 @c.uint32_t: input00_03 h
-                @c.uint8_t: actual00 C99Help_graphics_tpng\Examples\usage\run(rawData := input00_00; rawSize := input00_01; w := input00_02; h := input00_03)
+                @c.uint8_t: actual00 C99Help_graphics_tpng\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != 0
                     return: 0
-                u32: observed0Width savedWidth(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                u32: observed0Width savedWidth(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0Width != (0)
                     return: 0
-                u32: observed0Height savedHeight(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; nativeResult := actual00)
+                u32: observed0Height savedHeight(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: observed0Height != (0)
                     return: 0
                 return: 1

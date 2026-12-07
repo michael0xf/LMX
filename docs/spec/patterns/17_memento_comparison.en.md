@@ -12,7 +12,7 @@ This is a minimal Memento with an API-use contract: the caretaker neither reads 
 
 ## LMX architecture
 
-Editor owns state and the set/read operations. The nested history group describes the snapshot input and Editor result. save returns an explicitly grouped copy of Editor's live graph — `(merge(@Editor; ()))`; restore writes the saved value to the original Editor's lexical node\state field. The snapshots are not references to one mutable state. Python uses the same save/restore scheme and an object copy. [Field streams and grouping][S]
+Editor owns state and the set/read operations. The nested history group describes the snapshot input and Editor result. save returns an explicitly grouped copy of Editor's live graph — `(merge(@Editor, ()))`; restore writes the saved value to the original Editor's lexical node\state field. The snapshots are not references to one mutable state. Python uses the same save/restore scheme and an object copy. [Field streams and grouping][S]
 
 The consistent rules are applied: a method's DATA is its actual parent; ordinary references retain the selected Structures; unmarked declarations use their own or lexical context; only a receiving `dynamic` permits a same-named caller source. Ordinary dependencies are passed as explicit arguments. `node\` selects a lexical relationship. A blank line closes a root block. [Binding](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels)
 
@@ -50,7 +50,7 @@ Editor:
         @: snapshot
         return: Editor
         save:
-            return: (merge(@Editor; ()))
+            return: (merge(@Editor, ()))
         restore:
             node\state := snapshot\state
     ---

@@ -20,7 +20,7 @@ ProactorMessage:
     @: completionTarget
     @: sink
     begin:
-        io\submitRead(3; 7; completionTarget)
+        io\submitRead(3 7 completionTarget)
     completed:
         if: token = 7
             sink\write(bytes)
@@ -75,7 +75,7 @@ The application protocol runs in ordinary Message turns. post already provides a
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 140 | 11 |
+| LMX | 138 | 11 |
 | Go | 214 | 8 |
 | Erlang | 106 | 3 |
 

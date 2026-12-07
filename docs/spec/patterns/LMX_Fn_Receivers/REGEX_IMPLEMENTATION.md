@@ -76,14 +76,14 @@ All four predicates require one source view and one pattern. They use the same `
 
 | Receiver | Accepted position | Result |
 | --- | --- | --- |
-| `contains(source; pattern)` | Any valid start; unmatched beginning and tail permitted | Whether a match exists anywhere |
-| `hasPrefix(source; pattern)` | Start exactly 0; unmatched tail permitted | Whether a prefix match exists |
-| `hasSuffix(source; pattern)` | End exactly at the complete source length; unmatched beginning permitted | Whether a suffix match exists |
-| `matches(source; pattern)` | Start 0 and end at the complete source length | Whether the whole input matches |
+| `contains(source pattern)` | Any valid start; unmatched beginning and tail permitted | Whether a match exists anywhere |
+| `hasPrefix(source pattern)` | Start exactly 0; unmatched tail permitted | Whether a prefix match exists |
+| `hasSuffix(source pattern)` | End exactly at the complete source length; unmatched beginning permitted | Whether a suffix match exists |
+| `matches(source pattern)` | Start 0 and end at the complete source length | Whether the whole input matches |
 
-`RxHasPrefix\hasPrefix` delegates once to `RxMatchAt\matchAt(source := source; pattern := pattern; position := 0)` and returns its presence flag. It introduces no second preparation, matcher or kernel hook. `matches` retains its existing delegation to `wholeMatch`; it does not acquire prefix semantics.
+`RxHasPrefix\hasPrefix` delegates once to `RxMatchAt\matchAt(source := source, pattern := pattern, position := 0)` and returns its presence flag. It introduces no second preparation, matcher or kernel hook. `matches` retains its existing delegation to `wholeMatch`; it does not acquire prefix semantics.
 
-`RxHasSuffix\hasSuffix` prepares the current source and normalizes the pattern once. It then tries every valid start from 0 through the source length, including the final boundary, on that same complete prepared source. At each start it calls `RxSelectAt\select(...; position := start; whole := 1)`. In this helper, `whole` filters the candidate's **end**, not its start: a candidate must end exactly at the original source length. Filtering happens while candidates are enumerated, so an incomplete first alternative does not hide a later valid suffix. The source is not sliced, preserving the meaning of source-relative anchors and lookaround.
+`RxHasSuffix\hasSuffix` prepares the current source and normalizes the pattern once. It then tries every valid start from 0 through the source length, including the final boundary, on that same complete prepared source. At each start it calls `RxSelectAt\select(..., position := start, whole := 1)`. In this helper, `whole` filters the candidate's **end**, not its start: a candidate must end exactly at the original source length. Filtering happens while candidates are enumerated, so an incomplete first alternative does not hide a later valid suffix. The source is not sliced, preserving the meaning of source-relative anchors and lookaround.
 
 This must not be implemented by taking the last result of `find` or `eachMatch`. For `literal("a") | literal("ab")` on `ab`, suffix matching must revisit the later `ab` alternative. On `ababa`, the literal `aba` ending at position 5 overlaps the earlier match at `[0,3)`; the non-overlapping iterator may omit it, but `hasSuffix` must return 1. The final start also admits an empty suffix on either empty or nonempty input.
 
@@ -141,7 +141,7 @@ Replacement and splitting keep a separate `copiedUntil` cursor. The search's adv
 | Empty input, `emptyPattern` | `split` | Two empty fields |
 | Empty input, `neverPattern` | `split` | One empty field |
 
-The qualified replacement entry is `RxReplace\replace(source; pattern; replacement)`. It returns a fresh result admitted by the source profile and does not mutate the source; the text profile publishes an exact `[]char` result. The separate sequence operation `replaceRange(target; begin; end; values)` mutates a range and returns that target. The sequence operation `splice(target; begin; end; values)` performs the range edit and returns the removed elements. These operations have distinct public names and result contracts.
+The qualified replacement entry is `RxReplace\replace(source pattern replacement)`. It returns a fresh result admitted by the source profile and does not mutate the source; the text profile publishes an exact `[]char` result. The separate sequence operation `replaceRange(target begin end values)` mutates a range and returns that target. The sequence operation `splice(target begin end values)` performs the range edit and returns the removed elements. These operations have distinct public names and result contracts.
 
 Before search, the public role selects `RxReplacementLiteral\accept` or `RxReplacementCallable\accept` and constructs ordinary `RxReplacementInput` DATA. A callable's physical Structure storage cannot silently select a literal role; real ambiguity requires an explicit representation. The callable receives one whole `Match` through the signature's actual map and runs once per **selected** match. It is never run for rejected candidates. Its result is admitted to the same source profile and appended without being searched again; text additionally validates encoding. On failure there is no partial returned output; already performed external callback effects are not rolled back.
 
@@ -171,7 +171,7 @@ pointer remains one value under the Pattern consumer's contract. Use
 invoke a method implicitly: explicit `method()` or `method: args` forms invoke it.
 
 The existing binary `|` implementation calls
-`RxAlternativeDispatch\probe(left := left; right := right)` after its
+`RxAlternativeDispatch\probe(left := left, right := right)` after its
 contract-required consumption. When neither operand is a Pattern, the original
 numeric/Array branch runs with its own arguments. If either is a Pattern, the
 Pattern branch admits the two values and builds `choice`. A longer alternative
@@ -187,7 +187,7 @@ ordinary contracts; no mode property is installed in the operator template.
 ## Common kernel gates and failure contract
 
 There are **no regex-specific checking or matching bridges**. The common
-`FxKernel.acceptsRequirement(candidate; requirement; consumer=0)` boundary is a
+`FxKernel.acceptsRequirement(candidate, requirement, consumer=0)` boundary is a
 required read-only exposure of the existing directed interface checker; its
 strict [AR01 contract](KERNEL_REQUIREMENTS.md#interface-probe-ar01)
 and [acceptance matrix](tests/regex/ADMISSION_PROBE_ACCEPTANCE.json) are explicit
@@ -219,7 +219,7 @@ dynamic callable-failure contract remains the separate gate below.
 
 The implementation also uses the shared sequence layer's `FxSeqInfo`, `FxSeqRead`, `FxSeqPush` and checked-size helper `FxSeqSize`. Their underlying Array metadata and read/admit/write bridges preserve actual dense layout and the direct value-record references of `[]@`. `then` and `choice` do not require a dense source to be boxed into a new reference-array representation before reading its elements.
 
-The ordinary factories additionally need these existing language mechanisms to work on the real kernel: merge with its common graph map and remapped internal parents, returned references to CODE contained in an explicitly stored DATA owner, typed-reference admission, direct calls, checked allocation/resize, `yield`/`Stop`, and ordinary graph-object lifetime retention. `RxPatternFactory` constructs `RxPatternOwner` through `merge(@RxPatternOwner; ())`, selects its actual owner, stores `engine/config` in that graph and returns `@owner\Call\open`; the cursor factory stores its state in the same explicit manner. Neither reference captures the factory's CODE locals or keeps its completed activation alive. Active outer DATA frames during an ordinary call follow the [common retention rule](../../LMX_semantics.en.md#retained-data-frame); persistent factory state remains in the copied graph. New Pattern/text values do not need a native object tag or special allocator.
+The ordinary factories additionally need these existing language mechanisms to work on the real kernel: merge with its common graph map and remapped internal parents, returned references to CODE contained in an explicitly stored DATA owner, typed-reference admission, direct calls, checked allocation/resize, `yield`/`Stop`, and ordinary graph-object lifetime retention. `RxPatternFactory` constructs `RxPatternOwner` through `merge(@RxPatternOwner, ())`, selects its actual owner, stores `engine/config` in that graph and returns `@owner\Call\open`; the cursor factory stores its state in the same explicit manner. Neither reference captures the factory's CODE locals or keeps its completed activation alive. Active outer DATA frames during an ordinary call follow the [common retention rule](../../LMX_semantics.en.md#retained-data-frame); persistent factory state remains in the copied graph. New Pattern/text values do not need a native object tag or special allocator.
 
 A concrete remaining **common declared-failure integration gate** concerns dynamic callable dependencies. The Pattern and replacement entries must obtain the applicable failure sets through the existing signature/call admission mechanism, compose their finite declared-failure metadata and preserve original failure name and typed payload at the public call boundary. The matcher sources use ordinary direct callbacks and do not catch their failures. A runtime that requires the generic `FxCallFailure` transport envelope may use it internally, but must rethrow the original admitted failure transparently at the specified boundary; it must never reinterpret that envelope as `None`, false, or successful negative lookaround. The exact `throws` metadata must be validated together with these copied callable instances. This source bundle does not claim that this native integration or arbitrary callback failure metadata has already passed a compiler.
 

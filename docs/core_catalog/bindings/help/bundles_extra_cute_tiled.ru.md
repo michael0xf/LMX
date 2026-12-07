@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_e09e1a54bf4a5f1f"></a>
 ## `cute_tiled_free_external_tileset`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tileset` | `cute_tiled_tileset_t *` | Параметр исходного C-объявления. |
+| `tileset` | `@c.cute_tiled_tileset_t` | — |
 
 ```c
 void cute_tiled_free_external_tileset ( cute_tiled_tileset_t * tileset )
@@ -21,10 +23,10 @@ void cute_tiled_free_external_tileset ( cute_tiled_tileset_t * tileset )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_tiled_free_external_tileset`](../document.lm2#L60840):**
 
 ```lm2
-document\map\cute_tiled\cute_tiled_free_external_tileset(tileset := input_tileset)
+document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,9 +39,9 @@ document\map\cute_tiled\cute_tiled_free_external_tileset(tileset := input_tilese
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `cute_tiled_map_t *` | Параметр исходного C-объявления. |
+| `map` | `@c.cute_tiled_map_t` | — |
 
 ```c
 void cute_tiled_free_map ( cute_tiled_map_t * map )
@@ -49,10 +51,10 @@ void cute_tiled_free_map ( cute_tiled_map_t * map )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_tiled_free_map`](../document.lm2#L60824):**
 
 ```lm2
-document\map\cute_tiled\cute_tiled_free_map(map := input_map)
+document\map\cute_tiled\cute_tiled_free_map(input_map)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -65,12 +67,12 @@ document\map\cute_tiled\cute_tiled_free_map(map := input_map)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tile_data_gid` | `int` | Параметр исходного C-объявления. |
-| `flip_horizontal` | `int *` | Параметр исходного C-объявления. |
-| `flip_vertical` | `int *` | Параметр исходного C-объявления. |
-| `flip_diagonal` | `int *` | Параметр исходного C-объявления. |
+| `tile_data_gid` | `int` | — |
+| `flip_horizontal` | `@int` | — |
+| `flip_vertical` | `@int` | — |
+| `flip_diagonal` | `@int` | — |
 
 ```c
 static CUTE_TILED_INLINE void cute_tiled_get_flags ( int tile_data_gid , int * flip_horizontal , int * flip_vertical , int * flip_diagonal )
@@ -80,10 +82,10 @@ static CUTE_TILED_INLINE void cute_tiled_get_flags ( int tile_data_gid , int * f
 
 **Native result:** `CUTE_TILED_INLINE void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_tiled_get_flags`](../document.lm2#L60814):**
 
 ```lm2
-document\map\cute_tiled\cute_tiled_get_flags(tile_data_gid := input_tile_data_gid; flip_horizontal := input_flip_horizontal; flip_vertical := input_flip_vertical; flip_diagonal := input_flip_diagonal)
+document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_horizontal input_flip_vertical input_flip_diagonal)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -96,10 +98,10 @@ document\map\cute_tiled\cute_tiled_get_flags(tile_data_gid := input_tile_data_gi
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `mem_ctx` | `void *` | Параметр исходного C-объявления. |
+| `path` | `c.lmx_bundles_extra_cute_tiled_readonly_char_ed53ebb7d3` | — |
+| `mem_ctx` | `@` | — |
 
 ```c
 cute_tiled_tileset_t * cute_tiled_load_external_tileset ( const char * path , void * mem_ctx )
@@ -111,10 +113,10 @@ cute_tiled_tileset_t * cute_tiled_load_external_tileset ( const char * path , vo
 
 **Native result:** `cute_tiled_tileset_t *`.
 
-**Форма вызова:**
+**Форма вызова [`cute_tiled_load_external_tileset`](../document.lm2#L60768):**
 
 ```lm2
-document\map\cute_tiled\cute_tiled_load_external_tileset(path := input_path; mem_ctx := input_mem_ctx)
+document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -127,11 +129,11 @@ document\map\cute_tiled\cute_tiled_load_external_tileset(path := input_path; mem
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memory` | `const void *` | Параметр исходного C-объявления. |
-| `size_in_bytes` | `int` | Параметр исходного C-объявления. |
-| `mem_ctx` | `void *` | Параметр исходного C-объявления. |
+| `memory` | `c.lmx_bundles_extra_cute_tiled_readonly_void_e353e89e7a` | — |
+| `size_in_bytes` | `int` | — |
+| `mem_ctx` | `@` | — |
 
 ```c
 cute_tiled_tileset_t * cute_tiled_load_external_tileset_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )
@@ -143,10 +145,10 @@ cute_tiled_tileset_t * cute_tiled_load_external_tileset_from_memory ( const void
 
 **Native result:** `cute_tiled_tileset_t *`.
 
-**Форма вызова:**
+**Форма вызова [`cute_tiled_load_external_tileset_from_memory`](../document.lm2#L60797):**
 
 ```lm2
-document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(memory := input_memory; size_in_bytes := input_size_in_bytes; mem_ctx := input_mem_ctx)
+document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -159,10 +161,10 @@ document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(memory := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `const char *` | Параметр исходного C-объявления. |
-| `mem_ctx` | `void *` | Параметр исходного C-объявления. |
+| `path` | `c.lmx_bundles_extra_cute_tiled_readonly_char_ed53ebb7d3` | — |
+| `mem_ctx` | `@` | — |
 
 ```c
 cute_tiled_map_t * cute_tiled_load_map_from_file ( const char * path , void * mem_ctx )
@@ -172,10 +174,10 @@ cute_tiled_map_t * cute_tiled_load_map_from_file ( const char * path , void * me
 
 **Native result:** `cute_tiled_map_t *`.
 
-**Форма вызова:**
+**Форма вызова [`cute_tiled_load_map_from_file`](../document.lm2#L60755):**
 
 ```lm2
-document\map\cute_tiled\cute_tiled_load_map_from_file(path := input_path; mem_ctx := input_mem_ctx)
+document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -188,11 +190,11 @@ document\map\cute_tiled\cute_tiled_load_map_from_file(path := input_path; mem_ct
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memory` | `const void *` | Параметр исходного C-объявления. |
-| `size_in_bytes` | `int` | Параметр исходного C-объявления. |
-| `mem_ctx` | `void *` | Параметр исходного C-объявления. |
+| `memory` | `c.lmx_bundles_extra_cute_tiled_readonly_void_e353e89e7a` | — |
+| `size_in_bytes` | `int` | — |
+| `mem_ctx` | `@` | — |
 
 ```c
 cute_tiled_map_t * cute_tiled_load_map_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )
@@ -202,10 +204,10 @@ cute_tiled_map_t * cute_tiled_load_map_from_memory ( const void * memory , int s
 
 **Native result:** `cute_tiled_map_t *`.
 
-**Форма вызова:**
+**Форма вызова [`cute_tiled_load_map_from_memory`](../document.lm2#L60783):**
 
 ```lm2
-document\map\cute_tiled\cute_tiled_load_map_from_memory(memory := input_memory; size_in_bytes := input_size_in_bytes; mem_ctx := input_mem_ctx)
+document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_in_bytes input_mem_ctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,9 +220,9 @@ document\map\cute_tiled\cute_tiled_load_map_from_memory(memory := input_memory; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `map` | `cute_tiled_map_t *` | Параметр исходного C-объявления. |
+| `map` | `@c.cute_tiled_map_t` | — |
 
 ```c
 void cute_tiled_reverse_layers ( cute_tiled_map_t * map )
@@ -230,10 +232,10 @@ void cute_tiled_reverse_layers ( cute_tiled_map_t * map )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`cute_tiled_reverse_layers`](../document.lm2#L60830):**
 
 ```lm2
-document\map\cute_tiled\cute_tiled_reverse_layers(map := input_map)
+document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -246,9 +248,9 @@ document\map\cute_tiled\cute_tiled_reverse_layers(map := input_map)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tile_data_gid` | `int` | Параметр исходного C-объявления. |
+| `tile_data_gid` | `int` | — |
 
 ```c
 static CUTE_TILED_INLINE int cute_tiled_unset_flags ( int tile_data_gid )
@@ -266,10 +268,10 @@ document\map\cute_tiled\cute_tiled_unset_flags(1073741831)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 7. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cute_tiled_unset_flags`](../document.lm2#L60741):**
 
 ```lm2
-document\map\cute_tiled\cute_tiled_unset_flags(tile_data_gid := input_tile_data_gid)
+document\map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

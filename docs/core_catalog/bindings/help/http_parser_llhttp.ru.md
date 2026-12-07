@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_f5f553635dd4a66a"></a>
 ## `llhttp__internal_execute`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `llhttp__internal_t *` | Параметр исходного C-объявления. |
-| `p` | `const char *` | Параметр исходного C-объявления. |
-| `endp` | `const char *` | Параметр исходного C-объявления. |
+| `s` | `@c.llhttp__internal_t` | — |
+| `p` | `c.lmx_http_parser_llhttp_readonly_char_47ed466043` | — |
+| `endp` | `c.lmx_http_parser_llhttp_readonly_char_47ed466043` | — |
 
 ```c
 int llhttp__internal_execute ( llhttp__internal_t * s , const char * p , const char * endp )
@@ -21,10 +23,10 @@ int llhttp__internal_execute ( llhttp__internal_t * s , const char * p , const c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp__internal_execute`](../net.lm2#L14912):**
 
 ```lm2
-net\http\llhttp\llhttp__internal_execute(s := input_s; p := input_p; endp := input_endp)
+net\http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,9 +41,9 @@ net\http\llhttp\llhttp__internal_execute(s := input_s; p := input_p; endp := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `llhttp__internal_t *` | Параметр исходного C-объявления. |
+| `s` | `@c.llhttp__internal_t` | — |
 
 ```c
 int llhttp__internal_init ( llhttp__internal_t * s )
@@ -49,10 +51,10 @@ int llhttp__internal_init ( llhttp__internal_t * s )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp__internal_init`](../net.lm2#L15047):**
 
 ```lm2
-net\http\llhttp\llhttp__internal_init(s := input_s)
+net\http\llhttp\llhttp__internal_init(input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,9 +69,9 @@ net\http\llhttp\llhttp__internal_init(s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `llhttp_type_t` | Параметр исходного C-объявления. |
+| `type` | `c.llhttp_type_t` | — |
 
 ```c
 LLHTTP_EXPORT llhttp_t * llhttp_alloc ( llhttp_type_t type )
@@ -77,10 +79,10 @@ LLHTTP_EXPORT llhttp_t * llhttp_alloc ( llhttp_type_t type )
 
 **Native result:** `llhttp_t *`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_alloc`](../net.lm2#L14853):**
 
 ```lm2
-net\http\llhttp\llhttp_alloc(type := input_type)
+net\http\llhttp\llhttp_alloc(input_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -95,9 +97,9 @@ net\http\llhttp\llhttp_alloc(type := input_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `llhttp_errno_t` | Параметр исходного C-объявления. |
+| `err` | `c.llhttp_errno_t` | — |
 
 ```c
 LLHTTP_EXPORT const char * llhttp_errno_name ( llhttp_errno_t err )
@@ -107,10 +109,10 @@ LLHTTP_EXPORT const char * llhttp_errno_name ( llhttp_errno_t err )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_errno_name`](../net.lm2#L14821):**
 
 ```lm2
-net\http\llhttp\llhttp_errno_name(err := input_err)
+net\http\llhttp\llhttp_errno_name(input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -123,11 +125,11 @@ net\http\llhttp\llhttp_errno_name(err := input_err)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `data` | `const char *` | Параметр исходного C-объявления. |
-| `len` | `size_t` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `data` | `c.lmx_http_parser_llhttp_readonly_char_47ed466043` | — |
+| `len` | `size_t` | — |
 
 ```c
 LLHTTP_EXPORT llhttp_errno_t llhttp_execute ( llhttp_t * parser , const char * data , size_t len )
@@ -144,10 +146,10 @@ LLHTTP_EXPORT llhttp_errno_t llhttp_execute ( llhttp_t * parser , const char * d
 
 **Native result:** `llhttp_errno_t`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_execute`](../net.lm2#L14954):**
 
 ```lm2
-net\http\llhttp\llhttp_execute(parser := input_parser; data := input_data; len := input_len)
+net\http\llhttp\llhttp_execute(input_parser input_data input_len)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -160,9 +162,9 @@ net\http\llhttp\llhttp_execute(parser := input_parser; data := input_data; len :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT llhttp_errno_t llhttp_finish ( llhttp_t * parser )
@@ -174,10 +176,10 @@ LLHTTP_EXPORT llhttp_errno_t llhttp_finish ( llhttp_t * parser )
 
 **Native result:** `llhttp_errno_t`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_finish`](../net.lm2#L15069):**
 
 ```lm2
-net\http\llhttp\llhttp_finish(parser := input_parser)
+net\http\llhttp\llhttp_finish(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -190,9 +192,9 @@ net\http\llhttp\llhttp_finish(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_free ( llhttp_t * parser )
@@ -200,10 +202,10 @@ LLHTTP_EXPORT void llhttp_free ( llhttp_t * parser )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_free`](../net.lm2#L15116):**
 
 ```lm2
-net\http\llhttp\llhttp_free(parser := input_parser)
+net\http\llhttp\llhttp_free(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -218,9 +220,9 @@ net\http\llhttp\llhttp_free(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `const llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `c.lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2` | — |
 
 ```c
 LLHTTP_EXPORT llhttp_errno_t llhttp_get_errno ( const llhttp_t * parser )
@@ -230,10 +232,10 @@ LLHTTP_EXPORT llhttp_errno_t llhttp_get_errno ( const llhttp_t * parser )
 
 **Native result:** `llhttp_errno_t`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_get_errno`](../net.lm2#L14864):**
 
 ```lm2
-net\http\llhttp\llhttp_get_errno(parser := input_parser)
+net\http\llhttp\llhttp_get_errno(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -246,9 +248,9 @@ net\http\llhttp\llhttp_get_errno(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `const llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `c.lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2` | — |
 
 ```c
 LLHTTP_EXPORT const char * llhttp_get_error_pos ( const llhttp_t * parser )
@@ -260,10 +262,10 @@ LLHTTP_EXPORT const char * llhttp_get_error_pos ( const llhttp_t * parser )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_get_error_pos`](../net.lm2#L14875):**
 
 ```lm2
-net\http\llhttp\llhttp_get_error_pos(parser := input_parser)
+net\http\llhttp\llhttp_get_error_pos(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -276,9 +278,9 @@ net\http\llhttp\llhttp_get_error_pos(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `const llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `c.lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2` | — |
 
 ```c
 LLHTTP_EXPORT const char * llhttp_get_error_reason ( const llhttp_t * parser )
@@ -290,10 +292,10 @@ LLHTTP_EXPORT const char * llhttp_get_error_reason ( const llhttp_t * parser )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_get_error_reason`](../net.lm2#L14881):**
 
 ```lm2
-net\http\llhttp\llhttp_get_error_reason(parser := input_parser)
+net\http\llhttp\llhttp_get_error_reason(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -306,9 +308,9 @@ net\http\llhttp\llhttp_get_error_reason(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT uint8_t llhttp_get_http_major ( llhttp_t * parser )
@@ -316,10 +318,10 @@ LLHTTP_EXPORT uint8_t llhttp_get_http_major ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_get_http_major`](../net.lm2#L15078):**
 
 ```lm2
-net\http\llhttp\llhttp_get_http_major(parser := input_parser)
+net\http\llhttp\llhttp_get_http_major(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -334,9 +336,9 @@ net\http\llhttp\llhttp_get_http_major(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT uint8_t llhttp_get_http_minor ( llhttp_t * parser )
@@ -344,10 +346,10 @@ LLHTTP_EXPORT uint8_t llhttp_get_http_minor ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_get_http_minor`](../net.lm2#L15083):**
 
 ```lm2
-net\http\llhttp\llhttp_get_http_minor(parser := input_parser)
+net\http\llhttp\llhttp_get_http_minor(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -362,9 +364,9 @@ net\http\llhttp\llhttp_get_http_minor(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT uint8_t llhttp_get_method ( llhttp_t * parser )
@@ -372,10 +374,10 @@ LLHTTP_EXPORT uint8_t llhttp_get_method ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_get_method`](../net.lm2#L15088):**
 
 ```lm2
-net\http\llhttp\llhttp_get_method(parser := input_parser)
+net\http\llhttp\llhttp_get_method(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -390,9 +392,9 @@ net\http\llhttp\llhttp_get_method(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT int llhttp_get_status_code ( llhttp_t * parser )
@@ -400,10 +402,10 @@ LLHTTP_EXPORT int llhttp_get_status_code ( llhttp_t * parser )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_get_status_code`](../net.lm2#L15108):**
 
 ```lm2
-net\http\llhttp\llhttp_get_status_code(parser := input_parser)
+net\http\llhttp\llhttp_get_status_code(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -418,9 +420,9 @@ net\http\llhttp\llhttp_get_status_code(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT uint8_t llhttp_get_type ( llhttp_t * parser )
@@ -430,10 +432,10 @@ LLHTTP_EXPORT uint8_t llhttp_get_type ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_get_type`](../net.lm2#L15094):**
 
 ```lm2
-net\http\llhttp\llhttp_get_type(parser := input_parser)
+net\http\llhttp\llhttp_get_type(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -446,9 +448,9 @@ net\http\llhttp\llhttp_get_type(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT uint8_t llhttp_get_upgrade ( llhttp_t * parser )
@@ -456,10 +458,10 @@ LLHTTP_EXPORT uint8_t llhttp_get_upgrade ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_get_upgrade`](../net.lm2#L15099):**
 
 ```lm2
-net\http\llhttp\llhttp_get_upgrade(parser := input_parser)
+net\http\llhttp\llhttp_get_upgrade(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -474,11 +476,11 @@ net\http\llhttp\llhttp_get_upgrade(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `type` | `llhttp_type_t` | Параметр исходного C-объявления. |
-| `settings` | `const llhttp_settings_t *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `type` | `c.llhttp_type_t` | — |
+| `settings` | `c.lmx_http_parser_llhttp_readonly_llhttp_settings_t_a8913d50b1` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_init ( llhttp_t * parser , llhttp_type_t type , const llhttp_settings_t * settings )
@@ -490,10 +492,10 @@ LLHTTP_EXPORT void llhttp_init ( llhttp_t * parser , llhttp_type_t type , const 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_init`](../net.lm2#L14926):**
 
 ```lm2
-net\http\llhttp\llhttp_init(parser := input_parser; type := input_type; settings := input_settings)
+net\http\llhttp\llhttp_init(input_parser input_type input_settings)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -506,9 +508,9 @@ net\http\llhttp\llhttp_init(parser := input_parser; type := input_type; settings
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `const llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `c.lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2` | — |
 
 ```c
 LLHTTP_EXPORT int llhttp_message_needs_eof ( const llhttp_t * parser )
@@ -518,10 +520,10 @@ LLHTTP_EXPORT int llhttp_message_needs_eof ( const llhttp_t * parser )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_message_needs_eof`](../net.lm2#L14892):**
 
 ```lm2
-net\http\llhttp\llhttp_message_needs_eof(parser := input_parser)
+net\http\llhttp\llhttp_message_needs_eof(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -534,9 +536,9 @@ net\http\llhttp\llhttp_message_needs_eof(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `method` | `llhttp_method_t` | Параметр исходного C-объявления. |
+| `method` | `c.llhttp_method_t` | — |
 
 ```c
 LLHTTP_EXPORT const char * llhttp_method_name ( llhttp_method_t method )
@@ -546,10 +548,10 @@ LLHTTP_EXPORT const char * llhttp_method_name ( llhttp_method_t method )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_method_name`](../net.lm2#L14832):**
 
 ```lm2
-net\http\llhttp\llhttp_method_name(method := input_method)
+net\http\llhttp\llhttp_method_name(input_method)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -562,9 +564,9 @@ net\http\llhttp\llhttp_method_name(method := input_method)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_pause ( llhttp_t * parser )
@@ -576,10 +578,10 @@ LLHTTP_EXPORT void llhttp_pause ( llhttp_t * parser )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_pause`](../net.lm2#L15122):**
 
 ```lm2
-net\http\llhttp\llhttp_pause(parser := input_parser)
+net\http\llhttp\llhttp_pause(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -592,9 +594,9 @@ net\http\llhttp\llhttp_pause(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_reset ( llhttp_t * parser )
@@ -604,10 +606,10 @@ LLHTTP_EXPORT void llhttp_reset ( llhttp_t * parser )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_reset`](../net.lm2#L15129):**
 
 ```lm2
-net\http\llhttp\llhttp_reset(parser := input_parser)
+net\http\llhttp\llhttp_reset(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -620,9 +622,9 @@ net\http\llhttp\llhttp_reset(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_resume ( llhttp_t * parser )
@@ -634,10 +636,10 @@ LLHTTP_EXPORT void llhttp_resume ( llhttp_t * parser )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_resume`](../net.lm2#L15136):**
 
 ```lm2
-net\http\llhttp\llhttp_resume(parser := input_parser)
+net\http\llhttp\llhttp_resume(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -650,9 +652,9 @@ net\http\llhttp\llhttp_resume(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_resume_after_upgrade ( llhttp_t * parser )
@@ -664,10 +666,10 @@ LLHTTP_EXPORT void llhttp_resume_after_upgrade ( llhttp_t * parser )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_resume_after_upgrade`](../net.lm2#L15143):**
 
 ```lm2
-net\http\llhttp\llhttp_resume_after_upgrade(parser := input_parser)
+net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -680,10 +682,10 @@ net\http\llhttp\llhttp_resume_after_upgrade(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `reason` | `const char *` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `reason` | `c.lmx_http_parser_llhttp_readonly_char_47ed466043` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_error_reason ( llhttp_t * parser , const char * reason )
@@ -695,10 +697,10 @@ LLHTTP_EXPORT void llhttp_set_error_reason ( llhttp_t * parser , const char * re
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_set_error_reason`](../net.lm2#L14939):**
 
 ```lm2
-net\http\llhttp\llhttp_set_error_reason(parser := input_parser; reason := input_reason)
+net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -711,10 +713,10 @@ net\http\llhttp\llhttp_set_error_reason(parser := input_parser; reason := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `enabled` | `int` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_chunked_length ( llhttp_t * parser , int enabled )
@@ -728,10 +730,10 @@ LLHTTP_EXPORT void llhttp_set_lenient_chunked_length ( llhttp_t * parser , int e
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_set_lenient_chunked_length`](../net.lm2#L14967):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_chunked_length(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -744,10 +746,10 @@ net\http\llhttp\llhttp_set_lenient_chunked_length(parser := input_parser; enable
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `enabled` | `int` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_data_after_close ( llhttp_t * parser , int enabled )
@@ -762,10 +764,10 @@ LLHTTP_EXPORT void llhttp_set_lenient_data_after_close ( llhttp_t * parser , int
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_set_lenient_data_after_close`](../net.lm2#L14974):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_data_after_close(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -778,10 +780,10 @@ net\http\llhttp\llhttp_set_lenient_data_after_close(parser := input_parser; enab
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `enabled` | `int` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_header_value_relaxed ( llhttp_t * parser , int enabled )
@@ -798,10 +800,10 @@ RFC 9110  описывает NULL, CR  и LF как 'dangerous' и говори�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_set_lenient_header_value_relaxed`](../net.lm2#L14981):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_header_value_relaxed(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -814,10 +816,10 @@ net\http\llhttp\llhttp_set_lenient_header_value_relaxed(parser := input_parser; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `enabled` | `int` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_headers ( llhttp_t * parser , int enabled )
@@ -831,10 +833,10 @@ LLHTTP_EXPORT void llhttp_set_lenient_headers ( llhttp_t * parser , int enabled 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_set_lenient_headers`](../net.lm2#L14988):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_headers(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -847,10 +849,10 @@ net\http\llhttp\llhttp_set_lenient_headers(parser := input_parser; enabled := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `enabled` | `int` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_keep_alive ( llhttp_t * parser , int enabled )
@@ -864,10 +866,10 @@ LLHTTP_EXPORT void llhttp_set_lenient_keep_alive ( llhttp_t * parser , int enabl
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_set_lenient_keep_alive`](../net.lm2#L14995):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_keep_alive(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -880,10 +882,10 @@ net\http\llhttp\llhttp_set_lenient_keep_alive(parser := input_parser; enabled :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `enabled` | `int` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_optional_cr_before_lf ( llhttp_t * parser , int enabled )
@@ -898,10 +900,10 @@ LLHTTP_EXPORT void llhttp_set_lenient_optional_cr_before_lf ( llhttp_t * parser 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_set_lenient_optional_cr_before_lf`](../net.lm2#L15002):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -914,10 +916,10 @@ net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(parser := input_parser;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `enabled` | `int` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_optional_crlf_after_chunk ( llhttp_t * parser , int enabled )
@@ -932,10 +934,10 @@ LLHTTP_EXPORT void llhttp_set_lenient_optional_crlf_after_chunk ( llhttp_t * par
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_set_lenient_optional_crlf_after_chunk`](../net.lm2#L15009):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -948,10 +950,10 @@ net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(parser := input_par
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `enabled` | `int` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_optional_lf_after_cr ( llhttp_t * parser , int enabled )
@@ -966,10 +968,10 @@ LLHTTP_EXPORT void llhttp_set_lenient_optional_lf_after_cr ( llhttp_t * parser ,
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_set_lenient_optional_lf_after_cr`](../net.lm2#L15016):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -982,10 +984,10 @@ net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(parser := input_parser; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `enabled` | `int` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_spaces_after_chunk_size ( llhttp_t * parser , int enabled )
@@ -1000,10 +1002,10 @@ LLHTTP_EXPORT void llhttp_set_lenient_spaces_after_chunk_size ( llhttp_t * parse
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_set_lenient_spaces_after_chunk_size`](../net.lm2#L15023):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1016,10 +1018,10 @@ net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser := input_parse
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `enabled` | `int` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_transfer_encoding ( llhttp_t * parser , int enabled )
@@ -1035,10 +1037,10 @@ LLHTTP_EXPORT void llhttp_set_lenient_transfer_encoding ( llhttp_t * parser , in
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_set_lenient_transfer_encoding`](../net.lm2#L15030):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_transfer_encoding(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1051,10 +1053,10 @@ net\http\llhttp\llhttp_set_lenient_transfer_encoding(parser := input_parser; ena
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `llhttp_t *` | Параметр исходного C-объявления. |
-| `enabled` | `int` | Параметр исходного C-объявления. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_version ( llhttp_t * parser , int enabled )
@@ -1069,10 +1071,10 @@ LLHTTP_EXPORT void llhttp_set_lenient_version ( llhttp_t * parser , int enabled 
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_set_lenient_version`](../net.lm2#L15037):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_version(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1085,9 +1087,9 @@ net\http\llhttp\llhttp_set_lenient_version(parser := input_parser; enabled := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `settings` | `llhttp_settings_t *` | Параметр исходного C-объявления. |
+| `settings` | `@c.llhttp_settings_t` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_settings_init ( llhttp_settings_t * settings )
@@ -1097,10 +1099,10 @@ LLHTTP_EXPORT void llhttp_settings_init ( llhttp_settings_t * settings )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_settings_init`](../net.lm2#L15057):**
 
 ```lm2
-net\http\llhttp\llhttp_settings_init(settings := input_settings)
+net\http\llhttp\llhttp_settings_init(input_settings)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1113,9 +1115,9 @@ net\http\llhttp\llhttp_settings_init(settings := input_settings)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `const llhttp_t *` | Параметр исходного C-объявления. |
+| `parser` | `c.lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2` | — |
 
 ```c
 LLHTTP_EXPORT int llhttp_should_keep_alive ( const llhttp_t * parser )
@@ -1125,10 +1127,10 @@ LLHTTP_EXPORT int llhttp_should_keep_alive ( const llhttp_t * parser )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_should_keep_alive`](../net.lm2#L14898):**
 
 ```lm2
-net\http\llhttp\llhttp_should_keep_alive(parser := input_parser)
+net\http\llhttp\llhttp_should_keep_alive(input_parser)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1141,9 +1143,9 @@ net\http\llhttp\llhttp_should_keep_alive(parser := input_parser)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `status` | `llhttp_status_t` | Параметр исходного C-объявления. |
+| `status` | `c.llhttp_status_t` | — |
 
 ```c
 LLHTTP_EXPORT const char * llhttp_status_name ( llhttp_status_t status )
@@ -1153,10 +1155,10 @@ LLHTTP_EXPORT const char * llhttp_status_name ( llhttp_status_t status )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`llhttp_status_name`](../net.lm2#L14843):**
 
 ```lm2
-net\http\llhttp\llhttp_status_name(status := input_status)
+net\http\llhttp\llhttp_status_name(input_status)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

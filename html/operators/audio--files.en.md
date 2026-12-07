@@ -34,10 +34,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting A-law samples to IEEE 32-bit floating point samples.
 
-  **Call shape:**
+  **Call shape [`drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3592):**
 
   ```lm2
-  audio\dr_wav\drwav_alaw_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -50,10 +50,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting A-law samples to signed 16-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3303):**
 
   ```lm2
-  audio\dr_wav\drwav_alaw_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -66,10 +66,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting A-law samples to signed 32-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3384):**
 
   ```lm2
-  audio\dr_wav\drwav_alaw_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -80,10 +80,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L2411)
 
-  **Call shape:**
+  **Call shape [`drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L2411):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_f32(data := input_data)
+  audio\dr_wav\drwav_bytes_to_f32(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -94,10 +94,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2356)
 
-  **Call shape:**
+  **Call shape [`drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2356):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_s16(data := input_data)
+  audio\dr_wav\drwav_bytes_to_s16(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -108,10 +108,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L2365)
 
-  **Call shape:**
+  **Call shape [`drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L2365):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_s32(data := input_data)
+  audio\dr_wav\drwav_bytes_to_s32(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -122,10 +122,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L2374)
 
-  **Call shape:**
+  **Call shape [`drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L2374):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_s64(data := input_data)
+  audio\dr_wav\drwav_bytes_to_s64(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -138,10 +138,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Converts bytes from a wav stream to a sized type of native endian.
 
-  **Call shape:**
+  **Call shape [`drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L2384):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_u16(data := input_data)
+  audio\dr_wav\drwav_bytes_to_u16(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -152,10 +152,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L2393)
 
-  **Call shape:**
+  **Call shape [`drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L2393):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_u32(data := input_data)
+  audio\dr_wav\drwav_bytes_to_u32(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -166,10 +166,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L2402)
 
-  **Call shape:**
+  **Call shape [`drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L2402):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_u64(data := input_data)
+  audio\dr_wav\drwav_bytes_to_u64(input_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -182,10 +182,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting IEEE 32-bit floating point samples to signed 16-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3342):**
 
   ```lm2
-  audio\dr_wav\drwav_f32_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -198,10 +198,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting IEEE 32-bit floating point samples to signed 32-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3423):**
 
   ```lm2
-  audio\dr_wav\drwav_f32_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -214,10 +214,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting IEEE 64-bit floating point samples to IEEE 32-bit floating point samples.
 
-  **Call shape:**
+  **Call shape [`drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3550):**
 
   ```lm2
-  audio\dr_wav\drwav_f64_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -230,10 +230,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting IEEE 64-bit floating point samples to signed 16-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3275):**
 
   ```lm2
-  audio\dr_wav\drwav_f64_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -246,10 +246,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting IEEE 64-bit floating point samples to signed 32-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3356):**
 
   ```lm2
-  audio\dr_wav\drwav_f64_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -260,10 +260,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L2333)
 
-  **Call shape:**
+  **Call shape [`drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L2333):**
 
   ```lm2
-  audio\dr_wav\drwav_fmt_get_format(pFMT := input_pFMT)
+  audio\dr_wav\drwav_fmt_get_format(input_pFMT)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -276,10 +276,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Compares a four-character-code for the purpose of checking the type of a RIFF chunk.
 
-  **Call shape:**
+  **Call shape [`drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L2566):**
 
   ```lm2
-  audio\dr_wav\drwav_fourcc_equal(a := input_a; b := input_b)
+  audio\dr_wav\drwav_fourcc_equal(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -292,10 +292,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Frees data that was allocated internally by dr_wav.
 
-  **Call shape:**
+  **Call shape [`drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L2689):**
 
   ```lm2
-  audio\dr_wav\drwav_free(p := input_p; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -308,10 +308,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Retrieves the current read position in pcm frames.
 
-  **Call shape:**
+  **Call shape [`drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3436):**
 
   ```lm2
-  audio\dr_wav\drwav_get_cursor_in_pcm_frames(pWav := input_pWav; pCursor := input_pCursor)
+  audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -324,10 +324,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Retrieves the length of the file.
 
-  **Call shape:**
+  **Call shape [`drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3448):**
 
   ```lm2
-  audio\dr_wav\drwav_get_length_in_pcm_frames(pWav := input_pWav; pLength := input_pLength)
+  audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -340,10 +340,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Compares a GUID for the purpose of checking the type of a Wave64 chunk.
 
-  **Call shape:**
+  **Call shape [`drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2346):**
 
   ```lm2
-  audio\dr_wav\drwav_guid_equal(a := input_a; b := input_b)
+  audio\dr_wav\drwav_guid_equal(input_a input_b)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -356,10 +356,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Initializes a pre-allocated drwav object for reading.
 
-  **Call shape:**
+  **Call shape [`drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L2736):**
 
   ```lm2
-  audio\dr_wav\drwav_init(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -370,10 +370,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L2715)
 
-  **Call shape:**
+  **Call shape [`drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L2715):**
 
   ```lm2
-  audio\dr_wav\drwav_init_ex(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; onChunk := input_onChunk; pReadSeekTellUserData := input_pReadSeekTellUserData; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell input_onChunk input_pReadSeekTellUserData input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -386,10 +386,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Helper for initializing a wave file for reading using stdio.
 
-  **Call shape:**
+  **Call shape [`drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2967):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file(pWav := input_pWav; filename := input_filename; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -400,10 +400,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L2952)
 
-  **Call shape:**
+  **Call shape [`drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L2952):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_ex(pWav := input_pWav; filename := input_filename; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -414,10 +414,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3180)
 
-  **Call shape:**
+  **Call shape [`drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3180):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_ex_w(pWav := input_pWav; filename := input_filename; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -428,10 +428,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3210)
 
-  **Call shape:**
+  **Call shape [`drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3210):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_w(pWav := input_pWav; filename := input_filename; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -442,10 +442,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2932)
 
-  **Call shape:**
+  **Call shape [`drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2932):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_with_metadata(pWav := input_pWav; filename := input_filename; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -456,10 +456,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3196)
 
-  **Call shape:**
+  **Call shape [`drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3196):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_with_metadata_w(pWav := input_pWav; filename := input_filename; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_flags input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -472,10 +472,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Helper for initializing a loader from a pre-allocated memory buffer.
 
-  **Call shape:**
+  **Call shape [`drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3120):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory(pWav := input_pWav; data := input_data; dataSize := input_dataSize; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -486,10 +486,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3160)
 
-  **Call shape:**
+  **Call shape [`drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3160):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_ex(pWav := input_pWav; data := input_data; dataSize := input_dataSize; onChunk := input_onChunk; pChunkUserData := input_pChunkUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -500,10 +500,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3138)
 
-  **Call shape:**
+  **Call shape [`drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3138):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_with_metadata(pWav := input_pWav; data := input_data; dataSize := input_dataSize; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSize input_flags input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -514,10 +514,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2758)
 
-  **Call shape:**
+  **Call shape [`drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2758):**
 
   ```lm2
-  audio\dr_wav\drwav_init_with_metadata(pWav := input_pWav; onRead := input_onRead; onSeek := input_onSeek; onTell := input_onTell; pUserData := input_pUserData; flags := input_flags; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_flags input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -530,10 +530,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting u-law samples to IEEE 32-bit floating point samples.
 
-  **Call shape:**
+  **Call shape [`drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3600):**
 
   ```lm2
-  audio\dr_wav\drwav_mulaw_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -546,10 +546,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting u-law samples to signed 16-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3311):**
 
   ```lm2
-  audio\dr_wav\drwav_mulaw_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -562,10 +562,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting u-law samples to signed 32-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3392):**
 
   ```lm2
-  audio\dr_wav\drwav_mulaw_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -578,10 +578,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting signed 16-bit PCM samples to IEEE 32-bit floating point samples.
 
-  **Call shape:**
+  **Call shape [`drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3564):**
 
   ```lm2
-  audio\dr_wav\drwav_s16_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -594,10 +594,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting signed 16-bit PCM samples to signed 32-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3370):**
 
   ```lm2
-  audio\dr_wav\drwav_s16_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -610,10 +610,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting packed signed 24-bit PCM samples in native byte order to IEEE 32-bit floating point samples.
 
-  **Call shape:**
+  **Call shape [`drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3609):**
 
   ```lm2
-  audio\dr_wav\drwav_s24_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -626,10 +626,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting packed signed 24-bit PCM samples in native byte order to signed 16-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3320):**
 
   ```lm2
-  audio\dr_wav\drwav_s24_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -642,10 +642,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting packed signed 24-bit PCM samples in native byte order to signed 32-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3401):**
 
   ```lm2
-  audio\dr_wav\drwav_s24_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -658,10 +658,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting signed 32-bit PCM samples to IEEE 32-bit floating point samples.
 
-  **Call shape:**
+  **Call shape [`drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3578):**
 
   ```lm2
-  audio\dr_wav\drwav_s32_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -674,10 +674,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting signed 32-bit PCM samples to signed 16-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3289):**
 
   ```lm2
-  audio\dr_wav\drwav_s32_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -690,10 +690,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Seeks to the given PCM frame.
 
-  **Call shape:**
+  **Call shape [`drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2771):**
 
   ```lm2
-  audio\dr_wav\drwav_seek_to_pcm_frame(pWav := input_pWav; targetFrameIndex := input_targetFrameIndex)
+  audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -706,10 +706,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Take ownership of the metadata objects that were allocated via one of the init_with_metadata() function calls. The init_with_metdata functions perform a single heap allocation for this metadata.
 
-  **Call shape:**
+  **Call shape [`drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3648):**
 
   ```lm2
-  audio\dr_wav\drwav_take_ownership_of_metadata(pWav := input_pWav)
+  audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -722,10 +722,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting unsigned 8-bit PCM samples to IEEE 32-bit floating point samples.
 
-  **Call shape:**
+  **Call shape [`drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L3617):**
 
   ```lm2
-  audio\dr_wav\drwav_u8_to_f32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -738,10 +738,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting unsigned 8-bit PCM samples to signed 16-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3328):**
 
   ```lm2
-  audio\dr_wav\drwav_u8_to_s16(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -754,10 +754,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Low-level function for converting unsigned 8-bit PCM samples to signed 32-bit PCM samples.
 
-  **Call shape:**
+  **Call shape [`drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3409):**
 
   ```lm2
-  audio\dr_wav\drwav_u8_to_s32(pOut := input_pOut; pIn := input_pIn; sampleCount := input_sampleCount)
+  audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -770,10 +770,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Uninitializes the given drwav object.
 
-  **Call shape:**
+  **Call shape [`drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L3637):**
 
   ```lm2
-  audio\dr_wav\drwav_uninit(pWav := input_pWav)
+  audio\dr_wav\drwav_uninit(input_pWav)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -786,10 +786,10 @@ The file interface manages a container and read position. Audio lengths and posi
 
   Flags to pass into drwav_init_ex(), etc.
 
-  **Call shape:**
+  **Call shape [`drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L3662):**
 
   ```lm2
-  audio\dr_wav\drwav_version(pMajor := input_pMajor; pMinor := input_pMinor; pRevision := input_pRevision)
+  audio\dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -800,7 +800,7 @@ The file interface manages a container and read position. Audio lengths and posi
 
 - [`audio\drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L3626)
 
-  **Call shape:**
+  **Call shape [`drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L3626):**
 
   ```lm2
   audio\dr_wav\drwav_version_string()
@@ -825,7 +825,7 @@ Examples:
         c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5: data
         return: c.drwav_int16
         run:
-            return: audio\drwav_bytes_to_s16(data := data)
+            return: audio\drwav_bytes_to_s16(data)
 ```
 
 Native inputs of this example:
@@ -852,10 +852,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L42677)
 
-  **Call shape:**
+  **Call shape [`ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L42677):**
 
   ```lm2
-  audio\miniaudio\ma_default_vfs_init(pVFS := input_pVFS; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_default_vfs_init(input_pVFS input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -866,10 +866,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L46773)
 
-  **Call shape:**
+  **Call shape [`ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L46773):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_close(pVFS := input_pVFS; file := input_file)
+  audio\miniaudio\ma_vfs_close(input_pVFS input_file)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -880,10 +880,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L46839)
 
-  **Call shape:**
+  **Call shape [`ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L46839):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_info(pVFS := input_pVFS; file := input_file; pInfo := input_pInfo)
+  audio\miniaudio\ma_vfs_info(input_pVFS input_file input_pInfo)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -894,10 +894,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L46675)
 
-  **Call shape:**
+  **Call shape [`ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L46675):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_open(pVFS := input_pVFS; pFilePath := input_pFilePath; openMode := input_openMode; pFile := input_pFile)
+  audio\miniaudio\ma_vfs_open(input_pVFS input_pFilePath input_openMode input_pFile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -908,10 +908,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L46693)
 
-  **Call shape:**
+  **Call shape [`ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L46693):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_open_and_read_file(pVFS := input_pVFS; pFilePath := input_pFilePath; ppData := input_ppData; pSize := input_pSize; pAllocationCallbacks := input_pAllocationCallbacks)
+  audio\miniaudio\ma_vfs_open_and_read_file(input_pVFS input_pFilePath input_ppData input_pSize input_pAllocationCallbacks)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -922,10 +922,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L46729)
 
-  **Call shape:**
+  **Call shape [`ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L46729):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_open_w(pVFS := input_pVFS; pFilePath := input_pFilePath; openMode := input_openMode; pFile := input_pFile)
+  audio\miniaudio\ma_vfs_open_w(input_pVFS input_pFilePath input_openMode input_pFile)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -936,10 +936,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L46825)
 
-  **Call shape:**
+  **Call shape [`ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L46825):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_read(pVFS := input_pVFS; file := input_file; pDst := input_pDst; sizeInBytes := input_sizeInBytes; pBytesRead := input_pBytesRead)
+  audio\miniaudio\ma_vfs_read(input_pVFS input_file input_pDst input_sizeInBytes input_pBytesRead)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -950,10 +950,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L46807)
 
-  **Call shape:**
+  **Call shape [`ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L46807):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_seek(pVFS := input_pVFS; file := input_file; offset := input_offset; origin := input_origin)
+  audio\miniaudio\ma_vfs_seek(input_pVFS input_file input_offset input_origin)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -964,10 +964,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L46853)
 
-  **Call shape:**
+  **Call shape [`ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L46853):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_tell(pVFS := input_pVFS; file := input_file; pCursor := input_pCursor)
+  audio\miniaudio\ma_vfs_tell(input_pVFS input_file input_pCursor)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -978,10 +978,10 @@ Test execution status: `NOT_RUN`.
 
 - [`audio\ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L46791)
 
-  **Call shape:**
+  **Call shape [`ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L46791):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_write(pVFS := input_pVFS; file := input_file; pSrc := input_pSrc; sizeInBytes := input_sizeInBytes; pBytesWritten := input_pBytesWritten)
+  audio\miniaudio\ma_vfs_write(input_pVFS input_file input_pSrc input_sizeInBytes input_pBytesWritten)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

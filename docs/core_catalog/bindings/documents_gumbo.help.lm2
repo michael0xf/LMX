@@ -47,7 +47,7 @@ C99Help_documents_gumbo:
             c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: str2
             return: c.bool
             run:
-                return: document\markup\gumbo_string_equals(str1 := str1; str2 := str2)
+                return: document\markup\gumbo_string_equals(str1 str2)
     ---
     Tests:
         []char: file "documents_gumbo.help.lm2"
@@ -63,7 +63,7 @@ C99Help_documents_gumbo:
             check:
                 c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: input00_00 str1
                 c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: input00_01 str2
-                c.bool: actual00 C99Help_documents_gumbo\Examples\usage\run(str1 := input00_00; str2 := input00_01)
+                c.bool: actual00 C99Help_documents_gumbo\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 return: 1

@@ -12,7 +12,7 @@ LMX derive вызывает базовую операцию языка merge: в
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | <span style="color:#176233"><u>71</u></span> | 106 | 6 |
+| LMX | <span style="color:#176233"><u>70</u></span> | 105 | 6 |
 | Perl | 1002 | 1370 | 44 |
 
 ## LMX
@@ -25,7 +25,7 @@ RxDerive:
     @: extension
     return: @
     derive:
-        return: (merge(base; extension))
+        return: (merge(base extension))
 ```
 
 ## Perl

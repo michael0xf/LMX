@@ -54,7 +54,7 @@ C99Help_text_hash_extra_libunibreak:
             c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b: lang
             return: int
             run:
-                return: text\unicode\is_line_breakable(char1 := char1; char2 := char2; lang := lang)
+                return: text\unicode\is_line_breakable(char1 char2 lang)
     ---
     Tests:
         []char: file "text_hash_extra_libunibreak.help.lm2"
@@ -72,7 +72,7 @@ C99Help_text_hash_extra_libunibreak:
                 c.utf32_t: input00_00 char1
                 c.utf32_t: input00_01 char2
                 c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b: input00_02 lang
-                int: actual00 C99Help_text_hash_extra_libunibreak\Examples\usage\run(char1 := input00_00; char2 := input00_01; lang := input00_02)
+                int: actual00 C99Help_text_hash_extra_libunibreak\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (2)
                     return: 0
                 return: 1

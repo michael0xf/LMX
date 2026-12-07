@@ -25,10 +25,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_copy`](../../docs/core_catalog/bindings/db.lm2#L2773)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_copy`](../../docs/core_catalog/bindings/db.lm2#L2773):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_copy(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_copy(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -57,16 +57,24 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_uri_destroy`](../../docs/core_catalog/bindings/db.lm2#L10533):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_uri_destroy(input_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-uri.h:99](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L99) · [example-client.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L71)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3df85042f3978a77).
 
 - [`db\document\mongoc_uri_get_appname`](../../docs/core_catalog/bindings/db.lm2#L2660)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_appname`](../../docs/core_catalog/bindings/db.lm2#L2660):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_appname(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_appname(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -77,10 +85,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_get_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L2665)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L2665):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_auth_mechanism(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_auth_mechanism(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -91,10 +99,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_get_auth_source`](../../docs/core_catalog/bindings/db.lm2#L2670)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_auth_source`](../../docs/core_catalog/bindings/db.lm2#L2670):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_auth_source(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_auth_source(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -105,10 +113,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_get_compressors`](../../docs/core_catalog/bindings/db.lm2#L2641)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_compressors`](../../docs/core_catalog/bindings/db.lm2#L2641):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_compressors(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_compressors(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -119,10 +127,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_get_hosts`](../../docs/core_catalog/bindings/db.lm2#L2719)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_hosts`](../../docs/core_catalog/bindings/db.lm2#L2719):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_hosts(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_hosts(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -133,10 +141,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_get_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L3744)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L3744):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_mechanism_properties(uri := input_uri; properties := input_properties)
+  db\document\mongo_c_driver\mongoc_uri_get_mechanism_properties(input_uri input_properties)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -153,10 +161,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L3824):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(uri := input_uri; option := input_option; fallback := input_fallback)
+  db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(input_uri input_option input_fallback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -174,10 +182,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L3778):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(uri := input_uri; option := input_option; fallback := input_fallback)
+  db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -195,10 +203,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L3795):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(uri := input_uri; option := input_option; fallback := input_fallback)
+  db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -215,10 +223,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L3761):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_option_as_utf8(uri := input_uri; option := input_option; fallback := input_fallback)
+  db\document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option input_fallback)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -229,10 +237,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_get_options`](../../docs/core_catalog/bindings/db.lm2#L2651)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_options`](../../docs/core_catalog/bindings/db.lm2#L2651):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_options(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_options(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -243,10 +251,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_get_password`](../../docs/core_catalog/bindings/db.lm2#L2680)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_password`](../../docs/core_catalog/bindings/db.lm2#L2680):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_password(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_password(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -257,10 +265,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_get_replica_set`](../../docs/core_catalog/bindings/db.lm2#L2685)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_replica_set`](../../docs/core_catalog/bindings/db.lm2#L2685):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_replica_set(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_replica_set(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -271,10 +279,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_get_srv_hostname`](../../docs/core_catalog/bindings/db.lm2#L2695)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_srv_hostname`](../../docs/core_catalog/bindings/db.lm2#L2695):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_srv_hostname(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_srv_hostname(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -285,10 +293,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_get_srv_service_name`](../../docs/core_catalog/bindings/db.lm2#L2700)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_srv_service_name`](../../docs/core_catalog/bindings/db.lm2#L2700):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_srv_service_name(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_srv_service_name(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -299,10 +307,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_get_string`](../../docs/core_catalog/bindings/db.lm2#L2705)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_string`](../../docs/core_catalog/bindings/db.lm2#L2705):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_string(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_string(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -313,10 +321,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_get_tls`](../../docs/core_catalog/bindings/db.lm2#L2632)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_tls`](../../docs/core_catalog/bindings/db.lm2#L2632):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_tls(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_tls(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -327,10 +335,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_get_username`](../../docs/core_catalog/bindings/db.lm2#L2710)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_get_username`](../../docs/core_catalog/bindings/db.lm2#L2710):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_username(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_uri_get_username(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -341,10 +349,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_has_option`](../../docs/core_catalog/bindings/db.lm2#L3807)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_has_option`](../../docs/core_catalog/bindings/db.lm2#L3807):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_has_option(uri := input_uri; key := input_key)
+  db\document\mongo_c_driver\mongoc_uri_has_option(input_uri input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -355,10 +363,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_new`](../../docs/core_catalog/bindings/db.lm2#L999)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_new`](../../docs/core_catalog/bindings/db.lm2#L999):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_new(uri_string := input_uri_string)
+  db\document\mongo_c_driver\mongoc_uri_new(input_uri_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -369,10 +377,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_new_for_host_port`](../../docs/core_catalog/bindings/db.lm2#L3261)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_new_for_host_port`](../../docs/core_catalog/bindings/db.lm2#L3261):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_new_for_host_port(hostname := input_hostname; port := input_port)
+  db\document\mongo_c_driver\mongoc_uri_new_for_host_port(input_hostname input_port)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -383,10 +391,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_option_is_bool`](../../docs/core_catalog/bindings/db.lm2#L955)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_option_is_bool`](../../docs/core_catalog/bindings/db.lm2#L955):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_option_is_bool(key := input_key)
+  db\document\mongo_c_driver\mongoc_uri_option_is_bool(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -397,10 +405,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_option_is_int32`](../../docs/core_catalog/bindings/db.lm2#L960)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_option_is_int32`](../../docs/core_catalog/bindings/db.lm2#L960):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_option_is_int32(key := input_key)
+  db\document\mongo_c_driver\mongoc_uri_option_is_int32(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -411,10 +419,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_option_is_int64`](../../docs/core_catalog/bindings/db.lm2#L965)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_option_is_int64`](../../docs/core_catalog/bindings/db.lm2#L965):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_option_is_int64(key := input_key)
+  db\document\mongo_c_driver\mongoc_uri_option_is_int64(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -425,10 +433,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_option_is_utf8`](../../docs/core_catalog/bindings/db.lm2#L970)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_option_is_utf8`](../../docs/core_catalog/bindings/db.lm2#L970):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_option_is_utf8(key := input_key)
+  db\document\mongo_c_driver\mongoc_uri_option_is_utf8(input_key)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -439,10 +447,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_set_appname`](../../docs/core_catalog/bindings/db.lm2#L9038)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_appname`](../../docs/core_catalog/bindings/db.lm2#L9038):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_appname(uri := input_uri; value := input_value)
+  db\document\mongo_c_driver\mongoc_uri_set_appname(input_uri input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -453,10 +461,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_set_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L9044)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L9044):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_auth_mechanism(uri := input_uri; value := input_value)
+  db\document\mongo_c_driver\mongoc_uri_set_auth_mechanism(input_uri input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -467,10 +475,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_set_auth_source`](../../docs/core_catalog/bindings/db.lm2#L9050)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_auth_source`](../../docs/core_catalog/bindings/db.lm2#L9050):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_auth_source(uri := input_uri; value := input_value)
+  db\document\mongo_c_driver\mongoc_uri_set_auth_source(input_uri input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -481,10 +489,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_set_compressors`](../../docs/core_catalog/bindings/db.lm2#L9056)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_compressors`](../../docs/core_catalog/bindings/db.lm2#L9056):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_compressors(uri := input_uri; value := input_value)
+  db\document\mongo_c_driver\mongoc_uri_set_compressors(input_uri input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -495,10 +503,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_set_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L8942)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L8942):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_mechanism_properties(uri := input_uri; properties := input_properties)
+  db\document\mongo_c_driver\mongoc_uri_set_mechanism_properties(input_uri input_properties)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -515,10 +523,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L9079):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(uri := input_uri; option := input_option; value := input_value)
+  db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -535,10 +543,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L8959):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(uri := input_uri; option := input_option; value := input_value)
+  db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -555,10 +563,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L8993):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(uri := input_uri; option := input_option; value := input_value)
+  db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -575,10 +583,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L8976):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(uri := input_uri; option := input_option; value := input_value)
+  db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -589,10 +597,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_set_password`](../../docs/core_catalog/bindings/db.lm2#L9016)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_password`](../../docs/core_catalog/bindings/db.lm2#L9016):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_password(uri := input_uri; password := input_password)
+  db\document\mongo_c_driver\mongoc_uri_set_password(input_uri input_password)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -603,10 +611,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_set_username`](../../docs/core_catalog/bindings/db.lm2#L9027)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_set_username`](../../docs/core_catalog/bindings/db.lm2#L9027):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_username(uri := input_uri; username := input_username)
+  db\document\mongo_c_driver\mongoc_uri_set_username(input_uri input_username)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -617,10 +625,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_uri_unescape`](../../docs/core_catalog/bindings/db.lm2#L946)
 
-  **Call shape:**
+  **Call shape [`mongoc_uri_unescape`](../../docs/core_catalog/bindings/db.lm2#L946):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_unescape(escaped_string := input_escaped_string)
+  db\document\mongo_c_driver\mongoc_uri_unescape(input_escaped_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -641,10 +649,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_pool_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L6311)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_pool_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L6311):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_append_metadata(pool := input_pool; name := input_name; version := input_version; platform := input_platform)
+  db\document\mongo_c_driver\mongoc_client_pool_append_metadata(input_pool input_name input_version input_platform)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -655,10 +663,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_pool_destroy`](../../docs/core_catalog/bindings/db.lm2#L9945)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_pool_destroy`](../../docs/core_catalog/bindings/db.lm2#L9945):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_destroy(pool := input_pool)
+  db\document\mongo_c_driver\mongoc_client_pool_destroy(input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -669,10 +677,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_pool_max_size`](../../docs/core_catalog/bindings/db.lm2#L6383)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_pool_max_size`](../../docs/core_catalog/bindings/db.lm2#L6383):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_max_size(pool := input_pool; max_pool_size := input_max_pool_size)
+  db\document\mongo_c_driver\mongoc_client_pool_max_size(input_pool input_max_pool_size)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -683,10 +691,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_pool_new`](../../docs/core_catalog/bindings/db.lm2#L2755)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_pool_new`](../../docs/core_catalog/bindings/db.lm2#L2755):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_new(uri := input_uri)
+  db\document\mongo_c_driver\mongoc_client_pool_new(input_uri)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -697,10 +705,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_pool_pop`](../../docs/core_catalog/bindings/db.lm2#L9932)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_pool_pop`](../../docs/core_catalog/bindings/db.lm2#L9932):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_pop(pool := input_pool)
+  db\document\mongo_c_driver\mongoc_client_pool_pop(input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -711,10 +719,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_pool_push`](../../docs/core_catalog/bindings/db.lm2#L6422)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_pool_push`](../../docs/core_catalog/bindings/db.lm2#L6422):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_push(pool := input_pool; client := input_client)
+  db\document\mongo_c_driver\mongoc_client_pool_push(input_pool input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -725,10 +733,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_pool_set_appname`](../../docs/core_catalog/bindings/db.lm2#L6372)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_pool_set_appname`](../../docs/core_catalog/bindings/db.lm2#L6372):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_appname(pool := input_pool; appname := input_appname)
+  db\document\mongo_c_driver\mongoc_client_pool_set_appname(input_pool input_appname)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -739,10 +747,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_pool_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L6360)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_pool_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L6360):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_server_api(pool := input_pool; api := input_api; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_pool_set_server_api(input_pool input_api input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -753,10 +761,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_pool_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L6334)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_pool_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L6334):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_ssl_opts(pool := input_pool; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_client_pool_set_ssl_opts(input_pool input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -767,10 +775,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_pool_try_pop`](../../docs/core_catalog/bindings/db.lm2#L9937)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_pool_try_pop`](../../docs/core_catalog/bindings/db.lm2#L9937):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_try_pop(pool := input_pool)
+  db\document\mongo_c_driver\mongoc_client_pool_try_pop(input_pool)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -792,10 +800,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L6618)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L6618):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_append_metadata(client := input_client; name := input_name; version := input_version; platform := input_platform)
+  db\document\mongo_c_driver\mongoc_client_append_metadata(input_client input_name input_version input_platform)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -826,16 +834,24 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_client_command_simple`](../../docs/core_catalog/bindings/db.lm2#L6602):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_client_command_simple(input_client input_db_name input_command input_read_prefs input_reply input_error)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-client.h:124](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L124) · [hello_mongoc.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/hello_mongoc.c#L83)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_be69ddee7d2a53ef).
 
 - [`db\document\mongoc_client_command_simple_with_server_id`](../../docs/core_catalog/bindings/db.lm2#L6729)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_command_simple_with_server_id`](../../docs/core_catalog/bindings/db.lm2#L6729):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_command_simple_with_server_id(client := input_client; db_name := input_db_name; command := input_command; read_prefs := input_read_prefs; server_id := input_server_id; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_command_simple_with_server_id(input_client input_db_name input_command input_read_prefs input_server_id input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -846,10 +862,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6666)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6666):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_command_with_opts(client := input_client; db_name := input_db_name; command := input_command; read_prefs := input_read_prefs; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -883,16 +899,24 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_client_destroy`](../../docs/core_catalog/bindings/db.lm2#L9986):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_client_destroy(input_client)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-client.c:1183](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1183) · [mongoc-client.h:176](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L176)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_065302dec8ab4a95).
 
 - [`db\document\mongoc_client_get_server_description`](../../docs/core_catalog/bindings/db.lm2#L6911)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_get_server_description`](../../docs/core_catalog/bindings/db.lm2#L6911):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_server_description(client := input_client; server_id := input_server_id)
+  db\document\mongo_c_driver\mongoc_client_get_server_description(input_client input_server_id)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -903,10 +927,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_get_server_descriptions`](../../docs/core_catalog/bindings/db.lm2#L3578)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_get_server_descriptions`](../../docs/core_catalog/bindings/db.lm2#L3578):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_server_descriptions(client := input_client; n := input_n)
+  db\document\mongo_c_driver\mongoc_client_get_server_descriptions(input_client input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -926,10 +950,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_client_get_uri`](../../docs/core_catalog/bindings/db.lm2#L2022):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_uri(client := input_client)
+  db\document\mongo_c_driver\mongoc_client_get_uri(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -940,10 +964,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_new`](../../docs/core_catalog/bindings/db.lm2#L990)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_new`](../../docs/core_catalog/bindings/db.lm2#L990):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_new(uri_string := input_uri_string)
+  db\document\mongo_c_driver\mongoc_client_new(input_uri_string)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -974,16 +998,24 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_client_new_from_uri`](../../docs/core_catalog/bindings/db.lm2#L2764):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_client_new_from_uri(input_uri)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-client.h:109](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L109) · [example-client.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4cb794f0d0c295d8).
 
 - [`db\document\mongoc_client_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6677)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6677):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_read_command_with_opts(client := input_client; db_name := input_db_name; command := input_command; read_prefs := input_read_prefs; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_read_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -994,24 +1026,24 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6688)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6688):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_read_write_command_with_opts(client := input_client; db_name := input_db_name; command := input_command; read_prefs := input_read_prefs; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_read_write_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-client.h:149](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L149)
+  Source: [mongoc-client.h:149](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L149) · [mongoc-client.c:2099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client.c#L2099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1cb1326e4d8c1750).
 
 - [`db\document\mongoc_client_reset`](../../docs/core_catalog/bindings/db.lm2#L9991)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_reset`](../../docs/core_catalog/bindings/db.lm2#L9991):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_reset(client := input_client)
+  db\document\mongo_c_driver\mongoc_client_reset(input_client)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1022,10 +1054,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_select_server`](../../docs/core_catalog/bindings/db.lm2#L6522)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_select_server`](../../docs/core_catalog/bindings/db.lm2#L6522):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_select_server(client := input_client; for_writes := input_for_writes; prefs := input_prefs; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_select_server(input_client input_for_writes input_prefs input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1056,16 +1088,24 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
+  **Call shape [`mongoc_client_set_appname`](../../docs/core_catalog/bindings/db.lm2#L6794):**
+
+  ```lm2
+  db\document\mongo_c_driver\mongoc_client_set_appname(input_client input_appname)
+  ```
+
+  Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
   Source: [mongoc-client.h:259](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L259) · [hello_mongoc.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/hello_mongoc.c#L69)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_151693afdf48205e).
 
 - [`db\document\mongoc_client_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L6756)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L6756):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_server_api(client := input_client; api := input_api; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_set_server_api(input_client input_api input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1076,10 +1116,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L6853)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L6853):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_ssl_opts(client := input_client; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_client_set_ssl_opts(input_client input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1090,24 +1130,24 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_set_usleep_impl`](../../docs/core_catalog/bindings/db.lm2#L6899)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_set_usleep_impl`](../../docs/core_catalog/bindings/db.lm2#L6899):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_usleep_impl(client := input_client; usleep_func := input_usleep_func; user_data := input_user_data)
+  db\document\mongo_c_driver\mongoc_client_set_usleep_impl(input_client input_usleep_func input_user_data)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-sleep.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-sleep.h#L32)
+  Source: [mongoc-sleep.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-sleep.h#L32) · [mongoc-sleep.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-sleep.h#L22)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_44408610d0d4e85e).
 
 - [`db\document\mongoc_client_watch`](../../docs/core_catalog/bindings/db.lm2#L6644)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_watch`](../../docs/core_catalog/bindings/db.lm2#L6644):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_watch(client := input_client; pipeline := input_pipeline; opts := input_opts)
+  db\document\mongo_c_driver\mongoc_client_watch(input_client input_pipeline input_opts)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1118,10 +1158,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_client_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6873)
 
-  **Call shape:**
+  **Call shape [`mongoc_client_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6873):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_write_command_with_opts(client := input_client; db_name := input_db_name; command := input_command; opts := input_opts; reply := input_reply; error := input_error)
+  db\document\mongo_c_driver\mongoc_client_write_command_with_opts(input_client input_db_name input_command input_opts input_reply input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1145,10 +1185,10 @@ A URI specifies addresses and connection options. Create a client or client pool
   **Result:** true Upon success
   false Otherwise. Sets an error via `error`
 
-  **Call shape:**
+  **Call shape [`gcp_identity_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L4159):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_identity_token_from_gcp_server(out := input_out; audience := input_audience; opt_timer := input_opt_timer; error := input_error)
+  db\document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_audience input_opt_timer input_error)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1159,10 +1199,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_server_api_copy`](../../docs/core_catalog/bindings/db.lm2#L2384)
 
-  **Call shape:**
+  **Call shape [`mongoc_server_api_copy`](../../docs/core_catalog/bindings/db.lm2#L2384):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_copy(api := input_api)
+  db\document\mongo_c_driver\mongoc_server_api_copy(input_api)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1173,10 +1213,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_server_api_destroy`](../../docs/core_catalog/bindings/db.lm2#L10303)
 
-  **Call shape:**
+  **Call shape [`mongoc_server_api_destroy`](../../docs/core_catalog/bindings/db.lm2#L10303):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_destroy(api := input_api)
+  db\document\mongo_c_driver\mongoc_server_api_destroy(input_api)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1187,10 +1227,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_server_api_get_strict`](../../docs/core_catalog/bindings/db.lm2#L2366)
 
-  **Call shape:**
+  **Call shape [`mongoc_server_api_get_strict`](../../docs/core_catalog/bindings/db.lm2#L2366):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_get_strict(api := input_api)
+  db\document\mongo_c_driver\mongoc_server_api_get_strict(input_api)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1201,10 +1241,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_server_api_get_version`](../../docs/core_catalog/bindings/db.lm2#L2375)
 
-  **Call shape:**
+  **Call shape [`mongoc_server_api_get_version`](../../docs/core_catalog/bindings/db.lm2#L2375):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_get_version(api := input_api)
+  db\document\mongo_c_driver\mongoc_server_api_get_version(input_api)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1215,10 +1255,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_server_api_new`](../../docs/core_catalog/bindings/db.lm2#L2961)
 
-  **Call shape:**
+  **Call shape [`mongoc_server_api_new`](../../docs/core_catalog/bindings/db.lm2#L2961):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_new(version := input_version)
+  db\document\mongo_c_driver\mongoc_server_api_new(input_version)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1229,10 +1269,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_server_api_strict`](../../docs/core_catalog/bindings/db.lm2#L8463)
 
-  **Call shape:**
+  **Call shape [`mongoc_server_api_strict`](../../docs/core_catalog/bindings/db.lm2#L8463):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_strict(api := input_api; strict := input_strict)
+  db\document\mongo_c_driver\mongoc_server_api_strict(input_api input_strict)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1243,10 +1283,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_server_api_version_from_string`](../../docs/core_catalog/bindings/db.lm2#L3299)
 
-  **Call shape:**
+  **Call shape [`mongoc_server_api_version_from_string`](../../docs/core_catalog/bindings/db.lm2#L3299):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_version_from_string(version := input_version; out := input_out)
+  db\document\mongo_c_driver\mongoc_server_api_version_from_string(input_version input_out)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1257,10 +1297,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_server_api_version_to_string`](../../docs/core_catalog/bindings/db.lm2#L2952)
 
-  **Call shape:**
+  **Call shape [`mongoc_server_api_version_to_string`](../../docs/core_catalog/bindings/db.lm2#L2952):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_version_to_string(version := input_version)
+  db\document\mongo_c_driver\mongoc_server_api_version_to_string(input_version)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1277,10 +1317,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_server_description_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L2397):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_compressor_id(description := input_description)
+  db\document\mongo_c_driver\mongoc_server_description_compressor_id(input_description)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1300,10 +1340,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_server_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L10314):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_destroy(description := input_description)
+  db\document\mongo_c_driver\mongoc_server_description_destroy(input_description)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1320,10 +1360,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_server_description_hello_response`](../../docs/core_catalog/bindings/db.lm2#L2426):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_hello_response(description := input_description)
+  db\document\mongo_c_driver\mongoc_server_description_hello_response(input_description)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1340,10 +1380,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_server_description_host`](../../docs/core_catalog/bindings/db.lm2#L2449):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_host(description := input_description)
+  db\document\mongo_c_driver\mongoc_server_description_host(input_description)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1360,10 +1400,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_server_description_id`](../../docs/core_catalog/bindings/db.lm2#L2460):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_id(description := input_description)
+  db\document\mongo_c_driver\mongoc_server_description_id(input_description)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1374,10 +1414,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_server_description_last_update_time`](../../docs/core_catalog/bindings/db.lm2#L2406)
 
-  **Call shape:**
+  **Call shape [`mongoc_server_description_last_update_time`](../../docs/core_catalog/bindings/db.lm2#L2406):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_last_update_time(description := input_description)
+  db\document\mongo_c_driver\mongoc_server_description_last_update_time(input_description)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1390,10 +1430,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   -------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_server_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L2470):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_new_copy(description := input_description)
+  db\document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1410,10 +1450,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_server_description_round_trip_time`](../../docs/core_catalog/bindings/db.lm2#L2414):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_round_trip_time(description := input_description)
+  db\document\mongo_c_driver\mongoc_server_description_round_trip_time(input_description)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1430,10 +1470,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   --------------------------------------------------------------------------
 
-  **Call shape:**
+  **Call shape [`mongoc_server_description_type`](../../docs/core_catalog/bindings/db.lm2#L2437):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_type(description := input_description)
+  db\document\mongo_c_driver\mongoc_server_description_type(input_description)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1444,10 +1484,10 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_server_descriptions_destroy_all`](../../docs/core_catalog/bindings/db.lm2#L9245)
 
-  **Call shape:**
+  **Call shape [`mongoc_server_descriptions_destroy_all`](../../docs/core_catalog/bindings/db.lm2#L9245):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_descriptions_destroy_all(sds := input_sds; n := input_n)
+  db\document\mongo_c_driver\mongoc_server_descriptions_destroy_all(input_sds input_n)
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1458,7 +1498,7 @@ A URI specifies addresses and connection options. Create a client or client pool
 
 - [`db\document\mongoc_ssl_opt_get_default`](../../docs/core_catalog/bindings/db.lm2#L9279)
 
-  **Call shape:**
+  **Call shape [`mongoc_ssl_opt_get_default`](../../docs/core_catalog/bindings/db.lm2#L9279):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_ssl_opt_get_default()

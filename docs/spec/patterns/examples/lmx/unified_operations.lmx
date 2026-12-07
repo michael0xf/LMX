@@ -12,4 +12,4 @@ SequencePattern:
     return: @
     run:
         throws: copy(@FxThrows\pattern)
-        return: wholeMatch(arrayView(items); literal(prefix) then literal(suffix))
+        return: wholeMatch(arrayView(items), literal(prefix) then literal(suffix))

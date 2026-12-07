@@ -53,7 +53,7 @@ C99Help_core_helpers_ryu:
             @char: result
             return: int
             run:
-                return: text\d2s_buffered_n(f := f; result := result)
+                return: text\d2s_buffered_n(f result)
     ---
     Tests:
         []char: file "core_helpers_ryu.help.lm2"
@@ -77,10 +77,10 @@ C99Help_core_helpers_ryu:
                 @C99Help_core_helpers_ryu\Contracts\ObserveOutputBytes: savedOutputBytes observeOutputBytes
                 double: input00_00 f
                 @char: input00_01 result
-                int: actual00 C99Help_core_helpers_ryu\Examples\usage\run(f := input00_00; result := input00_01)
+                int: actual00 C99Help_core_helpers_ryu\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (3)
                     return: 0
-                []u8: observed0OutputBytes savedOutputBytes(input0 := input00_00; input1 := input00_01; nativeResult := actual00)
+                []u8: observed0OutputBytes savedOutputBytes(input00_00 input00_01 actual00)
                 if: length(observed0OutputBytes) != 3
                     return: 0
                 if: observed0OutputBytes[0] != 49

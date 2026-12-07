@@ -26,11 +26,11 @@ FxAround:
         @: useResource action
         @: callArguments arguments
         @: resourceArgs (copy(()))
-        sys\resize(resourceArgs; 1)
-        resourceArgs[0] := FxApply\apply(openResource; ())
+        sys\resize(resourceArgs 1)
+        resourceArgs[0] := FxApply\apply(openResource, ())
         finally:
-            FxApply\apply(closeResource; resourceArgs)
-        return: FxApply\apply(useResource; FxAppend\append(resourceArgs; callArguments))
+            FxApply\apply(closeResource resourceArgs)
+        return: FxApply\apply(useResource, FxAppend\append(resourceArgs callArguments))
 ```
 
 [Исходник](examples/lmx/098_execute_around_implementation.lm3)
@@ -108,7 +108,7 @@ object Around {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | 404 | 18 |
+| LMX — общая реализация | 401 | 18 |
 | Haskell | <span style="color:#176233"><u>390</u></span> | 11 |
 | Scala | 836 | 36 |
 

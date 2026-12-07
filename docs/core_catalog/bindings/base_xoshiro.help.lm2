@@ -44,7 +44,7 @@ C99Help_base_xoshiro:
             @c.lmx_rng: rng
             return: c.uint64_t
             run:
-                return: random\lmx_rng_next(rng := rng)
+                return: random\lmx_rng_next(rng)
     ---
     Tests:
         []char: file "base_xoshiro.help.lm2"
@@ -58,7 +58,7 @@ C99Help_base_xoshiro:
             return: int
             check:
                 @c.lmx_rng: input00_00 rng
-                c.uint64_t: actual00 C99Help_base_xoshiro\Examples\usage\run(rng := input00_00)
+                c.uint64_t: actual00 C99Help_base_xoshiro\Examples\usage\run(input00_00)
                 if: actual00 != (11520)
                     return: 0
                 return: 1

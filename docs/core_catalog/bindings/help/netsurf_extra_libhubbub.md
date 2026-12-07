@@ -4,14 +4,16 @@ Pinned source version: `0.3.8`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_17cca74c4d6d4e21"></a>
 ## `hubbub_error_to_string`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `hubbub_error` | The error code to convert |
+| `error` | `c.hubbub_error` | The error code to convert |
 
 ```c
 const char * hubbub_error_to_string ( hubbub_error error )
@@ -23,10 +25,10 @@ Convert a hubbub error code to a string
 
 **Result:** Pointer to string representation of error, or NULL if unknown.
 
-**Call shape:**
+**Call shape [`hubbub_error_to_string`](../document.lm2#L56757):**
 
 ```lm2
-document\html\libhubbub\hubbub_error_to_string(error := input_error)
+document\html\libhubbub\hubbub_error_to_string(input_error)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,9 +41,9 @@ Source: [errors.c:12](https://github.com/netsurf-browser/libhubbub/blob/68989e60
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `hubbub_parser *` | Parser to inform |
+| `parser` | `@c.hubbub_parser` | Parser to inform |
 
 ```c
 hubbub_error hubbub_parser_completed ( hubbub_parser * parser )
@@ -51,10 +53,10 @@ Inform the parser that the last chunk of data has been parsed
 
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`hubbub_parser_completed`](../document.lm2#L56841):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_completed(parser := input_parser)
+document\html\libhubbub\hubbub_parser_completed(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,11 +69,11 @@ Source: [parser.c:273](https://github.com/netsurf-browser/libhubbub/blob/68989e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `const char *` | Source document encoding, or NULL to autodetect |
-| `fix_enc` | `bool` | Permit fixing up of encoding if it's frequently misused |
-| `parser` | `hubbub_parser * *` | Pointer to location to receive parser instance |
+| `enc` | `c.lmx_netsurf_extra_libhubbub_readonly_char_57dec632ee` | Source document encoding, or NULL to autodetect |
+| `fix_enc` | `c.bool` | Permit fixing up of encoding if it's frequently misused |
+| `parser` | `@@c.hubbub_parser` | Pointer to location to receive parser instance |
 
 ```c
 hubbub_error hubbub_parser_create ( const char * enc , bool fix_enc , hubbub_parser * * parser )
@@ -84,10 +86,10 @@ HUBBUB_BADPARM on bad parameters,
 HUBBUB_NOMEM on memory exhaustion,
 HUBBUB_BADENCODING if `enc` is unsupported
 
-**Call shape:**
+**Call shape [`hubbub_parser_create`](../document.lm2#L56774):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_create(enc := input_enc; fix_enc := input_fix_enc; parser := input_parser)
+document\html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -100,9 +102,9 @@ Source: [parser.c:30](https://github.com/netsurf-browser/libhubbub/blob/68989e60
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `hubbub_parser *` | Parser instance to destroy |
+| `parser` | `@c.hubbub_parser` | Parser instance to destroy |
 
 ```c
 hubbub_error hubbub_parser_destroy ( hubbub_parser * parser )
@@ -112,10 +114,10 @@ Destroy a hubbub parser
 
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`hubbub_parser_destroy`](../document.lm2#L56848):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_destroy(parser := input_parser)
+document\html\libhubbub\hubbub_parser_destroy(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -128,10 +130,10 @@ Source: [parser.c:96](https://github.com/netsurf-browser/libhubbub/blob/68989e60
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `hubbub_parser *` | Parser instance to use |
-| `data` | `const uint8_t *` | Data to parse (encoded in the input charset) |
+| `parser` | `@c.hubbub_parser` | Parser instance to use |
+| `data` | `c.lmx_netsurf_extra_libhubbub_readonly_uint8_t_10ada6dc6a` | Data to parse (encoded in the input charset) |
 | `len` | `size_t` | Length, in bytes, of data |
 
 ```c
@@ -154,10 +156,10 @@ useful to allow hubbub callbacks to add computed data to the input.
 
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`hubbub_parser_insert_chunk`](../document.lm2#L56806):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_insert_chunk(parser := input_parser; data := input_data; len := input_len)
+document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -170,10 +172,10 @@ Source: [parser.c:206](https://github.com/netsurf-browser/libhubbub/blob/68989e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `hubbub_parser *` | Parser instance to use |
-| `data` | `const uint8_t *` | Data to parse (encoded in the input charset) |
+| `parser` | `@c.hubbub_parser` | Parser instance to use |
+| `data` | `c.lmx_netsurf_extra_libhubbub_readonly_uint8_t_10ada6dc6a` | Data to parse (encoded in the input charset) |
 | `len` | `size_t` | Length, in bytes, of data |
 
 ```c
@@ -186,10 +188,10 @@ Pass a chunk of data to a hubbub parser for parsing
 
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`hubbub_parser_parse_chunk`](../document.lm2#L56815):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_parse_chunk(parser := input_parser; data := input_data; len := input_len)
+document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -202,10 +204,10 @@ Source: [parser.c:227](https://github.com/netsurf-browser/libhubbub/blob/68989e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `hubbub_parser *` | Parser instance to query |
-| `source` | `hubbub_charset_source *` | Pointer to location to receive charset source |
+| `parser` | `@c.hubbub_parser` | Parser instance to query |
+| `source` | `@c.hubbub_charset_source` | Pointer to location to receive charset source |
 
 ```c
 const char * hubbub_parser_read_charset ( hubbub_parser * parser , hubbub_charset_source * source )
@@ -215,10 +217,10 @@ Read the document charset
 
 **Result:** Pointer to charset name (constant; do not free), or NULL if unknown
 
-**Call shape:**
+**Call shape [`hubbub_parser_read_charset`](../document.lm2#L56829):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_read_charset(parser := input_parser; source := input_source)
+document\html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -231,11 +233,11 @@ Source: [parser.c:298](https://github.com/netsurf-browser/libhubbub/blob/68989e6
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `hubbub_parser *` | Parser instance to configure |
-| `type` | `hubbub_parser_opttype` | Option to set |
-| `params` | `hubbub_parser_optparams *` | Option-specific parameters |
+| `parser` | `@c.hubbub_parser` | Parser instance to configure |
+| `type` | `c.hubbub_parser_opttype` | Option to set |
+| `params` | `@c.hubbub_parser_optparams` | Option-specific parameters |
 
 ```c
 hubbub_error hubbub_parser_setopt ( hubbub_parser * parser , hubbub_parser_opttype type , hubbub_parser_optparams * params )
@@ -245,10 +247,10 @@ Configure a hubbub parser
 
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 
-**Call shape:**
+**Call shape [`hubbub_parser_setopt`](../document.lm2#L56790):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_setopt(parser := input_parser; type := input_type; params := input_params)
+document\html\libhubbub\hubbub_parser_setopt(input_parser input_type input_params)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

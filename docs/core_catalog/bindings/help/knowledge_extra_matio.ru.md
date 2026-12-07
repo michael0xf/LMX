@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_4b7870784a51d670"></a>
 ## `Mat_CalcSingleSubscript`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const int *` | Размеры переменной |
-| `subs` | `const int *` | array индексов измерений |
+| `dims` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | Размеры переменной |
+| `subs` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array индексов измерений |
 
 ```c
 EXTERN int Mat_CalcSingleSubscript ( int rank , const int * dims , const int * subs )
@@ -28,10 +30,10 @@ EXTERN int Mat_CalcSingleSubscript ( int rank , const int * dims , const int * s
 
 **Результат:** Одиночный (линейный) индекс
 
-**Форма вызова:**
+**Форма вызова [`Mat_CalcSingleSubscript`](../document.lm2#L63009):**
 
 ```lm2
-document\matrix\matio\Mat_CalcSingleSubscript(rank := input_rank; dims := input_dims; subs := input_subs)
+document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -44,12 +46,12 @@ document\matrix\matio\Mat_CalcSingleSubscript(rank := input_rank; dims := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const size_t *` | Размеры переменной |
-| `subs` | `const size_t *` | array индексов измерений |
-| `index` | `size_t *` | [out] Одиночный (линейный) индекс |
+| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | Размеры переменной |
+| `subs` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | array индексов измерений |
+| `index` | `@size_t` | [out] Одиночный (линейный) индекс |
 
 ```c
 EXTERN int Mat_CalcSingleSubscript2 ( int rank , const size_t * dims , const size_t * subs , size_t * index )
@@ -62,10 +64,10 @@ EXTERN int Mat_CalcSingleSubscript2 ( int rank , const size_t * dims , const siz
 
 **Результат:** 0 об успехе
 
-**Форма вызова:**
+**Форма вызова [`Mat_CalcSingleSubscript2`](../document.lm2#L63043):**
 
 ```lm2
-document\matrix\matio\Mat_CalcSingleSubscript2(rank := input_rank; dims := input_dims; subs := input_subs; index := input_index)
+document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -78,10 +80,10 @@ document\matrix\matio\Mat_CalcSingleSubscript2(rank := input_rank; dims := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const int *` | Размеры переменной |
+| `dims` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | Размеры переменной |
 | `index` | `int` | Линейный index |
 
 ```c
@@ -95,10 +97,10 @@ EXTERN int * Mat_CalcSubscripts ( int rank , const int * dims , int index )
 
 **Результат:** array индексов измерений
 
-**Форма вызова:**
+**Форма вызова [`Mat_CalcSubscripts`](../document.lm2#L63025):**
 
 ```lm2
-document\matrix\matio\Mat_CalcSubscripts(rank := input_rank; dims := input_dims; index := input_index)
+document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -111,10 +113,10 @@ document\matrix\matio\Mat_CalcSubscripts(rank := input_rank; dims := input_dims;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const size_t *` | Размеры переменной |
+| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | Размеры переменной |
 | `index` | `size_t` | Линейный index |
 
 ```c
@@ -128,10 +130,10 @@ EXTERN size_t * Mat_CalcSubscripts2 ( int rank , const size_t * dims , size_t in
 
 **Результат:** array индексов измерений
 
-**Форма вызова:**
+**Форма вызова [`Mat_CalcSubscripts2`](../document.lm2#L63059):**
 
 ```lm2
-document\matrix\matio\Mat_CalcSubscripts2(rank := input_rank; dims := input_dims; index := input_index)
+document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -144,9 +146,9 @@ document\matrix\matio\Mat_CalcSubscripts2(rank := input_rank; dims := input_dims
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | pointer на файл MAT. |
+| `mat` | `@c.mat_t` | pointer на файл MAT. |
 
 ```c
 EXTERN int Mat_Close ( mat_t * mat )
@@ -158,10 +160,10 @@ EXTERN int Mat_Close ( mat_t * mat )
 
 **Результат:** 0 об успехе
 
-**Форма вызова:**
+**Форма вызова [`Mat_Close`](../document.lm2#L63324):**
 
 ```lm2
-document\matrix\matio\Mat_Close(mat := input_mat)
+document\matrix\matio\Mat_Close(input_mat)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -174,11 +176,11 @@ document\matrix\matio\Mat_Close(mat := input_mat)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matname` | `const char *` | Имя создаваемого файла MAT. |
-| `hdr_str` | `const char *` | Необязательная string заголовка NULL для использования по умолчанию. |
-| `mat_file_ver` | `enum mat_ft` | Версия файла MAT для создания |
+| `matname` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя создаваемого файла MAT. |
+| `hdr_str` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Необязательная string заголовка NULL для использования по умолчанию. |
+| `mat_file_ver` | `c.lmx_knowledge_extra_matio_enum_mat_ft_7df6752057` | Версия файла MAT для создания |
 
 ```c
 EXTERN mat_t * Mat_CreateVer ( const char * matname , const char * hdr_str , enum mat_ft mat_file_ver )
@@ -193,10 +195,10 @@ EXTERN mat_t * Mat_CreateVer ( const char * matname , const char * hdr_str , enu
 
 **Результат:** pointer на файл MAT или NULL, если это не удалось.  Это не простой FILE* и его не следует использовать как таковой.
 
-**Форма вызова:**
+**Форма вызова [`Mat_CreateVer`](../document.lm2#L62721):**
 
 ```lm2
-document\matrix\matio\Mat_CreateVer(matname := input_matname; hdr_str := input_hdr_str; mat_file_ver := input_mat_file_ver)
+document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -209,12 +211,12 @@ document\matrix\matio\Mat_CreateVer(matname := input_matname; hdr_str := input_h
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Format string в формате printf. |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 EXTERN void Mat_Critical ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
@@ -222,11 +224,9 @@ EXTERN void Mat_Critical ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 **Native result:** `EXTERN void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `Mat_Critical`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [matio.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L257)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [matio.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L257) · [io.c:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L377)
 
 
 <a id="method-capi_92577a2fdaafba24"></a>
@@ -234,13 +234,13 @@ EXTERN void Mat_Critical ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `level` | `int` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `level` | `int` | Debug level. |
+| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Формат message. |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 EXTERN int Mat_DebugMessage ( int level , const char * format , ... ) MATIO_FORMATATTR_PRINTF2
@@ -248,11 +248,9 @@ EXTERN int Mat_DebugMessage ( int level , const char * format , ... ) MATIO_FORM
 
 **Native result:** `EXTERN int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `Mat_DebugMessage`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [matio.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L266)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [matio.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L266) · [io.c:329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L329) · [io.c:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L328)
 
 
 <a id="method-capi_726c9349a840d28c"></a>
@@ -260,12 +258,12 @@ EXTERN int Mat_DebugMessage ( int level , const char * format , ... ) MATIO_FORM
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Format string в формате printf. |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 EXTERN MATIO_NORETURN void Mat_Error ( const char * format , ... ) MATIO_NORETURNATTR MATIO_FORMATATTR_PRINTF1
@@ -273,11 +271,9 @@ EXTERN MATIO_NORETURN void Mat_Error ( const char * format , ... ) MATIO_NORETUR
 
 **Native result:** `EXTERN MATIO_NORETURN void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `Mat_Error`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [matio.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L258)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [matio.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L258) · [io.c:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L394)
 
 
 <a id="method-capi_7aace6b0c4141e69"></a>
@@ -285,10 +281,10 @@ EXTERN MATIO_NORETURN void Mat_Error ( const char * format , ... ) MATIO_NORETUR
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | pointer на файл MAT. |
-| `n` | `size_t *` | [out] Количество переменных в данном файле MAT. |
+| `mat` | `@c.mat_t` | pointer на файл MAT. |
+| `n` | `@size_t` | [out] Количество переменных в данном файле MAT. |
 
 ```c
 EXTERN char * const * Mat_GetDir ( mat_t * mat , size_t * n )
@@ -300,10 +296,10 @@ EXTERN char * const * Mat_GetDir ( mat_t * mat , size_t * n )
 
 **Результат:** array имен переменных
 
-**Форма вызова:**
+**Форма вызова [`Mat_GetDir`](../document.lm2#L63227):**
 
 ```lm2
-document\matrix\matio\Mat_GetDir(mat := input_mat; n := input_n)
+document\matrix\matio\Mat_GetDir(input_mat input_n)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -316,9 +312,9 @@ document\matrix\matio\Mat_GetDir(mat := input_mat; n := input_n)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `const mat_t *` | pointer на файл MAT. |
+| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | pointer на файл MAT. |
 
 ```c
 EXTERN enum mat_acc Mat_GetFileAccessMode ( const mat_t * mat )
@@ -330,10 +326,10 @@ EXTERN enum mat_acc Mat_GetFileAccessMode ( const mat_t * mat )
 
 **Результат:** Режим доступа к файлу MAT
 
-**Форма вызова:**
+**Форма вызова [`Mat_GetFileAccessMode`](../document.lm2#L62567):**
 
 ```lm2
-document\matrix\matio\Mat_GetFileAccessMode(mat := input_mat)
+document\matrix\matio\Mat_GetFileAccessMode(input_mat)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -346,9 +342,9 @@ document\matrix\matio\Mat_GetFileAccessMode(mat := input_mat)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `const mat_t *` | pointer на файл MAT. |
+| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | pointer на файл MAT. |
 
 ```c
 EXTERN const char * Mat_GetFilename ( const mat_t * mat )
@@ -360,10 +356,10 @@ EXTERN const char * Mat_GetFilename ( const mat_t * mat )
 
 **Результат:** MAT имя файла
 
-**Форма вызова:**
+**Форма вызова [`Mat_GetFilename`](../document.lm2#L62589):**
 
 ```lm2
-document\matrix\matio\Mat_GetFilename(mat := input_mat)
+document\matrix\matio\Mat_GetFilename(input_mat)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -376,9 +372,9 @@ document\matrix\matio\Mat_GetFilename(mat := input_mat)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `const mat_t *` | pointer на файл MAT. |
+| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | pointer на файл MAT. |
 
 ```c
 EXTERN const char * Mat_GetHeader ( const mat_t * mat )
@@ -390,10 +386,10 @@ EXTERN const char * Mat_GetHeader ( const mat_t * mat )
 
 **Результат:** Заголовок MAT
 
-**Форма вызова:**
+**Форма вызова [`Mat_GetHeader`](../document.lm2#L62596):**
 
 ```lm2
-document\matrix\matio\Mat_GetHeader(mat := input_mat)
+document\matrix\matio\Mat_GetHeader(input_mat)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -406,11 +402,11 @@ document\matrix\matio\Mat_GetHeader(mat := input_mat)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `major` | `int *` | pointer для хранения основного номера версии библиотеки. |
-| `minor` | `int *` | pointer для хранения дополнительного номера версии библиотеки. |
-| `release` | `int *` | pointer для хранения номера версии библиотеки. |
+| `major` | `@int` | pointer для хранения основного номера версии библиотеки. |
+| `minor` | `@int` | pointer для хранения дополнительного номера версии библиотеки. |
+| `release` | `@int` | pointer для хранения номера версии библиотеки. |
 
 ```c
 EXTERN void Mat_GetLibraryVersion ( int * major , int * minor , int * release )
@@ -424,10 +420,10 @@ EXTERN void Mat_GetLibraryVersion ( int * major , int * minor , int * release )
 
 **Native result:** `EXTERN void`.
 
-**Форма вызова:**
+**Форма вызова [`Mat_GetLibraryVersion`](../document.lm2#L63375):**
 
 ```lm2
-document\matrix\matio\Mat_GetLibraryVersion(major := input_major; minor := input_minor; release := input_release)
+document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -440,9 +436,9 @@ document\matrix\matio\Mat_GetLibraryVersion(major := input_major; minor := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `const mat_t *` | pointer на файл MAT. |
+| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | pointer на файл MAT. |
 
 ```c
 EXTERN enum mat_ft Mat_GetVersion ( const mat_t * mat )
@@ -454,10 +450,10 @@ EXTERN enum mat_ft Mat_GetVersion ( const mat_t * mat )
 
 **Результат:** Версия файла MAT
 
-**Форма вызова:**
+**Форма вызова [`Mat_GetVersion`](../document.lm2#L62578):**
 
 ```lm2
-document\matrix\matio\Mat_GetVersion(mat := input_mat)
+document\matrix\matio\Mat_GetVersion(input_mat)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -470,9 +466,9 @@ document\matrix\matio\Mat_GetVersion(mat := input_mat)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `helpstr` | `const char * [ ]` | array string с NULL в качестве последнего элемента |
+| `helpstr` | `c.lmx_knowledge_extra_matio_readonly_char_fddbeeafc3` | array string с NULL в качестве последнего элемента |
 
 ```c
 EXTERN MATIO_NORETURN void Mat_Help ( const char * helpstr [ ] )
@@ -493,10 +489,10 @@ Mat_Help(helpstr);
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова:**
+**Форма вызова [`Mat_Help`](../document.lm2#L62555):**
 
 ```lm2
-document\matrix\matio\Mat_Help(helpstr := input_helpstr)
+document\matrix\matio\Mat_Help(input_helpstr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -519,7 +515,7 @@ EXTERN int Mat_LogClose ( void )
 
 **Native result:** `EXTERN int`.
 
-**Форма вызова:**
+**Форма вызова [`Mat_LogClose`](../document.lm2#L63303):**
 
 ```lm2
 document\matrix\matio\Mat_LogClose()
@@ -535,9 +531,9 @@ document\matrix\matio\Mat_LogClose()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prog_name` | `const char *` | Имя программы, инициализирующей function журналирования |
+| `prog_name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя программы, инициализирующей function журналирования |
 
 ```c
 EXTERN int Mat_LogInit ( const char * prog_name )
@@ -547,10 +543,10 @@ EXTERN int Mat_LogInit ( const char * prog_name )
 
 **Результат:** 0 об успехе
 
-**Форма вызова:**
+**Форма вызова [`Mat_LogInit`](../document.lm2#L62544):**
 
 ```lm2
-document\matrix\matio\Mat_LogInit(prog_name := input_prog_name)
+document\matrix\matio\Mat_LogInit(input_prog_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -563,10 +559,10 @@ document\matrix\matio\Mat_LogInit(prog_name := input_prog_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prog_name` | `const char *` | Имя программы, инициализирующей function журналирования |
-| `log_func` | `void ( * ) ( int log_level , const char * message )` | pointer на function для ведения журнала |
+| `prog_name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя программы, инициализирующей function журналирования |
+| `log_func` | `c.lmx_knowledge_extra_matio_void_int_log_level_readonly_char_message_b144e94906` | pointer на function для ведения журнала |
 
 ```c
 EXTERN int Mat_LogInitFunc ( const char * prog_name , void ( * log_func ) ( int log_level , const char * message ) )
@@ -576,10 +572,10 @@ EXTERN int Mat_LogInitFunc ( const char * prog_name , void ( * log_func ) ( int 
 
 **Результат:** 0 об успехе
 
-**Форма вызова:**
+**Форма вызова [`Mat_LogInitFunc`](../document.lm2#L62735):**
 
 ```lm2
-document\matrix\matio\Mat_LogInitFunc(prog_name := input_prog_name; log_func := input_log_func)
+document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -592,12 +588,12 @@ document\matrix\matio\Mat_LogInitFunc(prog_name := input_prog_name; log_func := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Формат message. |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 EXTERN int Mat_Message ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
@@ -605,11 +601,9 @@ EXTERN int Mat_Message ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 **Native result:** `EXTERN int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `Mat_Message`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [matio.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L265)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [matio.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L265) · [io.c:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L304)
 
 
 <a id="method-capi_a87a9710926dc74f"></a>
@@ -617,9 +611,9 @@ EXTERN int Mat_Message ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matname` | `const char *` | Имя файла MAT, который нужно открыть. |
+| `matname` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя файла MAT, который нужно открыть. |
 | `mode` | `int` | Режим доступа к файлам (MAT_ACC_RDONLY,MAT_ACC_RDWR,etc). |
 
 ```c
@@ -632,10 +626,10 @@ EXTERN mat_t * Mat_Open ( const char * matname , int mode )
 
 **Результат:** pointer на файл MAT или NULL, если это не удалось.  Это не простой FILE* и его не следует использовать как таковой.
 
-**Форма вызова:**
+**Форма вызова [`Mat_Open`](../document.lm2#L62750):**
 
 ```lm2
-document\matrix\matio\Mat_Open(matname := input_matname; mode := input_mode)
+document\matrix\matio\Mat_Open(input_matname input_mode)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -648,9 +642,9 @@ document\matrix\matio\Mat_Open(matname := input_matname; mode := input_mode)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | pointer на файл MAT. |
+| `mat` | `@c.mat_t` | pointer на файл MAT. |
 
 ```c
 EXTERN int Mat_Rewind ( mat_t * mat )
@@ -662,10 +656,10 @@ EXTERN int Mat_Rewind ( mat_t * mat )
 
 **Результат:** 0 об успехе
 
-**Форма вызова:**
+**Форма вызова [`Mat_Rewind`](../document.lm2#L63331):**
 
 ```lm2
-document\matrix\matio\Mat_Rewind(mat := input_mat)
+document\matrix\matio\Mat_Rewind(input_mat)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -678,7 +672,7 @@ document\matrix\matio\Mat_Rewind(mat := input_mat)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `d` | `int` | устанавливает уровень отладки журналирования |
 
@@ -692,10 +686,10 @@ EXTERN int Mat_SetDebug ( int d )
 
 **Native result:** `EXTERN int`.
 
-**Форма вызова:**
+**Форма вызова [`Mat_SetDebug`](../document.lm2#L62663):**
 
 ```lm2
-document\matrix\matio\Mat_SetDebug(d := input_d)
+document\matrix\matio\Mat_SetDebug(input_d)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -708,7 +702,7 @@ document\matrix\matio\Mat_SetDebug(d := input_d)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `verb` | `int` | устанавливает уровень детализации журналирования |
 | `s` | `int` | устанавливает уровень молчания при регистрации |
@@ -725,10 +719,10 @@ io.c
 
 **Native result:** `EXTERN int`.
 
-**Форма вызова:**
+**Форма вызова [`Mat_SetVerbose`](../document.lm2#L62675):**
 
 ```lm2
-document\matrix\matio\Mat_SetVerbose(verb := input_verb; s := input_s)
+document\matrix\matio\Mat_SetVerbose(input_verb input_s)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -741,9 +735,9 @@ document\matrix\matio\Mat_SetVerbose(verb := input_verb; s := input_s)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data_type` | `enum matio_types` | Перечисление datatype |
+| `data_type` | `c.lmx_knowledge_extra_matio_enum_matio_types_a7e382fc44` | Перечисление datatype |
 
 ```c
 EXTERN size_t Mat_SizeOf ( enum matio_types data_type )
@@ -753,10 +747,10 @@ EXTERN size_t Mat_SizeOf ( enum matio_types data_type )
 
 **Результат:** размер datatype в byte
 
-**Форма вызова:**
+**Форма вызова [`Mat_SizeOf`](../document.lm2#L62532):**
 
 ```lm2
-document\matrix\matio\Mat_SizeOf(data_type := input_data_type)
+document\matrix\matio\Mat_SizeOf(input_data_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -769,7 +763,7 @@ document\matrix\matio\Mat_SizeOf(data_type := input_data_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `class_type` | `int` | type class Matlab (MAT_C_*) |
 
@@ -783,10 +777,10 @@ EXTERN size_t Mat_SizeOfClass ( int class_type )
 
 **Результат:** Размер class
 
-**Форма вызова:**
+**Форма вызова [`Mat_SizeOfClass`](../document.lm2#L62653):**
 
 ```lm2
-document\matrix\matio\Mat_SizeOfClass(class_type := input_class_type)
+document\matrix\matio\Mat_SizeOfClass(input_class_type)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -799,10 +793,10 @@ document\matrix\matio\Mat_SizeOfClass(class_type := input_class_type)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `matvar_t *` | pointer на переменную Structure MAT |
-| `fieldname` | `const char *` | Имя добавляемого field |
+| `matvar` | `@c.matvar_t` | pointer на переменную Structure MAT |
+| `fieldname` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя добавляемого field |
 
 ```c
 EXTERN int Mat_VarAddStructField ( matvar_t * matvar , const char * fieldname )
@@ -816,10 +810,10 @@ EXTERN int Mat_VarAddStructField ( matvar_t * matvar , const char * fieldname )
 
 устарело: вместо этого используйте Mat_VarAddStructField2.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarAddStructField`](../document.lm2#L63241):**
 
 ```lm2
-document\matrix\matio\Mat_VarAddStructField(matvar := input_matvar; fieldname := input_fieldname)
+document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -844,7 +838,7 @@ MAT переменные function
 
 **Native result:** `EXTERN matvar_t *`.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarCalloc`](../document.lm2#L63312):**
 
 ```lm2
 document\matrix\matio\Mat_VarCalloc()
@@ -860,14 +854,14 @@ document\matrix\matio\Mat_VarCalloc()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | Имя создаваемой переменной |
-| `class_type` | `enum matio_classes` | type class переменной в Matlab (один из class mx) |
-| `data_type` | `enum matio_types` | datatype переменной (один из type MAT_T_) |
+| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя создаваемой переменной |
+| `class_type` | `c.lmx_knowledge_extra_matio_enum_matio_classes_97adcd2a6f` | type class переменной в Matlab (один из class mx) |
+| `data_type` | `c.lmx_knowledge_extra_matio_enum_matio_types_a7e382fc44` | datatype переменной (один из type MAT_T_) |
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const size_t *` | array размерностей переменной ранга размера |
-| `data` | `const void *` | pointer на данные |
+| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | array размерностей переменной ранга размера |
+| `data` | `c.lmx_knowledge_extra_matio_readonly_void_ab4e030e2f` | pointer на данные |
 | `opt` | `int` | 0, или поразрядно, или из следующих вариантов: - MAT_F_DONT_COPY_DATA, чтобы просто использовать pointer на данные, а не копировать сами данные. Обратите внимание, что pointer не должен освобождаться, пока вы не закончите работу с переменной mat.  function Mat_VarFree не освобождает данные, созданные с помощью MAT_F_DONT_COPY_DATA, поэтому освободите их самостоятельно. - MAT_F_COMPLEX, чтобы указать, что данные являются сложными.  Переменная данных должна быть pointer на type mat_complex_split_t. - MAT_F_GLOBAL, чтобы назначить переменную как глобальную переменную. - MAT_F_LOGICAL, чтобы указать, что это логическая переменная. |
 
 ```c
@@ -918,10 +912,10 @@ matvar_t * .
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarCreate`](../document.lm2#L62704):**
 
 ```lm2
-document\matrix\matio\Mat_VarCreate(name := input_name; class_type := input_class_type; data_type := input_data_type; rank := input_rank; dims := input_dims; data := input_data; opt := input_opt)
+document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -934,12 +928,12 @@ document\matrix\matio\Mat_VarCreate(name := input_name; class_type := input_clas
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | Имя создаваемой структурной переменной |
+| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя создаваемой структурной переменной |
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const size_t *` | array размерностей переменной ранга размера |
-| `fields` | `const char * const *` | array имен полей `nfields` |
+| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | array размерностей переменной ранга размера |
+| `fields` | `c.lmx_knowledge_extra_matio_readonly_char_const_88fc9306c6` | array имен полей `nfields` |
 | `nfields` | `unsigned` | Количество field в structure |
 
 ```c
@@ -950,10 +944,10 @@ EXTERN MATIO_DEPRECATED matvar_t * Mat_VarCreateStruct ( const char * name , int
 
 **Результат:** pointer на переменную новой structure MATLAB в случае успеха, NULL в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarCreateStruct`](../document.lm2#L62788):**
 
 ```lm2
-document\matrix\matio\Mat_VarCreateStruct(name := input_name; rank := input_rank; dims := input_dims; fields := input_fields; nfields := input_nfields)
+document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -966,12 +960,12 @@ document\matrix\matio\Mat_VarCreateStruct(name := input_name; rank := input_rank
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `const char *` | Имя создаваемой структурной переменной |
+| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя создаваемой структурной переменной |
 | `rank` | `int` | Ранг переменной |
-| `dims` | `const size_t *` | array размерностей переменной ранга размера |
-| `fields` | `const char * const *` | NULL-заканчивающийся array имен полей |
+| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | array размерностей переменной ранга размера |
+| `fields` | `c.lmx_knowledge_extra_matio_readonly_char_const_88fc9306c6` | NULL-заканчивающийся array имен полей |
 
 ```c
 EXTERN matvar_t * Mat_VarCreateStruct2 ( const char * name , int rank , const size_t * dims , const char * const * fields )
@@ -981,10 +975,10 @@ EXTERN matvar_t * Mat_VarCreateStruct2 ( const char * name , int rank , const si
 
 **Результат:** pointer на переменную новой structure MATLAB в случае успеха, NULL в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarCreateStruct2`](../document.lm2#L62768):**
 
 ```lm2
-document\matrix\matio\Mat_VarCreateStruct2(name := input_name; rank := input_rank; dims := input_dims; fields := input_fields)
+document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -997,10 +991,10 @@ document\matrix\matio\Mat_VarCreateStruct2(name := input_name; rank := input_ran
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | pointer на файловую structure mat_t |
-| `name` | `const char *` | Имя переменной, которую нужно удалить |
+| `mat` | `@c.mat_t` | pointer на файловую structure mat_t |
+| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя переменной, которую нужно удалить |
 
 ```c
 EXTERN int Mat_VarDelete ( mat_t * mat , const char * name )
@@ -1010,10 +1004,10 @@ EXTERN int Mat_VarDelete ( mat_t * mat , const char * name )
 
 **Результат:** 0 об успехе
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarDelete`](../document.lm2#L63073):**
 
 ```lm2
-document\matrix\matio\Mat_VarDelete(mat := input_mat; name := input_name)
+document\matrix\matio\Mat_VarDelete(input_mat input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1026,9 +1020,9 @@ document\matrix\matio\Mat_VarDelete(mat := input_mat; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `const matvar_t *` | pointer на structure matvar_t, которую нужно продублировать |
+| `in` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на structure matvar_t, которую нужно продублировать |
 | `opt` | `int` | 0 выполняет неглубокий дубликат и присваивает только pointer данных дублированному array.  1 выполнит глубокое дублирование и фактически дублирует содержимое данных.  Предупреждение. Если вы выполните поверхностное копирование и освободите обе structure, данные будут освобождены дважды, а memory будет повреждена.  Это может быть исправлено в более поздней версии. |
 
 ```c
@@ -1041,10 +1035,10 @@ EXTERN matvar_t * Mat_VarDuplicate ( const matvar_t * in , int opt )
 
 **Результат:** pointer на дублированную structure matvar_t.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarDuplicate`](../document.lm2#L62895):**
 
 ```lm2
-document\matrix\matio\Mat_VarDuplicate(in := input_in; opt := input_opt)
+document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1057,9 +1051,9 @@ document\matrix\matio\Mat_VarDuplicate(in := input_in; opt := input_opt)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `matvar_t *` | pointer на structure matvar_t |
+| `matvar` | `@c.matvar_t` | pointer на structure matvar_t |
 
 ```c
 EXTERN void Mat_VarFree ( matvar_t * matvar )
@@ -1071,10 +1065,10 @@ EXTERN void Mat_VarFree ( matvar_t * matvar )
 
 **Native result:** `EXTERN void`.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarFree`](../document.lm2#L63360):**
 
 ```lm2
-document\matrix\matio\Mat_VarFree(matvar := input_matvar)
+document\matrix\matio\Mat_VarFree(input_matvar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1087,9 +1081,9 @@ document\matrix\matio\Mat_VarFree(matvar := input_matvar)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `const matvar_t *` | pointer на переменную MAT Cell Array |
+| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на переменную MAT Cell Array |
 | `index` | `int` | линейный index возвращаемой ячейки |
 
 ```c
@@ -1103,10 +1097,10 @@ EXTERN matvar_t * Mat_VarGetCell ( const matvar_t * matvar , int index )
 
 **Результат:** pointer на field array ячеек в случае успеха, NULL в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarGetCell`](../document.lm2#L62908):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetCell(matvar := input_matvar; index := input_index)
+document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1119,12 +1113,12 @@ document\matrix\matio\Mat_VarGetCell(matvar := input_matvar; index := input_inde
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `const matvar_t *` | Переменная Matlab Cell Array |
-| `start` | `const int *` | вектор ранга длины с начальными координатами относительно 0 для каждого измерения. |
-| `stride` | `const int *` | вектор ранга длины с stride для каждого измерения. |
-| `edge` | `const int *` | вектор ранга длины с количеством элементов для чтения в каждом измерении. |
+| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Переменная Matlab Cell Array |
+| `start` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | вектор ранга длины с начальными координатами относительно 0 для каждого измерения. |
+| `stride` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | вектор ранга длины с stride для каждого измерения. |
+| `edge` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | вектор ранга длины с количеством элементов для чтения в каждом измерении. |
 
 ```c
 EXTERN matvar_t * * Mat_VarGetCells ( const matvar_t * matvar , const int * start , const int * stride , const int * edge )
@@ -1139,10 +1133,10 @@ EXTERN matvar_t * * Mat_VarGetCells ( const matvar_t * matvar , const int * star
 
 **Результат:** array pointer на ячейки
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarGetCells`](../document.lm2#L62842):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetCells(matvar := input_matvar; start := input_start; stride := input_stride; edge := input_edge)
+document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1155,9 +1149,9 @@ document\matrix\matio\Mat_VarGetCells(matvar := input_matvar; start := input_sta
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `const matvar_t *` | Переменная Matlab Cell Array |
+| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Переменная Matlab Cell Array |
 | `start` | `int` | стартовый index |
 | `stride` | `int` | шагать |
 | `edge` | `int` | Количество ячеек, которое нужно получить |
@@ -1174,10 +1168,10 @@ EXTERN matvar_t * * Mat_VarGetCellsLinear ( const matvar_t * matvar , int start 
 
 **Результат:** array pointer на ячейки
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarGetCellsLinear`](../document.lm2#L62938):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetCellsLinear(matvar := input_matvar; start := input_start; stride := input_stride; edge := input_edge)
+document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1190,9 +1184,9 @@ document\matrix\matio\Mat_VarGetCellsLinear(matvar := input_matvar; start := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `const matvar_t *` | pointer на structure matvar_t |
+| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на structure matvar_t |
 
 ```c
 EXTERN const char * Mat_VarGetClassName ( const matvar_t * matvar )
@@ -1202,10 +1196,10 @@ EXTERN const char * Mat_VarGetClassName ( const matvar_t * matvar )
 
 **Результат:** string имени class или NULL, если это не переменная MCOS.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarGetClassName`](../document.lm2#L62619):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetClassName(matvar := input_matvar)
+document\matrix\matio\Mat_VarGetClassName(input_matvar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1218,9 +1212,9 @@ document\matrix\matio\Mat_VarGetClassName(matvar := input_matvar)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `const matvar_t *` | structure переменной Matlab |
+| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | structure переменной Matlab |
 
 ```c
 EXTERN unsigned Mat_VarGetNumberOfFields ( const matvar_t * matvar )
@@ -1232,10 +1226,10 @@ EXTERN unsigned Mat_VarGetNumberOfFields ( const matvar_t * matvar )
 
 **Результат:** Количество field
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarGetNumberOfFields`](../document.lm2#L62641):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetNumberOfFields(matvar := input_matvar)
+document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1248,9 +1242,9 @@ document\matrix\matio\Mat_VarGetNumberOfFields(matvar := input_matvar)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `const matvar_t *` | переменная Matlab |
+| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | переменная Matlab |
 
 ```c
 EXTERN size_t Mat_VarGetSize ( const matvar_t * matvar )
@@ -1260,10 +1254,10 @@ EXTERN size_t Mat_VarGetSize ( const matvar_t * matvar )
 
 **Результат:** размер переменной в byte или 0 в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarGetSize`](../document.lm2#L62630):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetSize(matvar := input_matvar)
+document\matrix\matio\Mat_VarGetSize(input_matvar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1276,10 +1270,10 @@ document\matrix\matio\Mat_VarGetSize(matvar := input_matvar)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `const matvar_t *` | pointer на переменную Structure MAT |
-| `name_or_index` | `void *` | Имя field или index field, относительный к 1. Если index используется, он должен быть адресом integer переменной, значением которой является номер index. |
+| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на переменную Structure MAT |
+| `name_or_index` | `@` | Имя field или index field, относительный к 1. Если index используется, он должен быть адресом integer переменной, значением которой является номер index. |
 | `opt` | `int` | MAT_BY_NAME, если name_or_index — это имя, или MAT_BY_INDEX, если index был передан. |
 | `index` | `int` | линейный index structure для нахождения field |
 
@@ -1293,10 +1287,10 @@ EXTERN matvar_t * Mat_VarGetStructField ( const matvar_t * matvar , void * name_
 
 **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarGetStructField`](../document.lm2#L62977):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetStructField(matvar := input_matvar; name_or_index := input_name_or_index; opt := input_opt; index := input_index)
+document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1309,9 +1303,9 @@ document\matrix\matio\Mat_VarGetStructField(matvar := input_matvar; name_or_inde
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `const matvar_t *` | pointer на переменную Structure MAT |
+| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на переменную Structure MAT |
 | `field_index` | `size_t` | 0 — относительный index field. |
 | `index` | `size_t` | линейный index array structure |
 
@@ -1325,10 +1319,10 @@ EXTERN matvar_t * Mat_VarGetStructFieldByIndex ( const matvar_t * matvar , size_
 
 **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarGetStructFieldByIndex`](../document.lm2#L62993):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetStructFieldByIndex(matvar := input_matvar; field_index := input_field_index; index := input_index)
+document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1341,10 +1335,10 @@ document\matrix\matio\Mat_VarGetStructFieldByIndex(matvar := input_matvar; field
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `const matvar_t *` | pointer на переменную Structure MAT |
-| `field_name` | `const char *` | Имя field structure |
+| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на переменную Structure MAT |
+| `field_name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя field structure |
 | `index` | `size_t` | линейный index array structure |
 
 ```c
@@ -1357,10 +1351,10 @@ EXTERN matvar_t * Mat_VarGetStructFieldByName ( const matvar_t * matvar , const 
 
 **Результат:** pointer на field structure в случае успеха, NULL в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarGetStructFieldByName`](../document.lm2#L62878):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetStructFieldByName(matvar := input_matvar; field_name := input_field_name; index := input_index)
+document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1373,9 +1367,9 @@ document\matrix\matio\Mat_VarGetStructFieldByName(matvar := input_matvar; field_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `const matvar_t *` | structure переменной Matlab |
+| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | structure переменной Matlab |
 
 ```c
 EXTERN char * const * Mat_VarGetStructFieldnames ( const matvar_t * matvar )
@@ -1387,10 +1381,10 @@ EXTERN char * const * Mat_VarGetStructFieldnames ( const matvar_t * matvar )
 
 **Результат:** array имен полей
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarGetStructFieldnames`](../document.lm2#L62608):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetStructFieldnames(matvar := input_matvar)
+document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1403,12 +1397,12 @@ document\matrix\matio\Mat_VarGetStructFieldnames(matvar := input_matvar)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `const matvar_t *` | structure переменной Matlab |
-| `start` | `const int *` | вектор ранга длины с начальными координатами относительно 0 для каждого измерения. |
-| `stride` | `const int *` | вектор ранга длины с stride для каждого измерения. |
-| `edge` | `const int *` | вектор ранга длины с количеством элементов для чтения в каждом измерении. |
+| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | structure переменной Matlab |
+| `start` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | вектор ранга длины с начальными координатами относительно 0 для каждого измерения. |
+| `stride` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | вектор ранга длины с stride для каждого измерения. |
+| `edge` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | вектор ранга длины с количеством элементов для чтения в каждом измерении. |
 | `copy_fields` | `int` | 1, чтобы скопировать field, 0, чтобы просто установить на них pointer. |
 
 ```c
@@ -1423,10 +1417,10 @@ EXTERN matvar_t * Mat_VarGetStructs ( const matvar_t * matvar , const int * star
 
 **Результат:** Новый array structure с field, индексированными от `matvar.`.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarGetStructs`](../document.lm2#L62862):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetStructs(matvar := input_matvar; start := input_start; stride := input_stride; edge := input_edge; copy_fields := input_copy_fields)
+document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1439,9 +1433,9 @@ document\matrix\matio\Mat_VarGetStructs(matvar := input_matvar; start := input_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `const matvar_t *` | structure переменной Matlab |
+| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | structure переменной Matlab |
 | `start` | `int` | стартовый index (0-относительно) |
 | `stride` | `int` | stride (1 считывает последовательные элементы) |
 | `edge` | `int` | Количество элементов для чтения |
@@ -1458,10 +1452,10 @@ EXTERN matvar_t * Mat_VarGetStructsLinear ( const matvar_t * matvar , int start 
 
 **Результат:** Новая structure с field, проиндексированными из matvar.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarGetStructsLinear`](../document.lm2#L62958):**
 
 ```lm2
-document\matrix\matio\Mat_VarGetStructsLinear(matvar := input_matvar; start := input_start; stride := input_stride; edge := input_edge; copy_fields := input_copy_fields)
+document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1474,9 +1468,9 @@ document\matrix\matio\Mat_VarGetStructsLinear(matvar := input_matvar; start := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `const matvar_t *` | pointer на structure matvar_t |
+| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer на structure matvar_t |
 | `printdata` | `int` | установите значение 1, если данные переменных должны быть напечатаны, иначе 0 |
 
 ```c
@@ -1489,10 +1483,10 @@ EXTERN void Mat_VarPrint ( const matvar_t * matvar , int printdata )
 
 **Native result:** `EXTERN void`.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarPrint`](../document.lm2#L62920):**
 
 ```lm2
-document\matrix\matio\Mat_VarPrint(matvar := input_matvar; printdata := input_printdata)
+document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1505,10 +1499,10 @@ document\matrix\matio\Mat_VarPrint(matvar := input_matvar; printdata := input_pr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | pointer на файл MAT. |
-| `name` | `const char *` | Имя переменной для чтения |
+| `mat` | `@c.mat_t` | pointer на файл MAT. |
+| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя переменной для чтения |
 
 ```c
 EXTERN matvar_t * Mat_VarRead ( mat_t * mat , const char * name )
@@ -1520,10 +1514,10 @@ EXTERN matvar_t * Mat_VarRead ( mat_t * mat , const char * name )
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarRead`](../document.lm2#L63086):**
 
 ```lm2
-document\matrix\matio\Mat_VarRead(mat := input_mat; name := input_name)
+document\matrix\matio\Mat_VarRead(input_mat input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1536,14 +1530,14 @@ document\matrix\matio\Mat_VarRead(mat := input_mat; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | MAT файл для чтения данных. |
-| `matvar` | `matvar_t *` | MAT информация о переменной |
-| `data` | `void *` | pointer для хранения данных (должен быть предварительно выделен) |
-| `start` | `const int *` | array стартовых index |
-| `stride` | `const int *` | stride данных |
-| `edge` | `const int *` | array, определяющий число для чтения в каждом направлении |
+| `mat` | `@c.mat_t` | MAT файл для чтения данных. |
+| `matvar` | `@c.matvar_t` | MAT информация о переменной |
+| `data` | `@` | pointer для хранения данных (должен быть предварительно выделен) |
+| `start` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array стартовых index |
+| `stride` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | stride данных |
+| `edge` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array, определяющий число для чтения в каждом направлении |
 
 ```c
 EXTERN int Mat_VarReadData ( mat_t * mat , matvar_t * matvar , void * data , const int * start , const int * stride , const int * edge )
@@ -1555,10 +1549,10 @@ EXTERN int Mat_VarReadData ( mat_t * mat , matvar_t * matvar , void * data , con
 
 **Результат:** 0 об успехе
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarReadData`](../document.lm2#L63191):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadData(mat := input_mat; matvar := input_matvar; data := input_data; start := input_start; stride := input_stride; edge := input_edge)
+document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1571,10 +1565,10 @@ document\matrix\matio\Mat_VarReadData(mat := input_mat; matvar := input_matvar; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | pointer файловой structure Matlab MAT |
-| `matvar` | `matvar_t *` | Переменная, данные которой необходимо прочитать |
+| `mat` | `@c.mat_t` | pointer файловой structure Matlab MAT |
+| `matvar` | `@c.matvar_t` | Переменная, данные которой необходимо прочитать |
 
 ```c
 EXTERN int Mat_VarReadDataAll ( mat_t * mat , matvar_t * matvar )
@@ -1586,10 +1580,10 @@ EXTERN int Mat_VarReadDataAll ( mat_t * mat , matvar_t * matvar )
 
 **Результат:** ненулевое значение в случае ошибки
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarReadDataAll`](../document.lm2#L63133):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadDataAll(mat := input_mat; matvar := input_matvar)
+document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1602,11 +1596,11 @@ document\matrix\matio\Mat_VarReadDataAll(mat := input_mat; matvar := input_matva
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | MAT файл для чтения данных. |
-| `matvar` | `matvar_t *` | MAT информация о переменной |
-| `data` | `void *` | pointer для хранения данных (должен быть предварительно выделен) |
+| `mat` | `@c.mat_t` | MAT файл для чтения данных. |
+| `matvar` | `@c.matvar_t` | MAT информация о переменной |
+| `data` | `@` | pointer для хранения данных (должен быть предварительно выделен) |
 | `start` | `int` | стартовый index |
 | `stride` | `int` | stride данных |
 | `edge` | `int` | количество элементов для чтения |
@@ -1621,10 +1615,10 @@ EXTERN int Mat_VarReadDataLinear ( mat_t * mat , matvar_t * matvar , void * data
 
 **Результат:** 0 об успехе
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarReadDataLinear`](../document.lm2#L63213):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadDataLinear(mat := input_mat; matvar := input_matvar; data := input_data; start := input_start; stride := input_stride; edge := input_edge)
+document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1637,10 +1631,10 @@ document\matrix\matio\Mat_VarReadDataLinear(mat := input_mat; matvar := input_ma
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | pointer на файл MAT. |
-| `name` | `const char *` | Имя переменной для чтения |
+| `mat` | `@c.mat_t` | pointer на файл MAT. |
+| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя переменной для чтения |
 
 ```c
 EXTERN matvar_t * Mat_VarReadInfo ( mat_t * mat , const char * name )
@@ -1652,10 +1646,10 @@ EXTERN matvar_t * Mat_VarReadInfo ( mat_t * mat , const char * name )
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarReadInfo`](../document.lm2#L63094):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadInfo(mat := input_mat; name := input_name)
+document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1668,9 +1662,9 @@ document\matrix\matio\Mat_VarReadInfo(mat := input_mat; name := input_name)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | pointer на файл MAT. |
+| `mat` | `@c.mat_t` | pointer на файл MAT. |
 
 ```c
 EXTERN matvar_t * Mat_VarReadNext ( mat_t * mat )
@@ -1682,10 +1676,10 @@ EXTERN matvar_t * Mat_VarReadNext ( mat_t * mat )
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarReadNext`](../document.lm2#L63342):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadNext(mat := input_mat)
+document\matrix\matio\Mat_VarReadNext(input_mat)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1698,9 +1692,9 @@ document\matrix\matio\Mat_VarReadNext(mat := input_mat)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | pointer на файл MAT. |
+| `mat` | `@c.mat_t` | pointer на файл MAT. |
 
 ```c
 EXTERN matvar_t * Mat_VarReadNextInfo ( mat_t * mat )
@@ -1712,10 +1706,10 @@ EXTERN matvar_t * Mat_VarReadNextInfo ( mat_t * mat )
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarReadNextInfo`](../document.lm2#L63349):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadNextInfo(mat := input_mat)
+document\matrix\matio\Mat_VarReadNextInfo(input_mat)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1728,11 +1722,11 @@ document\matrix\matio\Mat_VarReadNextInfo(mat := input_mat)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | pointer на файл MAT. |
-| `pred` | `mat_iter_pred_t` | callback пользователя |
-| `user_data` | `const void *` | Пользовательские данные, которые будут переданы в callback |
+| `mat` | `@c.mat_t` | pointer на файл MAT. |
+| `pred` | `c.mat_iter_pred_t` | callback пользователя |
+| `user_data` | `c.lmx_knowledge_extra_matio_readonly_void_ab4e030e2f` | Пользовательские данные, которые будут переданы в callback |
 
 ```c
 EXTERN matvar_t * Mat_VarReadNextInfoPredicate ( mat_t * mat , mat_iter_pred_t pred , const void * user_data )
@@ -1746,10 +1740,10 @@ EXTERN matvar_t * Mat_VarReadNextInfoPredicate ( mat_t * mat , mat_iter_pred_t p
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarReadNextInfoPredicate`](../document.lm2#L63110):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadNextInfoPredicate(mat := input_mat; pred := input_pred; user_data := input_user_data)
+document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1762,11 +1756,11 @@ document\matrix\matio\Mat_VarReadNextInfoPredicate(mat := input_mat; pred := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | pointer на файл MAT. |
-| `pred` | `mat_iter_pred_t` | Параметр исходного C-объявления. |
-| `user_data` | `const void *` | Параметр исходного C-объявления. |
+| `mat` | `@c.mat_t` | pointer на файл MAT. |
+| `pred` | `c.mat_iter_pred_t` | — |
+| `user_data` | `c.lmx_knowledge_extra_matio_readonly_void_ab4e030e2f` | — |
 
 ```c
 EXTERN matvar_t * Mat_VarReadNextPredicate ( mat_t * mat , mat_iter_pred_t pred , const void * user_data )
@@ -1779,10 +1773,10 @@ EXTERN matvar_t * Mat_VarReadNextPredicate ( mat_t * mat , mat_iter_pred_t pred 
 
 **Результат:** pointer на structure `matvar_t`, содержащую информацию о переменной MAT.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarReadNextPredicate`](../document.lm2#L63119):**
 
 ```lm2
-document\matrix\matio\Mat_VarReadNextPredicate(mat := input_mat; pred := input_pred; user_data := input_user_data)
+document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1795,11 +1789,11 @@ document\matrix\matio\Mat_VarReadNextPredicate(mat := input_mat; pred := input_p
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `matvar_t *` | pointer на переменную array ячеек |
+| `matvar` | `@c.matvar_t` | pointer на переменную array ячеек |
 | `index` | `int` | 0 — относительный линейный index устанавливаемой ячейки. |
-| `cell` | `matvar_t *` | pointer на ячейку для установки |
+| `cell` | `@c.matvar_t` | pointer на ячейку для установки |
 
 ```c
 EXTERN matvar_t * Mat_VarSetCell ( matvar_t * matvar , int index , matvar_t * cell )
@@ -1811,10 +1805,10 @@ EXTERN matvar_t * Mat_VarSetCell ( matvar_t * matvar , int index , matvar_t * ce
 
 **Результат:** pointer на предыдущий элемент ячейки или NULL, если предыдущего элемента ячейки не было или произошла ошибка.
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarSetCell`](../document.lm2#L63275):**
 
 ```lm2
-document\matrix\matio\Mat_VarSetCell(matvar := input_matvar; index := input_index; cell := input_cell)
+document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1827,12 +1821,12 @@ document\matrix\matio\Mat_VarSetCell(matvar := input_matvar; index := input_inde
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `matvar_t *` | pointer на переменную structure MAT |
+| `matvar` | `@c.matvar_t` | pointer на переменную structure MAT |
 | `field_index` | `size_t` | 0 — относительный index field. |
 | `index` | `size_t` | линейный index array structure |
-| `field` | `matvar_t *` | Новая переменная field |
+| `field` | `@c.matvar_t` | Новая переменная field |
 
 ```c
 EXTERN matvar_t * Mat_VarSetStructFieldByIndex ( matvar_t * matvar , size_t field_index , size_t index , matvar_t * field )
@@ -1844,10 +1838,10 @@ EXTERN matvar_t * Mat_VarSetStructFieldByIndex ( matvar_t * matvar , size_t fiel
 
 **Результат:** pointer на предыдущее field (NULL, если предыдущего field нет)
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarSetStructFieldByIndex`](../document.lm2#L63293):**
 
 ```lm2
-document\matrix\matio\Mat_VarSetStructFieldByIndex(matvar := input_matvar; field_index := input_field_index; index := input_index; field := input_field)
+document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1860,12 +1854,12 @@ document\matrix\matio\Mat_VarSetStructFieldByIndex(matvar := input_matvar; field
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matvar` | `matvar_t *` | pointer на переменную Structure MAT |
-| `field_name` | `const char *` | Имя field structure |
+| `matvar` | `@c.matvar_t` | pointer на переменную Structure MAT |
+| `field_name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Имя field structure |
 | `index` | `size_t` | линейный index array structure |
-| `field` | `matvar_t *` | Новая переменная field |
+| `field` | `@c.matvar_t` | Новая переменная field |
 
 ```c
 EXTERN matvar_t * Mat_VarSetStructFieldByName ( matvar_t * matvar , const char * field_name , size_t index , matvar_t * field )
@@ -1877,10 +1871,10 @@ EXTERN matvar_t * Mat_VarSetStructFieldByName ( matvar_t * matvar , const char *
 
 **Результат:** pointer на предыдущее field (NULL, если предыдущего field нет)
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarSetStructFieldByName`](../document.lm2#L63259):**
 
 ```lm2
-document\matrix\matio\Mat_VarSetStructFieldByName(matvar := input_matvar; field_name := input_field_name; index := input_index; field := input_field)
+document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1893,11 +1887,11 @@ document\matrix\matio\Mat_VarSetStructFieldByName(matvar := input_matvar; field_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | MAT файл для записи. |
-| `matvar` | `matvar_t *` | MAT переменная информация для записи |
-| `compress` | `enum matio_compression` | Сжимать или нет данные (действительно только для файлов и переменных версий 5 и 7.3 MAT  и переменных с числовыми данными) |
+| `mat` | `@c.mat_t` | MAT файл для записи. |
+| `matvar` | `@c.matvar_t` | MAT переменная информация для записи |
+| `compress` | `c.lmx_knowledge_extra_matio_enum_matio_compression_9b4ee9c285` | Сжимать или нет данные (действительно только для файлов и переменных версий 5 и 7.3 MAT  и переменных с числовыми данными) |
 
 ```c
 EXTERN int Mat_VarWrite ( mat_t * mat , matvar_t * matvar , enum matio_compression compress )
@@ -1910,10 +1904,10 @@ EXTERN int Mat_VarWrite ( mat_t * mat , matvar_t * matvar , enum matio_compressi
 
 **Результат:** 0 об успехе
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarWrite`](../document.lm2#L63150):**
 
 ```lm2
-document\matrix\matio\Mat_VarWrite(mat := input_mat; matvar := input_matvar; compress := input_compress)
+document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1926,11 +1920,11 @@ document\matrix\matio\Mat_VarWrite(mat := input_mat; matvar := input_matvar; com
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `mat_t *` | MAT файл для записи. |
-| `matvar` | `matvar_t *` | MAT переменная информация для записи |
-| `compress` | `enum matio_compression` | Сжимать или нет данные (действительно только для файлов и переменных версии 7.3 MAT  с числовыми данными) |
+| `mat` | `@c.mat_t` | MAT файл для записи. |
+| `matvar` | `@c.matvar_t` | MAT переменная информация для записи |
+| `compress` | `c.lmx_knowledge_extra_matio_enum_matio_compression_9b4ee9c285` | Сжимать или нет данные (действительно только для файлов и переменных версии 7.3 MAT  с числовыми данными) |
 | `dim` | `int` | измерение для добавления данных (действительно только для файлов версии 7.3 MAT  и переменных с числовыми данными) |
 
 ```c
@@ -1943,10 +1937,10 @@ EXTERN int Mat_VarWriteAppend ( mat_t * mat , matvar_t * matvar , enum matio_com
 
 **Результат:** 0 об успехе
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarWriteAppend`](../document.lm2#L63169):**
 
 ```lm2
-document\matrix\matio\Mat_VarWriteAppend(mat := input_mat; matvar := input_matvar; compress := input_compress; dim := input_dim)
+document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1959,14 +1953,14 @@ document\matrix\matio\Mat_VarWriteAppend(mat := input_mat; matvar := input_matva
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `const mat_t *` | MAT файл для записи. |
-| `matvar` | `matvar_t *` | MAT переменная информация для записи |
-| `data` | `void *` | pointer на данные для записи |
-| `start` | `const int *` | array стартовых index |
-| `stride` | `const int *` | stride данных |
-| `edge` | `const int *` | array, определяющий число для чтения в каждом направлении |
+| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | MAT файл для записи. |
+| `matvar` | `@c.matvar_t` | MAT переменная информация для записи |
+| `data` | `@` | pointer на данные для записи |
+| `start` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array стартовых index |
+| `stride` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | stride данных |
+| `edge` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array, определяющий число для чтения в каждом направлении |
 
 ```c
 EXTERN int Mat_VarWriteData ( const mat_t * mat , matvar_t * matvar , void * data , const int * start , const int * stride , const int * edge )
@@ -1981,10 +1975,10 @@ EXTERN int Mat_VarWriteData ( const mat_t * mat , matvar_t * matvar , void * dat
 устарел:
 см.: Mat_VarWrite/Mat_VarWriteAppend
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarWriteData`](../document.lm2#L62810):**
 
 ```lm2
-document\matrix\matio\Mat_VarWriteData(mat := input_mat; matvar := input_matvar; data := input_data; start := input_start; stride := input_stride; edge := input_edge)
+document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1997,10 +1991,10 @@ document\matrix\matio\Mat_VarWriteData(mat := input_mat; matvar := input_matvar;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mat` | `const mat_t *` | MAT файл для записи. |
-| `matvar` | `matvar_t *` | MAT переменная информация для записи |
+| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | MAT файл для записи. |
+| `matvar` | `@c.matvar_t` | MAT переменная информация для записи |
 
 ```c
 EXTERN int Mat_VarWriteInfo ( const mat_t * mat , matvar_t * matvar )
@@ -2016,10 +2010,10 @@ EXTERN int Mat_VarWriteInfo ( const mat_t * mat , matvar_t * matvar )
 устарел:
 см.: Mat_VarWrite/Mat_VarWriteAppend
 
-**Форма вызова:**
+**Форма вызова [`Mat_VarWriteInfo`](../document.lm2#L62824):**
 
 ```lm2
-document\matrix\matio\Mat_VarWriteInfo(mat := input_mat; matvar := input_matvar)
+document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2032,13 +2026,13 @@ document\matrix\matio\Mat_VarWriteInfo(mat := input_mat; matvar := input_matvar)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `level` | `int` | Параметр исходного C-объявления. |
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `level` | `int` | Уровень подробности вывода. |
+| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Формат message. |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 EXTERN int Mat_VerbMessage ( int level , const char * format , ... ) MATIO_FORMATATTR_PRINTF2
@@ -2046,11 +2040,9 @@ EXTERN int Mat_VerbMessage ( int level , const char * format , ... ) MATIO_FORMA
 
 **Native result:** `EXTERN int`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `Mat_VerbMessage`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [matio.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L267)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [matio.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L267) · [io.c:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L354) · [io.c:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L353)
 
 
 <a id="method-capi_73704d8df1bc3a3e"></a>
@@ -2058,12 +2050,12 @@ EXTERN int Mat_VerbMessage ( int level , const char * format , ... ) MATIO_FORMA
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `const char *` | Параметр исходного C-объявления. |
-| `varargs` | `...` | Параметр исходного C-объявления. |
+| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Format string в формате printf. |
+| `varargs` | `[]lmx` | — |
 
-Дополнительные аргументы variadic; требуется конкретная native specialization.
+Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
 
 ```c
 EXTERN void Mat_Warning ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
@@ -2071,8 +2063,6 @@ EXTERN void Mat_Warning ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 **Native result:** `EXTERN void`.
 
-**Форма вызова:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+**Форма вызова `Mat_Warning`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-Источник: [matio.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L268)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [matio.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L268) · [io.c:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L487)

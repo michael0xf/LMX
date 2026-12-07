@@ -4,16 +4,18 @@ Pinned source version: `9.4.4`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_f5f553635dd4a66a"></a>
 ## `llhttp__internal_execute`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `llhttp__internal_t *` | Parameter of the source C declaration. |
-| `p` | `const char *` | Parameter of the source C declaration. |
-| `endp` | `const char *` | Parameter of the source C declaration. |
+| `s` | `@c.llhttp__internal_t` | — |
+| `p` | `c.lmx_http_parser_llhttp_readonly_char_47ed466043` | — |
+| `endp` | `c.lmx_http_parser_llhttp_readonly_char_47ed466043` | — |
 
 ```c
 int llhttp__internal_execute ( llhttp__internal_t * s , const char * p , const char * endp )
@@ -21,10 +23,10 @@ int llhttp__internal_execute ( llhttp__internal_t * s , const char * p , const c
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`llhttp__internal_execute`](../net.lm2#L14912):**
 
 ```lm2
-net\http\llhttp\llhttp__internal_execute(s := input_s; p := input_p; endp := input_endp)
+net\http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -39,9 +41,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `llhttp__internal_t *` | Parameter of the source C declaration. |
+| `s` | `@c.llhttp__internal_t` | — |
 
 ```c
 int llhttp__internal_init ( llhttp__internal_t * s )
@@ -49,10 +51,10 @@ int llhttp__internal_init ( llhttp__internal_t * s )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`llhttp__internal_init`](../net.lm2#L15047):**
 
 ```lm2
-net\http\llhttp\llhttp__internal_init(s := input_s)
+net\http\llhttp\llhttp__internal_init(input_s)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -67,9 +69,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `llhttp_type_t` | Parameter of the source C declaration. |
+| `type` | `c.llhttp_type_t` | — |
 
 ```c
 LLHTTP_EXPORT llhttp_t * llhttp_alloc ( llhttp_type_t type )
@@ -77,10 +79,10 @@ LLHTTP_EXPORT llhttp_t * llhttp_alloc ( llhttp_type_t type )
 
 **Native result:** `llhttp_t *`.
 
-**Call shape:**
+**Call shape [`llhttp_alloc`](../net.lm2#L14853):**
 
 ```lm2
-net\http\llhttp\llhttp_alloc(type := input_type)
+net\http\llhttp\llhttp_alloc(input_type)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -95,9 +97,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `err` | `llhttp_errno_t` | Parameter of the source C declaration. |
+| `err` | `c.llhttp_errno_t` | — |
 
 ```c
 LLHTTP_EXPORT const char * llhttp_errno_name ( llhttp_errno_t err )
@@ -107,10 +109,10 @@ Returns textual name of error code
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`llhttp_errno_name`](../net.lm2#L14821):**
 
 ```lm2
-net\http\llhttp\llhttp_errno_name(err := input_err)
+net\http\llhttp\llhttp_errno_name(input_err)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -123,11 +125,11 @@ Source: [llhttp.h:757](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `data` | `const char *` | Parameter of the source C declaration. |
-| `len` | `size_t` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `data` | `c.lmx_http_parser_llhttp_readonly_char_47ed466043` | — |
+| `len` | `size_t` | — |
 
 ```c
 LLHTTP_EXPORT llhttp_errno_t llhttp_execute ( llhttp_t * parser , const char * data , size_t len )
@@ -150,10 +152,10 @@ is called.
 
 **Native result:** `llhttp_errno_t`.
 
-**Call shape:**
+**Call shape [`llhttp_execute`](../net.lm2#L14954):**
 
 ```lm2
-net\http\llhttp\llhttp_execute(parser := input_parser; data := input_data; len := input_len)
+net\http\llhttp\llhttp_execute(input_parser input_data input_len)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -166,9 +168,9 @@ Source: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT llhttp_errno_t llhttp_finish ( llhttp_t * parser )
@@ -183,10 +185,10 @@ request was terminated safely. Otherwise a error code would be returned.
 
 **Native result:** `llhttp_errno_t`.
 
-**Call shape:**
+**Call shape [`llhttp_finish`](../net.lm2#L15069):**
 
 ```lm2
-net\http\llhttp\llhttp_finish(parser := input_parser)
+net\http\llhttp\llhttp_finish(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -199,9 +201,9 @@ Source: [llhttp.h:681](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_free ( llhttp_t * parser )
@@ -209,10 +211,10 @@ LLHTTP_EXPORT void llhttp_free ( llhttp_t * parser )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_free`](../net.lm2#L15116):**
 
 ```lm2
-net\http\llhttp\llhttp_free(parser := input_parser)
+net\http\llhttp\llhttp_free(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -227,9 +229,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `const llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `c.lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2` | — |
 
 ```c
 LLHTTP_EXPORT llhttp_errno_t llhttp_get_errno ( const llhttp_t * parser )
@@ -239,10 +241,10 @@ Returns the latest return error
 
 **Native result:** `llhttp_errno_t`.
 
-**Call shape:**
+**Call shape [`llhttp_get_errno`](../net.lm2#L14864):**
 
 ```lm2
-net\http\llhttp\llhttp_get_errno(parser := input_parser)
+net\http\llhttp\llhttp_get_errno(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -255,9 +257,9 @@ Source: [llhttp.h:729](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `const llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `c.lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2` | — |
 
 ```c
 LLHTTP_EXPORT const char * llhttp_get_error_pos ( const llhttp_t * parser )
@@ -269,10 +271,10 @@ Note: this method might be useful for counting the number of parsed bytes.
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`llhttp_get_error_pos`](../net.lm2#L14875):**
 
 ```lm2
-net\http\llhttp\llhttp_get_error_pos(parser := input_parser)
+net\http\llhttp\llhttp_get_error_pos(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -285,9 +287,9 @@ Source: [llhttp.h:749](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `const llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `c.lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2` | — |
 
 ```c
 LLHTTP_EXPORT const char * llhttp_get_error_reason ( const llhttp_t * parser )
@@ -300,10 +302,10 @@ Note: User callback should set error reason when returning the error. See
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`llhttp_get_error_reason`](../net.lm2#L14881):**
 
 ```lm2
-net\http\llhttp\llhttp_get_error_reason(parser := input_parser)
+net\http\llhttp\llhttp_get_error_reason(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -316,9 +318,9 @@ Source: [llhttp.h:733](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT uint8_t llhttp_get_http_major ( llhttp_t * parser )
@@ -326,10 +328,10 @@ LLHTTP_EXPORT uint8_t llhttp_get_http_major ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`llhttp_get_http_major`](../net.lm2#L15078):**
 
 ```lm2
-net\http\llhttp\llhttp_get_http_major(parser := input_parser)
+net\http\llhttp\llhttp_get_http_major(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -344,9 +346,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT uint8_t llhttp_get_http_minor ( llhttp_t * parser )
@@ -354,10 +356,10 @@ LLHTTP_EXPORT uint8_t llhttp_get_http_minor ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`llhttp_get_http_minor`](../net.lm2#L15083):**
 
 ```lm2
-net\http\llhttp\llhttp_get_http_minor(parser := input_parser)
+net\http\llhttp\llhttp_get_http_minor(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -372,9 +374,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT uint8_t llhttp_get_method ( llhttp_t * parser )
@@ -382,10 +384,10 @@ LLHTTP_EXPORT uint8_t llhttp_get_method ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`llhttp_get_method`](../net.lm2#L15088):**
 
 ```lm2
-net\http\llhttp\llhttp_get_method(parser := input_parser)
+net\http\llhttp\llhttp_get_method(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -400,9 +402,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT int llhttp_get_status_code ( llhttp_t * parser )
@@ -410,10 +412,10 @@ LLHTTP_EXPORT int llhttp_get_status_code ( llhttp_t * parser )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`llhttp_get_status_code`](../net.lm2#L15108):**
 
 ```lm2
-net\http\llhttp\llhttp_get_status_code(parser := input_parser)
+net\http\llhttp\llhttp_get_status_code(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -428,9 +430,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT uint8_t llhttp_get_type ( llhttp_t * parser )
@@ -440,10 +442,10 @@ Some getters required to get stuff from the parser
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`llhttp_get_type`](../net.lm2#L15094):**
 
 ```lm2
-net\http\llhttp\llhttp_get_type(parser := input_parser)
+net\http\llhttp\llhttp_get_type(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -456,9 +458,9 @@ Source: [api.c:83](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e64
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT uint8_t llhttp_get_upgrade ( llhttp_t * parser )
@@ -466,10 +468,10 @@ LLHTTP_EXPORT uint8_t llhttp_get_upgrade ( llhttp_t * parser )
 
 **Native result:** `uint8_t`.
 
-**Call shape:**
+**Call shape [`llhttp_get_upgrade`](../net.lm2#L15099):**
 
 ```lm2
-net\http\llhttp\llhttp_get_upgrade(parser := input_parser)
+net\http\llhttp\llhttp_get_upgrade(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -484,11 +486,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `type` | `llhttp_type_t` | Parameter of the source C declaration. |
-| `settings` | `const llhttp_settings_t *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `type` | `c.llhttp_type_t` | — |
+| `settings` | `c.lmx_http_parser_llhttp_readonly_llhttp_settings_t_a8913d50b1` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_init ( llhttp_t * parser , llhttp_type_t type , const llhttp_settings_t * settings )
@@ -502,10 +504,10 @@ variable or be allocated with `malloc`, `new`, etc.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_init`](../net.lm2#L14926):**
 
 ```lm2
-net\http\llhttp\llhttp_init(parser := input_parser; type := input_type; settings := input_settings)
+net\http\llhttp\llhttp_init(input_parser input_type input_settings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -518,9 +520,9 @@ Source: [llhttp.h:618](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `const llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `c.lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2` | — |
 
 ```c
 LLHTTP_EXPORT int llhttp_message_needs_eof ( const llhttp_t * parser )
@@ -530,10 +532,10 @@ Returns `1` if the incoming message is parsed until the last byte, and has to be
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`llhttp_message_needs_eof`](../net.lm2#L14892):**
 
 ```lm2
-net\http\llhttp\llhttp_message_needs_eof(parser := input_parser)
+net\http\llhttp\llhttp_message_needs_eof(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -546,9 +548,9 @@ Source: [llhttp.h:692](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `method` | `llhttp_method_t` | Parameter of the source C declaration. |
+| `method` | `c.llhttp_method_t` | — |
 
 ```c
 LLHTTP_EXPORT const char * llhttp_method_name ( llhttp_method_t method )
@@ -558,10 +560,10 @@ Returns textual name of HTTP method
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`llhttp_method_name`](../net.lm2#L14832):**
 
 ```lm2
-net\http\llhttp\llhttp_method_name(method := input_method)
+net\http\llhttp\llhttp_method_name(input_method)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -574,9 +576,9 @@ Source: [llhttp.h:761](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_pause ( llhttp_t * parser )
@@ -589,10 +591,10 @@ Important: do not call this from user callbacks! User callbacks must return
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_pause`](../net.lm2#L15122):**
 
 ```lm2
-net\http\llhttp\llhttp_pause(parser := input_parser)
+net\http\llhttp\llhttp_pause(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -605,9 +607,9 @@ Source: [llhttp.h:704](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_reset ( llhttp_t * parser )
@@ -617,10 +619,10 @@ Reset an already initialized parser back to the start state, preserving the exis
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_reset`](../net.lm2#L15129):**
 
 ```lm2
-net\http\llhttp\llhttp_reset(parser := input_parser)
+net\http\llhttp\llhttp_reset(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -633,9 +635,9 @@ Source: [llhttp.h:652](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_resume ( llhttp_t * parser )
@@ -647,10 +649,10 @@ Call this only if `llhttp_execute()` returns `HPE_PAUSED`.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_resume`](../net.lm2#L15136):**
 
 ```lm2
-net\http\llhttp\llhttp_resume(parser := input_parser)
+net\http\llhttp\llhttp_resume(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -663,9 +665,9 @@ Source: [llhttp.h:713](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_resume_after_upgrade ( llhttp_t * parser )
@@ -677,10 +679,10 @@ Call this only if `llhttp_execute()` returns `HPE_PAUSED_UPGRADE`
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_resume_after_upgrade`](../net.lm2#L15143):**
 
 ```lm2
-net\http\llhttp\llhttp_resume_after_upgrade(parser := input_parser)
+net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -693,10 +695,10 @@ Source: [llhttp.h:721](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `reason` | `const char *` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `reason` | `c.lmx_http_parser_llhttp_readonly_char_47ed466043` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_error_reason ( llhttp_t * parser , const char * reason )
@@ -708,10 +710,10 @@ Note: `HPE_USER` error code might be useful in user callbacks.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_set_error_reason`](../net.lm2#L14939):**
 
 ```lm2
-net\http\llhttp\llhttp_set_error_reason(parser := input_parser; reason := input_reason)
+net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -724,10 +726,10 @@ Source: [llhttp.h:741](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `enabled` | `int` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_chunked_length ( llhttp_t * parser , int enabled )
@@ -745,10 +747,10 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_set_lenient_chunked_length`](../net.lm2#L14967):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_chunked_length(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -761,10 +763,10 @@ Source: [llhttp.h:783](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `enabled` | `int` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_data_after_close ( llhttp_t * parser , int enabled )
@@ -781,10 +783,10 @@ poisoning attacks. USE WITH CAUTION!**
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_set_lenient_data_after_close`](../net.lm2#L14974):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_data_after_close(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -797,10 +799,10 @@ Source: [llhttp.h:840](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `enabled` | `int` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_header_value_relaxed ( llhttp_t * parser , int enabled )
@@ -822,10 +824,10 @@ or after the start line).
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_set_lenient_header_value_relaxed`](../net.lm2#L14981):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_header_value_relaxed(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -838,10 +840,10 @@ Source: [llhttp.h:902](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `enabled` | `int` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_headers ( llhttp_t * parser , int enabled )
@@ -859,10 +861,10 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_set_lenient_headers`](../net.lm2#L14988):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_headers(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -875,10 +877,10 @@ Source: [llhttp.h:769](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `enabled` | `int` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_keep_alive ( llhttp_t * parser , int enabled )
@@ -897,10 +899,10 @@ poisoning attacks. USE WITH CAUTION!**
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_set_lenient_keep_alive`](../net.lm2#L14995):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_keep_alive(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -913,10 +915,10 @@ Source: [llhttp.h:798](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `enabled` | `int` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_optional_cr_before_lf ( llhttp_t * parser , int enabled )
@@ -933,10 +935,10 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_set_lenient_optional_cr_before_lf`](../net.lm2#L15002):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -949,10 +951,10 @@ Source: [llhttp.h:865](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `enabled` | `int` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_optional_crlf_after_chunk ( llhttp_t * parser , int enabled )
@@ -969,10 +971,10 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_set_lenient_optional_crlf_after_chunk`](../net.lm2#L15009):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -985,10 +987,10 @@ Source: [llhttp.h:878](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `enabled` | `int` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_optional_lf_after_cr ( llhttp_t * parser , int enabled )
@@ -1005,10 +1007,10 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_set_lenient_optional_lf_after_cr`](../net.lm2#L15016):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1021,10 +1023,10 @@ Source: [llhttp.h:853](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `enabled` | `int` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_spaces_after_chunk_size ( llhttp_t * parser , int enabled )
@@ -1041,10 +1043,10 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_set_lenient_spaces_after_chunk_size`](../net.lm2#L15023):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1057,10 +1059,10 @@ Source: [llhttp.h:890](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `enabled` | `int` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_transfer_encoding ( llhttp_t * parser , int enabled )
@@ -1080,10 +1082,10 @@ request smuggling attacks. USE WITH CAUTION!**
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_set_lenient_transfer_encoding`](../net.lm2#L15030):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_transfer_encoding(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1096,10 +1098,10 @@ Source: [llhttp.h:813](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `llhttp_t *` | Parameter of the source C declaration. |
-| `enabled` | `int` | Parameter of the source C declaration. |
+| `parser` | `@c.llhttp_t` | — |
+| `enabled` | `int` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_version ( llhttp_t * parser , int enabled )
@@ -1116,10 +1118,10 @@ HTTP versions. USE WITH CAUTION!**
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_set_lenient_version`](../net.lm2#L15037):**
 
 ```lm2
-net\http\llhttp\llhttp_set_lenient_version(parser := input_parser; enabled := input_enabled)
+net\http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1132,9 +1134,9 @@ Source: [llhttp.h:828](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `settings` | `llhttp_settings_t *` | Parameter of the source C declaration. |
+| `settings` | `@c.llhttp_settings_t` | — |
 
 ```c
 LLHTTP_EXPORT void llhttp_settings_init ( llhttp_settings_t * settings )
@@ -1144,10 +1146,10 @@ Initialize the settings object
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`llhttp_settings_init`](../net.lm2#L15057):**
 
 ```lm2
-net\http\llhttp\llhttp_settings_init(settings := input_settings)
+net\http\llhttp\llhttp_settings_init(input_settings)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1160,9 +1162,9 @@ Source: [llhttp.h:658](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `const llhttp_t *` | Parameter of the source C declaration. |
+| `parser` | `c.lmx_http_parser_llhttp_readonly_llhttp_t_0e19cae0e2` | — |
 
 ```c
 LLHTTP_EXPORT int llhttp_should_keep_alive ( const llhttp_t * parser )
@@ -1172,10 +1174,10 @@ Returns `1` if there might be any other messages following the last that was suc
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`llhttp_should_keep_alive`](../net.lm2#L14898):**
 
 ```lm2
-net\http\llhttp\llhttp_should_keep_alive(parser := input_parser)
+net\http\llhttp\llhttp_should_keep_alive(input_parser)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1188,9 +1190,9 @@ Source: [llhttp.h:698](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `status` | `llhttp_status_t` | Parameter of the source C declaration. |
+| `status` | `c.llhttp_status_t` | — |
 
 ```c
 LLHTTP_EXPORT const char * llhttp_status_name ( llhttp_status_t status )
@@ -1200,10 +1202,10 @@ Returns textual name of HTTP status
 
 **Native result:** `const char *`.
 
-**Call shape:**
+**Call shape [`llhttp_status_name`](../net.lm2#L14843):**
 
 ```lm2
-net\http\llhttp\llhttp_status_name(status := input_status)
+net\http\llhttp\llhttp_status_name(input_status)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

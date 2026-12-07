@@ -31,6 +31,6 @@ FxTrampoline:
         throws: copy(@FxThrows\call)
         @: empty (copy(()))
         while: current\done = 0
-            @: record FxApply\apply(current\next; empty)
+            @: record FxApply\apply(current\next empty)
             current := \record
         return: current\value

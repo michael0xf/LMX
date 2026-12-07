@@ -4,14 +4,16 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_90399fc52058e896"></a>
 ## `LZ4F_cctx_size`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `const LZ4F_cctx *` | Параметр исходного C-объявления. |
+| `cctx` | `c.lmx_systems_lz4_readonly_LZ4F_cctx_fc696979a0` | — |
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_cctx_size ( const LZ4F_cctx * cctx )
@@ -21,10 +23,10 @@ LZ4FLIB_STATIC_API size_t LZ4F_cctx_size ( const LZ4F_cctx * cctx )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_cctx_size`](../archive.lm2#L880):**
 
 ```lm2
-archive\lz4\LZ4F_cctx_size(cctx := input_cctx)
+archive\lz4\LZ4F_cctx_size(input_cctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -37,12 +39,12 @@ archive\lz4\LZ4F_cctx_size(cctx := input_cctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Параметр исходного C-объявления. |
-| `dstBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `prefsPtr` | `const LZ4F_preferences_t *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_preferences_t * prefsPtr )
@@ -52,10 +54,10 @@ LZ4FLIB_API size_t LZ4F_compressBegin ( LZ4F_cctx * cctx , void * dstBuffer , si
 
 **Результат:** : количество byte, записанных в dstBuffer для заголовка или error code (который можно проверить с помощью LZ4F_isError())
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_compressBegin`](../archive.lm2#L1526):**
 
 ```lm2
-archive\lz4\LZ4F_compressBegin(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; prefsPtr := input_prefsPtr)
+archive\lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity input_prefsPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,13 +70,13 @@ archive\lz4\LZ4F_compressBegin(cctx := input_cctx; dstBuffer := input_dstBuffer;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Параметр исходного C-объявления. |
-| `dstBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `cdict` | `const LZ4F_CDict *` | Параметр исходного C-объявления. |
-| `prefsPtr` | `const LZ4F_preferences_t *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `cdict` | `c.lmx_systems_lz4_readonly_LZ4F_CDict_97cae1542b` | — |
+| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin_usingCDict ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_CDict * cdict , const LZ4F_preferences_t * prefsPtr )
@@ -84,10 +86,10 @@ LZ4FLIB_API size_t LZ4F_compressBegin_usingCDict ( LZ4F_cctx * cctx , void * dst
 
 **Результат:** : количество byte, записанных в dstBuffer для заголовка или error code, который можно проверить с помощью LZ4F_isError().
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_compressBegin_usingCDict`](../archive.lm2#L1466):**
 
 ```lm2
-archive\lz4\LZ4F_compressBegin_usingCDict(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cdict := input_cdict; prefsPtr := input_prefsPtr)
+archive\lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCapacity input_cdict input_prefsPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -100,14 +102,14 @@ archive\lz4\LZ4F_compressBegin_usingCDict(cctx := input_cctx; dstBuffer := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Параметр исходного C-объявления. |
-| `dstBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `dictBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `prefsPtr` | `const LZ4F_preferences_t *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `dictBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictSize` | `size_t` | — |
+| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin_usingDict ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * dictBuffer , size_t dictSize , const LZ4F_preferences_t * prefsPtr )
@@ -120,10 +122,10 @@ LZ4FLIB_API size_t LZ4F_compressBegin_usingDict ( LZ4F_cctx * cctx , void * dstB
 Словарь переваривается при каждом запуске frame для его уровня сжатия: быстрее, чем LZ4F_createCDict(), но менее тщательно на быстрых уровнях (frame могут быть немного больше, чем при использовании CDict, или меньше на уровне 2).
 Чтобы сжать несколько frame, выберите CDict.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_compressBegin_usingDict`](../archive.lm2#L1614):**
 
 ```lm2
-archive\lz4\LZ4F_compressBegin_usingDict(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; dictBuffer := input_dictBuffer; dictSize := input_dictSize; prefsPtr := input_prefsPtr)
+archive\lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCapacity input_dictBuffer input_dictSize input_prefsPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -136,10 +138,10 @@ archive\lz4\LZ4F_compressBegin_usingDict(cctx := input_cctx; dstBuffer := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `prefsPtr` | `const LZ4F_preferences_t *` | Параметр исходного C-объявления. |
+| `srcSize` | `size_t` | — |
+| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressBound ( size_t srcSize , const LZ4F_preferences_t * prefsPtr )
@@ -163,10 +165,10 @@ prefsPtr . Это необязательно: если указан NULL, пре
 structure LZ4F_preferences_t не является обязательной: если NULL, настройки будут установлены для покрытия наихудшего сценария.
 Эта function не может дать сбой.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_compressBound`](../archive.lm2#L2293):**
 
 ```lm2
-archive\lz4\LZ4F_compressBound(srcSize := input_srcSize; prefsPtr := input_prefsPtr)
+archive\lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -179,12 +181,12 @@ archive\lz4\LZ4F_compressBound(srcSize := input_srcSize; prefsPtr := input_prefs
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Параметр исходного C-объявления. |
-| `dstBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `cOptPtr` | `const LZ4F_compressOptions_t *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressEnd ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_compressOptions_t * cOptPtr )
@@ -204,10 +206,10 @@ structure LZ4F_compressOptions_t необязательна: в качестве
 dstCapacity == 0  отклонен (LZ4F_ERROR_dstCapacity_tooSmall), без изменения frame.
 После завершения или после ошибки `cctx` снова доступен для другой задачи сжатия.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_compressEnd`](../archive.lm2#L1488):**
 
 ```lm2
-archive\lz4\LZ4F_compressEnd(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cOptPtr := input_cOptPtr)
+archive\lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -220,13 +222,13 @@ archive\lz4\LZ4F_compressEnd(cctx := input_cctx; dstBuffer := input_dstBuffer; d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dstBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `srcBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `preferencesPtr` | `const LZ4F_preferences_t *` | Параметр исходного C-объявления. |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSize` | `size_t` | — |
+| `preferencesPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressFrame ( void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_preferences_t * preferencesPtr )
@@ -254,10 +256,10 @@ structure LZ4F_preferences_t не является обязательной: в�
 **Результат:** : количество byte, записанных в dstBuffer.
 или error code в случае сбоя (можно проверить с помощью LZ4F_isError())
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_compressFrame`](../archive.lm2#L1443):**
 
 ```lm2
-archive\lz4\LZ4F_compressFrame(dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; srcBuffer := input_srcBuffer; srcSize := input_srcSize; preferencesPtr := input_preferencesPtr)
+archive\lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_preferencesPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -270,10 +272,10 @@ archive\lz4\LZ4F_compressFrame(dstBuffer := input_dstBuffer; dstCapacity := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `preferencesPtr` | `const LZ4F_preferences_t *` | Параметр исходного C-объявления. |
+| `srcSize` | `size_t` | — |
+| `preferencesPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressFrameBound ( size_t srcSize , const LZ4F_preferences_t * preferencesPtr )
@@ -283,10 +285,10 @@ LZ4FLIB_API size_t LZ4F_compressFrameBound ( size_t srcSize , const LZ4F_prefere
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_compressFrameBound`](../archive.lm2#L2269):**
 
 ```lm2
-archive\lz4\LZ4F_compressFrameBound(srcSize := input_srcSize; preferencesPtr := input_preferencesPtr)
+archive\lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -299,15 +301,15 @@ archive\lz4\LZ4F_compressFrameBound(srcSize := input_srcSize; preferencesPtr := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Параметр исходного C-объявления. |
-| `dst` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `cdict` | `const LZ4F_CDict *` | Параметр исходного C-объявления. |
-| `preferencesPtr` | `const LZ4F_preferences_t *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dst` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `src` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSize` | `size_t` | — |
+| `cdict` | `c.lmx_systems_lz4_readonly_LZ4F_CDict_97cae1542b` | — |
+| `preferencesPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressFrame_usingCDict ( LZ4F_cctx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const LZ4F_CDict * cdict , const LZ4F_preferences_t * preferencesPtr )
@@ -329,10 +331,10 @@ Structure LZ4F_preferences_t необязательна: в качестве arg
 
 : количество byte, записанных в dstBuffer, или error code в случае сбоя (можно проверить с помощью LZ4F_isError())
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_compressFrame_usingCDict`](../archive.lm2#L1556):**
 
 ```lm2
-archive\lz4\LZ4F_compressFrame_usingCDict(cctx := input_cctx; dst := input_dst; dstCapacity := input_dstCapacity; src := input_src; srcSize := input_srcSize; cdict := input_cdict; preferencesPtr := input_preferencesPtr)
+archive\lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict input_preferencesPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -345,14 +347,14 @@ archive\lz4\LZ4F_compressFrame_usingCDict(cctx := input_cctx; dst := input_dst; 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Параметр исходного C-объявления. |
-| `dstBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `srcBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `cOptPtr` | `const LZ4F_compressOptions_t *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSize` | `size_t` | — |
+| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_compressUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )
@@ -377,10 +379,10 @@ LZ4F_compressUpdate()  можно вызывать повторно, чтобы 
 : количество byte, записанных в dstBuffer. Оно может быть нулевым, что означает, что входные данные были только что буферизованы.
 или error code в случае сбоя (который можно проверить с помощью LZ4F_isError()). После ошибки frame становится недействительным и его необходимо перезапустить с помощью LZ4F_compressBegin().
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_compressUpdate`](../archive.lm2#L1584):**
 
 ```lm2
-archive\lz4\LZ4F_compressUpdate(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; srcBuffer := input_srcBuffer; srcSize := input_srcSize; cOptPtr := input_cOptPtr)
+archive\lz4\LZ4F_compressUpdate(input_cctx input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_cOptPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -401,7 +403,7 @@ LZ4FLIB_API int LZ4F_compressionLevel_max ( void )
 
 **Результат:** максимально допустимый уровень сжатия (на данный момент: 12)
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_compressionLevel_max`](../archive.lm2#L2312):**
 
 ```lm2
 archive\lz4\LZ4F_compressionLevel_max()
@@ -417,10 +419,10 @@ archive\lz4\LZ4F_compressionLevel_max()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dictBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `dictBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 LZ4FLIB_API LZ4F_CDict * LZ4F_createCDict ( const void * dictBuffer , size_t dictSize )
@@ -436,10 +438,10 @@ LZ4F_CDict можно создать один раз и одновременно
 
 **Результат:** : обработанный словарь для сжатия или NULL в случае неудачи.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_createCDict`](../archive.lm2#L1229):**
 
 ```lm2
-archive\lz4\LZ4F_createCDict(dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -452,11 +454,11 @@ archive\lz4\LZ4F_createCDict(dictBuffer := input_dictBuffer; dictSize := input_d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `LZ4F_CustomMem` | Параметр исходного C-объявления. |
-| `dictBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `customMem` | `c.LZ4F_CustomMem` | — |
+| `dictBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_CDict * LZ4F_createCDict_advanced ( LZ4F_CustomMem customMem , const void * dictBuffer , size_t dictSize )
@@ -466,10 +468,10 @@ LZ4FLIB_STATIC_API LZ4F_CDict * LZ4F_createCDict_advanced ( LZ4F_CustomMem custo
 
 **Native result:** `LZ4F_CDict *`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_createCDict_advanced`](../archive.lm2#L987):**
 
 ```lm2
-archive\lz4\LZ4F_createCDict_advanced(customMem := input_customMem; dictBuffer := input_dictBuffer; dictSize := input_dictSize)
+archive\lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -482,10 +484,10 @@ archive\lz4\LZ4F_createCDict_advanced(customMem := input_customMem; dictBuffer :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctxPtr` | `LZ4F_cctx * *` | Параметр исходного C-объявления. |
-| `version` | `unsigned` | Параметр исходного C-объявления. |
+| `cctxPtr` | `@@c.LZ4F_cctx` | — |
+| `version` | `unsigned` | — |
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_createCompressionContext ( LZ4F_cctx * * cctxPtr , unsigned version )
@@ -503,10 +505,10 @@ object может освободить свою memory с помощью LZ4F_fr
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_createCompressionContext`](../archive.lm2#L2169):**
 
 ```lm2
-archive\lz4\LZ4F_createCompressionContext(cctxPtr := input_cctxPtr; version := input_version)
+archive\lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -519,10 +521,10 @@ archive\lz4\LZ4F_createCompressionContext(cctxPtr := input_cctxPtr; version := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `LZ4F_CustomMem` | Параметр исходного C-объявления. |
-| `version` | `unsigned` | Параметр исходного C-объявления. |
+| `customMem` | `c.LZ4F_CustomMem` | — |
+| `version` | `unsigned` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_cctx * LZ4F_createCompressionContext_advanced ( LZ4F_CustomMem customMem , unsigned version )
@@ -532,10 +534,10 @@ LZ4FLIB_STATIC_API LZ4F_cctx * LZ4F_createCompressionContext_advanced ( LZ4F_Cus
 
 **Native result:** `LZ4F_cctx *`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_createCompressionContext_advanced`](../archive.lm2#L1000):**
 
 ```lm2
-archive\lz4\LZ4F_createCompressionContext_advanced(customMem := input_customMem; version := input_version)
+archive\lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -548,10 +550,10 @@ archive\lz4\LZ4F_createCompressionContext_advanced(customMem := input_customMem;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctxPtr` | `LZ4F_dctx * *` | Параметр исходного C-объявления. |
-| `version` | `unsigned` | Параметр исходного C-объявления. |
+| `dctxPtr` | `@@c.LZ4F_dctx` | — |
+| `version` | `unsigned` | — |
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_createDecompressionContext ( LZ4F_dctx * * dctxPtr , unsigned version )
@@ -566,10 +568,10 @@ LZ4F_createDecompressionContext() :
 
 **Результат:** : если != 0, при создании context произошла ошибка.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_createDecompressionContext`](../archive.lm2#L2185):**
 
 ```lm2
-archive\lz4\LZ4F_createDecompressionContext(dctxPtr := input_dctxPtr; version := input_version)
+archive\lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -582,10 +584,10 @@ archive\lz4\LZ4F_createDecompressionContext(dctxPtr := input_dctxPtr; version :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `customMem` | `LZ4F_CustomMem` | Параметр исходного C-объявления. |
-| `version` | `unsigned` | Параметр исходного C-объявления. |
+| `customMem` | `c.LZ4F_CustomMem` | — |
+| `version` | `unsigned` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_dctx * LZ4F_createDecompressionContext_advanced ( LZ4F_CustomMem customMem , unsigned version )
@@ -593,10 +595,10 @@ LZ4FLIB_STATIC_API LZ4F_dctx * LZ4F_createDecompressionContext_advanced ( LZ4F_C
 
 **Native result:** `LZ4F_dctx *`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_createDecompressionContext_advanced`](../archive.lm2#L1011):**
 
 ```lm2
-archive\lz4\LZ4F_createDecompressionContext_advanced(customMem := input_customMem; version := input_version)
+archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_version)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -611,9 +613,9 @@ archive\lz4\LZ4F_createDecompressionContext_advanced(customMem := input_customMe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `const LZ4F_dctx *` | Параметр исходного C-объявления. |
+| `dctx` | `c.lmx_systems_lz4_readonly_LZ4F_dctx_f8cadd6325` | — |
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_dctx_size ( const LZ4F_dctx * dctx )
@@ -621,10 +623,10 @@ LZ4FLIB_STATIC_API size_t LZ4F_dctx_size ( const LZ4F_dctx * dctx )
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_dctx_size`](../archive.lm2#L890):**
 
 ```lm2
-archive\lz4\LZ4F_dctx_size(dctx := input_dctx)
+archive\lz4\LZ4F_dctx_size(input_dctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -639,14 +641,14 @@ archive\lz4\LZ4F_dctx_size(dctx := input_dctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `LZ4F_dctx *` | [in] Действительный context распаковки, созданный LZ4F_createDecompressionContext(). |
-| `dstBuffer` | `void *` | [out] buffer назначения для распакованных byte. Может меняться между звонками. |
-| `dstSizePtr` | `size_t *` | [in,out] In: емкость `dstBuffer` в byte. Out: количество записанных byte (<= входное значение). |
-| `srcBuffer` | `const void *` | [in] Исходный buffer, содержащий (больше) сжатых данных. Может указывать на середину большего buffer. |
-| `srcSizePtr` | `size_t *` | [in,out] In: количество доступных byte в `srcBuffer.` Out: количество использованных byte (<= входное значение). |
-| `dOptPtr` | `const LZ4F_decompressOptions_t *` | Параметр исходного C-объявления. |
+| `dctx` | `@c.LZ4F_dctx` | [in] Действительный context распаковки, созданный LZ4F_createDecompressionContext(). |
+| `dstBuffer` | `@` | [out] buffer назначения для распакованных byte. Может меняться между звонками. |
+| `dstSizePtr` | `@size_t` | [in,out] In: емкость `dstBuffer` в byte. Out: количество записанных byte (<= входное значение). |
+| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | [in] Исходный buffer, содержащий (больше) сжатых данных. Может указывать на середину большего buffer. |
+| `srcSizePtr` | `@size_t` | [in,out] In: количество доступных byte в `srcBuffer.` Out: количество использованных byte (<= входное значение). |
+| `dOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_decompressOptions_t_07a8bd894d` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_decompress ( LZ4F_dctx * dctx , void * dstBuffer , size_t * dstSizePtr , const void * srcBuffer , size_t * srcSizePtr , const LZ4F_decompressOptions_t * dOptPtr )
@@ -703,10 +705,10 @@ pre: `dctx` — допустимое состояние, созданное LZ4F
 см.: LZ4F_getFrameInfo(), LZ4F_isError(), LZ4F_resetDecompressionContext(),
 LZ4F_createDecompressionContext(), LZ4F_freeDecompressionContext()
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_decompress`](../archive.lm2#L1697):**
 
 ```lm2
-archive\lz4\LZ4F_decompress(dctx := input_dctx; dstBuffer := input_dstBuffer; dstSizePtr := input_dstSizePtr; srcBuffer := input_srcBuffer; srcSizePtr := input_srcSizePtr; dOptPtr := input_dOptPtr)
+archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -719,16 +721,16 @@ archive\lz4\LZ4F_decompress(dctx := input_dctx; dstBuffer := input_dstBuffer; ds
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctxPtr` | `LZ4F_dctx *` | Параметр исходного C-объявления. |
-| `dstBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dstSizePtr` | `size_t *` | Параметр исходного C-объявления. |
-| `srcBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `srcSizePtr` | `size_t *` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
-| `decompressOptionsPtr` | `const LZ4F_decompressOptions_t *` | Параметр исходного C-объявления. |
+| `dctxPtr` | `@c.LZ4F_dctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstSizePtr` | `@size_t` | — |
+| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSizePtr` | `@size_t` | — |
+| `dict` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictSize` | `size_t` | — |
+| `decompressOptionsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_decompressOptions_t_07a8bd894d` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_decompress_usingDict ( LZ4F_dctx * dctxPtr , void * dstBuffer , size_t * dstSizePtr , const void * srcBuffer , size_t * srcSizePtr , const void * dict , size_t dictSize , const LZ4F_decompressOptions_t * decompressOptionsPtr )
@@ -743,10 +745,10 @@ Dictionary используется "in place", без предваритель�
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_decompress_usingDict`](../archive.lm2#L1663):**
 
 ```lm2
-archive\lz4\LZ4F_decompress_usingDict(dctxPtr := input_dctxPtr; dstBuffer := input_dstBuffer; dstSizePtr := input_dstSizePtr; srcBuffer := input_srcBuffer; srcSizePtr := input_srcSizePtr; dict := input_dict; dictSize := input_dictSize; decompressOptionsPtr := input_decompressOptionsPtr)
+archive\lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dict input_dictSize input_decompressOptionsPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -759,12 +761,12 @@ archive\lz4\LZ4F_decompress_usingDict(dctxPtr := input_dctxPtr; dstBuffer := inp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Параметр исходного C-объявления. |
-| `dstBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `cOptPtr` | `const LZ4F_compressOptions_t *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_flush ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_compressOptions_t * cOptPtr )
@@ -788,10 +790,10 @@ LZ4F_compressOptions_t* не является обязательным: NULL я�
 dstCapacity == 0  отклонено (LZ4F_ERROR_dstCapacity_tooSmall), когда вывод остается без изменения frame.
 LZ4F_flush() требует наличия текущего frame.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_flush`](../archive.lm2#L1504):**
 
 ```lm2
-archive\lz4\LZ4F_flush(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapacity := input_dstCapacity; cOptPtr := input_cOptPtr)
+archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -804,9 +806,9 @@ archive\lz4\LZ4F_flush(cctx := input_cctx; dstBuffer := input_dstBuffer; dstCapa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `CDict` | `LZ4F_CDict *` | Параметр исходного C-объявления. |
+| `CDict` | `@c.LZ4F_CDict` | — |
 
 ```c
 LZ4FLIB_API void LZ4F_freeCDict ( LZ4F_CDict * CDict )
@@ -814,10 +816,10 @@ LZ4FLIB_API void LZ4F_freeCDict ( LZ4F_CDict * CDict )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_freeCDict`](../archive.lm2#L2413):**
 
 ```lm2
-archive\lz4\LZ4F_freeCDict(CDict := input_CDict)
+archive\lz4\LZ4F_freeCDict(input_CDict)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -832,9 +834,9 @@ archive\lz4\LZ4F_freeCDict(CDict := input_CDict)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.LZ4F_cctx` | — |
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeCompressionContext ( LZ4F_cctx * cctx )
@@ -842,10 +844,10 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeCompressionContext ( LZ4F_cctx * cctx )
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_freeCompressionContext`](../archive.lm2#L2423):**
 
 ```lm2
-archive\lz4\LZ4F_freeCompressionContext(cctx := input_cctx)
+archive\lz4\LZ4F_freeCompressionContext(input_cctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -860,9 +862,9 @@ archive\lz4\LZ4F_freeCompressionContext(cctx := input_cctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `LZ4F_dctx *` | Параметр исходного C-объявления. |
+| `dctx` | `@c.LZ4F_dctx` | — |
 
 ```c
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeDecompressionContext ( LZ4F_dctx * dctx )
@@ -870,10 +872,10 @@ LZ4FLIB_API LZ4F_errorCode_t LZ4F_freeDecompressionContext ( LZ4F_dctx * dctx )
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_freeDecompressionContext`](../archive.lm2#L2433):**
 
 ```lm2
-archive\lz4\LZ4F_freeDecompressionContext(dctx := input_dctx)
+archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -888,9 +890,9 @@ archive\lz4\LZ4F_freeDecompressionContext(dctx := input_dctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blockSizeID` | `LZ4F_blockSizeID_t` | Параметр исходного C-объявления. |
+| `blockSizeID` | `c.LZ4F_blockSizeID_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_getBlockSize ( LZ4F_blockSizeID_t blockSizeID )
@@ -898,10 +900,10 @@ LZ4FLIB_STATIC_API size_t LZ4F_getBlockSize ( LZ4F_blockSizeID_t blockSizeID )
 
 **Результат:** , в скалярном format (size_t), максимальный размер блока, связанный с @blockSizeID, или error code (можно проверить с помощью LZ4F_isError()), если @blockSizeID недействителен.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_getBlockSize`](../archive.lm2#L848):**
 
 ```lm2
-archive\lz4\LZ4F_getBlockSize(blockSizeID := input_blockSizeID)
+archive\lz4\LZ4F_getBlockSize(input_blockSizeID)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -914,9 +916,9 @@ archive\lz4\LZ4F_getBlockSize(blockSizeID := input_blockSizeID)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `functionResult` | `size_t` | Параметр исходного C-объявления. |
+| `functionResult` | `size_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCodes LZ4F_getErrorCode ( size_t functionResult )
@@ -926,10 +928,10 @@ LZ4FLIB_STATIC_API LZ4F_errorCodes LZ4F_getErrorCode ( size_t functionResult )
 
 **Native result:** `LZ4F_errorCodes`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_getErrorCode`](../archive.lm2#L2539):**
 
 ```lm2
-archive\lz4\LZ4F_getErrorCode(functionResult := input_functionResult)
+archive\lz4\LZ4F_getErrorCode(input_functionResult)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -942,9 +944,9 @@ archive\lz4\LZ4F_getErrorCode(functionResult := input_functionResult)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `LZ4F_errorCode_t` | Параметр исходного C-объявления. |
+| `code` | `c.LZ4F_errorCode_t` | — |
 
 ```c
 LZ4FLIB_API const char * LZ4F_getErrorName ( LZ4F_errorCode_t code )
@@ -954,10 +956,10 @@ LZ4FLIB_API const char * LZ4F_getErrorName ( LZ4F_errorCode_t code )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_getErrorName`](../archive.lm2#L859):**
 
 ```lm2
-archive\lz4\LZ4F_getErrorName(code := input_code)
+archive\lz4\LZ4F_getErrorName(input_code)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -970,12 +972,12 @@ archive\lz4\LZ4F_getErrorName(code := input_code)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `LZ4F_dctx *` | Параметр исходного C-объявления. |
-| `frameInfoPtr` | `LZ4F_frameInfo_t *` | Параметр исходного C-объявления. |
-| `srcBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `srcSizePtr` | `size_t *` | Параметр исходного C-объявления. |
+| `dctx` | `@c.LZ4F_dctx` | — |
+| `frameInfoPtr` | `@c.LZ4F_frameInfo_t` | — |
+| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSizePtr` | `@size_t` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_getFrameInfo ( LZ4F_dctx * dctx , LZ4F_frameInfo_t * frameInfoPtr , const void * srcBuffer , size_t * srcSizePtr )
@@ -1025,10 +1027,10 @@ LZ4F_getFrameInfo() :
 : подсказка о том, сколько byte srcSize ожидает LZ4F_decompress() для следующего вызова, или error code, который можно проверить с помощью LZ4F_isError(). Примечание 1 : в случае ошибки dctx не изменяется. Операции декодирования могут возобновиться с того места, где они были остановлены.
 Примечание 2: parameter frame *копируются* в уже выделенную structure LZ4F_frameInfo_t.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_getFrameInfo`](../archive.lm2#L1722):**
 
 ```lm2
-archive\lz4\LZ4F_getFrameInfo(dctx := input_dctx; frameInfoPtr := input_frameInfoPtr; srcBuffer := input_srcBuffer; srcSizePtr := input_srcSizePtr)
+archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1052,7 +1054,7 @@ v1.11.0+ (экспериментальная, см. LZ4F_preferences_t.nbWorkers
 **Результат:** : максимальное количество worker thread, которые может использовать context сжатия:
 0, когда эта библиотека скомпилирована без поддержки многопоточности (LZ4F_MULTITHREAD), в противном случае ограничение применяется к LZ4F_preferences_t.nbWorkers (1024,  или 128 в битовых системах 32).
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_getMaxNbWorkers`](../archive.lm2#L2393):**
 
 ```lm2
 archive\lz4\LZ4F_getMaxNbWorkers()
@@ -1076,7 +1078,7 @@ LZ4FLIB_API unsigned LZ4F_getVersion ( void )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_getVersion`](../archive.lm2#L2398):**
 
 ```lm2
 archive\lz4\LZ4F_getVersion()
@@ -1094,10 +1096,10 @@ archive\lz4\LZ4F_getVersion()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSize` | `size_t` | — |
 
 ```c
 LZ4FLIB_API size_t LZ4F_headerSize ( const void * src , size_t srcSize )
@@ -1112,10 +1114,10 @@ LZ4F_headerSize() :
 
 : размер заголовка frame или error code, который можно проверить с помощью LZ4F_isError().
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_headerSize`](../archive.lm2#L1245):**
 
 ```lm2
-archive\lz4\LZ4F_headerSize(src := input_src; srcSize := input_srcSize)
+archive\lz4\LZ4F_headerSize(input_src input_srcSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1128,9 +1130,9 @@ archive\lz4\LZ4F_headerSize(src := input_src; srcSize := input_srcSize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `LZ4F_errorCode_t` | Параметр исходного C-объявления. |
+| `code` | `c.LZ4F_errorCode_t` | — |
 
 ```c
 LZ4FLIB_API unsigned LZ4F_isError ( LZ4F_errorCode_t code )
@@ -1140,10 +1142,10 @@ LZ4FLIB_API unsigned LZ4F_isError ( LZ4F_errorCode_t code )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_isError`](../archive.lm2#L869):**
 
 ```lm2
-archive\lz4\LZ4F_isError(code := input_code)
+archive\lz4\LZ4F_isError(input_code)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1156,11 +1158,11 @@ archive\lz4\LZ4F_isError(code := input_code)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `LZ4_readFile_t *` | Параметр исходного C-объявления. |
-| `buf` | `void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `lz4fRead` | `@c.LZ4_readFile_t` | — |
+| `buf` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_read ( LZ4_readFile_t * lz4fRead , void * buf , size_t size )
@@ -1172,10 +1174,10 @@ LZ4FLIB_STATIC_API size_t LZ4F_read ( LZ4_readFile_t * lz4fRead , void * buf , s
 Файл, заканчивающийся внутри фрейма (усеченный), считается ошибкой (ERROR_io_read).
 После ошибки декодирования (поврежденные данные) он продолжает возвращать эту ошибку до тех пор, пока не будет выполнен обратный вызов LZ4F_seek().
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_read`](../archive.lm2#L1761):**
 
 ```lm2
-archive\lz4\LZ4F_read(lz4fRead := input_lz4fRead; buf := input_buf; size := input_size)
+archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1188,9 +1190,9 @@ archive\lz4\LZ4F_read(lz4fRead := input_lz4fRead; buf := input_buf; size := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `LZ4_readFile_t *` | Параметр исходного C-объявления. |
+| `lz4fRead` | `@c.LZ4_readFile_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readClose ( LZ4_readFile_t * lz4fRead )
@@ -1200,10 +1202,10 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readClose ( LZ4_readFile_t * lz4fRead )
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_readClose`](../archive.lm2#L2455):**
 
 ```lm2
-archive\lz4\LZ4F_readClose(lz4fRead := input_lz4fRead)
+archive\lz4\LZ4F_readClose(input_lz4fRead)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1216,10 +1218,10 @@ archive\lz4\LZ4F_readClose(lz4fRead := input_lz4fRead)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `LZ4_readFile_t * *` | pointer для получения handle прочитанного файла. Это parameter OUT, поэтому его начальное значение игнорируется и будет перезаписано. Его значение при выходе допустимо только в том случае, если function возвращает LZ4F_OK_NoError. В случае сбоя ему присваивается значение NULL. |
-| `fp` | `FILE *` | FILE* расположен в начале файла LZ4 (двоичный режим). |
+| `lz4fRead` | `@@c.LZ4_readFile_t` | pointer для получения handle прочитанного файла. Это parameter OUT, поэтому его начальное значение игнорируется и будет перезаписано. Его значение при выходе допустимо только в том случае, если function возвращает LZ4F_OK_NoError. В случае сбоя ему присваивается значение NULL. |
+| `fp` | `@c.FILE` | FILE* расположен в начале файла LZ4 (двоичный режим). |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen ( LZ4_readFile_t * * lz4fRead , FILE * fp )
@@ -1232,10 +1234,10 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen ( LZ4_readFile_t * * lz4fRead 
 
 примечание: после завершения необходимо закрыть с помощью LZ4F_readClose().
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_readOpen`](../archive.lm2#L2201):**
 
 ```lm2
-archive\lz4\LZ4F_readOpen(lz4fRead := input_lz4fRead; fp := input_fp)
+archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1248,11 +1250,11 @@ archive\lz4\LZ4F_readOpen(lz4fRead := input_lz4fRead; fp := input_fp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `LZ4_readFile_t * *` | Параметр исходного C-объявления. |
-| `fp` | `FILE *` | Параметр исходного C-объявления. |
-| `customMem` | `LZ4F_CustomMem` | Параметр исходного C-объявления. |
+| `lz4fRead` | `@@c.LZ4_readFile_t` | — |
+| `fp` | `@c.FILE` | — |
+| `customMem` | `c.LZ4F_CustomMem` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen_advanced ( LZ4_readFile_t * * lz4fRead , FILE * fp , LZ4F_CustomMem customMem )
@@ -1262,10 +1264,10 @@ v1.11.0+ То же, что и LZ4F_readOpen(), со всеми выделени�
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_readOpen_advanced`](../archive.lm2#L2217):**
 
 ```lm2
-archive\lz4\LZ4F_readOpen_advanced(lz4fRead := input_lz4fRead; fp := input_fp; customMem := input_customMem)
+archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1278,9 +1280,9 @@ archive\lz4\LZ4F_readOpen_advanced(lz4fRead := input_lz4fRead; fp := input_fp; c
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `LZ4F_dctx *` | Параметр исходного C-объявления. |
+| `dctx` | `@c.LZ4F_dctx` | — |
 
 ```c
 LZ4FLIB_API void LZ4F_resetDecompressionContext ( LZ4F_dctx * dctx )
@@ -1292,10 +1294,10 @@ LZ4FLIB_API void LZ4F_resetDecompressionContext ( LZ4F_dctx * dctx )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_resetDecompressionContext`](../archive.lm2#L2444):**
 
 ```lm2
-archive\lz4\LZ4F_resetDecompressionContext(dctx := input_dctx)
+archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1308,13 +1310,13 @@ archive\lz4\LZ4F_resetDecompressionContext(dctx := input_dctx)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dctx` | `LZ4F_dctx *` | Параметр исходного C-объявления. |
-| `frameInfo` | `const LZ4F_frameInfo_t *` | Параметр исходного C-объявления. |
-| `decodedPos` | `unsigned long long` | Параметр исходного C-объявления. |
-| `dict` | `const void *` | Параметр исходного C-объявления. |
-| `dictSize` | `size_t` | Параметр исходного C-объявления. |
+| `dctx` | `@c.LZ4F_dctx` | — |
+| `frameInfo` | `c.lmx_systems_lz4_readonly_LZ4F_frameInfo_t_cf9edede7c` | — |
+| `decodedPos` | `c.lmx_systems_lz4_unsigned_long_long_11da1ec8e9` | — |
+| `dict` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `dictSize` | `size_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_resumeFrame ( LZ4F_dctx * dctx , const LZ4F_frameInfo_t * frameInfo , unsigned long long decodedPos , const void * dict , size_t dictSize )
@@ -1327,10 +1329,10 @@ LZ4F_resumeFrame() :
 
 **Результат:** : 0 или error code (можно проверить с помощью LZ4F_isError())
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_resumeFrame`](../archive.lm2#L1637):**
 
 ```lm2
-archive\lz4\LZ4F_resumeFrame(dctx := input_dctx; frameInfo := input_frameInfo; decodedPos := input_decodedPos; dict := input_dict; dictSize := input_dictSize)
+archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_dict input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1343,11 +1345,11 @@ archive\lz4\LZ4F_resumeFrame(dctx := input_dctx; frameInfo := input_frameInfo; d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `LZ4_readFile_t *` | Параметр исходного C-объявления. |
-| `offset` | `long long` | Параметр исходного C-объявления. |
-| `origin` | `int` | Параметр исходного C-объявления. |
+| `lz4fRead` | `@c.LZ4_readFile_t` | — |
+| `offset` | `c.lmx_systems_lz4_long_long_e9bc290f7d` | — |
+| `origin` | `int` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_seek ( LZ4_readFile_t * lz4fRead , long long offset , int origin )
@@ -1358,10 +1360,10 @@ v1.11.0+ Перемещает позицию чтения в декодиров�
 **Результат:** : 0 в случае успеха или error code (можно проверить с помощью LZ4F_isError()).
 Поиск за пределами декодированных данных останавливается в конце и возвращает ошибку.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_seek`](../archive.lm2#L1742):**
 
 ```lm2
-archive\lz4\LZ4F_seek(lz4fRead := input_lz4fRead; offset := input_offset; origin := input_origin)
+archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1374,9 +1376,9 @@ archive\lz4\LZ4F_seek(lz4fRead := input_lz4fRead; offset := input_offset; origin
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fRead` | `const LZ4_readFile_t *` | Параметр исходного C-объявления. |
+| `lz4fRead` | `c.lmx_systems_lz4_readonly_LZ4_readFile_t_54def92650` | — |
 
 ```c
 LZ4FLIB_STATIC_API unsigned long long LZ4F_tell ( const LZ4_readFile_t * lz4fRead )
@@ -1386,10 +1388,10 @@ v1.11.0+
 
 **Результат:** : текущая позиция чтения в декодированных данных.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_tell`](../archive.lm2#L902):**
 
 ```lm2
-archive\lz4\LZ4F_tell(lz4fRead := input_lz4fRead)
+archive\lz4\LZ4F_tell(input_lz4fRead)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1402,14 +1404,14 @@ archive\lz4\LZ4F_tell(lz4fRead := input_lz4fRead)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cctx` | `LZ4F_cctx *` | Параметр исходного C-объявления. |
-| `dstBuffer` | `void *` | Параметр исходного C-объявления. |
-| `dstCapacity` | `size_t` | Параметр исходного C-объявления. |
-| `srcBuffer` | `const void *` | Параметр исходного C-объявления. |
-| `srcSize` | `size_t` | Параметр исходного C-объявления. |
-| `cOptPtr` | `const LZ4F_compressOptions_t *` | Параметр исходного C-объявления. |
+| `cctx` | `@c.LZ4F_cctx` | — |
+| `dstBuffer` | `@` | — |
+| `dstCapacity` | `size_t` | — |
+| `srcBuffer` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `srcSize` | `size_t` | — |
+| `cOptPtr` | `c.lmx_systems_lz4_readonly_LZ4F_compressOptions_t_f22d919b70` | — |
 
 ```c
 LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead" ) LZ4FLIB_STATIC_API size_t LZ4F_uncompressedUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )
@@ -1419,7 +1421,7 @@ LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompr
 
 **Native result:** `LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead" ) size_t`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `LZ4F_uncompressedUpdate`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [lz4frame.c:2551](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2551) · [lz4frame.h:841](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L841)
 
@@ -1429,11 +1431,11 @@ LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fWrite` | `LZ4_writeFile_t *` | Параметр исходного C-объявления. |
-| `buf` | `const void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `lz4fWrite` | `@c.LZ4_writeFile_t` | — |
+| `buf` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `size` | `size_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_write ( LZ4_writeFile_t * lz4fWrite , const void * buf , size_t size )
@@ -1443,10 +1445,10 @@ buffer записи в lz4file. `lz4f` должен использовать LZ4
 
 **Native result:** `size_t`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_write`](../archive.lm2#L2052):**
 
 ```lm2
-archive\lz4\LZ4F_write(lz4fWrite := input_lz4fWrite; buf := input_buf; size := input_size)
+archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1459,9 +1461,9 @@ archive\lz4\LZ4F_write(lz4fWrite := input_lz4fWrite; buf := input_buf; size := i
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fWrite` | `LZ4_writeFile_t *` | Параметр исходного C-объявления. |
+| `lz4fWrite` | `@c.LZ4_writeFile_t` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeClose ( LZ4_writeFile_t * lz4fWrite )
@@ -1472,10 +1474,10 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeClose ( LZ4_writeFile_t * lz4fWrit
 **Результат:** LZ4F_OK_NoError в случае успеха или error code в случае сбоя, включая код из предыдущего LZ4F_write() : тогда frame будет неполным.
 Ресурсы освобождаются во всех случаях.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_writeClose`](../archive.lm2#L2508):**
 
 ```lm2
-archive\lz4\LZ4F_writeClose(lz4fWrite := input_lz4fWrite)
+archive\lz4\LZ4F_writeClose(input_lz4fWrite)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1488,11 +1490,11 @@ archive\lz4\LZ4F_writeClose(lz4fWrite := input_lz4fWrite)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fWrite` | `LZ4_writeFile_t * *` | pointer для получения file handle записи. Это parameter OUT, поэтому его начальное значение игнорируется и будет перезаписано. Его значение при выходе допустимо только в том случае, если function возвращает LZ4F_OK_NoError. В случае сбоя ему присваивается значение NULL. |
-| `fp` | `FILE *` | FILE* расположен в начале файла LZ4 (двоичный режим). |
-| `prefsPtr` | `const LZ4F_preferences_t *` | Параметр исходного C-объявления. |
+| `lz4fWrite` | `@@c.LZ4_writeFile_t` | pointer для получения file handle записи. Это parameter OUT, поэтому его начальное значение игнорируется и будет перезаписано. Его значение при выходе допустимо только в том случае, если function возвращает LZ4F_OK_NoError. В случае сбоя ему присваивается значение NULL. |
+| `fp` | `@c.FILE` | FILE* расположен в начале файла LZ4 (двоичный режим). |
+| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen ( LZ4_writeFile_t * * lz4fWrite , FILE * fp , const LZ4F_preferences_t * prefsPtr )
@@ -1505,10 +1507,10 @@ LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen ( LZ4_writeFile_t * * lz4fWri
 
 примечание: после завершения необходимо закрыть с помощью LZ4F_writeClose().
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_writeOpen`](../archive.lm2#L2235):**
 
 ```lm2
-archive\lz4\LZ4F_writeOpen(lz4fWrite := input_lz4fWrite; fp := input_fp; prefsPtr := input_prefsPtr)
+archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1521,12 +1523,12 @@ archive\lz4\LZ4F_writeOpen(lz4fWrite := input_lz4fWrite; fp := input_fp; prefsPt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lz4fWrite` | `LZ4_writeFile_t * *` | Параметр исходного C-объявления. |
-| `fp` | `FILE *` | Параметр исходного C-объявления. |
-| `prefsPtr` | `const LZ4F_preferences_t *` | Параметр исходного C-объявления. |
-| `customMem` | `LZ4F_CustomMem` | Параметр исходного C-объявления. |
+| `lz4fWrite` | `@@c.LZ4_writeFile_t` | — |
+| `fp` | `@c.FILE` | — |
+| `prefsPtr` | `c.lmx_systems_lz4_readonly_LZ4F_preferences_t_1ba2f604fa` | — |
+| `customMem` | `c.LZ4F_CustomMem` | — |
 
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen_advanced ( LZ4_writeFile_t * * lz4fWrite , FILE * fp , const LZ4F_preferences_t * prefsPtr , LZ4F_CustomMem customMem )
@@ -1536,10 +1538,10 @@ v1.11.0+ То же, что и LZ4F_writeOpen(), со всеми выделени
 
 **Native result:** `LZ4F_errorCode_t`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4F_writeOpen_advanced`](../archive.lm2#L2253):**
 
 ```lm2
-archive\lz4\LZ4F_writeOpen_advanced(lz4fWrite := input_lz4fWrite; fp := input_fp; prefsPtr := input_prefsPtr; customMem := input_customMem)
+archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr input_customMem)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1552,10 +1554,10 @@ archive\lz4\LZ4F_writeOpen_advanced(lz4fWrite := input_lz4fWrite; fp := input_fp
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `working_stream` | `LZ4_streamHC_t *` | Параметр исходного C-объявления. |
-| `dictionary_stream` | `const LZ4_streamHC_t *` | Параметр исходного C-объявления. |
+| `working_stream` | `@c.LZ4_streamHC_t` | — |
+| `dictionary_stream` | `c.lmx_systems_lz4_readonly_LZ4_streamHC_t_ff50910668` | — |
 
 ```c
 LZ4LIB_API void LZ4_attach_HC_dictionary ( LZ4_streamHC_t * working_stream , const LZ4_streamHC_t * dictionary_stream )
@@ -1576,10 +1578,10 @@ LZ4LIB_API void LZ4_attach_HC_dictionary ( LZ4_streamHC_t * working_stream , con
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_attach_HC_dictionary`](../archive.lm2#L1829):**
 
 ```lm2
-archive\lz4\attach_HC_dictionary(working_stream := input_working_stream; dictionary_stream := input_dictionary_stream)
+archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1592,10 +1594,10 @@ archive\lz4\attach_HC_dictionary(working_stream := input_working_stream; diction
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `workingStream` | `LZ4_stream_t *` | Параметр исходного C-объявления. |
-| `dictionaryStream` | `const LZ4_stream_t *` | Параметр исходного C-объявления. |
+| `workingStream` | `@c.LZ4_stream_t` | — |
+| `dictionaryStream` | `c.lmx_systems_lz4_readonly_LZ4_stream_t_1cb33a9f19` | — |
 
 ```c
 LZ4LIB_API void LZ4_attach_dictionary ( LZ4_stream_t * workingStream , const LZ4_stream_t * dictionaryStream )
@@ -1623,10 +1625,10 @@ stream (и исходный buffer) должен оставаться на ме�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_attach_dictionary`](../archive.lm2#L1955):**
 
 ```lm2
-archive\lz4\attach_dictionary(workingStream := input_workingStream; dictionaryStream := input_dictionaryStream)
+archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1639,7 +1641,7 @@ archive\lz4\attach_dictionary(workingStream := input_workingStream; dictionarySt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
 | `inputSize` | `int` | максимальное поддерживаемое значение — LZ4_MAX_INPUT_SIZE. |
 
@@ -1659,10 +1661,10 @@ archive\lz4\compressBound(0)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 16. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compressBound`](../archive.lm2#L957):**
 
 ```lm2
-archive\lz4\compressBound(inputSize := input_inputSize)
+archive\lz4\compressBound(input_inputSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1675,13 +1677,13 @@ archive\lz4\compressBound(inputSize := input_inputSize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSize` | `int` | Параметр исходного C-объявления. |
-| `dstCapacity` | `int` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_HC ( const char * src , char * dst , int srcSize , int dstCapacity , int compressionLevel )
@@ -1691,10 +1693,10 @@ LZ4LIB_API int LZ4_compress_HC ( const char * src , char * dst , int srcSize , i
 
 **Результат:** : количество byte, записанных в 'dst' или 0 в случае сбоя сжатия.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compress_HC`](../archive.lm2#L1153):**
 
 ```lm2
-archive\lz4\compress_HC(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; compressionLevel := input_compressionLevel)
+archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1707,13 +1709,13 @@ archive\lz4\compress_HC(src := input_src; dst := input_dst; srcSize := input_src
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `LZ4_streamHC_t *` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSize` | `int` | Параметр исходного C-объявления. |
-| `maxDstSize` | `int` | Параметр исходного C-объявления. |
+| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `maxDstSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_continue ( LZ4_streamHC_t * streamHCPtr , const char * src , char * dst , int srcSize , int maxDstSize )
@@ -1721,10 +1723,10 @@ LZ4LIB_API int LZ4_compress_HC_continue ( LZ4_streamHC_t * streamHCPtr , const c
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compress_HC_continue`](../archive.lm2#L1862):**
 
 ```lm2
-archive\lz4\compress_HC_continue(streamHCPtr := input_streamHCPtr; src := input_src; dst := input_dst; srcSize := input_srcSize; maxDstSize := input_maxDstSize)
+archive\lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_srcSize input_maxDstSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1739,13 +1741,13 @@ archive\lz4\compress_HC_continue(streamHCPtr := input_streamHCPtr; src := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamHCPtr` | `LZ4_streamHC_t *` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSizePtr` | `int *` | Параметр исходного C-объявления. |
-| `targetDstSize` | `int` | Параметр исходного C-объявления. |
+| `LZ4_streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSizePtr` | `@int` | — |
+| `targetDstSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_continue_destSize ( LZ4_streamHC_t * LZ4_streamHCPtr , const char * src , char * dst , int * srcSizePtr , int targetDstSize )
@@ -1757,10 +1759,10 @@ v1.9.0+ Аналогичен LZ4_compress_HC_continue(), но будет счи�
 `srcSizePtr` : в случае успеха *srcSizePtr будет обновлено, чтобы указать, сколько byte было прочитано из `src`.
 Обратите внимание, что эта function может не использовать весь ввод.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compress_HC_continue_destSize`](../archive.lm2#L1885):**
 
 ```lm2
-archive\lz4\compress_HC_continue_destSize(LZ4_streamHCPtr := input_LZ4_streamHCPtr; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize)
+archive\lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_dst input_srcSizePtr input_targetDstSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1773,14 +1775,14 @@ archive\lz4\compress_HC_continue_destSize(LZ4_streamHCPtr := input_LZ4_streamHCP
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stateHC` | `void *` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSizePtr` | `int *` | Параметр исходного C-объявления. |
-| `targetDstSize` | `int` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `stateHC` | `@` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSizePtr` | `@int` | — |
+| `targetDstSize` | `int` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_destSize ( void * stateHC , const char * src , char * dst , int * srcSizePtr , int targetDstSize , int compressionLevel )
@@ -1793,10 +1795,10 @@ v1.9.0+ Будет сжимать как можно больше данных и
 **Результат:** : количество byte, записанных в 'dst' (обязательно <= targetDstSize) или 0, если сжатие не удалось.
 `srcSizePtr` : в случае успеха *srcSizePtr обновляется, чтобы указать, сколько byte было прочитано из `src`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compress_HC_destSize`](../archive.lm2#L1373):**
 
 ```lm2
-archive\lz4\compress_HC_destSize(stateHC := input_stateHC; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize; compressionLevel := input_compressionLevel)
+archive\lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSizePtr input_targetDstSize input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1809,14 +1811,14 @@ archive\lz4\compress_HC_destSize(stateHC := input_stateHC; src := input_src; dst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stateHC` | `void *` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSize` | `int` | Параметр исходного C-объявления. |
-| `maxDstSize` | `int` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `stateHC` | `@` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `maxDstSize` | `int` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_HC_extStateHC ( void * stateHC , const char * src , char * dst , int srcSize , int maxDstSize , int compressionLevel )
@@ -1824,10 +1826,10 @@ LZ4LIB_API int LZ4_compress_HC_extStateHC ( void * stateHC , const char * src , 
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compress_HC_extStateHC`](../archive.lm2#L1299):**
 
 ```lm2
-archive\lz4\compress_HC_extStateHC(stateHC := input_stateHC; src := input_src; dst := input_dst; srcSize := input_srcSize; maxDstSize := input_maxDstSize; compressionLevel := input_compressionLevel)
+archive\lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSize input_maxDstSize input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1842,14 +1844,14 @@ archive\lz4\compress_HC_extStateHC(stateHC := input_stateHC; src := input_src; d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `void *` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSize` | `int` | Параметр исходного C-объявления. |
-| `dstCapacity` | `int` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `state` | `@` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4LIB_STATIC_API int LZ4_compress_HC_extStateHC_fastReset ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int compressionLevel )
@@ -1863,10 +1865,10 @@ LZ4LIB_STATIC_API int LZ4_compress_HC_extStateHC_fastReset ( void * state , cons
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compress_HC_extStateHC_fastReset`](../archive.lm2#L1349):**
 
 ```lm2
-archive\lz4\compress_HC_extStateHC_fastReset(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; compressionLevel := input_compressionLevel)
+archive\lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1879,10 +1881,10 @@ archive\lz4\compress_HC_extStateHC_fastReset(state := input_state; src := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
 | `srcSize` | `int` | максимальное поддерживаемое значение — LZ4_MAX_INPUT_SIZE. |
 | `dstCapacity` | `int` | размер buffer 'dst' (который должен быть уже выделен) |
 
@@ -1894,10 +1896,10 @@ LZ4LIB_API int LZ4_compress_default ( const char * src , char * dst , int srcSiz
 
 **Результат:** : количество byte, записанных в buffer 'dst' (обязательно <= dstCapacity) или 0 в случае сбоя сжатия. Примечание. Эта function защищена от сценариев переполнения buffer (никогда не записывает за пределы buffer 'dst' и не читает вне buffer 'source').
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compress_default`](../archive.lm2#L1062):**
 
 ```lm2
-archive\lz4\compress_default(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity)
+archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1910,12 +1912,12 @@ archive\lz4\compress_default(src := input_src; dst := input_dst; srcSize := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSizePtr` | `int *` | Параметр исходного C-объявления. |
-| `targetDstSize` | `int` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSizePtr` | `@int` | — |
+| `targetDstSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_destSize ( const char * src , char * dst , int * srcSizePtr , int targetDstSize )
@@ -1937,10 +1939,10 @@ LZ4LIB_API int LZ4_compress_destSize ( const char * src , char * dst , int * src
 Если это невозможно сделать или гарантировать, принимающая function декомпрессии должна предоставить dstCapacity, который > decompressedSize, по крайней мере, на 1 byte.
 Подробности см. в https://github.com/lz4/lz4/issues/859.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compress_destSize`](../archive.lm2#L1212):**
 
 ```lm2
-archive\lz4\compress_destSize(src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize)
+archive\lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetDstSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1953,14 +1955,14 @@ archive\lz4\compress_destSize(src := input_src; dst := input_dst; srcSizePtr := 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `void *` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSizePtr` | `int *` | Параметр исходного C-объявления. |
-| `targetDstSize` | `int` | Параметр исходного C-объявления. |
-| `acceleration` | `int` | Параметр исходного C-объявления. |
+| `state` | `@` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSizePtr` | `@int` | — |
+| `targetDstSize` | `int` | — |
+| `acceleration` | `int` | — |
 
 ```c
 int LZ4_compress_destSize_extState ( void * state , const char * src , char * dst , int * srcSizePtr , int targetDstSize , int acceleration )
@@ -1970,10 +1972,10 @@ int LZ4_compress_destSize_extState ( void * state , const char * src , char * ds
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compress_destSize_extState`](../archive.lm2#L1394):**
 
 ```lm2
-archive\lz4\compress_destSize_extState(state := input_state; src := input_src; dst := input_dst; srcSizePtr := input_srcSizePtr; targetDstSize := input_targetDstSize; acceleration := input_acceleration)
+archive\lz4\compress_destSize_extState(input_state input_src input_dst input_srcSizePtr input_targetDstSize input_acceleration)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1986,13 +1988,13 @@ archive\lz4\compress_destSize_extState(state := input_state; src := input_src; d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSize` | `int` | Параметр исходного C-объявления. |
-| `dstCapacity` | `int` | Параметр исходного C-объявления. |
-| `acceleration` | `int` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `acceleration` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_fast ( const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2002,10 +2004,10 @@ LZ4LIB_API int LZ4_compress_fast ( const char * src , char * dst , int srcSize ,
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compress_fast`](../archive.lm2#L1132):**
 
 ```lm2
-archive\lz4\compress_fast(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+archive\lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity input_acceleration)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2018,14 +2020,14 @@ archive\lz4\compress_fast(src := input_src; dst := input_dst; srcSize := input_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSize` | `int` | Параметр исходного C-объявления. |
-| `dstCapacity` | `int` | Параметр исходного C-объявления. |
-| `acceleration` | `int` | Параметр исходного C-объявления. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `acceleration` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_fast_continue ( LZ4_stream_t * streamPtr , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2054,10 +2056,10 @@ LZ4LIB_API int LZ4_compress_fast_continue ( LZ4_stream_t * streamPtr , const cha
 
 . Примечание 5: После ошибки статус stream не определен (недействителен), его можно только сбросить или освободить.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compress_fast_continue`](../archive.lm2#L2017):**
 
 ```lm2
-archive\lz4\compress_fast_continue(streamPtr := input_streamPtr; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+archive\lz4\compress_fast_continue(input_streamPtr input_src input_dst input_srcSize input_dstCapacity input_acceleration)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2070,14 +2072,14 @@ archive\lz4\compress_fast_continue(streamPtr := input_streamPtr; src := input_sr
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `void *` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSize` | `int` | Параметр исходного C-объявления. |
-| `dstCapacity` | `int` | Параметр исходного C-объявления. |
-| `acceleration` | `int` | Параметр исходного C-объявления. |
+| `state` | `@` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `acceleration` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_compress_fast_extState ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2085,10 +2087,10 @@ LZ4LIB_API int LZ4_compress_fast_extState ( void * state , const char * src , ch
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compress_fast_extState`](../archive.lm2#L1318):**
 
 ```lm2
-archive\lz4\compress_fast_extState(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+archive\lz4\compress_fast_extState(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2103,14 +2105,14 @@ archive\lz4\compress_fast_extState(state := input_state; src := input_src; dst :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `void *` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSize` | `int` | Параметр исходного C-объявления. |
-| `dstCapacity` | `int` | Параметр исходного C-объявления. |
-| `acceleration` | `int` | Параметр исходного C-объявления. |
+| `state` | `@` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `acceleration` | `int` | — |
 
 ```c
 LZ4LIB_STATIC_API int LZ4_compress_fast_extState_fastReset ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
@@ -2129,10 +2131,10 @@ A варианта LZ4_compress_fast_extState().
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_compress_fast_extState_fastReset`](../archive.lm2#L1329):**
 
 ```lm2
-archive\lz4\compress_fast_extState_fastReset(state := input_state; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; acceleration := input_acceleration)
+archive\lz4\compress_fast_extState_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2155,7 +2157,7 @@ LZ4LIB_API LZ4_stream_t * LZ4_createStream ( void )
 
 **Native result:** `LZ4_stream_t *`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_createStream`](../archive.lm2#L2363):**
 
 ```lm2
 archive\lz4\createStream()
@@ -2181,7 +2183,7 @@ LZ4LIB_API LZ4_streamDecode_t * LZ4_createStreamDecode ( void )
 
 **Native result:** `LZ4_streamDecode_t *`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_createStreamDecode`](../archive.lm2#L2343):**
 
 ```lm2
 archive\lz4\createStreamDecode()
@@ -2209,7 +2211,7 @@ LZ4LIB_API LZ4_streamHC_t * LZ4_createStreamHC ( void )
 
 **Native result:** `LZ4_streamHC_t *`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_createStreamHC`](../archive.lm2#L2354):**
 
 ```lm2
 archive\lz4\createStreamHC()
@@ -2225,9 +2227,9 @@ archive\lz4\createStreamHC()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `maxBlockSize` | `int` | Параметр исходного C-объявления. |
+| `maxBlockSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_decoderRingBufferSize ( int maxBlockSize )
@@ -2246,10 +2248,10 @@ decoding продолжается с начала ring buffer.
 
 **Результат:** : минимальный размер ring buffer или 0 в случае ошибки (недопустимый maxBlockSize).
 
-**Форма вызова:**
+**Форма вызова [`LZ4_decoderRingBufferSize`](../archive.lm2#L971):**
 
 ```lm2
-archive\lz4\decoderRingBufferSize(maxBlockSize := input_maxBlockSize)
+archive\lz4\decoderRingBufferSize(input_maxBlockSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2262,11 +2264,11 @@ archive\lz4\decoderRingBufferSize(maxBlockSize := input_maxBlockSize)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `originalSize` | `int` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `originalSize` | `int` | Размер восстанавливаемых несжатых данных. `dst` должен быть заранее выделен и иметь размер >= 'originalSize' bytes. |
 
 ```c
 LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial() instead" ) LZ4LIB_API int LZ4_decompress_fast ( const char * src , char * dst , int originalSize )
@@ -2274,11 +2276,9 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 **Native result:** `LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial() instead" ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `LZ4_decompress_fast`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
-Источник: [lz4.h:852](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L852)
-
-В сохранённых исходниках нет отдельного пояснения к этому объявлению. Сигнатура и форма вызова выше взяты из исходников; правила владения ресурсами и обработки ошибок не выводятся из имён.
+Источник: [lz4.h:852](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L852) · [lz4.h:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lz4/lib/lz4.h#L839)
 
 
 <a id="method-capi_03c649b8bd70e8f7"></a>
@@ -2286,12 +2286,12 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamDecode` | `LZ4_streamDecode_t *` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `originalSize` | `int` | Параметр исходного C-объявления. |
+| `LZ4_streamDecode` | `@c.LZ4_streamDecode_t` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `originalSize` | `int` | — |
 
 ```c
 LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating towards LZ4_decompress_safe_continue() instead. " "Note that the contract will change (requires block's compressed size, instead of decompressed size)" ) LZ4LIB_API int LZ4_decompress_fast_continue ( LZ4_streamDecode_t * LZ4_streamDecode , const char * src , char * dst , int originalSize )
@@ -2299,7 +2299,7 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating tow
 
 **Native result:** `LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating towards LZ4_decompress_safe_continue() instead. " "Note that the contract will change (requires block's compressed size, instead of decompressed size)" ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `LZ4_decompress_fast_continue`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [lz4.h:855](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L855)
 
@@ -2311,13 +2311,13 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider migrating tow
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `originalSize` | `int` | Параметр исходного C-объявления. |
-| `dictStart` | `const char *` | Параметр исходного C-объявления. |
-| `dictSize` | `int` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `originalSize` | `int` | — |
+| `dictStart` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial_usingDict() instead" ) LZ4LIB_API int LZ4_decompress_fast_usingDict ( const char * src , char * dst , int originalSize , const char * dictStart , int dictSize )
@@ -2325,7 +2325,7 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 **Native result:** `LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_decompress_safe_partial_usingDict() instead" ) int`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `LZ4_decompress_fast_usingDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [lz4.h:857](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L857)
 
@@ -2337,12 +2337,12 @@ LZ4_DEPRECATED ( "This function is deprecated and unsafe. Consider using LZ4_dec
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `compressedSize` | `int` | Параметр исходного C-объявления. |
-| `dstCapacity` | `int` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `compressedSize` | `int` | — |
+| `dstCapacity` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe ( const char * src , char * dst , int compressedSize , int dstCapacity )
@@ -2361,10 +2361,10 @@ LZ4LIB_API int LZ4_decompress_safe ( const char * src , char * dst , int compres
 Реализация может свободно отправлять/хранить/извлекать эту информацию любым наиболее выгодным способом.
 Если вам нужен другой format, объединяющий как сжатые данные, так и их метаданные, рассмотрите возможность использования lz4frame.h.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_decompress_safe`](../archive.lm2#L1040):**
 
 ```lm2
-archive\lz4\decompress_safe(src := input_src; dst := input_dst; compressedSize := input_compressedSize; dstCapacity := input_dstCapacity)
+archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCapacity)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2377,13 +2377,13 @@ archive\lz4\decompress_safe(src := input_src; dst := input_dst; compressedSize :
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamDecode` | `LZ4_streamDecode_t *` | Параметр исходного C-объявления. |
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSize` | `int` | Параметр исходного C-объявления. |
-| `dstCapacity` | `int` | Параметр исходного C-объявления. |
+| `LZ4_streamDecode` | `@c.LZ4_streamDecode_t` | — |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_continue ( LZ4_streamDecode_t * LZ4_streamDecode , const char * src , char * dst , int srcSize , int dstCapacity )
@@ -2416,10 +2416,10 @@ maxBlockSize  — это максимальный размер любого от
 
 ). Если эти условия невозможны, сохраните последние 64 КБ декодированных данных в безопасный buffer, где они не могут быть изменены во время распаковки, а затем укажите, где эти данные сохраняются с помощью LZ4_setStreamDecode(), перед распаковкой следующего блока.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_decompress_safe_continue`](../archive.lm2#L1817):**
 
 ```lm2
-archive\lz4\decompress_safe_continue(LZ4_streamDecode := input_LZ4_streamDecode; src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity)
+archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst input_srcSize input_dstCapacity)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2432,13 +2432,13 @@ archive\lz4\decompress_safe_continue(LZ4_streamDecode := input_LZ4_streamDecode;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSize` | `int` | Параметр исходного C-объявления. |
-| `targetOutputSize` | `int` | Параметр исходного C-объявления. |
-| `dstCapacity` | `int` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `targetOutputSize` | `int` | — |
+| `dstCapacity` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_partial ( const char * src , char * dst , int srcSize , int targetOutputSize , int dstCapacity )
@@ -2467,10 +2467,10 @@ function в лучшем случае сгенерирует распакова�
 Примечание 5: если srcSize равен _larger_, чем сжатый размер блока, то targetOutputSize **должен** быть <= распакованный размер блока.
 В противном случае *произойдет тихое повреждение*.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_decompress_safe_partial`](../archive.lm2#L1185):**
 
 ```lm2
-archive\lz4\decompress_safe_partial(src := input_src; dst := input_dst; srcSize := input_srcSize; targetOutputSize := input_targetOutputSize; dstCapacity := input_dstCapacity)
+archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targetOutputSize input_dstCapacity)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2483,15 +2483,15 @@ archive\lz4\decompress_safe_partial(src := input_src; dst := input_dst; srcSize 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `compressedSize` | `int` | Параметр исходного C-объявления. |
-| `targetOutputSize` | `int` | Параметр исходного C-объявления. |
-| `maxOutputSize` | `int` | Параметр исходного C-объявления. |
-| `dictStart` | `const char *` | Параметр исходного C-объявления. |
-| `dictSize` | `int` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `compressedSize` | `int` | — |
+| `targetOutputSize` | `int` | — |
+| `maxOutputSize` | `int` | — |
+| `dictStart` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_partial_usingDict ( const char * src , char * dst , int compressedSize , int targetOutputSize , int maxOutputSize , const char * dictStart , int dictSize )
@@ -2501,10 +2501,10 @@ LZ4LIB_API int LZ4_decompress_safe_partial_usingDict ( const char * src , char *
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_decompress_safe_partial_usingDict`](../archive.lm2#L1110):**
 
 ```lm2
-archive\lz4\decompress_safe_partial_usingDict(src := input_src; dst := input_dst; compressedSize := input_compressedSize; targetOutputSize := input_targetOutputSize; maxOutputSize := input_maxOutputSize; dictStart := input_dictStart; dictSize := input_dictSize)
+archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compressedSize input_targetOutputSize input_maxOutputSize input_dictStart input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2517,14 +2517,14 @@ archive\lz4\decompress_safe_partial_usingDict(src := input_src; dst := input_dst
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const char *` | Параметр исходного C-объявления. |
-| `dst` | `char *` | Параметр исходного C-объявления. |
-| `srcSize` | `int` | Параметр исходного C-объявления. |
-| `dstCapacity` | `int` | Параметр исходного C-объявления. |
-| `dictStart` | `const char *` | Параметр исходного C-объявления. |
-| `dictSize` | `int` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dst` | `@char` | — |
+| `srcSize` | `int` | — |
+| `dstCapacity` | `int` | — |
+| `dictStart` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_decompress_safe_usingDict ( const char * src , char * dst , int srcSize , int dstCapacity , const char * dictStart , int dictSize )
@@ -2538,10 +2538,10 @@ _usingDict():
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_decompress_safe_usingDict`](../archive.lm2#L1086):**
 
 ```lm2
-archive\lz4\decompress_safe_usingDict(src := input_src; dst := input_dst; srcSize := input_srcSize; dstCapacity := input_dstCapacity; dictStart := input_dictStart; dictSize := input_dictSize)
+archive\lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_dstCapacity input_dictStart input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2554,10 +2554,10 @@ archive\lz4\decompress_safe_usingDict(src := input_src; dst := input_dst; srcSiz
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamHCPtr` | `LZ4_streamHC_t *` | Параметр исходного C-объявления. |
-| `favor` | `int` | Параметр исходного C-объявления. |
+| `LZ4_streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `favor` | `int` | — |
 
 ```c
 LZ4LIB_STATIC_API void LZ4_favorDecompressionSpeed ( LZ4_streamHC_t * LZ4_streamHCPtr , int favor )
@@ -2567,10 +2567,10 @@ v1.8.2+ (экспериментальная) Опц. parser отдает пре�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_favorDecompressionSpeed`](../archive.lm2#L1911):**
 
 ```lm2
-archive\lz4\favorDecompressionSpeed(LZ4_streamHCPtr := input_LZ4_streamHCPtr; favor := input_favor)
+archive\lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2583,9 +2583,9 @@ archive\lz4\favorDecompressionSpeed(LZ4_streamHCPtr := input_LZ4_streamHCPtr; fa
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Параметр исходного C-объявления. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
 
 ```c
 LZ4LIB_API int LZ4_freeStream ( LZ4_stream_t * streamPtr )
@@ -2593,10 +2593,10 @@ LZ4LIB_API int LZ4_freeStream ( LZ4_stream_t * streamPtr )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_freeStream`](../archive.lm2#L2485):**
 
 ```lm2
-archive\lz4\freeStream(streamPtr := input_streamPtr)
+archive\lz4\freeStream(input_streamPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2611,9 +2611,9 @@ archive\lz4\freeStream(streamPtr := input_streamPtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_stream` | `LZ4_streamDecode_t *` | Параметр исходного C-объявления. |
+| `LZ4_stream` | `@c.LZ4_streamDecode_t` | — |
 
 ```c
 LZ4LIB_API int LZ4_freeStreamDecode ( LZ4_streamDecode_t * LZ4_stream )
@@ -2621,10 +2621,10 @@ LZ4LIB_API int LZ4_freeStreamDecode ( LZ4_streamDecode_t * LZ4_stream )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_freeStreamDecode`](../archive.lm2#L2465):**
 
 ```lm2
-archive\lz4\freeStreamDecode(LZ4_stream := input_LZ4_stream)
+archive\lz4\freeStreamDecode(input_LZ4_stream)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2639,9 +2639,9 @@ archive\lz4\freeStreamDecode(LZ4_stream := input_LZ4_stream)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `LZ4_streamHC_t *` | Параметр исходного C-объявления. |
+| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
 
 ```c
 LZ4LIB_API int LZ4_freeStreamHC ( LZ4_streamHC_t * streamHCPtr )
@@ -2649,10 +2649,10 @@ LZ4LIB_API int LZ4_freeStreamHC ( LZ4_streamHC_t * streamHCPtr )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_freeStreamHC`](../archive.lm2#L2475):**
 
 ```lm2
-archive\lz4\freeStreamHC(streamHCPtr := input_streamHCPtr)
+archive\lz4\freeStreamHC(input_streamHCPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2667,10 +2667,10 @@ archive\lz4\freeStreamHC(streamHCPtr := input_streamHCPtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stateBuffer` | `void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `stateBuffer` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 LZ4LIB_API LZ4_stream_t * LZ4_initStream ( void * stateBuffer , size_t size )
@@ -2688,10 +2688,10 @@ v1.9.0+ structure LZ4_stream_t должна быть инициализиров�
 
 **Native result:** `LZ4_stream_t *`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_initStream`](../archive.lm2#L1421):**
 
 ```lm2
-archive\lz4\initStream(stateBuffer := input_stateBuffer; size := input_size)
+archive\lz4\initStream(input_stateBuffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2704,10 +2704,10 @@ archive\lz4\initStream(stateBuffer := input_stateBuffer; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `void *` | Параметр исходного C-объявления. |
-| `size` | `size_t` | Параметр исходного C-объявления. |
+| `buffer` | `@` | — |
+| `size` | `size_t` | — |
 
 ```c
 LZ4LIB_API LZ4_streamHC_t * LZ4_initStreamHC ( void * buffer , size_t size )
@@ -2717,10 +2717,10 @@ v1.9.0+ Требуется перед первым использованием 
 
 **Native result:** `LZ4_streamHC_t *`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_initStreamHC`](../archive.lm2#L1408):**
 
 ```lm2
-archive\lz4\initStreamHC(buffer := input_buffer; size := input_size)
+archive\lz4\initStreamHC(input_buffer input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2733,11 +2733,11 @@ archive\lz4\initStreamHC(buffer := input_buffer; size := input_size)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Параметр исходного C-объявления. |
-| `dictionary` | `const char *` | Параметр исходного C-объявления. |
-| `dictSize` | `int` | Параметр исходного C-объявления. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_loadDict ( LZ4_stream_t * streamPtr , const char * dictionary , int dictSize )
@@ -2747,10 +2747,10 @@ LZ4LIB_API int LZ4_loadDict ( LZ4_stream_t * streamPtr , const char * dictionary
 
 **Результат:** : размер загруженного словаря в byte (примечание: загружается только последний 64 KB a)
 
-**Форма вызова:**
+**Форма вызова [`LZ4_loadDict`](../archive.lm2#L1974):**
 
 ```lm2
-archive\lz4\loadDict(streamPtr := input_streamPtr; dictionary := input_dictionary; dictSize := input_dictSize)
+archive\lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2763,11 +2763,11 @@ archive\lz4\loadDict(streamPtr := input_streamPtr; dictionary := input_dictionar
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `LZ4_streamHC_t *` | Параметр исходного C-объявления. |
-| `dictionary` | `const char *` | Параметр исходного C-объявления. |
-| `dictSize` | `int` | Параметр исходного C-объявления. |
+| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_loadDictHC ( LZ4_streamHC_t * streamHCPtr , const char * dictionary , int dictSize )
@@ -2777,10 +2777,10 @@ LZ4LIB_API int LZ4_loadDictHC ( LZ4_streamHC_t * streamHCPtr , const char * dict
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_loadDictHC`](../archive.lm2#L1844):**
 
 ```lm2
-archive\lz4\loadDictHC(streamHCPtr := input_streamHCPtr; dictionary := input_dictionary; dictSize := input_dictSize)
+archive\lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2793,11 +2793,11 @@ archive\lz4\loadDictHC(streamHCPtr := input_streamHCPtr; dictionary := input_dic
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Параметр исходного C-объявления. |
-| `dictionary` | `const char *` | Параметр исходного C-объявления. |
-| `dictSize` | `int` | Параметр исходного C-объявления. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_loadDictSlow ( LZ4_stream_t * streamPtr , const char * dictionary , int dictSize )
@@ -2807,10 +2807,10 @@ v1.10.0+ То же, что LZ4_loadDict(), но использует немно�
 
 **Результат:** : размер загруженного словаря в byte (примечание: загружается только последний 64 KB a)
 
-**Форма вызова:**
+**Форма вызова [`LZ4_loadDictSlow`](../archive.lm2#L1985):**
 
 ```lm2
-archive\lz4\loadDictSlow(streamPtr := input_streamPtr; dictionary := input_dictionary; dictSize := input_dictSize)
+archive\lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2823,9 +2823,9 @@ archive\lz4\loadDictSlow(streamPtr := input_streamPtr; dictionary := input_dicti
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Параметр исходного C-объявления. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
 
 ```c
 LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) LZ4LIB_API void LZ4_resetStream ( LZ4_stream_t * streamPtr )
@@ -2837,7 +2837,7 @@ resetStream устарел, используйте initStream(), который 
 
 **Native result:** `LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `LZ4_resetStream`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [lz4.c:1692](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1692) · [lz4.h:859](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L859) · [lz4.h:863](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L863)
 
@@ -2847,10 +2847,10 @@ resetStream устарел, используйте initStream(), который 
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `LZ4_streamHC_t *` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fast(s, level) instead" ) LZ4LIB_API void LZ4_resetStreamHC ( LZ4_streamHC_t * streamHCPtr , int compressionLevel )
@@ -2862,7 +2862,7 @@ LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fas
 
 **Native result:** `LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fast(s, level) instead" ) void`.
 
-**Форма вызова:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+**Форма вызова `LZ4_resetStreamHC`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
 Источник: [lz4hc.c:1697](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1697) · [lz4hc.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L297) · [lz4hc.h:304](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L304)
 
@@ -2872,10 +2872,10 @@ LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fas
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `LZ4_streamHC_t *` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4LIB_API void LZ4_resetStreamHC_fast ( LZ4_streamHC_t * streamHCPtr , int compressionLevel )
@@ -2909,10 +2909,10 @@ return value LZ4_saveDictHC() — это размер словаря, факти
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_resetStreamHC_fast`](../archive.lm2#L1925):**
 
 ```lm2
-archive\lz4\resetStreamHC_fast(streamHCPtr := input_streamHCPtr; compressionLevel := input_compressionLevel)
+archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2925,9 +2925,9 @@ archive\lz4\resetStreamHC_fast(streamHCPtr := input_streamHCPtr; compressionLeve
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Параметр исходного C-объявления. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
 
 ```c
 LZ4LIB_API void LZ4_resetStream_fast ( LZ4_stream_t * streamPtr )
@@ -2950,10 +2950,10 @@ function *extState* выполняют собственный сброс.
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_resetStream_fast`](../archive.lm2#L2495):**
 
 ```lm2
-archive\lz4\resetStream_fast(streamPtr := input_streamPtr)
+archive\lz4\resetStream_fast(input_streamPtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2966,11 +2966,11 @@ archive\lz4\resetStream_fast(streamPtr := input_streamPtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamPtr` | `LZ4_stream_t *` | Параметр исходного C-объявления. |
-| `safeBuffer` | `char *` | Параметр исходного C-объявления. |
-| `maxDictSize` | `int` | Параметр исходного C-объявления. |
+| `streamPtr` | `@c.LZ4_stream_t` | — |
+| `safeBuffer` | `@char` | — |
+| `maxDictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_saveDict ( LZ4_stream_t * streamPtr , char * safeBuffer , int maxDictSize )
@@ -2988,10 +2988,10 @@ LZ4_saveDict() :
 
 : размер сохраненного словаря в byte (обязательно <= dictSize) или 0 в случае ошибки.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_saveDict`](../archive.lm2#L2036):**
 
 ```lm2
-archive\lz4\saveDict(streamPtr := input_streamPtr; safeBuffer := input_safeBuffer; maxDictSize := input_maxDictSize)
+archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3004,11 +3004,11 @@ archive\lz4\saveDict(streamPtr := input_streamPtr; safeBuffer := input_safeBuffe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `streamHCPtr` | `LZ4_streamHC_t *` | Параметр исходного C-объявления. |
-| `safeBuffer` | `char *` | Параметр исходного C-объявления. |
-| `maxDictSize` | `int` | Параметр исходного C-объявления. |
+| `streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `safeBuffer` | `@char` | — |
+| `maxDictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_saveDictHC ( LZ4_streamHC_t * streamHCPtr , char * safeBuffer , int maxDictSize )
@@ -3025,10 +3025,10 @@ LZ4_saveDictHC :
 Эта function всегда успешна и ожидает, что ее argument будут действительными.
 С этой целью напомним, что (NULL,0)  допустим, а (NULL,!0) нет, и это приведет к сбою сегмента (или Assert() в зависимости от режима компиляции).
 
-**Форма вызова:**
+**Форма вызова [`LZ4_saveDictHC`](../archive.lm2#L1943):**
 
 ```lm2
-archive\lz4\saveDictHC(streamHCPtr := input_streamHCPtr; safeBuffer := input_safeBuffer; maxDictSize := input_maxDictSize)
+archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3041,10 +3041,10 @@ archive\lz4\saveDictHC(streamHCPtr := input_streamHCPtr; safeBuffer := input_saf
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamHCPtr` | `LZ4_streamHC_t *` | Параметр исходного C-объявления. |
-| `compressionLevel` | `int` | Параметр исходного C-объявления. |
+| `LZ4_streamHCPtr` | `@c.LZ4_streamHC_t` | — |
+| `compressionLevel` | `int` | — |
 
 ```c
 LZ4LIB_STATIC_API void LZ4_setCompressionLevel ( LZ4_streamHC_t * LZ4_streamHCPtr , int compressionLevel )
@@ -3054,10 +3054,10 @@ v1.8.0+ (экспериментальная) Можно изменить уро�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_setCompressionLevel`](../archive.lm2#L1898):**
 
 ```lm2
-archive\lz4\setCompressionLevel(LZ4_streamHCPtr := input_LZ4_streamHCPtr; compressionLevel := input_compressionLevel)
+archive\lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3070,11 +3070,11 @@ archive\lz4\setCompressionLevel(LZ4_streamHCPtr := input_LZ4_streamHCPtr; compre
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `LZ4_streamDecode` | `LZ4_streamDecode_t *` | Параметр исходного C-объявления. |
-| `dictionary` | `const char *` | Параметр исходного C-объявления. |
-| `dictSize` | `int` | Параметр исходного C-объявления. |
+| `LZ4_streamDecode` | `@c.LZ4_streamDecode_t` | — |
+| `dictionary` | `c.lmx_systems_lz4_readonly_char_5ec2c94ef9` | — |
+| `dictSize` | `int` | — |
 
 ```c
 LZ4LIB_API int LZ4_setStreamDecode ( LZ4_streamDecode_t * LZ4_streamDecode , const char * dictionary , int dictSize )
@@ -3089,10 +3089,10 @@ LZ4_setStreamDecode() :
 
 **Результат:** : 1, если ошибка OK, 0 .
 
-**Форма вызова:**
+**Форма вызова [`LZ4_setStreamDecode`](../archive.lm2#L1779):**
 
 ```lm2
-archive\lz4\setStreamDecode(LZ4_streamDecode := input_LZ4_streamDecode; dictionary := input_dictionary; dictSize := input_dictSize)
+archive\lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSize)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3115,7 +3115,7 @@ LZ4LIB_API int LZ4_sizeofState ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_sizeofState`](../archive.lm2#L2320):**
 
 ```lm2
 archive\lz4\sizeofState()
@@ -3141,7 +3141,7 @@ LZ4LIB_API int LZ4_sizeofStateHC ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_sizeofStateHC`](../archive.lm2#L2328):**
 
 ```lm2
 archive\lz4\sizeofStateHC()
@@ -3170,7 +3170,7 @@ LZ4LIB_API int LZ4_versionNumber ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_versionNumber`](../archive.lm2#L2334):**
 
 ```lm2
 archive\lz4\versionNumber()
@@ -3196,7 +3196,7 @@ LZ4LIB_API const char * LZ4_versionString ( void )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`LZ4_versionString`](../archive.lm2#L2303):**
 
 ```lm2
 archive\lz4\versionString()
@@ -3212,11 +3212,11 @@ archive\lz4\versionString()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
-| `seed` | `unsigned int` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `length` | `size_t` | — |
+| `seed` | `unsigned` | — |
 
 ```c
 XXH_PUBLIC_API XXH32_hash_t XXH32 ( const void * input , size_t length , unsigned int seed )
@@ -3226,10 +3226,10 @@ XXH_PUBLIC_API XXH32_hash_t XXH32 ( const void * input , size_t length , unsigne
 
 **Native result:** `XXH32_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH32`](../archive.lm2#L1279):**
 
 ```lm2
-archive\lz4\XXH32(input := input_input; length := input_length; seed := input_seed)
+archive\lz4\XXH32(input_input input_length input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3242,10 +3242,10 @@ archive\lz4\XXH32(input := input_input; length := input_length; seed := input_se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `XXH32_canonical_t *` | Параметр исходного C-объявления. |
-| `hash` | `XXH32_hash_t` | Параметр исходного C-объявления. |
+| `dst` | `@c.XXH32_canonical_t` | — |
+| `hash` | `c.XXH32_hash_t` | — |
 
 ```c
 XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )
@@ -3255,10 +3255,10 @@ type результатов XXH по умолчанию — это базовы�
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH32_canonicalFromHash`](../archive.lm2#L2067):**
 
 ```lm2
-archive\lz4\XXH32_canonicalFromHash(dst := input_dst; hash := input_hash)
+archive\lz4\XXH32_canonicalFromHash(input_dst input_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3271,10 +3271,10 @@ archive\lz4\XXH32_canonicalFromHash(dst := input_dst; hash := input_hash)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst_state` | `XXH32_state_t *` | Параметр исходного C-объявления. |
-| `src_state` | `const XXH32_state_t *` | Параметр исходного C-объявления. |
+| `dst_state` | `@c.XXH32_state_t` | — |
+| `src_state` | `c.lmx_systems_lz4_readonly_XXH32_state_t_2031e1bb90` | — |
 
 ```c
 XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )
@@ -3282,10 +3282,10 @@ XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_st
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH32_copyState`](../archive.lm2#L2078):**
 
 ```lm2
-archive\lz4\XXH32_copyState(dst_state := input_dst_state; src_state := input_src_state)
+archive\lz4\XXH32_copyState(input_dst_state input_src_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3310,7 +3310,7 @@ XXH_PUBLIC_API XXH32_state_t * XXH32_createState ( void )
 
 **Native result:** `XXH32_state_t *`.
 
-**Форма вызова:**
+**Форма вызова [`XXH32_createState`](../archive.lm2#L2372):**
 
 ```lm2
 archive\lz4\XXH32_createState()
@@ -3326,9 +3326,9 @@ archive\lz4\XXH32_createState()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `const XXH32_state_t *` | Параметр исходного C-объявления. |
+| `statePtr` | `c.lmx_systems_lz4_readonly_XXH32_state_t_2031e1bb90` | — |
 
 ```c
 XXH_PUBLIC_API XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
@@ -3336,10 +3336,10 @@ XXH_PUBLIC_API XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
 
 **Native result:** `XXH32_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH32_digest`](../archive.lm2#L922):**
 
 ```lm2
-archive\lz4\XXH32_digest(statePtr := input_statePtr)
+archive\lz4\XXH32_digest(input_statePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3354,9 +3354,9 @@ archive\lz4\XXH32_digest(statePtr := input_statePtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH32_state_t *` | Параметр исходного C-объявления. |
+| `statePtr` | `@c.XXH32_state_t` | — |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
@@ -3364,10 +3364,10 @@ XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
 
 **Native result:** `XXH_errorcode`.
 
-**Форма вызова:**
+**Форма вызова [`XXH32_freeState`](../archive.lm2#L2518):**
 
 ```lm2
-archive\lz4\XXH32_freeState(statePtr := input_statePtr)
+archive\lz4\XXH32_freeState(input_statePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3382,9 +3382,9 @@ archive\lz4\XXH32_freeState(statePtr := input_statePtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const XXH32_canonical_t *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_systems_lz4_readonly_XXH32_canonical_t_60f849018d` | — |
 
 ```c
 XXH_PUBLIC_API XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * src )
@@ -3392,10 +3392,10 @@ XXH_PUBLIC_API XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * 
 
 **Native result:** `XXH32_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH32_hashFromCanonical`](../archive.lm2#L912):**
 
 ```lm2
-archive\lz4\XXH32_hashFromCanonical(src := input_src)
+archive\lz4\XXH32_hashFromCanonical(input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3410,10 +3410,10 @@ archive\lz4\XXH32_hashFromCanonical(src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH32_state_t *` | Параметр исходного C-объявления. |
-| `seed` | `unsigned int` | Параметр исходного C-объявления. |
+| `statePtr` | `@c.XXH32_state_t` | — |
+| `seed` | `unsigned` | — |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , unsigned int seed )
@@ -3421,10 +3421,10 @@ XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , unsigned i
 
 **Native result:** `XXH_errorcode`.
 
-**Форма вызова:**
+**Форма вызова [`XXH32_reset`](../archive.lm2#L2104):**
 
 ```lm2
-archive\lz4\XXH32_reset(statePtr := input_statePtr; seed := input_seed)
+archive\lz4\XXH32_reset(input_statePtr input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3439,11 +3439,11 @@ archive\lz4\XXH32_reset(statePtr := input_statePtr; seed := input_seed)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH32_state_t *` | Параметр исходного C-объявления. |
-| `input` | `const void *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `statePtr` | `@c.XXH32_state_t` | — |
+| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `length` | `size_t` | — |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const void * input , size_t length )
@@ -3451,10 +3451,10 @@ XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const voi
 
 **Native result:** `XXH_errorcode`.
 
-**Форма вызова:**
+**Форма вызова [`XXH32_update`](../archive.lm2#L2092):**
 
 ```lm2
-archive\lz4\XXH32_update(statePtr := input_statePtr; input := input_input; length := input_length)
+archive\lz4\XXH32_update(input_statePtr input_input input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3469,11 +3469,11 @@ archive\lz4\XXH32_update(statePtr := input_statePtr; input := input_input; lengt
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const void *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
-| `seed` | `unsigned long long` | Параметр исходного C-объявления. |
+| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `length` | `size_t` | — |
+| `seed` | `c.lmx_systems_lz4_unsigned_long_long_11da1ec8e9` | — |
 
 ```c
 XXH_PUBLIC_API XXH64_hash_t XXH64 ( const void * input , size_t length , unsigned long long seed )
@@ -3483,10 +3483,10 @@ XXH_PUBLIC_API XXH64_hash_t XXH64 ( const void * input , size_t length , unsigne
 
 **Native result:** `XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH64`](../archive.lm2#L1262):**
 
 ```lm2
-archive\lz4\XXH64(input := input_input; length := input_length; seed := input_seed)
+archive\lz4\XXH64(input_input input_length input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3499,10 +3499,10 @@ archive\lz4\XXH64(input := input_input; length := input_length; seed := input_se
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `XXH64_canonical_t *` | Параметр исходного C-объявления. |
-| `hash` | `XXH64_hash_t` | Параметр исходного C-объявления. |
+| `dst` | `@c.XXH64_canonical_t` | — |
+| `hash` | `c.XXH64_hash_t` | — |
 
 ```c
 XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_hash_t hash )
@@ -3512,10 +3512,10 @@ XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_ha
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH64_canonicalFromHash`](../archive.lm2#L2116):**
 
 ```lm2
-archive\lz4\XXH64_canonicalFromHash(dst := input_dst; hash := input_hash)
+archive\lz4\XXH64_canonicalFromHash(input_dst input_hash)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3528,10 +3528,10 @@ archive\lz4\XXH64_canonicalFromHash(dst := input_dst; hash := input_hash)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst_state` | `XXH64_state_t *` | Параметр исходного C-объявления. |
-| `src_state` | `const XXH64_state_t *` | Параметр исходного C-объявления. |
+| `dst_state` | `@c.XXH64_state_t` | — |
+| `src_state` | `c.lmx_systems_lz4_readonly_XXH64_state_t_6a8f7deb85` | — |
 
 ```c
 XXH_PUBLIC_API void XXH64_copyState ( XXH64_state_t * dst_state , const XXH64_state_t * src_state )
@@ -3539,10 +3539,10 @@ XXH_PUBLIC_API void XXH64_copyState ( XXH64_state_t * dst_state , const XXH64_st
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`XXH64_copyState`](../archive.lm2#L2127):**
 
 ```lm2
-archive\lz4\XXH64_copyState(dst_state := input_dst_state; src_state := input_src_state)
+archive\lz4\XXH64_copyState(input_dst_state input_src_state)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3567,7 +3567,7 @@ XXH_PUBLIC_API XXH64_state_t * XXH64_createState ( void )
 
 **Native result:** `XXH64_state_t *`.
 
-**Форма вызова:**
+**Форма вызова [`XXH64_createState`](../archive.lm2#L2381):**
 
 ```lm2
 archive\lz4\XXH64_createState()
@@ -3583,9 +3583,9 @@ archive\lz4\XXH64_createState()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `const XXH64_state_t *` | Параметр исходного C-объявления. |
+| `statePtr` | `c.lmx_systems_lz4_readonly_XXH64_state_t_6a8f7deb85` | — |
 
 ```c
 XXH_PUBLIC_API XXH64_hash_t XXH64_digest ( const XXH64_state_t * statePtr )
@@ -3593,10 +3593,10 @@ XXH_PUBLIC_API XXH64_hash_t XXH64_digest ( const XXH64_state_t * statePtr )
 
 **Native result:** `XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH64_digest`](../archive.lm2#L942):**
 
 ```lm2
-archive\lz4\XXH64_digest(statePtr := input_statePtr)
+archive\lz4\XXH64_digest(input_statePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3611,9 +3611,9 @@ archive\lz4\XXH64_digest(statePtr := input_statePtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH64_state_t *` | Параметр исходного C-объявления. |
+| `statePtr` | `@c.XXH64_state_t` | — |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
@@ -3621,10 +3621,10 @@ XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
 
 **Native result:** `XXH_errorcode`.
 
-**Форма вызова:**
+**Форма вызова [`XXH64_freeState`](../archive.lm2#L2528):**
 
 ```lm2
-archive\lz4\XXH64_freeState(statePtr := input_statePtr)
+archive\lz4\XXH64_freeState(input_statePtr)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3639,9 +3639,9 @@ archive\lz4\XXH64_freeState(statePtr := input_statePtr)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `const XXH64_canonical_t *` | Параметр исходного C-объявления. |
+| `src` | `c.lmx_systems_lz4_readonly_XXH64_canonical_t_70ede369da` | — |
 
 ```c
 XXH_PUBLIC_API XXH64_hash_t XXH64_hashFromCanonical ( const XXH64_canonical_t * src )
@@ -3649,10 +3649,10 @@ XXH_PUBLIC_API XXH64_hash_t XXH64_hashFromCanonical ( const XXH64_canonical_t * 
 
 **Native result:** `XXH64_hash_t`.
 
-**Форма вызова:**
+**Форма вызова [`XXH64_hashFromCanonical`](../archive.lm2#L932):**
 
 ```lm2
-archive\lz4\XXH64_hashFromCanonical(src := input_src)
+archive\lz4\XXH64_hashFromCanonical(input_src)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3667,10 +3667,10 @@ archive\lz4\XXH64_hashFromCanonical(src := input_src)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH64_state_t *` | Параметр исходного C-объявления. |
-| `seed` | `unsigned long long` | Параметр исходного C-объявления. |
+| `statePtr` | `@c.XXH64_state_t` | — |
+| `seed` | `c.lmx_systems_lz4_unsigned_long_long_11da1ec8e9` | — |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH64_state_t * statePtr , unsigned long long seed )
@@ -3678,10 +3678,10 @@ XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH64_state_t * statePtr , unsigned l
 
 **Native result:** `XXH_errorcode`.
 
-**Форма вызова:**
+**Форма вызова [`XXH64_reset`](../archive.lm2#L2153):**
 
 ```lm2
-archive\lz4\XXH64_reset(statePtr := input_statePtr; seed := input_seed)
+archive\lz4\XXH64_reset(input_statePtr input_seed)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3696,11 +3696,11 @@ archive\lz4\XXH64_reset(statePtr := input_statePtr; seed := input_seed)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `statePtr` | `XXH64_state_t *` | Параметр исходного C-объявления. |
-| `input` | `const void *` | Параметр исходного C-объявления. |
-| `length` | `size_t` | Параметр исходного C-объявления. |
+| `statePtr` | `@c.XXH64_state_t` | — |
+| `input` | `c.lmx_systems_lz4_readonly_void_53c762c6dd` | — |
+| `length` | `size_t` | — |
 
 ```c
 XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH64_state_t * statePtr , const void * input , size_t length )
@@ -3708,10 +3708,10 @@ XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH64_state_t * statePtr , const voi
 
 **Native result:** `XXH_errorcode`.
 
-**Форма вызова:**
+**Форма вызова [`XXH64_update`](../archive.lm2#L2141):**
 
 ```lm2
-archive\lz4\XXH64_update(statePtr := input_statePtr; input := input_input; length := input_length)
+archive\lz4\XXH64_update(input_statePtr input_input input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -3736,7 +3736,7 @@ XXH_PUBLIC_API unsigned XXH_versionNumber ( void )
 
 **Native result:** `unsigned`.
 
-**Форма вызова:**
+**Форма вызова [`XXH_versionNumber`](../archive.lm2#L2404):**
 
 ```lm2
 archive\lz4\XXH_versionNumber()

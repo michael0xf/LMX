@@ -13,7 +13,7 @@ astro:
                 #   amb (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_1650c429e91e1fce
                 eraPvmpv:
-                    c.eraPvmpv(a; b; amb)
+                    c.eraPvmpv(a b amb)
             ---
             a_b_apb_to_void:
                 c.lmx_science_extra_erfa_double_2_3_63cc005da6: a
@@ -25,7 +25,7 @@ astro:
                 #   apb (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_fc091eb467fb53e6
                 eraPvppv:
-                    c.eraPvppv(a; b; apb)
+                    c.eraPvppv(a b apb)
             ---
             a_b_axb_to_void:
                 c.lmx_science_extra_erfa_double_2_3_63cc005da6: a
@@ -37,7 +37,7 @@ astro:
                 #   axb (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_62a289c32c42fc7f
                 eraPvxpv:
-                    c.eraPvxpv(a; b; axb)
+                    c.eraPvxpv(a b axb)
             ---
             pv_c_to_void:
                 c.lmx_science_extra_erfa_double_2_3_63cc005da6: pv
@@ -47,7 +47,7 @@ astro:
                 #   c (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_1a7bf4f302bc16f0
                 eraCpv:
-                    c.eraCpv(pv; c)
+                    c.eraCpv(pv c)
             ---
             pv_to_void:
                 c.lmx_science_extra_erfa_double_2_3_63cc005da6: pv
@@ -69,7 +69,7 @@ astro:
                 # VectorMatrix/MatrixOps
                 # Usage and sources: help/science_extra_erfa.md#method-capi_9d724135dc16fb82
                 eraRxr:
-                    c.eraRxr(a; b; atb)
+                    c.eraRxr(a b atb)
             ---
             r_rt_to_void:
                 c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5: r
@@ -79,7 +79,7 @@ astro:
                 #   rt (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_fe6e091c5096977d
                 eraTr:
-                    c.eraTr(r; rt)
+                    c.eraTr(r rt)
             ---
             r_to_void:
                 c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5: r
@@ -103,7 +103,7 @@ astro:
                 #   c (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_0c4ddeb7a8f5c811
                 eraCr:
-                    c.eraCr(r; c)
+                    c.eraCr(r c)
         ---
         c_lmx_science_extra_erfa_double_3_76a2e11537:
             a_b_amb_to_void:
@@ -116,7 +116,7 @@ astro:
                 #   amb (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_89c0a274ef433bf9
                 eraPmp:
-                    c.eraPmp(a; b; amb)
+                    c.eraPmp(a b amb)
             ---
             a_b_apb_to_void:
                 c.lmx_science_extra_erfa_double_3_76a2e11537: a
@@ -128,7 +128,7 @@ astro:
                 #   apb (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_5aea49dd05f0f6a2
                 eraPpp:
-                    c.eraPpp(a; b; apb)
+                    c.eraPpp(a b apb)
             ---
             a_b_axb_to_void:
                 c.lmx_science_extra_erfa_double_3_76a2e11537: a
@@ -140,7 +140,7 @@ astro:
                 #   axb (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_914b5519b824f9c3
                 eraPxp:
-                    c.eraPxp(a; b; axb)
+                    c.eraPxp(a b axb)
             ---
             ab_to_double:
                 c.lmx_science_extra_erfa_double_3_76a2e11537: a
@@ -152,20 +152,20 @@ astro:
                 # VectorMatrix/SeparationAndAngle
                 # Usage and sources: help/science_extra_erfa.md#method-capi_a0caf67b36370b1e
                 eraPap:
-                    return: c.eraPap(a; b)
+                    return: c.eraPap(a b)
                 # Arguments:
                 #   a (double [ 3 ])
                 #   b (double [ 3 ])
                 # VectorMatrix/VectorOps
                 # Usage and sources: help/science_extra_erfa.md#method-capi_46012da0a9b23792
                 eraPdp:
-                    return: c.eraPdp(a; b)
+                    return: c.eraPdp(a b)
                 # Arguments:
                 #   a (double [ 3 ])
                 #   b (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_790e032e5187fc2c
                 eraSepp:
-                    return: c.eraSepp(a; b)
+                    return: c.eraSepp(a b)
             ---
             p_to_double:
                 c.lmx_science_extra_erfa_double_3_76a2e11537: p
@@ -193,7 +193,7 @@ astro:
                 # VectorMatrix/CopyExtendExtract
                 # Usage and sources: help/science_extra_erfa.md#method-capi_f257df4a71838d8e
                 eraCp:
-                    c.eraCp(p; c)
+                    c.eraCp(p c)
         ---
         double:
             a:
@@ -223,7 +223,7 @@ astro:
                 #   bp (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_55eb6951dec08043
                 eraPas:
-                    return: c.eraPas(al; ap; bl; bp)
+                    return: c.eraPas(al ap bl bp)
                 # Arguments:
                 #   al (double)
                 #   ap (double)
@@ -231,7 +231,7 @@ astro:
                 #   bp (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_72017a131272651b
                 eraSeps:
-                    return: c.eraSeps(al; ap; bl; bp)
+                    return: c.eraSeps(al ap bl bp)
             ---
             date1_date2:
                 double: date1
@@ -242,73 +242,73 @@ astro:
                 #   date2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_7b97cc4d4fbe88d2
                 eraEe00a:
-                    return: c.eraEe00a(date1; date2)
+                    return: c.eraEe00a(date1 date2)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_15fdbada9272dd7e
                 eraEe00b:
-                    return: c.eraEe00b(date1; date2)
+                    return: c.eraEe00b(date1 date2)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_886720143bbb84d1
                 eraEe06a:
-                    return: c.eraEe06a(date1; date2)
+                    return: c.eraEe06a(date1 date2)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_168114aa60da3dfd
                 eraEect00:
-                    return: c.eraEect00(date1; date2)
+                    return: c.eraEect00(date1 date2)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_e5bb57e8fb25c33c
                 eraEo06a:
-                    return: c.eraEo06a(date1; date2)
+                    return: c.eraEo06a(date1 date2)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_9de21b86113e84d5
                 eraEqeq94:
-                    return: c.eraEqeq94(date1; date2)
+                    return: c.eraEqeq94(date1 date2)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_cf96cef6d16df9e8
                 eraObl06:
-                    return: c.eraObl06(date1; date2)
+                    return: c.eraObl06(date1 date2)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_d5faa0c84fc2ba63
                 eraObl80:
-                    return: c.eraObl80(date1; date2)
+                    return: c.eraObl80(date1 date2)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_0afe551e5626306b
                 eraS00a:
-                    return: c.eraS00a(date1; date2)
+                    return: c.eraS00a(date1 date2)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_3ff6f16c46bab0df
                 eraS00b:
-                    return: c.eraS00b(date1; date2)
+                    return: c.eraS00b(date1 date2)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_0ca2aeb745da2c50
                 eraS06a:
-                    return: c.eraS06a(date1; date2)
+                    return: c.eraS06a(date1 date2)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_ad401db7ee77dc28
                 eraSp00:
-                    return: c.eraSp00(date1; date2)
+                    return: c.eraSp00(date1 date2)
             ---
             date1_date2_epsa_dpsi:
                 double: date1
@@ -324,7 +324,7 @@ astro:
                 # Astronomy/RotationAndTime
                 # Usage and sources: help/science_extra_erfa.md#method-capi_22796729158b9a98
                 eraEe00:
-                    return: c.eraEe00(date1; date2; epsa; dpsi)
+                    return: c.eraEe00(date1 date2 epsa dpsi)
             ---
             date1_date2_ut_elong_u_v:
                 double: date1
@@ -343,7 +343,7 @@ astro:
                 #   v (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_491474806ca8e7d9
                 eraDtdb:
-                    return: c.eraDtdb(date1; date2; ut; elong; u; v)
+                    return: c.eraDtdb(date1 date2 ut elong u v)
             ---
             date1_date2_x_y:
                 double: date1
@@ -358,7 +358,7 @@ astro:
                 #   y (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_621d64311cdf694a
                 eraS00:
-                    return: c.eraS00(date1; date2; x; y)
+                    return: c.eraS00(date1 date2 x y)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
@@ -366,7 +366,7 @@ astro:
                 #   y (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_7dfbcb94d5e76607
                 eraS06:
-                    return: c.eraS06(date1; date2; x; y)
+                    return: c.eraS06(date1 date2 x y)
             ---
             dj1_dj2:
                 double: dj1
@@ -377,25 +377,25 @@ astro:
                 #   dj2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_cff463e139ba6d73
                 eraEpb:
-                    return: c.eraEpb(dj1; dj2)
+                    return: c.eraEpb(dj1 dj2)
                 # Arguments:
                 #   dj1 (double)
                 #   dj2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_2d019c8fcddcccef
                 eraEpj:
-                    return: c.eraEpj(dj1; dj2)
+                    return: c.eraEpj(dj1 dj2)
                 # Arguments:
                 #   dj1 (double)
                 #   dj2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_0dc6ed437c19e835
                 eraEra00:
-                    return: c.eraEra00(dj1; dj2)
+                    return: c.eraEra00(dj1 dj2)
                 # Arguments:
                 #   dj1 (double)
                 #   dj2 (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_eda3c471c61a9754
                 eraGmst82:
-                    return: c.eraGmst82(dj1; dj2)
+                    return: c.eraGmst82(dj1 dj2)
             ---
             ha_dec_phi:
                 double: ha
@@ -408,7 +408,7 @@ astro:
                 #   phi (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_ce86a33a043a00e4
                 eraHd2pa:
-                    return: c.eraHd2pa(ha; dec; phi)
+                    return: c.eraHd2pa(ha dec phi)
             ---
             t:
                 double: t
@@ -494,13 +494,13 @@ astro:
                 #   utb (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_36a43bea025a80f9
                 eraGst00b:
-                    return: c.eraGst00b(uta; utb)
+                    return: c.eraGst00b(uta utb)
                 # Arguments:
                 #   uta (double)
                 #   utb (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_a1706a175bf5c7d5
                 eraGst94:
-                    return: c.eraGst94(uta; utb)
+                    return: c.eraGst94(uta utb)
             ---
             uta_utb_tta_ttb:
                 double: uta
@@ -515,7 +515,7 @@ astro:
                 #   ttb (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_935565e21b67b9de
                 eraGmst00:
-                    return: c.eraGmst00(uta; utb; tta; ttb)
+                    return: c.eraGmst00(uta utb tta ttb)
                 # Arguments:
                 #   uta (double)
                 #   utb (double)
@@ -523,7 +523,7 @@ astro:
                 #   ttb (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_53e5e20ffcb5d3f3
                 eraGmst06:
-                    return: c.eraGmst06(uta; utb; tta; ttb)
+                    return: c.eraGmst06(uta utb tta ttb)
                 # Arguments:
                 #   uta (double)
                 #   utb (double)
@@ -531,7 +531,7 @@ astro:
                 #   ttb (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_20d4792532a4304b
                 eraGst00a:
-                    return: c.eraGst00a(uta; utb; tta; ttb)
+                    return: c.eraGst00a(uta utb tta ttb)
                 # Arguments:
                 #   uta (double)
                 #   utb (double)
@@ -539,7 +539,7 @@ astro:
                 #   ttb (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_7ff690c64216005a
                 eraGst06a:
-                    return: c.eraGst06a(uta; utb; tta; ttb)
+                    return: c.eraGst06a(uta utb tta ttb)
         ---
         mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_science_e_b67ffd9832f6:
             pv_p_to_void:
@@ -550,7 +550,7 @@ astro:
                 #   p (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_ccea65c4d349e75f
                 eraPv2p:
-                    c.eraPv2p(pv; p)
+                    c.eraPv2p(pv p)
         ---
         mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_science_e_f338ac74e3b3:
             a_b_adb_to_void:
@@ -563,7 +563,7 @@ astro:
                 #   adb (double [ 2 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_924e83b3e06c27a0
                 eraPvdpv:
-                    c.eraPvdpv(a; b; adb)
+                    c.eraPvdpv(a b adb)
         ---
         mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_ref_double_ref_7a7cd77dfc89:
             pv_ra_dec_pmr_pmd_px_rv_to_int:
@@ -586,7 +586,7 @@ astro:
                 # Astronomy/SpaceMotion
                 # Usage and sources: help/science_extra_erfa.md#method-capi_247e308844c15175
                 eraPvstar:
-                    return: c.eraPvstar(pv; ra; dec; pmr; pmd; px; rv)
+                    return: c.eraPvstar(pv ra dec pmr pmd px rv)
             ---
             pv_theta_phi_r_td_pd_rd_to_void:
                 c.lmx_science_extra_erfa_double_2_3_63cc005da6: pv
@@ -606,7 +606,7 @@ astro:
                 #   rd (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_72c52fa57a85e345
                 eraPv2s:
-                    c.eraPv2s(pv; theta; phi; r; td; pd; rd)
+                    c.eraPv2s(pv theta phi r td pd rd)
         ---
         mixed_c_lmx_science_extra_erfa_double_2_3_63cc005da6_ref_double_ref_double:
             pv_r_s_to_void:
@@ -619,7 +619,7 @@ astro:
                 #   s (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_f30f3d104f504308
                 eraPvm:
-                    c.eraPvm(pv; r; s)
+                    c.eraPvm(pv r s)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_01fd398f766f:
             r5h_s5h_to_void:
@@ -630,7 +630,7 @@ astro:
                 #   s5h (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_8e7131031ffefe61
                 eraFk5hip:
-                    c.eraFk5hip(r5h; s5h)
+                    c.eraFk5hip(r5h s5h)
             ---
             rw_to_void:
                 c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5: r
@@ -641,7 +641,7 @@ astro:
                 # VectorMatrix/RotationVectors
                 # Usage and sources: help/science_extra_erfa.md#method-capi_0003c13aa1446c24
                 eraRm2v:
-                    c.eraRm2v(r; w)
+                    c.eraRm2v(r w)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_02be942df99a:
             r_pv_rpv_to_void:
@@ -654,7 +654,7 @@ astro:
                 #   rpv (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_d4b1dfb196dac001
                 eraRxpv:
-                    c.eraRxpv(r; pv; rpv)
+                    c.eraRxpv(r pv rpv)
             ---
             r_pv_trpv_to_void:
                 c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5: r
@@ -666,7 +666,7 @@ astro:
                 #   trpv (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_39e7252d42c6300e
                 eraTrxpv:
-                    c.eraTrxpv(r; pv; trpv)
+                    c.eraTrxpv(r pv trpv)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_lmx_science_e_dac2f70a24fa:
             r_p_rp_to_void:
@@ -680,7 +680,7 @@ astro:
                 # VectorMatrix/MatrixVectorProducts
                 # Usage and sources: help/science_extra_erfa.md#method-capi_13a0b2a5781299af
                 eraRxp:
-                    c.eraRxp(r; p; rp)
+                    c.eraRxp(r p rp)
             ---
             r_p_trp_to_void:
                 c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5: r
@@ -692,7 +692,7 @@ astro:
                 #   trp (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_e40fc85faea00690
                 eraTrxp:
-                    c.eraTrxp(r; p; trp)
+                    c.eraTrxp(r p trp)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_double:
             rnpb_s_to_double:
@@ -704,7 +704,7 @@ astro:
                 #   s (double)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_c424759edced09b1
                 eraEors:
-                    return: c.eraEors(rnpb; s)
+                    return: c.eraEors(rnpb s)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_double_c_lmx_sc_b83dc1b77d8e:
             rbpn_gst_rpom_rc2t_to_void:
@@ -719,7 +719,7 @@ astro:
                 #   rc2t (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_ffbb72c297b40898
                 eraC2teqx:
-                    c.eraC2teqx(rbpn; gst; rpom; rc2t)
+                    c.eraC2teqx(rbpn gst rpom rc2t)
             ---
             rc2i_era_rpom_rc2t_to_void:
                 c.lmx_science_extra_erfa_double_3_3_d12f7bb3c5: rc2i
@@ -733,7 +733,7 @@ astro:
                 #   rc2t (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_20856b3514f7a915
                 eraC2tcio:
-                    c.eraC2tcio(rc2i; era; rpom; rc2t)
+                    c.eraC2tcio(rc2i era rpom rc2t)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_ref_double_ref_double:
             rbpn_x_y_to_void:
@@ -746,7 +746,7 @@ astro:
                 #   y (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_e6cd1feb1ba521aa
                 eraBpn2xy:
-                    c.eraBpn2xy(rbpn; x; y)
+                    c.eraBpn2xy(rbpn x y)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_1ebb15066617:
             wr_to_void:
@@ -757,7 +757,7 @@ astro:
                 #   r (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_1aad26e2bf9fe3b5
                 eraRv2m:
-                    c.eraRv2m(w; r)
+                    c.eraRv2m(w r)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_1f8d911c8a10:
             pnat_v_s_bm1_ppr_to_void:
@@ -775,7 +775,7 @@ astro:
                 # Astronomy/Astrometry
                 # Usage and sources: help/science_extra_erfa.md#method-capi_ff365e3a0423b5da
                 eraAb:
-                    c.eraAb(pnat; v; s; bm1; ppr)
+                    c.eraAb(pnat v s bm1 ppr)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_78ffdf748b32:
             p_e_em_p1_to_void:
@@ -790,7 +790,7 @@ astro:
                 #   p1 (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_10be2e4f54b9597d
                 eraLdsun:
-                    c.eraLdsun(p; e; em; p1)
+                    c.eraLdsun(p e em p1)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_8918d8b5a3df:
             v_v0_xi_eta_to_int:
@@ -806,7 +806,7 @@ astro:
                 #   eta (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_2748d3262367a39b
                 eraTpxev:
-                    return: c.eraTpxev(v; v0; xi; eta)
+                    return: c.eraTpxev(v v0 xi eta)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_science_ext_c3f678d70869:
             p_pv_to_void:
@@ -817,7 +817,7 @@ astro:
                 #   pv (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_03f0bbbee1018129
                 eraP2pv:
-                    c.eraP2pv(p; pv)
+                    c.eraP2pv(p pv)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_double_c_lmx_scie_f24d58ff5e62:
             a_s_b_apsb_to_void:
@@ -832,7 +832,7 @@ astro:
                 #   apsb (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_14a5de8fcc65b38e
                 eraPpsp:
-                    c.eraPpsp(a; s; b; apsb)
+                    c.eraPpsp(a s b apsb)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_double_c_lmx_4dc9933e1ac7:
             pru_to_void:
@@ -845,7 +845,7 @@ astro:
                 #   u (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_58a213635e1f3c33
                 eraPn:
-                    c.eraPn(p; r; u)
+                    c.eraPn(p r u)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_double_ref_double:
             p_theta_phi_to_void:
@@ -859,7 +859,7 @@ astro:
                 # VectorMatrix/SphericalCartesian
                 # Usage and sources: help/science_extra_erfa.md#method-capi_e197142b743eb051
                 eraC2s:
-                    c.eraC2s(p; theta; phi)
+                    c.eraC2s(p theta phi)
         ---
         mixed_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_double_ref_double_ref_double:
             p_theta_phi_r_to_void:
@@ -874,7 +874,7 @@ astro:
                 #   r (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_fddd09db243795cd
                 eraP2s:
-                    c.eraP2s(p; theta; phi; r)
+                    c.eraP2s(p theta phi r)
         ---
         mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_double_doubl_885b5844cc8a:
             type_ob1_ob2_astrom_ri_di_to_void:
@@ -893,7 +893,7 @@ astro:
                 #   di (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_d852a2cf08b186c0
                 eraAtoiq:
-                    c.eraAtoiq(type; ob1; ob2; astrom; ri; di)
+                    c.eraAtoiq(type ob1 ob2 astrom ri di)
         ---
         mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_double_doubl_cf8dbdfdda0d:
             type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_rc_dc_to_int:
@@ -935,7 +935,7 @@ astro:
                 #   dc (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_38f8cab91a6cb835
                 eraAtoc13:
-                    return: c.eraAtoc13(type; ob1; ob2; utc1; utc2; dut1; elong; phi; hm; xp; yp; phpa; tc; rh; wl; rc; dc)
+                    return: c.eraAtoc13(type ob1 ob2 utc1 utc2 dut1 elong phi hm xp yp phpa tc rh wl rc dc)
             ---
             type_ob1_ob2_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ri_di_to_int:
                 c.lmx_science_extra_erfa_readonly_char_307e5c8482: type
@@ -976,7 +976,7 @@ astro:
                 #   di (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_4bc39aa12870d107
                 eraAtoi13:
-                    return: c.eraAtoi13(type; ob1; ob2; utc1; utc2; dut1; elong; phi; hm; xp; yp; phpa; tc; rh; wl; ri; di)
+                    return: c.eraAtoi13(type ob1 ob2 utc1 utc2 dut1 elong phi hm xp yp phpa tc rh wl ri di)
         ---
         mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_int_double_d_bac92d5c2d0c:
             scale_ndp_d1_d2_iy_im_id_ihmsf_to_int:
@@ -1001,7 +1001,7 @@ astro:
                 # Astronomy/Timescales
                 # Usage and sources: help/science_extra_erfa.md#method-capi_84563a7958ef2fa5
                 eraD2dtf:
-                    return: c.eraD2dtf(scale; ndp; d1; d2; iy; im; id; ihmsf)
+                    return: c.eraD2dtf(scale ndp d1 d2 iy im id ihmsf)
         ---
         mixed_c_lmx_science_extra_erfa_readonly_char_307e5c8482_int_int_int_4714e93e3c29:
             scale_iy_im_id_ihr_imn_sec_d1_d2_to_int:
@@ -1027,7 +1027,7 @@ astro:
                 #   d2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_14e353024bc3ffa7
                 eraDtf2d:
-                    return: c.eraDtf2d(scale; iy; im; id; ihr; imn; sec; d1; d2)
+                    return: c.eraDtf2d(scale iy im id ihr imn sec d1 d2)
         ---
         mixed_char_int_int_double_ref_double:
             s_ideg_iamin_asec_rad_to_int:
@@ -1045,7 +1045,7 @@ astro:
                 #   rad (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_4129ce2fef72493d
                 eraAf2a:
-                    return: c.eraAf2a(s; ideg; iamin; asec; rad)
+                    return: c.eraAf2a(s ideg iamin asec rad)
             ---
             s_ihour_imin_sec_days_to_int:
                 char: s
@@ -1062,7 +1062,7 @@ astro:
                 #   days (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_6a25e7f41335fe72
                 eraTf2d:
-                    return: c.eraTf2d(s; ihour; imin; sec; days)
+                    return: c.eraTf2d(s ihour imin sec days)
             ---
             s_ihour_imin_sec_rad_to_int:
                 char: s
@@ -1079,7 +1079,7 @@ astro:
                 #   rad (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_1466c81d2dad6cc5
                 eraTf2a:
-                    return: c.eraTf2a(s; ihour; imin; sec; rad)
+                    return: c.eraTf2a(s ihour imin sec rad)
         ---
         mixed_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_sc_c493b0ff8fb4:
             dt_pv_p_to_void:
@@ -1092,7 +1092,7 @@ astro:
                 #   p (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_173cbac2f675ecbe
                 eraPvup:
-                    c.eraPvup(dt; pv; p)
+                    c.eraPvup(dt pv p)
         ---
         mixed_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_lmx_sc_f9297dc83abd:
             dt_pv_upv_to_void:
@@ -1105,7 +1105,7 @@ astro:
                 #   upv (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_6255a08c7a492a19
                 eraPvu:
-                    c.eraPvu(dt; pv; upv)
+                    c.eraPvu(dt pv upv)
             ---
             s_pv_spv_to_void:
                 double: s
@@ -1117,7 +1117,7 @@ astro:
                 #   spv (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_013c165b836e2c08
                 eraSxpv:
-                    c.eraSxpv(s; pv; spv)
+                    c.eraSxpv(s pv spv)
         ---
         mixed_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5:
             epj_rm_to_void:
@@ -1128,7 +1128,7 @@ astro:
                 #   rm (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_b0646f3beb0ed6da
                 eraLtecm:
-                    c.eraLtecm(epj; rm)
+                    c.eraLtecm(epj rm)
             ---
             epj_rp_to_void:
                 double: epj
@@ -1138,7 +1138,7 @@ astro:
                 #   rp (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_b7f2f61b98cebd22
                 eraLtp:
-                    c.eraLtp(epj; rp)
+                    c.eraLtp(epj rp)
             ---
             epj_rpb_to_void:
                 double: epj
@@ -1148,7 +1148,7 @@ astro:
                 #   rpb (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_8e021044852681f3
                 eraLtpb:
-                    c.eraLtpb(epj; rpb)
+                    c.eraLtpb(epj rpb)
             ---
             phi_r_to_void:
                 double: phi
@@ -1159,7 +1159,7 @@ astro:
                 # VectorMatrix/BuildRotations
                 # Usage and sources: help/science_extra_erfa.md#method-capi_ffafccf0aa489ca5
                 eraRx:
-                    c.eraRx(phi; r)
+                    c.eraRx(phi r)
             ---
             psi_r_to_void:
                 double: psi
@@ -1169,7 +1169,7 @@ astro:
                 #   r (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_7af55ce6e6145a79
                 eraRz:
-                    c.eraRz(psi; r)
+                    c.eraRz(psi r)
             ---
             theta_r_to_void:
                 double: theta
@@ -1179,7 +1179,7 @@ astro:
                 #   r (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_2878fa4197ef9687
                 eraRy:
-                    c.eraRy(theta; r)
+                    c.eraRy(theta r)
         ---
         mixed_double_c_lmx_science_extra_erfa_double_3_76a2e11537:
             epj_vec_to_void:
@@ -1190,7 +1190,7 @@ astro:
                 #   vec (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_d686904272bfb00e
                 eraLtpecl:
-                    c.eraLtpecl(epj; vec)
+                    c.eraLtpecl(epj vec)
             ---
             epj_veq_to_void:
                 double: epj
@@ -1200,7 +1200,7 @@ astro:
                 #   veq (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_c98496e6d1d2fc6d
                 eraLtpequ:
-                    c.eraLtpequ(epj; veq)
+                    c.eraLtpequ(epj veq)
         ---
         mixed_double_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_scie_9ccd8a7c978e:
             bm_p_q_e_em_dlim_p1_to_void:
@@ -1221,7 +1221,7 @@ astro:
                 #   p1 (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_e5e07e6896ff9648
                 eraLd:
-                    c.eraLd(bm; p; q; e; em; dlim; p1)
+                    c.eraLd(bm p q e em dlim p1)
         ---
         mixed_double_c_lmx_science_extra_erfa_double_3_76a2e11537_c_lmx_scie_fdfb642f7812:
             s_p_sp_to_void:
@@ -1234,7 +1234,7 @@ astro:
                 #   sp (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_3e7ffb75bee67400
                 eraSxp:
-                    c.eraSxp(s; p; sp)
+                    c.eraSxp(s p sp)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6:
             date1_date2_pv_to_void:
@@ -1247,7 +1247,7 @@ astro:
                 #   pv (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_efc8851b3578c9d6
                 eraMoon98:
-                    c.eraMoon98(date1; date2; pv)
+                    c.eraMoon98(date1 date2 pv)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_03f9a62823c1:
             date1_date2_pvh_pvb_to_int:
@@ -1264,7 +1264,7 @@ astro:
                 # Astronomy/Ephemerides
                 # Usage and sources: help/science_extra_erfa.md#method-capi_a181ee2fab5178d3
                 eraEpv00:
-                    return: c.eraEpv00(date1; date2; pvh; pvb)
+                    return: c.eraEpv00(date1 date2 pvh pvb)
             ---
             s1_s2_pv_spv_to_void:
                 double: s1
@@ -1278,7 +1278,7 @@ astro:
                 #   spv (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_42e45fe6f38ba8f1
                 eraS2xpv:
-                    c.eraS2xpv(s1; s2; pv; spv)
+                    c.eraS2xpv(s1 s2 pv spv)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_1cb8c1217545:
             date1_date2_pv_ebpv_ehp_astrom_to_void:
@@ -1297,7 +1297,7 @@ astro:
                 #   astrom (eraASTROM *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_11f913ec19c559ef
                 eraApcs:
-                    c.eraApcs(date1; date2; pv; ebpv; ehp; astrom)
+                    c.eraApcs(date1 date2 pv ebpv ehp astrom)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_6a244f20f536:
             date1_date2_ebpv_ehp_astrom_to_void:
@@ -1314,7 +1314,7 @@ astro:
                 #   astrom (eraASTROM *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_9641288de014e81e
                 eraApcg:
-                    c.eraApcg(date1; date2; ebpv; ehp; astrom)
+                    c.eraApcg(date1 date2 ebpv ehp astrom)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_813f921ed1a4:
             date1_date2_ebpv_ehp_x_y_s_theta_elong_phi_hm_xp_yp_sp_refa_refb_astrom_to_void:
@@ -1355,7 +1355,7 @@ astro:
                 #   astrom (eraASTROM *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_2cabe8723cb5562f
                 eraApco:
-                    c.eraApco(date1; date2; ebpv; ehp; x; y; s; theta; elong; phi; hm; xp; yp; sp; refa; refb; astrom)
+                    c.eraApco(date1 date2 ebpv ehp x y s theta elong phi hm xp yp sp refa refb astrom)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_c_da5d5a055717:
             date1_date2_ebpv_ehp_x_y_s_astrom_to_void:
@@ -1378,7 +1378,7 @@ astro:
                 #   astrom (eraASTROM *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_b1ce12b61a28f528
                 eraApci:
-                    c.eraApci(date1; date2; ebpv; ehp; x; y; s; astrom)
+                    c.eraApci(date1 date2 ebpv ehp x y s astrom)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_2_3_63cc005da6_ref_c_eraASTROM:
             date1_date2_pv_astrom_to_void:
@@ -1393,7 +1393,7 @@ astro:
                 #   astrom (eraASTROM *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_b997d9b7d2b39929
                 eraApcs13:
-                    c.eraApcs13(date1; date2; pv; astrom)
+                    c.eraApcs13(date1 date2 pv astrom)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5:
             date1_date2_rbp_to_void:
@@ -1406,14 +1406,14 @@ astro:
                 #   rbp (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_725fd345760f7b12
                 eraPmat00:
-                    c.eraPmat00(date1; date2; rbp)
+                    c.eraPmat00(date1 date2 rbp)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 #   rbp (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_e13128b09ebee9e1
                 eraPmat06:
-                    c.eraPmat06(date1; date2; rbp)
+                    c.eraPmat06(date1 date2 rbp)
             ---
             date1_date2_rbpn_to_void:
                 double: date1
@@ -1425,14 +1425,14 @@ astro:
                 #   rbpn (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_3a564a5b0ac52a3a
                 eraPnm00a:
-                    c.eraPnm00a(date1; date2; rbpn)
+                    c.eraPnm00a(date1 date2 rbpn)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 #   rbpn (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_c3b1c88c57b0326e
                 eraPnm00b:
-                    c.eraPnm00b(date1; date2; rbpn)
+                    c.eraPnm00b(date1 date2 rbpn)
             ---
             date1_date2_rc2i_to_void:
                 double: date1
@@ -1444,21 +1444,21 @@ astro:
                 #   rc2i (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_0d6bcb59a4b60397
                 eraC2i00a:
-                    c.eraC2i00a(date1; date2; rc2i)
+                    c.eraC2i00a(date1 date2 rc2i)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 #   rc2i (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_b926a4079219f0dd
                 eraC2i00b:
-                    c.eraC2i00b(date1; date2; rc2i)
+                    c.eraC2i00b(date1 date2 rc2i)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 #   rc2i (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_a604c98d74210608
                 eraC2i06a:
-                    c.eraC2i06a(date1; date2; rc2i)
+                    c.eraC2i06a(date1 date2 rc2i)
             ---
             date1_date2_rm_to_void:
                 double: date1
@@ -1470,7 +1470,7 @@ astro:
                 #   rm (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_a140c0a9261f6966
                 eraEcm06:
-                    c.eraEcm06(date1; date2; rm)
+                    c.eraEcm06(date1 date2 rm)
             ---
             date1_date2_rmatn_to_void:
                 double: date1
@@ -1482,28 +1482,28 @@ astro:
                 #   rmatn (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_04dbe3231e82a72c
                 eraNum00a:
-                    c.eraNum00a(date1; date2; rmatn)
+                    c.eraNum00a(date1 date2 rmatn)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 #   rmatn (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_46e1a617821dc77c
                 eraNum00b:
-                    c.eraNum00b(date1; date2; rmatn)
+                    c.eraNum00b(date1 date2 rmatn)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 #   rmatn (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_7fb9df4aa33a644a
                 eraNum06a:
-                    c.eraNum06a(date1; date2; rmatn)
+                    c.eraNum06a(date1 date2 rmatn)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
                 #   rmatn (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_bcd9d64dcb182e0b
                 eraNutm80:
-                    c.eraNutm80(date1; date2; rmatn)
+                    c.eraNutm80(date1 date2 rmatn)
             ---
             date1_date2_rmatp_to_void:
                 double: date1
@@ -1515,7 +1515,7 @@ astro:
                 #   rmatp (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_431601e72cc80bd3
                 eraPmat76:
-                    c.eraPmat76(date1; date2; rmatp)
+                    c.eraPmat76(date1 date2 rmatp)
             ---
             date1_date2_rmatpn_to_void:
                 double: date1
@@ -1527,7 +1527,7 @@ astro:
                 #   rmatpn (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_bb18df9a705af6c8
                 eraPnm80:
-                    c.eraPnm80(date1; date2; rmatpn)
+                    c.eraPnm80(date1 date2 rmatpn)
             ---
             date1_date2_rnpb_to_void:
                 double: date1
@@ -1539,7 +1539,7 @@ astro:
                 #   rnpb (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_467676fb91f33166
                 eraPnm06a:
-                    c.eraPnm06a(date1; date2; rnpb)
+                    c.eraPnm06a(date1 date2 rnpb)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_47d5ca9941f5:
             date1_date2_rbpn_rc2i_to_void:
@@ -1554,7 +1554,7 @@ astro:
                 #   rc2i (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_eefcf8047ca96e1b
                 eraC2ibpn:
-                    c.eraC2ibpn(date1; date2; rbpn; rc2i)
+                    c.eraC2ibpn(date1 date2 rbpn rc2i)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5_c_4d712963423a:
             date1_date2_rb_rp_rbp_to_void:
@@ -1571,7 +1571,7 @@ astro:
                 #   rbp (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_0f1392ca24809929
                 eraBp00:
-                    c.eraBp00(date1; date2; rb; rp; rbp)
+                    c.eraBp00(date1 date2 rb rp rbp)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
@@ -1580,7 +1580,7 @@ astro:
                 #   rbp (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_cae8a0298ff8d917
                 eraBp06:
-                    c.eraBp06(date1; date2; rb; rp; rbp)
+                    c.eraBp06(date1 date2 rb rp rbp)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537:
             theta_phi_c_to_void:
@@ -1593,7 +1593,7 @@ astro:
                 #   c (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_00e949a4d10d7562
                 eraS2c:
-                    c.eraS2c(theta; phi; c)
+                    c.eraS2c(theta phi c)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537_c_l_06d0f249ea6d:
             xi_eta_v_v01_v02_to_int:
@@ -1611,7 +1611,7 @@ astro:
                 #   v02 (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_a55945cd2b0f7321
                 eraTporv:
-                    return: c.eraTporv(xi; eta; v; v01; v02)
+                    return: c.eraTporv(xi eta v v01 v02)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537_c_l_7529dd9bf5c9:
             xi_eta_v0_v_to_void:
@@ -1626,7 +1626,7 @@ astro:
                 #   v (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_1a3f84e6700c045c
                 eraTpstv:
-                    c.eraTpstv(xi; eta; v0; v)
+                    c.eraTpstv(xi eta v0 v)
         ---
         mixed_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_74cc4bab3980:
             a_f_xyz_elong_phi_height_to_int:
@@ -1646,7 +1646,7 @@ astro:
                 #   height (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_38e80c6131081f35
                 eraGc2gde:
-                    return: c.eraGc2gde(a; f; xyz; elong; phi; height)
+                    return: c.eraGc2gde(a f xyz elong phi height)
         ---
         mixed_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5:
             epsa_dpsi_deps_rmatn_to_void:
@@ -1661,7 +1661,7 @@ astro:
                 #   rmatn (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_f7e99c4c45207030
                 eraNumat:
-                    c.eraNumat(epsa; dpsi; deps; rmatn)
+                    c.eraNumat(epsa dpsi deps rmatn)
             ---
             x_y_s_rc2i_to_void:
                 double: x
@@ -1675,7 +1675,7 @@ astro:
                 #   rc2i (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_3985e7f0805b1e70
                 eraC2ixys:
-                    c.eraC2ixys(x; y; s; rc2i)
+                    c.eraC2ixys(x y s rc2i)
             ---
             xp_yp_sp_rpom_to_void:
                 double: xp
@@ -1689,7 +1689,7 @@ astro:
                 #   rpom (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_630ad5a4c70b413d
                 eraPom00:
-                    c.eraPom00(xp; yp; sp; rpom)
+                    c.eraPom00(xp yp sp rpom)
         ---
         mixed_double_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537:
             theta_phi_r_p_to_void:
@@ -1704,7 +1704,7 @@ astro:
                 #   p (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_3c83e5d66dd6caa0
                 eraS2p:
-                    c.eraS2p(theta; phi; r; p)
+                    c.eraS2p(theta phi r p)
         ---
         mixed_double_double_double_double_c_lmx_science_extra_erfa_double_3_3_d12f7bb3c5:
             date1_date2_x_y_rc2i_to_void:
@@ -1721,7 +1721,7 @@ astro:
                 #   rc2i (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_bd77b5e2a75decb6
                 eraC2ixy:
-                    c.eraC2ixy(date1; date2; x; y; rc2i)
+                    c.eraC2ixy(date1 date2 x y rc2i)
             ---
             gamb_phib_psi_eps_r_to_void:
                 double: gamb
@@ -1737,7 +1737,7 @@ astro:
                 #   r (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_4309205f39b217ca
                 eraFw2m:
-                    c.eraFw2m(gamb; phib; psi; eps; r)
+                    c.eraFw2m(gamb phib psi eps r)
             ---
             uta_utb_tta_ttb_rnpb:
                 double: uta
@@ -1754,7 +1754,7 @@ astro:
                 #   rnpb (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_a8489185266070a3
                 eraGst06:
-                    return: c.eraGst06(uta; utb; tta; ttb; rnpb)
+                    return: c.eraGst06(uta utb tta ttb rnpb)
         ---
         mixed_double_double_double_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537:
             a_f_elong_phi_height_xyz_to_int:
@@ -1774,7 +1774,7 @@ astro:
                 #   xyz (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_8a269af365036b05
                 eraGd2gce:
-                    return: c.eraGd2gce(a; f; elong; phi; height; xyz)
+                    return: c.eraGd2gce(a f elong phi height xyz)
         ---
         mixed_double_double_double_double_double_double_c_lmx_science_extra_8e60094ee09a:
             ra_dec_pmr_pmd_px_rv_pv_to_int:
@@ -1796,7 +1796,7 @@ astro:
                 #   pv (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_e1de34387e2598da
                 eraStarpv:
-                    return: c.eraStarpv(ra; dec; pmr; pmd; px; rv; pv)
+                    return: c.eraStarpv(ra dec pmr pmd px rv pv)
             ---
             theta_phi_r_td_pd_rd_pv_to_void:
                 double: theta
@@ -1816,7 +1816,7 @@ astro:
                 #   pv (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_b60d234589f2793a
                 eraS2pv:
-                    c.eraS2pv(theta; phi; r; td; pd; rd; pv)
+                    c.eraS2pv(theta phi r td pd rd pv)
         ---
         mixed_double_double_double_double_double_double_c_lmx_science_extra_ac91bd414e18:
             tta_ttb_uta_utb_xp_yp_rc2t_to_void:
@@ -1837,7 +1837,7 @@ astro:
                 #   rc2t (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_d026b92b33e5e607
                 eraC2t00a:
-                    c.eraC2t00a(tta; ttb; uta; utb; xp; yp; rc2t)
+                    c.eraC2t00a(tta ttb uta utb xp yp rc2t)
                 # Arguments:
                 #   tta (double)
                 #   ttb (double)
@@ -1848,7 +1848,7 @@ astro:
                 #   rc2t (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_80cce4532c2f5aa0
                 eraC2t00b:
-                    c.eraC2t00b(tta; ttb; uta; utb; xp; yp; rc2t)
+                    c.eraC2t00b(tta ttb uta utb xp yp rc2t)
                 # Arguments:
                 #   tta (double)
                 #   ttb (double)
@@ -1859,7 +1859,7 @@ astro:
                 #   rc2t (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_322d0f7f73d34ac8
                 eraC2t06a:
-                    c.eraC2t06a(tta; ttb; uta; utb; xp; yp; rc2t)
+                    c.eraC2t06a(tta ttb uta utb xp yp rc2t)
         ---
         mixed_double_double_double_double_double_double_double_c_lmx_science_121c5209b1e0:
             elong_phi_height_xp_yp_sp_theta_pv_to_void:
@@ -1882,7 +1882,7 @@ astro:
                 #   pv (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_6f80fdd849af0442
                 eraPvtob:
-                    c.eraPvtob(elong; phi; height; xp; yp; sp; theta; pv)
+                    c.eraPvtob(elong phi height xp yp sp theta pv)
         ---
         mixed_double_double_double_double_double_double_double_c_lmx_science_bc568c514326:
             rc_dc_pr_pd_px_rv_pmt_pob_pco_to_void:
@@ -1907,7 +1907,7 @@ astro:
                 #   pco (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_9146216701150a2b
                 eraPmpx:
-                    c.eraPmpx(rc; dc; pr; pd; px; rv; pmt; pob; pco)
+                    c.eraPmpx(rc dc pr pd px rv pmt pob pco)
         ---
         mixed_double_double_double_double_double_double_double_double_c_lmx_501e2613010c:
             tta_ttb_uta_utb_dpsi_deps_xp_yp_rc2t_to_void:
@@ -1932,7 +1932,7 @@ astro:
                 #   rc2t (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_a8e722688b787874
                 eraC2tpe:
-                    c.eraC2tpe(tta; ttb; uta; utb; dpsi; deps; xp; yp; rc2t)
+                    c.eraC2tpe(tta ttb uta utb dpsi deps xp yp rc2t)
             ---
             tta_ttb_uta_utb_x_y_xp_yp_rc2t_to_void:
                 double: tta
@@ -1956,7 +1956,7 @@ astro:
                 #   rc2t (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_aaa8b17238543440
                 eraC2txy:
-                    c.eraC2txy(tta; ttb; uta; utb; x; y; xp; yp; rc2t)
+                    c.eraC2txy(tta ttb uta utb x y xp yp rc2t)
         ---
         mixed_double_double_double_double_double_double_double_double_double_533b212d2a7a:
             utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_eo_to_int:
@@ -1992,7 +1992,7 @@ astro:
                 #   eo (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_6392f7b04d673f98
                 eraApco13:
-                    return: c.eraApco13(utc1; utc2; dut1; elong; phi; hm; xp; yp; phpa; tc; rh; wl; astrom; eo)
+                    return: c.eraApco13(utc1 utc2 dut1 elong phi hm xp yp phpa tc rh wl astrom eo)
         ---
         mixed_double_double_double_double_double_double_double_double_double_5b5f93298e19:
             ra1_dec1_pmr1_pmd1_px1_rv1_ep1a_ep1b_ep2a_ep2b_ra2_dec2_pmr2_pmd2_px2_rv2_to_int:
@@ -2032,7 +2032,7 @@ astro:
                 #   rv2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_a03069dffbf7f552
                 eraPmsafe:
-                    return: c.eraPmsafe(ra1; dec1; pmr1; pmd1; px1; rv1; ep1a; ep1b; ep2a; ep2b; ra2; dec2; pmr2; pmd2; px2; rv2)
+                    return: c.eraPmsafe(ra1 dec1 pmr1 pmd1 px1 rv1 ep1a ep1b ep2a ep2b ra2 dec2 pmr2 pmd2 px2 rv2)
                 # Arguments:
                 #   ra1 (double)
                 #   dec1 (double)
@@ -2052,7 +2052,7 @@ astro:
                 #   rv2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_03ba7de34033ed33
                 eraStarpm:
-                    return: c.eraStarpm(ra1; dec1; pmr1; pmd1; px1; rv1; ep1a; ep1b; ep2a; ep2b; ra2; dec2; pmr2; pmd2; px2; rv2)
+                    return: c.eraStarpm(ra1 dec1 pmr1 pmd1 px1 rv1 ep1a ep1b ep2a ep2b ra2 dec2 pmr2 pmd2 px2 rv2)
         ---
         mixed_double_double_double_double_double_double_double_double_double_a13186cb1a7d:
             ri_di_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_aob_zob_hob_dob_rob_to_int:
@@ -2098,7 +2098,7 @@ astro:
                 #   rob (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_eca2081316433be3
                 eraAtio13:
-                    return: c.eraAtio13(ri; di; utc1; utc2; dut1; elong; phi; hm; xp; yp; phpa; tc; rh; wl; aob; zob; hob; dob; rob)
+                    return: c.eraAtio13(ri di utc1 utc2 dut1 elong phi hm xp yp phpa tc rh wl aob zob hob dob rob)
         ---
         mixed_double_double_double_double_double_double_double_double_double_cb9f8287c44e:
             utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_astrom_to_int:
@@ -2132,7 +2132,7 @@ astro:
                 #   astrom (eraASTROM *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_7d16dc7a278e65c0
                 eraApio13:
-                    return: c.eraApio13(utc1; utc2; dut1; elong; phi; hm; xp; yp; phpa; tc; rh; wl; astrom)
+                    return: c.eraApio13(utc1 utc2 dut1 elong phi hm xp yp phpa tc rh wl astrom)
         ---
         mixed_double_double_double_double_double_double_double_double_double_f285975f640e:
             rc_dc_pr_pd_px_rv_utc1_utc2_dut1_elong_phi_hm_xp_yp_phpa_tc_rh_wl_ao_200e0ed78e2b:
@@ -2188,7 +2188,7 @@ astro:
                 #   eo (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_ff2ea1a979a80e1f
                 eraAtco13:
-                    return: c.eraAtco13(rc; dc; pr; pd; px; rv; utc1; utc2; dut1; elong; phi; hm; xp; yp; phpa; tc; rh; wl; aob; zob; hob; dob; rob; eo)
+                    return: c.eraAtco13(rc dc pr pd px rv utc1 utc2 dut1 elong phi hm xp yp phpa tc rh wl aob zob hob dob rob eo)
         ---
         mixed_double_double_double_double_double_double_double_double_double_ref_c_eraASTROM:
             sp_theta_elong_phi_hm_xp_yp_refa_refb_astrom_to_void:
@@ -2215,7 +2215,7 @@ astro:
                 #   astrom (eraASTROM *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_1b652591afe78167
                 eraApio:
-                    c.eraApio(sp; theta; elong; phi; hm; xp; yp; refa; refb; astrom)
+                    c.eraApio(sp theta elong phi hm xp yp refa refb astrom)
         ---
         mixed_double_double_double_double_double_double_double_double_ref_do_9fa0ab9f66c6:
             rc_dc_pr_pd_px_rv_date1_date2_ri_di_eo_to_void:
@@ -2244,7 +2244,7 @@ astro:
                 #   eo (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_9b9506036c1f2dc4
                 eraAtci13:
-                    c.eraAtci13(rc; dc; pr; pd; px; rv; date1; date2; ri; di; eo)
+                    c.eraAtci13(rc dc pr pd px rv date1 date2 ri di eo)
         ---
         mixed_double_double_double_double_double_double_double_double_ref_double_ref_double:
             rc_dc_pr_pd_px_rv_date1_date2_ra_da_to_void:
@@ -2271,7 +2271,7 @@ astro:
                 #   da (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_35e679a3d0933544
                 eraAtcc13:
-                    c.eraAtcc13(rc; dc; pr; pd; px; rv; date1; date2; ra; da)
+                    c.eraAtcc13(rc dc pr pd px rv date1 date2 ra da)
         ---
         mixed_double_double_double_double_double_double_ref_c_eraASTROM_int_6b1a8c8a4c9e:
             rc_dc_pr_pd_px_rv_astrom_n_b_ri_di_to_void:
@@ -2300,7 +2300,7 @@ astro:
                 #   di (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_e79a904e5f5a16e2
                 eraAtciqn:
-                    c.eraAtciqn(rc; dc; pr; pd; px; rv; astrom; n; b; ri; di)
+                    c.eraAtciqn(rc dc pr pd px rv astrom n b ri di)
         ---
         mixed_double_double_double_double_double_double_ref_c_eraASTROM_ref_double_ref_double:
             rc_dc_pr_pd_px_rv_astrom_ra_da_to_void:
@@ -2325,7 +2325,7 @@ astro:
                 #   da (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_5f36dfcc0cef4539
                 eraAtccq:
-                    c.eraAtccq(rc; dc; pr; pd; px; rv; astrom; ra; da)
+                    c.eraAtccq(rc dc pr pd px rv astrom ra da)
             ---
             rc_dc_pr_pd_px_rv_astrom_ri_di_to_void:
                 double: rc
@@ -2349,7 +2349,7 @@ astro:
                 #   di (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_6de117ee0c709430
                 eraAtciq:
-                    c.eraAtciq(rc; dc; pr; pd; px; rv; astrom; ri; di)
+                    c.eraAtciq(rc dc pr pd px rv astrom ri di)
         ---
         mixed_double_double_double_double_double_double_ref_double_ref_doubl_5f84d8333dcc:
             r1950_d1950_dr1950_dd1950_p1950_v1950_r2000_d2000_dr2000_dd2000_p2000_v2000_to_void:
@@ -2381,7 +2381,7 @@ astro:
                 # Astronomy/StarCatalogs
                 # Usage and sources: help/science_extra_erfa.md#method-capi_80a86ba93eaa0b89
                 eraFk425:
-                    c.eraFk425(r1950; d1950; dr1950; dd1950; p1950; v1950; r2000; d2000; dr2000; dd2000; p2000; v2000)
+                    c.eraFk425(r1950 d1950 dr1950 dd1950 p1950 v1950 r2000 d2000 dr2000 dd2000 p2000 v2000)
             ---
             r2000_d2000_dr2000_dd2000_p2000_v2000_r1950_d1950_dr1950_dd1950_p1950_v1950_to_void:
                 double: r2000
@@ -2411,7 +2411,7 @@ astro:
                 #   v1950 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_cdacf2dd329e4716
                 eraFk524:
-                    c.eraFk524(r2000; d2000; dr2000; dd2000; p2000; v2000; r1950; d1950; dr1950; dd1950; p1950; v1950)
+                    c.eraFk524(r2000 d2000 dr2000 dd2000 p2000 v2000 r1950 d1950 dr1950 dd1950 p1950 v1950)
             ---
             r5_d5_dr5_dd5_px5_rv5_rh_dh_drh_ddh_pxh_rvh_to_void:
                 double: r5
@@ -2441,7 +2441,7 @@ astro:
                 #   rvh (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_aedb50d0e2d979ca
                 eraFk52h:
-                    c.eraFk52h(r5; d5; dr5; dd5; px5; rv5; rh; dh; drh; ddh; pxh; rvh)
+                    c.eraFk52h(r5 d5 dr5 dd5 px5 rv5 rh dh drh ddh pxh rvh)
             ---
             rh_dh_drh_ddh_pxh_rvh_r5_d5_dr5_dd5_px5_rv5_to_void:
                 double: rh
@@ -2471,7 +2471,7 @@ astro:
                 #   rv5 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_c42ee8ccb204c2c7
                 eraH2fk5:
-                    c.eraH2fk5(rh; dh; drh; ddh; pxh; rvh; r5; d5; dr5; dd5; px5; rv5)
+                    c.eraH2fk5(rh dh drh ddh pxh rvh r5 d5 dr5 dd5 px5 rv5)
         ---
         mixed_double_double_double_double_ref_double_c_lmx_science_extra_erf_da8b1d16429d:
             date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void:
@@ -2498,7 +2498,7 @@ astro:
                 #   rbpn (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_31173781bb289bc3
                 eraPn00:
-                    c.eraPn00(date1; date2; dpsi; deps; epsa; rb; rp; rbp; rn; rbpn)
+                    c.eraPn00(date1 date2 dpsi deps epsa rb rp rbp rn rbpn)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
@@ -2512,7 +2512,7 @@ astro:
                 #   rbpn (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_2b0c4287886e31d5
                 eraPn06:
-                    c.eraPn06(date1; date2; dpsi; deps; epsa; rb; rp; rbp; rn; rbpn)
+                    c.eraPn06(date1 date2 dpsi deps epsa rb rp rbp rn rbpn)
         ---
         mixed_double_double_double_double_ref_double_ref_double:
             a_b_a0_b0_xi_eta_to_int:
@@ -2532,7 +2532,7 @@ astro:
                 #   eta (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_fccf0ba41cb92f11
                 eraTpxes:
-                    return: c.eraTpxes(a; b; a0; b0; xi; eta)
+                    return: c.eraTpxes(a b a0 b0 xi eta)
             ---
             date1_date2_dl_db_dr_dd_to_void:
                 double: date1
@@ -2551,7 +2551,7 @@ astro:
                 # Astronomy/EclipticCoordinates
                 # Usage and sources: help/science_extra_erfa.md#method-capi_5795082fb0d9b156
                 eraEceq06:
-                    c.eraEceq06(date1; date2; dl; db; dr; dd)
+                    c.eraEceq06(date1 date2 dl db dr dd)
             ---
             date1_date2_dr_dd_dl_db_to_void:
                 double: date1
@@ -2569,7 +2569,7 @@ astro:
                 #   db (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_22ac651c50c352a5
                 eraEqec06:
-                    c.eraEqec06(date1; date2; dr; dd; dl; db)
+                    c.eraEqec06(date1 date2 dr dd dl db)
             ---
             gamb_phib_psi_eps_x_y_to_void:
                 double: gamb
@@ -2587,7 +2587,7 @@ astro:
                 #   y (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_61da7f64009d3585
                 eraFw2xy:
-                    c.eraFw2xy(gamb; phib; psi; eps; x; y)
+                    c.eraFw2xy(gamb phib psi eps x y)
             ---
             phpa_tc_rh_wl_refa_refb_to_void:
                 double: phpa
@@ -2605,7 +2605,7 @@ astro:
                 #   refb (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_b00c1b2a57321d9b
                 eraRefco:
-                    c.eraRefco(phpa; tc; rh; wl; refa; refb)
+                    c.eraRefco(phpa tc rh wl refa refb)
             ---
             r5_d5_date1_date2_rh_dh_to_void:
                 double: r5
@@ -2623,7 +2623,7 @@ astro:
                 #   dh (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_9e7dcf4d5f6e6ec4
                 eraFk5hz:
-                    c.eraFk5hz(r5; d5; date1; date2; rh; dh)
+                    c.eraFk5hz(r5 d5 date1 date2 rh dh)
             ---
             xi_eta_a0_b0_a_b_to_void:
                 double: xi
@@ -2641,7 +2641,7 @@ astro:
                 #   b (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_199e0fdcff3ffb67
                 eraTpsts:
-                    c.eraTpsts(xi; eta; a0; b0; a; b)
+                    c.eraTpsts(xi eta a0 b0 a b)
         ---
         mixed_double_double_double_double_ref_double_ref_double_ref_double:
             date01_date02_date11_date12_zeta_z_theta_to_void:
@@ -2662,7 +2662,7 @@ astro:
                 #   theta (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_53ae70c91e9d5979
                 eraPrec76:
-                    c.eraPrec76(date01; date02; date11; date12; zeta; z; theta)
+                    c.eraPrec76(date01 date02 date11 date12 zeta z theta)
             ---
             ri_di_date1_date2_rc_dc_eo_to_void:
                 double: ri
@@ -2682,7 +2682,7 @@ astro:
                 #   eo (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_3697f0fcb511338c
                 eraAtic13:
-                    c.eraAtic13(ri; di; date1; date2; rc; dc; eo)
+                    c.eraAtic13(ri di date1 date2 rc dc eo)
         ---
         mixed_double_double_double_double_ref_double_ref_double_ref_double_ref_double:
             rh_dh_date1_date2_r5_d5_dr5_dd5_to_void:
@@ -2705,7 +2705,7 @@ astro:
                 #   dd5 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_d9cf81620e119b33
                 eraHfk5z:
-                    c.eraHfk5z(rh; dh; date1; date2; r5; d5; dr5; dd5)
+                    c.eraHfk5z(rh dh date1 date2 r5 d5 dr5 dd5)
             ---
             xi_eta_a_b_a01_b01_a02_b02_to_int:
                 double: xi
@@ -2729,7 +2729,7 @@ astro:
                 # Astronomy/Gnomonic
                 # Usage and sources: help/science_extra_erfa.md#method-capi_ab7954310ea5d9d6
                 eraTpors:
-                    return: c.eraTpors(xi; eta; a; b; a01; b01; a02; b02)
+                    return: c.eraTpors(xi eta a b a01 b01 a02 b02)
         ---
         mixed_double_double_double_ref_double_ref_double:
             az_el_phi_ha_dec_to_void:
@@ -2747,7 +2747,7 @@ astro:
                 # Astronomy/HorizonEquatorial
                 # Usage and sources: help/science_extra_erfa.md#method-capi_f1f961242d064650
                 eraAe2hd:
-                    c.eraAe2hd(az; el; phi; ha; dec)
+                    c.eraAe2hd(az el phi ha dec)
             ---
             epj_dl_db_dr_dd_to_void:
                 double: epj
@@ -2763,7 +2763,7 @@ astro:
                 #   dd (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_07ff2b10d45d65c3
                 eraLteceq:
-                    c.eraLteceq(epj; dl; db; dr; dd)
+                    c.eraLteceq(epj dl db dr dd)
             ---
             epj_dr_dd_dl_db_to_void:
                 double: epj
@@ -2779,7 +2779,7 @@ astro:
                 #   db (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_bc07d0569f2bfc6b
                 eraLteqec:
-                    c.eraLteqec(epj; dr; dd; dl; db)
+                    c.eraLteqec(epj dr dd dl db)
             ---
             ha_dec_phi_az_el_to_void:
                 double: ha
@@ -2795,7 +2795,7 @@ astro:
                 #   el (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_c1d9a23f88e92484
                 eraHd2ae:
-                    c.eraHd2ae(ha; dec; phi; az; el)
+                    c.eraHd2ae(ha dec phi az el)
             ---
             r1950_d1950_bepoch_r2000_d2000_to_void:
                 double: r1950
@@ -2811,7 +2811,7 @@ astro:
                 #   d2000 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_b68a9880a1b134c6
                 eraFk45z:
-                    c.eraFk45z(r1950; d1950; bepoch; r2000; d2000)
+                    c.eraFk45z(r1950 d1950 bepoch r2000 d2000)
             ---
             tai1_tai2_dta_ut11_ut12_to_int:
                 double: tai1
@@ -2828,7 +2828,7 @@ astro:
                 #   ut12 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_69e08451d8750d34
                 eraTaiut1:
-                    return: c.eraTaiut1(tai1; tai2; dta; ut11; ut12)
+                    return: c.eraTaiut1(tai1 tai2 dta ut11 ut12)
             ---
             tdb1_tdb2_dtr_tt1_tt2_to_int:
                 double: tdb1
@@ -2845,7 +2845,7 @@ astro:
                 #   tt2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_9114d3b4d1f7bdd8
                 eraTdbtt:
-                    return: c.eraTdbtt(tdb1; tdb2; dtr; tt1; tt2)
+                    return: c.eraTdbtt(tdb1 tdb2 dtr tt1 tt2)
             ---
             tt1_tt2_dt_ut11_ut12_to_int:
                 double: tt1
@@ -2862,7 +2862,7 @@ astro:
                 #   ut12 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_0544b8941b15bf93
                 eraTtut1:
-                    return: c.eraTtut1(tt1; tt2; dt; ut11; ut12)
+                    return: c.eraTtut1(tt1 tt2 dt ut11 ut12)
             ---
             tt1_tt2_dtr_tdb1_tdb2_to_int:
                 double: tt1
@@ -2879,7 +2879,7 @@ astro:
                 #   tdb2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_1cb9cb9f27cba9bc
                 eraTttdb:
-                    return: c.eraTttdb(tt1; tt2; dtr; tdb1; tdb2)
+                    return: c.eraTttdb(tt1 tt2 dtr tdb1 tdb2)
             ---
             ut11_ut12_dt_tt1_tt2_to_int:
                 double: ut11
@@ -2896,7 +2896,7 @@ astro:
                 #   tt2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_d352980bb2e0c9e8
                 eraUt1tt:
-                    return: c.eraUt1tt(ut11; ut12; dt; tt1; tt2)
+                    return: c.eraUt1tt(ut11 ut12 dt tt1 tt2)
             ---
             ut11_ut12_dta_tai1_tai2_to_int:
                 double: ut11
@@ -2913,7 +2913,7 @@ astro:
                 #   tai2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_f9f4c81d988afe20
                 eraUt1tai:
-                    return: c.eraUt1tai(ut11; ut12; dta; tai1; tai2)
+                    return: c.eraUt1tai(ut11 ut12 dta tai1 tai2)
             ---
             ut11_ut12_dut1_utc1_utc2_to_int:
                 double: ut11
@@ -2930,7 +2930,7 @@ astro:
                 #   utc2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_f3b8a0f419dad119
                 eraUt1utc:
-                    return: c.eraUt1utc(ut11; ut12; dut1; utc1; utc2)
+                    return: c.eraUt1utc(ut11 ut12 dut1 utc1 utc2)
             ---
             utc1_utc2_dut1_ut11_ut12_to_int:
                 double: utc1
@@ -2947,7 +2947,7 @@ astro:
                 #   ut12 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_d4f8240129e0d054
                 eraUtcut1:
-                    return: c.eraUtcut1(utc1; utc2; dut1; ut11; ut12)
+                    return: c.eraUtcut1(utc1 utc2 dut1 ut11 ut12)
         ---
         mixed_double_double_double_ref_double_ref_double_ref_double_ref_double:
             r2000_d2000_bepoch_r1950_d1950_dr1950_dd1950_to_void:
@@ -2968,7 +2968,7 @@ astro:
                 #   dd1950 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_61666c86b501ed2e
                 eraFk54z:
-                    c.eraFk54z(r2000; d2000; bepoch; r1950; d1950; dr1950; dd1950)
+                    c.eraFk54z(r2000 d2000 bepoch r1950 d1950 dr1950 dd1950)
         ---
         mixed_double_double_int_c_lmx_science_extra_erfa_double_2_3_63cc005da6:
             date1_date2_np_pv_to_int:
@@ -2984,7 +2984,7 @@ astro:
                 #   pv (double [ 2 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_2e4a79ca59c0ab83
                 eraPlan94:
-                    return: c.eraPlan94(date1; date2; np; pv)
+                    return: c.eraPlan94(date1 date2 np pv)
         ---
         mixed_double_double_ref_c_eraASTROM:
             date1_date2_astrom_to_void:
@@ -2997,7 +2997,7 @@ astro:
                 #   astrom (eraASTROM *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_c18a7e65781cbb04
                 eraApcg13:
-                    c.eraApcg13(date1; date2; astrom)
+                    c.eraApcg13(date1 date2 astrom)
             ---
             ut11_ut12_astrom_to_void:
                 double: ut11
@@ -3009,7 +3009,7 @@ astro:
                 #   astrom (eraASTROM *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_da0fc0d436c2e8a7
                 eraAper13:
-                    c.eraAper13(ut11; ut12; astrom)
+                    c.eraAper13(ut11 ut12 astrom)
         ---
         mixed_double_double_ref_c_eraASTROM_int_c_lmx_science_extra_erfa_era_7217793d09d0:
             ri_di_astrom_n_b_rc_dc_to_void:
@@ -3030,7 +3030,7 @@ astro:
                 #   dc (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_677019739754799e
                 eraAticqn:
-                    c.eraAticqn(ri; di; astrom; n; b; rc; dc)
+                    c.eraAticqn(ri di astrom n b rc dc)
         ---
         mixed_double_double_ref_c_eraASTROM_ref_double:
             date1_date2_astrom_eo_to_void:
@@ -3045,7 +3045,7 @@ astro:
                 #   eo (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_f752eef5efb3ff57
                 eraApci13:
-                    c.eraApci13(date1; date2; astrom; eo)
+                    c.eraApci13(date1 date2 astrom eo)
         ---
         mixed_double_double_ref_c_eraASTROM_ref_double_ref_double:
             rc_dc_astrom_ri_di_to_void:
@@ -3062,7 +3062,7 @@ astro:
                 #   di (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_e2f7313009c21a01
                 eraAtciqz:
-                    c.eraAtciqz(rc; dc; astrom; ri; di)
+                    c.eraAtciqz(rc dc astrom ri di)
             ---
             ri_di_astrom_rc_dc_to_void:
                 double: ri
@@ -3078,7 +3078,7 @@ astro:
                 #   dc (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_7e1fa7c37acdbbbe
                 eraAticq:
-                    c.eraAticq(ri; di; astrom; rc; dc)
+                    c.eraAticq(ri di astrom rc dc)
         ---
         mixed_double_double_ref_c_eraASTROM_ref_double_ref_double_ref_double_ce031a2c55b6:
             ri_di_astrom_aob_zob_hob_dob_rob_to_void:
@@ -3101,7 +3101,7 @@ astro:
                 #   rob (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_c3f2da91d5d49571
                 eraAtioq:
-                    c.eraAtioq(ri; di; astrom; aob; zob; hob; dob; rob)
+                    c.eraAtioq(ri di astrom aob zob hob dob rob)
         ---
         mixed_double_double_ref_double_ref_double:
             date1_date2_dpsi_deps_to_void:
@@ -3116,7 +3116,7 @@ astro:
                 #   deps (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_65927e5a5251823d
                 eraNut00a:
-                    c.eraNut00a(date1; date2; dpsi; deps)
+                    c.eraNut00a(date1 date2 dpsi deps)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
@@ -3124,7 +3124,7 @@ astro:
                 #   deps (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_44ac6eb22c3f483c
                 eraNut00b:
-                    c.eraNut00b(date1; date2; dpsi; deps)
+                    c.eraNut00b(date1 date2 dpsi deps)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
@@ -3132,7 +3132,7 @@ astro:
                 #   deps (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_993933c37341d545
                 eraNut06a:
-                    c.eraNut06a(date1; date2; dpsi; deps)
+                    c.eraNut06a(date1 date2 dpsi deps)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
@@ -3140,7 +3140,7 @@ astro:
                 #   deps (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_2c18d5b542494ebb
                 eraNut80:
-                    c.eraNut80(date1; date2; dpsi; deps)
+                    c.eraNut80(date1 date2 dpsi deps)
             ---
             date1_date2_dpsipr_depspr_to_void:
                 double: date1
@@ -3154,7 +3154,7 @@ astro:
                 #   depspr (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_b711333f615992c4
                 eraPr00:
-                    c.eraPr00(date1; date2; dpsipr; depspr)
+                    c.eraPr00(date1 date2 dpsipr depspr)
             ---
             date1_date2_x_y_to_void:
                 double: date1
@@ -3168,7 +3168,7 @@ astro:
                 #   y (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_d9a2cc0853c4b5fc
                 eraXy06:
-                    c.eraXy06(date1; date2; x; y)
+                    c.eraXy06(date1 date2 x y)
             ---
             dl_db_dr_dd_to_void:
                 double: dl
@@ -3183,7 +3183,7 @@ astro:
                 # Astronomy/GalacticCoordinates
                 # Usage and sources: help/science_extra_erfa.md#method-capi_8a89ac616fdf1860
                 eraG2icrs:
-                    c.eraG2icrs(dl; db; dr; dd)
+                    c.eraG2icrs(dl db dr dd)
             ---
             dr_dd_dl_db_to_void:
                 double: dr
@@ -3197,7 +3197,7 @@ astro:
                 #   db (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_d0f1c8dab6ba3b1b
                 eraIcrs2g:
-                    c.eraIcrs2g(dr; dd; dl; db)
+                    c.eraIcrs2g(dr dd dl db)
             ---
             tai1_tai2_tt1_tt2_to_int:
                 double: tai1
@@ -3212,7 +3212,7 @@ astro:
                 #   tt2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_720b0ecd03d398dd
                 eraTaitt:
-                    return: c.eraTaitt(tai1; tai2; tt1; tt2)
+                    return: c.eraTaitt(tai1 tai2 tt1 tt2)
             ---
             tai1_tai2_utc1_utc2_to_int:
                 double: tai1
@@ -3227,7 +3227,7 @@ astro:
                 #   utc2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_da4fad6d481de084
                 eraTaiutc:
-                    return: c.eraTaiutc(tai1; tai2; utc1; utc2)
+                    return: c.eraTaiutc(tai1 tai2 utc1 utc2)
             ---
             tcb1_tcb2_tdb1_tdb2_to_int:
                 double: tcb1
@@ -3242,7 +3242,7 @@ astro:
                 #   tdb2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_2bf88bd9a8ffa433
                 eraTcbtdb:
-                    return: c.eraTcbtdb(tcb1; tcb2; tdb1; tdb2)
+                    return: c.eraTcbtdb(tcb1 tcb2 tdb1 tdb2)
             ---
             tcg1_tcg2_tt1_tt2_to_int:
                 double: tcg1
@@ -3257,7 +3257,7 @@ astro:
                 #   tt2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_100cca20ceb1c1db
                 eraTcgtt:
-                    return: c.eraTcgtt(tcg1; tcg2; tt1; tt2)
+                    return: c.eraTcgtt(tcg1 tcg2 tt1 tt2)
             ---
             tdb1_tdb2_tcb1_tcb2_to_int:
                 double: tdb1
@@ -3272,7 +3272,7 @@ astro:
                 #   tcb2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_77b21084c415350d
                 eraTdbtcb:
-                    return: c.eraTdbtcb(tdb1; tdb2; tcb1; tcb2)
+                    return: c.eraTdbtcb(tdb1 tdb2 tcb1 tcb2)
             ---
             tt1_tt2_tai1_tai2_to_int:
                 double: tt1
@@ -3287,7 +3287,7 @@ astro:
                 #   tai2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_4b2d637c0c9698ed
                 eraTttai:
-                    return: c.eraTttai(tt1; tt2; tai1; tai2)
+                    return: c.eraTttai(tt1 tt2 tai1 tai2)
             ---
             tt1_tt2_tcg1_tcg2_to_int:
                 double: tt1
@@ -3302,7 +3302,7 @@ astro:
                 #   tcg2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_e1226554e9e2cfe1
                 eraTttcg:
-                    return: c.eraTttcg(tt1; tt2; tcg1; tcg2)
+                    return: c.eraTttcg(tt1 tt2 tcg1 tcg2)
             ---
             utc1_utc2_tai1_tai2_to_int:
                 double: utc1
@@ -3317,7 +3317,7 @@ astro:
                 #   tai2 (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_43b09af049d9ef69
                 eraUtctai:
-                    return: c.eraUtctai(utc1; utc2; tai1; tai2)
+                    return: c.eraUtctai(utc1 utc2 tai1 tai2)
         ---
         mixed_double_double_ref_double_ref_double_ref_double:
             date1_date2_bzeta_bz_btheta_to_void:
@@ -3334,7 +3334,7 @@ astro:
                 #   btheta (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_0617d01ad64e9ba2
                 eraPb06:
-                    c.eraPb06(date1; date2; bzeta; bz; btheta)
+                    c.eraPb06(date1 date2 bzeta bz btheta)
             ---
             date1_date2_x_y_s_to_void:
                 double: date1
@@ -3350,7 +3350,7 @@ astro:
                 #   s (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_13024ac1d68b8a86
                 eraXys00a:
-                    c.eraXys00a(date1; date2; x; y; s)
+                    c.eraXys00a(date1 date2 x y s)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
@@ -3359,7 +3359,7 @@ astro:
                 #   s (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_ab74c5ba44fee39c
                 eraXys00b:
-                    c.eraXys00b(date1; date2; x; y; s)
+                    c.eraXys00b(date1 date2 x y s)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
@@ -3368,7 +3368,7 @@ astro:
                 #   s (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_436c8f93896a53b3
                 eraXys06a:
-                    c.eraXys06a(date1; date2; x; y; s)
+                    c.eraXys06a(date1 date2 x y s)
         ---
         mixed_double_double_ref_double_ref_double_ref_double_c_lmx_science_e_5241eb8c68a6:
             date1_date2_dpsi_deps_epsa_rb_rp_rbp_rn_rbpn_to_void:
@@ -3395,7 +3395,7 @@ astro:
                 #   rbpn (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_dd5b54774aeb471d
                 eraPn00a:
-                    c.eraPn00a(date1; date2; dpsi; deps; epsa; rb; rp; rbp; rn; rbpn)
+                    c.eraPn00a(date1 date2 dpsi deps epsa rb rp rbp rn rbpn)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
@@ -3409,7 +3409,7 @@ astro:
                 #   rbpn (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_bbfb71eb1e1cf729
                 eraPn00b:
-                    c.eraPn00b(date1; date2; dpsi; deps; epsa; rb; rp; rbp; rn; rbpn)
+                    c.eraPn00b(date1 date2 dpsi deps epsa rb rp rbp rn rbpn)
                 # Arguments:
                 #   date1 (double)
                 #   date2 (double)
@@ -3423,7 +3423,7 @@ astro:
                 #   rbpn (double [ 3 ] [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_f31af7d836933260
                 eraPn06a:
-                    c.eraPn06a(date1; date2; dpsi; deps; epsa; rb; rp; rbp; rn; rbpn)
+                    c.eraPn06a(date1 date2 dpsi deps epsa rb rp rbp rn rbpn)
         ---
         mixed_double_double_ref_double_ref_double_ref_double_ref_double:
             date1_date2_gamb_phib_psib_epsa_to_void:
@@ -3442,7 +3442,7 @@ astro:
                 #   epsa (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_a9fed392bd892dfa
                 eraPfw06:
-                    c.eraPfw06(date1; date2; gamb; phib; psib; epsa)
+                    c.eraPfw06(date1 date2 gamb phib psib epsa)
         ---
         mixed_double_double_ref_double_ref_double_ref_double_ref_double_ref_86eda2ec95aa:
             date1_date2_eps0_psia_oma_bpa_bqa_pia_bpia_epsa_chia_za_zetaa_thetaa_b1dc48606826:
@@ -3485,7 +3485,7 @@ astro:
                 #   psi (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_e73dd73718b7d56b
                 eraP06e:
-                    c.eraP06e(date1; date2; eps0; psia; oma; bpa; bqa; pia; bpia; epsa; chia; za; zetaa; thetaa; pa; gam; phi; psi)
+                    c.eraP06e(date1 date2 eps0 psia oma bpa bqa pia bpia epsa chia za zetaa thetaa pa gam phi psi)
         ---
         mixed_double_double_ref_int_ref_int_ref_int_ref_double:
             dj1_dj2_iy_im_id_fd_to_int:
@@ -3505,7 +3505,7 @@ astro:
                 #   fd (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_306e36455a585a81
                 eraJd2cal:
-                    return: c.eraJd2cal(dj1; dj2; iy; im; id; fd)
+                    return: c.eraJd2cal(dj1 dj2 iy im id fd)
         ---
         mixed_double_ref_c_eraASTROM:
             theta_astrom_to_void:
@@ -3516,7 +3516,7 @@ astro:
                 #   astrom (eraASTROM *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_b994973c0d659b75
                 eraAper:
-                    c.eraAper(theta; astrom)
+                    c.eraAper(theta astrom)
         ---
         mixed_double_ref_double_ref_double:
             epb_djm0_djm_to_void:
@@ -3529,7 +3529,7 @@ astro:
                 #   djm (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_1e81448e2b4dbbc3
                 eraEpb2jd:
-                    c.eraEpb2jd(epb; djm0; djm)
+                    c.eraEpb2jd(epb djm0 djm)
             ---
             epj_djm0_djm_to_void:
                 double: epj
@@ -3541,7 +3541,7 @@ astro:
                 #   djm (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_6020d808bfe2a7d3
                 eraEpj2jd:
-                    c.eraEpj2jd(epj; djm0; djm)
+                    c.eraEpj2jd(epj djm0 djm)
         ---
         mixed_int_c_lmx_science_extra_erfa_double_3_76a2e11537_ref_double_ref_double_ref_double:
             n_xyz_elong_phi_height:
@@ -3559,7 +3559,7 @@ astro:
                 #   height (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_9319bd88f71867a4
                 eraGc2gd:
-                    return: c.eraGc2gd(n; xyz; elong; phi; height)
+                    return: c.eraGc2gd(n xyz elong phi height)
         ---
         mixed_int_c_lmx_science_extra_erfa_eraLDBODY_6042e8b6d2_c_lmx_scienc_534a899dc5ce:
             n_b_ob_sc_sn_to_void:
@@ -3576,7 +3576,7 @@ astro:
                 #   sn (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_60fe4944af12c910
                 eraLdn:
-                    c.eraLdn(n; b; ob; sc; sn)
+                    c.eraLdn(n b ob sc sn)
         ---
         mixed_int_double_double_c_lmx_science_extra_erfa_int_4_fff91b6e71:
             ndp_dj1_dj2_iymdf:
@@ -3592,7 +3592,7 @@ astro:
                 #   iymdf (int [ 4 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_9ddad21dc7040360
                 eraJdcalf:
-                    return: c.eraJdcalf(ndp; dj1; dj2; iymdf)
+                    return: c.eraJdcalf(ndp dj1 dj2 iymdf)
         ---
         mixed_int_double_double_double_c_lmx_science_extra_erfa_double_3_76a2e11537:
             n_elong_phi_height_xyz:
@@ -3610,7 +3610,7 @@ astro:
                 #   xyz (double [ 3 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_001e11d2b327849b
                 eraGd2gc:
-                    return: c.eraGd2gc(n; elong; phi; height; xyz)
+                    return: c.eraGd2gc(n elong phi height xyz)
         ---
         mixed_int_double_ref_char_c_lmx_science_extra_erfa_int_4_fff91b6e71:
             ndp_angle_sign_idmsf_to_void:
@@ -3626,7 +3626,7 @@ astro:
                 # VectorMatrix/AngleOps
                 # Usage and sources: help/science_extra_erfa.md#method-capi_bde448c0023b3706
                 eraA2af:
-                    c.eraA2af(ndp; angle; sign; idmsf)
+                    c.eraA2af(ndp angle sign idmsf)
             ---
             ndp_angle_sign_ihmsf_to_void:
                 int: ndp
@@ -3640,7 +3640,7 @@ astro:
                 #   ihmsf (int [ 4 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_3ea308b92df3baa5
                 eraA2tf:
-                    c.eraA2tf(ndp; angle; sign; ihmsf)
+                    c.eraA2tf(ndp angle sign ihmsf)
             ---
             ndp_days_sign_ihmsf_to_void:
                 int: ndp
@@ -3654,7 +3654,7 @@ astro:
                 #   ihmsf (int [ 4 ])
                 # Usage and sources: help/science_extra_erfa.md#method-capi_cc8390b8546f6d6f
                 eraD2tf:
-                    c.eraD2tf(ndp; days; sign; ihmsf)
+                    c.eraD2tf(ndp days sign ihmsf)
         ---
         mixed_int_int_int_double_ref_double:
             iy_im_id_fd_deltat:
@@ -3672,7 +3672,7 @@ astro:
                 #   deltat (double *)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_1672d6a71f0d69de
                 eraDat:
-                    return: c.eraDat(iy; im; id; fd; deltat)
+                    return: c.eraDat(iy im id fd deltat)
         ---
         mixed_int_int_int_ref_double_ref_double:
             iy_im_id_djm0_djm:
@@ -3691,7 +3691,7 @@ astro:
                 # Astronomy/Calendars
                 # Usage and sources: help/science_extra_erfa.md#method-capi_d862494f7b336d95
                 eraCal2jd:
-                    return: c.eraCal2jd(iy; im; id; djm0; djm)
+                    return: c.eraCal2jd(iy im id djm0 djm)
         ---
         mixed_int_ref_double_ref_double:
             naf:
@@ -3706,7 +3706,7 @@ astro:
                 # Astronomy/GeodeticGeocentric
                 # Usage and sources: help/science_extra_erfa.md#method-capi_0c754ba51202fdf5
                 eraEform:
-                    return: c.eraEform(n; a; f)
+                    return: c.eraEform(n a f)
         ---
         mixed_ref_c_eraLEAPSECOND_int:
             leapseconds_count_to_void:
@@ -3717,7 +3717,7 @@ astro:
                 #   count (int)
                 # Usage and sources: help/science_extra_erfa.md#method-capi_ad160e1e554f91c6
                 eraSetLeapSeconds:
-                    c.eraSetLeapSeconds(leapseconds; count)
+                    c.eraSetLeapSeconds(leapseconds count)
         ---
         none:
             empty_to_c_lmx_science_extra_erfa_readonly_char_eba4a46b67:
@@ -3768,7 +3768,7 @@ astro:
                 # Astronomy/PrecNutPolar
                 # Usage and sources: help/science_extra_erfa.md#method-capi_1382de5cd58da2b9
                 eraBi00:
-                    c.eraBi00(dpsibi; depsbi; dra)
+                    c.eraBi00(dpsibi depsbi dra)
         ---
         ref_ref_c_eraLEAPSECOND:
             leapseconds_to_int:

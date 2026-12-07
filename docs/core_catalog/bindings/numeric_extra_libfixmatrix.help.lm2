@@ -48,7 +48,7 @@ C99Help_numeric_extra_libfixmatrix:
             c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11: b
             return: c.fix16_t
             run:
-                return: math\linear\v2d_dot(a := a; b := b)
+                return: math\linear\v2d_dot(a b)
     ---
     Tests:
         []char: file "numeric_extra_libfixmatrix.help.lm2"
@@ -64,7 +64,7 @@ C99Help_numeric_extra_libfixmatrix:
             check:
                 c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11: input00_00 a
                 c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11: input00_01 b
-                c.fix16_t: actual00 C99Help_numeric_extra_libfixmatrix\Examples\usage\run(a := input00_00; b := input00_01)
+                c.fix16_t: actual00 C99Help_numeric_extra_libfixmatrix\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (720896)
                     return: 0
                 return: 1

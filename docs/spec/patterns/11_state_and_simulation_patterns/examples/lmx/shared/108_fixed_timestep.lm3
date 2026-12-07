@@ -23,7 +23,7 @@ SimulationMake:
                 throw: TimeOverflow()
             total += elapsed
             i += 1
-        @: state (merge(@SimulationState; ()))
+        @: state (merge(@SimulationState, ()))
         state\step := step
         return: state
 

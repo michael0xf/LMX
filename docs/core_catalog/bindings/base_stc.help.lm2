@@ -44,7 +44,7 @@ C99Help_base_stc:
             c.lmx_base_stc_readonly_cregex_ffa9f507e9: re
             return: int
             run:
-                return: seq\cregex_captures(re := re)
+                return: seq\cregex_captures(re)
     ---
     Tests:
         []char: file "base_stc.help.lm2"
@@ -58,7 +58,7 @@ C99Help_base_stc:
             return: int
             check:
                 c.lmx_base_stc_readonly_cregex_ffa9f507e9: input00_00 re
-                int: actual00 C99Help_base_stc\Examples\usage\run(re := input00_00)
+                int: actual00 C99Help_base_stc\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0
                 return: 1

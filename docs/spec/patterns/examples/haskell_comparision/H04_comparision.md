@@ -20,11 +20,11 @@ DefaultProbe:
     return: int
     run:
         int: y 100
-        @: fiveContext (merge(@Addition; (int: y 5)))
+        @: fiveContext (merge(@Addition, (int: y 5)))
         @: add5 fiveContext\add
         int: first add5(1)
-        int: second add5(1; y := 25)
-        int: third add5(1; y := 0)
+        int: second add5(1, y := 25)
+        int: third add5(1, y := 0)
         int: fourth add5(1)
         return: first * 1000000 + second * 10000 + third * 100 + fourth
 ```
@@ -45,9 +45,9 @@ DefaultProbe:
     return: int
     run:
         int: y 100
-        @: fiveContext (merge(@Addition; (int: y 5)))
+        @: fiveContext (merge(@Addition, (int: y 5)))
         @: add5 fiveContext\add
-        return: add5(1) * 1000000 + add5(1; y := 25) * 10000 + add5(1; y := 0) * 100 + add5(1)
+        return: add5(1) * 1000000 + add5(1, y := 25) * 10000 + add5(1, y := 0) * 100 + add5(1)
 ```
 
 [Полный исходник](source/lmx/H04.lm3). 206 непробельных символов; 13 непустых строк. Все объявления и Throws включены.

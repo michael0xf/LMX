@@ -19,7 +19,7 @@ Positive:
     run:
         int: local 9
         int: received ReadArgument\read(local)
-        @: object (merge(@Object; ()))
+        @: object (merge(@Object, ()))
         WriteObject\write(object)
         return: (local received object\value)
 

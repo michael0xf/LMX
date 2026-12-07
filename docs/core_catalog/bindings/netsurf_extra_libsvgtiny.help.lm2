@@ -74,7 +74,7 @@ C99Help_netsurf_extra_libsvgtiny:
             int: height
             return: c.svgtiny_code
             run:
-                return: image\svg\svgtiny_parse(diagram := diagram; buffer := buffer; size := size; url := url; width := width; height := height)
+                return: image\svg\svgtiny_parse(diagram buffer size url width height)
     ---
     Tests:
         []char: file "netsurf_extra_libsvgtiny.help.lm2"
@@ -120,16 +120,16 @@ C99Help_netsurf_extra_libsvgtiny:
                 c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7: input00_03 url
                 int: input00_04 width
                 int: input00_05 height
-                c.svgtiny_code: actual00 C99Help_netsurf_extra_libsvgtiny\Examples\usage\run(diagram := input00_00; buffer := input00_01; size := input00_02; url := input00_03; width := input00_04; height := input00_05)
+                c.svgtiny_code: actual00 C99Help_netsurf_extra_libsvgtiny\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
                 if: actual00 != (0)
                     return: 0
-                unsigned: observed0ShapeCount savedShapeCount(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; input5 := input00_05; nativeResult := actual00)
+                unsigned: observed0ShapeCount savedShapeCount(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)
                 if: observed0ShapeCount != (1)
                     return: 0
-                int: observed0DiagramWidth savedDiagramWidth(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; input5 := input00_05; nativeResult := actual00)
+                int: observed0DiagramWidth savedDiagramWidth(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)
                 if: observed0DiagramWidth != (16)
                     return: 0
-                int: observed0DiagramHeight savedDiagramHeight(input0 := input00_00; input1 := input00_01; input2 := input00_02; input3 := input00_03; input4 := input00_04; input5 := input00_05; nativeResult := actual00)
+                int: observed0DiagramHeight savedDiagramHeight(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)
                 if: observed0DiagramHeight != (8)
                     return: 0
                 return: 1

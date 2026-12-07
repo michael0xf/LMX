@@ -4,17 +4,19 @@ Pinned source version: `master snapshot retrieved 2026-11-25`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_beaed5e4b0c57a46"></a>
 ## `lsoda`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `struct lsoda_context_t *` | Parameter of the source C declaration. |
-| `y` | `double *` | Parameter of the source C declaration. |
-| `t` | `double *` | Parameter of the source C declaration. |
-| `tout` | `double` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
+| `y` | `@double` | — |
+| `t` | `@double` | — |
+| `tout` | `double` | — |
 
 ```c
 int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout )
@@ -24,10 +26,10 @@ integrate from t towards tout on context ctx.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lsoda`](../math.lm2#L34932):**
 
 ```lm2
-math\ode\liblsoda\lsoda(ctx := input_ctx; y := input_y; t := input_t; tout := input_tout)
+math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -48,7 +50,7 @@ struct lsoda_context_t * lsoda_create_ctx ( )
 
 **Native result:** `struct lsoda_context_t *`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `lsoda_create_ctx`:** C99 f() does not establish the argument contract
 
 Source: [lsoda.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L43)
 
@@ -68,7 +70,7 @@ struct lsoda_opt_t * lsoda_create_opt ( )
 
 **Native result:** `struct lsoda_opt_t *`.
 
-**Call form:** C99 f() does not establish the argument contract
+**Call form `lsoda_create_opt`:** C99 f() does not establish the argument contract
 
 Source: [lsoda.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L44)
 
@@ -80,9 +82,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `struct lsoda_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
 
 ```c
 void lsoda_free ( struct lsoda_context_t * ctx )
@@ -92,10 +94,10 @@ destory a context, notice that the memory holding the context is not freed, sinc
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lsoda_free`](../math.lm2#L34900):**
 
 ```lm2
-math\ode\liblsoda\lsoda_free(ctx := input_ctx)
+math\ode\liblsoda\lsoda_free(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -108,9 +110,9 @@ Source: [lsoda.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `struct lsoda_opt_t *` | Parameter of the source C declaration. |
+| `opt` | `c.lmx_science_extra_liblsoda_struct_lsoda_opt_t_8f30ed7455` | — |
 
 ```c
 void lsoda_free_opt ( struct lsoda_opt_t * opt )
@@ -118,10 +120,10 @@ void lsoda_free_opt ( struct lsoda_opt_t * opt )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lsoda_free_opt`](../math.lm2#L34915):**
 
 ```lm2
-math\ode\liblsoda\lsoda_free_opt(opt := input_opt)
+math\ode\liblsoda\lsoda_free_opt(input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -136,10 +138,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `struct lsoda_context_t *` | Parameter of the source C declaration. |
-| `opt` | `struct lsoda_opt_t *` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
+| `opt` | `c.lmx_science_extra_liblsoda_struct_lsoda_opt_t_8f30ed7455` | — |
 
 ```c
 int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )
@@ -153,10 +155,10 @@ with lsoda.
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`lsoda_prepare`](../math.lm2#L34945):**
 
 ```lm2
-math\ode\liblsoda\lsoda_prepare(ctx := input_ctx; opt := input_opt)
+math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -169,9 +171,9 @@ Source: [lsoda.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `struct lsoda_context_t *` | Parameter of the source C declaration. |
+| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
 
 ```c
 void lsoda_reset ( struct lsoda_context_t * ctx )
@@ -184,10 +186,10 @@ this function merely resets all internal variables to their default value.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`lsoda_reset`](../math.lm2#L34906):**
 
 ```lm2
-math\ode\liblsoda\lsoda_reset(ctx := input_ctx)
+math\ode\liblsoda\lsoda_reset(input_ctx)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

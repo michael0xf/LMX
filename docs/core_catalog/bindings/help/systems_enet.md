@@ -4,15 +4,17 @@ Pinned source version: `v1.3.18`. License: MIT.
 
 Arguments are followed by source-derived usage, results and examples. Call shapes with prepared arguments are labelled separately from complete examples. Examples have not been executed.
 
+[Argument types and their implementation code](../../types/README.en.md#type-registry).
+
 <a id="method-capi_19318b3d400c50b3"></a>
 ## `enet_address_get_host`
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `const ENetAddress *` | address used for reverse lookup |
-| `hostName` | `char *` | destination for name, must not be NULL |
+| `address` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | address used for reverse lookup |
+| `hostName` | `@char` | destination for name, must not be NULL |
 | `nameLength` | `size_t` | maximum length of hostName. |
 
 ```c
@@ -25,10 +27,10 @@ Attempts to do a reverse lookup of the host field in the address parameter.
 0 on success
 < 0 on failure
 
-**Call shape:**
+**Call shape [`enet_address_get_host`](../net.lm2#L6695):**
 
 ```lm2
-net\enet\enet_address_get_host(address := input_address; hostName := input_hostName; nameLength := input_nameLength)
+net\enet\enet_address_get_host(input_address input_hostName input_nameLength)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -41,10 +43,10 @@ Source: [enet.h:550](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `const ENetAddress *` | address printed |
-| `hostName` | `char *` | destination for name, must not be NULL |
+| `address` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | address printed |
+| `hostName` | `@char` | destination for name, must not be NULL |
 | `nameLength` | `size_t` | maximum length of hostName. |
 
 ```c
@@ -57,10 +59,10 @@ Gives the printable form of the IP address specified in the address parameter.
 0 on success
 < 0 on failure
 
-**Call shape:**
+**Call shape [`enet_address_get_host_ip`](../net.lm2#L6704):**
 
 ```lm2
-net\enet\enet_address_get_host_ip(address := input_address; hostName := input_hostName; nameLength := input_nameLength)
+net\enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -73,10 +75,10 @@ Source: [enet.h:540](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `ENetAddress *` | destination to store resolved address |
-| `hostName` | `const char *` | host name to lookup |
+| `address` | `@c.ENetAddress` | destination to store resolved address |
+| `hostName` | `c.lmx_systems_enet_readonly_char_e3289c5034` | host name to lookup |
 
 ```c
 ENET_API int enet_address_set_host ( ENetAddress * address , const char * hostName )
@@ -88,10 +90,10 @@ Attempts to resolve the host named by the parameter hostName and sets the host f
 < 0 on failure
 the address of the given hostName in address on success
 
-**Call shape:**
+**Call shape [`enet_address_set_host`](../net.lm2#L6810):**
 
 ```lm2
-net\enet\enet_address_set_host(address := input_address; hostName := input_hostName)
+net\enet\enet_address_set_host(input_address input_hostName)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -104,10 +106,10 @@ Source: [enet.h:530](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `address` | `ENetAddress *` | destination to store the parsed IP address |
-| `hostName` | `const char *` | IP address to parse |
+| `address` | `@c.ENetAddress` | destination to store the parsed IP address |
+| `hostName` | `c.lmx_systems_enet_readonly_char_e3289c5034` | IP address to parse |
 
 ```c
 ENET_API int enet_address_set_host_ip ( ENetAddress * address , const char * hostName )
@@ -119,10 +121,10 @@ Attempts to parse the printable form of the IP address in the parameter hostName
 < 0 on failure
 the address of the given hostName in address on success
 
-**Call shape:**
+**Call shape [`enet_address_set_host_ip`](../net.lm2#L6819):**
 
 ```lm2
-net\enet\enet_address_set_host_ip(address := input_address; hostName := input_hostName)
+net\enet\enet_address_set_host_ip(input_address input_hostName)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -135,10 +137,10 @@ Source: [enet.h:520](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const ENetBuffer *` | Parameter of the source C declaration. |
-| `arg2` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `c.lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e` | — |
+| `arg2` | `size_t` | — |
 
 ```c
 ENET_API enet_uint32 enet_crc32 ( const ENetBuffer * , size_t )
@@ -146,10 +148,10 @@ ENET_API enet_uint32 enet_crc32 ( const ENetBuffer * , size_t )
 
 **Native result:** `enet_uint32`.
 
-**Call shape:**
+**Call shape [`enet_crc32`](../net.lm2#L6740):**
 
 ```lm2
-net\enet\enet_crc32(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_crc32(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -174,7 +176,7 @@ Shuts down ENet globally. Should be called when a program that has initialized E
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_deinitialize`](../net.lm2#L7175):**
 
 ```lm2
 net\enet\enet_deinitialize()
@@ -190,9 +192,9 @@ Source: [enet.h:470](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@` | — |
 
 ```c
 extern void enet_free ( void * )
@@ -200,10 +202,10 @@ extern void enet_free ( void * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_free`](../net.lm2#L7184):**
 
 ```lm2
-net\enet\enet_free(arg1 := input_arg1)
+net\enet\enet_free(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -218,11 +220,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetHost *` | host to adjust |
-| `arg2` | `enet_uint32` | new incoming bandwidth |
-| `arg3` | `enet_uint32` | new outgoing bandwidth |
+| `arg1` | `@c.ENetHost` | host to adjust |
+| `arg2` | `c.enet_uint32` | new incoming bandwidth |
+| `arg3` | `c.enet_uint32` | new outgoing bandwidth |
 
 ```c
 ENET_API void enet_host_bandwidth_limit ( ENetHost * , enet_uint32 , enet_uint32 )
@@ -232,10 +234,10 @@ Adjusts the bandwidth limits of a host. the incoming and outgoing bandwidth para
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_host_bandwidth_limit`](../net.lm2#L6834):**
 
 ```lm2
-net\enet\enet_host_bandwidth_limit(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_host_bandwidth_limit(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -248,9 +250,9 @@ Source: [host.c:323](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetHost *` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetHost` | — |
 
 ```c
 extern void enet_host_bandwidth_throttle ( ENetHost * )
@@ -258,10 +260,10 @@ extern void enet_host_bandwidth_throttle ( ENetHost * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_host_bandwidth_throttle`](../net.lm2#L7207):**
 
 ```lm2
-net\enet\enet_host_bandwidth_throttle(arg1 := input_arg1)
+net\enet\enet_host_bandwidth_throttle(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -276,11 +278,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetHost *` | host on which to broadcast the packet |
-| `arg2` | `enet_uint8` | channel on which to broadcast |
-| `arg3` | `ENetPacket *` | packet to broadcast |
+| `arg1` | `@c.ENetHost` | host on which to broadcast the packet |
+| `arg2` | `c.enet_uint8` | channel on which to broadcast |
+| `arg3` | `@c.ENetPacket` | packet to broadcast |
 
 ```c
 ENET_API void enet_host_broadcast ( ENetHost * , enet_uint8 , ENetPacket * )
@@ -290,10 +292,10 @@ Queues a packet to be sent to all peers associated with the host.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_host_broadcast`](../net.lm2#L6848):**
 
 ```lm2
-net\enet\enet_host_broadcast(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -306,9 +308,9 @@ Source: [host.c:266](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetHost *` | host to limit |
+| `arg1` | `@c.ENetHost` | host to limit |
 | `arg2` | `size_t` | the maximum number of channels allowed; if 0, then this is equivalent to ENET_PROTOCOL_MAXIMUM_CHANNEL_COUNT |
 
 ```c
@@ -319,10 +321,10 @@ Limits the maximum allowed channels of future incoming connections.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_host_channel_limit`](../net.lm2#L6923):**
 
 ```lm2
-net\enet\enet_host_channel_limit(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_host_channel_limit(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -335,10 +337,10 @@ Source: [host.c:306](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetHost *` | host to check for events |
-| `arg2` | `ENetEvent *` | an event structure where event details will be placed if available |
+| `arg1` | `@c.ENetHost` | host to check for events |
+| `arg2` | `@c.ENetEvent` | an event structure where event details will be placed if available |
 
 ```c
 ENET_API int enet_host_check_events ( ENetHost * , ENetEvent * )
@@ -350,10 +352,10 @@ Checks for any queued events on the host and dispatches one if available.
 0 if no events are available
 < 0 on failure
 
-**Call shape:**
+**Call shape [`enet_host_check_events`](../net.lm2#L6893):**
 
 ```lm2
-net\enet\enet_host_check_events(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_host_check_events(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -366,10 +368,10 @@ Source: [protocol.c:1759](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetHost *` | host to enable or disable compression for |
-| `arg2` | `const ENetCompressor *` | callbacks for for the packet compressor; if NULL, then compression is disabled |
+| `arg1` | `@c.ENetHost` | host to enable or disable compression for |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetCompressor_eb59873d95` | callbacks for for the packet compressor; if NULL, then compression is disabled |
 
 ```c
 ENET_API void enet_host_compress ( ENetHost * , const ENetCompressor * )
@@ -379,10 +381,10 @@ Sets the packet compressor the host should use to compress and decompress packet
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_host_compress`](../net.lm2#L6879):**
 
 ```lm2
-net\enet\enet_host_compress(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_host_compress(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -395,9 +397,9 @@ Source: [host.c:290](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `host` | `ENetHost *` | host to enable the range coder for |
+| `host` | `@c.ENetHost` | host to enable the range coder for |
 
 ```c
 ENET_API int enet_host_compress_with_range_coder ( ENetHost * host )
@@ -407,10 +409,10 @@ Sets the packet compressor the host should use to the default range coder.
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`enet_host_compress_with_range_coder`](../net.lm2#L7230):**
 
 ```lm2
-net\enet\enet_host_compress_with_range_coder(host := input_host)
+net\enet\enet_host_compress_with_range_coder(input_host)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -423,12 +425,12 @@ Source: [compress.c:633](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetHost *` | host seeking the connection |
-| `arg2` | `const ENetAddress *` | destination for the connection |
+| `arg1` | `@c.ENetHost` | host seeking the connection |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | destination for the connection |
 | `arg3` | `size_t` | number of channels to allocate |
-| `arg4` | `enet_uint32` | user data supplied to the receiving host |
+| `arg4` | `c.enet_uint32` | user data supplied to the receiving host |
 
 ```c
 ENET_API ENetPeer * enet_host_connect ( ENetHost * , const ENetAddress * , size_t , enet_uint32 )
@@ -438,10 +440,10 @@ Initiates a connection to a foreign host. The peer returned will have not comple
 
 **Result:** a peer representing the foreign host on success, NULL on failure
 
-**Call shape:**
+**Call shape [`enet_host_connect`](../net.lm2#L6867):**
 
 ```lm2
-net\enet\enet_host_connect(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -454,13 +456,13 @@ Source: [host.c:174](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const ENetAddress *` | the address at which other peers may connect to this host.  If NULL, then no peers may connect to the host. |
+| `arg1` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | the address at which other peers may connect to this host.  If NULL, then no peers may connect to the host. |
 | `arg2` | `size_t` | the maximum number of peers that should be allocated for the host. |
 | `arg3` | `size_t` | the maximum number of channels allowed; if 0, then this is equivalent to ENET_PROTOCOL_MAXIMUM_CHANNEL_COUNT |
-| `arg4` | `enet_uint32` | downstream bandwidth of the host in bytes/second; if 0, ENet will assume unlimited bandwidth. |
-| `arg5` | `enet_uint32` | upstream bandwidth of the host in bytes/second; if 0, ENet will assume unlimited bandwidth. |
+| `arg4` | `c.enet_uint32` | downstream bandwidth of the host in bytes/second; if 0, ENet will assume unlimited bandwidth. |
+| `arg5` | `c.enet_uint32` | upstream bandwidth of the host in bytes/second; if 0, ENet will assume unlimited bandwidth. |
 
 ```c
 ENET_API ENetHost * enet_host_create ( const ENetAddress * , size_t , size_t , enet_uint32 , enet_uint32 )
@@ -475,10 +477,10 @@ at any given time.
 
 **Result:** the host on success and NULL on failure
 
-**Call shape:**
+**Call shape [`enet_host_create`](../net.lm2#L6728):**
 
 ```lm2
-net\enet\enet_host_create(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -491,9 +493,9 @@ Source: [host.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030cc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetHost *` | pointer to the host to destroy |
+| `arg1` | `@c.ENetHost` | pointer to the host to destroy |
 
 ```c
 ENET_API void enet_host_destroy ( ENetHost * )
@@ -503,10 +505,10 @@ Destroys the host and all resources associated with it.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_host_destroy`](../net.lm2#L7213):**
 
 ```lm2
-net\enet\enet_host_destroy(arg1 := input_arg1)
+net\enet\enet_host_destroy(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -519,9 +521,9 @@ Source: [host.c:137](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetHost *` | host to flush |
+| `arg1` | `@c.ENetHost` | host to flush |
 
 ```c
 ENET_API void enet_host_flush ( ENetHost * )
@@ -533,10 +535,10 @@ this function need only be used in circumstances where one wishes to send queued
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_host_flush`](../net.lm2#L7219):**
 
 ```lm2
-net\enet\enet_host_flush(arg1 := input_arg1)
+net\enet\enet_host_flush(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -549,9 +551,9 @@ Source: [protocol.c:1745](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetHost *` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetHost` | — |
 
 ```c
 extern enet_uint32 enet_host_random ( ENetHost * )
@@ -559,10 +561,10 @@ extern enet_uint32 enet_host_random ( ENetHost * )
 
 **Native result:** `enet_uint32`.
 
-**Call shape:**
+**Call shape [`enet_host_random`](../net.lm2#L7199):**
 
 ```lm2
-net\enet\enet_host_random(arg1 := input_arg1)
+net\enet\enet_host_random(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -585,7 +587,7 @@ extern enet_uint32 enet_host_random_seed ( void )
 
 **Native result:** `enet_uint32`.
 
-**Call shape:**
+**Call shape [`enet_host_random_seed`](../net.lm2#L7143):**
 
 ```lm2
 net\enet\enet_host_random_seed()
@@ -603,11 +605,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetHost *` | host to service |
-| `arg2` | `ENetEvent *` | an event structure where event details will be placed if one occurs if event == NULL then no events will be delivered |
-| `arg3` | `enet_uint32` | number of milliseconds that ENet should wait for events |
+| `arg1` | `@c.ENetHost` | host to service |
+| `arg2` | `@c.ENetEvent` | an event structure where event details will be placed if one occurs if event == NULL then no events will be delivered |
+| `arg3` | `c.enet_uint32` | number of milliseconds that ENet should wait for events |
 
 ```c
 ENET_API int enet_host_service ( ENetHost * , ENetEvent * , enet_uint32 )
@@ -621,10 +623,10 @@ enet_host_service should be called fairly regularly for adequate performance
 0 if no event occurred
 < 0 on failure
 
-**Call shape:**
+**Call shape [`enet_host_service`](../net.lm2#L6910):**
 
 ```lm2
-net\enet\enet_host_service(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -647,7 +649,7 @@ Initializes ENet globally. Must be called prior to using any functions in ENet.
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`enet_initialize`](../net.lm2#L7159):**
 
 ```lm2
 net\enet\enet_initialize()
@@ -663,10 +665,10 @@ Source: [enet.h:454](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `version` | `ENetVersion` | the constant ENET_VERSION should be supplied so ENet knows which version of ENetCallbacks struct to use |
-| `inits` | `const ENetCallbacks *` | user-overridden callbacks where any NULL callbacks will use ENet's defaults |
+| `version` | `c.ENetVersion` | the constant ENET_VERSION should be supplied so ENet knows which version of ENetCallbacks struct to use |
+| `inits` | `c.lmx_systems_enet_readonly_ENetCallbacks_f54725b6d1` | user-overridden callbacks where any NULL callbacks will use ENet's defaults |
 
 ```c
 ENET_API int enet_initialize_with_callbacks ( ENetVersion version , const ENetCallbacks * inits )
@@ -676,10 +678,10 @@ Initializes ENet globally and supplies user-overridden callbacks. Must be called
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`enet_initialize_with_callbacks`](../net.lm2#L6679):**
 
 ```lm2
-net\enet\enet_initialize_with_callbacks(version := input_version; inits := input_inits)
+net\enet\enet_initialize_with_callbacks(input_version input_inits)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -702,7 +704,7 @@ Gives the linked version of the ENet library.
 
 **Result:** the version number
 
-**Call shape:**
+**Call shape [`enet_linked_version`](../net.lm2#L7135):**
 
 ```lm2
 net\enet\enet_linked_version()
@@ -718,9 +720,9 @@ Source: [enet.h:476](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetList *` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetList` | — |
 
 ```c
 extern void enet_list_clear ( ENetList * )
@@ -728,10 +730,10 @@ extern void enet_list_clear ( ENetList * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_list_clear`](../net.lm2#L7248):**
 
 ```lm2
-net\enet\enet_list_clear(arg1 := input_arg1)
+net\enet\enet_list_clear(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -746,10 +748,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetListIterator` | Parameter of the source C declaration. |
-| `arg2` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetListIterator` | — |
+| `arg2` | `@` | — |
 
 ```c
 extern ENetListIterator enet_list_insert ( ENetListIterator , void * )
@@ -757,10 +759,10 @@ extern ENetListIterator enet_list_insert ( ENetListIterator , void * )
 
 **Native result:** `ENetListIterator`.
 
-**Call shape:**
+**Call shape [`enet_list_insert`](../net.lm2#L6493):**
 
 ```lm2
-net\enet\enet_list_insert(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_list_insert(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -775,11 +777,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetListIterator` | Parameter of the source C declaration. |
-| `arg2` | `void *` | Parameter of the source C declaration. |
-| `arg3` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetListIterator` | — |
+| `arg2` | `@` | — |
+| `arg3` | `@` | — |
 
 ```c
 extern ENetListIterator enet_list_move ( ENetListIterator , void * , void * )
@@ -787,10 +789,10 @@ extern ENetListIterator enet_list_move ( ENetListIterator , void * , void * )
 
 **Native result:** `ENetListIterator`.
 
-**Call shape:**
+**Call shape [`enet_list_move`](../net.lm2#L6507):**
 
 ```lm2
-net\enet\enet_list_move(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_list_move(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -805,9 +807,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetListIterator` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetListIterator` | — |
 
 ```c
 extern void * enet_list_remove ( ENetListIterator )
@@ -815,10 +817,10 @@ extern void * enet_list_remove ( ENetListIterator )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`enet_list_remove`](../net.lm2#L6442):**
 
 ```lm2
-net\enet\enet_list_remove(arg1 := input_arg1)
+net\enet\enet_list_remove(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -833,9 +835,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetList *` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetList` | — |
 
 ```c
 extern size_t enet_list_size ( ENetList * )
@@ -843,10 +845,10 @@ extern size_t enet_list_size ( ENetList * )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`enet_list_size`](../net.lm2#L7240):**
 
 ```lm2
-net\enet\enet_list_size(arg1 := input_arg1)
+net\enet\enet_list_size(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -861,9 +863,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `size_t` | — |
 
 ```c
 extern void * enet_malloc ( size_t )
@@ -871,10 +873,10 @@ extern void * enet_malloc ( size_t )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`enet_malloc`](../net.lm2#L7311):**
 
 ```lm2
-net\enet\enet_malloc(arg1 := input_arg1)
+net\enet\enet_malloc(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -889,11 +891,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `const void *` | initial contents of the packet's data; the packet's data will remain uninitialized if data is NULL. |
+| `arg1` | `c.lmx_systems_enet_readonly_void_e93a2fbaaf` | initial contents of the packet's data; the packet's data will remain uninitialized if data is NULL. |
 | `arg2` | `size_t` | size of the data allocated for this packet |
-| `arg3` | `enet_uint32` | flags for this packet as described for the ENetPacket structure. |
+| `arg3` | `c.enet_uint32` | flags for this packet as described for the ENetPacket structure. |
 
 ```c
 ENET_API ENetPacket * enet_packet_create ( const void * , size_t , enet_uint32 )
@@ -903,10 +905,10 @@ Creates a packet that may be sent to a peer.
 
 **Result:** the packet on success, NULL on failure
 
-**Call shape:**
+**Call shape [`enet_packet_create`](../net.lm2#L6757):**
 
 ```lm2
-net\enet\enet_packet_create(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -919,9 +921,9 @@ Source: [packet.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPacket *` | packet to be destroyed |
+| `arg1` | `@c.ENetPacket` | packet to be destroyed |
 
 ```c
 ENET_API void enet_packet_destroy ( ENetPacket * )
@@ -931,10 +933,10 @@ Destroys the packet and deallocates its data.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_packet_destroy`](../net.lm2#L7258):**
 
 ```lm2
-net\enet\enet_packet_destroy(arg1 := input_arg1)
+net\enet\enet_packet_destroy(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -947,9 +949,9 @@ Source: [packet.c:53](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPacket *` | packet to resize |
+| `arg1` | `@c.ENetPacket` | packet to resize |
 | `arg2` | `size_t` | new size for the packet data |
 
 ```c
@@ -960,10 +962,10 @@ Attempts to resize the data in the packet to length specified in the dataLength 
 
 **Result:** 0 on success, < 0 on failure
 
-**Call shape:**
+**Call shape [`enet_packet_resize`](../net.lm2#L6937):**
 
 ```lm2
-net\enet\enet_packet_resize(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_packet_resize(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -976,10 +978,10 @@ Source: [packet.c:70](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | peer to request a disconnection |
-| `arg2` | `enet_uint32` | data describing the disconnection |
+| `arg1` | `@c.ENetPeer` | peer to request a disconnection |
+| `arg2` | `c.enet_uint32` | data describing the disconnection |
 
 ```c
 ENET_API void enet_peer_disconnect ( ENetPeer * , enet_uint32 )
@@ -989,10 +991,10 @@ Request a disconnection from a peer. An ENET_EVENT_DISCONNECT event will be gene
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_disconnect`](../net.lm2#L6961):**
 
 ```lm2
-net\enet\enet_peer_disconnect(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_peer_disconnect(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1005,10 +1007,10 @@ Source: [peer.c:531](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | peer to request a disconnection |
-| `arg2` | `enet_uint32` | data describing the disconnection |
+| `arg1` | `@c.ENetPeer` | peer to request a disconnection |
+| `arg2` | `c.enet_uint32` | data describing the disconnection |
 
 ```c
 ENET_API void enet_peer_disconnect_later ( ENetPeer * , enet_uint32 )
@@ -1018,10 +1020,10 @@ Request a disconnection from a peer, but only after all queued outgoing packets 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_disconnect_later`](../net.lm2#L6969):**
 
 ```lm2
-net\enet\enet_peer_disconnect_later(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_peer_disconnect_later(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1034,10 +1036,10 @@ Source: [peer.c:585](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | peer to disconnect |
-| `arg2` | `enet_uint32` | data describing the disconnection |
+| `arg1` | `@c.ENetPeer` | peer to disconnect |
+| `arg2` | `c.enet_uint32` | data describing the disconnection |
 
 ```c
 ENET_API void enet_peer_disconnect_now ( ENetPeer * , enet_uint32 )
@@ -1047,10 +1049,10 @@ Force an immediate disconnection from a peer. No ENET_EVENT_DISCONNECT event wil
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_disconnect_now`](../net.lm2#L6978):**
 
 ```lm2
-net\enet\enet_peer_disconnect_now(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_peer_disconnect_now(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1063,11 +1065,11 @@ Source: [peer.c:499](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Parameter of the source C declaration. |
-| `arg2` | `ENetChannel *` | Parameter of the source C declaration. |
-| `arg3` | `ENetIncomingCommand *` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `@c.ENetChannel` | — |
+| `arg3` | `@c.ENetIncomingCommand` | — |
 
 ```c
 extern void enet_peer_dispatch_incoming_reliable_commands ( ENetPeer * , ENetChannel * , ENetIncomingCommand * )
@@ -1075,10 +1077,10 @@ extern void enet_peer_dispatch_incoming_reliable_commands ( ENetPeer * , ENetCha
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_dispatch_incoming_reliable_commands`](../net.lm2#L7092):**
 
 ```lm2
-net\enet\enet_peer_dispatch_incoming_reliable_commands(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_peer_dispatch_incoming_reliable_commands(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1093,11 +1095,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Parameter of the source C declaration. |
-| `arg2` | `ENetChannel *` | Parameter of the source C declaration. |
-| `arg3` | `ENetIncomingCommand *` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `@c.ENetChannel` | — |
+| `arg3` | `@c.ENetIncomingCommand` | — |
 
 ```c
 extern void enet_peer_dispatch_incoming_unreliable_commands ( ENetPeer * , ENetChannel * , ENetIncomingCommand * )
@@ -1105,10 +1107,10 @@ extern void enet_peer_dispatch_incoming_unreliable_commands ( ENetPeer * , ENetC
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_dispatch_incoming_unreliable_commands`](../net.lm2#L7099):**
 
 ```lm2
-net\enet\enet_peer_dispatch_incoming_unreliable_commands(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_peer_dispatch_incoming_unreliable_commands(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1123,9 +1125,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetPeer` | — |
 
 ```c
 extern int enet_peer_has_outgoing_commands ( ENetPeer * )
@@ -1133,10 +1135,10 @@ extern int enet_peer_has_outgoing_commands ( ENetPeer * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`enet_peer_has_outgoing_commands`](../net.lm2#L7268):**
 
 ```lm2
-net\enet\enet_peer_has_outgoing_commands(arg1 := input_arg1)
+net\enet\enet_peer_has_outgoing_commands(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1151,9 +1153,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetPeer` | — |
 
 ```c
 extern void enet_peer_on_connect ( ENetPeer * )
@@ -1161,10 +1163,10 @@ extern void enet_peer_on_connect ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_on_connect`](../net.lm2#L7276):**
 
 ```lm2
-net\enet\enet_peer_on_connect(arg1 := input_arg1)
+net\enet\enet_peer_on_connect(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1179,9 +1181,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetPeer` | — |
 
 ```c
 extern void enet_peer_on_disconnect ( ENetPeer * )
@@ -1189,10 +1191,10 @@ extern void enet_peer_on_disconnect ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_on_disconnect`](../net.lm2#L7281):**
 
 ```lm2
-net\enet\enet_peer_on_disconnect(arg1 := input_arg1)
+net\enet\enet_peer_on_disconnect(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1207,9 +1209,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | destination for the ping request |
+| `arg1` | `@c.ENetPeer` | destination for the ping request |
 
 ```c
 ENET_API void enet_peer_ping ( ENetPeer * )
@@ -1219,10 +1221,10 @@ Sends a ping request to a peer. ping requests factor into the mean round trip ti
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_ping`](../net.lm2#L7289):**
 
 ```lm2
-net\enet\enet_peer_ping(arg1 := input_arg1)
+net\enet\enet_peer_ping(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1235,10 +1237,10 @@ Source: [peer.c:438](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | the peer to adjust |
-| `arg2` | `enet_uint32` | the interval at which to send pings; defaults to ENET_PEER_PING_INTERVAL if 0 |
+| `arg1` | `@c.ENetPeer` | the peer to adjust |
+| `arg2` | `c.enet_uint32` | the interval at which to send pings; defaults to ENET_PEER_PING_INTERVAL if 0 |
 
 ```c
 ENET_API void enet_peer_ping_interval ( ENetPeer * , enet_uint32 )
@@ -1252,10 +1254,10 @@ responsiveness during traffic spikes.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_ping_interval`](../net.lm2#L6985):**
 
 ```lm2
-net\enet\enet_peer_ping_interval(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_peer_ping_interval(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1268,11 +1270,11 @@ Source: [peer.c:459](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Parameter of the source C declaration. |
-| `arg2` | `const ENetProtocol *` | Parameter of the source C declaration. |
-| `arg3` | `enet_uint16` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetProtocol_7eb833921d` | — |
+| `arg3` | `c.enet_uint16` | — |
 
 ```c
 extern ENetAcknowledgement * enet_peer_queue_acknowledgement ( ENetPeer * , const ENetProtocol * , enet_uint16 )
@@ -1280,10 +1282,10 @@ extern ENetAcknowledgement * enet_peer_queue_acknowledgement ( ENetPeer * , cons
 
 **Native result:** `ENetAcknowledgement *`.
 
-**Call shape:**
+**Call shape [`enet_peer_queue_acknowledgement`](../net.lm2#L7041):**
 
 ```lm2
-net\enet\enet_peer_queue_acknowledgement(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_peer_queue_acknowledgement(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1298,14 +1300,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Parameter of the source C declaration. |
-| `arg2` | `const ENetProtocol *` | Parameter of the source C declaration. |
-| `arg3` | `const void *` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `enet_uint32` | Parameter of the source C declaration. |
-| `arg6` | `enet_uint32` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetProtocol_7eb833921d` | — |
+| `arg3` | `c.lmx_systems_enet_readonly_void_e93a2fbaaf` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `c.enet_uint32` | — |
+| `arg6` | `c.enet_uint32` | — |
 
 ```c
 extern ENetIncomingCommand * enet_peer_queue_incoming_command ( ENetPeer * , const ENetProtocol * , const void * , size_t , enet_uint32 , enet_uint32 )
@@ -1313,10 +1315,10 @@ extern ENetIncomingCommand * enet_peer_queue_incoming_command ( ENetPeer * , con
 
 **Native result:** `ENetIncomingCommand *`.
 
-**Call shape:**
+**Call shape [`enet_peer_queue_incoming_command`](../net.lm2#L7079):**
 
 ```lm2
-net\enet\enet_peer_queue_incoming_command(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+net\enet\enet_peer_queue_incoming_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1331,13 +1333,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Parameter of the source C declaration. |
-| `arg2` | `const ENetProtocol *` | Parameter of the source C declaration. |
-| `arg3` | `ENetPacket *` | Parameter of the source C declaration. |
-| `arg4` | `enet_uint32` | Parameter of the source C declaration. |
-| `arg5` | `enet_uint16` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetProtocol_7eb833921d` | — |
+| `arg3` | `@c.ENetPacket` | — |
+| `arg4` | `c.enet_uint32` | — |
+| `arg5` | `c.enet_uint16` | — |
 
 ```c
 extern ENetOutgoingCommand * enet_peer_queue_outgoing_command ( ENetPeer * , const ENetProtocol * , ENetPacket * , enet_uint32 , enet_uint16 )
@@ -1345,10 +1347,10 @@ extern ENetOutgoingCommand * enet_peer_queue_outgoing_command ( ENetPeer * , con
 
 **Native result:** `ENetOutgoingCommand *`.
 
-**Call shape:**
+**Call shape [`enet_peer_queue_outgoing_command`](../net.lm2#L7059):**
 
 ```lm2
-net\enet\enet_peer_queue_outgoing_command(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+net\enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1363,10 +1365,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | peer to dequeue packets from |
-| `channelID` | `enet_uint8 *` | holds the channel ID of the channel the packet was received on success |
+| `arg1` | `@c.ENetPeer` | peer to dequeue packets from |
+| `channelID` | `@c.enet_uint8` | holds the channel ID of the channel the packet was received on success |
 
 ```c
 ENET_API ENetPacket * enet_peer_receive ( ENetPeer * , enet_uint8 * channelID )
@@ -1376,10 +1378,10 @@ Attempts to dequeue any incoming queued packet.
 
 **Result:** a pointer to the packet, or NULL if there are no available incoming queued packets
 
-**Call shape:**
+**Call shape [`enet_peer_receive`](../net.lm2#L7124):**
 
 ```lm2
-net\enet\enet_peer_receive(arg1 := input_arg1; channelID := input_channelID)
+net\enet\enet_peer_receive(input_arg1 input_channelID)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1392,9 +1394,9 @@ Source: [peer.c:224](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | peer to forcefully disconnect |
+| `arg1` | `@c.ENetPeer` | peer to forcefully disconnect |
 
 ```c
 ENET_API void enet_peer_reset ( ENetPeer * )
@@ -1404,10 +1406,10 @@ Forcefully disconnects a peer. The foreign host represented by the peer is not n
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_reset`](../net.lm2#L7296):**
 
 ```lm2
-net\enet\enet_peer_reset(arg1 := input_arg1)
+net\enet\enet_peer_reset(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1420,9 +1422,9 @@ Source: [peer.c:376](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetPeer` | — |
 
 ```c
 extern void enet_peer_reset_queues ( ENetPeer * )
@@ -1430,10 +1432,10 @@ extern void enet_peer_reset_queues ( ENetPeer * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_reset_queues`](../net.lm2#L7301):**
 
 ```lm2
-net\enet\enet_peer_reset_queues(arg1 := input_arg1)
+net\enet\enet_peer_reset_queues(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1448,11 +1450,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | destination for the packet |
-| `arg2` | `enet_uint8` | channel on which to send |
-| `arg3` | `ENetPacket *` | packet to send |
+| `arg1` | `@c.ENetPeer` | destination for the packet |
+| `arg2` | `c.enet_uint8` | channel on which to send |
+| `arg3` | `@c.ENetPacket` | packet to send |
 
 ```c
 ENET_API int enet_peer_send ( ENetPeer * , enet_uint8 , ENetPacket * )
@@ -1469,10 +1471,10 @@ the packet and thus incremented the referenceCount.
 **Result:** 0 on success
 < 0 on failure
 
-**Call shape:**
+**Call shape [`enet_peer_send`](../net.lm2#L7027):**
 
 ```lm2
-net\enet\enet_peer_send(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1485,10 +1487,10 @@ Source: [peer.c:92](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030cc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Parameter of the source C declaration. |
-| `arg2` | `ENetOutgoingCommand *` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `@c.ENetOutgoingCommand` | — |
 
 ```c
 extern void enet_peer_setup_outgoing_command ( ENetPeer * , ENetOutgoingCommand * )
@@ -1496,10 +1498,10 @@ extern void enet_peer_setup_outgoing_command ( ENetPeer * , ENetOutgoingCommand 
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_setup_outgoing_command`](../net.lm2#L7110):**
 
 ```lm2
-net\enet\enet_peer_setup_outgoing_command(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_peer_setup_outgoing_command(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1514,10 +1516,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | Parameter of the source C declaration. |
-| `arg2` | `enet_uint32` | Parameter of the source C declaration. |
+| `arg1` | `@c.ENetPeer` | — |
+| `arg2` | `c.enet_uint32` | — |
 
 ```c
 extern int enet_peer_throttle ( ENetPeer * , enet_uint32 )
@@ -1525,10 +1527,10 @@ extern int enet_peer_throttle ( ENetPeer * , enet_uint32 )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`enet_peer_throttle`](../net.lm2#L6949):**
 
 ```lm2
-net\enet\enet_peer_throttle(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_peer_throttle(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1543,12 +1545,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | peer to configure |
-| `arg2` | `enet_uint32` | interval, in milliseconds, over which to measure lowest mean RTT; the default value is ENET_PEER_PACKET_THROTTLE_INTERVAL. |
-| `arg3` | `enet_uint32` | rate at which to increase the throttle probability as mean RTT declines |
-| `arg4` | `enet_uint32` | rate at which to decrease the throttle probability as mean RTT increases |
+| `arg1` | `@c.ENetPeer` | peer to configure |
+| `arg2` | `c.enet_uint32` | interval, in milliseconds, over which to measure lowest mean RTT; the default value is ENET_PEER_PACKET_THROTTLE_INTERVAL. |
+| `arg3` | `c.enet_uint32` | rate at which to increase the throttle probability as mean RTT declines |
+| `arg4` | `c.enet_uint32` | rate at which to decrease the throttle probability as mean RTT increases |
 
 ```c
 ENET_API void enet_peer_throttle_configure ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )
@@ -1580,10 +1582,10 @@ the best of conditions.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_throttle_configure`](../net.lm2#L7002):**
 
 ```lm2
-net\enet\enet_peer_throttle_configure(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1596,12 +1598,12 @@ Source: [peer.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030cc
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetPeer *` | the peer to adjust |
-| `arg2` | `enet_uint32` | the timeout limit; defaults to ENET_PEER_TIMEOUT_LIMIT if 0 |
-| `arg3` | `enet_uint32` | the timeout minimum; defaults to ENET_PEER_TIMEOUT_MINIMUM if 0 |
-| `arg4` | `enet_uint32` | the timeout maximum; defaults to ENET_PEER_TIMEOUT_MAXIMUM if 0 |
+| `arg1` | `@c.ENetPeer` | the peer to adjust |
+| `arg2` | `c.enet_uint32` | the timeout limit; defaults to ENET_PEER_TIMEOUT_LIMIT if 0 |
+| `arg3` | `c.enet_uint32` | the timeout minimum; defaults to ENET_PEER_TIMEOUT_MINIMUM if 0 |
+| `arg4` | `c.enet_uint32` | the timeout maximum; defaults to ENET_PEER_TIMEOUT_MAXIMUM if 0 |
 
 ```c
 ENET_API void enet_peer_timeout ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )
@@ -1620,10 +1622,10 @@ of the current timeout limit value.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_peer_timeout`](../net.lm2#L7011):**
 
 ```lm2
-net\enet\enet_peer_timeout(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1636,9 +1638,9 @@ Source: [peer.c:474](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `enet_uint8` | Parameter of the source C declaration. |
+| `arg1` | `c.enet_uint8` | — |
 
 ```c
 extern size_t enet_protocol_command_size ( enet_uint8 )
@@ -1646,10 +1648,10 @@ extern size_t enet_protocol_command_size ( enet_uint8 )
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`enet_protocol_command_size`](../net.lm2#L6481):**
 
 ```lm2
-net\enet\enet_protocol_command_size(arg1 := input_arg1)
+net\enet\enet_protocol_command_size(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1664,14 +1666,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `void *` | Parameter of the source C declaration. |
-| `arg2` | `const ENetBuffer *` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
-| `arg5` | `enet_uint8 *` | Parameter of the source C declaration. |
-| `arg6` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `@` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `size_t` | — |
+| `arg5` | `@c.enet_uint8` | — |
+| `arg6` | `size_t` | — |
 
 ```c
 ENET_API size_t enet_range_coder_compress ( void * , const ENetBuffer * , size_t , size_t , enet_uint8 * , size_t )
@@ -1679,10 +1681,10 @@ ENET_API size_t enet_range_coder_compress ( void * , const ENetBuffer * , size_t
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`enet_range_coder_compress`](../net.lm2#L6777):**
 
 ```lm2
-net\enet\enet_range_coder_compress(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5; arg6 := input_arg6)
+net\enet\enet_range_coder_compress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1705,7 +1707,7 @@ ENET_API void * enet_range_coder_create ( void )
 
 **Native result:** `void *`.
 
-**Call shape:**
+**Call shape [`enet_range_coder_create`](../net.lm2#L7167):**
 
 ```lm2
 net\enet\enet_range_coder_create()
@@ -1723,13 +1725,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `void *` | Parameter of the source C declaration. |
-| `arg2` | `const enet_uint8 *` | Parameter of the source C declaration. |
-| `arg3` | `size_t` | Parameter of the source C declaration. |
-| `arg4` | `enet_uint8 *` | Parameter of the source C declaration. |
-| `arg5` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `@` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_enet_uint8_5ef4140f8f` | — |
+| `arg3` | `size_t` | — |
+| `arg4` | `@c.enet_uint8` | — |
+| `arg5` | `size_t` | — |
 
 ```c
 ENET_API size_t enet_range_coder_decompress ( void * , const enet_uint8 * , size_t , enet_uint8 * , size_t )
@@ -1737,10 +1739,10 @@ ENET_API size_t enet_range_coder_decompress ( void * , const enet_uint8 * , size
 
 **Native result:** `size_t`.
 
-**Call shape:**
+**Call shape [`enet_range_coder_decompress`](../net.lm2#L6795):**
 
 ```lm2
-net\enet\enet_range_coder_decompress(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4; arg5 := input_arg5)
+net\enet\enet_range_coder_decompress(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1755,9 +1757,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `void *` | Parameter of the source C declaration. |
+| `arg1` | `@` | — |
 
 ```c
 ENET_API void enet_range_coder_destroy ( void * )
@@ -1765,10 +1767,10 @@ ENET_API void enet_range_coder_destroy ( void * )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_range_coder_destroy`](../net.lm2#L7189):**
 
 ```lm2
-net\enet\enet_range_coder_destroy(arg1 := input_arg1)
+net\enet\enet_range_coder_destroy(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1783,10 +1785,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocket` | Parameter of the source C declaration. |
-| `arg2` | `ENetAddress *` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `@c.ENetAddress` | — |
 
 ```c
 ENET_API ENetSocket enet_socket_accept ( ENetSocket , ENetAddress * )
@@ -1794,10 +1796,10 @@ ENET_API ENetSocket enet_socket_accept ( ENetSocket , ENetAddress * )
 
 **Native result:** `ENetSocket`.
 
-**Call shape:**
+**Call shape [`enet_socket_accept`](../net.lm2#L6605):**
 
 ```lm2
-net\enet\enet_socket_accept(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_socket_accept(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1812,10 +1814,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocket` | Parameter of the source C declaration. |
-| `arg2` | `const ENetAddress *` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | — |
 
 ```c
 ENET_API int enet_socket_bind ( ENetSocket , const ENetAddress * )
@@ -1823,10 +1825,10 @@ ENET_API int enet_socket_bind ( ENetSocket , const ENetAddress * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`enet_socket_bind`](../net.lm2#L6559):**
 
 ```lm2
-net\enet\enet_socket_bind(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_socket_bind(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1841,10 +1843,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocket` | Parameter of the source C declaration. |
-| `arg2` | `const ENetAddress *` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | — |
 
 ```c
 ENET_API int enet_socket_connect ( ENetSocket , const ENetAddress * )
@@ -1852,10 +1854,10 @@ ENET_API int enet_socket_connect ( ENetSocket , const ENetAddress * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`enet_socket_connect`](../net.lm2#L6565):**
 
 ```lm2
-net\enet\enet_socket_connect(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_socket_connect(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1870,9 +1872,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocketType` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocketType` | — |
 
 ```c
 ENET_API ENetSocket enet_socket_create ( ENetSocketType )
@@ -1880,10 +1882,10 @@ ENET_API ENetSocket enet_socket_create ( ENetSocketType )
 
 **Native result:** `ENetSocket`.
 
-**Call shape:**
+**Call shape [`enet_socket_create`](../net.lm2#L6461):**
 
 ```lm2
-net\enet\enet_socket_create(arg1 := input_arg1)
+net\enet\enet_socket_create(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1898,9 +1900,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocket` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocket` | — |
 
 ```c
 ENET_API void enet_socket_destroy ( ENetSocket )
@@ -1908,10 +1910,10 @@ ENET_API void enet_socket_destroy ( ENetSocket )
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_socket_destroy`](../net.lm2#L6451):**
 
 ```lm2
-net\enet\enet_socket_destroy(arg1 := input_arg1)
+net\enet\enet_socket_destroy(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1926,10 +1928,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocket` | Parameter of the source C declaration. |
-| `arg2` | `ENetAddress *` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `@c.ENetAddress` | — |
 
 ```c
 ENET_API int enet_socket_get_address ( ENetSocket , ENetAddress * )
@@ -1937,10 +1939,10 @@ ENET_API int enet_socket_get_address ( ENetSocket , ENetAddress * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`enet_socket_get_address`](../net.lm2#L6616):**
 
 ```lm2
-net\enet\enet_socket_get_address(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_socket_get_address(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1955,11 +1957,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocket` | Parameter of the source C declaration. |
-| `arg2` | `ENetSocketOption` | Parameter of the source C declaration. |
-| `arg3` | `int *` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `c.ENetSocketOption` | — |
+| `arg3` | `@int` | — |
 
 ```c
 ENET_API int enet_socket_get_option ( ENetSocket , ENetSocketOption , int * )
@@ -1967,10 +1969,10 @@ ENET_API int enet_socket_get_option ( ENetSocket , ENetSocketOption , int * )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`enet_socket_get_option`](../net.lm2#L6535):**
 
 ```lm2
-net\enet\enet_socket_get_option(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -1985,10 +1987,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocket` | Parameter of the source C declaration. |
-| `arg2` | `int` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `int` | — |
 
 ```c
 ENET_API int enet_socket_listen ( ENetSocket , int )
@@ -1996,10 +1998,10 @@ ENET_API int enet_socket_listen ( ENetSocket , int )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`enet_socket_listen`](../net.lm2#L6593):**
 
 ```lm2
-net\enet\enet_socket_listen(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_socket_listen(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2014,12 +2016,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocket` | Parameter of the source C declaration. |
-| `arg2` | `ENetAddress *` | Parameter of the source C declaration. |
-| `arg3` | `ENetBuffer *` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `@c.ENetAddress` | — |
+| `arg3` | `@c.ENetBuffer` | — |
+| `arg4` | `size_t` | — |
 
 ```c
 ENET_API int enet_socket_receive ( ENetSocket , ENetAddress * , ENetBuffer * , size_t )
@@ -2027,10 +2029,10 @@ ENET_API int enet_socket_receive ( ENetSocket , ENetAddress * , ENetBuffer * , s
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`enet_socket_receive`](../net.lm2#L6632):**
 
 ```lm2
-net\enet\enet_socket_receive(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2045,12 +2047,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocket` | Parameter of the source C declaration. |
-| `arg2` | `const ENetAddress *` | Parameter of the source C declaration. |
-| `arg3` | `const ENetBuffer *` | Parameter of the source C declaration. |
-| `arg4` | `size_t` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `c.lmx_systems_enet_readonly_ENetAddress_fdb31ae9f4` | — |
+| `arg3` | `c.lmx_systems_enet_readonly_ENetBuffer_8f3dd7dd8e` | — |
+| `arg4` | `size_t` | — |
 
 ```c
 ENET_API int enet_socket_send ( ENetSocket , const ENetAddress * , const ENetBuffer * , size_t )
@@ -2058,10 +2060,10 @@ ENET_API int enet_socket_send ( ENetSocket , const ENetAddress * , const ENetBuf
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`enet_socket_send`](../net.lm2#L6581):**
 
 ```lm2
-net\enet\enet_socket_send(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2076,11 +2078,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocket` | Parameter of the source C declaration. |
-| `arg2` | `ENetSocketOption` | Parameter of the source C declaration. |
-| `arg3` | `int` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `c.ENetSocketOption` | — |
+| `arg3` | `int` | — |
 
 ```c
 ENET_API int enet_socket_set_option ( ENetSocket , ENetSocketOption , int )
@@ -2088,10 +2090,10 @@ ENET_API int enet_socket_set_option ( ENetSocket , ENetSocketOption , int )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`enet_socket_set_option`](../net.lm2#L6521):**
 
 ```lm2
-net\enet\enet_socket_set_option(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2106,10 +2108,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocket` | Parameter of the source C declaration. |
-| `arg2` | `ENetSocketShutdown` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `c.ENetSocketShutdown` | — |
 
 ```c
 ENET_API int enet_socket_shutdown ( ENetSocket , ENetSocketShutdown )
@@ -2117,10 +2119,10 @@ ENET_API int enet_socket_shutdown ( ENetSocket , ENetSocketShutdown )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`enet_socket_shutdown`](../net.lm2#L6547):**
 
 ```lm2
-net\enet\enet_socket_shutdown(arg1 := input_arg1; arg2 := input_arg2)
+net\enet\enet_socket_shutdown(input_arg1 input_arg2)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2135,11 +2137,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocket` | Parameter of the source C declaration. |
-| `arg2` | `enet_uint32 *` | Parameter of the source C declaration. |
-| `arg3` | `enet_uint32` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `@c.enet_uint32` | — |
+| `arg3` | `c.enet_uint32` | — |
 
 ```c
 ENET_API int enet_socket_wait ( ENetSocket , enet_uint32 * , enet_uint32 )
@@ -2147,10 +2149,10 @@ ENET_API int enet_socket_wait ( ENetSocket , enet_uint32 * , enet_uint32 )
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`enet_socket_wait`](../net.lm2#L6662):**
 
 ```lm2
-net\enet\enet_socket_wait(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+net\enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2165,12 +2167,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `ENetSocket` | Parameter of the source C declaration. |
-| `arg2` | `ENetSocketSet *` | Parameter of the source C declaration. |
-| `arg3` | `ENetSocketSet *` | Parameter of the source C declaration. |
-| `arg4` | `enet_uint32` | Parameter of the source C declaration. |
+| `arg1` | `c.ENetSocket` | — |
+| `arg2` | `@c.ENetSocketSet` | — |
+| `arg3` | `@c.ENetSocketSet` | — |
+| `arg4` | `c.enet_uint32` | — |
 
 ```c
 ENET_API int enet_socketset_select ( ENetSocket , ENetSocketSet * , ENetSocketSet * , enet_uint32 )
@@ -2178,10 +2180,10 @@ ENET_API int enet_socketset_select ( ENetSocket , ENetSocketSet * , ENetSocketSe
 
 **Native result:** `int`.
 
-**Call shape:**
+**Call shape [`enet_socketset_select`](../net.lm2#L6648):**
 
 ```lm2
-net\enet\enet_socketset_select(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3; arg4 := input_arg4)
+net\enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
@@ -2206,7 +2208,7 @@ Returns the wall-time in milliseconds. Its initial value is unspecified unless o
 
 **Native result:** `enet_uint32`.
 
-**Call shape:**
+**Call shape [`enet_time_get`](../net.lm2#L7149):**
 
 ```lm2
 net\enet\enet_time_get()
@@ -2222,9 +2224,9 @@ Source: [enet.h:486](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 
 ### Arguments
 
-| Name | Native type | Meaning |
+| Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `enet_uint32` | Parameter of the source C declaration. |
+| `arg1` | `c.enet_uint32` | — |
 
 ```c
 ENET_API void enet_time_set ( enet_uint32 )
@@ -2234,10 +2236,10 @@ Sets the current wall-time in milliseconds.
 
 **Native result:** `void`.
 
-**Call shape:**
+**Call shape [`enet_time_set`](../net.lm2#L6471):**
 
 ```lm2
-net\enet\enet_time_set(arg1 := input_arg1)
+net\enet\enet_time_set(input_arg1)
 ```
 
 Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.

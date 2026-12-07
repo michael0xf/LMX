@@ -6,7 +6,7 @@ ReadyMessage:
     @: waiters
     @: replies
     reply:
-        replies\send(requestId; node\value)
+        replies\send(requestId node\value)
     awaitValue:
         if: node\ready = 1
             reply()

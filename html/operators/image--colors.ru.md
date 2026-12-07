@@ -49,10 +49,10 @@ Red:
 
   **Результат:** новая structure SDL_Palette в случае успеха или NULL в случае неудачи (например, если не хватило memory); позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L66201):**
 
   ```lm2
-  image\sdl\CreatePalette(ncolors := input_ncolors)
+  image\sdl\CreatePalette(input_ncolors)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -67,10 +67,10 @@ Red:
 
   **Результат:** новая structure SDL_Palette в случае успеха или NULL в случае неудачи (например, если поверхность не имела индексного format); позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67478):**
 
   ```lm2
-  image\sdl\CreateSurfacePalette(surface := input_surface)
+  image\sdl\CreateSurfacePalette(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -83,10 +83,10 @@ Red:
 
   Освободите палитру, созданную с помощью SDL_CreatePalette().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L67387):**
 
   ```lm2
-  image\sdl\DestroyPalette(palette := input_palette)
+  image\sdl\DestroyPalette(input_palette)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -101,10 +101,10 @@ Red:
 
   **Результат:** pointer на палитру, используемую поверхностью, или NULL, если палитра не используется.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67485):**
 
   ```lm2
-  image\sdl\GetSurfacePalette(surface := input_surface)
+  image\sdl\GetSurfacePalette(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -119,10 +119,10 @@ Red:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L66685):**
 
   ```lm2
-  image\sdl\SetPaletteColors(palette := input_palette; colors := input_colors; firstcolor := input_firstcolor; ncolors := input_ncolors)
+  image\sdl\SetPaletteColors(input_palette input_colors input_firstcolor input_ncolors)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -137,10 +137,10 @@ Red:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L67302):**
 
   ```lm2
-  image\sdl\SetSurfacePalette(surface := input_surface; palette := input_palette)
+  image\sdl\SetSurfacePalette(input_surface input_palette)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -153,10 +153,10 @@ Red:
 
   конвертирует изображение из палитры в стандартное изображение RGBA, бесплатно вызывая cp_image_t::pix после завершения
 
-  **Форма вызова:**
+  **Форма вызова [`cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2166):**
 
   ```lm2
-  image\cute_png\cp_depallete_indexed_image(img := input_img)
+  image\cute_png\cp_depallete_indexed_image(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -169,10 +169,10 @@ Red:
 
   возвращает true только в том случае, если существует палитра и в палитре есть значение с альфа < 255. Просматривает палитру, чтобы проверить это.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L63545):**
 
   ```lm2
-  image\lodepng\lodepng_has_palette_alpha(info := input_info)
+  image\lodepng\lodepng_has_palette_alpha(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -185,10 +185,10 @@ Red:
 
   у него есть палитра? (только цветотип 3)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L63563):**
 
   ```lm2
-  image\lodepng\lodepng_is_palette_type(info := input_info)
+  image\lodepng\lodepng_is_palette_type(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -201,10 +201,10 @@ Red:
 
   добавить цвет 1 в палитру
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L64177):**
 
   ```lm2
-  image\lodepng\lodepng_palette_add(info := input_info; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -215,10 +215,10 @@ Red:
 
 - [`image\lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L64381)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L64381):**
 
   ```lm2
-  image\lodepng\lodepng_palette_clear(info := input_info)
+  image\lodepng\lodepng_palette_clear(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -245,10 +245,10 @@ Red:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L66223):**
 
   ```lm2
-  image\sdl\GetMasksForPixelFormat(format := input_format; bpp := input_bpp; Rmask := input_Rmask; Gmask := input_Gmask; Bmask := input_Bmask; Amask := input_Amask)
+  image\sdl\GetMasksForPixelFormat(input_format input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -263,10 +263,10 @@ Red:
 
   **Результат:** pointer на structure SDL_PixelFormatDetails или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L66074):**
 
   ```lm2
-  image\sdl\GetPixelFormatDetails(format := input_format)
+  image\sdl\GetPixelFormatDetails(input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -281,10 +281,10 @@ Red:
 
   **Результат:** значение SDL_PixelFormat, соответствующее mask format, или SDL_PIXELFORMAT_UNKNOWN, если совпадений нет.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L66510):**
 
   ```lm2
-  image\sdl\GetPixelFormatForMasks(bpp := input_bpp; Rmask := input_Rmask; Gmask := input_Gmask; Bmask := input_Bmask; Amask := input_Amask)
+  image\sdl\GetPixelFormatForMasks(input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -299,10 +299,10 @@ Red:
 
   **Результат:** удобочитаемое имя указанного format пикселей или "SDL_PIXELFORMAT_UNKNOWN", если format не распознается.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L66086):**
 
   ```lm2
-  image\sdl\GetPixelFormatName(format := input_format)
+  image\sdl\GetPixelFormatName(input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -313,10 +313,10 @@ Red:
 
 - [`image\lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64370)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L64370):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_cleanup(info := input_info)
+  image\lodepng\lodepng_color_mode_cleanup(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -329,10 +329,10 @@ Red:
 
   return value — это error code (0 означает отсутствие ошибки)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L64158):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_copy(dest := input_dest; source := input_source)
+  image\lodepng\lodepng_color_mode_copy(input_dest input_source)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -345,10 +345,10 @@ Red:
 
   function инициализации, очистки и копирования для использования с этой структурой
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L64376):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_init(info := input_info)
+  image\lodepng\lodepng_color_mode_init(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -361,10 +361,10 @@ Red:
 
   Создает временный LodePNGColorMode, который не требует очистки (без палитры).
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L63671):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_make(colortype := input_colortype; bitdepth := input_bitdepth)
+  image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -377,10 +377,10 @@ Red:
 
   получить общее количество bit на пиксель на основе типа цвета и глубины цвета в структуре
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L63531):**
 
   ```lm2
-  image\lodepng\lodepng_get_bpp(info := input_info)
+  image\lodepng\lodepng_get_bpp(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -393,10 +393,10 @@ Red:
 
   получить количество используемых цветовых каналов на основе типа цвета в структуре. Если используется палитра, она считается каналом 1.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L63538):**
 
   ```lm2
-  image\lodepng\lodepng_get_channels(info := input_info)
+  image\lodepng\lodepng_get_channels(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -409,10 +409,10 @@ Red:
 
   Возвращает размер в byte buffer необработанного изображения с заданной шириной, высотой и цветовым режимом.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L64361):**
 
   ```lm2
-  image\lodepng\lodepng_get_raw_size(w := input_w; h := input_h; color := input_color)
+  image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -434,7 +434,7 @@ Examples:
         c.lmx_graphics_lodepng_readonly_LodePNGColorMode_28da1504b3: info
         return: unsigned
         run:
-            return: image\lodepng_get_bpp(info := info)
+            return: image\lodepng_get_bpp(info)
 ```
 
 Нативные входы этого примера:
@@ -477,10 +477,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L66616):**
 
   ```lm2
-  image\sdl\ConvertPixels(width := input_width; height := input_height; src_format := input_src_format; src := input_src; src_pitch := input_src_pitch; dst_format := input_dst_format; dst := input_dst; dst_pitch := input_dst_pitch)
+  image\sdl\ConvertPixels(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -495,10 +495,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66561):**
 
   ```lm2
-  image\sdl\ConvertPixelsAndColorspace(width := input_width; height := input_height; src_format := input_src_format; src_colorspace := input_src_colorspace; src_properties := input_src_properties; src := input_src; src_pitch := input_src_pitch; dst_format := input_dst_format; dst_colorspace := input_dst_colorspace; dst_properties := input_dst_properties; dst := input_dst; dst_pitch := input_dst_pitch)
+  image\sdl\ConvertPixelsAndColorspace(input_width input_height input_src_format input_src_colorspace input_src_properties input_src input_src_pitch input_dst_format input_dst_colorspace input_dst_properties input_dst input_dst_pitch)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -513,10 +513,10 @@ Examples:
 
   **Результат:** новая structure SDL_Surface, которая создается, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L66742):**
 
   ```lm2
-  image\sdl\ConvertSurface(surface := input_surface; format := input_format)
+  image\sdl\ConvertSurface(input_surface input_format)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -531,10 +531,10 @@ Examples:
 
   **Результат:** новая structure SDL_Surface, которая создается, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L66763):**
 
   ```lm2
-  image\sdl\ConvertSurfaceAndColorspace(surface := input_surface; format := input_format; palette := input_palette; colorspace := input_colorspace; props := input_props)
+  image\sdl\ConvertSurfaceAndColorspace(input_surface input_format input_palette input_colorspace input_props)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -547,10 +547,10 @@ Examples:
 
   Получите значения RGB из пикселя в указанном format.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRGB`](../../docs/core_catalog/bindings/image.lm2#L66243):**
 
   ```lm2
-  image\sdl\GetRGB(pixelvalue := input_pixelvalue; format := input_format; palette := input_palette; r := input_r; g := input_g; b := input_b)
+  image\sdl\GetRGB(input_pixelvalue input_format input_palette input_r input_g input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -563,10 +563,10 @@ Examples:
 
   Получите значения RGBA из пикселя в указанном format.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L66265):**
 
   ```lm2
-  image\sdl\GetRGBA(pixelvalue := input_pixelvalue; format := input_format; palette := input_palette; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\sdl\GetRGBA(input_pixelvalue input_format input_palette input_r input_g input_b input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -581,10 +581,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L67344):**
 
   ```lm2
-  image\sdl\GetSurfaceAlphaMod(surface := input_surface; alpha := input_alpha)
+  image\sdl\GetSurfaceAlphaMod(input_surface input_alpha)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -599,10 +599,10 @@ Examples:
 
   **Результат:** значение пикселя.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_MapRGB`](../../docs/core_catalog/bindings/image.lm2#L66378):**
 
   ```lm2
-  image\sdl\MapRGB(format := input_format; palette := input_palette; r := input_r; g := input_g; b := input_b)
+  image\sdl\MapRGB(input_format input_palette input_r input_g input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -617,10 +617,10 @@ Examples:
 
   **Результат:** значение пикселя.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L66400):**
 
   ```lm2
-  image\sdl\MapRGBA(format := input_format; palette := input_palette; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\sdl\MapRGBA(input_format input_palette input_r input_g input_b input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -635,10 +635,10 @@ Examples:
 
   **Результат:** значение пикселя.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L66795):**
 
   ```lm2
-  image\sdl\MapSurfaceRGB(surface := input_surface; r := input_r; g := input_g; b := input_b)
+  image\sdl\MapSurfaceRGB(input_surface input_r input_g input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -653,10 +653,10 @@ Examples:
 
   **Результат:** значение пикселя.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L66832):**
 
   ```lm2
-  image\sdl\MapSurfaceRGBA(surface := input_surface; r := input_r; g := input_g; b := input_b; a := input_a)
+  image\sdl\MapSurfaceRGBA(input_surface input_r input_g input_b input_a)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -671,10 +671,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L66590):**
 
   ```lm2
-  image\sdl\PremultiplyAlpha(width := input_width; height := input_height; src_format := input_src_format; src := input_src; src_pitch := input_src_pitch; dst_format := input_dst_format; dst := input_dst; dst_pitch := input_dst_pitch; linear := input_linear)
+  image\sdl\PremultiplyAlpha(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch input_linear)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -689,10 +689,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L66860):**
 
   ```lm2
-  image\sdl\PremultiplySurfaceAlpha(surface := input_surface; linear := input_linear)
+  image\sdl\PremultiplySurfaceAlpha(input_surface input_linear)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -707,10 +707,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L66777):**
 
   ```lm2
-  image\sdl\SetSurfaceAlphaMod(surface := input_surface; alpha := input_alpha)
+  image\sdl\SetSurfaceAlphaMod(input_surface input_alpha)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -723,10 +723,10 @@ Examples:
 
   Заполняет 'matrix' для данного YUVColorSpace.
 
-  **Форма вызова:**
+  **Форма вызова [`SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61161):**
 
   ```lm2
-  image\libwebp\SharpYuvComputeConversionMatrix(yuv_color_space := input_yuv_color_space; matrix := input_matrix)
+  image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -739,10 +739,10 @@ Examples:
 
   Преобразует RGB в YUV420 с использованием алгоритма понижающей дискретизации, который минимизирует артефакты, вызванные субдискретизацией цветности. Это медленнее, чем стандартная понижающая дискретизация (усреднение значений 4 UV ). Предполагается, что изображение будет подвергнуто повышению дискретизации с использованием билинейного фильтра. Если вместо этого используется ближайший сосед, изображение с повышенным разрешением может выглядеть хуже, чем при стандартном понижении разрешения. r_ptr, g_ptr, b_ptr:  pointer на исходные каналы r, g и b. Должен указывать на buffer uint8_t, если rgb_bit_depth — это 8, или на buffer uint16_t в противном случае. каналы r, g и b. Если rgb_bit_depth > 8, оно должно быть кратно 2. каналы r, g и b. Если rgb_bit_depth > 8, оно должно быть кратно 2. Примечание. Входной bit 16 усекается до bit 14 перед преобразованием в yuv. y_ptr, u_ptr, v_ptr: pointer на каналы назначения y, u и v. Должен указывать на buffer uint8_t, если yuv_bit_depth — это 8, или на buffer uint16_t в противном случае. y_stride, u_stride, v_stride: Расстояние в byte между двумя соседними по вертикали пикселями в каналах y, u и v. Если yuv_bit_depth > 8, , они должны быть кратны 2. ширина, высота: ширина и высота изображения в пикселях зависят от входного rgb_bit_depth. Эта function вызывает SharpYuvConvertWithOptions с function передачи по умолчанию kSharpYuvTransferFunctionSrgb.
 
-  **Форма вызова:**
+  **Форма вызова [`SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L62179):**
 
   ```lm2
-  image\libwebp\SharpYuvConvert(r_ptr := input_r_ptr; g_ptr := input_g_ptr; b_ptr := input_b_ptr; rgb_step := input_rgb_step; rgb_stride := input_rgb_stride; rgb_bit_depth := input_rgb_bit_depth; y_ptr := input_y_ptr; y_stride := input_y_stride; u_ptr := input_u_ptr; u_stride := input_u_stride; v_ptr := input_v_ptr; v_stride := input_v_stride; yuv_bit_depth := input_yuv_bit_depth; width := input_width; height := input_height; yuv_matrix := input_yuv_matrix)
+  image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -753,10 +753,10 @@ Examples:
 
 - [`image\SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L62219)
 
-  **Форма вызова:**
+  **Форма вызова [`SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L62219):**
 
   ```lm2
-  image\libwebp\SharpYuvConvertWithOptions(r_ptr := input_r_ptr; g_ptr := input_g_ptr; b_ptr := input_b_ptr; rgb_step := input_rgb_step; rgb_stride := input_rgb_stride; rgb_bit_depth := input_rgb_bit_depth; y_ptr := input_y_ptr; y_stride := input_y_stride; u_ptr := input_u_ptr; u_stride := input_u_stride; v_ptr := input_v_ptr; v_stride := input_v_stride; yuv_bit_depth := input_yuv_bit_depth; width := input_width; height := input_height; options := input_options)
+  image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -769,10 +769,10 @@ Examples:
 
   Возвращает pointer на матрицу для одного из предопределенных цветовых пространств.
 
-  **Форма вызова:**
+  **Форма вызова [`SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L61022):**
 
   ```lm2
-  image\libwebp\SharpYuvGetConversionMatrix(matrix_type := input_matrix_type)
+  image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -785,7 +785,7 @@ Examples:
 
   Возвращает номер версии библиотеки, упакованный в шестнадцатеричном формате. См. SHARPYUV_VERSION.
 
-  **Форма вызова:**
+  **Форма вызова [`SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L62882):**
 
   ```lm2
   image\libwebp\SharpYuvGetVersion()
@@ -801,10 +801,10 @@ Examples:
 
   Всегда следует вызывать для инициализации новой structure SharpYuvOptions перед изменением. Перед использованием object 'options' необходимо, чтобы функция SharpYuvOptionsInit() завершилась успешно.
 
-  **Форма вызова:**
+  **Форма вызова [`SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L61190):**
 
   ```lm2
-  image\libwebp\SharpYuvOptionsInit(yuv_matrix := input_yuv_matrix; options := input_options)
+  image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -817,10 +817,10 @@ Examples:
 
   Внутренняя, с проверкой версии, точка входа
 
-  **Форма вызова:**
+  **Форма вызова [`SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L61176):**
 
   ```lm2
-  image\libwebp\SharpYuvOptionsInitInternal(arg1 := input_arg1; arg2 := input_arg2; arg3 := input_arg3)
+  image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -833,10 +833,10 @@ Examples:
 
   Предварительно обработайте пиксели, чтобы преобразовать данные изображения в предварительно умноженный альфа-format. Ресурс: http://www.essentialmath.com/GDC2015/VanVerth_Jim_DoingMathwRGB.pdf
 
-  **Форма вызова:**
+  **Форма вызова [`cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2155):**
 
   ```lm2
-  image\cute_png\cp_premultiply(img := input_img)
+  image\cute_png\cp_premultiply(input_img)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -849,10 +849,10 @@ Examples:
 
   Проверьте, указывает ли данная информация о цвете на возможность наличия непрозрачных пикселей в изображении PNG. Возвращает true, если изображение может иметь полупрозрачные или невидимые пиксели (оно все равно будет непрозрачным, если такие пиксели не используются). Возвращает false, если изображение может иметь только непрозрачные пиксели. Более подробно, он возвращает true только в том случае, если это type цвета с альфа-каналом или палитра с непрозрачными значениями, или если "key_defined" имеет значение true.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L63525):**
 
   ```lm2
-  image\lodepng\lodepng_can_have_alpha(info := input_info)
+  image\lodepng\lodepng_can_have_alpha(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -865,10 +865,10 @@ Examples:
 
   Преобразует необработанный buffer из одного type цвета в другой type цвета на основе структур LodePNGColorMode для описания type входного и выходного цвета. См. справочное руководство в конце этого заголовочного файла, чтобы узнать, какие преобразования цветов поддерживаются. return value = error code LodePNG (0, если все прошло нормально, ошибка, если преобразование не поддерживается). Выходной buffer должен иметь размер (w * h * bpp + 7) / 8, , где bpp — это количество bit на пиксель выходного цветового type (lodepng_get_bpp). Для изображений < 8 bpp в конце не должно быть bit заполнения. Для 16-bit на цвет канала используется format с прямым порядком байтов, как это делает PNG. return value — это error code LodePNG.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L63827):**
 
   ```lm2
-  image\lodepng\lodepng_convert(out := input_out; in := input_in; mode_out := input_mode_out; mode_in := input_mode_in; w := input_w; h := input_h)
+  image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -881,10 +881,10 @@ Examples:
 
   у него есть альфа-канал? (только цветотип 2 или 6)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L63551):**
 
   ```lm2
-  image\lodepng\lodepng_is_alpha_type(info := input_info)
+  image\lodepng\lodepng_is_alpha_type(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -897,10 +897,10 @@ Examples:
 
   указать, следует ли нам обрабатывать изображения iPhone обратно в канонический format или просто передавать их через "as-is"
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L67994):**
 
   ```lm2
-  image\stb\stbi_convert_iphone_png_to_rgb(flag_true_if_should_convert := input_flag_true_if_should_convert)
+  image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -911,10 +911,10 @@ Examples:
 
 - [`image\stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70167)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70167):**
 
   ```lm2
-  image\stb\stbi_convert_wchar_to_utf8(buffer := input_buffer; bufferlen := input_bufferlen; input := input_input)
+  image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -925,10 +925,10 @@ Examples:
 
 - [`image\stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67966)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67966):**
 
   ```lm2
-  image\stb\stbi_hdr_to_ldr_gamma(gamma := input_gamma)
+  image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -939,10 +939,10 @@ Examples:
 
 - [`image\stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67971)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L67971):**
 
   ```lm2
-  image\stb\stbi_ldr_to_hdr_gamma(gamma := input_gamma)
+  image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -955,7 +955,7 @@ Examples:
 
   Возвращает фрагментный shader (в настоящее время только для GLSL). Вы можете переопределить расчеты освещения и запотевания, добавив данные в конец этих расчетов; дополнительную информацию см. в документации #define.
 
-  **Форма вызова:**
+  **Форма вызова [`stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L70238):**
 
   ```lm2
   image\stb\stbvox_get_fragment_shader_alpha_only()
@@ -971,10 +971,10 @@ Examples:
 
   Возвращает buffer необработанных данных, содержащий 32-битный buffer данных RGBA. Должно быть освобождено.
 
-  **Форма вызова:**
+  **Форма вызова [`tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L73416):**
 
   ```lm2
-  image\tpng\tpng_get_rgba(rawData := input_rawData; rawSize := input_rawSize; w := input_w; h := input_h)
+  image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -985,10 +985,10 @@ Examples:
 
 - [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L67999)
 
-  **Форма вызова:**
+  **Форма вызова [`stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L67999):**
 
   ```lm2
-  image\stb\stbi_convert_iphone_png_to_rgb_thread(flag_true_if_should_convert := input_flag_true_if_should_convert)
+  image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1013,7 +1013,7 @@ Examples:
         @c.uint32_t: h
         return: @c.uint8_t
         run:
-            return: image\tpng_get_rgba(rawData := rawData; rawSize := rawSize; w := w; h := h)
+            return: image\tpng_get_rgba(rawData rawSize w h)
 ```
 
 Нативные входы этого примера:
@@ -1056,10 +1056,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L67330):**
 
   ```lm2
-  image\sdl\GetSurfaceColorKey(surface := input_surface; key := input_key)
+  image\sdl\GetSurfaceColorKey(input_surface input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1074,10 +1074,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L67362):**
 
   ```lm2
-  image\sdl\GetSurfaceColorMod(surface := input_surface; r := input_r; g := input_g; b := input_b)
+  image\sdl\GetSurfaceColorMod(input_surface input_r input_g input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1092,10 +1092,10 @@ Examples:
 
   **Результат:** цветовое пространство, используемое поверхностью, или SDL_COLORSPACE_UNKNOWN, если поверхность — NULL.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L67423):**
 
   ```lm2
-  image\sdl\GetSurfaceColorspace(surface := input_surface)
+  image\sdl\GetSurfaceColorspace(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1110,10 +1110,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L66876):**
 
   ```lm2
-  image\sdl\SetSurfaceColorKey(surface := input_surface; enabled := input_enabled; key := input_key)
+  image\sdl\SetSurfaceColorKey(input_surface input_enabled input_key)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1128,10 +1128,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L66812):**
 
   ```lm2
-  image\sdl\SetSurfaceColorMod(surface := input_surface; r := input_r; g := input_g; b := input_b)
+  image\sdl\SetSurfaceColorMod(input_surface input_r input_g input_b)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1146,10 +1146,10 @@ Examples:
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L66713):**
 
   ```lm2
-  image\sdl\SetSurfaceColorspace(surface := input_surface; colorspace := input_colorspace)
+  image\sdl\SetSurfaceColorspace(input_surface input_colorspace)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1164,10 +1164,10 @@ Examples:
 
   **Результат:** true, если поверхность имеет цветовой ключ, в противном случае — false.
 
-  **Форма вызова:**
+  **Форма вызова [`SDL_SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L67459):**
 
   ```lm2
-  image\sdl\SurfaceHasColorKey(surface := input_surface)
+  image\sdl\SurfaceHasColorKey(input_surface)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1189,10 +1189,10 @@ Examples:
 
 - [`image\lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L64390)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L64390):**
 
   ```lm2
-  image\lodepng\lodepng_color_stats_init(stats := input_stats)
+  image\lodepng\lodepng_color_stats_init(input_stats)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1205,10 +1205,10 @@ Examples:
 
   Получите LodePNGColorStats изображения. Статистика уже должна быть запущена. Возвращает error code (например, сбой выделения) или 0, если все в порядке.
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L64197):**
 
   ```lm2
-  image\lodepng\lodepng_compute_color_stats(stats := input_stats; image := input_image; w := input_w; h := input_h; mode_in := input_mode_in)
+  image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1221,7 +1221,7 @@ Examples:
 
   njIsColor: Возвращает 1, если последнее декодированное изображение является цветным (RGB), или 0, если это изображение в оттенках серого. Если njDecode() завершился неудачно, результат njGetWidth() не определен.
 
-  **Форма вызова:**
+  **Форма вызова [`njIsColor`](../../docs/core_catalog/bindings/image.lm2#L64800):**
 
   ```lm2
   image\nanojpeg\njIsColor()
@@ -1237,10 +1237,10 @@ Examples:
 
   это type оттенков серого? (только цветотип 0 или 4)
 
-  **Форма вызова:**
+  **Форма вызова [`lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L63557):**
 
   ```lm2
-  image\lodepng\lodepng_is_greyscale_type(info := input_info)
+  image\lodepng\lodepng_is_greyscale_type(input_info)
   ```
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1281,6 +1281,14 @@ Examples:
   ```
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
+
+  **Форма вызова [`olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L65252):**
+
+  ```lm2
+  image\olive\olivec_blend_color(input_c1 input_c2)
+  ```
+
+  Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
   Источник: [olive.c:527](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L527) · [olive.c:418](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717f4f0d7f927ee83c9ec472c/olive.c#L418)
 

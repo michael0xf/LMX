@@ -4,4 +4,4 @@ probe:
         int: explicit_value 0
     run:
         Seen\default_value := Library\numbers\add()
-        Seen\explicit_value := Library\numbers\add(y := 7; x := 2)
+        Seen\explicit_value := Library\numbers\add(y := 7, x := 2)

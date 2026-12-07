@@ -4,16 +4,18 @@
 
 После аргументов приведены описание использования, результаты и примеры из исходников. Формы вызова с подготовленными аргументами отмечены отдельно от полных примеров. Примеры не запускались.
 
+[Типы аргументов и код их реализации](../../types/README.ru.md#type-registry).
+
 <a id="method-capi_f066040a58337ee6"></a>
 ## `areNeighborCells`
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `destination` | `H3Index` | Параметр исходного C-объявления. |
-| `out` | `int *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `destination` | `c.H3Index` | — |
+| `out` | `@int` | — |
 
 ```c
 H3Error areNeighborCells ( H3Index origin , H3Index destination , int * out )
@@ -21,10 +23,10 @@ H3Error areNeighborCells ( H3Index origin , H3Index destination , int * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`areNeighborCells`](../geo.lm2#L2484):**
 
 ```lm2
-geo\h3\areNeighborCells(origin := input_origin; destination := input_destination; out := input_out)
+geo\h3\areNeighborCells(input_origin input_destination input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -39,10 +41,10 @@ geo\h3\areNeighborCells(origin := input_origin; destination := input_destination
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
-| `out` | `double *` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
+| `out` | `@double` | — |
 
 ```c
 H3Error cellAreaKm2 ( H3Index h , double * out )
@@ -50,10 +52,10 @@ H3Error cellAreaKm2 ( H3Index h , double * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`cellAreaKm2`](../geo.lm2#L2826):**
 
 ```lm2
-geo\h3\cellAreaKm2(h := input_h; out := input_out)
+geo\h3\cellAreaKm2(input_h input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -68,10 +70,10 @@ geo\h3\cellAreaKm2(h := input_h; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
-| `out` | `double *` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
+| `out` | `@double` | — |
 
 ```c
 H3Error cellAreaM2 ( H3Index h , double * out )
@@ -79,10 +81,10 @@ H3Error cellAreaM2 ( H3Index h , double * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`cellAreaM2`](../geo.lm2#L2832):**
 
 ```lm2
-geo\h3\cellAreaM2(h := input_h; out := input_out)
+geo\h3\cellAreaM2(input_h input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -97,10 +99,10 @@ geo\h3\cellAreaM2(h := input_h; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
-| `out` | `double *` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
+| `out` | `@double` | — |
 
 ```c
 H3Error cellAreaRads2 ( H3Index h , double * out )
@@ -108,10 +110,10 @@ H3Error cellAreaRads2 ( H3Index h , double * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`cellAreaRads2`](../geo.lm2#L2838):**
 
 ```lm2
-geo\h3\cellAreaRads2(h := input_h; out := input_out)
+geo\h3\cellAreaRads2(input_h input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -126,10 +128,10 @@ geo\h3\cellAreaRads2(h := input_h; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3` | `H3Index` | Параметр исходного C-объявления. |
-| `gp` | `CellBoundary *` | Параметр исходного C-объявления. |
+| `h3` | `c.H3Index` | — |
+| `gp` | `@c.CellBoundary` | — |
 
 ```c
 H3Error cellToBoundary ( H3Index h3 , CellBoundary * gp )
@@ -157,10 +159,10 @@ for (int v = 0; v < boundary.numVerts; v++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cellToBoundary`](../geo.lm2#L2683):**
 
 ```lm2
-geo\h3\cellToBoundary(h3 := input_h3; gp := input_gp)
+geo\h3\cellToBoundary(input_h3 input_gp)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -175,11 +177,11 @@ geo\h3\cellToBoundary(h3 := input_h3; gp := input_gp)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
-| `childRes` | `int` | Параметр исходного C-объявления. |
-| `child` | `H3Index *` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
+| `childRes` | `int` | — |
+| `child` | `@c.H3Index` | — |
 
 ```c
 H3Error cellToCenterChild ( H3Index h , int childRes , H3Index * child )
@@ -187,10 +189,10 @@ H3Error cellToCenterChild ( H3Index h , int childRes , H3Index * child )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`cellToCenterChild`](../geo.lm2#L2514):**
 
 ```lm2
-geo\h3\cellToCenterChild(h := input_h; childRes := input_childRes; child := input_child)
+geo\h3\cellToCenterChild(input_h input_childRes input_child)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -205,11 +207,11 @@ geo\h3\cellToCenterChild(h := input_h; childRes := input_childRes; child := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `child` | `H3Index` | Параметр исходного C-объявления. |
-| `parentRes` | `int` | Параметр исходного C-объявления. |
-| `out` | `int64_t *` | Параметр исходного C-объявления. |
+| `child` | `c.H3Index` | — |
+| `parentRes` | `int` | — |
+| `out` | `@c.int64_t` | — |
 
 ```c
 H3Error cellToChildPos ( H3Index child , int parentRes , int64_t * out )
@@ -217,10 +219,10 @@ H3Error cellToChildPos ( H3Index child , int parentRes , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`cellToChildPos`](../geo.lm2#L2633):**
 
 ```lm2
-geo\h3\cellToChildPos(child := input_child; parentRes := input_parentRes; out := input_out)
+geo\h3\cellToChildPos(input_child input_parentRes input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -235,11 +237,11 @@ geo\h3\cellToChildPos(child := input_child; parentRes := input_parentRes; out :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
-| `childRes` | `int` | Параметр исходного C-объявления. |
-| `children` | `H3Index *` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
+| `childRes` | `int` | — |
+| `children` | `@c.H3Index` | — |
 
 ```c
 H3Error cellToChildren ( H3Index h , int childRes , H3Index * children )
@@ -247,10 +249,10 @@ H3Error cellToChildren ( H3Index h , int childRes , H3Index * children )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`cellToChildren`](../geo.lm2#L2527):**
 
 ```lm2
-geo\h3\cellToChildren(h := input_h; childRes := input_childRes; children := input_children)
+geo\h3\cellToChildren(input_h input_childRes input_children)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -265,11 +267,11 @@ geo\h3\cellToChildren(h := input_h; childRes := input_childRes; children := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
-| `childRes` | `int` | Параметр исходного C-объявления. |
-| `out` | `int64_t *` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
+| `childRes` | `int` | — |
+| `out` | `@c.int64_t` | — |
 
 ```c
 H3Error cellToChildrenSize ( H3Index h , int childRes , int64_t * out )
@@ -277,10 +279,10 @@ H3Error cellToChildrenSize ( H3Index h , int childRes , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`cellToChildrenSize`](../geo.lm2#L2646):**
 
 ```lm2
-geo\h3\cellToChildrenSize(h := input_h; childRes := input_childRes; out := input_out)
+geo\h3\cellToChildrenSize(input_h input_childRes input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -295,10 +297,10 @@ geo\h3\cellToChildrenSize(h := input_h; childRes := input_childRes; out := input
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3` | `H3Index` | Параметр исходного C-объявления. |
-| `g` | `LatLng *` | Параметр исходного C-объявления. |
+| `h3` | `c.H3Index` | — |
+| `g` | `@c.LatLng` | — |
 
 ```c
 H3Error cellToLatLng ( H3Index h3 , LatLng * g )
@@ -325,10 +327,10 @@ H3Error cellToLatLng ( H3Index h3 , LatLng * g )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cellToLatLng`](../geo.lm2#L2766):**
 
 ```lm2
-geo\h3\cellToLatLng(h3 := input_h3; g := input_g)
+geo\h3\cellToLatLng(input_h3 input_g)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -343,12 +345,12 @@ geo\h3\cellToLatLng(h3 := input_h3; g := input_g)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `h3` | `H3Index` | Параметр исходного C-объявления. |
-| `mode` | `uint32_t` | Параметр исходного C-объявления. |
-| `out` | `CoordIJ *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `h3` | `c.H3Index` | — |
+| `mode` | `c.uint32_t` | — |
+| `out` | `@c.CoordIJ` | — |
 
 ```c
 H3Error cellToLocalIj ( H3Index origin , H3Index h3 , uint32_t mode , CoordIJ * out )
@@ -356,10 +358,10 @@ H3Error cellToLocalIj ( H3Index origin , H3Index h3 , uint32_t mode , CoordIJ * 
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`cellToLocalIj`](../geo.lm2#L2416):**
 
 ```lm2
-geo\h3\cellToLocalIj(origin := input_origin; h3 := input_h3; mode := input_mode; out := input_out)
+geo\h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -374,11 +376,11 @@ geo\h3\cellToLocalIj(origin := input_origin; h3 := input_h3; mode := input_mode;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
-| `parentRes` | `int` | Параметр исходного C-объявления. |
-| `parent` | `H3Index *` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
+| `parentRes` | `int` | — |
+| `parent` | `@c.H3Index` | — |
 
 ```c
 H3Error cellToParent ( H3Index h , int parentRes , H3Index * parent )
@@ -386,10 +388,10 @@ H3Error cellToParent ( H3Index h , int parentRes , H3Index * parent )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`cellToParent`](../geo.lm2#L2540):**
 
 ```lm2
-geo\h3\cellToParent(h := input_h; parentRes := input_parentRes; parent := input_parent)
+geo\h3\cellToParent(input_h input_parentRes input_parent)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -404,11 +406,11 @@ geo\h3\cellToParent(h := input_h; parentRes := input_parentRes; parent := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `vertexNum` | `int` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `vertexNum` | `int` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error cellToVertex ( H3Index origin , int vertexNum , H3Index * out )
@@ -416,10 +418,10 @@ H3Error cellToVertex ( H3Index origin , int vertexNum , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`cellToVertex`](../geo.lm2#L2587):**
 
 ```lm2
-geo\h3\cellToVertex(origin := input_origin; vertexNum := input_vertexNum; out := input_out)
+geo\h3\cellToVertex(input_origin input_vertexNum input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -434,10 +436,10 @@ geo\h3\cellToVertex(origin := input_origin; vertexNum := input_vertexNum; out :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `vertexes` | `H3Index *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `vertexes` | `@c.H3Index` | — |
 
 ```c
 H3Error cellToVertexes ( H3Index origin , H3Index * vertexes )
@@ -445,10 +447,10 @@ H3Error cellToVertexes ( H3Index origin , H3Index * vertexes )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`cellToVertexes`](../geo.lm2#L2740):**
 
 ```lm2
-geo\h3\cellToVertexes(origin := input_origin; vertexes := input_vertexes)
+geo\h3\cellToVertexes(input_origin input_vertexes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -463,11 +465,11 @@ geo\h3\cellToVertexes(origin := input_origin; vertexes := input_vertexes)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `destination` | `H3Index` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `destination` | `c.H3Index` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error cellsToDirectedEdge ( H3Index origin , H3Index destination , H3Index * out )
@@ -495,10 +497,10 @@ int main(int argc, char *argv[]) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`cellsToDirectedEdge`](../geo.lm2#L2430):**
 
 ```lm2
-geo\h3\cellsToDirectedEdge(origin := input_origin; destination := input_destination; out := input_out)
+geo\h3\cellsToDirectedEdge(input_origin input_destination input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -513,11 +515,11 @@ geo\h3\cellsToDirectedEdge(origin := input_origin; destination := input_destinat
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3Set` | `const H3Index *` | Параметр исходного C-объявления. |
-| `numHexes` | `const int` | Параметр исходного C-объявления. |
-| `out` | `LinkedGeoPolygon *` | Параметр исходного C-объявления. |
+| `h3Set` | `c.lmx_geospatial_h3_readonly_H3Index_5966ee3502` | — |
+| `numHexes` | `c.lmx_geospatial_h3_readonly_int_533db47065` | — |
+| `out` | `@c.LinkedGeoPolygon` | — |
 
 ```c
 H3Error cellsToLinkedMultiPolygon ( const H3Index * h3Set , const int numHexes , LinkedGeoPolygon * out )
@@ -525,10 +527,10 @@ H3Error cellsToLinkedMultiPolygon ( const H3Index * h3Set , const int numHexes ,
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`cellsToLinkedMultiPolygon`](../geo.lm2#L2967):**
 
 ```lm2
-geo\h3\cellsToLinkedMultiPolygon(h3Set := input_h3Set; numHexes := input_numHexes; out := input_out)
+geo\h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -543,12 +545,12 @@ geo\h3\cellsToLinkedMultiPolygon(h3Set := input_h3Set; numHexes := input_numHexe
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `childPos` | `int64_t` | Параметр исходного C-объявления. |
-| `parent` | `H3Index` | Параметр исходного C-объявления. |
-| `childRes` | `int` | Параметр исходного C-объявления. |
-| `child` | `H3Index *` | Параметр исходного C-объявления. |
+| `childPos` | `c.int64_t` | — |
+| `parent` | `c.H3Index` | — |
+| `childRes` | `int` | — |
+| `child` | `@c.H3Index` | — |
 
 ```c
 H3Error childPosToCell ( int64_t childPos , H3Index parent , int childRes , H3Index * child )
@@ -556,10 +558,10 @@ H3Error childPosToCell ( int64_t childPos , H3Index parent , int childRes , H3In
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`childPosToCell`](../geo.lm2#L2872):**
 
 ```lm2
-geo\h3\childPosToCell(childPos := input_childPos; parent := input_parent; childRes := input_childRes; child := input_child)
+geo\h3\childPosToCell(input_childPos input_parent input_childRes input_child)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -574,11 +576,11 @@ geo\h3\childPosToCell(childPos := input_childPos; parent := input_parent; childR
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3Set` | `const H3Index *` | Параметр исходного C-объявления. |
-| `compactedSet` | `H3Index *` | Параметр исходного C-объявления. |
-| `numHexes` | `const int64_t` | Параметр исходного C-объявления. |
+| `h3Set` | `c.lmx_geospatial_h3_readonly_H3Index_5966ee3502` | — |
+| `compactedSet` | `@c.H3Index` | — |
+| `numHexes` | `c.lmx_geospatial_h3_readonly_int64_t_4e841f4da8` | — |
 
 ```c
 H3Error compactCells ( const H3Index * h3Set , H3Index * compactedSet , const int64_t numHexes )
@@ -606,10 +608,10 @@ for (int i = 0; i < inputSize; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`compactCells`](../geo.lm2#L2999):**
 
 ```lm2
-geo\h3\compactCells(h3Set := input_h3Set; compactedSet := input_compactedSet; numHexes := input_numHexes)
+geo\h3\compactCells(input_h3Set input_compactedSet input_numHexes)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -624,12 +626,12 @@ geo\h3\compactCells(h3Set := input_h3Set; compactedSet := input_compactedSet; nu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `int` | Параметр исходного C-объявления. |
-| `baseCellNumber` | `int` | Параметр исходного C-объявления. |
-| `digits` | `const int *` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `res` | `int` | — |
+| `baseCellNumber` | `int` | — |
+| `digits` | `c.lmx_geospatial_h3_readonly_int_097c4df644` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error constructCell ( int res , int baseCellNumber , const int * digits , H3Index * out )
@@ -637,10 +639,10 @@ H3Error constructCell ( int res , int baseCellNumber , const int * digits , H3In
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`constructCell`](../geo.lm2#L3041):**
 
 ```lm2
-geo\h3\constructCell(res := input_res; baseCellNumber := input_baseCellNumber; digits := input_digits; out := input_out)
+geo\h3\constructCell(input_res input_baseCellNumber input_digits input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -655,9 +657,9 @@ geo\h3\constructCell(res := input_res; baseCellNumber := input_baseCellNumber; d
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `degrees` | `double` | Параметр исходного C-объявления. |
+| `degrees` | `double` | — |
 
 ```c
 double degsToRads ( double degrees )
@@ -685,10 +687,10 @@ int main(int argc, char *argv[]) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`degsToRads`](../geo.lm2#L2391):**
 
 ```lm2
-geo\h3\degsToRads(degrees := input_degrees)
+geo\h3\degsToRads(input_degrees)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -703,9 +705,9 @@ geo\h3\degsToRads(degrees := input_degrees)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `H3Error` | Параметр исходного C-объявления. |
+| `err` | `c.H3Error` | — |
 
 ```c
 const char * describeH3Error ( H3Error err )
@@ -713,10 +715,10 @@ const char * describeH3Error ( H3Error err )
 
 **Native result:** `const char *`.
 
-**Форма вызова:**
+**Форма вызова [`describeH3Error`](../geo.lm2#L2304):**
 
 ```lm2
-geo\h3\describeH3Error(err := input_err)
+geo\h3\describeH3Error(input_err)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -731,9 +733,9 @@ geo\h3\describeH3Error(err := input_err)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `polygon` | `LinkedGeoPolygon *` | Параметр исходного C-объявления. |
+| `polygon` | `@c.LinkedGeoPolygon` | — |
 
 ```c
 void destroyLinkedMultiPolygon ( LinkedGeoPolygon * polygon )
@@ -741,10 +743,10 @@ void destroyLinkedMultiPolygon ( LinkedGeoPolygon * polygon )
 
 **Native result:** `void`.
 
-**Форма вызова:**
+**Форма вызова [`destroyLinkedMultiPolygon`](../geo.lm2#L3161):**
 
 ```lm2
-geo\h3\destroyLinkedMultiPolygon(polygon := input_polygon)
+geo\h3\destroyLinkedMultiPolygon(input_polygon)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -759,10 +761,10 @@ geo\h3\destroyLinkedMultiPolygon(polygon := input_polygon)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `H3Index` | Параметр исходного C-объявления. |
-| `gb` | `CellBoundary *` | Параметр исходного C-объявления. |
+| `edge` | `c.H3Index` | — |
+| `gb` | `@c.CellBoundary` | — |
 
 ```c
 H3Error directedEdgeToBoundary ( H3Index edge , CellBoundary * gb )
@@ -790,10 +792,10 @@ for (int v = 0; v < boundary.numVerts; v++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`directedEdgeToBoundary`](../geo.lm2#L2672):**
 
 ```lm2
-geo\h3\directedEdgeToBoundary(edge := input_edge; gb := input_gb)
+geo\h3\directedEdgeToBoundary(input_edge input_gb)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -808,10 +810,10 @@ geo\h3\directedEdgeToBoundary(edge := input_edge; gb := input_gb)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `H3Index` | Параметр исходного C-объявления. |
-| `originDestination` | `H3Index *` | Параметр исходного C-объявления. |
+| `edge` | `c.H3Index` | — |
+| `originDestination` | `@c.H3Index` | — |
 
 ```c
 H3Error directedEdgeToCells ( H3Index edge , H3Index * originDestination )
@@ -819,10 +821,10 @@ H3Error directedEdgeToCells ( H3Index edge , H3Index * originDestination )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`directedEdgeToCells`](../geo.lm2#L2695):**
 
 ```lm2
-geo\h3\directedEdgeToCells(edge := input_edge; originDestination := input_originDestination)
+geo\h3\directedEdgeToCells(input_edge input_originDestination)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -837,10 +839,10 @@ geo\h3\directedEdgeToCells(edge := input_edge; originDestination := input_origin
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `H3Index` | Параметр исходного C-объявления. |
-| `length` | `double *` | Параметр исходного C-объявления. |
+| `edge` | `c.H3Index` | — |
+| `length` | `@double` | — |
 
 ```c
 H3Error edgeLengthKm ( H3Index edge , double * length )
@@ -848,10 +850,10 @@ H3Error edgeLengthKm ( H3Index edge , double * length )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`edgeLengthKm`](../geo.lm2#L2803):**
 
 ```lm2
-geo\h3\edgeLengthKm(edge := input_edge; length := input_length)
+geo\h3\edgeLengthKm(input_edge input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -866,10 +868,10 @@ geo\h3\edgeLengthKm(edge := input_edge; length := input_length)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `H3Index` | Параметр исходного C-объявления. |
-| `length` | `double *` | Параметр исходного C-объявления. |
+| `edge` | `c.H3Index` | — |
+| `length` | `@double` | — |
 
 ```c
 H3Error edgeLengthM ( H3Index edge , double * length )
@@ -877,10 +879,10 @@ H3Error edgeLengthM ( H3Index edge , double * length )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`edgeLengthM`](../geo.lm2#L2809):**
 
 ```lm2
-geo\h3\edgeLengthM(edge := input_edge; length := input_length)
+geo\h3\edgeLengthM(input_edge input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -895,10 +897,10 @@ geo\h3\edgeLengthM(edge := input_edge; length := input_length)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `H3Index` | Параметр исходного C-объявления. |
-| `length` | `double *` | Параметр исходного C-объявления. |
+| `edge` | `c.H3Index` | — |
+| `length` | `@double` | — |
 
 ```c
 H3Error edgeLengthRads ( H3Index edge , double * length )
@@ -906,10 +908,10 @@ H3Error edgeLengthRads ( H3Index edge , double * length )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`edgeLengthRads`](../geo.lm2#L2815):**
 
 ```lm2
-geo\h3\edgeLengthRads(edge := input_edge; length := input_length)
+geo\h3\edgeLengthRads(input_edge input_length)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -924,11 +926,11 @@ geo\h3\edgeLengthRads(edge := input_edge; length := input_length)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `H3Index` | Параметр исходного C-объявления. |
-| `v1` | `H3Index *` | Параметр исходного C-объявления. |
-| `v2` | `H3Index *` | Параметр исходного C-объявления. |
+| `edge` | `c.H3Index` | — |
+| `v1` | `@c.H3Index` | — |
+| `v2` | `@c.H3Index` | — |
 
 ```c
 H3Error edgeToVertexes ( H3Index edge , H3Index * v1 , H3Index * v2 )
@@ -936,10 +938,10 @@ H3Error edgeToVertexes ( H3Index edge , H3Index * v1 , H3Index * v2 )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`edgeToVertexes`](../geo.lm2#L2754):**
 
 ```lm2
-geo\h3\edgeToVertexes(edge := input_edge; v1 := input_v1; v2 := input_v2)
+geo\h3\edgeToVertexes(input_edge input_v1 input_v2)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -954,9 +956,9 @@ geo\h3\edgeToVertexes(edge := input_edge; v1 := input_v1; v2 := input_v2)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
 
 ```c
 int getBaseCellNumber ( H3Index h )
@@ -964,10 +966,10 @@ int getBaseCellNumber ( H3Index h )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`getBaseCellNumber`](../geo.lm2#L2323):**
 
 ```lm2
-geo\h3\getBaseCellNumber(h := input_h)
+geo\h3\getBaseCellNumber(input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -982,10 +984,10 @@ geo\h3\getBaseCellNumber(h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `H3Index` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `edge` | `c.H3Index` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error getDirectedEdgeDestination ( H3Index edge , H3Index * out )
@@ -993,10 +995,10 @@ H3Error getDirectedEdgeDestination ( H3Index edge , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`getDirectedEdgeDestination`](../geo.lm2#L2706):**
 
 ```lm2
-geo\h3\getDirectedEdgeDestination(edge := input_edge; out := input_out)
+geo\h3\getDirectedEdgeDestination(input_edge input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1011,10 +1013,10 @@ geo\h3\getDirectedEdgeDestination(edge := input_edge; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `H3Index` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `edge` | `c.H3Index` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error getDirectedEdgeOrigin ( H3Index edge , H3Index * out )
@@ -1022,10 +1024,10 @@ H3Error getDirectedEdgeOrigin ( H3Index edge , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`getDirectedEdgeOrigin`](../geo.lm2#L2712):**
 
 ```lm2
-geo\h3\getDirectedEdgeOrigin(edge := input_edge; out := input_out)
+geo\h3\getDirectedEdgeOrigin(input_edge input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1040,10 +1042,10 @@ geo\h3\getDirectedEdgeOrigin(edge := input_edge; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `int` | Параметр исходного C-объявления. |
-| `out` | `double *` | Параметр исходного C-объявления. |
+| `res` | `int` | — |
+| `out` | `@double` | — |
 
 ```c
 H3Error getHexagonAreaAvgKm2 ( int res , double * out )
@@ -1051,10 +1053,10 @@ H3Error getHexagonAreaAvgKm2 ( int res , double * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`getHexagonAreaAvgKm2`](../geo.lm2#L3094):**
 
 ```lm2
-geo\h3\getHexagonAreaAvgKm2(res := input_res; out := input_out)
+geo\h3\getHexagonAreaAvgKm2(input_res input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1069,10 +1071,10 @@ geo\h3\getHexagonAreaAvgKm2(res := input_res; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `int` | Параметр исходного C-объявления. |
-| `out` | `double *` | Параметр исходного C-объявления. |
+| `res` | `int` | — |
+| `out` | `@double` | — |
 
 ```c
 H3Error getHexagonAreaAvgM2 ( int res , double * out )
@@ -1080,10 +1082,10 @@ H3Error getHexagonAreaAvgM2 ( int res , double * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`getHexagonAreaAvgM2`](../geo.lm2#L3100):**
 
 ```lm2
-geo\h3\getHexagonAreaAvgM2(res := input_res; out := input_out)
+geo\h3\getHexagonAreaAvgM2(input_res input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1098,10 +1100,10 @@ geo\h3\getHexagonAreaAvgM2(res := input_res; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `int` | Параметр исходного C-объявления. |
-| `out` | `double *` | Параметр исходного C-объявления. |
+| `res` | `int` | — |
+| `out` | `@double` | — |
 
 ```c
 H3Error getHexagonEdgeLengthAvgKm ( int res , double * out )
@@ -1109,10 +1111,10 @@ H3Error getHexagonEdgeLengthAvgKm ( int res , double * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`getHexagonEdgeLengthAvgKm`](../geo.lm2#L3106):**
 
 ```lm2
-geo\h3\getHexagonEdgeLengthAvgKm(res := input_res; out := input_out)
+geo\h3\getHexagonEdgeLengthAvgKm(input_res input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1127,10 +1129,10 @@ geo\h3\getHexagonEdgeLengthAvgKm(res := input_res; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `int` | Параметр исходного C-объявления. |
-| `out` | `double *` | Параметр исходного C-объявления. |
+| `res` | `int` | — |
+| `out` | `@double` | — |
 
 ```c
 H3Error getHexagonEdgeLengthAvgM ( int res , double * out )
@@ -1138,10 +1140,10 @@ H3Error getHexagonEdgeLengthAvgM ( int res , double * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`getHexagonEdgeLengthAvgM`](../geo.lm2#L3112):**
 
 ```lm2
-geo\h3\getHexagonEdgeLengthAvgM(res := input_res; out := input_out)
+geo\h3\getHexagonEdgeLengthAvgM(input_res input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1156,10 +1158,10 @@ geo\h3\getHexagonEdgeLengthAvgM(res := input_res; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3` | `H3Index` | Параметр исходного C-объявления. |
-| `out` | `int *` | Параметр исходного C-объявления. |
+| `h3` | `c.H3Index` | — |
+| `out` | `@int` | — |
 
 ```c
 H3Error getIcosahedronFaces ( H3Index h3 , int * out )
@@ -1167,10 +1169,10 @@ H3Error getIcosahedronFaces ( H3Index h3 , int * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`getIcosahedronFaces`](../geo.lm2#L2850):**
 
 ```lm2
-geo\h3\getIcosahedronFaces(h3 := input_h3; out := input_out)
+geo\h3\getIcosahedronFaces(input_h3 input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1185,11 +1187,11 @@ geo\h3\getIcosahedronFaces(h3 := input_h3; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
-| `res` | `int` | Параметр исходного C-объявления. |
-| `out` | `int *` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
+| `res` | `int` | — |
+| `out` | `@int` | — |
 
 ```c
 H3Error getIndexDigit ( H3Index h , int res , int * out )
@@ -1197,10 +1199,10 @@ H3Error getIndexDigit ( H3Index h , int res , int * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`getIndexDigit`](../geo.lm2#L2660):**
 
 ```lm2
-geo\h3\getIndexDigit(h := input_h; res := input_res; out := input_out)
+geo\h3\getIndexDigit(input_h input_res input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1215,10 +1217,10 @@ geo\h3\getIndexDigit(h := input_h; res := input_res; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `int` | Параметр исходного C-объявления. |
-| `out` | `int64_t *` | Параметр исходного C-объявления. |
+| `res` | `int` | — |
+| `out` | `@c.int64_t` | — |
 
 ```c
 H3Error getNumCells ( int res , int64_t * out )
@@ -1226,10 +1228,10 @@ H3Error getNumCells ( int res , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`getNumCells`](../geo.lm2#L3082):**
 
 ```lm2
-geo\h3\getNumCells(res := input_res; out := input_out)
+geo\h3\getNumCells(input_res input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1244,10 +1246,10 @@ geo\h3\getNumCells(res := input_res; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `int` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `res` | `int` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error getPentagons ( int res , H3Index * out )
@@ -1255,10 +1257,10 @@ H3Error getPentagons ( int res , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`getPentagons`](../geo.lm2#L3053):**
 
 ```lm2
-geo\h3\getPentagons(res := input_res; out := input_out)
+geo\h3\getPentagons(input_res input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1273,9 +1275,9 @@ geo\h3\getPentagons(res := input_res; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error getRes0Cells ( H3Index * out )
@@ -1283,10 +1285,10 @@ H3Error getRes0Cells ( H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`getRes0Cells`](../geo.lm2#L3152):**
 
 ```lm2
-geo\h3\getRes0Cells(out := input_out)
+geo\h3\getRes0Cells(input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1301,9 +1303,9 @@ geo\h3\getRes0Cells(out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
 
 ```c
 int getResolution ( H3Index h )
@@ -1311,10 +1313,10 @@ int getResolution ( H3Index h )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`getResolution`](../geo.lm2#L2328):**
 
 ```lm2
-geo\h3\getResolution(h := input_h)
+geo\h3\getResolution(input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1329,10 +1331,10 @@ geo\h3\getResolution(h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const LatLng *` | Параметр исходного C-объявления. |
-| `b` | `const LatLng *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
+| `b` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
 
 ```c
 double greatCircleDistanceKm ( const LatLng * a , const LatLng * b )
@@ -1340,10 +1342,10 @@ double greatCircleDistanceKm ( const LatLng * a , const LatLng * b )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`greatCircleDistanceKm`](../geo.lm2#L2369):**
 
 ```lm2
-geo\h3\greatCircleDistanceKm(a := input_a; b := input_b)
+geo\h3\greatCircleDistanceKm(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1358,10 +1360,10 @@ geo\h3\greatCircleDistanceKm(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const LatLng *` | Параметр исходного C-объявления. |
-| `b` | `const LatLng *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
+| `b` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
 
 ```c
 double greatCircleDistanceM ( const LatLng * a , const LatLng * b )
@@ -1369,10 +1371,10 @@ double greatCircleDistanceM ( const LatLng * a , const LatLng * b )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`greatCircleDistanceM`](../geo.lm2#L2375):**
 
 ```lm2
-geo\h3\greatCircleDistanceM(a := input_a; b := input_b)
+geo\h3\greatCircleDistanceM(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1387,10 +1389,10 @@ geo\h3\greatCircleDistanceM(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `const LatLng *` | Параметр исходного C-объявления. |
-| `b` | `const LatLng *` | Параметр исходного C-объявления. |
+| `a` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
+| `b` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
 
 ```c
 double greatCircleDistanceRads ( const LatLng * a , const LatLng * b )
@@ -1398,10 +1400,10 @@ double greatCircleDistanceRads ( const LatLng * a , const LatLng * b )
 
 **Native result:** `double`.
 
-**Форма вызова:**
+**Форма вызова [`greatCircleDistanceRads`](../geo.lm2#L2381):**
 
 ```lm2
-geo\h3\greatCircleDistanceRads(a := input_a; b := input_b)
+geo\h3\greatCircleDistanceRads(input_a input_b)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1416,11 +1418,11 @@ geo\h3\greatCircleDistanceRads(a := input_a; b := input_b)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `k` | `int` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `k` | `int` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error gridDisk ( H3Index origin , int k , H3Index * out )
@@ -1448,10 +1450,10 @@ for (int i = 0; i < maxNeighboring; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`gridDisk`](../geo.lm2#L2553):**
 
 ```lm2
-geo\h3\gridDisk(origin := input_origin; k := input_k; out := input_out)
+geo\h3\gridDisk(input_origin input_k input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1466,12 +1468,12 @@ geo\h3\gridDisk(origin := input_origin; k := input_k; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `k` | `int` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
-| `distances` | `int *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `k` | `int` | — |
+| `out` | `@c.H3Index` | — |
+| `distances` | `@int` | — |
 
 ```c
 H3Error gridDiskDistances ( H3Index origin , int k , H3Index * out , int * distances )
@@ -1479,10 +1481,10 @@ H3Error gridDiskDistances ( H3Index origin , int k , H3Index * out , int * dista
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`gridDiskDistances`](../geo.lm2#L2603):**
 
 ```lm2
-geo\h3\gridDiskDistances(origin := input_origin; k := input_k; out := input_out; distances := input_distances)
+geo\h3\gridDiskDistances(input_origin input_k input_out input_distances)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1497,12 +1499,12 @@ geo\h3\gridDiskDistances(origin := input_origin; k := input_k; out := input_out;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `k` | `int` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
-| `distances` | `int *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `k` | `int` | — |
+| `out` | `@c.H3Index` | — |
+| `distances` | `@int` | — |
 
 ```c
 H3Error gridDiskDistancesSafe ( H3Index origin , int k , H3Index * out , int * distances )
@@ -1510,10 +1512,10 @@ H3Error gridDiskDistancesSafe ( H3Index origin , int k , H3Index * out , int * d
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`gridDiskDistancesSafe`](../geo.lm2#L2611):**
 
 ```lm2
-geo\h3\gridDiskDistancesSafe(origin := input_origin; k := input_k; out := input_out; distances := input_distances)
+geo\h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1528,12 +1530,12 @@ geo\h3\gridDiskDistancesSafe(origin := input_origin; k := input_k; out := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `k` | `int` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
-| `distances` | `int *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `k` | `int` | — |
+| `out` | `@c.H3Index` | — |
+| `distances` | `@int` | — |
 
 ```c
 H3Error gridDiskDistancesUnsafe ( H3Index origin , int k , H3Index * out , int * distances )
@@ -1541,10 +1543,10 @@ H3Error gridDiskDistancesUnsafe ( H3Index origin , int k , H3Index * out , int *
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`gridDiskDistancesUnsafe`](../geo.lm2#L2619):**
 
 ```lm2
-geo\h3\gridDiskDistancesUnsafe(origin := input_origin; k := input_k; out := input_out; distances := input_distances)
+geo\h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1559,11 +1561,11 @@ geo\h3\gridDiskDistancesUnsafe(origin := input_origin; k := input_k; out := inpu
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `k` | `int` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `k` | `int` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error gridDiskUnsafe ( H3Index origin , int k , H3Index * out )
@@ -1571,10 +1573,10 @@ H3Error gridDiskUnsafe ( H3Index origin , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`gridDiskUnsafe`](../geo.lm2#L2560):**
 
 ```lm2
-geo\h3\gridDiskUnsafe(origin := input_origin; k := input_k; out := input_out)
+geo\h3\gridDiskUnsafe(input_origin input_k input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1589,12 +1591,12 @@ geo\h3\gridDiskUnsafe(origin := input_origin; k := input_k; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3Set` | `H3Index *` | Параметр исходного C-объявления. |
-| `length` | `int` | Параметр исходного C-объявления. |
-| `k` | `int` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `h3Set` | `@c.H3Index` | — |
+| `length` | `int` | — |
+| `k` | `int` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error gridDisksUnsafe ( H3Index * h3Set , int length , int k , H3Index * out )
@@ -1602,10 +1604,10 @@ H3Error gridDisksUnsafe ( H3Index * h3Set , int length , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`gridDisksUnsafe`](../geo.lm2#L3128):**
 
 ```lm2
-geo\h3\gridDisksUnsafe(h3Set := input_h3Set; length := input_length; k := input_k; out := input_out)
+geo\h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1620,11 +1622,11 @@ geo\h3\gridDisksUnsafe(h3Set := input_h3Set; length := input_length; k := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `h3` | `H3Index` | Параметр исходного C-объявления. |
-| `distance` | `int64_t *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `h3` | `c.H3Index` | — |
+| `distance` | `@c.int64_t` | — |
 
 ```c
 H3Error gridDistance ( H3Index origin , H3Index h3 , int64_t * distance )
@@ -1652,10 +1654,10 @@ printf(
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`gridDistance`](../geo.lm2#L2457):**
 
 ```lm2
-geo\h3\gridDistance(origin := input_origin; h3 := input_h3; distance := input_distance)
+geo\h3\gridDistance(input_origin input_h3 input_distance)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1670,11 +1672,11 @@ geo\h3\gridDistance(origin := input_origin; h3 := input_h3; distance := input_di
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `H3Index` | Параметр исходного C-объявления. |
-| `end` | `H3Index` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `start` | `c.H3Index` | — |
+| `end` | `c.H3Index` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error gridPathCells ( H3Index start , H3Index end , H3Index * out )
@@ -1682,10 +1684,10 @@ H3Error gridPathCells ( H3Index start , H3Index end , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`gridPathCells`](../geo.lm2#L2443):**
 
 ```lm2
-geo\h3\gridPathCells(start := input_start; end := input_end; out := input_out)
+geo\h3\gridPathCells(input_start input_end input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1700,11 +1702,11 @@ geo\h3\gridPathCells(start := input_start; end := input_end; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `H3Index` | Параметр исходного C-объявления. |
-| `end` | `H3Index` | Параметр исходного C-объявления. |
-| `size` | `int64_t *` | Параметр исходного C-объявления. |
+| `start` | `c.H3Index` | — |
+| `end` | `c.H3Index` | — |
+| `size` | `@c.int64_t` | — |
 
 ```c
 H3Error gridPathCellsSize ( H3Index start , H3Index end , int64_t * size )
@@ -1712,10 +1714,10 @@ H3Error gridPathCellsSize ( H3Index start , H3Index end , int64_t * size )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`gridPathCellsSize`](../geo.lm2#L2470):**
 
 ```lm2
-geo\h3\gridPathCellsSize(start := input_start; end := input_end; size := input_size)
+geo\h3\gridPathCellsSize(input_start input_end input_size)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1730,11 +1732,11 @@ geo\h3\gridPathCellsSize(start := input_start; end := input_end; size := input_s
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `k` | `int` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `k` | `int` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error gridRing ( H3Index origin , int k , H3Index * out )
@@ -1742,10 +1744,10 @@ H3Error gridRing ( H3Index origin , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`gridRing`](../geo.lm2#L2567):**
 
 ```lm2
-geo\h3\gridRing(origin := input_origin; k := input_k; out := input_out)
+geo\h3\gridRing(input_origin input_k input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1760,11 +1762,11 @@ geo\h3\gridRing(origin := input_origin; k := input_k; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `k` | `int` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `k` | `int` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error gridRingUnsafe ( H3Index origin , int k , H3Index * out )
@@ -1772,10 +1774,10 @@ H3Error gridRingUnsafe ( H3Index origin , int k , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`gridRingUnsafe`](../geo.lm2#L2574):**
 
 ```lm2
-geo\h3\gridRingUnsafe(origin := input_origin; k := input_k; out := input_out)
+geo\h3\gridRingUnsafe(input_origin input_k input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1790,11 +1792,11 @@ geo\h3\gridRingUnsafe(origin := input_origin; k := input_k; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
-| `str` | `char *` | Параметр исходного C-объявления. |
-| `sz` | `size_t` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
+| `str` | `@char` | — |
+| `sz` | `size_t` | — |
 
 ```c
 H3Error h3ToString ( H3Index h , char * str , size_t sz )
@@ -1802,10 +1804,10 @@ H3Error h3ToString ( H3Index h , char * str , size_t sz )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`h3ToString`](../geo.lm2#L2791):**
 
 ```lm2
-geo\h3\h3ToString(h := input_h; str := input_str; sz := input_sz)
+geo\h3\h3ToString(input_h input_str input_sz)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1820,9 +1822,9 @@ geo\h3\h3ToString(h := input_h; str := input_str; sz := input_sz)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
 
 ```c
 int isPentagon ( H3Index h )
@@ -1830,10 +1832,10 @@ int isPentagon ( H3Index h )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`isPentagon`](../geo.lm2#L2333):**
 
 ```lm2
-geo\h3\isPentagon(h := input_h)
+geo\h3\isPentagon(input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1848,9 +1850,9 @@ geo\h3\isPentagon(h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
 
 ```c
 int isResClassIII ( H3Index h )
@@ -1858,10 +1860,10 @@ int isResClassIII ( H3Index h )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`isResClassIII`](../geo.lm2#L2338):**
 
 ```lm2
-geo\h3\isResClassIII(h := input_h)
+geo\h3\isResClassIII(input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1876,9 +1878,9 @@ geo\h3\isResClassIII(h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
 
 ```c
 int isValidCell ( H3Index h )
@@ -1886,10 +1888,10 @@ int isValidCell ( H3Index h )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`isValidCell`](../geo.lm2#L2343):**
 
 ```lm2
-geo\h3\isValidCell(h := input_h)
+geo\h3\isValidCell(input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1904,9 +1906,9 @@ geo\h3\isValidCell(h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `H3Index` | Параметр исходного C-объявления. |
+| `edge` | `c.H3Index` | — |
 
 ```c
 int isValidDirectedEdge ( H3Index edge )
@@ -1914,10 +1916,10 @@ int isValidDirectedEdge ( H3Index edge )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`isValidDirectedEdge`](../geo.lm2#L2314):**
 
 ```lm2
-geo\h3\isValidDirectedEdge(edge := input_edge)
+geo\h3\isValidDirectedEdge(input_edge)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1932,9 +1934,9 @@ geo\h3\isValidDirectedEdge(edge := input_edge)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `H3Index` | Параметр исходного C-объявления. |
+| `h` | `c.H3Index` | — |
 
 ```c
 int isValidIndex ( H3Index h )
@@ -1942,10 +1944,10 @@ int isValidIndex ( H3Index h )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`isValidIndex`](../geo.lm2#L2348):**
 
 ```lm2
-geo\h3\isValidIndex(h := input_h)
+geo\h3\isValidIndex(input_h)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1960,9 +1962,9 @@ geo\h3\isValidIndex(h := input_h)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vertex` | `H3Index` | Параметр исходного C-объявления. |
+| `vertex` | `c.H3Index` | — |
 
 ```c
 int isValidVertex ( H3Index vertex )
@@ -1970,10 +1972,10 @@ int isValidVertex ( H3Index vertex )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`isValidVertex`](../geo.lm2#L2357):**
 
 ```lm2
-geo\h3\isValidVertex(vertex := input_vertex)
+geo\h3\isValidVertex(input_vertex)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -1988,11 +1990,11 @@ geo\h3\isValidVertex(vertex := input_vertex)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `const LatLng *` | Параметр исходного C-объявления. |
-| `res` | `int` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `g` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
+| `res` | `int` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error latLngToCell ( const LatLng * g , int res , H3Index * out )
@@ -2020,10 +2022,10 @@ CellBoundary boundary;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`latLngToCell`](../geo.lm2#L3013):**
 
 ```lm2
-geo\h3\latLngToCell(g := input_g; res := input_res; out := input_out)
+geo\h3\latLngToCell(input_g input_res input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2038,12 +2040,12 @@ geo\h3\latLngToCell(g := input_g; res := input_res; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `ij` | `const CoordIJ *` | Параметр исходного C-объявления. |
-| `mode` | `uint32_t` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `ij` | `c.lmx_geospatial_h3_readonly_CoordIJ_0ce685c46e` | — |
+| `mode` | `c.uint32_t` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error localIjToCell ( H3Index origin , const CoordIJ * ij , uint32_t mode , H3Index * out )
@@ -2051,10 +2053,10 @@ H3Error localIjToCell ( H3Index origin , const CoordIJ * ij , uint32_t mode , H3
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`localIjToCell`](../geo.lm2#L2500):**
 
 ```lm2
-geo\h3\localIjToCell(origin := input_origin; ij := input_ij; mode := input_mode; out := input_out)
+geo\h3\localIjToCell(input_origin input_ij input_mode input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2069,10 +2071,10 @@ geo\h3\localIjToCell(origin := input_origin; ij := input_ij; mode := input_mode;
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3` | `H3Index` | Параметр исходного C-объявления. |
-| `out` | `int *` | Параметр исходного C-объявления. |
+| `h3` | `c.H3Index` | — |
+| `out` | `@int` | — |
 
 ```c
 H3Error maxFaceCount ( H3Index h3 , int * out )
@@ -2080,10 +2082,10 @@ H3Error maxFaceCount ( H3Index h3 , int * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`maxFaceCount`](../geo.lm2#L2856):**
 
 ```lm2
-geo\h3\maxFaceCount(h3 := input_h3; out := input_out)
+geo\h3\maxFaceCount(input_h3 input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2098,10 +2100,10 @@ geo\h3\maxFaceCount(h3 := input_h3; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `int` | Параметр исходного C-объявления. |
-| `out` | `int64_t *` | Параметр исходного C-объявления. |
+| `k` | `int` | — |
+| `out` | `@c.int64_t` | — |
 
 ```c
 H3Error maxGridDiskSize ( int k , int64_t * out )
@@ -2129,10 +2131,10 @@ for (int i = 0; i < maxNeighboring; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`maxGridDiskSize`](../geo.lm2#L3065):**
 
 ```lm2
-geo\h3\maxGridDiskSize(k := input_k; out := input_out)
+geo\h3\maxGridDiskSize(input_k input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2147,10 +2149,10 @@ geo\h3\maxGridDiskSize(k := input_k; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `int` | Параметр исходного C-объявления. |
-| `out` | `int64_t *` | Параметр исходного C-объявления. |
+| `k` | `int` | — |
+| `out` | `@c.int64_t` | — |
 
 ```c
 H3Error maxGridRingSize ( int k , int64_t * out )
@@ -2158,10 +2160,10 @@ H3Error maxGridRingSize ( int k , int64_t * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`maxGridRingSize`](../geo.lm2#L3071):**
 
 ```lm2
-geo\h3\maxGridRingSize(k := input_k; out := input_out)
+geo\h3\maxGridRingSize(input_k input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2176,12 +2178,12 @@ geo\h3\maxGridRingSize(k := input_k; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `geoPolygon` | `const GeoPolygon *` | Параметр исходного C-объявления. |
-| `res` | `int` | Параметр исходного C-объявления. |
-| `flags` | `uint32_t` | Параметр исходного C-объявления. |
-| `out` | `int64_t *` | Параметр исходного C-объявления. |
+| `geoPolygon` | `c.lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6` | — |
+| `res` | `int` | — |
+| `flags` | `c.uint32_t` | — |
+| `out` | `@c.int64_t` | — |
 
 ```c
 H3Error maxPolygonToCellsSize ( const GeoPolygon * geoPolygon , int res , uint32_t flags , int64_t * out )
@@ -2189,10 +2191,10 @@ H3Error maxPolygonToCellsSize ( const GeoPolygon * geoPolygon , int res , uint32
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`maxPolygonToCellsSize`](../geo.lm2#L2904):**
 
 ```lm2
-geo\h3\maxPolygonToCellsSize(geoPolygon := input_geoPolygon; res := input_res; flags := input_flags; out := input_out)
+geo\h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2207,12 +2209,12 @@ geo\h3\maxPolygonToCellsSize(geoPolygon := input_geoPolygon; res := input_res; f
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `polygon` | `const GeoPolygon *` | Параметр исходного C-объявления. |
-| `res` | `int` | Параметр исходного C-объявления. |
-| `flags` | `uint32_t` | Параметр исходного C-объявления. |
-| `out` | `int64_t *` | Параметр исходного C-объявления. |
+| `polygon` | `c.lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6` | — |
+| `res` | `int` | — |
+| `flags` | `c.uint32_t` | — |
+| `out` | `@c.int64_t` | — |
 
 ```c
 H3Error maxPolygonToCellsSizeExperimental ( const GeoPolygon * polygon , int res , uint32_t flags , int64_t * out )
@@ -2220,10 +2222,10 @@ H3Error maxPolygonToCellsSizeExperimental ( const GeoPolygon * polygon , int res
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`maxPolygonToCellsSizeExperimental`](../geo.lm2#L2919):**
 
 ```lm2
-geo\h3\maxPolygonToCellsSizeExperimental(polygon := input_polygon; res := input_res; flags := input_flags; out := input_out)
+geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2238,10 +2240,10 @@ geo\h3\maxPolygonToCellsSizeExperimental(polygon := input_polygon; res := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `H3Index` | Параметр исходного C-объявления. |
-| `edges` | `H3Index *` | Параметр исходного C-объявления. |
+| `origin` | `c.H3Index` | — |
+| `edges` | `@c.H3Index` | — |
 
 ```c
 H3Error originToDirectedEdges ( H3Index origin , H3Index * edges )
@@ -2249,10 +2251,10 @@ H3Error originToDirectedEdges ( H3Index origin , H3Index * edges )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`originToDirectedEdges`](../geo.lm2#L2729):**
 
 ```lm2
-geo\h3\originToDirectedEdges(origin := input_origin; edges := input_edges)
+geo\h3\originToDirectedEdges(input_origin input_edges)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2275,7 +2277,7 @@ int pentagonCount ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`pentagonCount`](../geo.lm2#L3137):**
 
 ```lm2
 geo\h3\pentagonCount()
@@ -2293,12 +2295,12 @@ geo\h3\pentagonCount()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `geoPolygon` | `const GeoPolygon *` | Параметр исходного C-объявления. |
-| `res` | `int` | Параметр исходного C-объявления. |
-| `flags` | `uint32_t` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `geoPolygon` | `c.lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6` | — |
+| `res` | `int` | — |
+| `flags` | `c.uint32_t` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error polygonToCells ( const GeoPolygon * geoPolygon , int res , uint32_t flags , H3Index * out )
@@ -2306,10 +2308,10 @@ H3Error polygonToCells ( const GeoPolygon * geoPolygon , int res , uint32_t flag
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`polygonToCells`](../geo.lm2#L2888):**
 
 ```lm2
-geo\h3\polygonToCells(geoPolygon := input_geoPolygon; res := input_res; flags := input_flags; out := input_out)
+geo\h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2324,13 +2326,13 @@ geo\h3\polygonToCells(geoPolygon := input_geoPolygon; res := input_res; flags :=
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `polygon` | `const GeoPolygon *` | Параметр исходного C-объявления. |
-| `res` | `int` | Параметр исходного C-объявления. |
-| `flags` | `uint32_t` | Параметр исходного C-объявления. |
-| `size` | `int64_t` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `polygon` | `c.lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6` | — |
+| `res` | `int` | — |
+| `flags` | `c.uint32_t` | — |
+| `size` | `c.int64_t` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error polygonToCellsExperimental ( const GeoPolygon * polygon , int res , uint32_t flags , int64_t size , H3Index * out )
@@ -2338,10 +2340,10 @@ H3Error polygonToCellsExperimental ( const GeoPolygon * polygon , int res , uint
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`polygonToCellsExperimental`](../geo.lm2#L2937):**
 
 ```lm2
-geo\h3\polygonToCellsExperimental(polygon := input_polygon; res := input_res; flags := input_flags; size := input_size; out := input_out)
+geo\h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2356,9 +2358,9 @@ geo\h3\polygonToCellsExperimental(polygon := input_polygon; res := input_res; fl
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `radians` | `double` | Параметр исходного C-объявления. |
+| `radians` | `double` | — |
 
 ```c
 double radsToDegs ( double radians )
@@ -2386,10 +2388,10 @@ double radsToDegs ( double radians )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`radsToDegs`](../geo.lm2#L2400):**
 
 ```lm2
-geo\h3\radsToDegs(radians := input_radians)
+geo\h3\radsToDegs(input_radians)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2412,7 +2414,7 @@ int res0CellCount ( void )
 
 **Native result:** `int`.
 
-**Форма вызова:**
+**Форма вызова [`res0CellCount`](../geo.lm2#L3142):**
 
 ```lm2
 geo\h3\res0CellCount()
@@ -2430,10 +2432,10 @@ geo\h3\res0CellCount()
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `H3Index` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `edge` | `c.H3Index` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error reverseDirectedEdge ( H3Index edge , H3Index * out )
@@ -2441,10 +2443,10 @@ H3Error reverseDirectedEdge ( H3Index edge , H3Index * out )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`reverseDirectedEdge`](../geo.lm2#L2718):**
 
 ```lm2
-geo\h3\reverseDirectedEdge(edge := input_edge; out := input_out)
+geo\h3\reverseDirectedEdge(input_edge input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2459,10 +2461,10 @@ geo\h3\reverseDirectedEdge(edge := input_edge; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const char *` | Параметр исходного C-объявления. |
-| `out` | `H3Index *` | Параметр исходного C-объявления. |
+| `str` | `c.lmx_geospatial_h3_readonly_char_0d079e5d7c` | — |
+| `out` | `@c.H3Index` | — |
 
 ```c
 H3Error stringToH3 ( const char * str , H3Index * out )
@@ -2490,10 +2492,10 @@ int main(int argc, char *argv[]) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`stringToH3`](../geo.lm2#L3025):**
 
 ```lm2
-geo\h3\stringToH3(str := input_str; out := input_out)
+geo\h3\stringToH3(input_str input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2508,13 +2510,13 @@ geo\h3\stringToH3(str := input_str; out := input_out)
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compactedSet` | `const H3Index *` | Параметр исходного C-объявления. |
-| `numCompacted` | `const int64_t` | Параметр исходного C-объявления. |
-| `outSet` | `H3Index *` | Параметр исходного C-объявления. |
-| `numOut` | `const int64_t` | Параметр исходного C-объявления. |
-| `res` | `const int` | Параметр исходного C-объявления. |
+| `compactedSet` | `c.lmx_geospatial_h3_readonly_H3Index_5966ee3502` | — |
+| `numCompacted` | `c.lmx_geospatial_h3_readonly_int64_t_4e841f4da8` | — |
+| `outSet` | `@c.H3Index` | — |
+| `numOut` | `c.lmx_geospatial_h3_readonly_int64_t_4e841f4da8` | — |
+| `res` | `c.lmx_geospatial_h3_readonly_int_533db47065` | — |
 
 ```c
 H3Error uncompactCells ( const H3Index * compactedSet , const int64_t numCompacted , H3Index * outSet , const int64_t numOut , const int res )
@@ -2542,10 +2544,10 @@ printf("Uncompacted:\n");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`uncompactCells`](../geo.lm2#L2985):**
 
 ```lm2
-geo\h3\uncompactCells(compactedSet := input_compactedSet; numCompacted := input_numCompacted; outSet := input_outSet; numOut := input_numOut; res := input_res)
+geo\h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2560,12 +2562,12 @@ geo\h3\uncompactCells(compactedSet := input_compactedSet; numCompacted := input_
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compactedSet` | `const H3Index *` | Параметр исходного C-объявления. |
-| `numCompacted` | `const int64_t` | Параметр исходного C-объявления. |
-| `res` | `const int` | Параметр исходного C-объявления. |
-| `out` | `int64_t *` | Параметр исходного C-объявления. |
+| `compactedSet` | `c.lmx_geospatial_h3_readonly_H3Index_5966ee3502` | — |
+| `numCompacted` | `c.lmx_geospatial_h3_readonly_int64_t_4e841f4da8` | — |
+| `res` | `c.lmx_geospatial_h3_readonly_int_533db47065` | — |
+| `out` | `@c.int64_t` | — |
 
 ```c
 H3Error uncompactCellsSize ( const H3Index * compactedSet , const int64_t numCompacted , const int res , int64_t * out )
@@ -2593,10 +2595,10 @@ int err3 = uncompactCells(compacted, compactedCount, uncompacted,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова:**
+**Форма вызова [`uncompactCellsSize`](../geo.lm2#L2953):**
 
 ```lm2
-geo\h3\uncompactCellsSize(compactedSet := input_compactedSet; numCompacted := input_numCompacted; res := input_res; out := input_out)
+geo\h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
@@ -2611,10 +2613,10 @@ geo\h3\uncompactCellsSize(compactedSet := input_compactedSet; numCompacted := in
 
 ### Аргументы
 
-| Имя | Native type | Назначение |
+| Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vertex` | `H3Index` | Параметр исходного C-объявления. |
-| `point` | `LatLng *` | Параметр исходного C-объявления. |
+| `vertex` | `c.H3Index` | — |
+| `point` | `@c.LatLng` | — |
 
 ```c
 H3Error vertexToLatLng ( H3Index vertex , LatLng * point )
@@ -2622,10 +2624,10 @@ H3Error vertexToLatLng ( H3Index vertex , LatLng * point )
 
 **Native result:** `H3Error`.
 
-**Форма вызова:**
+**Форма вызова [`vertexToLatLng`](../geo.lm2#L2777):**
 
 ```lm2
-geo\h3\vertexToLatLng(vertex := input_vertex; point := input_point)
+geo\h3\vertexToLatLng(input_vertex input_point)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.

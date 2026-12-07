@@ -13,7 +13,7 @@ FxApply:
     return: @
     apply:
         throws: copy(@FxThrows\call)
-        @: outcome FxTry\attempt(operation := operation; args := args)
+        @: outcome FxTry\attempt(operation := operation, args := args)
         if: outcome\ok = 0
             throw: FxCallFailure(outcome)
         return: outcome\value
@@ -32,13 +32,13 @@ FxBuild:
         @: selectedPolicy policy
         if: selectedPolicy = 0
             selectedPolicy := FxOwnPolicy\make(contract)
-        return: FxKernel\callable(contract; shape\names; bodyGraph; state; failures; selectedPolicy)
+        return: FxKernel\callable(contract shape\names bodyGraph state failures selectedPolicy)
 
 FxCaptureFailures:
     return: @
     names:
         @: out (copy(()))
-        sys\resize(out; 1)
+        sys\resize(out 1)
         out[0] := ("FxRecordArity" FxRecordOperands\record)
         return: out
 
@@ -62,10 +62,10 @@ FxCapturePrefix:
         if: length(sourcePrefix) > length(sourceTypes)
             throw: FxArity()
         @: captured (copy(()))
-        sys\resize(captured; length(sourcePrefix))
+        sys\resize(captured, length(sourcePrefix))
         int: i 0
         while: i < length(sourcePrefix)
-            captured[i] := FxCaptureOne\capture(sourceTypes[i]; FxSeqRead\read(sourcePrefix; i))
+            captured[i] := FxCaptureOne\capture(sourceTypes[i], FxSeqRead\read(sourcePrefix i))
             i += 1
         return: captured
 
@@ -99,9 +99,9 @@ FxEqualFields:
         if: length(first) != length(second)
             return: 0
         return: FxSequenceDifference\find(
-            first := first;
-            second := second;
-            same := same;
+            first := first,
+            second := second,
+            same := same,
             count := length(first)
         ) < 0
 
@@ -115,16 +115,16 @@ FxFailureFilter:
     return: @
     without:
         @: out (copy(()))
-        sys\resize(out; length(names))
+        sys\resize(out, length(names))
         int: used 0
         int: i 0
         while: i < length(names)
             []char: name \names[i]
-            if: FxEqualFields\equalFields(name; excluded) = 0
+            if: FxEqualFields\equalFields(name excluded) = 0
                 out[used] := names[i]
                 used += 1
             i += 1
-        sys\resize(out; used)
+        sys\resize(out used)
         return: out
 
 FxFailures:
@@ -134,7 +134,7 @@ FxFailures:
     union:
         throws: copy(@FxThrows\sequence)
         # Builder интернирует и устраняет повторные имена. Список не фиксирован.
-        return: FxAppend\append(first; second)
+        return: FxAppend\append(first second)
 
 FxFormat:
     bigint: value
@@ -154,7 +154,7 @@ FxFormat:
         while: 1
             int: digit magnitude % base
             int: at length(out)
-            sys\resize(out; FxSeqSize\sum(at; 1; info\maxLength))
+            sys\resize(out, FxSeqSize\sum(at 1 info\maxLength))
             out[at] := digits[digit]
             magnitude := magnitude / base
             if: magnitude = 0
@@ -162,7 +162,7 @@ FxFormat:
         ---
         if: negative != 0
             int: at length(out)
-            sys\resize(out; FxSeqSize\sum(at; 1; info\maxLength))
+            sys\resize(out, FxSeqSize\sum(at 1 info\maxLength))
             out[at] := '-'
         return: \FxSeqReverse\reverse(out)
 
@@ -189,7 +189,7 @@ FxFrameAttempt:
     return: @
     attempt:
         throws: copy(@FxThrows\kernel)
-        return: FxKernel\enter(frame; frame\failures)
+        return: FxKernel\enter(frame frame\failures)
 
 FxIndices:
     int: start
@@ -200,7 +200,7 @@ FxIndices:
         if: start < 0 || count < 0
             throw: FxIndex()
         @: out (copy(()))
-        sys\resize(out; count)
+        sys\resize(out count)
         int: i 0
         while: i < count
             out[i] := ((start + i) FxRecordOperands\record)
@@ -215,10 +215,10 @@ FxLabels:
         if: count < 0
             throw: FxIndex()
         @: out (copy(()))
-        sys\resize(out; count)
+        sys\resize(out count)
         int: i 0
         while: i < count
-            out[i] := (FxConcat\concat("p"; FxDecimal\decimal(i)) FxRecordOperands\record)
+            out[i] := (FxConcat\concat("p", FxDecimal\decimal(i)) FxRecordOperands\record)
             i += 1
         return: out
 
@@ -235,7 +235,7 @@ FxNumericFold:
         FxSeqInfo\get(heldItems)
         int: i 0
         while: i < length(heldItems)
-            @: value FxSeqRead\read(heldItems; i)
+            @: value FxSeqRead\read(heldItems i)
             if: product != 0
                 total := ((\total * \value) record)
             else:
@@ -248,7 +248,7 @@ FxOne:
     return: @
     make:
         @: out (copy(()))
-        sys\resize(out; 1)
+        sys\resize(out 1)
         out[0] := value
         return: out
 
@@ -260,7 +260,7 @@ FxOwnPolicy:
         @: info FxKernel\signature(contract)
         @: out (@: source 0; @: positions 0; @: boundPositions 0; @: boundValues 0; @: pendingPositions 0; int: sourcePolicy 0)
         out\source := contract
-        out\positions := FxIndices\make(0; length(info\inputTypes))
+        out\positions := FxIndices\make(0, length(info\inputTypes))
         @: emptyBoundPositions ()
         @: emptyBoundValues ()
         @: emptyPendingPositions ()
@@ -281,12 +281,12 @@ FxPartial:
         int: k length(prefix)
         if: k > n
             throw: FxArity()
-        @: captured FxCapturePrefix\capture(info\inputTypes; prefix)
-        @: remaining FxSlice\slice(info\inputTypes; k; n - k)
-        @: contract FxSignatures\make(remaining; info\resultType)
-        @: policy FxPrefixPolicy\make(target; captured)
+        @: captured FxCapturePrefix\capture(info\inputTypes prefix)
+        @: remaining FxSlice\slice(info\inputTypes, k, n - k)
+        @: contract FxSignatures\make(remaining info\resultType)
+        @: policy FxPrefixPolicy\make(target captured)
         @: emptyPayload ()
-        return: FxWrap\make(contract; @FxForwardEngine\run; emptyPayload; info\throws; policy)
+        return: FxWrap\make(contract, @FxForwardEngine\run, emptyPayload, info\throws, policy)
 
 FxPrefixPolicy:
     @: operation
@@ -299,7 +299,7 @@ FxPrefixPolicy:
         int: k length(captured)
         if: k > n
             throw: FxArity()
-        return: FxSourcePolicy\make(operation; FxIndices\make(k; n - k); FxIndices\make(0; k); captured; (copy(())))
+        return: FxSourcePolicy\make(operation, FxIndices\make(k, n - k), FxIndices\make(0 k), captured, (copy(())))
 
 FxProjectValue:
     @: value
@@ -309,7 +309,7 @@ FxProjectValue:
         throws: copy(@FxThrows\call)
         if: projection = 0
             return: value
-        return: FxApply\apply(projection; FxOne\make(value))
+        return: FxApply\apply(projection, FxOne\make(value))
 
 FxRecordAdapter:
     @: typeToken
@@ -320,8 +320,8 @@ FxRecordAdapter:
         @: inputType FxKernel\normalizeType(typeToken)
         @: noResult FxKernel\normalizeType(void)
         @: inputs FxKernel\signatureData(
-            FxOne\make(inputType);
-            noResult;
+            FxOne\make(inputType),
+            noResult,
             FxLabels\labels(1)
         )
         @: state (@: record 0; @FxRecordConstructor: constructor 0)
@@ -335,14 +335,14 @@ FxRecordAdapter:
             state\constructor := constructor
             @: shape FxKernel\signature(constructor)
             resultType := shape\resultType
-            failures := FxFailures\union(failures; shape\throws)
+            failures := FxFailures\union(failures shape\throws)
             body := @constructorBody
-        @: outputs FxKernel\signatureData((); resultType; ())
+        @: outputs FxKernel\signatureData((), resultType, ())
         Captured :: (
             copy(inputs)
             copy(outputs)
         )
-        return: FxBuild\make(Captured; \body; state; failures)
+        return: FxBuild\make(Captured, \body, state, failures)
 
 FxRecordConstructor :: (@: value; return: @)
 
@@ -352,7 +352,7 @@ FxSeqAdmit:
     return: @
     admit:
         throws: FxKernelFailure FxTypeToken SequenceElement
-        return: FxKernel\arrayAdmit(target := target; value := value)
+        return: FxKernel\arrayAdmit(target := target, value := value)
 
 FxSeqAllocate:
     @: arrayType
@@ -366,7 +366,7 @@ FxSeqAllocate:
         @: info FxSeqInfo\get(out)
         if: count > info\maxLength
             throw: SequenceSize()
-        sys\resize(out; count)
+        sys\resize(out count)
         return: out
 
 FxSeqBounds:
@@ -407,7 +407,7 @@ FxSeqLast:
         FxSeqInfo\get(items)
         if: count < 0
             throw: SequenceSize()
-        return: FxStdCut\drop(items; length(items) - count)
+        return: FxStdCut\drop(items, length(items) - count)
 
 FxSeqPredicate:
     @: value
@@ -427,11 +427,11 @@ FxSeqPush:
     append:
         throws: copy(@FxThrows\mutation)
         @: info FxSeqInfo\get(target)
-        @: ready FxSeqAdmit\admit(target; value)
+        @: ready FxSeqAdmit\admit(target value)
         int: oldSize length(target)
-        int: newSize FxSeqSize\sum(oldSize; 1; info\maxLength)
-        sys\resize(target; newSize)
-        FxKernel\arrayWrite(target := target; index := oldSize; value := ready)
+        int: newSize FxSeqSize\sum(oldSize 1 info\maxLength)
+        sys\resize(target newSize)
+        FxKernel\arrayWrite(target := target, index := oldSize, value := ready)
         return: target
 
 FxSeqRead:
@@ -440,7 +440,7 @@ FxSeqRead:
     return: @
     read:
         throws: FxKernelFailure FxTypeToken ReceiverIndex
-        return: FxKernel\arrayRead(source := source; index := index)
+        return: FxKernel\arrayRead(source := source, index := index)
 
 FxSeqSize:
     int: base
@@ -461,8 +461,8 @@ FxSeqStore:
     @: value
     write:
         throws: FxKernelFailure FxTypeToken ReceiverIndex SequenceElement
-        @: ready FxSeqAdmit\admit(target; value)
-        FxKernel\arrayWrite(target := target; index := index; value := ready)
+        @: ready FxSeqAdmit\admit(target value)
+        FxKernel\arrayWrite(target := target, index := index, value := ready)
 
 FxSequenceDifference:
     @: first
@@ -493,8 +493,8 @@ FxSequenceDifference:
         int: i 0
         while: i < heldCount
             if: FxValueSame\test(
-                FxSeqRead\read(heldFirst; heldFirstStart + i);
-                FxSeqRead\read(heldSecond; heldSecondStart + i);
+                FxSeqRead\read(heldFirst, heldFirstStart + i),
+                FxSeqRead\read(heldSecond, heldSecondStart + i),
                 heldSame
             ) = 0
                 return: i
@@ -508,7 +508,7 @@ FxSignatures:
     make:
         throws: copy(@FxThrows\selection)
         @: labels FxLabels\labels(length(inputs))
-        @: data FxKernel\signatureData(inputs := inputs; result := result; labels := labels)
+        @: data FxKernel\signatureData(inputs := inputs, result := result, labels := labels)
         Built :: data
         return: @Built
 
@@ -523,7 +523,7 @@ FxSlice:
             throw: FxIndex()
         if: count > length(values) - start
             throw: FxIndex()
-        return: FxSeqSlice\slice(source := values; begin := start; end := start + count)
+        return: FxSeqSlice\slice(source := values, begin := start, end := start + count)
 
 FxSourcePolicy:
     @: operation
@@ -539,7 +539,7 @@ FxSourcePolicy:
         if: length(boundPositions) != length(boundValues)
             throw: FxArity()
         @: covered (copy(()))
-        sys\resize(covered; n)
+        sys\resize(covered n)
         int: i 0
         while: i < n
             covered[i] := (0 FxRecordOperands\record)
@@ -565,10 +565,10 @@ FxSourcePolicy:
             i += 1
         @: out (@: source 0; @: positions 0; @: boundPositions 0; @: boundValues 0; @: pendingPositions 0; int: sourcePolicy 0)
         out\source := operation
-        out\positions := FxSlice\slice(positions; 0; length(positions))
-        out\boundPositions := FxSlice\slice(boundPositions; 0; length(boundPositions))
-        out\boundValues := FxSlice\slice(boundValues; 0; length(boundValues))
-        out\pendingPositions := FxSlice\slice(pendingPositions; 0; length(pendingPositions))
+        out\positions := FxSlice\slice(positions, 0, length(positions))
+        out\boundPositions := FxSlice\slice(boundPositions, 0, length(boundPositions))
+        out\boundValues := FxSlice\slice(boundValues, 0, length(boundValues))
+        out\pendingPositions := FxSlice\slice(pendingPositions, 0, length(pendingPositions))
         out\sourcePolicy := 1
         return: out
 
@@ -576,7 +576,7 @@ FxStageFailures:
     return: @
     names:
         @: out (copy(()))
-        sys\resize(out; 5)
+        sys\resize(out 5)
         out[0] := ("FxIndex" FxRecordOperands\record)
         out[1] := ("FxArity" FxRecordOperands\record)
         out[2] := ("FxRecordArity" FxRecordOperands\record)
@@ -590,13 +590,13 @@ FxStdCut:
     return: @
     take:
         throws: copy(@FxThrows\sequence)
-        return: FxSeqSlice\slice(items; 0; FxStdCutIndex\get(items; count))
+        return: FxSeqSlice\slice(items, 0, FxStdCutIndex\get(items count))
     drop:
         throws: copy(@FxThrows\sequence)
-        return: FxSeqSlice\slice(items; FxStdCutIndex\get(items; count); length(items))
+        return: FxSeqSlice\slice(items, FxStdCutIndex\get(items count), length(items))
     splitAt:
         throws: copy(@FxThrows\sequence)
-        return: FxStdPair\make(take(); drop())
+        return: FxStdPair\make(take(), drop())
 
 FxStdCutIndex:
     @: items
@@ -627,7 +627,7 @@ FxSum:
     return: @
     sum:
         throws: copy(@FxThrows\sequence) FxRecordArity
-        return: FxNumericFold\fold(items; initial; 0)
+        return: FxNumericFold\fold(items initial 0)
 
 FxThrows:
     adapter:
@@ -784,7 +784,7 @@ FxTry:
     attempt:
         throws: copy(@FxThrows\kernel)
         @: info FxKernel\signature(subject := operation)
-        return: FxKernel\attempt(operation; args; info\throws)
+        return: FxKernel\attempt(operation args info\throws)
 
 FxTwo:
     @: first
@@ -792,7 +792,7 @@ FxTwo:
     return: @
     make:
         @: out (copy(()))
-        sys\resize(out; 2)
+        sys\resize(out 2)
         out[0] := first
         out[1] := second
         return: out
@@ -809,19 +809,19 @@ FxValueSame:
     test:
         throws: copy(@FxThrows\predicate)
         if: same != 0
-            return: FxSeqPredicate\truth(FxApply\apply(same; FxTwo\make(first; second)))
+            return: FxSeqPredicate\truth(FxApply\apply(same, FxTwo\make(first second)))
         int: firstArray FxKernel\acceptsRequirement(
-            candidate := first;
+            candidate := first,
             requirement := FxEqualityTypes\array[0]
         )
         int: secondArray FxKernel\acceptsRequirement(
-            candidate := second;
+            candidate := second,
             requirement := FxEqualityTypes\array[0]
         )
         if: firstArray != secondArray
             return: 0
         if: firstArray != 0
-            return: FxEqualFields\equalFields(first; second)
+            return: FxEqualFields\equalFields(first second)
         return: \first = \second
 
 FxWrap:
@@ -843,11 +843,11 @@ FxWrap:
         if: info\hasResult != 0
             exitText := @valueExit
         []char: text FxConcat\concat(
-            FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n"; \exitText);
+            FxConcat\concat("@: fx_frame FxKernel\\currentCall(node)\n@: fx_engine node\\state\\engine\n@: fx_answer fx_engine(state := node\\state\\payload; frame := fx_frame)\n", \exitText),
             "catch:\n    @: outcome\n    FxCallFailure:\n        FxKernel\\raise(name := outcome\\failure; payload := outcome\\payload)\n"
         )
         @: engineInfo FxKernel\signature(subject := engine)
-        @: escapingEngine FxFailureFilter\without(engineInfo\throws; "FxCallFailure")
-        @: allFailures FxFailures\union(failures; FxStageFailures\names())
-        allFailures := FxFailures\union(allFailures; escapingEngine)
-        return: FxBuild\make(contract; text; state; allFailures; policy)
+        @: escapingEngine FxFailureFilter\without(engineInfo\throws "FxCallFailure")
+        @: allFailures FxFailures\union(failures, FxStageFailures\names())
+        allFailures := FxFailures\union(allFailures escapingEngine)
+        return: FxBuild\make(contract text state allFailures policy)

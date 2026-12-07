@@ -19,7 +19,7 @@ CycleProbe:
     return: int
     run:
         Ring\self := @Ring
-        @: copied (merge(@Ring; ()))
+        @: copied (merge(@Ring, ()))
         copied\self\value := 8
         return: copied\self\value * 10 + Ring\value
 ```
